@@ -1,0 +1,117 @@
+package com.eli.testai.domain.usecase
+
+import androidx.compose.ui.geometry.Offset
+import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.CaliberPreset
+import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.model.TurretIncrement
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class CalculateShotGroupUseCaseTest {
+
+    private val useCase = CalculateShotGroupUseCase()
+
+    @Test
+    fun invoke_withInsufficientImpacts_returnsNull() {
+        val calibration = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f),
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceYards = 100.0f
+        )
+        val singleImpact = listOf(BulletImpact("1", Offset(10f, 10f)))
+
+        val result = useCase(singleImpact, calibration)
+        assertNull(result)
+    }
+
+    @Test
+    fun invoke_withValidTwoShots_calculatesExactExtremeSpreadAndMOA() {
+        // Given: 100 pixels = 1.0 inch reference scale
+        val calibration = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f),
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceYards = 100.0f,
+            caliber = CaliberPreset.CAL_223_REM
+        )
+
+        // Two shot impacts exactly 1.047197 inches apart (104.7197 pixels apart)
+        val impacts = listOf(
+            BulletImpact("1", Offset(0f, 0f)),
+            BulletImpact("2", Offset(104.7197f, 0f))
+        )
+
+        // When
+        val result = useCase(impacts, calibration)
+
+        // Then
+        assertNotNull(result)
+        result!!
+        assertEquals(2, result.shotCount)
+        assertEquals(1.047197f, result.extremeSpreadInches, 0.001f)
+        // 1.047197 inches at 100 yards is exactly 1.000 MOA
+        assertEquals(1.000f, result.extremeSpreadMOA, 0.001f)
+    }
+
+    @Test
+    fun invoke_calculatesMeanPointOfImpact_correctly() {
+        val calibration = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f), // 100 px = 1 inch
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceYards = 100.0f
+        )
+
+        // Three impacts forming a triangle
+        val impacts = listOf(
+            BulletImpact("1", Offset(0f, 0f)),
+            BulletImpact("2", Offset(100f, 0f)),
+            BulletImpact("3", Offset(50f, 100f))
+        )
+
+        val result = useCase(impacts, calibration, aimPoint = Offset(50f, 50f))
+
+        assertNotNull(result)
+        result!!
+        // Average X = (0 + 100 + 50)/3 = 50.0. Offset from aimPoint(50) = 0.0
+        assertEquals(0.0f, result.meanPointOfImpactXInches, 0.001f)
+    }
+
+    @Test
+    fun invoke_calculatesTurretClicksWithQuarterMOAAndTenthMIL() {
+        // 100 px = 1 inch
+        val calibrationQuarterMOA = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f),
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceYards = 100.0f,
+            turretIncrement = TurretIncrement.MOA_QUARTER,
+            aimPoint = Offset(0f, 0f)
+        )
+
+        val impacts = listOf(
+            BulletImpact("1", Offset(100f, -104.7197f)),
+            BulletImpact("2", Offset(100f, -104.7197f))
+        )
+
+        val resultMOA = useCase(impacts, calibrationQuarterMOA)
+
+        assertNotNull(resultMOA)
+        assertEquals(4, resultMOA!!.elevationClicks)
+
+        // Test with 0.1 MIL
+        val calibrationMIL = calibrationQuarterMOA.copy(turretIncrement = TurretIncrement.MIL_TENTH)
+        val resultMIL = useCase(impacts, calibrationMIL)
+        assertNotNull(resultMIL)
+        assertEquals(3, resultMIL!!.elevationClicks) // 1 MOA = ~2.91 tenths of MIL -> rounded to 3
+    }
+}

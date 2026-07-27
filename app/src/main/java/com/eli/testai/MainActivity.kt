@@ -1,0 +1,20 @@
+package com.eli.testai
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import com.eli.testai.ui.target.TargetAnalysisRoute
+import com.eli.testai.ui.theme.TestAiTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            TestAiTheme {
+                TargetAnalysisRoute()
+            }
+        }
+    }
+}

@@ -1,0 +1,533 @@
+package com.eli.testai.ui.target.components
+
+import android.graphics.BitmapFactory
+import android.net.Uri
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.ZoomOutMap
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.ShotGroup
+import com.eli.testai.domain.model.ShotGroupResult
+import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.ui.target.AnalysisMode
+import java.io.File
+import java.util.Locale
+import kotlin.math.hypot
+
+@Composable
+fun TargetCanvasOverlay(
+    mode: AnalysisMode,
+    calibration: TargetCalibration,
+    groups: List<ShotGroup>,
+    activeGroupIndex: Int,
+    impacts: List<BulletImpact>,
+    result: ShotGroupResult?,
+    targetImageUri: String? = null,
+    showTargetGrid: Boolean = true,
+    onTap: (Offset) -> Unit,
+    onDragP1: ((Offset) -> Unit)? = null,
+    onDragP2: ((Offset) -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    val textMeasurer = rememberTextMeasurer()
+    val context = LocalContext.current
+
+    var zoomScale by remember { mutableFloatStateOf(1.0f) }
+    var panOffset by remember { mutableStateOf(Offset.Zero) }
+
+    // Transient drag offsets to defer heavy ViewModel recalculations until drag finishes
+    var localP1Offset by remember(calibration.referenceP1) { mutableStateOf(calibration.referenceP1) }
+    var localP2Offset by remember(calibration.referenceP2) { mutableStateOf(calibration.referenceP2) }
+
+    val targetBitmap: ImageBitmap? = remember(targetImageUri) {
+        if (targetImageUri == null) null
+        else {
+            try {
+                val uri = Uri.parse(targetImageUri)
+                val options = BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
+                if (uri.scheme == "file") {
+                    BitmapFactory.decodeFile(uri.path, options)
+                } else {
+                    context.contentResolver.openInputStream(uri)?.use {
+                        BitmapFactory.decodeStream(it, null, options)
+                    }
+                }
+
+                var sampleSize = 1
+                val reqWidth = 2048
+                val reqHeight = 2048
+                if (options.outHeight > reqHeight || options.outWidth > reqWidth) {
+                    val halfHeight = options.outHeight / 2
+                    val halfWidth = options.outWidth / 2
+                    while (halfHeight / sampleSize >= reqHeight && halfWidth / sampleSize >= reqWidth) {
+                        sampleSize *= 2
+                    }
+                }
+
+                val decodeOptions = BitmapFactory.Options().apply {
+                    inSampleSize = sampleSize
+                }
+
+                val loadedBitmap = if (uri.scheme == "file") {
+                    BitmapFactory.decodeFile(uri.path, decodeOptions)
+                } else {
+                    context.contentResolver.openInputStream(uri)?.use {
+                        BitmapFactory.decodeStream(it, null, decodeOptions)
+                    }
+                }
+                loadedBitmap?.asImageBitmap() ?: createDefaultTargetBitmap()
+            } catch (e: Exception) {
+                e.printStackTrace()
+                createDefaultTargetBitmap()
+            }
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .clipToBounds() // Strictly clip image & overlays within container bounds when zoomed
+    ) {
+        if (targetBitmap == null) {
+            // M3 Empty State Prompt when no target photo is selected
+            Column(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Icon(
+                    imageVector = Icons.Default.PhotoCamera,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(64.dp)
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = "No Target Photo Selected",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Tap the Camera icon above to pick a photo from gallery or take a picture",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer(
+                    scaleX = zoomScale,
+                    scaleY = zoomScale,
+                    translationX = panOffset.x,
+                    translationY = panOffset.y
+                )
+                .pointerInput(mode, targetImageUri, localP1Offset, localP2Offset) {
+                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Handle Drag + Tap)
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false)
+                        var isPinching = false
+                        var isDraggingHandle = false
+                        var dragHandle: Int? = null
+
+                        val handleRadius = 48f
+                        val currentP1 = localP1Offset
+                        val currentP2 = localP2Offset
+
+                        if (mode == AnalysisMode.CALIBRATE_SCALE) {
+                            if (currentP1 != null && hypot(down.position.x - currentP1.x, down.position.y - currentP1.y) <= handleRadius) {
+                                dragHandle = 1
+                            } else if (currentP2 != null && hypot(down.position.x - currentP2.x, down.position.y - currentP2.y) <= handleRadius) {
+                                dragHandle = 2
+                            }
+                        }
+
+                        do {
+                            val event = awaitPointerEvent()
+                            val pointerCount = event.changes.size
+
+                            if (pointerCount > 1) {
+                                // Multi-finger Pinch-to-Zoom & Pan
+                                isPinching = true
+                                val zoomChange = event.calculateZoom()
+                                val panChange = event.calculatePan()
+
+                                val newZoom = (zoomScale * zoomChange).coerceIn(1.0f, 5.0f)
+                                zoomScale = newZoom
+                                if (newZoom > 1.0f) {
+                                    panOffset += panChange
+                                } else {
+                                    panOffset = Offset.Zero
+                                }
+                                event.changes.forEach { it.consume() }
+                            } else if (pointerCount == 1 && !isPinching && dragHandle != null) {
+                                // Single-finger Dot 1 / Dot 2 handle drag
+                                val change = event.changes.first()
+                                val dragAmount = change.position - change.previousPosition
+                                if (dragAmount != Offset.Zero) {
+                                    isDraggingHandle = true
+                                    change.consume()
+                                    when (dragHandle) {
+                                        1 -> localP1Offset = (localP1Offset ?: Offset.Zero) + dragAmount
+                                        2 -> localP2Offset = (localP2Offset ?: Offset.Zero) + dragAmount
+                                    }
+                                }
+                            }
+                        } while (event.changes.any { it.pressed })
+
+                        // Gesture finish
+                        if (!isPinching) {
+                            if (dragHandle != null && isDraggingHandle) {
+                                when (dragHandle) {
+                                    1 -> localP1Offset?.let { onDragP1?.invoke(it) }
+                                    2 -> localP2Offset?.let { onDragP2?.invoke(it) }
+                                }
+                            } else if (!isDraggingHandle) {
+                                val isOnP1 = currentP1 != null && hypot(down.position.x - currentP1.x, down.position.y - currentP1.y) <= handleRadius
+                                val isOnP2 = currentP2 != null && hypot(down.position.x - currentP2.x, down.position.y - currentP2.y) <= handleRadius
+                                if (!isOnP1 && !isOnP2) {
+                                    onTap(down.position)
+                                }
+                            }
+                        }
+                    }
+                }
+        ) {
+            val canvasWidth = size.width
+            val canvasHeight = size.height
+
+            // 1. Draw Target Image maintaining Aspect Ratio
+            if (targetBitmap != null) {
+                val imageWidth = targetBitmap.width.toFloat()
+                val imageHeight = targetBitmap.height.toFloat()
+                val scale = minOf(canvasWidth / imageWidth, canvasHeight / imageHeight)
+
+                val drawWidth = (imageWidth * scale).toInt()
+                val drawHeight = (imageHeight * scale).toInt()
+                val left = ((canvasWidth - drawWidth) / 2f).toInt()
+                val top = ((canvasHeight - drawHeight) / 2f).toInt()
+
+                drawImage(
+                    image = targetBitmap,
+                    dstOffset = IntOffset(left, top),
+                    dstSize = IntSize(drawWidth, drawHeight)
+                )
+            }
+
+            // Draw Calibrated Physical Precision Grid Overlay if Enabled
+            if (showTargetGrid) {
+                val p1Dot = if (targetImageUri != null) localP1Offset else null
+                val p2Dot = if (targetImageUri != null) localP2Offset else null
+
+                val (gridSpacing, startX, startY) = if (p1Dot != null && p2Dot != null && calibration.referenceLength > 0f) {
+                    val dist = hypot((p2Dot.x - p1Dot.x).toDouble(), (p2Dot.y - p1Dot.y).toDouble()).toFloat()
+                    val spacing = (dist / calibration.referenceLength).coerceAtLeast(10f)
+                    val offsetX = ((p1Dot.x % spacing) + spacing) % spacing
+                    val offsetY = ((p1Dot.y % spacing) + spacing) % spacing
+                    Triple(spacing, offsetX, offsetY)
+                } else if (p1Dot != null) {
+                    val spacing = 100f
+                    val offsetX = ((p1Dot.x % spacing) + spacing) % spacing
+                    val offsetY = ((p1Dot.y % spacing) + spacing) % spacing
+                    Triple(spacing, offsetX, offsetY)
+                } else {
+                    Triple(100f, 0f, 0f)
+                }
+
+                val shadowColor = Color(0x44000000) // Subtle dark drop shadow line
+                val minorGridColor = Color(0x7700E5FF) // Crisp precision cyan reticle line
+                val majorGridColor = Color(0xCC00E5FF) // Major grid line
+
+                // Draw Vertical Grid Lines aligned with Dot 1 (P1)
+                var stepX = 0
+                var x = startX
+                while (x <= canvasWidth) {
+                    val isMajor = stepX % 5 == 0
+                    val strokeW = if (isMajor) 1.8f else 1.0f
+                    val lineColor = if (isMajor) majorGridColor else minorGridColor
+
+                    drawLine(color = shadowColor, start = Offset(x + 1f, 0f), end = Offset(x + 1f, canvasHeight), strokeWidth = strokeW)
+                    drawLine(color = lineColor, start = Offset(x, 0f), end = Offset(x, canvasHeight), strokeWidth = strokeW)
+
+                    x += gridSpacing
+                    stepX++
+                }
+
+                // Draw Horizontal Grid Lines aligned with Dot 1 (P1)
+                var stepY = 0
+                var y = startY
+                while (y <= canvasHeight) {
+                    val isMajor = stepY % 5 == 0
+                    val strokeW = if (isMajor) 1.8f else 1.0f
+                    val lineColor = if (isMajor) majorGridColor else minorGridColor
+
+                    drawLine(color = shadowColor, start = Offset(0f, y + 1f), end = Offset(canvasWidth, y + 1f), strokeWidth = strokeW)
+                    drawLine(color = lineColor, start = Offset(0f, y), end = Offset(canvasWidth, y), strokeWidth = strokeW)
+
+                    y += gridSpacing
+                    stepY++
+                }
+            }
+
+            val p1 = if (targetImageUri != null) localP1Offset else null
+            val p2 = if (targetImageUri != null) localP2Offset else null
+
+            // 2. Draw Manual Reference Scale Dots (Dot 1 & Dot 2) & Connecting Line (Only in Calibrate Mode)
+            if (mode == AnalysisMode.CALIBRATE_SCALE) {
+                if (p1 != null) {
+                    drawCircle(color = Color(0xFF00E676), radius = 18f, center = p1)
+                    drawCircle(color = Color.Black, radius = 8f, center = p1)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x - 28f, p1.y), end = Offset(p1.x + 28f, p1.y), strokeWidth = 2.5f)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x, p1.y - 28f), end = Offset(p1.x, p1.y + 28f), strokeWidth = 2.5f)
+
+                    val p1Text = textMeasurer.measure("Dot 1 (P1)", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
+                    drawText(p1Text, topLeft = Offset(p1.x + 22f, p1.y - 14f))
+                }
+
+                if (p2 != null) {
+                    drawCircle(color = Color(0xFF00E676), radius = 18f, center = p2)
+                    drawCircle(color = Color.Black, radius = 8f, center = p2)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x - 28f, p2.y), end = Offset(p2.x + 28f, p2.y), strokeWidth = 2.5f)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x, p2.y - 28f), end = Offset(p2.x, p2.y + 28f), strokeWidth = 2.5f)
+
+                    val p2Text = textMeasurer.measure("Dot 2 (P2)", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
+                    drawText(p2Text, topLeft = Offset(p2.x + 22f, p2.y - 14f))
+                }
+
+                if (p1 != null && p2 != null) {
+                    drawLine(
+                        color = Color(0xFF00E676),
+                        start = p1,
+                        end = p2,
+                        strokeWidth = 6f,
+                        cap = StrokeCap.Round
+                    )
+
+                    val scaleMid = Offset((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f - 24f)
+                    val scaleUnitSymbol = if (calibration.unit == MeasurementUnit.INCHES) "in" else "cm"
+                    val scaleText = String.format(Locale.US, "Scale: %.2f %s", calibration.referenceLength, scaleUnitSymbol)
+                    val textLayout = textMeasurer.measure(
+                        text = scaleText,
+                        style = TextStyle(color = Color(0xFF00E676), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    )
+                    drawText(
+                        textLayoutResult = textLayout,
+                        topLeft = Offset(scaleMid.x - textLayout.size.width / 2f, scaleMid.y)
+                    )
+                }
+            }
+
+            val pixelsPerInch = if (p1 != null && p2 != null && calibration.referenceLengthInches > 0f) {
+                hypot((p2.x - p1.x).toDouble(), (p2.y - p1.y).toDouble()).toFloat() / calibration.referenceLengthInches
+            } else {
+                100f
+            }
+
+            val bulletRadiusPixels = (calibration.caliber.diameterInches * pixelsPerInch / 2f).coerceAtLeast(12f)
+
+            if (targetBitmap != null) {
+                groups.forEachIndexed { groupIdx, group ->
+                    val groupColor = Color(group.colorHex)
+                    val isActiveGroup = groupIdx == activeGroupIndex
+
+                    group.aimPoint?.let { poa ->
+                        drawCircle(color = groupColor, radius = 24f, center = poa, style = Stroke(width = if (isActiveGroup) 4f else 2f))
+                        drawCircle(color = groupColor, radius = 6f, center = poa)
+                        drawLine(color = groupColor, start = Offset(poa.x - 36f, poa.y), end = Offset(poa.x + 36f, poa.y), strokeWidth = 2f)
+                        drawLine(color = groupColor, start = Offset(poa.x, poa.y - 36f), end = Offset(poa.x, poa.y + 36f), strokeWidth = 2f)
+
+                        val poaTextLayout = textMeasurer.measure(
+                            text = "POA ${group.name}",
+                            style = TextStyle(color = groupColor, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                        )
+                        drawText(textLayoutResult = poaTextLayout, topLeft = Offset(poa.x + 28f, poa.y - 12f))
+                    }
+
+                    group.result?.let { groupRes ->
+                        if (group.impacts.size >= 2) {
+                            val shotA = group.impacts.getOrNull(groupRes.furthestShotIndexA)?.offset
+                            val shotB = group.impacts.getOrNull(groupRes.furthestShotIndexB)?.offset
+
+                            if (shotA != null && shotB != null) {
+                                drawLine(
+                                    color = groupColor,
+                                    start = shotA,
+                                    end = shotB,
+                                    strokeWidth = if (isActiveGroup) 3f else 1.5f,
+                                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f), 0f)
+                                )
+
+                                val midX = (shotA.x + shotB.x) / 2f
+                                val midY = (shotA.y + shotB.y) / 2f - 20f
+                                val spreadText = String.format(Locale.US, "[%s] ES: %.2f MOA", group.name, groupRes.extremeSpreadMOA)
+                                val spreadLayout = textMeasurer.measure(
+                                    text = spreadText,
+                                    style = TextStyle(color = groupColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                )
+                                drawText(textLayoutResult = spreadLayout, topLeft = Offset(midX - spreadLayout.size.width / 2f, midY))
+                            }
+                        }
+                    }
+
+                    group.impacts.forEachIndexed { index, impact ->
+                        drawCircle(
+                            color = groupColor,
+                            radius = bulletRadiusPixels,
+                            center = impact.offset,
+                            style = Stroke(width = if (isActiveGroup) 3f else 1.5f)
+                        )
+                        drawCircle(color = Color.Yellow, radius = 4f, center = impact.offset)
+
+                        val numberText = "${group.name}${index + 1}"
+                        val labelLayout = textMeasurer.measure(
+                            text = numberText,
+                            style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        )
+                        drawText(
+                            textLayoutResult = labelLayout,
+                            topLeft = Offset(impact.offset.x + bulletRadiusPixels + 4f, impact.offset.y - bulletRadiusPixels - 4f)
+                        )
+                    }
+
+                    if (group.result != null && group.impacts.isNotEmpty()) {
+                        val mpiX = group.impacts.map { it.offset.x }.average().toFloat()
+                        val mpiY = group.impacts.map { it.offset.y }.average().toFloat()
+                        val mpiOffset = Offset(mpiX, mpiY)
+
+                        group.aimPoint?.let { poa ->
+                            drawLine(
+                                color = Color(0xFF29B6F6),
+                                start = poa,
+                                end = mpiOffset,
+                                strokeWidth = 2f,
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
+                            )
+                        }
+
+                        drawCircle(color = Color(0xFF29B6F6), radius = 20f, center = mpiOffset, style = Stroke(width = 2f))
+                        drawLine(color = Color(0xFF29B6F6), start = Offset(mpiX - 30f, mpiY), end = Offset(mpiX + 30f, mpiY), strokeWidth = 1.5f)
+                        drawLine(color = Color(0xFF29B6F6), start = Offset(mpiX, mpiY - 30f), end = Offset(mpiX, mpiY + 30f), strokeWidth = 1.5f)
+                    }
+                }
+            }
+        }
+
+        // Floating M3 Zoom Controls (+ / - / Reset)
+        if (targetBitmap != null) {
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(12.dp),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shadowElevation = 6.dp
+            ) {
+            Column(
+                modifier = Modifier.padding(4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                IconButton(
+                    onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                IconButton(
+                    onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (zoomScale > 1.0f || panOffset != Offset.Zero) {
+                    IconButton(
+                        onClick = {
+                            zoomScale = 1.0f
+                            panOffset = Offset.Zero
+                        },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            }
+        }
+    }
+}
+}
+
+private fun createDefaultTargetBitmap(): ImageBitmap {
+    val bitmap = android.graphics.Bitmap.createBitmap(1000, 1000, android.graphics.Bitmap.Config.ARGB_8888)
+    val canvas = android.graphics.Canvas(bitmap)
+    val paint = android.graphics.Paint().apply {
+        color = android.graphics.Color.DKGRAY
+        style = android.graphics.Paint.Style.FILL
+    }
+    canvas.drawRect(0f, 0f, 1000f, 1000f, paint)
+
+    paint.color = android.graphics.Color.LTGRAY
+    paint.style = android.graphics.Paint.Style.STROKE
+    paint.strokeWidth = 4f
+    canvas.drawCircle(500f, 500f, 400f, paint)
+    canvas.drawCircle(500f, 500f, 300f, paint)
+    canvas.drawCircle(500f, 500f, 200f, paint)
+
+    paint.style = android.graphics.Paint.Style.FILL
+    paint.color = android.graphics.Color.RED
+    canvas.drawCircle(500f, 500f, 40f, paint)
+
+    return bitmap.asImageBitmap()
+}

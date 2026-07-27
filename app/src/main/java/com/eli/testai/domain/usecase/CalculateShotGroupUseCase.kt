@@ -1,0 +1,102 @@
+package com.eli.testai.domain.usecase
+
+import androidx.compose.ui.geometry.Offset
+import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.ShotGroupResult
+import com.eli.testai.domain.model.TargetCalibration
+import kotlin.math.hypot
+import kotlin.math.roundToInt
+
+/**
+ * Mandatory Domain Use Case enforcing Ballistic-X precision target analysis math.
+ * Single responsibility: Computes Extreme Spread MOA/MIL/Inches, MPI, and Turret Clicks.
+ */
+class CalculateShotGroupUseCase {
+
+    operator fun invoke(
+        impacts: List<BulletImpact>,
+        calibration: TargetCalibration,
+        aimPoint: Offset? = null
+    ): ShotGroupResult? {
+        if (impacts.size < 2 || calibration.referenceP1 == null || calibration.referenceP2 == null) {
+            return null
+        }
+
+        // 1. Calculate Pixels-per-Inch Ratio
+        val refPixelDistance = hypot(
+            (calibration.referenceP2.x - calibration.referenceP1.x).toDouble(),
+            (calibration.referenceP2.y - calibration.referenceP1.y).toDouble()
+        ).toFloat()
+
+        if (refPixelDistance <= 0f || calibration.referenceLengthInches <= 0f) {
+            return null
+        }
+
+        val pixelsPerInch = refPixelDistance / calibration.referenceLengthInches
+
+        // 2. Find Furthest Pair (Extreme Spread)
+        var maxDistancePixels = 0f
+        var indexA = 0
+        var indexB = 0
+
+        for (i in impacts.indices) {
+            for (j in i + 1 until impacts.size) {
+                val dist = hypot(
+                    (impacts[i].offset.x - impacts[j].offset.x).toDouble(),
+                    (impacts[i].offset.y - impacts[j].offset.y).toDouble()
+                ).toFloat()
+
+                if (dist > maxDistancePixels) {
+                    maxDistancePixels = dist
+                    indexA = i
+                    indexB = j
+                }
+            }
+        }
+
+        val extremeSpreadInches = maxDistancePixels / pixelsPerInch
+
+        // 3. Convert Spread to MOA and MIL at given Target Distance (Yards)
+        // 1 MOA at 100 yards = 1.047197 inches
+        val hundredYardMultiplier = (calibration.distanceYards / 100.0f).coerceAtLeast(0.01f)
+        val inchesPerMOAAtDistance = 1.047197f * hundredYardMultiplier
+        val inchesPerMILAtDistance = 3.6f * hundredYardMultiplier
+
+        val extremeSpreadMOA = extremeSpreadInches / inchesPerMOAAtDistance
+        val extremeSpreadMIL = extremeSpreadInches / inchesPerMILAtDistance
+
+        // 4. Mean Point of Impact (MPI)
+        val sumX = impacts.sumOf { it.offset.x.toDouble() }.toFloat()
+        val sumY = impacts.sumOf { it.offset.y.toDouble() }.toFloat()
+        val mpiXPixels = sumX / impacts.size
+        val mpiYPixels = sumY / impacts.size
+
+        // 5. Aim Point / Center Offset
+        val centerPoint = aimPoint ?: calibration.aimPoint ?: Offset(mpiXPixels, mpiYPixels)
+        val windageOffsetInches = (mpiXPixels - centerPoint.x) / pixelsPerInch
+        val elevationOffsetInches = (centerPoint.y - mpiYPixels) / pixelsPerInch // Y goes down in canvas
+
+        val windageMOA = windageOffsetInches / inchesPerMOAAtDistance
+        val elevationMOA = elevationOffsetInches / inchesPerMOAAtDistance
+
+        val turretStepMOA = calibration.turretIncrement.stepMOA
+        val windageClicks = (windageMOA / turretStepMOA).roundToInt()
+        val elevationClicks = (elevationMOA / turretStepMOA).roundToInt()
+
+        return ShotGroupResult(
+            extremeSpreadInches = extremeSpreadInches,
+            extremeSpreadMOA = extremeSpreadMOA,
+            extremeSpreadMIL = extremeSpreadMIL,
+            meanPointOfImpactXInches = (mpiXPixels - centerPoint.x) / pixelsPerInch,
+            meanPointOfImpactYInches = (centerPoint.y - mpiYPixels) / pixelsPerInch,
+            elevationOffsetMOA = elevationMOA,
+            windageOffsetMOA = windageMOA,
+            elevationClicks = elevationClicks,
+            windageClicks = windageClicks,
+            turretIncrement = calibration.turretIncrement,
+            shotCount = impacts.size,
+            furthestShotIndexA = indexA,
+            furthestShotIndexB = indexB
+        )
+    }
+}
