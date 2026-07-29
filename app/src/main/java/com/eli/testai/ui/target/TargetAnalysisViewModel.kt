@@ -193,13 +193,7 @@ class TargetAnalysisViewModel(
                 savedStateHandle["image_rotation"] = (current + 90f) % 360f
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
-                calibrationFlow.update { current ->
-                    if (current.referenceP1 != null && current.referenceP2 != null) {
-                        current.copy(referenceP1 = action.offset, referenceP2 = null)
-                    } else {
-                        current.copy(referenceP1 = action.offset)
-                    }
-                }
+                calibrationFlow.update { it.copy(referenceP1 = action.offset) }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
                 calibrationFlow.update { current ->
@@ -276,23 +270,73 @@ class TargetAnalysisViewModel(
                     } else currentGroups
                 }
             }
-            is TargetAnalysisUiAction.UndoImpact -> {
-                val cal = calibrationFlow.value
-                if (cal.referenceP2 != null) {
-                    calibrationFlow.update { it.copy(referenceP2 = null) }
-                } else if (cal.referenceP1 != null) {
-                    calibrationFlow.update { it.copy(referenceP1 = null) }
-                } else {
-                    val activeIdx = activeGroupIndexFlow.value
-                    groupsFlow.update { currentGroups ->
-                        if (activeIdx in currentGroups.indices) {
-                            val mutable = currentGroups.toMutableList()
-                            val targetGroup = mutable[activeIdx]
-                            if (targetGroup.impacts.isNotEmpty()) {
-                                mutable[activeIdx] = targetGroup.copy(impacts = targetGroup.impacts.dropLast(1))
-                                mutable
-                            } else currentGroups
+            is TargetAnalysisUiAction.UpdateImpactOffset -> {
+                val activeIdx = activeGroupIndexFlow.value
+                groupsFlow.update { currentGroups ->
+                    if (activeIdx in currentGroups.indices) {
+                        val mutable = currentGroups.toMutableList()
+                        val targetGroup = mutable[activeIdx]
+                        if (action.index in targetGroup.impacts.indices) {
+                            val updatedImpacts = targetGroup.impacts.toMutableList()
+                            updatedImpacts[action.index] = updatedImpacts[action.index].copy(offset = action.offset)
+                            mutable[activeIdx] = targetGroup.copy(impacts = updatedImpacts)
+                            mutable
                         } else currentGroups
+                    } else currentGroups
+                }
+            }
+            is TargetAnalysisUiAction.UndoImpact -> {
+                val mode = modeFlow.value
+                val cal = calibrationFlow.value
+                val activeIdx = activeGroupIndexFlow.value
+                val activeGroup = groupsFlow.value.getOrNull(activeIdx)
+
+                when (mode) {
+                    AnalysisMode.CALIBRATE_SCALE -> {
+                        if (cal.referenceP2 != null) {
+                            calibrationFlow.update { it.copy(referenceP2 = null) }
+                        } else if (cal.referenceP1 != null) {
+                            calibrationFlow.update { it.copy(referenceP1 = null) }
+                        }
+                    }
+                    AnalysisMode.SET_AIM_POINT -> {
+                        if (activeGroup?.aimPoint != null) {
+                            groupsFlow.update { currentGroups ->
+                                if (activeIdx in currentGroups.indices) {
+                                    val mutable = currentGroups.toMutableList()
+                                    mutable[activeIdx] = mutable[activeIdx].copy(aimPoint = null)
+                                    mutable
+                                } else currentGroups
+                            }
+                        } else if (cal.referenceP2 != null) {
+                            calibrationFlow.update { it.copy(referenceP2 = null) }
+                        } else if (cal.referenceP1 != null) {
+                            calibrationFlow.update { it.copy(referenceP1 = null) }
+                        }
+                    }
+                    AnalysisMode.MARK_IMPACTS -> {
+                        if (activeGroup != null && activeGroup.impacts.isNotEmpty()) {
+                            groupsFlow.update { currentGroups ->
+                                if (activeIdx in currentGroups.indices) {
+                                    val mutable = currentGroups.toMutableList()
+                                    val targetGroup = mutable[activeIdx]
+                                    mutable[activeIdx] = targetGroup.copy(impacts = targetGroup.impacts.dropLast(1))
+                                    mutable
+                                } else currentGroups
+                            }
+                        } else if (activeGroup?.aimPoint != null) {
+                            groupsFlow.update { currentGroups ->
+                                if (activeIdx in currentGroups.indices) {
+                                    val mutable = currentGroups.toMutableList()
+                                    mutable[activeIdx] = mutable[activeIdx].copy(aimPoint = null)
+                                    mutable
+                                } else currentGroups
+                            }
+                        } else if (cal.referenceP2 != null) {
+                            calibrationFlow.update { it.copy(referenceP2 = null) }
+                        } else if (cal.referenceP1 != null) {
+                            calibrationFlow.update { it.copy(referenceP1 = null) }
+                        }
                     }
                 }
             }

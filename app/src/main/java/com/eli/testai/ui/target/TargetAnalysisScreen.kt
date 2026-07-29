@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.EditNote
@@ -29,7 +30,6 @@ import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Undo
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.rememberCoroutineScope
@@ -264,6 +264,9 @@ private fun TargetAnalysisSuccessContent(
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,
                     onRotatePhoto = { onAction(TargetAnalysisUiAction.RotateTargetImage) },
+                    onDragP1 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP1(offset)) },
+                    onDragP2 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP2(offset)) },
+                    onDragImpact = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, offset)) },
                     onTap = { offset ->
                         if (successState.targetImageUri == null) {
                             if (snackbarHostState.currentSnackbarData == null) {
@@ -288,9 +291,7 @@ private fun TargetAnalysisSuccessContent(
                                 }
                             }
                         }
-                    },
-                    onDragP1 = { onAction(TargetAnalysisUiAction.SetReferenceP1(it)) },
-                    onDragP2 = { onAction(TargetAnalysisUiAction.SetReferenceP2(it)) }
+                    }
                 )
 
                 if (successState.showStatsCard) {
@@ -394,7 +395,7 @@ private fun TargetAnalysisTopBar(
                 )
             }
             IconButton(onClick = { onAction(TargetAnalysisUiAction.UndoImpact) }) {
-                Icon(Icons.Default.Undo, contentDescription = stringResource(R.string.undo_impact_cd))
+                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = stringResource(R.string.undo_impact_cd))
             }
             IconButton(onClick = { onAction(TargetAnalysisUiAction.ResetCalibration) }) {
                 Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.reset_calibration_cd))

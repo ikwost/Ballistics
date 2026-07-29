@@ -99,6 +99,7 @@ sealed interface TargetAnalysisUiAction {
     data class SelectCaliber(val caliber: CaliberPreset) : TargetAnalysisUiAction
     data class SetAimPoint(val offset: Offset?) : TargetAnalysisUiAction
     data class AddImpact(val offset: Offset) : TargetAnalysisUiAction
+    data class UpdateImpactOffset(val index: Int, val offset: Offset) : TargetAnalysisUiAction
     data object UndoImpact : TargetAnalysisUiAction
     data object ClearAllImpacts : TargetAnalysisUiAction
     data object ResetCalibration : TargetAnalysisUiAction

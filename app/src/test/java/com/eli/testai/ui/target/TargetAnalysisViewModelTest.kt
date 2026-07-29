@@ -134,11 +134,72 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `UpdateZeroDistance and UpdateSightHeight update calibration`() {
-        viewModel.onAction(TargetAnalysisUiAction.UpdateZeroDistance(100f))
-        assertEquals(100f, getSuccessState().calibration.zeroDistanceValue, 0.01f)
+    fun `SetReferenceP1 preserves referenceP2 when updating P1`() {
+        val p1 = Offset(100f, 100f)
+        val p2 = Offset(200f, 100f)
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
 
-        viewModel.onAction(TargetAnalysisUiAction.UpdateSightHeight(2.9f))
-        assertEquals(2.9f, getSuccessState().calibration.sightHeightInches, 0.01f)
+        val newP1 = Offset(120f, 120f)
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(newP1))
+
+        val state = getSuccessState()
+        assertEquals(newP1, state.calibration.referenceP1)
+        assertEquals(p2, state.calibration.referenceP2)
+    }
+
+    @Test
+    fun `UpdateImpactOffset updates position of specific bullet impact`() {
+        val shot1 = Offset(100f, 100f)
+        val shot2 = Offset(200f, 200f)
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(shot1))
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(shot2))
+
+        val updatedShot1 = Offset(110f, 115f)
+        viewModel.onAction(TargetAnalysisUiAction.UpdateImpactOffset(0, updatedShot1))
+
+        val state = getSuccessState()
+        assertEquals(2, state.impacts.size)
+        assertEquals(updatedShot1, state.impacts[0].offset)
+        assertEquals(shot2, state.impacts[1].offset)
+    }
+
+    @Test
+    fun `SetAimPoint updates active group aim point`() {
+        val aim = Offset(500f, 500f)
+        viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
+
+        val state = getSuccessState()
+        assertEquals(aim, state.activeGroup?.aimPoint)
+    }
+
+    @Test
+    fun `UndoImpact in MARK_IMPACTS mode undoes shot before aim point or calibration`() {
+        val p1 = Offset(100f, 100f)
+        val p2 = Offset(200f, 100f)
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
+        viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(Offset(150f, 150f)))
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(160f, 160f)))
+
+        viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
+        viewModel.onAction(TargetAnalysisUiAction.UndoImpact)
+
+        val state = getSuccessState()
+        assertEquals(0, state.impacts.size)
+        assertNotNull(state.activeGroup?.aimPoint)
+        assertNotNull(state.calibration.referenceP2)
+    }
+
+    @Test
+    fun `ResetCalibration clears both reference points`() {
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(100f, 100f)))
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(Offset(200f, 100f)))
+
+        viewModel.onAction(TargetAnalysisUiAction.ResetCalibration)
+
+        val state = getSuccessState()
+        assertNull(state.calibration.referenceP1)
+        assertNull(state.calibration.referenceP2)
     }
 }

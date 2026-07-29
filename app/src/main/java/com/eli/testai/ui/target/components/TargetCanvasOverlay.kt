@@ -17,10 +17,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,6 +85,7 @@ fun TargetCanvasOverlay(
     onTap: (Offset) -> Unit,
     onDragP1: ((Offset) -> Unit)? = null,
     onDragP2: ((Offset) -> Unit)? = null,
+    onDragImpact: ((index: Int, offset: Offset) -> Unit)? = null,
     onTakeCameraPhoto: () -> Unit = {},
     onPickGalleryPhoto: () -> Unit = {},
     onRotatePhoto: () -> Unit = {},
@@ -95,9 +97,16 @@ fun TargetCanvasOverlay(
     var zoomScale by remember { mutableFloatStateOf(1.0f) }
     var panOffset by remember { mutableStateOf(Offset.Zero) }
 
-    // Transient drag offsets to defer heavy ViewModel recalculations until drag finishes
-    var localP1Offset by remember(calibration.referenceP1) { mutableStateOf(calibration.referenceP1) }
-    var localP2Offset by remember(calibration.referenceP2) { mutableStateOf(calibration.referenceP2) }
+    var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
+
+    val currentCalibration by rememberUpdatedState(calibration)
+    val currentImpacts by rememberUpdatedState(impacts)
+    val currentGroups by rememberUpdatedState(groups)
+    val currentActiveGroupIndex by rememberUpdatedState(activeGroupIndex)
+    val currentOnDragP1 by rememberUpdatedState(onDragP1)
+    val currentOnDragP2 by rememberUpdatedState(onDragP2)
+    val currentOnDragImpact by rememberUpdatedState(onDragImpact)
+    val currentOnTap by rememberUpdatedState(onTap)
 
     val targetBitmap: ImageBitmap? = remember(targetImageUri, imageRotationDegrees) {
         if (targetImageUri == null) null
@@ -194,25 +203,63 @@ fun TargetCanvasOverlay(
                     translationX = panOffset.x,
                     translationY = panOffset.y
                 )
-                .pointerInput(mode, targetImageUri, localP1Offset, localP2Offset) {
-                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Handle Drag + Tap)
+                .pointerInput(mode, targetImageUri) {
+                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Live Placement + Drag-to-Adjust Option A)
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         var isPinching = false
-                        var isDraggingHandle = false
-                        var dragHandle: Int? = null
+                        var isDraggingExistingDot = false
+                        var dragCalibrationHandle: Int? = null
+                        var dragImpactIndex: Int? = null
+                        var isDraggingAimPoint = false
+                        var currentPos = down.position
 
-                        val handleRadius = 48f
-                        val currentP1 = localP1Offset
-                        val currentP2 = localP2Offset
+                        val handleRadius = 52f
+                        val currentP1 = currentCalibration.referenceP1
+                        val currentP2 = currentCalibration.referenceP2
+                        val activeAimPoint = currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint
 
-                        if (mode == AnalysisMode.CALIBRATE_SCALE) {
-                            if (currentP1 != null && hypot(down.position.x - currentP1.x, down.position.y - currentP1.y) <= handleRadius) {
-                                dragHandle = 1
-                            } else if (currentP2 != null && hypot(down.position.x - currentP2.x, down.position.y - currentP2.y) <= handleRadius) {
-                                dragHandle = 2
+                        when (mode) {
+                            AnalysisMode.CALIBRATE_SCALE -> {
+                                val nearP1 = currentP1 != null && hypot((down.position.x - currentP1.x).toDouble(), (down.position.y - currentP1.y).toDouble()) <= handleRadius
+                                val nearP2 = currentP2 != null && hypot((down.position.x - currentP2.x).toDouble(), (down.position.y - currentP2.y).toDouble()) <= handleRadius
+
+                                if (nearP1) {
+                                    dragCalibrationHandle = 1
+                                    isDraggingExistingDot = true
+                                    currentOnDragP1?.invoke(currentPos)
+                                } else if (nearP2) {
+                                    dragCalibrationHandle = 2
+                                    isDraggingExistingDot = true
+                                    currentOnDragP2?.invoke(currentPos)
+                                } else if (currentP1 == null || currentP2 != null) {
+                                    currentOnDragP1?.invoke(currentPos)
+                                    dragCalibrationHandle = 1
+                                } else {
+                                    currentOnDragP2?.invoke(currentPos)
+                                    dragCalibrationHandle = 2
+                                }
+                            }
+                            AnalysisMode.SET_AIM_POINT -> {
+                                if (activeAimPoint != null && hypot(down.position.x - activeAimPoint.x, down.position.y - activeAimPoint.y) <= handleRadius) {
+                                    isDraggingAimPoint = true
+                                    isDraggingExistingDot = true
+                                    currentOnTap(currentPos)
+                                }
+                            }
+                            AnalysisMode.MARK_IMPACTS -> {
+                                val hitIdx = currentImpacts.indexOfFirst { impact ->
+                                    hypot(down.position.x - impact.offset.x, down.position.y - impact.offset.y) <= handleRadius
+                                }
+                                if (hitIdx != -1) {
+                                    dragImpactIndex = hitIdx
+                                    isDraggingExistingDot = true
+                                    currentOnDragImpact?.invoke(hitIdx, currentPos)
+                                }
                             }
                         }
+
+                        activeTouchPos = currentPos
 
                         do {
                             val event = awaitPointerEvent()
@@ -221,6 +268,7 @@ fun TargetCanvasOverlay(
                             if (pointerCount > 1) {
                                 // Multi-finger Pinch-to-Zoom & Pan
                                 isPinching = true
+                                activeTouchPos = null
                                 val zoomChange = event.calculateZoom()
                                 val panChange = event.calculatePan()
 
@@ -232,34 +280,43 @@ fun TargetCanvasOverlay(
                                     panOffset = Offset.Zero
                                 }
                                 event.changes.forEach { it.consume() }
-                            } else if (pointerCount == 1 && !isPinching && dragHandle != null) {
-                                // Single-finger Dot 1 / Dot 2 handle drag
+                            } else if (pointerCount == 1 && !isPinching) {
                                 val change = event.changes.first()
-                                val dragAmount = change.position - change.previousPosition
-                                if (dragAmount != Offset.Zero) {
-                                    isDraggingHandle = true
-                                    change.consume()
-                                    when (dragHandle) {
-                                        1 -> localP1Offset = (localP1Offset ?: Offset.Zero) + dragAmount
-                                        2 -> localP2Offset = (localP2Offset ?: Offset.Zero) + dragAmount
+                                currentPos = change.position
+                                activeTouchPos = currentPos
+                                change.consume()
+
+                                if (dragCalibrationHandle != null) {
+                                    when (dragCalibrationHandle) {
+                                        1 -> currentOnDragP1?.invoke(currentPos)
+                                        2 -> currentOnDragP2?.invoke(currentPos)
                                     }
+                                } else if (dragImpactIndex != null && currentOnDragImpact != null) {
+                                    currentOnDragImpact?.invoke(dragImpactIndex, currentPos)
+                                } else if (isDraggingAimPoint) {
+                                    currentOnTap(currentPos)
                                 }
                             }
                         } while (event.changes.any { it.pressed })
 
-                        // Gesture finish
+                        // Gesture finish on finger release (Pointer Up)
+                        val finalPos = currentPos
+                        activeTouchPos = null
+
                         if (!isPinching) {
-                            if (dragHandle != null && isDraggingHandle) {
-                                when (dragHandle) {
-                                    1 -> localP1Offset?.let { onDragP1?.invoke(it) }
-                                    2 -> localP2Offset?.let { onDragP2?.invoke(it) }
+                            if (mode == AnalysisMode.CALIBRATE_SCALE && dragCalibrationHandle != null) {
+                                when (dragCalibrationHandle) {
+                                    1 -> currentOnDragP1?.invoke(finalPos)
+                                    2 -> currentOnDragP2?.invoke(finalPos)
                                 }
-                            } else if (!isDraggingHandle) {
-                                val isOnP1 = currentP1 != null && hypot(down.position.x - currentP1.x, down.position.y - currentP1.y) <= handleRadius
-                                val isOnP2 = currentP2 != null && hypot(down.position.x - currentP2.x, down.position.y - currentP2.y) <= handleRadius
-                                if (!isOnP1 && !isOnP2) {
-                                    onTap(down.position)
+                            } else if (isDraggingExistingDot) {
+                                if (dragImpactIndex != null && currentOnDragImpact != null) {
+                                    currentOnDragImpact?.invoke(dragImpactIndex, finalPos)
+                                } else if (isDraggingAimPoint) {
+                                    currentOnTap(finalPos)
                                 }
+                            } else {
+                                currentOnTap(finalPos)
                             }
                         }
                     }
@@ -288,8 +345,8 @@ fun TargetCanvasOverlay(
 
             // Draw Calibrated Physical Precision Grid Overlay if Enabled
             if (showTargetGrid) {
-                val p1Dot = if (targetImageUri != null) localP1Offset else null
-                val p2Dot = if (targetImageUri != null) localP2Offset else null
+                val p1Dot = if (targetImageUri != null) calibration.referenceP1 else null
+                val p2Dot = if (targetImageUri != null) calibration.referenceP2 else null
 
                 val (gridSpacing, startX, startY) = if (p1Dot != null && p2Dot != null && calibration.referenceLength > 0f) {
                     val dist = hypot((p2Dot.x - p1Dot.x).toDouble(), (p2Dot.y - p1Dot.y).toDouble()).toFloat()
@@ -341,8 +398,8 @@ fun TargetCanvasOverlay(
                 }
             }
 
-            val p1 = if (targetImageUri != null) localP1Offset else null
-            val p2 = if (targetImageUri != null) localP2Offset else null
+            val p1 = if (targetImageUri != null) calibration.referenceP1 else null
+            val p2 = if (targetImageUri != null) calibration.referenceP2 else null
 
             // 2. Draw Manual Reference Scale Dots (Dot 1 & Dot 2) & Connecting Line (Only in Calibrate Mode)
             if (mode == AnalysisMode.CALIBRATE_SCALE) {
@@ -508,6 +565,21 @@ fun TargetCanvasOverlay(
                     }
                 }
             }
+
+            // 4. Draw Live Touch Press-and-Drag Preview Indicator under Finger
+            activeTouchPos?.let { pos ->
+                if (mode == AnalysisMode.MARK_IMPACTS) {
+                    drawCircle(color = Color.Yellow, radius = bulletRadiusPixels, center = pos, style = Stroke(width = 3.5f))
+                    drawCircle(color = Color.Yellow, radius = 4f, center = pos)
+                    drawLine(color = Color.Yellow, start = Offset(pos.x - 36f, pos.y), end = Offset(pos.x + 36f, pos.y), strokeWidth = 2f)
+                    drawLine(color = Color.Yellow, start = Offset(pos.x, pos.y - 36f), end = Offset(pos.x, pos.y + 36f), strokeWidth = 2f)
+                } else if (mode == AnalysisMode.SET_AIM_POINT) {
+                    drawCircle(color = Color(0xFF00E5FF), radius = 30f, center = pos, style = Stroke(width = 3.5f))
+                    drawCircle(color = Color(0xFF00E5FF), radius = 6f, center = pos)
+                    drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x - 45f, pos.y), end = Offset(pos.x + 45f, pos.y), strokeWidth = 2.5f)
+                    drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x, pos.y - 45f), end = Offset(pos.x, pos.y + 45f), strokeWidth = 2.5f)
+                }
+            }
         }
 
         if (targetBitmap == null) {
@@ -598,7 +670,7 @@ fun TargetCanvasOverlay(
                         onClick = onRotatePhoto,
                         modifier = Modifier.size(36.dp)
                     ) {
-                        Icon(Icons.Default.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
                     }
                     if (zoomScale > 1.0f || panOffset != Offset.Zero) {
                         IconButton(
