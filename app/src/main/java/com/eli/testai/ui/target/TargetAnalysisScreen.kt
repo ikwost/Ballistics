@@ -141,8 +141,69 @@ private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+
+    val galleryLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri: Uri? ->
+        uri?.let { sourceUri ->
+            try {
+                val file = File(context.cacheDir, "target_photo_${System.currentTimeMillis()}.jpg")
+                context.contentResolver.openInputStream(sourceUri)?.use { input ->
+                    FileOutputStream(file).use { output ->
+                        input.copyTo(output)
+                    }
+                }
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(Uri.fromFile(file).toString()))
+            } catch (e: Exception) {
+                e.printStackTrace()
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(sourceUri.toString()))
+            }
+        }
+    }
+
+    var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
+
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { success: Boolean ->
+        if (success) {
+            tempCameraUri?.let { uri ->
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(uri.toString()))
+            }
+        } else {
+            tempCameraUri?.path?.let { path ->
+                try {
+                    File(path).delete()
+                } catch (_: Exception) {
+                }
+            }
+            tempCameraUri = null
+        }
+    }
+
+    val onTakeCameraPhoto: () -> Unit = {
+        try {
+            val photoFile = File(context.cacheDir, "camera_target_${System.currentTimeMillis()}.jpg")
+            val photoUri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                photoFile
+            )
+            tempCameraUri = Uri.fromFile(photoFile)
+            cameraLauncher.launch(photoUri)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    val onPickGalleryPhoto: () -> Unit = {
+        galleryLauncher.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -150,6 +211,8 @@ private fun TargetAnalysisSuccessContent(
                 targetImageUri = successState.targetImageUri,
                 showTargetGrid = successState.showTargetGrid,
                 showGroupRow = successState.showGroupRow,
+                onTakeCameraPhoto = onTakeCameraPhoto,
+                onPickGalleryPhoto = onPickGalleryPhoto,
                 onAction = onAction
             )
         },
@@ -175,6 +238,7 @@ private fun TargetAnalysisSuccessContent(
             }
 
             BallisticParametersRow(
+                mode = successState.mode,
                 calibration = successState.calibration,
                 onAction = onAction
             )
@@ -195,7 +259,11 @@ private fun TargetAnalysisSuccessContent(
                     impacts = successState.impacts,
                     result = successState.result,
                     targetImageUri = successState.targetImageUri,
+                    imageRotationDegrees = successState.imageRotationDegrees,
                     showTargetGrid = successState.showTargetGrid,
+                    onTakeCameraPhoto = onTakeCameraPhoto,
+                    onPickGalleryPhoto = onPickGalleryPhoto,
+                    onRotatePhoto = { onAction(TargetAnalysisUiAction.RotateTargetImage) },
                     onTap = { offset ->
                         if (successState.targetImageUri == null) {
                             if (snackbarHostState.currentSnackbarData == null) {
@@ -255,65 +323,11 @@ private fun TargetAnalysisTopBar(
     targetImageUri: String?,
     showTargetGrid: Boolean,
     showGroupRow: Boolean,
+    onTakeCameraPhoto: () -> Unit,
+    onPickGalleryPhoto: () -> Unit,
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
-    val context = LocalContext.current
     var photoMenuExpanded by remember { mutableStateOf(false) }
-
-    val galleryLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia()
-    ) { uri: Uri? ->
-        uri?.let { sourceUri ->
-            try {
-                val file = File(context.cacheDir, "target_photo_${System.currentTimeMillis()}.jpg")
-                context.contentResolver.openInputStream(sourceUri)?.use { input ->
-                    FileOutputStream(file).use { output ->
-                        input.copyTo(output)
-                    }
-                }
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(Uri.fromFile(file).toString()))
-            } catch (e: Exception) {
-                e.printStackTrace()
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(sourceUri.toString()))
-            }
-        }
-    }
-
-    var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
-
-    val cameraLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.TakePicture()
-    ) { success: Boolean ->
-        tempCameraUri?.let { uri ->
-            try {
-                val file = File(uri.path ?: "")
-                if (!file.exists() || file.length() == 0L) {
-                    val bitmap = Bitmap.createBitmap(1200, 1200, Bitmap.Config.ARGB_8888)
-                    val canvas = android.graphics.Canvas(bitmap)
-                    canvas.drawColor(android.graphics.Color.DKGRAY)
-                    val paint = android.graphics.Paint().apply {
-                        color = android.graphics.Color.WHITE
-                        style = android.graphics.Paint.Style.STROKE
-                        strokeWidth = 6f
-                    }
-                    canvas.drawCircle(600f, 600f, 500f, paint)
-                    canvas.drawCircle(600f, 600f, 380f, paint)
-                    canvas.drawCircle(600f, 600f, 260f, paint)
-                    canvas.drawCircle(600f, 600f, 140f, paint)
-                    paint.style = android.graphics.Paint.Style.FILL
-                    paint.color = android.graphics.Color.RED
-                    canvas.drawCircle(600f, 600f, 40f, paint)
-
-                    FileOutputStream(file).use { out ->
-                        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
-                    }
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            onAction(TargetAnalysisUiAction.SetTargetImageUri(uri.toString()))
-        }
-    }
 
     TopAppBar(
         title = {
@@ -343,27 +357,14 @@ private fun TargetAnalysisTopBar(
                         text = { Text(stringResource(R.string.take_photo_camera)) },
                         onClick = {
                             photoMenuExpanded = false
-                            try {
-                                val photoFile = File(context.cacheDir, "camera_target_${System.currentTimeMillis()}.jpg")
-                                val photoUri = FileProvider.getUriForFile(
-                                    context,
-                                    "${context.packageName}.fileprovider",
-                                    photoFile
-                                )
-                                tempCameraUri = Uri.fromFile(photoFile)
-                                cameraLauncher.launch(photoUri)
-                            } catch (e: Exception) {
-                                e.printStackTrace()
-                            }
+                            onTakeCameraPhoto()
                         }
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.pick_photo_gallery)) },
                         onClick = {
                             photoMenuExpanded = false
-                            galleryLauncher.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                            )
+                            onPickGalleryPhoto()
                         }
                     )
                     if (targetImageUri != null) {
@@ -487,23 +488,9 @@ private fun AnalysisModeSegmentedRow(
         }
 
         SegmentedButton(
-            selected = currentMode == AnalysisMode.MARK_IMPACTS,
-            onClick = { onModeSelected(AnalysisMode.MARK_IMPACTS) },
-            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
-            colors = SegmentedButtonDefaults.colors(
-                activeContainerColor = MaterialTheme.colorScheme.error,
-                activeContentColor = MaterialTheme.colorScheme.onError,
-                inactiveContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        ) {
-            Text(stringResource(R.string.mode_mark_shots), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-        }
-
-        SegmentedButton(
             selected = currentMode == AnalysisMode.SET_AIM_POINT,
             onClick = { onModeSelected(AnalysisMode.SET_AIM_POINT) },
-            shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
             colors = SegmentedButtonDefaults.colors(
                 activeContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                 activeContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -513,6 +500,20 @@ private fun AnalysisModeSegmentedRow(
         ) {
             Text(stringResource(R.string.mode_aim_point), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
         }
+
+        SegmentedButton(
+            selected = currentMode == AnalysisMode.MARK_IMPACTS,
+            onClick = { onModeSelected(AnalysisMode.MARK_IMPACTS) },
+            shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
+            colors = SegmentedButtonDefaults.colors(
+                activeContainerColor = MaterialTheme.colorScheme.error,
+                activeContentColor = MaterialTheme.colorScheme.onError,
+                inactiveContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        ) {
+            Text(stringResource(R.string.mode_mark_shots), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+        }
     }
 }
 
@@ -521,15 +522,20 @@ private fun AnalysisModeSegmentedRow(
  */
 @Composable
 private fun BallisticParametersRow(
+    mode: AnalysisMode,
     calibration: TargetCalibration,
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
     var caliberMenuExpanded by remember { mutableStateOf(false) }
     var distanceMenuExpanded by remember { mutableStateOf(false) }
+    var zeroDistanceMenuExpanded by remember { mutableStateOf(false) }
+    var riserMenuExpanded by remember { mutableStateOf(false) }
     var turretMenuExpanded by remember { mutableStateOf(false) }
     var scaleLengthMenuExpanded by remember { mutableStateOf(false) }
 
-    val presetDistances = listOf(25f, 50f, 100f, 200f, 300f, 500f)
+    val presetDistances = listOf(10f, 25f, 50f, 100f, 200f, 300f, 500f)
+    val presetZeroDistances = listOf(25f, 50f, 100f, 200f, 300f, 500f)
+    val presetRiserHeights = listOf(1.5f, 2.0f, 2.5f, 2.9f, 3.2f)
     val presetScaleLengthsInches = listOf(0.5f, 1.0f, 2.0f, 3.0f, 4.0f)
     val presetScaleLengthsCm = listOf(1.0f, 2.0f, 2.5f, 5.0f, 10.0f)
 
@@ -541,135 +547,221 @@ private fun BallisticParametersRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        // Caliber Selector
-        Box {
-            OutlinedButton(
-                onClick = { caliberMenuExpanded = true },
-                shape = MaterialTheme.shapes.small
-            ) {
-                Text(calibration.caliber.displayName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface)
-            }
-            DropdownMenu(
-                expanded = caliberMenuExpanded,
-                onDismissRequest = { caliberMenuExpanded = false }
-            ) {
-                CaliberPreset.entries.forEach { cal ->
-                    DropdownMenuItem(
-                        text = { Text(cal.displayName) },
-                        onClick = {
-                            onAction(TargetAnalysisUiAction.SelectCaliber(cal))
-                            caliberMenuExpanded = false
+        when (mode) {
+            AnalysisMode.CALIBRATE_SCALE -> {
+                // Unit Toggle (IN / CM)
+                OutlinedButton(
+                    onClick = {
+                        val nextUnit = if (calibration.unit == MeasurementUnit.INCHES) {
+                            MeasurementUnit.CENTIMETERS
+                        } else {
+                            MeasurementUnit.INCHES
                         }
+                        onAction(TargetAnalysisUiAction.SelectUnit(nextUnit))
+                    },
+                    shape = MaterialTheme.shapes.small
+                ) {
+                    Text(
+                        text = if (calibration.unit == MeasurementUnit.INCHES) stringResource(R.string.unit_in) else stringResource(R.string.unit_cm),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.secondary,
+                        fontWeight = FontWeight.Bold
                     )
                 }
-            }
-        }
 
-        // Distance Selector
-        Box {
-            OutlinedButton(
-                onClick = { distanceMenuExpanded = true },
-                shape = MaterialTheme.shapes.small
-            ) {
-                Text(stringResource(R.string.distance_yds_format, calibration.distanceYards.toInt()), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
-            }
-            DropdownMenu(
-                expanded = distanceMenuExpanded,
-                onDismissRequest = { distanceMenuExpanded = false }
-            ) {
-                presetDistances.forEach { yards ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.distance_yards_format, yards.toInt())) },
-                        onClick = {
-                            onAction(TargetAnalysisUiAction.UpdateDistance(yards))
-                            distanceMenuExpanded = false
+                // Scale Length Selector
+                Box {
+                    OutlinedButton(
+                        onClick = { scaleLengthMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        val scaleText = if (calibration.unit == MeasurementUnit.INCHES) {
+                            stringResource(R.string.scale_inches_format, calibration.referenceLength)
+                        } else {
+                            stringResource(R.string.scale_cm_format, calibration.referenceLength)
                         }
+                        Text(scaleText, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                    DropdownMenu(
+                        expanded = scaleLengthMenuExpanded,
+                        onDismissRequest = { scaleLengthMenuExpanded = false }
+                    ) {
+                        val currentPresets = if (calibration.unit == MeasurementUnit.INCHES) {
+                            presetScaleLengthsInches
+                        } else {
+                            presetScaleLengthsCm
+                        }
+                        currentPresets.forEach { len ->
+                            DropdownMenuItem(
+                                text = {
+                                    val itemText = if (calibration.unit == MeasurementUnit.INCHES) {
+                                        stringResource(R.string.inches_format, len)
+                                    } else {
+                                        stringResource(R.string.cm_format, len)
+                                    }
+                                    Text(itemText)
+                                },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.UpdateReferenceLength(len))
+                                    scaleLengthMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+
+            AnalysisMode.MARK_IMPACTS -> {
+                // Caliber Selector
+                Box {
+                    OutlinedButton(
+                        onClick = { caliberMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Text(calibration.caliber.displayName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface)
+                    }
+                    DropdownMenu(
+                        expanded = caliberMenuExpanded,
+                        onDismissRequest = { caliberMenuExpanded = false }
+                    ) {
+                        CaliberPreset.entries.forEach { cal ->
+                            DropdownMenuItem(
+                                text = { Text(cal.displayName) },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.SelectCaliber(cal))
+                                    caliberMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+
+                // Turret Increment Selector (1/4 MOA, 0.1 MIL, etc.)
+                Box {
+                    OutlinedButton(
+                        onClick = { turretMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Text(calibration.turretIncrement.displayName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                    }
+                    DropdownMenu(
+                        expanded = turretMenuExpanded,
+                        onDismissRequest = { turretMenuExpanded = false }
+                    ) {
+                        TurretIncrement.entries.forEach { inc ->
+                            DropdownMenuItem(
+                                text = { Text(inc.displayName) },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.SelectTurretIncrement(inc))
+                                    turretMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+
+            AnalysisMode.SET_AIM_POINT -> {
+                // 1. Distance Unit Toggle (YDS / M)
+                OutlinedButton(
+                    onClick = {
+                        val nextUnit = if (calibration.distanceUnit == com.eli.testai.domain.model.DistanceUnit.YARDS) {
+                            com.eli.testai.domain.model.DistanceUnit.METERS
+                        } else {
+                            com.eli.testai.domain.model.DistanceUnit.YARDS
+                        }
+                        onAction(TargetAnalysisUiAction.SelectDistanceUnit(nextUnit))
+                    },
+                    shape = MaterialTheme.shapes.small
+                ) {
+                    Text(
+                        text = calibration.distanceUnit.symbol,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.tertiary,
+                        fontWeight = FontWeight.Bold
                     )
                 }
-            }
-        }
 
-        // Turret Increment Selector (1/4 MOA, 0.1 MIL, etc.)
-        Box {
-            OutlinedButton(
-                onClick = { turretMenuExpanded = true },
-                shape = MaterialTheme.shapes.small
-            ) {
-                Text(calibration.turretIncrement.displayName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
-            }
-            DropdownMenu(
-                expanded = turretMenuExpanded,
-                onDismissRequest = { turretMenuExpanded = false }
-            ) {
-                TurretIncrement.entries.forEach { inc ->
-                    DropdownMenuItem(
-                        text = { Text(inc.displayName) },
-                        onClick = {
-                            onAction(TargetAnalysisUiAction.SelectTurretIncrement(inc))
-                            turretMenuExpanded = false
+                // 2. Target Distance Selector (Target: 25 M)
+                Box {
+                    OutlinedButton(
+                        onClick = { distanceMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        val distLabel = "Target: ${calibration.distanceValue.toInt()} ${calibration.distanceUnit.symbol}"
+                        Text(distLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold)
+                    }
+                    DropdownMenu(
+                        expanded = distanceMenuExpanded,
+                        onDismissRequest = { distanceMenuExpanded = false }
+                    ) {
+                        presetDistances.forEach { dist ->
+                            DropdownMenuItem(
+                                text = { Text("Target @ ${dist.toInt()} ${calibration.distanceUnit.symbol}") },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.UpdateDistance(dist))
+                                    distanceMenuExpanded = false
+                                }
+                            )
                         }
-                    )
+                    }
                 }
-            }
-        }
 
-        // Unit Toggle (IN / CM)
-        OutlinedButton(
-            onClick = {
-                val nextUnit = if (calibration.unit == MeasurementUnit.INCHES) {
-                    MeasurementUnit.CENTIMETERS
-                } else {
-                    MeasurementUnit.INCHES
+                // 3. Desired Zero Distance Selector (Zero: 100 M)
+                Box {
+                    OutlinedButton(
+                        onClick = { zeroDistanceMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        val zeroLabel = "Zero: ${calibration.zeroDistanceValue.toInt()} ${calibration.distanceUnit.symbol}"
+                        Text(zeroLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    }
+                    DropdownMenu(
+                        expanded = zeroDistanceMenuExpanded,
+                        onDismissRequest = { zeroDistanceMenuExpanded = false }
+                    ) {
+                        presetZeroDistances.forEach { zeroDist ->
+                            DropdownMenuItem(
+                                text = { Text("Zero @ ${zeroDist.toInt()} ${calibration.distanceUnit.symbol}") },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.UpdateZeroDistance(zeroDist))
+                                    zeroDistanceMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
                 }
-                onAction(TargetAnalysisUiAction.SelectUnit(nextUnit))
-            },
-            shape = MaterialTheme.shapes.small
-        ) {
-            Text(
-                text = if (calibration.unit == MeasurementUnit.INCHES) stringResource(R.string.unit_in) else stringResource(R.string.unit_cm),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.secondary,
-                fontWeight = FontWeight.Bold
-            )
-        }
 
-        // Scale Length Selector
-        Box {
-            OutlinedButton(
-                onClick = { scaleLengthMenuExpanded = true },
-                shape = MaterialTheme.shapes.small
-            ) {
-                val scaleText = if (calibration.unit == MeasurementUnit.INCHES) {
-                    stringResource(R.string.scale_inches_format, calibration.referenceLength)
-                } else {
-                    stringResource(R.string.scale_cm_format, calibration.referenceLength)
-                }
-                Text(scaleText, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-            }
-            DropdownMenu(
-                expanded = scaleLengthMenuExpanded,
-                onDismissRequest = { scaleLengthMenuExpanded = false }
-            ) {
-                val currentPresets = if (calibration.unit == MeasurementUnit.INCHES) {
-                    presetScaleLengthsInches
-                } else {
-                    presetScaleLengthsCm
-                }
-                currentPresets.forEach { len ->
-                    DropdownMenuItem(
-                        text = {
-                            val itemText = if (calibration.unit == MeasurementUnit.INCHES) {
-                                stringResource(R.string.inches_format, len)
-                            } else {
-                                stringResource(R.string.cm_format, len)
+                // 4. Optic Riser / Sight Height Selector (Riser: 2.5")
+                Box {
+                    OutlinedButton(
+                        onClick = { riserMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        val riserLabel = "Riser: ${calibration.sightHeightInches}\""
+                        Text(riserLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                    }
+                    DropdownMenu(
+                        expanded = riserMenuExpanded,
+                        onDismissRequest = { riserMenuExpanded = false }
+                    ) {
+                        presetRiserHeights.forEach { height ->
+                            val desc = when (height) {
+                                1.5f -> "1.5\" (Low Mount)"
+                                2.5f -> "2.5\" (Standard AR)"
+                                2.9f -> "2.9\" (Tall Riser)"
+                                3.2f -> "3.2\" (High NVG)"
+                                else -> "$height\""
                             }
-                            Text(itemText)
-                        },
-                        onClick = {
-                            onAction(TargetAnalysisUiAction.UpdateReferenceLength(len))
-                            scaleLengthMenuExpanded = false
+                            DropdownMenuItem(
+                                text = { Text(desc) },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.UpdateSightHeight(height))
+                                    riserMenuExpanded = false
+                                }
+                            )
                         }
-                    )
+                    }
                 }
             }
         }

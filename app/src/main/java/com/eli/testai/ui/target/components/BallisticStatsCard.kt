@@ -24,6 +24,7 @@ import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
+import java.util.Locale
 
 @Composable
 fun BallisticStatsCard(
@@ -49,7 +50,7 @@ fun BallisticStatsCard(
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val groupTitle = activeGroup?.let { "BALLISTICS PRO [Group ${it.name}]" } ?: "BALLISTICS PRO"
+                val groupTitle = activeGroup?.let { "BALLISTIC PRO [Group ${it.name}]" } ?: "BALLISTIC PRO"
                 Text(
                     text = groupTitle,
                     style = MaterialTheme.typography.titleMedium,
@@ -58,7 +59,7 @@ fun BallisticStatsCard(
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
-                    text = stringResource(R.string.header_caliber_distance_format, calibration.caliber.displayName, calibration.distanceYards.toInt()),
+                    text = "${calibration.caliber.displayName} @ ${calibration.distanceValue.toInt()} ${calibration.distanceUnit.symbol}",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -152,6 +153,27 @@ fun BallisticStatsCard(
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
+
+                if (result.expectedTrajectoryOffsetInches != 0f) {
+                    val trajText = if (calibration.unit == MeasurementUnit.INCHES) {
+                        String.format(Locale.US, "Expected Trajectory @ %d%s (%d%s Zero): %.2f in", 
+                            calibration.distanceValue.toInt(), calibration.distanceUnit.symbol,
+                            calibration.zeroDistanceValue.toInt(), calibration.distanceUnit.symbol,
+                            result.expectedTrajectoryOffsetInches)
+                    } else {
+                        String.format(Locale.US, "Expected Trajectory @ %d%s (%d%s Zero): %.1f cm", 
+                            calibration.distanceValue.toInt(), calibration.distanceUnit.symbol,
+                            calibration.zeroDistanceValue.toInt(), calibration.distanceUnit.symbol,
+                            result.expectedTrajectoryOffsetCm)
+                    }
+                    Text(
+                        text = trajText,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(bottom = 4.dp)
+                    )
+                }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

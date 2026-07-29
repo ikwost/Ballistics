@@ -71,10 +71,19 @@ class CalculateShotGroupUseCase {
         val mpiXPixels = sumX / impacts.size
         val mpiYPixels = sumY / impacts.size
 
-        // 5. Aim Point / Center Offset
+        // 5. Aim Point / Center Offset & Trajectory Drop/Rise Analysis
         val centerPoint = aimPoint ?: calibration.aimPoint ?: Offset(mpiXPixels, mpiYPixels)
         val windageOffsetInches = (mpiXPixels - centerPoint.x) / pixelsPerInch
         val elevationOffsetInches = (centerPoint.y - mpiYPixels) / pixelsPerInch // Y goes down in canvas
+
+        // Bullet Trajectory Offset (e.g., 25m target vs 100m zero with scope riser height)
+        val dt = calibration.distanceYards
+        val dz = calibration.zeroDistanceYards.coerceAtLeast(1.0f)
+        val expectedTrajectoryOffsetInches = if (dt < dz) {
+            -calibration.sightHeightInches * (1.0f - (dt / dz))
+        } else {
+            0.0f
+        }
 
         val windageMOA = windageOffsetInches / inchesPerMOAAtDistance
         val elevationMOA = elevationOffsetInches / inchesPerMOAAtDistance
@@ -96,7 +105,8 @@ class CalculateShotGroupUseCase {
             turretIncrement = calibration.turretIncrement,
             shotCount = impacts.size,
             furthestShotIndexA = indexA,
-            furthestShotIndexB = indexB
+            furthestShotIndexB = indexB,
+            expectedTrajectoryOffsetInches = expectedTrajectoryOffsetInches
         )
     }
 }

@@ -132,4 +132,13 @@ class TargetAnalysisViewModelTest {
         viewModel.onAction(TargetAnalysisUiAction.ToggleGroupRow)
         assertTrue(getSuccessState().showGroupRow)
     }
+
+    @Test
+    fun `UpdateZeroDistance and UpdateSightHeight update calibration`() {
+        viewModel.onAction(TargetAnalysisUiAction.UpdateZeroDistance(100f))
+        assertEquals(100f, getSuccessState().calibration.zeroDistanceValue, 0.01f)
+
+        viewModel.onAction(TargetAnalysisUiAction.UpdateSightHeight(2.9f))
+        assertEquals(2.9f, getSuccessState().calibration.sightHeightInches, 0.01f)
+    }
 }

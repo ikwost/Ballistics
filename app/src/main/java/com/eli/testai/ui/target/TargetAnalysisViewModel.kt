@@ -48,6 +48,7 @@ private data class UiToggles(
 private data class UiControlsState(
     val mode: AnalysisMode,
     val targetImageUri: String?,
+    val imageRotationDegrees: Float,
     val activeGroupIndex: Int,
     val showStatsCard: Boolean,
     val showTargetGrid: Boolean,
@@ -64,6 +65,7 @@ class TargetAnalysisViewModel(
     // 1. Reactive state flows backed by SavedStateHandle (Survives process death)
     private val modeFlow = savedStateHandle.getStateFlow("mode", AnalysisMode.CALIBRATE_SCALE)
     private val targetImageUriFlow = savedStateHandle.getStateFlow<String?>("target_image_uri", null)
+    private val imageRotationDegreesFlow = savedStateHandle.getStateFlow("image_rotation", 0f)
     private val activeGroupIndexFlow = savedStateHandle.getStateFlow("active_group_idx", 0)
     private val showStatsCardFlow = savedStateHandle.getStateFlow("show_stats_card", true)
     private val showTargetGridFlow = savedStateHandle.getStateFlow("show_target_grid", false)
@@ -78,7 +80,7 @@ class TargetAnalysisViewModel(
             referenceP2 = null,
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
-            distanceYards = 100.0f,
+            distanceValue = 100.0f,
             caliber = CaliberPreset.CAL_223_REM,
             turretIncrement = TurretIncrement.MOA_QUARTER,
             metadata = TargetMetadata()
@@ -124,16 +126,18 @@ class TargetAnalysisViewModel(
         UiToggles(showStats, showGrid, showMeta, zoom, showGroupRow)
     }
 
-    // Tier 2 Stream: Full UI Controls (4-flow combine, 100% type-safe)
+    // Tier 2 Stream: Full UI Controls (5-flow combine, 100% type-safe)
     private val uiControlsStream = combine(
         modeFlow,
         targetImageUriFlow,
+        imageRotationDegreesFlow,
         activeGroupIndexFlow,
         uiTogglesStream
-    ) { mode, uri, index, toggles ->
+    ) { mode, uri, rotation, index, toggles ->
         UiControlsState(
             mode = mode,
             targetImageUri = uri,
+            imageRotationDegrees = rotation,
             activeGroupIndex = index,
             showStatsCard = toggles.showStatsCard,
             showTargetGrid = toggles.showTargetGrid,
@@ -156,6 +160,7 @@ class TargetAnalysisViewModel(
         TargetAnalysisUiState.Success(
             mode = controls.mode,
             targetImageUri = controls.targetImageUri,
+            imageRotationDegrees = controls.imageRotationDegrees,
             calibration = domainState.calibration,
             groups = domainState.groups,
             activeGroupIndex = validGroupIndex,
@@ -177,9 +182,15 @@ class TargetAnalysisViewModel(
         when (action) {
             is TargetAnalysisUiAction.SetTargetImageUri -> {
                 savedStateHandle["target_image_uri"] = action.uriString
+                savedStateHandle["image_rotation"] = 0f
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
                 savedStateHandle["target_image_uri"] = null
+                savedStateHandle["image_rotation"] = 0f
+            }
+            is TargetAnalysisUiAction.RotateTargetImage -> {
+                val current = imageRotationDegreesFlow.value
+                savedStateHandle["image_rotation"] = (current + 90f) % 360f
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
                 calibrationFlow.update { current ->
@@ -208,22 +219,37 @@ class TargetAnalysisViewModel(
                 calibrationFlow.update { current ->
                     if (current.unit == action.unit) return@update current
 
-                    // Exact lossless unit conversion
-                    val convertedLength = if (action.unit == MeasurementUnit.CENTIMETERS) {
-                        current.referenceLength * 2.54f
+                    // Smart metric/imperial snapping for clean UI values
+                    val newLength = if (action.unit == MeasurementUnit.CENTIMETERS) {
+                        if (current.referenceLength == 1.0f) 2.5f
+                        else ((current.referenceLength * 2.54f * 10f).roundToInt() / 10f)
                     } else {
-                        current.referenceLength / 2.54f
+                        if (current.referenceLength == 2.5f || current.referenceLength == 2.54f) 1.0f
+                        else ((current.referenceLength / 2.54f * 10f).roundToInt() / 10f)
                     }
-                    val roundedLength = (convertedLength * 100f).roundToInt() / 100f
-                    current.copy(unit = action.unit, referenceLength = roundedLength.coerceAtLeast(0.1f))
+                    current.copy(unit = action.unit, referenceLength = newLength.coerceAtLeast(0.1f))
                 }
             }
             is TargetAnalysisUiAction.SelectTurretIncrement -> {
                 calibrationFlow.update { it.copy(turretIncrement = action.increment) }
             }
             is TargetAnalysisUiAction.UpdateDistance -> {
-                val validYards = action.yards.coerceAtLeast(1.0f)
-                calibrationFlow.update { it.copy(distanceYards = validYards) }
+                val validValue = action.yards.coerceAtLeast(1.0f)
+                calibrationFlow.update { it.copy(distanceValue = validValue) }
+            }
+            is TargetAnalysisUiAction.UpdateZeroDistance -> {
+                val validValue = action.yards.coerceAtLeast(1.0f)
+                calibrationFlow.update { it.copy(zeroDistanceValue = validValue) }
+            }
+            is TargetAnalysisUiAction.UpdateSightHeight -> {
+                val validHeight = action.heightInches.coerceAtLeast(0.5f)
+                calibrationFlow.update { it.copy(sightHeightInches = validHeight) }
+            }
+            is TargetAnalysisUiAction.SelectDistanceUnit -> {
+                calibrationFlow.update { current ->
+                    if (current.distanceUnit == action.unit) current
+                    else current.copy(distanceUnit = action.unit)
+                }
             }
             is TargetAnalysisUiAction.SelectCaliber -> {
                 calibrationFlow.update { it.copy(caliber = action.caliber) }

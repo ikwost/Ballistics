@@ -16,8 +16,8 @@ import java.util.UUID
  */
 enum class AnalysisMode {
     CALIBRATE_SCALE,
-    MARK_IMPACTS,
-    SET_AIM_POINT
+    SET_AIM_POINT,
+    MARK_IMPACTS
 }
 
 /**
@@ -40,12 +40,13 @@ sealed interface TargetAnalysisUiState {
     data class Success(
         val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
         val targetImageUri: String? = null,
+        val imageRotationDegrees: Float = 0f,
         val calibration: TargetCalibration = TargetCalibration(
             referenceP1 = null,
             referenceP2 = null,
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
-            distanceYards = 100.0f,
+            distanceValue = 100.0f,
             caliber = CaliberPreset.CAL_223_REM,
             turretIncrement = TurretIncrement.MOA_QUARTER,
             metadata = TargetMetadata()
@@ -85,12 +86,16 @@ sealed interface TargetAnalysisUiState {
 sealed interface TargetAnalysisUiAction {
     data class SetTargetImageUri(val uriString: String?) : TargetAnalysisUiAction
     data object ClearTargetImage : TargetAnalysisUiAction
+    data object RotateTargetImage : TargetAnalysisUiAction
     data class SetReferenceP1(val offset: Offset) : TargetAnalysisUiAction
     data class SetReferenceP2(val offset: Offset) : TargetAnalysisUiAction
     data class UpdateReferenceLength(val length: Float) : TargetAnalysisUiAction
     data class SelectUnit(val unit: MeasurementUnit) : TargetAnalysisUiAction
     data class SelectTurretIncrement(val increment: TurretIncrement) : TargetAnalysisUiAction
     data class UpdateDistance(val yards: Float) : TargetAnalysisUiAction
+    data class UpdateZeroDistance(val yards: Float) : TargetAnalysisUiAction
+    data class UpdateSightHeight(val heightInches: Float) : TargetAnalysisUiAction
+    data class SelectDistanceUnit(val unit: com.eli.testai.domain.model.DistanceUnit) : TargetAnalysisUiAction
     data class SelectCaliber(val caliber: CaliberPreset) : TargetAnalysisUiAction
     data class SetAimPoint(val offset: Offset?) : TargetAnalysisUiAction
     data class AddImpact(val offset: Offset) : TargetAnalysisUiAction

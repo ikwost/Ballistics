@@ -1,6 +1,8 @@
 package com.eli.testai.ui.target.components
 
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -18,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,6 +50,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -70,10 +79,14 @@ fun TargetCanvasOverlay(
     impacts: List<BulletImpact>,
     result: ShotGroupResult?,
     targetImageUri: String? = null,
+    imageRotationDegrees: Float = 0f,
     showTargetGrid: Boolean = true,
     onTap: (Offset) -> Unit,
     onDragP1: ((Offset) -> Unit)? = null,
     onDragP2: ((Offset) -> Unit)? = null,
+    onTakeCameraPhoto: () -> Unit = {},
+    onPickGalleryPhoto: () -> Unit = {},
+    onRotatePhoto: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
@@ -86,7 +99,7 @@ fun TargetCanvasOverlay(
     var localP1Offset by remember(calibration.referenceP1) { mutableStateOf(calibration.referenceP1) }
     var localP2Offset by remember(calibration.referenceP2) { mutableStateOf(calibration.referenceP2) }
 
-    val targetBitmap: ImageBitmap? = remember(targetImageUri) {
+    val targetBitmap: ImageBitmap? = remember(targetImageUri, imageRotationDegrees) {
         if (targetImageUri == null) null
         else {
             try {
@@ -117,17 +130,52 @@ fun TargetCanvasOverlay(
                     inSampleSize = sampleSize
                 }
 
-                val loadedBitmap = if (uri.scheme == "file") {
+                val rawBitmap = if (uri.scheme == "file") {
                     BitmapFactory.decodeFile(uri.path, decodeOptions)
                 } else {
                     context.contentResolver.openInputStream(uri)?.use {
                         BitmapFactory.decodeStream(it, null, decodeOptions)
                     }
                 }
-                loadedBitmap?.asImageBitmap() ?: createDefaultTargetBitmap()
+
+                if (rawBitmap == null) null
+                else {
+                    val exifOrientation = try {
+                        val exif = if (uri.scheme == "file") {
+                            ExifInterface(uri.path ?: "")
+                        } else {
+                            context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+                                ExifInterface(pfd.fileDescriptor)
+                            }
+                        }
+                        exif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+                            ?: ExifInterface.ORIENTATION_NORMAL
+                    } catch (e: Exception) {
+                        ExifInterface.ORIENTATION_NORMAL
+                    }
+
+                    val autoRotation = when (exifOrientation) {
+                        ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                        ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                        ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+                        else -> 0f
+                    }
+
+                    val totalRotation = (autoRotation + imageRotationDegrees) % 360f
+
+                    val finalBitmap = if (totalRotation != 0f) {
+                        val matrix = Matrix().apply { postRotate(totalRotation) }
+                        android.graphics.Bitmap.createBitmap(
+                            rawBitmap, 0, 0, rawBitmap.width, rawBitmap.height, matrix, true
+                        )
+                    } else {
+                        rawBitmap
+                    }
+                    finalBitmap.asImageBitmap()
+                }
             } catch (e: Exception) {
                 e.printStackTrace()
-                createDefaultTargetBitmap()
+                null
             }
         }
     }
@@ -137,36 +185,6 @@ fun TargetCanvasOverlay(
             .fillMaxSize()
             .clipToBounds() // Strictly clip image & overlays within container bounds when zoomed
     ) {
-        if (targetBitmap == null) {
-            // M3 Empty State Prompt when no target photo is selected
-            Column(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Icon(
-                    imageVector = Icons.Default.PhotoCamera,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(64.dp)
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                Text(
-                    text = "No Target Photo Selected",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Tap the Camera icon above to pick a photo from gallery or take a picture",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
@@ -334,8 +352,15 @@ fun TargetCanvasOverlay(
                     drawLine(color = Color(0xFF00E676), start = Offset(p1.x - 28f, p1.y), end = Offset(p1.x + 28f, p1.y), strokeWidth = 2.5f)
                     drawLine(color = Color(0xFF00E676), start = Offset(p1.x, p1.y - 28f), end = Offset(p1.x, p1.y + 28f), strokeWidth = 2.5f)
 
-                    val p1Text = textMeasurer.measure("Dot 1 (P1)", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
-                    drawText(p1Text, topLeft = Offset(p1.x + 22f, p1.y - 14f))
+                    val p1Text = textMeasurer.measure("Dot 1", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
+                    val badgePos1 = Offset(p1.x + 55f, p1.y - 35f)
+                    val bw1 = p1Text.size.width + 20f
+                    val bh1 = p1Text.size.height + 10f
+                    val rect1 = androidx.compose.ui.geometry.Rect(badgePos1.x - bw1 / 2f, badgePos1.y - bh1 / 2f, badgePos1.x + bw1 / 2f, badgePos1.y + bh1 / 2f)
+
+                    drawRoundRect(color = Color(0xEE000000), topLeft = rect1.topLeft, size = rect1.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
+                    drawRoundRect(color = Color(0xFF00E676), topLeft = rect1.topLeft, size = rect1.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
+                    drawText(p1Text, topLeft = Offset(rect1.left + 10f, rect1.top + 5f))
                 }
 
                 if (p2 != null) {
@@ -344,8 +369,15 @@ fun TargetCanvasOverlay(
                     drawLine(color = Color(0xFF00E676), start = Offset(p2.x - 28f, p2.y), end = Offset(p2.x + 28f, p2.y), strokeWidth = 2.5f)
                     drawLine(color = Color(0xFF00E676), start = Offset(p2.x, p2.y - 28f), end = Offset(p2.x, p2.y + 28f), strokeWidth = 2.5f)
 
-                    val p2Text = textMeasurer.measure("Dot 2 (P2)", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
-                    drawText(p2Text, topLeft = Offset(p2.x + 22f, p2.y - 14f))
+                    val p2Text = textMeasurer.measure("Dot 2", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
+                    val badgePos2 = Offset(p2.x + 55f, p2.y - 35f)
+                    val bw2 = p2Text.size.width + 20f
+                    val bh2 = p2Text.size.height + 10f
+                    val rect2 = androidx.compose.ui.geometry.Rect(badgePos2.x - bw2 / 2f, badgePos2.y - bh2 / 2f, badgePos2.x + bw2 / 2f, badgePos2.y + bh2 / 2f)
+
+                    drawRoundRect(color = Color(0xEE000000), topLeft = rect2.topLeft, size = rect2.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
+                    drawRoundRect(color = Color(0xFF00E676), topLeft = rect2.topLeft, size = rect2.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
+                    drawText(p2Text, topLeft = Offset(rect2.left + 10f, rect2.top + 5f))
                 }
 
                 if (p1 != null && p2 != null) {
@@ -357,16 +389,28 @@ fun TargetCanvasOverlay(
                         cap = StrokeCap.Round
                     )
 
-                    val scaleMid = Offset((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f - 24f)
+                    val scaleMid = Offset((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f - 48f)
                     val scaleUnitSymbol = if (calibration.unit == MeasurementUnit.INCHES) "in" else "cm"
-                    val scaleText = String.format(Locale.US, "Scale: %.2f %s", calibration.referenceLength, scaleUnitSymbol)
+                    val formattedLength = if (calibration.referenceLength % 1f == 0f) {
+                        String.format(Locale.US, "%.0f", calibration.referenceLength)
+                    } else {
+                        String.format(Locale.US, "%.1f", calibration.referenceLength)
+                    }
+                    val scaleText = "$formattedLength $scaleUnitSymbol"
                     val textLayout = textMeasurer.measure(
                         text = scaleText,
                         style = TextStyle(color = Color(0xFF00E676), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     )
+
+                    val bwMid = textLayout.size.width + 24f
+                    val bhMid = textLayout.size.height + 12f
+                    val rectMid = androidx.compose.ui.geometry.Rect(scaleMid.x - bwMid / 2f, scaleMid.y - bhMid / 2f, scaleMid.x + bwMid / 2f, scaleMid.y + bhMid / 2f)
+
+                    drawRoundRect(color = Color(0xEE000000), topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f))
+                    drawRoundRect(color = Color(0xFF00E676), topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f), style = Stroke(width = 2.0f))
                     drawText(
                         textLayoutResult = textLayout,
-                        topLeft = Offset(scaleMid.x - textLayout.size.width / 2f, scaleMid.y)
+                        topLeft = Offset(rectMid.left + 12f, rectMid.top + 6f)
                     )
                 }
             }
@@ -466,6 +510,64 @@ fun TargetCanvasOverlay(
             }
         }
 
+        if (targetBitmap == null) {
+            // M3 Empty State Prompt with Action Buttons when no target photo is selected
+            Column(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Icon(
+                    imageVector = Icons.Default.PhotoCamera,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(64.dp)
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "No Target Photo Selected",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = "Add a target photo to calibrate scale & measure shot groups:",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(20.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Button(
+                        onClick = onTakeCameraPhoto
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PhotoCamera,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("Take Picture")
+                    }
+                    OutlinedButton(
+                        onClick = onPickGalleryPhoto
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PhotoLibrary,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("Choose from Gallery")
+                    }
+                }
+            }
+        }
+
         // Floating M3 Zoom Controls (+ / - / Reset)
         if (targetBitmap != null) {
             Surface(
@@ -476,37 +578,43 @@ fun TargetCanvasOverlay(
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 shadowElevation = 6.dp
             ) {
-            Column(
-                modifier = Modifier.padding(4.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                IconButton(
-                    onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
-                    modifier = Modifier.size(36.dp)
+                Column(
+                    modifier = Modifier.padding(4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(
-                    onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                if (zoomScale > 1.0f || panOffset != Offset.Zero) {
                     IconButton(
-                        onClick = {
-                            zoomScale = 1.0f
-                            panOffset = Offset.Zero
-                        },
+                        onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
                         modifier = Modifier.size(36.dp)
                     ) {
-                        Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(
+                        onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(
+                        onClick = onRotatePhoto,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.Default.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
+                    }
+                    if (zoomScale > 1.0f || panOffset != Offset.Zero) {
+                        IconButton(
+                            onClick = {
+                                zoomScale = 1.0f
+                                panOffset = Offset.Zero
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                        }
                     }
                 }
             }
         }
     }
-}
 }
 
 private fun createDefaultTargetBitmap(): ImageBitmap {

@@ -22,7 +22,7 @@ class CalculateShotGroupUseCaseTest {
             referenceP2 = Offset(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
-            distanceYards = 100.0f
+            distanceValue = 100.0f
         )
         val singleImpact = listOf(BulletImpact("1", Offset(10f, 10f)))
 
@@ -38,7 +38,7 @@ class CalculateShotGroupUseCaseTest {
             referenceP2 = Offset(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
-            distanceYards = 100.0f,
+            distanceValue = 100.0f,
             caliber = CaliberPreset.CAL_223_REM
         )
 
@@ -67,7 +67,7 @@ class CalculateShotGroupUseCaseTest {
             referenceP2 = Offset(100f, 0f), // 100 px = 1 inch
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
-            distanceYards = 100.0f
+            distanceValue = 100.0f
         )
 
         // Three impacts forming a triangle
@@ -93,7 +93,7 @@ class CalculateShotGroupUseCaseTest {
             referenceP2 = Offset(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
-            distanceYards = 100.0f,
+            distanceValue = 100.0f,
             turretIncrement = TurretIncrement.MOA_QUARTER,
             aimPoint = Offset(0f, 0f)
         )

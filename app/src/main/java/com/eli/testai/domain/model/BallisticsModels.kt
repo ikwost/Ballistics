@@ -66,6 +66,11 @@ data class ShotGroup(
     val result: ShotGroupResult? = null
 )
 
+enum class DistanceUnit(val displayName: String, val symbol: String) {
+    YARDS("Yards", "YDS"),
+    METERS("Meters", "M")
+}
+
 /**
  * Target scale calibration metadata
  */
@@ -74,12 +79,21 @@ data class TargetCalibration(
     val referenceP2: Offset?,
     val referenceLength: Float = 1.0f,
     val unit: MeasurementUnit = MeasurementUnit.INCHES,
-    val distanceYards: Float = 100.0f,
+    val distanceUnit: DistanceUnit = DistanceUnit.YARDS,
+    val distanceValue: Float = 100.0f,
+    val zeroDistanceValue: Float = 100.0f,
+    val sightHeightInches: Float = 2.5f,
     val caliber: CaliberPreset = CaliberPreset.default(),
     val turretIncrement: TurretIncrement = TurretIncrement.MOA_QUARTER,
     val aimPoint: Offset? = null,
     val metadata: TargetMetadata = TargetMetadata()
 ) {
+    val distanceYards: Float
+        get() = if (distanceUnit == DistanceUnit.YARDS) distanceValue else distanceValue * 1.09361f
+
+    val zeroDistanceYards: Float
+        get() = if (distanceUnit == DistanceUnit.YARDS) zeroDistanceValue else zeroDistanceValue * 1.09361f
+
     val referenceLengthInches: Float
         get() = if (unit == MeasurementUnit.INCHES) referenceLength else referenceLength / 2.54f
 }
@@ -100,8 +114,12 @@ data class ShotGroupResult(
     val turretIncrement: TurretIncrement,
     val shotCount: Int,
     val furthestShotIndexA: Int,
-    val furthestShotIndexB: Int
+    val furthestShotIndexB: Int,
+    val expectedTrajectoryOffsetInches: Float = 0f
 ) {
     val extremeSpreadCm: Float
         get() = extremeSpreadInches * 2.54f
+
+    val expectedTrajectoryOffsetCm: Float
+        get() = expectedTrajectoryOffsetInches * 2.54f
 }
