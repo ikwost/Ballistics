@@ -90,6 +90,8 @@ sealed interface TargetAnalysisUiAction {
     data class SetReferenceP1(val offset: Offset) : TargetAnalysisUiAction
     data class SetReferenceP2(val offset: Offset) : TargetAnalysisUiAction
     data class UpdateReferenceLength(val length: Float) : TargetAnalysisUiAction
+    data class SelectGunType(val gunType: com.eli.testai.domain.model.GunTypePreset) : TargetAnalysisUiAction
+    data class UpdateRiserHeight(val heightInches: Float) : TargetAnalysisUiAction
     data class SelectUnit(val unit: MeasurementUnit) : TargetAnalysisUiAction
     data class SelectTurretIncrement(val increment: TurretIncrement) : TargetAnalysisUiAction
     data class UpdateDistance(val yards: Float) : TargetAnalysisUiAction

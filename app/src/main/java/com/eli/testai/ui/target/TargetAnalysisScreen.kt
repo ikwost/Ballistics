@@ -527,6 +527,7 @@ private fun BallisticParametersRow(
     calibration: TargetCalibration,
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
+    var gunTypeMenuExpanded by remember { mutableStateOf(false) }
     var caliberMenuExpanded by remember { mutableStateOf(false) }
     var distanceMenuExpanded by remember { mutableStateOf(false) }
     var zeroDistanceMenuExpanded by remember { mutableStateOf(false) }
@@ -550,6 +551,35 @@ private fun BallisticParametersRow(
     ) {
         when (mode) {
             AnalysisMode.CALIBRATE_SCALE -> {
+                // Gun Type Selector (AR-15, Bolt Action, AK-47, etc.)
+                Box {
+                    OutlinedButton(
+                        onClick = { gunTypeMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Text(
+                            text = calibration.gunType.displayName,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = gunTypeMenuExpanded,
+                        onDismissRequest = { gunTypeMenuExpanded = false }
+                    ) {
+                        com.eli.testai.domain.model.GunTypePreset.entries.forEach { preset ->
+                            DropdownMenuItem(
+                                text = { Text(preset.displayName) },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.SelectGunType(preset))
+                                    gunTypeMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+
                 // Unit Toggle (IN / CM)
                 OutlinedButton(
                     onClick = {
@@ -613,6 +643,43 @@ private fun BallisticParametersRow(
             }
 
             AnalysisMode.MARK_IMPACTS -> {
+                // Riser Selector (Riser: Absent vs +0.5" etc.)
+                Box {
+                    OutlinedButton(
+                        onClick = { riserMenuExpanded = true },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        val riserText = if (calibration.isRiserAbsent) "Riser: Absent" else "Riser: +${calibration.riserHeightInches}\""
+                        Text(
+                            text = riserText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.secondary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = riserMenuExpanded,
+                        onDismissRequest = { riserMenuExpanded = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Riser: Absent (0.0\")") },
+                            onClick = {
+                                onAction(TargetAnalysisUiAction.UpdateRiserHeight(0.0f))
+                                riserMenuExpanded = false
+                            }
+                        )
+                        listOf(0.5f, 0.8f, 1.0f, 1.2f, 1.5f).forEach { h ->
+                            DropdownMenuItem(
+                                text = { Text("Riser: +${h}\"") },
+                                onClick = {
+                                    onAction(TargetAnalysisUiAction.UpdateRiserHeight(h))
+                                    riserMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+
                 // Caliber Selector
                 Box {
                     OutlinedButton(
@@ -727,38 +794,6 @@ private fun BallisticParametersRow(
                                 onClick = {
                                     onAction(TargetAnalysisUiAction.UpdateZeroDistance(zeroDist))
                                     zeroDistanceMenuExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-
-                // 4. Optic Riser / Sight Height Selector (Riser: 2.5")
-                Box {
-                    OutlinedButton(
-                        onClick = { riserMenuExpanded = true },
-                        shape = MaterialTheme.shapes.small
-                    ) {
-                        val riserLabel = "Riser: ${calibration.sightHeightInches}\""
-                        Text(riserLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
-                    }
-                    DropdownMenu(
-                        expanded = riserMenuExpanded,
-                        onDismissRequest = { riserMenuExpanded = false }
-                    ) {
-                        presetRiserHeights.forEach { height ->
-                            val desc = when (height) {
-                                1.5f -> "1.5\" (Low Mount)"
-                                2.5f -> "2.5\" (Standard AR)"
-                                2.9f -> "2.9\" (Tall Riser)"
-                                3.2f -> "3.2\" (High NVG)"
-                                else -> "$height\""
-                            }
-                            DropdownMenuItem(
-                                text = { Text(desc) },
-                                onClick = {
-                                    onAction(TargetAnalysisUiAction.UpdateSightHeight(height))
-                                    riserMenuExpanded = false
                                 }
                             )
                         }

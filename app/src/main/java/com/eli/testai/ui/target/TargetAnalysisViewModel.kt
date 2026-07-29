@@ -235,9 +235,23 @@ class TargetAnalysisViewModel(
                 val validValue = action.yards.coerceAtLeast(1.0f)
                 calibrationFlow.update { it.copy(zeroDistanceValue = validValue) }
             }
+            is TargetAnalysisUiAction.SelectGunType -> {
+                calibrationFlow.update { current ->
+                    current.copy(
+                        gunType = action.gunType,
+                        caliber = action.gunType.defaultCaliber,
+                        turretIncrement = action.gunType.defaultTurret,
+                        riserHeightInches = 0.0f
+                    )
+                }
+            }
+            is TargetAnalysisUiAction.UpdateRiserHeight -> {
+                val validHeight = action.heightInches.coerceAtLeast(0.0f)
+                calibrationFlow.update { it.copy(riserHeightInches = validHeight) }
+            }
             is TargetAnalysisUiAction.UpdateSightHeight -> {
                 val validHeight = action.heightInches.coerceAtLeast(0.5f)
-                calibrationFlow.update { it.copy(sightHeightInches = validHeight) }
+                calibrationFlow.update { it.copy(riserHeightInches = (validHeight - it.gunType.baseSightHeightInches).coerceAtLeast(0.0f)) }
             }
             is TargetAnalysisUiAction.SelectDistanceUnit -> {
                 calibrationFlow.update { current ->

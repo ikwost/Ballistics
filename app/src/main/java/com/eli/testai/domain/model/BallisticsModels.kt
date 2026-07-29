@@ -26,6 +26,7 @@ enum class TurretIncrement(val displayName: String, val stepMOA: Float, val isMi
 enum class CaliberPreset(val displayName: String, val diameterInches: Float) {
     CAL_22LR(".22 LR", 0.223f),
     CAL_223_REM(".223 Rem / 5.56mm", 0.224f),
+    CAL_762_39("7.62x39mm", 0.311f),
     CAL_65_CREEDMOOR("6.5mm Creedmoor", 0.264f),
     CAL_308_WIN(".308 Win / 7.62mm", 0.308f),
     CAL_9MM("9mm Luger", 0.355f),
@@ -33,6 +34,26 @@ enum class CaliberPreset(val displayName: String, val diameterInches: Float) {
 
     companion object {
         fun default() = CAL_223_REM
+    }
+}
+
+/**
+ * Rifle / Firearm Type Preset for automatic baseline sight height & defaults
+ */
+enum class GunTypePreset(
+    val displayName: String,
+    val defaultCaliber: CaliberPreset,
+    val baseSightHeightInches: Float,
+    val defaultTurret: TurretIncrement
+) {
+    AR15("AR-15 / M4 / M16", CaliberPreset.CAL_223_REM, 2.6f, TurretIncrement.MOA_HALF),
+    BOLT_ACTION("Bolt Action Rifle", CaliberPreset.CAL_308_WIN, 1.5f, TurretIncrement.MOA_QUARTER),
+    AK47("AK-47 / AK-74", CaliberPreset.CAL_762_39, 1.9f, TurretIncrement.MOA_HALF),
+    HANDGUN("Handgun / Pistol", CaliberPreset.CAL_9MM, 0.8f, TurretIncrement.MOA_HALF),
+    PCC("PCC / Carbine 9mm", CaliberPreset.CAL_9MM, 2.6f, TurretIncrement.MOA_HALF);
+
+    companion object {
+        fun default() = AR15
     }
 }
 
@@ -82,12 +103,19 @@ data class TargetCalibration(
     val distanceUnit: DistanceUnit = DistanceUnit.YARDS,
     val distanceValue: Float = 100.0f,
     val zeroDistanceValue: Float = 100.0f,
-    val sightHeightInches: Float = 2.5f,
-    val caliber: CaliberPreset = CaliberPreset.default(),
-    val turretIncrement: TurretIncrement = TurretIncrement.MOA_QUARTER,
+    val gunType: GunTypePreset = GunTypePreset.default(),
+    val riserHeightInches: Float = 0.0f,
+    val caliber: CaliberPreset = GunTypePreset.default().defaultCaliber,
+    val turretIncrement: TurretIncrement = GunTypePreset.default().defaultTurret,
     val aimPoint: Offset? = null,
     val metadata: TargetMetadata = TargetMetadata()
 ) {
+    val sightHeightInches: Float
+        get() = gunType.baseSightHeightInches + riserHeightInches
+
+    val isRiserAbsent: Boolean
+        get() = riserHeightInches == 0.0f
+
     val distanceYards: Float
         get() = if (distanceUnit == DistanceUnit.YARDS) distanceValue else distanceValue * 1.09361f
 
