@@ -1,11 +1,17 @@
 package com.eli.testai.ui.target
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.eli.testai.domain.model.GunTypePreset
+import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.ui.theme.TestAiTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 
@@ -26,8 +32,8 @@ class TargetAnalysisScreenTest {
         }
 
         composeTestRule.onNodeWithText("1. Calibrate").assertIsDisplayed()
-        composeTestRule.onNodeWithText("2. Mark Shots").assertIsDisplayed()
-        composeTestRule.onNodeWithText("3. Aim Point").assertIsDisplayed()
+        composeTestRule.onNodeWithText("2. Aim Point").assertIsDisplayed()
+        composeTestRule.onNodeWithText("3. Mark Shots").assertIsDisplayed()
     }
 
     @Test
@@ -43,7 +49,7 @@ class TargetAnalysisScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("2. Mark Shots").performClick()
+        composeTestRule.onNodeWithText("3. Mark Shots").performClick()
 
         assertEquals(
             TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS),
@@ -65,5 +71,77 @@ class TargetAnalysisScreenTest {
         composeTestRule
             .onNodeWithText("Tap 2 points on target reference line to set scale")
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun calibrationBadge_displaysContinueButtonWhenP1AndP2Set() {
+        var dispatchedAction: TargetAnalysisUiAction? = null
+        val p1 = Offset(100f, 100f)
+        val p2 = Offset(200f, 100f)
+
+        composeTestRule.setContent {
+            TestAiTheme {
+                TargetAnalysisScreen(
+                    uiState = TargetAnalysisUiState(
+                        mode = AnalysisMode.CALIBRATE_SCALE,
+                        calibration = TargetCalibration(referenceP1 = p1, referenceP2 = p2)
+                    ),
+                    onAction = { dispatchedAction = it }
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText("Calibrated (1.0 in)").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Continue").performClick()
+
+        assertEquals(
+            TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT),
+            dispatchedAction
+        )
+    }
+
+    @Test
+    fun aimPointBadge_displaysContinueButtonWhenAimPointSet() {
+        var dispatchedAction: TargetAnalysisUiAction? = null
+        val aim = Offset(150f, 150f)
+
+        composeTestRule.setContent {
+            TestAiTheme {
+                TargetAnalysisScreen(
+                    uiState = TargetAnalysisUiState(
+                        mode = AnalysisMode.SET_AIM_POINT,
+                        groups = listOf(ShotGroup(id = "1", name = "A", colorHex = "#FF0000", aimPoint = aim, impacts = emptyList()))
+                    ),
+                    onAction = { dispatchedAction = it }
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText("Aim Point Set").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Continue").performClick()
+
+        assertEquals(
+            TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS),
+            dispatchedAction
+        )
+    }
+
+    @Test
+    fun calibrateParametersRow_displaysGunTypeAndUnitControls() {
+        composeTestRule.setContent {
+            TestAiTheme {
+                TargetAnalysisScreen(
+                    uiState = TargetAnalysisUiState(
+                        mode = AnalysisMode.CALIBRATE_SCALE,
+                        calibration = TargetCalibration(gunType = GunTypePreset.AR15, unit = MeasurementUnit.INCHES)
+                    ),
+                    onAction = {}
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText("AR-15 / M4 / M16").assertIsDisplayed()
+        composeTestRule.onNodeWithText("IN").assertIsDisplayed()
+        composeTestRule.onNodeWithText("CM").assertIsDisplayed()
     }
 }

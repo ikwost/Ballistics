@@ -206,10 +206,38 @@ private fun TargetAnalysisSuccessContent(
         }
     }
 
+    val fallbackGalleryLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { sourceUri: Uri? ->
+        if (sourceUri != null) {
+            try {
+                val file = File(context.cacheDir, "target_photo_${System.currentTimeMillis()}.jpg")
+                context.contentResolver.openInputStream(sourceUri)?.use { input ->
+                    FileOutputStream(file).use { output ->
+                        input.copyTo(output)
+                    }
+                }
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(Uri.fromFile(file).toString()))
+            } catch (e: Exception) {
+                e.printStackTrace()
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(sourceUri.toString()))
+            }
+        }
+    }
+
     val onPickGalleryPhoto: () -> Unit = {
-        galleryLauncher.launch(
-            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-        )
+        try {
+            galleryLauncher.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+            try {
+                fallbackGalleryLauncher.launch("image/*")
+            } catch (fallbackEx: Exception) {
+                fallbackEx.printStackTrace()
+            }
+        }
     }
 
     Scaffold(
