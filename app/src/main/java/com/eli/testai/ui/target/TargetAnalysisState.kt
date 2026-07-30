@@ -86,7 +86,7 @@ sealed interface TargetAnalysisUiState {
 sealed interface TargetAnalysisUiAction {
     data class SetTargetImageUri(val uriString: String?) : TargetAnalysisUiAction
     data object ClearTargetImage : TargetAnalysisUiAction
-    data object RotateTargetImage : TargetAnalysisUiAction
+    data class RotateTargetImage(val canvasWidth: Float = 0f, val canvasHeight: Float = 0f) : TargetAnalysisUiAction
     data class SetReferenceP1(val offset: Offset) : TargetAnalysisUiAction
     data class SetReferenceP2(val offset: Offset) : TargetAnalysisUiAction
     data class UpdateReferenceLength(val length: Float) : TargetAnalysisUiAction

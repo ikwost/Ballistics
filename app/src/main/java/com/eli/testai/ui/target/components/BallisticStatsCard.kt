@@ -188,15 +188,21 @@ fun BallisticStatsCard(
 
                     val elevDir = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
                     val windDir = if (result.windageClicks >= 0) stringResource(R.string.direction_right) else stringResource(R.string.direction_left)
+                    val frontClicks = result.frontSightElevationClicks
                     val scopeText = if (activeGroup?.aimPoint != null) {
-                        stringResource(
-                            R.string.scope_adjustment_format,
-                            calibration.turretIncrement.displayName,
-                            kotlin.math.abs(result.elevationClicks),
-                            elevDir,
-                            kotlin.math.abs(result.windageClicks),
-                            windDir
-                        )
+                        if (frontClicks != null) {
+                            val frontDir = if (frontClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
+                            "Front Post: $frontDir ${kotlin.math.abs(frontClicks)} clk (1.25 MOA) | Rear Windage: $windDir ${kotlin.math.abs(result.windageClicks)} clk (${calibration.turretIncrement.displayName})"
+                        } else {
+                            stringResource(
+                                R.string.scope_adjustment_format,
+                                calibration.turretIncrement.displayName,
+                                kotlin.math.abs(result.elevationClicks),
+                                elevDir,
+                                kotlin.math.abs(result.windageClicks),
+                                windDir
+                            )
+                        }
                     } else {
                         stringResource(R.string.scope_adjustment_prompt)
                     }

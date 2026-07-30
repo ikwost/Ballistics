@@ -88,7 +88,7 @@ fun TargetCanvasOverlay(
     onDragImpact: ((index: Int, offset: Offset) -> Unit)? = null,
     onTakeCameraPhoto: () -> Unit = {},
     onPickGalleryPhoto: () -> Unit = {},
-    onRotatePhoto: () -> Unit = {},
+    onRotatePhoto: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
@@ -96,8 +96,14 @@ fun TargetCanvasOverlay(
 
     var zoomScale by remember { mutableFloatStateOf(1.0f) }
     var panOffset by remember { mutableStateOf(Offset.Zero) }
+    var canvasSize by remember { mutableStateOf(androidx.compose.ui.geometry.Size.Zero) }
 
     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
+
+    androidx.compose.runtime.LaunchedEffect(targetImageUri) {
+        zoomScale = 1.0f
+        panOffset = Offset.Zero
+    }
 
     val currentCalibration by rememberUpdatedState(calibration)
     val currentImpacts by rememberUpdatedState(impacts)
@@ -212,7 +218,16 @@ fun TargetCanvasOverlay(
                         var dragCalibrationHandle: Int? = null
                         var dragImpactIndex: Int? = null
                         var isDraggingAimPoint = false
-                        var currentPos = down.position
+
+                        val canvasWidth = size.width.toFloat()
+                        val canvasHeight = size.height.toFloat()
+
+                        fun clampPos(raw: Offset): Offset = Offset(
+                            raw.x.coerceIn(0f, canvasWidth),
+                            raw.y.coerceIn(0f, canvasHeight)
+                        )
+
+                        var currentPos = clampPos(down.position)
 
                         val handleRadius = 52f
                         val currentP1 = currentCalibration.referenceP1
@@ -221,8 +236,8 @@ fun TargetCanvasOverlay(
 
                         when (mode) {
                             AnalysisMode.CALIBRATE_SCALE -> {
-                                val nearP1 = currentP1 != null && hypot((down.position.x - currentP1.x).toDouble(), (down.position.y - currentP1.y).toDouble()) <= handleRadius
-                                val nearP2 = currentP2 != null && hypot((down.position.x - currentP2.x).toDouble(), (down.position.y - currentP2.y).toDouble()) <= handleRadius
+                                val nearP1 = currentP1 != null && hypot((currentPos.x - currentP1.x).toDouble(), (currentPos.y - currentP1.y).toDouble()) <= handleRadius
+                                val nearP2 = currentP2 != null && hypot((currentPos.x - currentP2.x).toDouble(), (currentPos.y - currentP2.y).toDouble()) <= handleRadius
 
                                 if (nearP1) {
                                     dragCalibrationHandle = 1
@@ -241,15 +256,15 @@ fun TargetCanvasOverlay(
                                 }
                             }
                             AnalysisMode.SET_AIM_POINT -> {
-                                if (activeAimPoint != null && hypot(down.position.x - activeAimPoint.x, down.position.y - activeAimPoint.y) <= handleRadius) {
-                                    isDraggingAimPoint = true
+                                isDraggingAimPoint = true
+                                if (activeAimPoint != null && hypot((currentPos.x - activeAimPoint.x).toDouble(), (currentPos.y - activeAimPoint.y).toDouble()) <= handleRadius) {
                                     isDraggingExistingDot = true
-                                    currentOnTap(currentPos)
                                 }
+                                currentOnTap(currentPos)
                             }
                             AnalysisMode.MARK_IMPACTS -> {
                                 val hitIdx = currentImpacts.indexOfFirst { impact ->
-                                    hypot(down.position.x - impact.offset.x, down.position.y - impact.offset.y) <= handleRadius
+                                    hypot((currentPos.x - impact.offset.x).toDouble(), (currentPos.y - impact.offset.y).toDouble()) <= handleRadius
                                 }
                                 if (hitIdx != -1) {
                                     dragImpactIndex = hitIdx
@@ -275,14 +290,20 @@ fun TargetCanvasOverlay(
                                 val newZoom = (zoomScale * zoomChange).coerceIn(1.0f, 5.0f)
                                 zoomScale = newZoom
                                 if (newZoom > 1.0f) {
-                                    panOffset += panChange
+                                    val maxPanX = (canvasWidth * (newZoom - 1f)) / 2f
+                                    val maxPanY = (canvasHeight * (newZoom - 1f)) / 2f
+                                    val newPan = panOffset + panChange
+                                    panOffset = Offset(
+                                        newPan.x.coerceIn(-maxPanX, maxPanX),
+                                        newPan.y.coerceIn(-maxPanY, maxPanY)
+                                    )
                                 } else {
                                     panOffset = Offset.Zero
                                 }
                                 event.changes.forEach { it.consume() }
                             } else if (pointerCount == 1 && !isPinching) {
                                 val change = event.changes.first()
-                                currentPos = change.position
+                                currentPos = clampPos(change.position)
                                 activeTouchPos = currentPos
                                 change.consume()
 
@@ -324,6 +345,9 @@ fun TargetCanvasOverlay(
         ) {
             val canvasWidth = size.width
             val canvasHeight = size.height
+            if (canvasSize != size) {
+                canvasSize = size
+            }
 
             // 1. Draw Target Image maintaining Aspect Ratio
             if (targetBitmap != null) {
@@ -667,7 +691,7 @@ fun TargetCanvasOverlay(
                         Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     IconButton(
-                        onClick = onRotatePhoto,
+                        onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
                         modifier = Modifier.size(36.dp)
                     ) {
                         Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)

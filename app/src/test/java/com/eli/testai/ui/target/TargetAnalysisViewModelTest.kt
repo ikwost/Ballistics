@@ -202,4 +202,50 @@ class TargetAnalysisViewModelTest {
         assertNull(state.calibration.referenceP1)
         assertNull(state.calibration.referenceP2)
     }
+
+    @Test
+    fun `UpdateDistance auto-syncs zeroDistanceValue when initially matched`() {
+        assertEquals(100.0f, getSuccessState().calibration.distanceValue, 0.01f)
+        assertEquals(100.0f, getSuccessState().calibration.zeroDistanceValue, 0.01f)
+
+        viewModel.onAction(TargetAnalysisUiAction.UpdateDistance(50.0f))
+
+        val state = getSuccessState()
+        assertEquals(50.0f, state.calibration.distanceValue, 0.01f)
+        assertEquals(50.0f, state.calibration.zeroDistanceValue, 0.01f)
+    }
+
+    @Test
+    fun `SelectGunType updates gunType, caliber, turret and resets riser`() {
+        viewModel.onAction(TargetAnalysisUiAction.SelectGunType(com.eli.testai.domain.model.GunTypePreset.BOLT_ACTION))
+
+        val state = getSuccessState()
+        assertEquals(com.eli.testai.domain.model.GunTypePreset.BOLT_ACTION, state.calibration.gunType)
+        assertEquals(com.eli.testai.domain.model.CaliberPreset.CAL_308_WIN, state.calibration.caliber)
+        assertEquals(com.eli.testai.domain.model.TurretIncrement.MOA_QUARTER, state.calibration.turretIncrement)
+        assertEquals(0.0f, state.calibration.riserHeightInches, 0.01f)
+    }
+
+    @Test
+    fun `RotateTargetImage rotates P1, P2, aimPoint and impacts clockwise with canvas dimensions`() {
+        val p1 = Offset(100f, 200f)
+        val p2 = Offset(300f, 200f)
+        val aim = Offset(200f, 400f)
+        val impact = Offset(220f, 420f)
+
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
+        viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(impact))
+
+        // Rotate 90° CW on 1000x800 canvas (W=1000, H=800 -> new x' = 800 - y, new y' = x)
+        viewModel.onAction(TargetAnalysisUiAction.RotateTargetImage(canvasWidth = 1000f, canvasHeight = 800f))
+
+        val state = getSuccessState()
+        assertEquals(90f, state.imageRotationDegrees, 0.01f)
+        assertEquals(Offset(600f, 100f), state.calibration.referenceP1)
+        assertEquals(Offset(600f, 300f), state.calibration.referenceP2)
+        assertEquals(Offset(400f, 200f), state.activeGroup?.aimPoint)
+        assertEquals(Offset(380f, 220f), state.impacts[0].offset)
+    }
 }

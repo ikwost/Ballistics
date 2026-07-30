@@ -21,15 +21,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.rememberCoroutineScope
@@ -47,10 +52,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -263,7 +270,7 @@ private fun TargetAnalysisSuccessContent(
                     showTargetGrid = successState.showTargetGrid,
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,
-                    onRotatePhoto = { onAction(TargetAnalysisUiAction.RotateTargetImage) },
+                    onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
                     onDragP1 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP1(offset)) },
                     onDragP2 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP2(offset)) },
                     onDragImpact = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, offset)) },
@@ -293,6 +300,115 @@ private fun TargetAnalysisSuccessContent(
                         }
                     }
                 )
+
+                if (successState.mode == AnalysisMode.CALIBRATE_SCALE && successState.calibration.referenceP1 != null && successState.calibration.referenceP2 != null) {
+                    val calLengthText = if (successState.calibration.unit == MeasurementUnit.INCHES) {
+                        "${successState.calibration.referenceLength} in"
+                    } else {
+                        "${successState.calibration.referenceLength} cm"
+                    }
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = 10.dp),
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = Color(0xEE1B5E20),
+                        contentColor = Color.White,
+                        tonalElevation = 6.dp
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(start = 12.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = "Calibrated",
+                                tint = Color(0xFF00E676),
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "Calibrated ($calLengthText)",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.width(2.dp))
+                            Button(
+                                onClick = { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT)) },
+                                modifier = Modifier.height(28.dp),
+                                shape = MaterialTheme.shapes.extraLarge,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color(0xFF00E676),
+                                    contentColor = Color.Black
+                                ),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+                            ) {
+                                Text(
+                                    text = "Continue",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                    contentDescription = "Continue to Mark Shots",
+                                    modifier = Modifier.size(14.dp).padding(start = 2.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (successState.mode == AnalysisMode.SET_AIM_POINT && (successState.activeGroup?.aimPoint != null || successState.calibration.aimPoint != null)) {
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = 10.dp),
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = Color(0xEE1B5E20),
+                        contentColor = Color.White,
+                        tonalElevation = 6.dp
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(start = 12.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = "Aim Point Set",
+                                tint = Color(0xFF00E676),
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "Aim Point Set",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.width(2.dp))
+                            Button(
+                                onClick = { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS)) },
+                                modifier = Modifier.height(28.dp),
+                                shape = MaterialTheme.shapes.extraLarge,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color(0xFF00E676),
+                                    contentColor = Color.Black
+                                ),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+                            ) {
+                                Text(
+                                    text = "Continue",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                    contentDescription = "Continue to Mark Shots",
+                                    modifier = Modifier.size(14.dp).padding(start = 2.dp)
+                                )
+                            }
+                        }
+                    }
+                }
 
                 if (successState.showStatsCard) {
                     BallisticStatsCard(
@@ -661,16 +777,17 @@ private fun BallisticParametersRow(
                         expanded = riserMenuExpanded,
                         onDismissRequest = { riserMenuExpanded = false }
                     ) {
-                        DropdownMenuItem(
-                            text = { Text("Riser: Absent (0.0\")") },
-                            onClick = {
-                                onAction(TargetAnalysisUiAction.UpdateRiserHeight(0.0f))
-                                riserMenuExpanded = false
-                            }
+                        val riserPresets = listOf(
+                            0.00f to "Riser: Absent (0.0\")",
+                            0.20f to "Absolute Cowitness (+0.20\")",
+                            0.36f to "Lower 1/3 Cowitness (+0.36\")",
+                            0.49f to "1.70\" Badger C1 (+0.49\")",
+                            0.72f to "1.93\" Tall Mount (+0.72\")",
+                            1.05f to "2.26\" Unity FAST (+1.05\")"
                         )
-                        listOf(0.5f, 0.8f, 1.0f, 1.2f, 1.5f).forEach { h ->
+                        riserPresets.forEach { (h, label) ->
                             DropdownMenuItem(
-                                text = { Text("Riser: +${h}\"") },
+                                text = { Text(label) },
                                 onClick = {
                                     onAction(TargetAnalysisUiAction.UpdateRiserHeight(h))
                                     riserMenuExpanded = false

@@ -191,18 +191,50 @@ class TargetAnalysisViewModel(
             is TargetAnalysisUiAction.RotateTargetImage -> {
                 val current = imageRotationDegreesFlow.value
                 savedStateHandle["image_rotation"] = (current + 90f) % 360f
+
+                val w = action.canvasWidth
+                val h = action.canvasHeight
+                if (w > 0f && h > 0f) {
+                    fun rotatePoint(o: Offset?): Offset? {
+                        if (o == null) return null
+                        return Offset(h - o.y, o.x)
+                    }
+
+                    calibrationFlow.update { cal ->
+                        cal.copy(
+                            referenceP1 = rotatePoint(cal.referenceP1),
+                            referenceP2 = rotatePoint(cal.referenceP2)
+                        )
+                    }
+
+                    groupsFlow.update { currentGroups ->
+                        currentGroups.map { group ->
+                            group.copy(
+                                aimPoint = rotatePoint(group.aimPoint),
+                                impacts = group.impacts.map { impact ->
+                                    impact.copy(offset = rotatePoint(impact.offset) ?: impact.offset)
+                                }
+                            )
+                        }
+                    }
+                }
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
                 calibrationFlow.update { it.copy(referenceP1 = action.offset) }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
+                var isP2Set = false
                 calibrationFlow.update { current ->
                     val p1 = current.referenceP1
                     if (p1 != null && hypot((action.offset.x - p1.x).toDouble(), (action.offset.y - p1.y).toDouble()) < 10.0) {
                         current
                     } else {
+                        isP2Set = true
                         current.copy(referenceP2 = action.offset)
                     }
+                }
+                if (isP2Set) {
+                    savedStateHandle["show_target_grid"] = true
                 }
             }
             is TargetAnalysisUiAction.UpdateReferenceLength -> {
@@ -229,7 +261,13 @@ class TargetAnalysisViewModel(
             }
             is TargetAnalysisUiAction.UpdateDistance -> {
                 val validValue = action.yards.coerceAtLeast(1.0f)
-                calibrationFlow.update { it.copy(distanceValue = validValue) }
+                calibrationFlow.update { current ->
+                    if (current.distanceValue == current.zeroDistanceValue) {
+                        current.copy(distanceValue = validValue, zeroDistanceValue = validValue)
+                    } else {
+                        current.copy(distanceValue = validValue)
+                    }
+                }
             }
             is TargetAnalysisUiAction.UpdateZeroDistance -> {
                 val validValue = action.yards.coerceAtLeast(1.0f)
@@ -365,6 +403,7 @@ class TargetAnalysisViewModel(
                 }
             }
             is TargetAnalysisUiAction.ResetCalibration -> {
+                savedStateHandle["active_group_idx"] = 0
                 calibrationFlow.update { current ->
                     current.copy(
                         referenceP1 = null,

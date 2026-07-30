@@ -28,7 +28,7 @@ class CalculateShotGroupUseCase {
             (calibration.referenceP2.y - calibration.referenceP1.y).toDouble()
         ).toFloat()
 
-        if (refPixelDistance <= 0f || calibration.referenceLengthInches <= 0f) {
+        if (refPixelDistance < 5.0f || calibration.referenceLengthInches <= 0f) {
             return null
         }
 
@@ -88,9 +88,14 @@ class CalculateShotGroupUseCase {
         val windageMOA = windageOffsetInches / inchesPerMOAAtDistance
         val elevationMOA = elevationOffsetInches / inchesPerMOAAtDistance
 
-        val turretStepMOA = calibration.turretIncrement.stepMOA
+        val turretStepMOA = calibration.turretIncrement.stepMOA.coerceAtLeast(0.01f)
         val windageClicks = (windageMOA / turretStepMOA).roundToInt()
         val elevationClicks = (elevationMOA / turretStepMOA).roundToInt()
+
+        val isArIronSights = calibration.gunType == com.eli.testai.domain.model.GunTypePreset.AR15 && calibration.isRiserAbsent
+        val frontSightElevationClicks = if (isArIronSights) {
+            (elevationMOA / 1.25f).roundToInt()
+        } else null
 
         return ShotGroupResult(
             extremeSpreadInches = extremeSpreadInches,
@@ -102,6 +107,7 @@ class CalculateShotGroupUseCase {
             windageOffsetMOA = windageMOA,
             elevationClicks = elevationClicks,
             windageClicks = windageClicks,
+            frontSightElevationClicks = frontSightElevationClicks,
             turretIncrement = calibration.turretIncrement,
             shotCount = impacts.size,
             furthestShotIndexA = indexA,

@@ -15,22 +15,30 @@ enum class MeasurementUnit(val label: String, val symbol: String) {
  */
 enum class TurretIncrement(val displayName: String, val stepMOA: Float, val isMil: Boolean = false) {
     MOA_QUARTER("1/4 MOA", 0.25f),
-    MIL_TENTH("0.1 MIL", 0.343775f, isMil = true), // 0.1 MIL = ~0.3438 MOA
+    MOA_HALF("1/2 MOA", 0.5f),
     MOA_EIGHTH("1/8 MOA", 0.125f),
-    MOA_HALF("1/2 MOA", 0.5f)
+    MIL_TENTH("0.1 MIL", 0.343775f, isMil = true), // 0.1 MIL = ~0.3438 MOA (1 cm @ 100m)
+    MIL_HALF_TENTH("0.05 MIL", 0.171887f, isMil = true)
 }
 
 /**
- * Bullet Caliber Preset with diameter in inches
+ * SAAMI / CIP Compliant Bullet Caliber Presets with exact physical bullet diameter in inches
  */
 enum class CaliberPreset(val displayName: String, val diameterInches: Float) {
     CAL_22LR(".22 LR", 0.223f),
     CAL_223_REM(".223 Rem / 5.56mm", 0.224f),
-    CAL_762_39("7.62x39mm", 0.311f),
+    CAL_300_BLK(".300 AAC Blackout", 0.308f),
+    CAL_65_GRENDEL("6.5mm Grendel", 0.264f),
     CAL_65_CREEDMOOR("6.5mm Creedmoor", 0.264f),
-    CAL_308_WIN(".308 Win / 7.62mm", 0.308f),
+    CAL_68_SPC("6.8mm SPC", 0.277f),
+    CAL_762_39("7.62x39mm", 0.311f),
+    CAL_308_WIN(".308 Win / 7.62mm NATO", 0.308f),
+    CAL_300_WINMAG(".300 Win Mag", 0.308f),
+    CAL_338_LAPUA(".338 Lapua Mag", 0.338f),
     CAL_9MM("9mm Luger", 0.355f),
-    CAL_45ACP(".45 ACP", 0.451f);
+    CAL_40_SW(".40 S&W", 0.400f),
+    CAL_45ACP(".45 ACP", 0.451f),
+    CAL_12GA_SLUG("12 Gauge Slug", 0.729f);
 
     companion object {
         fun default() = CAL_223_REM
@@ -46,11 +54,15 @@ enum class GunTypePreset(
     val baseSightHeightInches: Float,
     val defaultTurret: TurretIncrement
 ) {
-    AR15("AR-15 / M4 / M16", CaliberPreset.CAL_223_REM, 2.6f, TurretIncrement.MOA_HALF),
-    BOLT_ACTION("Bolt Action Rifle", CaliberPreset.CAL_308_WIN, 1.5f, TurretIncrement.MOA_QUARTER),
-    AK47("AK-47 / AK-74", CaliberPreset.CAL_762_39, 1.9f, TurretIncrement.MOA_HALF),
-    HANDGUN("Handgun / Pistol", CaliberPreset.CAL_9MM, 0.8f, TurretIncrement.MOA_HALF),
-    PCC("PCC / Carbine 9mm", CaliberPreset.CAL_9MM, 2.6f, TurretIncrement.MOA_HALF);
+    AR15("AR-15 / M4 / M16", CaliberPreset.CAL_223_REM, 2.60f, TurretIncrement.MOA_HALF),
+    AR10("AR-10 / SR-25 (.308 Platform)", CaliberPreset.CAL_308_WIN, 2.65f, TurretIncrement.MOA_QUARTER),
+    BOLT_ACTION("Bolt Action Rifle", CaliberPreset.CAL_308_WIN, 1.50f, TurretIncrement.MOA_QUARTER),
+    AK47("AK-47 / AK-74", CaliberPreset.CAL_762_39, 1.90f, TurretIncrement.MOA_HALF),
+    HANDGUN("Handgun / Pistol (Iron Sights)", CaliberPreset.CAL_9MM, 0.80f, TurretIncrement.MOA_HALF),
+    HANDGUN_RMR("Handgun w/ Red Dot (RMR)", CaliberPreset.CAL_9MM, 1.10f, TurretIncrement.MOA_HALF),
+    PCC("PCC / Carbine 9mm", CaliberPreset.CAL_9MM, 2.60f, TurretIncrement.MOA_HALF),
+    RIMFIRE("Rimfire .22 LR", CaliberPreset.CAL_22LR, 1.50f, TurretIncrement.MOA_QUARTER),
+    SHOTGUN_SLUG("Shotgun (Slug)", CaliberPreset.CAL_12GA_SLUG, 1.40f, TurretIncrement.MOA_HALF);
 
     companion object {
         fun default() = AR15
@@ -139,6 +151,7 @@ data class ShotGroupResult(
     val windageOffsetMOA: Float,
     val elevationClicks: Int,
     val windageClicks: Int,
+    val frontSightElevationClicks: Int? = null,
     val turretIncrement: TurretIncrement,
     val shotCount: Int,
     val furthestShotIndexA: Int,
