@@ -9,22 +9,28 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ZoomOutMap
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,12 +57,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -67,7 +67,6 @@ import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.ui.target.AnalysisMode
-import java.io.File
 import java.util.Locale
 import kotlin.math.hypot
 
@@ -180,9 +179,13 @@ fun TargetCanvasOverlay(
 
                     val finalBitmap = if (totalRotation != 0f) {
                         val matrix = Matrix().apply { postRotate(totalRotation) }
-                        android.graphics.Bitmap.createBitmap(
+                        val rotated = android.graphics.Bitmap.createBitmap(
                             rawBitmap, 0, 0, rawBitmap.width, rawBitmap.height, matrix, true
                         )
+                        if (rotated != rawBitmap && !rawBitmap.isRecycled) {
+                            rawBitmap.recycle()
+                        }
+                        rotated
                     } else {
                         rawBitmap
                     }

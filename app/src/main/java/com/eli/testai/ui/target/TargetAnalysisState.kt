@@ -9,7 +9,6 @@ import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
-import java.util.UUID
 
 /**
  * Mode Step for Ballistic-X workflow
@@ -53,7 +52,7 @@ sealed interface TargetAnalysisUiState {
         ),
         val groups: List<ShotGroup> = listOf(
             ShotGroup(
-                id = UUID.randomUUID().toString(),
+                id = "group_a",
                 name = "A",
                 colorHex = GROUP_COLORS[0],
                 aimPoint = null,

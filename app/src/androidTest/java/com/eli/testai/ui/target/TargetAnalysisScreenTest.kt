@@ -44,9 +44,11 @@ class TargetAnalysisScreenTest {
             TestAiTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState(
+                        targetImageUri = "file:///test.jpg",
                         calibration = TargetCalibration(
                             referenceP1 = Offset(0f, 0f),
-                            referenceP2 = Offset(100f, 0f)
+                            referenceP2 = Offset(100f, 0f),
+                            aimPoint = Offset(50f, 50f)
                         )
                     ),
                     onAction = { action -> dispatchedAction = action }

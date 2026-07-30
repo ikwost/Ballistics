@@ -6,6 +6,7 @@
     <string name="pick_photo_gallery">🖼️ Seleccionar foto de la galería</string>
     <string name="remove_target_photo">❌ Eliminar foto del blanco</string>
     <string name="toggle_grid_cd">Alternar cuadrícula</string>
+    <string name="toggle_group_row_cd">Alternar fila de grupos</string>
     <string name="undo_impact_cd">Deshacer impacto</string>
     <string name="clear_impacts_cd">Borrar impactos</string>
     <string name="reset_calibration_cd">Restablecer calibración</string>
