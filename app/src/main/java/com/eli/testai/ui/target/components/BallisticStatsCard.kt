@@ -108,7 +108,9 @@ fun BallisticStatsCard(
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        val spreadText = if (calibration.unit == MeasurementUnit.INCHES) {
+                        val spreadText = if (result.shotCount == 1) {
+                            "1 Shot (Zero)"
+                        } else if (calibration.unit == MeasurementUnit.INCHES) {
                             stringResource(R.string.format_inches_val, result.extremeSpreadInches)
                         } else {
                             stringResource(R.string.format_cm_val, result.extremeSpreadCm)
@@ -128,8 +130,9 @@ fun BallisticStatsCard(
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        val moaText = if (result.shotCount == 1) "1 Shot" else stringResource(R.string.format_moa_val, result.extremeSpreadMOA)
                         Text(
-                            text = stringResource(R.string.format_moa_val, result.extremeSpreadMOA),
+                            text = moaText,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary
@@ -143,8 +146,9 @@ fun BallisticStatsCard(
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        val milText = if (result.shotCount == 1) "1 Shot" else stringResource(R.string.format_mil_val, result.extremeSpreadMIL)
                         Text(
-                            text = stringResource(R.string.format_mil_val, result.extremeSpreadMIL),
+                            text = milText,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.secondary
@@ -189,29 +193,25 @@ fun BallisticStatsCard(
                     val elevDir = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
                     val windDir = if (result.windageClicks >= 0) stringResource(R.string.direction_right) else stringResource(R.string.direction_left)
                     val frontClicks = result.frontSightElevationClicks
-                    val scopeText = if (activeGroup?.aimPoint != null) {
-                        if (frontClicks != null) {
-                            val frontDir = if (frontClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
-                            "Front Post: $frontDir ${kotlin.math.abs(frontClicks)} clk (1.25 MOA) | Rear Windage: $windDir ${kotlin.math.abs(result.windageClicks)} clk (${calibration.turretIncrement.displayName})"
-                        } else {
-                            stringResource(
-                                R.string.scope_adjustment_format,
-                                calibration.turretIncrement.displayName,
-                                kotlin.math.abs(result.elevationClicks),
-                                elevDir,
-                                kotlin.math.abs(result.windageClicks),
-                                windDir
-                            )
-                        }
+                    val scopeText = if (frontClicks != null) {
+                        val frontDir = if (frontClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
+                        "Front Post: $frontDir ${kotlin.math.abs(frontClicks)} clk (1.25 MOA) | Rear Windage: $windDir ${kotlin.math.abs(result.windageClicks)} clk (${calibration.turretIncrement.displayName})"
                     } else {
-                        stringResource(R.string.scope_adjustment_prompt)
+                        stringResource(
+                            R.string.scope_adjustment_format,
+                            calibration.turretIncrement.displayName,
+                            kotlin.math.abs(result.elevationClicks),
+                            elevDir,
+                            kotlin.math.abs(result.windageClicks),
+                            windDir
+                        )
                     }
 
                     Text(
                         text = scopeText,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = if (activeGroup?.aimPoint != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             } else {

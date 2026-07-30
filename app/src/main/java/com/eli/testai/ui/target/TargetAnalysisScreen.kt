@@ -261,7 +261,18 @@ private fun TargetAnalysisSuccessContent(
         ) {
             AnalysisModeSegmentedRow(
                 currentMode = successState.mode,
-                onModeSelected = { onAction(TargetAnalysisUiAction.SetMode(it)) }
+                onModeSelected = { newMode ->
+                    val isCalibrated = successState.targetImageUri != null && successState.calibration.referenceP1 != null && successState.calibration.referenceP2 != null
+                    if (newMode != AnalysisMode.CALIBRATE_SCALE && !isCalibrated) {
+                        if (snackbarHostState.currentSnackbarData == null) {
+                            scope.launch {
+                                snackbarHostState.showSnackbar("Please calibrate scale first by tapping 2 points on reference line")
+                            }
+                        }
+                    } else {
+                        onAction(TargetAnalysisUiAction.SetMode(newMode))
+                    }
+                }
             )
 
             if (successState.showGroupRow) {
@@ -299,9 +310,21 @@ private fun TargetAnalysisSuccessContent(
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,
                     onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
-                    onDragP1 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP1(offset)) },
-                    onDragP2 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP2(offset)) },
-                    onDragImpact = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, offset)) },
+                    onDragP1 = { offset ->
+                        if (successState.targetImageUri != null) {
+                            onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
+                        }
+                    },
+                    onDragP2 = { offset ->
+                        if (successState.targetImageUri != null) {
+                            onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                        }
+                    },
+                    onDragImpact = { idx, offset ->
+                        if (successState.targetImageUri != null) {
+                            onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, offset))
+                        }
+                    },
                     onTap = { offset ->
                         if (successState.targetImageUri == null) {
                             if (snackbarHostState.currentSnackbarData == null) {

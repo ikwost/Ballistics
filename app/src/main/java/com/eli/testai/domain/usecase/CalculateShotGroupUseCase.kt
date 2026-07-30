@@ -18,7 +18,7 @@ class CalculateShotGroupUseCase {
         calibration: TargetCalibration,
         aimPoint: Offset? = null
     ): ShotGroupResult? {
-        if (impacts.size < 2 || calibration.referenceP1 == null || calibration.referenceP2 == null) {
+        if (impacts.isEmpty() || calibration.referenceP1 == null || calibration.referenceP2 == null) {
             return null
         }
 
@@ -72,7 +72,10 @@ class CalculateShotGroupUseCase {
         val mpiYPixels = sumY / impacts.size
 
         // 5. Aim Point / Center Offset & Trajectory Drop/Rise Analysis
-        val centerPoint = aimPoint ?: calibration.aimPoint ?: Offset(mpiXPixels, mpiYPixels)
+        val p1 = calibration.referenceP1!!
+        val p2 = calibration.referenceP2!!
+        val defaultCenter = Offset((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f)
+        val centerPoint = aimPoint ?: calibration.aimPoint ?: defaultCenter
         val windageOffsetInches = (mpiXPixels - centerPoint.x) / pixelsPerInch
         val elevationOffsetInches = (centerPoint.y - mpiYPixels) / pixelsPerInch // Y goes down in canvas
 

@@ -43,7 +43,12 @@ class TargetAnalysisScreenTest {
         composeTestRule.setContent {
             TestAiTheme {
                 TargetAnalysisScreen(
-                    uiState = TargetAnalysisUiState(),
+                    uiState = TargetAnalysisUiState(
+                        calibration = TargetCalibration(
+                            referenceP1 = Offset(0f, 0f),
+                            referenceP2 = Offset(100f, 0f)
+                        )
+                    ),
                     onAction = { action -> dispatchedAction = action }
                 )
             }

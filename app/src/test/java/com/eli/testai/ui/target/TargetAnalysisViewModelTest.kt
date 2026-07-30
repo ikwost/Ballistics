@@ -11,6 +11,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -247,5 +248,50 @@ class TargetAnalysisViewModelTest {
         assertEquals(Offset(600f, 300f), state.calibration.referenceP2)
         assertEquals(Offset(400f, 200f), state.activeGroup?.aimPoint)
         assertEquals(Offset(380f, 220f), state.impacts[0].offset)
+    }
+
+    @Test
+    fun `Single shot impact calculates zeroing clicks and shotCount 1`() {
+        val p1 = Offset(100f, 100f)
+        val p2 = Offset(200f, 100f) // 100 px = 1 inch
+        val aim = Offset(150f, 150f)
+        val impact = Offset(175f, 150f) // 25 px right = 0.25 inch right
+
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
+        viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(impact))
+
+        val state = getSuccessState()
+        assertNotNull(state.result)
+        assertEquals(1, state.result?.shotCount)
+        assertEquals(0.0f, state.result?.extremeSpreadInches ?: 0f, 0.01f)
+        // 0.25 in right at 100 yards (~0.238 MOA) with 1/4 MOA turret = 1 click
+        assertEquals(1, state.result?.windageClicks)
+    }
+
+    @Test
+    fun `ClearTargetImage resets calibration, aim points, impacts, grid, and mode`() {
+        val p1 = Offset(100f, 100f)
+        val p2 = Offset(200f, 100f)
+        val aim = Offset(150f, 150f)
+        val impact = Offset(175f, 150f)
+
+        viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test.jpg"))
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
+        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
+        viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(impact))
+
+        viewModel.onAction(TargetAnalysisUiAction.ClearTargetImage)
+
+        val state = getSuccessState()
+        assertNull(state.targetImageUri)
+        assertNull(state.calibration.referenceP1)
+        assertNull(state.calibration.referenceP2)
+        assertNull(state.activeGroup?.aimPoint)
+        assertTrue(state.impacts.isEmpty())
+        assertFalse(state.showTargetGrid)
+        assertEquals(AnalysisMode.CALIBRATE_SCALE, state.mode)
     }
 }

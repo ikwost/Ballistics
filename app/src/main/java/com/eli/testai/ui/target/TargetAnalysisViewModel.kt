@@ -181,12 +181,19 @@ class TargetAnalysisViewModel(
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
             is TargetAnalysisUiAction.SetTargetImageUri -> {
+                val previousUri = savedStateHandle.get<String?>("target_image_uri")
                 savedStateHandle["target_image_uri"] = action.uriString
                 savedStateHandle["image_rotation"] = 0f
+                if (previousUri != action.uriString) {
+                    resetCalibrationState()
+                }
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
                 savedStateHandle["target_image_uri"] = null
                 savedStateHandle["image_rotation"] = 0f
+                savedStateHandle["show_target_grid"] = false
+                savedStateHandle["mode"] = AnalysisMode.CALIBRATE_SCALE
+                resetCalibrationState()
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
                 val current = imageRotationDegreesFlow.value
@@ -347,6 +354,7 @@ class TargetAnalysisViewModel(
                     AnalysisMode.CALIBRATE_SCALE -> {
                         if (cal.referenceP2 != null) {
                             calibrationFlow.update { it.copy(referenceP2 = null) }
+                            savedStateHandle["show_target_grid"] = false
                         } else if (cal.referenceP1 != null) {
                             calibrationFlow.update { it.copy(referenceP1 = null) }
                         }
@@ -403,19 +411,7 @@ class TargetAnalysisViewModel(
                 }
             }
             is TargetAnalysisUiAction.ResetCalibration -> {
-                savedStateHandle["active_group_idx"] = 0
-                calibrationFlow.update { current ->
-                    current.copy(
-                        referenceP1 = null,
-                        referenceP2 = null,
-                        aimPoint = null
-                    )
-                }
-                groupsFlow.update { currentGroups ->
-                    currentGroups.map { group ->
-                        group.copy(impacts = emptyList(), aimPoint = null, result = null)
-                    }
-                }
+                resetCalibrationState()
             }
             is TargetAnalysisUiAction.SetMode -> {
                 savedStateHandle["mode"] = action.mode
@@ -479,5 +475,27 @@ class TargetAnalysisViewModel(
             n = (n / 26) - 1
         }
         return sb.reverse().toString()
+    }
+
+    private fun resetCalibrationState() {
+        savedStateHandle["active_group_idx"] = 0
+        calibrationFlow.update { current ->
+            current.copy(
+                referenceP1 = null,
+                referenceP2 = null,
+                aimPoint = null
+            )
+        }
+        groupsFlow.update {
+            listOf(
+                ShotGroup(
+                    id = UUID.randomUUID().toString(),
+                    name = "A",
+                    colorHex = GROUP_COLORS[0],
+                    aimPoint = null,
+                    impacts = emptyList()
+                )
+            )
+        }
     }
 }

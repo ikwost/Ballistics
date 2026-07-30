@@ -236,23 +236,27 @@ fun TargetCanvasOverlay(
 
                         when (mode) {
                             AnalysisMode.CALIBRATE_SCALE -> {
-                                val nearP1 = currentP1 != null && hypot((currentPos.x - currentP1.x).toDouble(), (currentPos.y - currentP1.y).toDouble()) <= handleRadius
-                                val nearP2 = currentP2 != null && hypot((currentPos.x - currentP2.x).toDouble(), (currentPos.y - currentP2.y).toDouble()) <= handleRadius
-
-                                if (nearP1) {
-                                    dragCalibrationHandle = 1
-                                    isDraggingExistingDot = true
-                                    currentOnDragP1?.invoke(currentPos)
-                                } else if (nearP2) {
-                                    dragCalibrationHandle = 2
-                                    isDraggingExistingDot = true
-                                    currentOnDragP2?.invoke(currentPos)
-                                } else if (currentP1 == null || currentP2 != null) {
-                                    currentOnDragP1?.invoke(currentPos)
-                                    dragCalibrationHandle = 1
+                                if (targetImageUri == null) {
+                                    currentOnTap(currentPos)
                                 } else {
-                                    currentOnDragP2?.invoke(currentPos)
-                                    dragCalibrationHandle = 2
+                                    val nearP1 = currentP1 != null && hypot((currentPos.x - currentP1.x).toDouble(), (currentPos.y - currentP1.y).toDouble()) <= handleRadius
+                                    val nearP2 = currentP2 != null && hypot((currentPos.x - currentP2.x).toDouble(), (currentPos.y - currentP2.y).toDouble()) <= handleRadius
+
+                                    if (nearP1) {
+                                        dragCalibrationHandle = 1
+                                        isDraggingExistingDot = true
+                                        currentOnDragP1?.invoke(currentPos)
+                                    } else if (nearP2) {
+                                        dragCalibrationHandle = 2
+                                        isDraggingExistingDot = true
+                                        currentOnDragP2?.invoke(currentPos)
+                                    } else if (currentP1 == null || currentP2 != null) {
+                                        currentOnDragP1?.invoke(currentPos)
+                                        dragCalibrationHandle = 1
+                                    } else {
+                                        currentOnDragP2?.invoke(currentPos)
+                                        dragCalibrationHandle = 2
+                                    }
                                 }
                             }
                             AnalysisMode.SET_AIM_POINT -> {

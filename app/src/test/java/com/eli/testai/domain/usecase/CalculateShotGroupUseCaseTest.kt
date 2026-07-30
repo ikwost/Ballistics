@@ -24,10 +24,29 @@ class CalculateShotGroupUseCaseTest {
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f
         )
-        val singleImpact = listOf(BulletImpact("1", Offset(10f, 10f)))
+        val emptyImpacts = emptyList<BulletImpact>()
 
-        val result = useCase(singleImpact, calibration)
+        val result = useCase(emptyImpacts, calibration)
         assertNull(result)
+    }
+
+    @Test
+    fun invoke_withSingleShot_calculatesZeroingClicksAndZeroSpread() {
+        val calibration = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f),
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceValue = 100.0f,
+            turretIncrement = TurretIncrement.MOA_QUARTER
+        )
+        val singleImpact = listOf(BulletImpact("1", Offset(125f, 0f))) // 0.25 in right
+
+        val result = useCase(singleImpact, calibration, aimPoint = Offset(100f, 0f))
+        assertNotNull(result)
+        assertEquals(1, result?.shotCount)
+        assertEquals(0f, result?.extremeSpreadInches ?: -1f, 0.001f)
+        assertEquals(1, result?.windageClicks)
     }
 
     @Test
