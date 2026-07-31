@@ -2,7 +2,7 @@ package com.eli.testai.ui.target.components
 
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
-import android.media.ExifInterface
+import androidx.exifinterface.media.ExifInterface
 import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -365,7 +365,7 @@ fun TargetCanvasOverlay(
                 val drawWidth = (imageWidth * scale).toInt()
                 val drawHeight = (imageHeight * scale).toInt()
                 val left = ((canvasWidth - drawWidth) / 2f).toInt()
-                val top = ((canvasHeight - drawHeight) / 2f).toInt()
+                val top = 0
 
                 drawImage(
                     image = targetBitmap,
