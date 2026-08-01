@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Remove
@@ -48,9 +49,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -67,6 +70,13 @@ import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.ui.target.AnalysisMode
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Crop
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
+import com.eli.testai.domain.util.PerspectiveQuad
 import java.util.Locale
 import kotlin.math.hypot
 
@@ -81,10 +91,19 @@ fun TargetCanvasOverlay(
     targetImageUri: String? = null,
     imageRotationDegrees: Float = 0f,
     showTargetGrid: Boolean = true,
+    isPerspectiveMode: Boolean = false,
+    perspectiveQuad: PerspectiveQuad? = null,
+    isQuadValid: Boolean = true,
+    isPerspectiveProcessing: Boolean = false,
     onTap: (Offset) -> Unit,
     onDragP1: ((Offset) -> Unit)? = null,
     onDragP2: ((Offset) -> Unit)? = null,
     onDragImpact: ((index: Int, offset: Offset) -> Unit)? = null,
+    onStartPerspectiveEdit: (canvasWidth: Float, canvasHeight: Float, bitmapWidth: Int, bitmapHeight: Int) -> Unit = { _, _, _, _ -> },
+    onUpdatePerspectiveCorner: (cornerIndex: Int, offset: Offset) -> Unit = { _, _ -> },
+    onApprovePerspective: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
+    onDiscardPerspective: () -> Unit = {},
+    onToggleGrid: () -> Unit = {},
     onTakeCameraPhoto: () -> Unit = {},
     onPickGalleryPhoto: () -> Unit = {},
     onRotatePhoto: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
@@ -99,7 +118,7 @@ fun TargetCanvasOverlay(
 
     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
 
-    androidx.compose.runtime.LaunchedEffect(targetImageUri) {
+    androidx.compose.runtime.LaunchedEffect(targetImageUri, isPerspectiveMode) {
         zoomScale = 1.0f
         panOffset = Offset.Zero
     }
@@ -112,6 +131,8 @@ fun TargetCanvasOverlay(
     val currentOnDragP2 by rememberUpdatedState(onDragP2)
     val currentOnDragImpact by rememberUpdatedState(onDragImpact)
     val currentOnTap by rememberUpdatedState(onTap)
+    val currentPerspectiveQuad by rememberUpdatedState(perspectiveQuad)
+    val currentOnUpdatePerspectiveCorner by rememberUpdatedState(onUpdatePerspectiveCorner)
 
     val targetBitmap: ImageBitmap? = remember(targetImageUri, imageRotationDegrees) {
         if (targetImageUri == null) null
@@ -212,8 +233,8 @@ fun TargetCanvasOverlay(
                     translationX = panOffset.x,
                     translationY = panOffset.y
                 )
-                .pointerInput(mode, targetImageUri) {
-                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Live Placement + Drag-to-Adjust Option A)
+                .pointerInput(mode, targetImageUri, isPerspectiveMode) {
+                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Live Placement + Drag-to-Adjust + Perspective Warp Handles)
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         var isPinching = false
@@ -221,6 +242,7 @@ fun TargetCanvasOverlay(
                         var dragCalibrationHandle: Int? = null
                         var dragImpactIndex: Int? = null
                         var isDraggingAimPoint = false
+                        var dragPerspectiveCornerIndex: Int? = null
 
                         val canvasWidth = size.width.toFloat()
                         val canvasHeight = size.height.toFloat()
@@ -231,52 +253,78 @@ fun TargetCanvasOverlay(
                         )
 
                         var currentPos = clampPos(down.position)
-
                         val handleRadius = 52f
-                        val currentP1 = currentCalibration.referenceP1
-                        val currentP2 = currentCalibration.referenceP2
-                        val activeAimPoint = currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint
 
-                        when (mode) {
-                            AnalysisMode.CALIBRATE_SCALE -> {
-                                if (targetImageUri == null) {
-                                    currentOnTap(currentPos)
-                                } else {
-                                    val nearP1 = currentP1 != null && hypot((currentPos.x - currentP1.x).toDouble(), (currentPos.y - currentP1.y).toDouble()) <= handleRadius
-                                    val nearP2 = currentP2 != null && hypot((currentPos.x - currentP2.x).toDouble(), (currentPos.y - currentP2.y).toDouble()) <= handleRadius
-
-                                    if (nearP1) {
-                                        dragCalibrationHandle = 1
-                                        isDraggingExistingDot = true
-                                        currentOnDragP1?.invoke(currentPos)
-                                    } else if (nearP2) {
-                                        dragCalibrationHandle = 2
-                                        isDraggingExistingDot = true
-                                        currentOnDragP2?.invoke(currentPos)
-                                    } else if (currentP1 == null || currentP2 != null) {
-                                        currentOnDragP1?.invoke(currentPos)
-                                        dragCalibrationHandle = 1
-                                    } else {
-                                        currentOnDragP2?.invoke(currentPos)
-                                        dragCalibrationHandle = 2
-                                    }
-                                }
-                            }
-                            AnalysisMode.SET_AIM_POINT -> {
-                                isDraggingAimPoint = true
-                                if (activeAimPoint != null && hypot((currentPos.x - activeAimPoint.x).toDouble(), (currentPos.y - activeAimPoint.y).toDouble()) <= handleRadius) {
-                                    isDraggingExistingDot = true
-                                }
-                                currentOnTap(currentPos)
-                            }
-                            AnalysisMode.MARK_IMPACTS -> {
-                                val hitIdx = currentImpacts.indexOfFirst { impact ->
-                                    hypot((currentPos.x - impact.offset.x).toDouble(), (currentPos.y - impact.offset.y).toDouble()) <= handleRadius
+                        if (isPerspectiveMode) {
+                            val currentQuad = currentPerspectiveQuad
+                            if (currentQuad != null) {
+                                val corners = listOf(
+                                    currentQuad.topLeft,
+                                    currentQuad.topRight,
+                                    currentQuad.bottomRight,
+                                    currentQuad.bottomLeft
+                                )
+                                val hitIdx = corners.indexOfFirst { corner ->
+                                    hypot((currentPos.x - corner.x).toDouble(), (currentPos.y - corner.y).toDouble()) <= handleRadius
                                 }
                                 if (hitIdx != -1) {
-                                    dragImpactIndex = hitIdx
-                                    isDraggingExistingDot = true
-                                    currentOnDragImpact?.invoke(hitIdx, currentPos)
+                                    dragPerspectiveCornerIndex = hitIdx
+                                } else {
+                                    val closestIdx = corners.indices.minByOrNull { idx ->
+                                        hypot((currentPos.x - corners[idx].x).toDouble(), (currentPos.y - corners[idx].y).toDouble())
+                                    } ?: 0
+                                    dragPerspectiveCornerIndex = closestIdx
+                                }
+                                dragPerspectiveCornerIndex?.let { cornerIdx ->
+                                    currentOnUpdatePerspectiveCorner(cornerIdx, currentPos)
+                                }
+                            }
+                        } else {
+                            val currentP1 = currentCalibration.referenceP1
+                            val currentP2 = currentCalibration.referenceP2
+                            val activeAimPoint = currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint
+
+                            when (mode) {
+                                AnalysisMode.CALIBRATE_SCALE -> {
+                                    if (targetImageUri == null) {
+                                        currentOnTap(currentPos)
+                                    } else {
+                                        val nearP1 = currentP1 != null && hypot((currentPos.x - currentP1.x).toDouble(), (currentPos.y - currentP1.y).toDouble()) <= handleRadius
+                                        val nearP2 = currentP2 != null && hypot((currentPos.x - currentP2.x).toDouble(), (currentPos.y - currentP2.y).toDouble()) <= handleRadius
+
+                                        if (nearP1) {
+                                            dragCalibrationHandle = 1
+                                            isDraggingExistingDot = true
+                                            currentOnDragP1?.invoke(currentPos)
+                                        } else if (nearP2) {
+                                            dragCalibrationHandle = 2
+                                            isDraggingExistingDot = true
+                                            currentOnDragP2?.invoke(currentPos)
+                                        } else if (currentP1 == null || currentP2 != null) {
+                                            currentOnDragP1?.invoke(currentPos)
+                                            dragCalibrationHandle = 1
+                                        } else {
+                                            currentOnDragP2?.invoke(currentPos)
+                                            dragCalibrationHandle = 2
+                                        }
+                                    }
+                                }
+                                AnalysisMode.SET_AIM_POINT -> {
+                                    isDraggingAimPoint = true
+                                    if (activeAimPoint != null && hypot((currentPos.x - activeAimPoint.x).toDouble(), (currentPos.y - activeAimPoint.y).toDouble()) <= handleRadius) {
+                                        isDraggingExistingDot = true
+                                    }
+                                    currentOnTap(currentPos)
+                                }
+                                AnalysisMode.MARK_IMPACTS -> {
+                                    val hitIdx = currentImpacts.indexOfFirst { impact ->
+                                        hypot((currentPos.x - impact.offset.x).toDouble(), (currentPos.y - impact.offset.y).toDouble()) <= handleRadius
+                                    }
+                                    if (hitIdx != -1) {
+                                        dragImpactIndex = hitIdx
+                                        isDraggingExistingDot = true
+                                        currentOnDragImpact?.invoke(hitIdx, currentPos)
+                                    }
                                 }
                             }
                         }
@@ -314,7 +362,11 @@ fun TargetCanvasOverlay(
                                 activeTouchPos = currentPos
                                 change.consume()
 
-                                if (dragCalibrationHandle != null) {
+                                if (isPerspectiveMode) {
+                                    dragPerspectiveCornerIndex?.let { cornerIdx ->
+                                        currentOnUpdatePerspectiveCorner(cornerIdx, currentPos)
+                                    }
+                                } else if (dragCalibrationHandle != null) {
                                     when (dragCalibrationHandle) {
                                         1 -> currentOnDragP1?.invoke(currentPos)
                                         2 -> currentOnDragP2?.invoke(currentPos)
@@ -332,7 +384,11 @@ fun TargetCanvasOverlay(
                         activeTouchPos = null
 
                         if (!isPinching) {
-                            if (mode == AnalysisMode.CALIBRATE_SCALE && dragCalibrationHandle != null) {
+                            if (isPerspectiveMode) {
+                                dragPerspectiveCornerIndex?.let { cornerIdx ->
+                                    currentOnUpdatePerspectiveCorner(cornerIdx, finalPos)
+                                }
+                            } else if (mode == AnalysisMode.CALIBRATE_SCALE && dragCalibrationHandle != null) {
                                 when (dragCalibrationHandle) {
                                     1 -> currentOnDragP1?.invoke(finalPos)
                                     2 -> currentOnDragP2?.invoke(finalPos)
@@ -356,7 +412,7 @@ fun TargetCanvasOverlay(
                 canvasSize = size
             }
 
-            // 1. Draw Target Image maintaining Aspect Ratio
+            // 1. Draw Target Image (Live 60fps Perspective Warp Matrix preview during drag when in Perspective Mode)
             if (targetBitmap != null) {
                 val imageWidth = targetBitmap.width.toFloat()
                 val imageHeight = targetBitmap.height.toFloat()
@@ -367,15 +423,60 @@ fun TargetCanvasOverlay(
                 val left = ((canvasWidth - drawWidth) / 2f).toInt()
                 val top = 0
 
-                drawImage(
-                    image = targetBitmap,
-                    dstOffset = IntOffset(left, top),
-                    dstSize = IntSize(drawWidth, drawHeight)
-                )
+                if (isPerspectiveMode && perspectiveQuad != null && isQuadValid) {
+                    val nativeCanvas = drawContext.canvas.nativeCanvas
+                    val bmp = targetBitmap.asAndroidBitmap()
+
+                    val pTL = perspectiveQuad.topLeft
+                    val pTR = perspectiveQuad.topRight
+                    val pBR = perspectiveQuad.bottomRight
+                    val pBL = perspectiveQuad.bottomLeft
+
+                    val topEdge = hypot(pTR.x - pTL.x, pTR.y - pTL.y)
+                    val bottomEdge = hypot(pBR.x - pBL.x, pBR.y - pBL.y)
+                    val leftEdge = hypot(pBL.x - pTL.x, pBL.y - pTL.y)
+                    val rightEdge = hypot(pBR.x - pTR.x, pBR.y - pTR.y)
+
+                    val refW = (topEdge + bottomEdge) / 2f
+                    val refH = (leftEdge + rightEdge) / 2f
+
+                    val centerX = (pTL.x + pTR.x + pBR.x + pBL.x) / 4f
+                    val centerY = (pTL.y + pTR.y + pBR.y + pBL.y) / 4f
+
+                    val src = floatArrayOf(
+                        pTL.x, pTL.y,
+                        pTR.x, pTR.y,
+                        pBR.x, pBR.y,
+                        pBL.x, pBL.y
+                    )
+                    val dst = floatArrayOf(
+                        centerX - refW / 2f, centerY - refH / 2f,
+                        centerX + refW / 2f, centerY - refH / 2f,
+                        centerX + refW / 2f, centerY + refH / 2f,
+                        centerX - refW / 2f, centerY + refH / 2f
+                    )
+
+                    val warpMatrix = Matrix()
+                    warpMatrix.setPolyToPoly(src, 0, dst, 0, 4)
+
+                    val baseMatrix = Matrix()
+                    baseMatrix.setScale(scale, scale)
+                    baseMatrix.postTranslate(left.toFloat(), top.toFloat())
+                    baseMatrix.postConcat(warpMatrix)
+
+                    val paint = android.graphics.Paint().apply { isFilterBitmap = true }
+                    nativeCanvas.drawBitmap(bmp, baseMatrix, paint)
+                } else {
+                    drawImage(
+                        image = targetBitmap,
+                        dstOffset = IntOffset(left, top),
+                        dstSize = IntSize(drawWidth, drawHeight)
+                    )
+                }
             }
 
-            // Draw Calibrated Physical Precision Grid Overlay if Enabled
-            if (showTargetGrid) {
+            // Draw Calibrated Physical Precision Grid Overlay if Enabled (Always ON during Perspective Mode)
+            if (showTargetGrid || isPerspectiveMode) {
                 val p1Dot = if (targetImageUri != null) calibration.referenceP1 else null
                 val p2Dot = if (targetImageUri != null) calibration.referenceP2 else null
 
@@ -511,7 +612,7 @@ fun TargetCanvasOverlay(
 
             val bulletRadiusPixels = (calibration.caliber.diameterInches * pixelsPerInch / 2f).coerceAtLeast(12f)
 
-            if (targetBitmap != null) {
+            if (targetBitmap != null && !isPerspectiveMode) {
                 groups.forEachIndexed { groupIdx, group ->
                     val groupColor = Color(group.colorHex)
                     val isActiveGroup = groupIdx == activeGroupIndex
@@ -597,18 +698,66 @@ fun TargetCanvasOverlay(
                 }
             }
 
-            // 4. Draw Live Touch Press-and-Drag Preview Indicator under Finger
+            // 4. Draw Perspective Quad Overlay when in Perspective Mode
+            if (isPerspectiveMode && perspectiveQuad != null) {
+                val pTL = perspectiveQuad.topLeft
+                val pTR = perspectiveQuad.topRight
+                val pBR = perspectiveQuad.bottomRight
+                val pBL = perspectiveQuad.bottomLeft
+
+                val quadColor = if (isQuadValid) Color(0xFF00E5FF) else Color(0xFFFF1744)
+
+                // 1. Outer Dark Mask (inverted clip)
+                val maskPath = Path().apply {
+                    fillType = PathFillType.EvenOdd
+                    moveTo(0f, 0f)
+                    lineTo(canvasWidth, 0f)
+                    lineTo(canvasWidth, canvasHeight)
+                    lineTo(0f, canvasHeight)
+                    close()
+                    moveTo(pTL.x, pTL.y)
+                    lineTo(pTR.x, pTR.y)
+                    lineTo(pBR.x, pBR.y)
+                    lineTo(pBL.x, pBL.y)
+                    close()
+                }
+                drawPath(path = maskPath, color = Color(0x99000000))
+
+                // 2. Quad Boundary Lines (Dual Stroke)
+                val borderPath = Path().apply {
+                    moveTo(pTL.x, pTL.y)
+                    lineTo(pTR.x, pTR.y)
+                    lineTo(pBR.x, pBR.y)
+                    lineTo(pBL.x, pBL.y)
+                    close()
+                }
+                drawPath(path = borderPath, color = Color(0x66000000), style = Stroke(width = 4f))
+                drawPath(path = borderPath, color = quadColor, style = Stroke(width = 2.5f))
+
+                // 3. Draggable Corner Handles with High-Contrast Dual Stroke
+                val corners = listOf(pTL, pTR, pBR, pBL)
+                corners.forEach { pos ->
+                    drawCircle(color = Color.Black, radius = 24f, center = pos)
+                    drawCircle(color = quadColor, radius = 20f, center = pos)
+                    drawCircle(color = Color.Black, radius = 8f, center = pos)
+                    drawCircle(color = quadColor, radius = 4f, center = pos)
+                }
+            }
+
+            // 5. Draw Live Touch Press-and-Drag Preview Indicator under Finger
             activeTouchPos?.let { pos ->
-                if (mode == AnalysisMode.MARK_IMPACTS) {
-                    drawCircle(color = Color.Yellow, radius = bulletRadiusPixels, center = pos, style = Stroke(width = 3.5f))
-                    drawCircle(color = Color.Yellow, radius = 4f, center = pos)
-                    drawLine(color = Color.Yellow, start = Offset(pos.x - 36f, pos.y), end = Offset(pos.x + 36f, pos.y), strokeWidth = 2f)
-                    drawLine(color = Color.Yellow, start = Offset(pos.x, pos.y - 36f), end = Offset(pos.x, pos.y + 36f), strokeWidth = 2f)
-                } else if (mode == AnalysisMode.SET_AIM_POINT) {
-                    drawCircle(color = Color(0xFF00E5FF), radius = 30f, center = pos, style = Stroke(width = 3.5f))
-                    drawCircle(color = Color(0xFF00E5FF), radius = 6f, center = pos)
-                    drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x - 45f, pos.y), end = Offset(pos.x + 45f, pos.y), strokeWidth = 2.5f)
-                    drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x, pos.y - 45f), end = Offset(pos.x, pos.y + 45f), strokeWidth = 2.5f)
+                if (!isPerspectiveMode) {
+                    if (mode == AnalysisMode.MARK_IMPACTS) {
+                        drawCircle(color = Color.Yellow, radius = bulletRadiusPixels, center = pos, style = Stroke(width = 3.5f))
+                        drawCircle(color = Color.Yellow, radius = 4f, center = pos)
+                        drawLine(color = Color.Yellow, start = Offset(pos.x - 36f, pos.y), end = Offset(pos.x + 36f, pos.y), strokeWidth = 2f)
+                        drawLine(color = Color.Yellow, start = Offset(pos.x, pos.y - 36f), end = Offset(pos.x, pos.y + 36f), strokeWidth = 2f)
+                    } else if (mode == AnalysisMode.SET_AIM_POINT) {
+                        drawCircle(color = Color(0xFF00E5FF), radius = 30f, center = pos, style = Stroke(width = 3.5f))
+                        drawCircle(color = Color(0xFF00E5FF), radius = 6f, center = pos)
+                        drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x - 45f, pos.y), end = Offset(pos.x + 45f, pos.y), strokeWidth = 2.5f)
+                        drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x, pos.y - 45f), end = Offset(pos.x, pos.y + 45f), strokeWidth = 2.5f)
+                    }
                 }
             }
         }
@@ -671,7 +820,7 @@ fun TargetCanvasOverlay(
             }
         }
 
-        // Floating M3 Zoom Controls (+ / - / Reset)
+        // Floating M3 Action Column (Zoom / Perspective Controls)
         if (targetBitmap != null) {
             Surface(
                 modifier = Modifier
@@ -685,33 +834,78 @@ fun TargetCanvasOverlay(
                     modifier = Modifier.padding(4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    IconButton(
-                        onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    IconButton(
-                        onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    IconButton(
-                        onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
-                    }
-                    if (zoomScale > 1.0f || panOffset != Offset.Zero) {
+                    if (isPerspectiveMode) {
+                        // Perspective Editing Mode Controls: Approve / Discard
+                        if (isPerspectiveProcessing) {
+                            CircularProgressIndicator(
+                                modifier = Modifier
+                                    .padding(6.dp)
+                                    .size(24.dp),
+                                strokeWidth = 2.5.dp
+                            )
+                        } else {
+                            IconButton(
+                                onClick = { onApprovePerspective(canvasSize.width, canvasSize.height) },
+                                enabled = isQuadValid,
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = "Approve Perspective Warp",
+                                    tint = if (isQuadValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                )
+                            }
+                            IconButton(
+                                onClick = onDiscardPerspective,
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Discard Perspective Edits",
+                                    tint = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
+                    } else {
+                        // Default Mode Controls: Zoom In, Zoom Out, Rotate, Perspective, Reset Zoom
                         IconButton(
-                            onClick = {
-                                zoomScale = 1.0f
-                                panOffset = Offset.Zero
-                            },
+                            onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
                             modifier = Modifier.size(36.dp)
                         ) {
-                            Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                            Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        IconButton(
+                            onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        IconButton(
+                            onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
+                        }
+                        IconButton(
+                            onClick = { onStartPerspectiveEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Crop,
+                                contentDescription = "Target Perspective Correction",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        if (zoomScale > 1.0f || panOffset != Offset.Zero) {
+                            IconButton(
+                                onClick = {
+                                    zoomScale = 1.0f
+                                    panOffset = Offset.Zero
+                                },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                            }
                         }
                     }
                 }

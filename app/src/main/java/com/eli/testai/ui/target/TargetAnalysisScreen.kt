@@ -313,6 +313,20 @@ private fun TargetAnalysisSuccessContent(
                     targetImageUri = successState.targetImageUri,
                     imageRotationDegrees = successState.imageRotationDegrees,
                     showTargetGrid = successState.showTargetGrid,
+                    isPerspectiveMode = successState.isPerspectiveMode,
+                    perspectiveQuad = successState.perspectiveQuad,
+                    isQuadValid = successState.isQuadValid,
+                    isPerspectiveProcessing = successState.isPerspectiveProcessing,
+                    onStartPerspectiveEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartPerspectiveEdit(w, h, bw, bh)) },
+                    onUpdatePerspectiveCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdatePerspectiveCorner(idx, offset)) },
+                    onApprovePerspective = { w, h ->
+                        onAction(TargetAnalysisUiAction.ApprovePerspective(w, h, context))
+                        scope.launch {
+                            snackbarHostState.showSnackbar("Perspective warp applied. Scale calibration reset for straightened image.")
+                        }
+                    },
+                    onDiscardPerspective = { onAction(TargetAnalysisUiAction.DiscardPerspective) },
+                    onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,
                     onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
@@ -467,7 +481,7 @@ private fun TargetAnalysisSuccessContent(
                     }
                 }
 
-                if (successState.showStatsCard) {
+                if (successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS) {
                     BallisticStatsCard(
                         calibration = successState.calibration,
                         activeGroup = successState.activeGroup,

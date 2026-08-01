@@ -9,6 +9,7 @@ import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.domain.util.PerspectiveQuad
 
 /**
  * Mode Step for Ballistic-X workflow
@@ -61,10 +62,14 @@ sealed interface TargetAnalysisUiState {
         ),
         val activeGroupIndex: Int = 0,
         val showStatsCard: Boolean = true,
-        val showTargetGrid: Boolean = true,
+        val showTargetGrid: Boolean = false,
         val showMetadataDialog: Boolean = false,
         val zoomScale: Float = 1.0f,
-        val showGroupRow: Boolean = false
+        val showGroupRow: Boolean = false,
+        val isPerspectiveMode: Boolean = false,
+        val perspectiveQuad: PerspectiveQuad? = null,
+        val originalTargetImageUri: String? = null,
+        val isPerspectiveProcessing: Boolean = false
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)
@@ -74,6 +79,12 @@ sealed interface TargetAnalysisUiState {
 
         val result: ShotGroupResult?
             get() = activeGroup?.result
+
+        val isQuadValid: Boolean
+            get() {
+                val q = perspectiveQuad ?: return false
+                return com.eli.testai.domain.util.PerspectiveWarpUtil.isConvexQuad(q)
+            }
     }
 
     data class Error(val message: String) : TargetAnalysisUiState
@@ -113,4 +124,8 @@ sealed interface TargetAnalysisUiAction {
     data class UpdateMetadata(val metadata: TargetMetadata) : TargetAnalysisUiAction
     data class ToggleMetadataDialog(val show: Boolean) : TargetAnalysisUiAction
     data class SetZoomScale(val scale: Float) : TargetAnalysisUiAction
+    data class StartPerspectiveEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
+    data class UpdatePerspectiveCorner(val cornerIndex: Int, val offset: Offset) : TargetAnalysisUiAction
+    data class ApprovePerspective(val canvasWidth: Float, val canvasHeight: Float, val context: android.content.Context) : TargetAnalysisUiAction
+    data object DiscardPerspective : TargetAnalysisUiAction
 }

@@ -1,5 +1,7 @@
 package com.eli.testai.ui.target
 
+import android.content.Context
+import android.net.Uri
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -12,6 +14,8 @@ import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
+import com.eli.testai.domain.util.PerspectiveQuad
+import com.eli.testai.domain.util.PerspectiveWarpUtil
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,6 +23,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.util.UUID
 import kotlin.math.hypot
 import kotlin.math.roundToInt
@@ -54,7 +59,11 @@ private data class UiControlsState(
     val showTargetGrid: Boolean,
     val showMetadataDialog: Boolean,
     val zoomScale: Float,
-    val showGroupRow: Boolean
+    val showGroupRow: Boolean,
+    val isPerspectiveMode: Boolean,
+    val perspectiveQuad: PerspectiveQuad?,
+    val originalTargetImageUri: String?,
+    val isPerspectiveProcessing: Boolean
 )
 
 class TargetAnalysisViewModel(
@@ -72,6 +81,12 @@ class TargetAnalysisViewModel(
     private val showMetadataDialogFlow = savedStateHandle.getStateFlow("show_meta_dialog", false)
     private val zoomScaleFlow = savedStateHandle.getStateFlow("zoom_scale", 1.0f)
     private val showGroupRowFlow = savedStateHandle.getStateFlow("show_group_row", false)
+
+    // Perspective correction state flows
+    private val isPerspectiveModeFlow = MutableStateFlow(false)
+    private val perspectiveQuadFlow = MutableStateFlow<PerspectiveQuad?>(null)
+    private val originalTargetImageUriFlow = MutableStateFlow<String?>(null)
+    private val isPerspectiveProcessingFlow = MutableStateFlow(false)
 
     // 2. Data Streams
     private val calibrationFlow = MutableStateFlow(
@@ -126,7 +141,7 @@ class TargetAnalysisViewModel(
         UiToggles(showStats, showGrid, showMeta, zoom, showGroupRow)
     }
 
-    // Tier 2 Stream: Full UI Controls (5-flow combine, 100% type-safe)
+    // Tier 2 Stream: Full UI Controls (multi-flow combine, 100% type-safe)
     private val uiControlsStream = combine(
         modeFlow,
         targetImageUriFlow,
@@ -143,15 +158,22 @@ class TargetAnalysisViewModel(
             showTargetGrid = toggles.showTargetGrid,
             showMetadataDialog = toggles.showMetadataDialog,
             zoomScale = toggles.zoomScale,
-            showGroupRow = toggles.showGroupRow
+            showGroupRow = toggles.showGroupRow,
+            isPerspectiveMode = false,
+            perspectiveQuad = null,
+            originalTargetImageUri = null,
+            isPerspectiveProcessing = false
         )
     }
 
     // Combined NiA 2-Tier Pipeline Output
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
         ballisticDomainStream,
-        uiControlsStream
-    ) { domainState, controls ->
+        uiControlsStream,
+        isPerspectiveModeFlow,
+        perspectiveQuadFlow,
+        originalTargetImageUriFlow
+    ) { domainState, controls, isPerspMode, perspQuad, origUri ->
         val validGroupIndex = controls.activeGroupIndex.coerceIn(
             0,
             (domainState.groups.size - 1).coerceAtLeast(0)
@@ -168,7 +190,11 @@ class TargetAnalysisViewModel(
             showTargetGrid = controls.showTargetGrid,
             showMetadataDialog = controls.showMetadataDialog,
             zoomScale = controls.zoomScale,
-            showGroupRow = controls.showGroupRow
+            showGroupRow = controls.showGroupRow,
+            isPerspectiveMode = isPerspMode,
+            perspectiveQuad = perspQuad,
+            originalTargetImageUri = origUri,
+            isPerspectiveProcessing = isPerspectiveProcessingFlow.value
         ) as TargetAnalysisUiState
     }
     .catch { emit(TargetAnalysisUiState.Error(it.message ?: "Target Analysis Pipeline Error")) }
@@ -184,6 +210,8 @@ class TargetAnalysisViewModel(
                 val previousUri = savedStateHandle.get<String?>("target_image_uri")
                 savedStateHandle["target_image_uri"] = action.uriString
                 savedStateHandle["image_rotation"] = 0f
+                // Auto-discard perspective mode on photo change
+                discardPerspectiveState()
                 if (previousUri != action.uriString) {
                     resetCalibrationState()
                 }
@@ -193,6 +221,7 @@ class TargetAnalysisViewModel(
                 savedStateHandle["image_rotation"] = 0f
                 savedStateHandle["show_target_grid"] = false
                 savedStateHandle["mode"] = AnalysisMode.CALIBRATE_SCALE
+                discardPerspectiveState()
                 resetCalibrationState()
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
@@ -230,18 +259,13 @@ class TargetAnalysisViewModel(
                 calibrationFlow.update { it.copy(referenceP1 = action.offset) }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
-                var isP2Set = false
                 calibrationFlow.update { current ->
                     val p1 = current.referenceP1
                     if (p1 != null && hypot((action.offset.x - p1.x).toDouble(), (action.offset.y - p1.y).toDouble()) < 10.0) {
                         current
                     } else {
-                        isP2Set = true
                         current.copy(referenceP2 = action.offset)
                     }
-                }
-                if (isP2Set) {
-                    savedStateHandle["show_target_grid"] = true
                 }
             }
             is TargetAnalysisUiAction.UpdateReferenceLength -> {
@@ -414,6 +438,10 @@ class TargetAnalysisViewModel(
                 resetCalibrationState()
             }
             is TargetAnalysisUiAction.SetMode -> {
+                // Auto-discard perspective if switching modes during perspective edit
+                if (isPerspectiveModeFlow.value) {
+                    discardPerspectiveState()
+                }
                 savedStateHandle["mode"] = action.mode
             }
             is TargetAnalysisUiAction.ToggleStatsCard -> {
@@ -421,7 +449,7 @@ class TargetAnalysisViewModel(
                 savedStateHandle["show_stats_card"] = !current
             }
             is TargetAnalysisUiAction.ToggleTargetGrid -> {
-                val current = savedStateHandle.get<Boolean>("show_target_grid") ?: false
+                val current = showTargetGridFlow.value
                 savedStateHandle["show_target_grid"] = !current
             }
             is TargetAnalysisUiAction.ToggleGroupRow -> {
@@ -460,6 +488,69 @@ class TargetAnalysisViewModel(
             is TargetAnalysisUiAction.SetZoomScale -> {
                 savedStateHandle["zoom_scale"] = action.scale.coerceIn(1.0f, 4.0f)
             }
+            is TargetAnalysisUiAction.StartPerspectiveEdit -> {
+                val quad = PerspectiveWarpUtil.createDefaultQuad(
+                    action.canvasWidth,
+                    action.canvasHeight,
+                    action.bitmapWidth,
+                    action.bitmapHeight
+                )
+                perspectiveQuadFlow.value = quad
+                isPerspectiveModeFlow.value = true
+                // Preserve the current URI as original (if not already in a re-edit)
+                if (originalTargetImageUriFlow.value == null) {
+                    originalTargetImageUriFlow.value = savedStateHandle.get<String?>("target_image_uri")
+                }
+                // Reset zoom/pan for full visibility (handled in composable via LaunchedEffect)
+                savedStateHandle["zoom_scale"] = 1.0f
+            }
+            is TargetAnalysisUiAction.UpdatePerspectiveCorner -> {
+                val currentQuad = perspectiveQuadFlow.value ?: return
+                val newQuad = when (action.cornerIndex) {
+                    0 -> currentQuad.copy(topLeft = action.offset)
+                    1 -> currentQuad.copy(topRight = action.offset)
+                    2 -> currentQuad.copy(bottomRight = action.offset)
+                    3 -> currentQuad.copy(bottomLeft = action.offset)
+                    else -> currentQuad
+                }
+                perspectiveQuadFlow.value = newQuad
+            }
+            is TargetAnalysisUiAction.ApprovePerspective -> {
+                val quad = perspectiveQuadFlow.value ?: return
+                if (!PerspectiveWarpUtil.isConvexQuad(quad)) return
+                val sourceUri = originalTargetImageUriFlow.value
+                    ?: savedStateHandle.get<String?>("target_image_uri") ?: return
+
+                isPerspectiveProcessingFlow.value = true
+                viewModelScope.launch {
+                    try {
+                        val warpedUri = PerspectiveWarpUtil.applyPerspectiveWarp(
+                            context = action.context,
+                            sourceImageUri = sourceUri,
+                            quad = quad,
+                            canvasWidth = action.canvasWidth,
+                            canvasHeight = action.canvasHeight
+                        )
+                        // Update target image and original reference URI to the new warped result
+                        val newUriString = warpedUri.toString()
+                        savedStateHandle["target_image_uri"] = newUriString
+                        originalTargetImageUriFlow.value = newUriString
+                        savedStateHandle["image_rotation"] = 0f
+                        // Exit perspective mode
+                        isPerspectiveModeFlow.value = false
+                        perspectiveQuadFlow.value = null
+                        isPerspectiveProcessingFlow.value = false
+                        // Reset calibration since geometry changed
+                        resetCalibrationState()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        isPerspectiveProcessingFlow.value = false
+                    }
+                }
+            }
+            is TargetAnalysisUiAction.DiscardPerspective -> {
+                discardPerspectiveState()
+            }
         }
     }
 
@@ -496,6 +587,23 @@ class TargetAnalysisViewModel(
                     impacts = emptyList()
                 )
             )
+        }
+    }
+
+    /**
+     * Cleanly exits perspective editing mode and restores pre-edit state.
+     */
+    private fun discardPerspectiveState() {
+        isPerspectiveModeFlow.value = false
+        perspectiveQuadFlow.value = null
+        isPerspectiveProcessingFlow.value = false
+        // Restore original image if it was preserved and we haven't approved yet
+        val origUri = originalTargetImageUriFlow.value
+        if (origUri != null) {
+            val currentUri = savedStateHandle.get<String?>("target_image_uri")
+            // Only restore if the current URI is different (meaning a warp was applied)
+            // On simple discard, the URI hasn't changed, so no restoration needed
+            originalTargetImageUriFlow.value = null
         }
     }
 }
