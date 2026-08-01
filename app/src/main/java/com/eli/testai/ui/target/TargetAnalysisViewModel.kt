@@ -570,6 +570,7 @@ class TargetAnalysisViewModel(
 
     private fun resetCalibrationState() {
         savedStateHandle["active_group_idx"] = 0
+        savedStateHandle["mode"] = AnalysisMode.CALIBRATE_SCALE
         calibrationFlow.update { current ->
             current.copy(
                 referenceP1 = null,
