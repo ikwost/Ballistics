@@ -819,8 +819,57 @@ fun TargetCanvasOverlay(
             }
         }
 
+        // Top-Middle Perspective Action Row
+        if (targetBitmap != null && isPerspectiveMode) {
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 12.dp),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shadowElevation = 6.dp
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (isPerspectiveProcessing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .padding(6.dp)
+                                .size(24.dp),
+                            strokeWidth = 2.5.dp
+                        )
+                    } else {
+                        IconButton(
+                            onClick = onDiscardPerspective,
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Discard Perspective Edits",
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
+                        IconButton(
+                            onClick = { onApprovePerspective(canvasSize.width, canvasSize.height) },
+                            enabled = isQuadValid,
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = "Approve Perspective Warp",
+                                tint = if (isQuadValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // Floating M3 Action Column (Zoom / Perspective Controls)
-        if (targetBitmap != null) {
+        if (targetBitmap != null && !isPerspectiveMode) {
             Surface(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -833,78 +882,44 @@ fun TargetCanvasOverlay(
                     modifier = Modifier.padding(4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    if (isPerspectiveMode) {
-                        // Perspective Editing Mode Controls: Approve / Discard
-                        if (isPerspectiveProcessing) {
-                            CircularProgressIndicator(
-                                modifier = Modifier
-                                    .padding(6.dp)
-                                    .size(24.dp),
-                                strokeWidth = 2.5.dp
-                            )
-                        } else {
-                            IconButton(
-                                onClick = { onApprovePerspective(canvasSize.width, canvasSize.height) },
-                                enabled = isQuadValid,
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = "Approve Perspective Warp",
-                                    tint = if (isQuadValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                                )
-                            }
-                            IconButton(
-                                onClick = onDiscardPerspective,
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = "Discard Perspective Edits",
-                                    tint = MaterialTheme.colorScheme.error
-                                )
-                            }
-                        }
-                    } else {
-                        // Default Mode Controls: Zoom In, Zoom Out, Rotate, Perspective, Reset Zoom
+                    // Default Mode Controls: Zoom In, Zoom Out, Rotate, Perspective, Reset Zoom
+                    IconButton(
+                        onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(
+                        onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(
+                        onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
+                    }
+                    IconButton(
+                        onClick = { onStartPerspectiveEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Crop,
+                            contentDescription = "Target Perspective Correction",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    if (zoomScale > 1.0f || panOffset != Offset.Zero) {
                         IconButton(
-                            onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+                            onClick = {
+                                zoomScale = 1.0f
+                                panOffset = Offset.Zero
+                            },
                             modifier = Modifier.size(36.dp)
                         ) {
-                            Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        IconButton(
-                            onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        IconButton(
-                            onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
-                        }
-                        IconButton(
-                            onClick = { onStartPerspectiveEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Crop,
-                                contentDescription = "Target Perspective Correction",
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        if (zoomScale > 1.0f || panOffset != Offset.Zero) {
-                            IconButton(
-                                onClick = {
-                                    zoomScale = 1.0f
-                                    panOffset = Offset.Zero
-                                },
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
-                            }
+                            Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
