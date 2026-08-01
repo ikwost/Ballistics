@@ -1,7 +1,6 @@
 package com.eli.testai.ui.target
 
 import android.net.Uri
-import androidx.core.content.FileProvider
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,7 +26,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
@@ -47,24 +45,23 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.launch
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Surface
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -72,7 +69,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eli.testai.R
@@ -83,6 +80,7 @@ import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.ui.target.components.BallisticStatsCard
 import com.eli.testai.ui.target.components.TargetCanvasOverlay
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
 
@@ -317,6 +315,10 @@ private fun TargetAnalysisSuccessContent(
                     perspectiveQuad = successState.perspectiveQuad,
                     isQuadValid = successState.isQuadValid,
                     isPerspectiveProcessing = successState.isPerspectiveProcessing,
+                    isCropMode = successState.isCropMode,
+                    cropRect = successState.cropRect,
+                    isCropRectValid = successState.isCropRectValid,
+                    isCropProcessing = successState.isCropProcessing,
                     onStartPerspectiveEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartPerspectiveEdit(w, h, bw, bh)) },
                     onUpdatePerspectiveCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdatePerspectiveCorner(idx, offset)) },
                     onApprovePerspective = { w, h ->
@@ -326,6 +328,15 @@ private fun TargetAnalysisSuccessContent(
                         }
                     },
                     onDiscardPerspective = { onAction(TargetAnalysisUiAction.DiscardPerspective) },
+                    onStartCropEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartCropEdit(w, h, bw, bh)) },
+                    onUpdateCropCorner = { idx, offset, w, h -> onAction(TargetAnalysisUiAction.UpdateCropCorner(idx, offset, w, h)) },
+                    onApproveCrop = { w, h ->
+                        onAction(TargetAnalysisUiAction.ApproveCrop(w, h, context))
+                        scope.launch {
+                            snackbarHostState.showSnackbar("Target cropped. Scale calibration reset for cropped image.")
+                        }
+                    },
+                    onDiscardCrop = { onAction(TargetAnalysisUiAction.DiscardCrop) },
                     onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,

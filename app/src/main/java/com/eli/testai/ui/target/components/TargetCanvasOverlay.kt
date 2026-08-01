@@ -21,9 +21,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Crop
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Remove
@@ -94,6 +95,10 @@ fun TargetCanvasOverlay(
     perspectiveQuad: PerspectiveQuad? = null,
     isQuadValid: Boolean = true,
     isPerspectiveProcessing: Boolean = false,
+    isCropMode: Boolean = false,
+    cropRect: com.eli.testai.domain.util.CropRect? = null,
+    isCropRectValid: Boolean = true,
+    isCropProcessing: Boolean = false,
     onTap: (Offset) -> Unit,
     onDragP1: ((Offset) -> Unit)? = null,
     onDragP2: ((Offset) -> Unit)? = null,
@@ -102,6 +107,10 @@ fun TargetCanvasOverlay(
     onUpdatePerspectiveCorner: (cornerIndex: Int, offset: Offset) -> Unit = { _, _ -> },
     onApprovePerspective: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
     onDiscardPerspective: () -> Unit = {},
+    onStartCropEdit: (canvasWidth: Float, canvasHeight: Float, bitmapWidth: Int, bitmapHeight: Int) -> Unit = { _, _, _, _ -> },
+    onUpdateCropCorner: (cornerIndex: Int, offset: Offset, canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _, _, _ -> },
+    onApproveCrop: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
+    onDiscardCrop: () -> Unit = {},
     onToggleGrid: () -> Unit = {},
     onTakeCameraPhoto: () -> Unit = {},
     onPickGalleryPhoto: () -> Unit = {},
@@ -117,7 +126,7 @@ fun TargetCanvasOverlay(
 
     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
 
-    androidx.compose.runtime.LaunchedEffect(targetImageUri, isPerspectiveMode) {
+    androidx.compose.runtime.LaunchedEffect(targetImageUri, isPerspectiveMode, isCropMode) {
         zoomScale = 1.0f
         panOffset = Offset.Zero
     }
@@ -132,6 +141,8 @@ fun TargetCanvasOverlay(
     val currentOnTap by rememberUpdatedState(onTap)
     val currentPerspectiveQuad by rememberUpdatedState(perspectiveQuad)
     val currentOnUpdatePerspectiveCorner by rememberUpdatedState(onUpdatePerspectiveCorner)
+    val currentCropRect by rememberUpdatedState(cropRect)
+    val currentOnUpdateCropCorner by rememberUpdatedState(onUpdateCropCorner)
 
     val targetBitmap: ImageBitmap? = remember(targetImageUri, imageRotationDegrees) {
         if (targetImageUri == null) null
@@ -232,8 +243,8 @@ fun TargetCanvasOverlay(
                     translationX = panOffset.x,
                     translationY = panOffset.y
                 )
-                .pointerInput(mode, targetImageUri, isPerspectiveMode) {
-                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Live Placement + Drag-to-Adjust + Perspective Warp Handles)
+                .pointerInput(mode, targetImageUri, isPerspectiveMode, isCropMode) {
+                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Live Placement + Drag-to-Adjust + Perspective & Crop Handles)
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         var isPinching = false
@@ -242,6 +253,7 @@ fun TargetCanvasOverlay(
                         var dragImpactIndex: Int? = null
                         var isDraggingAimPoint = false
                         var dragPerspectiveCornerIndex: Int? = null
+                        var dragCropCornerIndex: Int? = null
 
                         val canvasWidth = size.width.toFloat()
                         val canvasHeight = size.height.toFloat()
@@ -254,7 +266,31 @@ fun TargetCanvasOverlay(
                         var currentPos = clampPos(down.position)
                         val handleRadius = 52f
 
-                        if (isPerspectiveMode) {
+                        if (isCropMode) {
+                            val currentRect = currentCropRect
+                            if (currentRect != null) {
+                                val corners = listOf(
+                                    Offset(currentRect.left, currentRect.top),
+                                    Offset(currentRect.right, currentRect.top),
+                                    Offset(currentRect.right, currentRect.bottom),
+                                    Offset(currentRect.left, currentRect.bottom)
+                                )
+                                val hitIdx = corners.indexOfFirst { corner ->
+                                    hypot((currentPos.x - corner.x).toDouble(), (currentPos.y - corner.y).toDouble()) <= handleRadius
+                                }
+                                if (hitIdx != -1) {
+                                    dragCropCornerIndex = hitIdx
+                                } else {
+                                    val closestIdx = corners.indices.minByOrNull { idx ->
+                                        hypot((currentPos.x - corners[idx].x).toDouble(), (currentPos.y - corners[idx].y).toDouble())
+                                    } ?: 0
+                                    dragCropCornerIndex = closestIdx
+                                }
+                                 dragCropCornerIndex.let { cornerIdx ->
+                                    currentOnUpdateCropCorner(cornerIdx, currentPos, canvasWidth, canvasHeight)
+                                }
+                            }
+                        } else if (isPerspectiveMode) {
                             val currentQuad = currentPerspectiveQuad
                             if (currentQuad != null) {
                                 val corners = listOf(
@@ -274,7 +310,7 @@ fun TargetCanvasOverlay(
                                     } ?: 0
                                     dragPerspectiveCornerIndex = closestIdx
                                 }
-                                dragPerspectiveCornerIndex?.let { cornerIdx ->
+                                dragPerspectiveCornerIndex.let { cornerIdx ->
                                     currentOnUpdatePerspectiveCorner(cornerIdx, currentPos)
                                 }
                             }
@@ -361,7 +397,11 @@ fun TargetCanvasOverlay(
                                 activeTouchPos = currentPos
                                 change.consume()
 
-                                if (isPerspectiveMode) {
+                                if (isCropMode) {
+                                    dragCropCornerIndex?.let { cornerIdx ->
+                                        currentOnUpdateCropCorner(cornerIdx, currentPos, canvasWidth, canvasHeight)
+                                    }
+                                } else if (isPerspectiveMode) {
                                     dragPerspectiveCornerIndex?.let { cornerIdx ->
                                         currentOnUpdatePerspectiveCorner(cornerIdx, currentPos)
                                     }
@@ -383,7 +423,11 @@ fun TargetCanvasOverlay(
                         activeTouchPos = null
 
                         if (!isPinching) {
-                            if (isPerspectiveMode) {
+                            if (isCropMode) {
+                                dragCropCornerIndex?.let { cornerIdx ->
+                                    currentOnUpdateCropCorner(cornerIdx, finalPos, canvasWidth, canvasHeight)
+                                }
+                            } else if (isPerspectiveMode) {
                                 dragPerspectiveCornerIndex?.let { cornerIdx ->
                                     currentOnUpdatePerspectiveCorner(cornerIdx, finalPos)
                                 }
@@ -743,9 +787,55 @@ fun TargetCanvasOverlay(
                 }
             }
 
+            // 4b. Draw Crop Overlay when in Crop Mode
+            if (isCropMode && cropRect != null) {
+                val cropColor = if (isCropRectValid) Color(0xFF00E5FF) else Color(0xFFFF1744)
+
+                // 1. Outer Dark Mask (inverted clip)
+                val maskPath = Path().apply {
+                    fillType = PathFillType.EvenOdd
+                    moveTo(0f, 0f)
+                    lineTo(canvasWidth, 0f)
+                    lineTo(canvasWidth, canvasHeight)
+                    lineTo(0f, canvasHeight)
+                    close()
+                    moveTo(cropRect.left, cropRect.top)
+                    lineTo(cropRect.right, cropRect.top)
+                    lineTo(cropRect.right, cropRect.bottom)
+                    lineTo(cropRect.left, cropRect.bottom)
+                    close()
+                }
+                drawPath(path = maskPath, color = Color(0x99000000))
+
+                // 2. Crop Rectangle Boundary Lines (Dual Stroke)
+                val borderPath = Path().apply {
+                    moveTo(cropRect.left, cropRect.top)
+                    lineTo(cropRect.right, cropRect.top)
+                    lineTo(cropRect.right, cropRect.bottom)
+                    lineTo(cropRect.left, cropRect.bottom)
+                    close()
+                }
+                drawPath(path = borderPath, color = Color(0x66000000), style = Stroke(width = 4f))
+                drawPath(path = borderPath, color = cropColor, style = Stroke(width = 2.5f))
+
+                // 3. 4 Corner Handles with High-Contrast Dual Stroke
+                val corners = listOf(
+                    Offset(cropRect.left, cropRect.top),
+                    Offset(cropRect.right, cropRect.top),
+                    Offset(cropRect.right, cropRect.bottom),
+                    Offset(cropRect.left, cropRect.bottom)
+                )
+                corners.forEach { pos ->
+                    drawCircle(color = Color.Black, radius = 24f, center = pos)
+                    drawCircle(color = cropColor, radius = 20f, center = pos)
+                    drawCircle(color = Color.Black, radius = 8f, center = pos)
+                    drawCircle(color = cropColor, radius = 4f, center = pos)
+                }
+            }
+
             // 5. Draw Live Touch Press-and-Drag Preview Indicator under Finger
             activeTouchPos?.let { pos ->
-                if (!isPerspectiveMode) {
+                if (!isPerspectiveMode && !isCropMode) {
                     if (mode == AnalysisMode.MARK_IMPACTS) {
                         drawCircle(color = Color.Yellow, radius = bulletRadiusPixels, center = pos, style = Stroke(width = 3.5f))
                         drawCircle(color = Color.Yellow, radius = 4f, center = pos)
@@ -819,8 +909,17 @@ fun TargetCanvasOverlay(
             }
         }
 
-        // Top-Middle Perspective Action Row
-        if (targetBitmap != null && isPerspectiveMode) {
+        // Top-Middle Action Bar (Perspective Mode & Crop Mode)
+        if (targetBitmap != null && (isPerspectiveMode || isCropMode)) {
+            val isProcessing = if (isCropMode) isCropProcessing else isPerspectiveProcessing
+            val isValid = if (isCropMode) isCropRectValid else isQuadValid
+            val onDiscard = if (isCropMode) onDiscardCrop else onDiscardPerspective
+            val onApprove = if (isCropMode) {
+                { onApproveCrop(canvasSize.width, canvasSize.height) }
+            } else {
+                { onApprovePerspective(canvasSize.width, canvasSize.height) }
+            }
+
             Surface(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
@@ -834,7 +933,7 @@ fun TargetCanvasOverlay(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if (isPerspectiveProcessing) {
+                    if (isProcessing) {
                         CircularProgressIndicator(
                             modifier = Modifier
                                 .padding(6.dp)
@@ -843,24 +942,24 @@ fun TargetCanvasOverlay(
                         )
                     } else {
                         IconButton(
-                            onClick = onDiscardPerspective,
+                            onClick = onDiscard,
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Discard Perspective Edits",
+                                contentDescription = if (isCropMode) "Discard Crop Edits" else "Discard Perspective Edits",
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
                         IconButton(
-                            onClick = { onApprovePerspective(canvasSize.width, canvasSize.height) },
-                            enabled = isQuadValid,
+                            onClick = onApprove,
+                            enabled = isValid,
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Check,
-                                contentDescription = "Approve Perspective Warp",
-                                tint = if (isQuadValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                contentDescription = if (isCropMode) "Approve Crop" else "Approve Perspective Warp",
+                                tint = if (isValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
                             )
                         }
                     }
@@ -868,8 +967,8 @@ fun TargetCanvasOverlay(
             }
         }
 
-        // Floating M3 Action Column (Zoom / Perspective Controls)
-        if (targetBitmap != null && !isPerspectiveMode) {
+        // Floating M3 Action Column (Zoom / Perspective / Crop Controls)
+        if (targetBitmap != null && !isPerspectiveMode && !isCropMode) {
             Surface(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -882,7 +981,7 @@ fun TargetCanvasOverlay(
                     modifier = Modifier.padding(4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Default Mode Controls: Zoom In, Zoom Out, Rotate, Perspective, Reset Zoom
+                    // Default Mode Controls: Zoom In, Zoom Out, Rotate, Perspective, Crop, Reset Zoom
                     IconButton(
                         onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
                         modifier = Modifier.size(36.dp)
@@ -906,8 +1005,18 @@ fun TargetCanvasOverlay(
                         modifier = Modifier.size(36.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Crop,
+                            imageVector = Icons.Default.AspectRatio,
                             contentDescription = "Target Perspective Correction",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    IconButton(
+                        onClick = { onStartCropEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ContentCut,
+                            contentDescription = "Target Photo Crop",
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }

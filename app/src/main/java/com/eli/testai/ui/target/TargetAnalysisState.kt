@@ -69,7 +69,10 @@ sealed interface TargetAnalysisUiState {
         val isPerspectiveMode: Boolean = false,
         val perspectiveQuad: PerspectiveQuad? = null,
         val originalTargetImageUri: String? = null,
-        val isPerspectiveProcessing: Boolean = false
+        val isPerspectiveProcessing: Boolean = false,
+        val isCropMode: Boolean = false,
+        val cropRect: com.eli.testai.domain.util.CropRect? = null,
+        val isCropProcessing: Boolean = false
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)
@@ -84,6 +87,12 @@ sealed interface TargetAnalysisUiState {
             get() {
                 val q = perspectiveQuad ?: return false
                 return com.eli.testai.domain.util.PerspectiveWarpUtil.isConvexQuad(q)
+            }
+
+        val isCropRectValid: Boolean
+            get() {
+                val r = cropRect ?: return false
+                return r.width >= 20f && r.height >= 20f
             }
     }
 
@@ -128,4 +137,8 @@ sealed interface TargetAnalysisUiAction {
     data class UpdatePerspectiveCorner(val cornerIndex: Int, val offset: Offset) : TargetAnalysisUiAction
     data class ApprovePerspective(val canvasWidth: Float, val canvasHeight: Float, val context: android.content.Context) : TargetAnalysisUiAction
     data object DiscardPerspective : TargetAnalysisUiAction
+    data class StartCropEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
+    data class UpdateCropCorner(val cornerIndex: Int, val offset: Offset, val canvasWidth: Float, val canvasHeight: Float) : TargetAnalysisUiAction
+    data class ApproveCrop(val canvasWidth: Float, val canvasHeight: Float, val context: android.content.Context) : TargetAnalysisUiAction
+    data object DiscardCrop : TargetAnalysisUiAction
 }

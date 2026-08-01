@@ -86,6 +86,11 @@ class TargetAnalysisViewModel(
     private val originalTargetImageUriFlow = MutableStateFlow<String?>(null)
     private val isPerspectiveProcessingFlow = MutableStateFlow(false)
 
+    // Crop mode state flows
+    private val isCropModeFlow = MutableStateFlow(false)
+    private val cropRectFlow = MutableStateFlow<com.eli.testai.domain.util.CropRect?>(null)
+    private val isCropProcessingFlow = MutableStateFlow(false)
+
     // 2. Data Streams
     private val calibrationFlow = MutableStateFlow(
         TargetCalibration(
@@ -164,18 +169,27 @@ class TargetAnalysisViewModel(
         )
     }
 
+    // Sub-Stream: Crop State
+    private val cropStateStream = combine(
+        isCropModeFlow,
+        cropRectFlow
+    ) { isCrop, cRect ->
+        Pair(isCrop, cRect)
+    }
+
     // Combined NiA 2-Tier Pipeline Output
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
         ballisticDomainStream,
         uiControlsStream,
         isPerspectiveModeFlow,
         perspectiveQuadFlow,
-        originalTargetImageUriFlow
-    ) { domainState, controls, isPerspMode, perspQuad, origUri ->
+        cropStateStream
+    ) { domainState, controls, isPerspMode, perspQuad, cropState ->
         val validGroupIndex = controls.activeGroupIndex.coerceIn(
             0,
             (domainState.groups.size - 1).coerceAtLeast(0)
         )
+        val (isCrop, cRect) = cropState
 
         TargetAnalysisUiState.Success(
             mode = controls.mode,
@@ -191,8 +205,11 @@ class TargetAnalysisViewModel(
             showGroupRow = controls.showGroupRow,
             isPerspectiveMode = isPerspMode,
             perspectiveQuad = perspQuad,
-            originalTargetImageUri = origUri,
-            isPerspectiveProcessing = isPerspectiveProcessingFlow.value
+            originalTargetImageUri = originalTargetImageUriFlow.value,
+            isPerspectiveProcessing = isPerspectiveProcessingFlow.value,
+            isCropMode = isCrop,
+            cropRect = cRect,
+            isCropProcessing = isCropProcessingFlow.value
         ) as TargetAnalysisUiState
     }
     .catch { emit(TargetAnalysisUiState.Error(it.message ?: "Target Analysis Pipeline Error")) }
@@ -551,6 +568,84 @@ class TargetAnalysisViewModel(
             is TargetAnalysisUiAction.DiscardPerspective -> {
                 discardPerspectiveState()
             }
+            is TargetAnalysisUiAction.StartCropEdit -> {
+                val rect = PerspectiveWarpUtil.createDefaultCropRect(
+                    action.canvasWidth,
+                    action.canvasHeight,
+                    action.bitmapWidth,
+                    action.bitmapHeight
+                )
+                cropRectFlow.value = rect
+                isCropModeFlow.value = true
+                if (originalTargetImageUriFlow.value == null) {
+                    originalTargetImageUriFlow.value = savedStateHandle.get<String?>("target_image_uri")
+                }
+                savedStateHandle["zoom_scale"] = 1.0f
+            }
+            is TargetAnalysisUiAction.UpdateCropCorner -> {
+                val currentRect = cropRectFlow.value ?: return
+                val minSize = 30f
+                val cw = action.canvasWidth
+                val ch = action.canvasHeight
+                val pos = action.offset
+
+                val newRect = when (action.cornerIndex) {
+                    0 -> {
+                        val newL = pos.x.coerceIn(0f, currentRect.right - minSize)
+                        val newT = pos.y.coerceIn(0f, currentRect.bottom - minSize)
+                        currentRect.copy(left = newL, top = newT)
+                    }
+                    1 -> {
+                        val newR = pos.x.coerceIn(currentRect.left + minSize, cw)
+                        val newT = pos.y.coerceIn(0f, currentRect.bottom - minSize)
+                        currentRect.copy(right = newR, top = newT)
+                    }
+                    2 -> {
+                        val newR = pos.x.coerceIn(currentRect.left + minSize, cw)
+                        val newB = pos.y.coerceIn(currentRect.top + minSize, ch)
+                        currentRect.copy(right = newR, bottom = newB)
+                    }
+                    3 -> {
+                        val newL = pos.x.coerceIn(0f, currentRect.right - minSize)
+                        val newB = pos.y.coerceIn(currentRect.top + minSize, ch)
+                        currentRect.copy(left = newL, bottom = newB)
+                    }
+                    else -> currentRect
+                }
+                cropRectFlow.value = newRect
+            }
+            is TargetAnalysisUiAction.ApproveCrop -> {
+                val rect = cropRectFlow.value ?: return
+                val sourceUri = originalTargetImageUriFlow.value
+                    ?: savedStateHandle.get<String?>("target_image_uri") ?: return
+
+                isCropProcessingFlow.value = true
+                viewModelScope.launch {
+                    try {
+                        val croppedUri = PerspectiveWarpUtil.applyImageCrop(
+                            context = action.context,
+                            sourceImageUri = sourceUri,
+                            cropRect = rect,
+                            canvasWidth = action.canvasWidth,
+                            canvasHeight = action.canvasHeight
+                        )
+                        val newUriString = croppedUri.toString()
+                        savedStateHandle["target_image_uri"] = newUriString
+                        originalTargetImageUriFlow.value = newUriString
+                        savedStateHandle["image_rotation"] = 0f
+                        isCropModeFlow.value = false
+                        cropRectFlow.value = null
+                        isCropProcessingFlow.value = false
+                        resetCalibrationState()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        isCropProcessingFlow.value = false
+                    }
+                }
+            }
+            is TargetAnalysisUiAction.DiscardCrop -> {
+                discardCropState()
+            }
         }
     }
 
@@ -571,6 +666,7 @@ class TargetAnalysisViewModel(
     private fun resetCalibrationState() {
         savedStateHandle["active_group_idx"] = 0
         savedStateHandle["mode"] = AnalysisMode.CALIBRATE_SCALE
+        savedStateHandle["show_target_grid"] = false
         calibrationFlow.update { current ->
             current.copy(
                 referenceP1 = null,
@@ -598,6 +694,9 @@ class TargetAnalysisViewModel(
         isPerspectiveModeFlow.value = false
         perspectiveQuadFlow.value = null
         isPerspectiveProcessingFlow.value = false
+        if (calibrationFlow.value.referenceP1 == null || calibrationFlow.value.referenceP2 == null) {
+            savedStateHandle["show_target_grid"] = false
+        }
         // Restore original image if it was preserved and we haven't approved yet
         val origUri = originalTargetImageUriFlow.value
         if (origUri != null) {
@@ -605,6 +704,18 @@ class TargetAnalysisViewModel(
             // Only restore if the current URI is different (meaning a warp was applied)
             // On simple discard, the URI hasn't changed, so no restoration needed
             originalTargetImageUriFlow.value = null
+        }
+    }
+
+    /**
+     * Cleanly exits crop editing mode.
+     */
+    private fun discardCropState() {
+        isCropModeFlow.value = false
+        cropRectFlow.value = null
+        isCropProcessingFlow.value = false
+        if (calibrationFlow.value.referenceP1 == null || calibrationFlow.value.referenceP2 == null) {
+            savedStateHandle["show_target_grid"] = false
         }
     }
 }
