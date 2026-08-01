@@ -1,7 +1,5 @@
 package com.eli.testai.ui.target
 
-import android.content.Context
-import android.net.Uri
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -264,6 +262,7 @@ class TargetAnalysisViewModel(
                     if (p1 != null && hypot((action.offset.x - p1.x).toDouble(), (action.offset.y - p1.y).toDouble()) < 10.0) {
                         current
                     } else {
+                        savedStateHandle["show_target_grid"] = true
                         current.copy(referenceP2 = action.offset)
                     }
                 }
@@ -497,6 +496,7 @@ class TargetAnalysisViewModel(
                 )
                 perspectiveQuadFlow.value = quad
                 isPerspectiveModeFlow.value = true
+                savedStateHandle["show_target_grid"] = true
                 // Preserve the current URI as original (if not already in a re-edit)
                 if (originalTargetImageUriFlow.value == null) {
                     originalTargetImageUriFlow.value = savedStateHandle.get<String?>("target_image_uri")

@@ -2,7 +2,6 @@ package com.eli.testai.ui.target.components
 
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
-import androidx.exifinterface.media.ExifInterface
 import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -22,12 +21,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.GridOn
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,7 +49,9 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -64,19 +68,14 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.exifinterface.media.ExifInterface
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.ui.target.AnalysisMode
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Crop
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathFillType
 import com.eli.testai.domain.util.PerspectiveQuad
+import com.eli.testai.ui.target.AnalysisMode
 import java.util.Locale
 import kotlin.math.hypot
 
@@ -475,8 +474,8 @@ fun TargetCanvasOverlay(
                 }
             }
 
-            // Draw Calibrated Physical Precision Grid Overlay if Enabled (Always ON during Perspective Mode)
-            if (showTargetGrid || isPerspectiveMode) {
+            // Draw Calibrated Physical Precision Grid Overlay if Enabled
+            if (showTargetGrid) {
                 val p1Dot = if (targetImageUri != null) calibration.referenceP1 else null
                 val p2Dot = if (targetImageUri != null) calibration.referenceP2 else null
 
