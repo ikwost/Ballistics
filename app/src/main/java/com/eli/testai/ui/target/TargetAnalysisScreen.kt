@@ -311,36 +311,26 @@ private fun TargetAnalysisSuccessContent(
                     targetImageUri = successState.targetImageUri,
                     imageRotationDegrees = successState.imageRotationDegrees,
                     showTargetGrid = successState.showTargetGrid,
-                    isPerspectiveMode = successState.isPerspectiveMode,
-                    perspectiveQuad = successState.perspectiveQuad,
+                    isScannerMode = successState.isScannerMode,
+                    scannerQuad = successState.scannerQuad,
+                    isMagicColorEnabled = successState.isMagicColorEnabled,
                     isQuadValid = successState.isQuadValid,
-                    isPerspectiveProcessing = successState.isPerspectiveProcessing,
-                    isCropMode = successState.isCropMode,
-                    cropRect = successState.cropRect,
-                    isCropRectValid = successState.isCropRectValid,
-                    isCropProcessing = successState.isCropProcessing,
-                    onStartPerspectiveEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartPerspectiveEdit(w, h, bw, bh)) },
-                    onUpdatePerspectiveCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdatePerspectiveCorner(idx, offset)) },
-                    onApprovePerspective = { w, h ->
-                        onAction(TargetAnalysisUiAction.ApprovePerspective(w, h, context))
+                    isScannerProcessing = successState.isScannerProcessing,
+                    onStartScannerEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartScannerEdit(w, h, bw, bh)) },
+                    onUpdateScannerCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateScannerCorner(idx, offset)) },
+                    onToggleMagicColor = { onAction(TargetAnalysisUiAction.ToggleMagicColor) },
+                    onApproveScanner = { w, h ->
+                        onAction(TargetAnalysisUiAction.ApproveScanner(w, h, context))
                         scope.launch {
-                            snackbarHostState.showSnackbar("Perspective warp applied. Scale calibration reset for straightened image.")
+                            snackbarHostState.showSnackbar("Document scanned & cropped. Calibration reset for processed image.")
                         }
                     },
-                    onDiscardPerspective = { onAction(TargetAnalysisUiAction.DiscardPerspective) },
-                    onStartCropEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartCropEdit(w, h, bw, bh)) },
-                    onUpdateCropCorner = { idx, offset, w, h -> onAction(TargetAnalysisUiAction.UpdateCropCorner(idx, offset, w, h)) },
-                    onApproveCrop = { w, h ->
-                        onAction(TargetAnalysisUiAction.ApproveCrop(w, h, context))
-                        scope.launch {
-                            snackbarHostState.showSnackbar("Target cropped. Scale calibration reset for cropped image.")
-                        }
-                    },
-                    onDiscardCrop = { onAction(TargetAnalysisUiAction.DiscardCrop) },
+                    onDiscardScanner = { onAction(TargetAnalysisUiAction.DiscardScanner) },
                     onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,
                     onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
+
                     onDragP1 = { offset ->
                         if (successState.targetImageUri != null) {
                             onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
@@ -357,30 +347,33 @@ private fun TargetAnalysisSuccessContent(
                         }
                     },
                     onTap = { offset ->
-                        if (successState.targetImageUri == null) {
-                            if (snackbarHostState.currentSnackbarData == null) {
-                                scope.launch {
-                                    snackbarHostState.showSnackbar("Please select or take a target photo first")
-                                }
-                            }
-                        } else {
-                            when (successState.mode) {
-                                AnalysisMode.CALIBRATE_SCALE -> {
-                                    if (successState.calibration.referenceP1 == null || successState.calibration.referenceP2 != null) {
-                                        onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
-                                    } else {
-                                        onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                        if (!successState.isScannerMode) {
+                            if (successState.targetImageUri == null) {
+                                if (snackbarHostState.currentSnackbarData == null) {
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar("Please select or take a target photo first")
                                     }
                                 }
-                                AnalysisMode.MARK_IMPACTS -> {
-                                    onAction(TargetAnalysisUiAction.AddImpact(offset))
-                                }
-                                AnalysisMode.SET_AIM_POINT -> {
-                                    onAction(TargetAnalysisUiAction.SetAimPoint(offset))
+                            } else {
+                                when (successState.mode) {
+                                    AnalysisMode.CALIBRATE_SCALE -> {
+                                        if (successState.calibration.referenceP1 == null || successState.calibration.referenceP2 != null) {
+                                            onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
+                                        } else {
+                                            onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                                        }
+                                    }
+                                    AnalysisMode.MARK_IMPACTS -> {
+                                        onAction(TargetAnalysisUiAction.AddImpact(offset))
+                                    }
+                                    AnalysisMode.SET_AIM_POINT -> {
+                                        onAction(TargetAnalysisUiAction.SetAimPoint(offset))
+                                    }
                                 }
                             }
                         }
                     }
+
                 )
 
                 if (successState.mode == AnalysisMode.CALIBRATE_SCALE && successState.calibration.referenceP1 != null && successState.calibration.referenceP2 != null) {

@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Remove
@@ -57,11 +56,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -94,32 +91,27 @@ fun TargetCanvasOverlay(
     targetImageUri: String? = null,
     imageRotationDegrees: Float = 0f,
     showTargetGrid: Boolean = true,
-    isPerspectiveMode: Boolean = false,
-    perspectiveQuad: PerspectiveQuad? = null,
+    isScannerMode: Boolean = false,
+    scannerQuad: PerspectiveQuad? = null,
+    isMagicColorEnabled: Boolean = false,
     isQuadValid: Boolean = true,
-    isPerspectiveProcessing: Boolean = false,
-    isCropMode: Boolean = false,
-    cropRect: com.eli.testai.domain.util.CropRect? = null,
-    isCropRectValid: Boolean = true,
-    isCropProcessing: Boolean = false,
+    isScannerProcessing: Boolean = false,
     onTap: (Offset) -> Unit,
     onDragP1: ((Offset) -> Unit)? = null,
     onDragP2: ((Offset) -> Unit)? = null,
     onDragImpact: ((index: Int, offset: Offset) -> Unit)? = null,
-    onStartPerspectiveEdit: (canvasWidth: Float, canvasHeight: Float, bitmapWidth: Int, bitmapHeight: Int) -> Unit = { _, _, _, _ -> },
-    onUpdatePerspectiveCorner: (cornerIndex: Int, offset: Offset) -> Unit = { _, _ -> },
-    onApprovePerspective: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
-    onDiscardPerspective: () -> Unit = {},
-    onStartCropEdit: (canvasWidth: Float, canvasHeight: Float, bitmapWidth: Int, bitmapHeight: Int) -> Unit = { _, _, _, _ -> },
-    onUpdateCropCorner: (cornerIndex: Int, offset: Offset, canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _, _, _ -> },
-    onApproveCrop: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
-    onDiscardCrop: () -> Unit = {},
+    onStartScannerEdit: (canvasWidth: Float, canvasHeight: Float, bitmapWidth: Int, bitmapHeight: Int) -> Unit = { _, _, _, _ -> },
+    onUpdateScannerCorner: (cornerIndex: Int, offset: Offset) -> Unit = { _, _ -> },
+    onToggleMagicColor: () -> Unit = {},
+    onApproveScanner: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
+    onDiscardScanner: () -> Unit = {},
     onToggleGrid: () -> Unit = {},
     onTakeCameraPhoto: () -> Unit = {},
     onPickGalleryPhoto: () -> Unit = {},
     onRotatePhoto: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
+
     val textMeasurer = rememberTextMeasurer()
     val context = LocalContext.current
 
@@ -129,7 +121,7 @@ fun TargetCanvasOverlay(
 
     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
 
-    androidx.compose.runtime.LaunchedEffect(targetImageUri, isPerspectiveMode, isCropMode) {
+    androidx.compose.runtime.LaunchedEffect(targetImageUri, isScannerMode) {
         zoomScale = 1.0f
         panOffset = Offset.Zero
     }
@@ -142,25 +134,19 @@ fun TargetCanvasOverlay(
     val currentOnDragP2 by rememberUpdatedState(onDragP2)
     val currentOnDragImpact by rememberUpdatedState(onDragImpact)
     val currentOnTap by rememberUpdatedState(onTap)
-    val currentPerspectiveQuad by rememberUpdatedState(perspectiveQuad)
-    val currentOnUpdatePerspectiveCorner by rememberUpdatedState(onUpdatePerspectiveCorner)
-    val currentCropRect by rememberUpdatedState(cropRect)
-    val currentOnUpdateCropCorner by rememberUpdatedState(onUpdateCropCorner)
+    val currentScannerQuad by rememberUpdatedState(scannerQuad)
+    val currentOnUpdateScannerCorner by rememberUpdatedState(onUpdateScannerCorner)
 
     val targetBitmap: ImageBitmap? = remember(targetImageUri, imageRotationDegrees) {
         if (targetImageUri == null) null
         else {
             try {
                 val uri = Uri.parse(targetImageUri)
-                val options = BitmapFactory.Options().apply {
-                    inJustDecodeBounds = true
-                }
+                val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 if (uri.scheme == "file") {
                     BitmapFactory.decodeFile(uri.path, options)
                 } else {
-                    context.contentResolver.openInputStream(uri)?.use {
-                        BitmapFactory.decodeStream(it, null, options)
-                    }
+                    context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
                 }
 
                 var sampleSize = 1
@@ -174,16 +160,11 @@ fun TargetCanvasOverlay(
                     }
                 }
 
-                val decodeOptions = BitmapFactory.Options().apply {
-                    inSampleSize = sampleSize
-                }
-
+                val decodeOptions = BitmapFactory.Options().apply { inSampleSize = sampleSize }
                 val rawBitmap = if (uri.scheme == "file") {
                     BitmapFactory.decodeFile(uri.path, decodeOptions)
                 } else {
-                    context.contentResolver.openInputStream(uri)?.use {
-                        BitmapFactory.decodeStream(it, null, decodeOptions)
-                    }
+                    context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, decodeOptions) }
                 }
 
                 if (rawBitmap == null) null
@@ -202,28 +183,27 @@ fun TargetCanvasOverlay(
                         ExifInterface.ORIENTATION_NORMAL
                     }
 
-                    val autoRotation = when (exifOrientation) {
+                    val baseDegrees = when (exifOrientation) {
                         ExifInterface.ORIENTATION_ROTATE_90 -> 90f
                         ExifInterface.ORIENTATION_ROTATE_180 -> 180f
                         ExifInterface.ORIENTATION_ROTATE_270 -> 270f
                         else -> 0f
                     }
 
-                    val totalRotation = (autoRotation + imageRotationDegrees) % 360f
+                    val totalRotation = (baseDegrees + imageRotationDegrees) % 360f
 
-                    val finalBitmap = if (totalRotation != 0f) {
+                    if (totalRotation != 0f) {
                         val matrix = Matrix().apply { postRotate(totalRotation) }
-                        val rotated = android.graphics.Bitmap.createBitmap(
+                        val rotatedBitmap = android.graphics.Bitmap.createBitmap(
                             rawBitmap, 0, 0, rawBitmap.width, rawBitmap.height, matrix, true
                         )
-                        if (rotated != rawBitmap && !rawBitmap.isRecycled) {
+                        if (rotatedBitmap != rawBitmap) {
                             rawBitmap.recycle()
                         }
-                        rotated
+                        rotatedBitmap.asImageBitmap()
                     } else {
-                        rawBitmap
+                        rawBitmap.asImageBitmap()
                     }
-                    finalBitmap.asImageBitmap()
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -232,11 +212,33 @@ fun TargetCanvasOverlay(
         }
     }
 
+    val bulletRadiusPixels = remember(currentCalibration) {
+        val cal = currentCalibration
+        val calP1 = cal.referenceP1
+        val calP2 = cal.referenceP2
+        if (calP1 != null && calP2 != null && cal.referenceLength > 0f) {
+            val distPixels = hypot((calP2.x - calP1.x).toDouble(), (calP2.y - calP1.y).toDouble()).toFloat()
+            val pixelsPerInch = if (cal.unit == MeasurementUnit.CENTIMETERS) {
+                (distPixels / cal.referenceLength) * 2.54f
+            } else {
+                distPixels / cal.referenceLength
+            }
+            (cal.caliber.diameterInches * pixelsPerInch / 2f).coerceIn(4f, 60f)
+        } else {
+            14f
+        }
+    }
+
+    val boxModifier = modifier
+        .fillMaxSize()
+        .clipToBounds()
+
     Box(
-        modifier = modifier
-            .fillMaxSize()
-            .clipToBounds() // Strictly clip image & overlays within container bounds when zoomed
+        modifier = boxModifier,
+        contentAlignment = Alignment.Center
     ) {
+        val handleRadius = 45.0f
+
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
@@ -246,22 +248,14 @@ fun TargetCanvasOverlay(
                     translationX = panOffset.x,
                     translationY = panOffset.y
                 )
-                .pointerInput(mode, targetImageUri, isPerspectiveMode, isCropMode) {
-                    // Single Unified Low-Level Gesture Detector (Pinch Zoom + Live Placement + Drag-to-Adjust + Perspective & Crop Handles)
+                .pointerInput(isScannerMode, mode) {
                     awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        var isPinching = false
-                        var isDraggingExistingDot = false
-                        var dragCalibrationHandle: Int? = null
-                        var dragImpactIndex: Int? = null
-                        var isDraggingAimPoint = false
-                        var dragPerspectiveCornerIndex: Int? = null
-                        var dragCropCornerIndex: Int? = null
 
+                        val down = awaitFirstDown(requireUnconsumed = false)
                         val canvasWidth = size.width.toFloat()
                         val canvasHeight = size.height.toFloat()
 
-                        fun clampPos(raw: Offset): Offset = Offset(
+                        fun clampPos(raw: Offset) = Offset(
                             raw.x.coerceIn(0f, canvasWidth),
                             raw.y.coerceIn(0f, canvasHeight)
                         )
@@ -269,90 +263,51 @@ fun TargetCanvasOverlay(
                         var currentPos = clampPos(down.position)
                         val handleRadius = 52f
 
-                        if (isCropMode) {
-                            val currentRect = currentCropRect
-                            if (currentRect != null) {
-                                val corners = listOf(
-                                    Offset(currentRect.left, currentRect.top),
-                                    Offset(currentRect.right, currentRect.top),
-                                    Offset(currentRect.right, currentRect.bottom),
-                                    Offset(currentRect.left, currentRect.bottom)
-                                )
+                        var isPinching = false
+                        var dragCalibrationHandle: Int? = null
+                        var dragImpactIndex: Int? = null
+                        var dragScannerCornerIndex: Int? = null
+                        var isDraggingAimPoint = false
+
+                        val p1Dot = currentCalibration.referenceP1
+                        val p2Dot = currentCalibration.referenceP2
+                        val activeAimPoint = currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint
+
+                        if (isScannerMode) {
+                            val quad = currentScannerQuad
+                            if (quad != null) {
+                                val corners = listOf(quad.topLeft, quad.topRight, quad.bottomRight, quad.bottomLeft)
                                 val hitIdx = corners.indexOfFirst { corner ->
                                     hypot((currentPos.x - corner.x).toDouble(), (currentPos.y - corner.y).toDouble()) <= handleRadius
                                 }
                                 if (hitIdx != -1) {
-                                    dragCropCornerIndex = hitIdx
+                                    dragScannerCornerIndex = hitIdx
                                 } else {
-                                    val closestIdx = corners.indices.minByOrNull { idx ->
+                                    val closestCorner = corners.indices.minByOrNull { idx ->
                                         hypot((currentPos.x - corners[idx].x).toDouble(), (currentPos.y - corners[idx].y).toDouble())
                                     } ?: 0
-                                    dragCropCornerIndex = closestIdx
+                                    dragScannerCornerIndex = closestCorner
                                 }
-                                 dragCropCornerIndex.let { cornerIdx ->
-                                    currentOnUpdateCropCorner(cornerIdx, currentPos, canvasWidth, canvasHeight)
-                                }
-                            }
-                        } else if (isPerspectiveMode) {
-                            val currentQuad = currentPerspectiveQuad
-                            if (currentQuad != null) {
-                                val corners = listOf(
-                                    currentQuad.topLeft,
-                                    currentQuad.topRight,
-                                    currentQuad.bottomRight,
-                                    currentQuad.bottomLeft
-                                )
-                                val hitIdx = corners.indexOfFirst { corner ->
-                                    hypot((currentPos.x - corner.x).toDouble(), (currentPos.y - corner.y).toDouble()) <= handleRadius
-                                }
-                                if (hitIdx != -1) {
-                                    dragPerspectiveCornerIndex = hitIdx
-                                } else {
-                                    val closestIdx = corners.indices.minByOrNull { idx ->
-                                        hypot((currentPos.x - corners[idx].x).toDouble(), (currentPos.y - corners[idx].y).toDouble())
-                                    } ?: 0
-                                    dragPerspectiveCornerIndex = closestIdx
-                                }
-                                dragPerspectiveCornerIndex.let { cornerIdx ->
-                                    currentOnUpdatePerspectiveCorner(cornerIdx, currentPos)
+                                dragScannerCornerIndex?.let { idx ->
+                                    currentOnUpdateScannerCorner(idx, currentPos)
                                 }
                             }
                         } else {
-                            val currentP1 = currentCalibration.referenceP1
-                            val currentP2 = currentCalibration.referenceP2
-                            val activeAimPoint = currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint
-
                             when (mode) {
                                 AnalysisMode.CALIBRATE_SCALE -> {
-                                    if (targetImageUri == null) {
-                                        currentOnTap(currentPos)
-                                    } else {
-                                        val nearP1 = currentP1 != null && hypot((currentPos.x - currentP1.x).toDouble(), (currentPos.y - currentP1.y).toDouble()) <= handleRadius
-                                        val nearP2 = currentP2 != null && hypot((currentPos.x - currentP2.x).toDouble(), (currentPos.y - currentP2.y).toDouble()) <= handleRadius
-
-                                        if (nearP1) {
-                                            dragCalibrationHandle = 1
-                                            isDraggingExistingDot = true
-                                            currentOnDragP1?.invoke(currentPos)
-                                        } else if (nearP2) {
-                                            dragCalibrationHandle = 2
-                                            isDraggingExistingDot = true
-                                            currentOnDragP2?.invoke(currentPos)
-                                        } else if (currentP1 == null || currentP2 != null) {
-                                            currentOnDragP1?.invoke(currentPos)
-                                            dragCalibrationHandle = 1
-                                        } else {
-                                            currentOnDragP2?.invoke(currentPos)
-                                            dragCalibrationHandle = 2
-                                        }
+                                    if (p1Dot != null && hypot((currentPos.x - p1Dot.x).toDouble(), (currentPos.y - p1Dot.y).toDouble()) <= handleRadius) {
+                                        dragCalibrationHandle = 1
+                                        currentOnDragP1?.invoke(currentPos)
+                                    } else if (p2Dot != null && hypot((currentPos.x - p2Dot.x).toDouble(), (currentPos.y - p2Dot.y).toDouble()) <= handleRadius) {
+                                        dragCalibrationHandle = 2
+                                        currentOnDragP2?.invoke(currentPos)
                                     }
                                 }
                                 AnalysisMode.SET_AIM_POINT -> {
-                                    isDraggingAimPoint = true
                                     if (activeAimPoint != null && hypot((currentPos.x - activeAimPoint.x).toDouble(), (currentPos.y - activeAimPoint.y).toDouble()) <= handleRadius) {
-                                        isDraggingExistingDot = true
+                                        isDraggingAimPoint = true
+                                        currentOnTap(currentPos)
                                     }
-                                    currentOnTap(currentPos)
                                 }
                                 AnalysisMode.MARK_IMPACTS -> {
                                     val hitIdx = currentImpacts.indexOfFirst { impact ->
@@ -360,7 +315,6 @@ fun TargetCanvasOverlay(
                                     }
                                     if (hitIdx != -1) {
                                         dragImpactIndex = hitIdx
-                                        isDraggingExistingDot = true
                                         currentOnDragImpact?.invoke(hitIdx, currentPos)
                                     }
                                 }
@@ -374,7 +328,6 @@ fun TargetCanvasOverlay(
                             val pointerCount = event.changes.size
 
                             if (pointerCount > 1) {
-                                // Multi-finger Pinch-to-Zoom & Pan
                                 isPinching = true
                                 activeTouchPos = null
                                 val zoomChange = event.calculateZoom()
@@ -400,20 +353,16 @@ fun TargetCanvasOverlay(
                                 activeTouchPos = currentPos
                                 change.consume()
 
-                                if (isCropMode) {
-                                    dragCropCornerIndex?.let { cornerIdx ->
-                                        currentOnUpdateCropCorner(cornerIdx, currentPos, canvasWidth, canvasHeight)
-                                    }
-                                } else if (isPerspectiveMode) {
-                                    dragPerspectiveCornerIndex?.let { cornerIdx ->
-                                        currentOnUpdatePerspectiveCorner(cornerIdx, currentPos)
+                                if (isScannerMode) {
+                                    dragScannerCornerIndex?.let { cornerIdx ->
+                                        currentOnUpdateScannerCorner(cornerIdx, currentPos)
                                     }
                                 } else if (dragCalibrationHandle != null) {
                                     when (dragCalibrationHandle) {
                                         1 -> currentOnDragP1?.invoke(currentPos)
                                         2 -> currentOnDragP2?.invoke(currentPos)
                                     }
-                                } else if (dragImpactIndex != null && currentOnDragImpact != null) {
+                                } else if (dragImpactIndex != null) {
                                     currentOnDragImpact?.invoke(dragImpactIndex, currentPos)
                                 } else if (isDraggingAimPoint) {
                                     currentOnTap(currentPos)
@@ -421,37 +370,34 @@ fun TargetCanvasOverlay(
                             }
                         } while (event.changes.any { it.pressed })
 
-                        // Gesture finish on finger release (Pointer Up)
                         val finalPos = currentPos
                         activeTouchPos = null
 
                         if (!isPinching) {
-                            if (isCropMode) {
-                                dragCropCornerIndex?.let { cornerIdx ->
-                                    currentOnUpdateCropCorner(cornerIdx, finalPos, canvasWidth, canvasHeight)
+                            if (isScannerMode) {
+                                dragScannerCornerIndex?.let { cornerIdx ->
+                                    currentOnUpdateScannerCorner(cornerIdx, finalPos)
                                 }
-                            } else if (isPerspectiveMode) {
-                                dragPerspectiveCornerIndex?.let { cornerIdx ->
-                                    currentOnUpdatePerspectiveCorner(cornerIdx, finalPos)
-                                }
-                            } else if (mode == AnalysisMode.CALIBRATE_SCALE && dragCalibrationHandle != null) {
+                            } else if (dragCalibrationHandle != null) {
                                 when (dragCalibrationHandle) {
                                     1 -> currentOnDragP1?.invoke(finalPos)
                                     2 -> currentOnDragP2?.invoke(finalPos)
                                 }
-                            } else if (isDraggingExistingDot) {
-                                if (dragImpactIndex != null && currentOnDragImpact != null) {
-                                    currentOnDragImpact?.invoke(dragImpactIndex, finalPos)
-                                } else if (isDraggingAimPoint) {
-                                    currentOnTap(finalPos)
-                                }
-                            } else {
+                            } else if (dragImpactIndex != null) {
+                                currentOnDragImpact?.invoke(dragImpactIndex, finalPos)
+                            } else if (!isScannerMode) {
                                 currentOnTap(finalPos)
                             }
                         }
+
                     }
                 }
+
+
+
+
         ) {
+
             val canvasWidth = size.width
             val canvasHeight = size.height
             if (canvasSize != size) {
@@ -469,56 +415,12 @@ fun TargetCanvasOverlay(
                 val left = ((canvasWidth - drawWidth) / 2f).toInt()
                 val top = 0
 
-                if (isPerspectiveMode && perspectiveQuad != null && isQuadValid) {
-                    val nativeCanvas = drawContext.canvas.nativeCanvas
-                    val bmp = targetBitmap.asAndroidBitmap()
+                drawImage(
+                    image = targetBitmap,
+                    dstOffset = IntOffset(left, top),
+                    dstSize = IntSize(drawWidth, drawHeight)
+                )
 
-                    val pTL = perspectiveQuad.topLeft
-                    val pTR = perspectiveQuad.topRight
-                    val pBR = perspectiveQuad.bottomRight
-                    val pBL = perspectiveQuad.bottomLeft
-
-                    val topEdge = hypot(pTR.x - pTL.x, pTR.y - pTL.y)
-                    val bottomEdge = hypot(pBR.x - pBL.x, pBR.y - pBL.y)
-                    val leftEdge = hypot(pBL.x - pTL.x, pBL.y - pTL.y)
-                    val rightEdge = hypot(pBR.x - pTR.x, pBR.y - pTR.y)
-
-                    val refW = (topEdge + bottomEdge) / 2f
-                    val refH = (leftEdge + rightEdge) / 2f
-
-                    val centerX = (pTL.x + pTR.x + pBR.x + pBL.x) / 4f
-                    val centerY = (pTL.y + pTR.y + pBR.y + pBL.y) / 4f
-
-                    val src = floatArrayOf(
-                        pTL.x, pTL.y,
-                        pTR.x, pTR.y,
-                        pBR.x, pBR.y,
-                        pBL.x, pBL.y
-                    )
-                    val dst = floatArrayOf(
-                        centerX - refW / 2f, centerY - refH / 2f,
-                        centerX + refW / 2f, centerY - refH / 2f,
-                        centerX + refW / 2f, centerY + refH / 2f,
-                        centerX - refW / 2f, centerY + refH / 2f
-                    )
-
-                    val warpMatrix = Matrix()
-                    warpMatrix.setPolyToPoly(src, 0, dst, 0, 4)
-
-                    val baseMatrix = Matrix()
-                    baseMatrix.setScale(scale, scale)
-                    baseMatrix.postTranslate(left.toFloat(), top.toFloat())
-                    baseMatrix.postConcat(warpMatrix)
-
-                    val paint = android.graphics.Paint().apply { isFilterBitmap = true }
-                    nativeCanvas.drawBitmap(bmp, baseMatrix, paint)
-                } else {
-                    drawImage(
-                        image = targetBitmap,
-                        dstOffset = IntOffset(left, top),
-                        dstSize = IntSize(drawWidth, drawHeight)
-                    )
-                }
             }
 
             // Draw Calibrated Physical Precision Grid Overlay if Enabled
@@ -658,9 +560,10 @@ fun TargetCanvasOverlay(
 
             val bulletRadiusPixels = (calibration.caliber.diameterInches * pixelsPerInch / 2f).coerceAtLeast(12f)
 
-            if (targetBitmap != null && !isPerspectiveMode) {
+            if (targetBitmap != null && !isScannerMode) {
                 groups.forEachIndexed { groupIdx, group ->
                     val groupColor = Color(group.colorHex)
+
                     val isActiveGroup = groupIdx == activeGroupIndex
 
                     group.aimPoint?.let { poa ->
@@ -744,12 +647,12 @@ fun TargetCanvasOverlay(
                 }
             }
 
-            // 4. Draw Perspective Quad Overlay when in Perspective Mode
-            if (isPerspectiveMode && perspectiveQuad != null) {
-                val pTL = perspectiveQuad.topLeft
-                val pTR = perspectiveQuad.topRight
-                val pBR = perspectiveQuad.bottomRight
-                val pBL = perspectiveQuad.bottomLeft
+            // 4. Draw Perspective Quad Overlay when in Scanner Mode
+            if (isScannerMode && scannerQuad != null) {
+                val pTL = scannerQuad.topLeft
+                val pTR = scannerQuad.topRight
+                val pBR = scannerQuad.bottomRight
+                val pBL = scannerQuad.bottomLeft
 
                 val quadColor = if (isQuadValid) Color(0xFF00E5FF) else Color(0xFFFF1744)
 
@@ -790,55 +693,9 @@ fun TargetCanvasOverlay(
                 }
             }
 
-            // 4b. Draw Crop Overlay when in Crop Mode
-            if (isCropMode && cropRect != null) {
-                val cropColor = if (isCropRectValid) Color(0xFF00E5FF) else Color(0xFFFF1744)
-
-                // 1. Outer Dark Mask (inverted clip)
-                val maskPath = Path().apply {
-                    fillType = PathFillType.EvenOdd
-                    moveTo(0f, 0f)
-                    lineTo(canvasWidth, 0f)
-                    lineTo(canvasWidth, canvasHeight)
-                    lineTo(0f, canvasHeight)
-                    close()
-                    moveTo(cropRect.left, cropRect.top)
-                    lineTo(cropRect.right, cropRect.top)
-                    lineTo(cropRect.right, cropRect.bottom)
-                    lineTo(cropRect.left, cropRect.bottom)
-                    close()
-                }
-                drawPath(path = maskPath, color = Color(0x99000000))
-
-                // 2. Crop Rectangle Boundary Lines (Dual Stroke)
-                val borderPath = Path().apply {
-                    moveTo(cropRect.left, cropRect.top)
-                    lineTo(cropRect.right, cropRect.top)
-                    lineTo(cropRect.right, cropRect.bottom)
-                    lineTo(cropRect.left, cropRect.bottom)
-                    close()
-                }
-                drawPath(path = borderPath, color = Color(0x66000000), style = Stroke(width = 4f))
-                drawPath(path = borderPath, color = cropColor, style = Stroke(width = 2.5f))
-
-                // 3. 4 Corner Handles with High-Contrast Dual Stroke
-                val corners = listOf(
-                    Offset(cropRect.left, cropRect.top),
-                    Offset(cropRect.right, cropRect.top),
-                    Offset(cropRect.right, cropRect.bottom),
-                    Offset(cropRect.left, cropRect.bottom)
-                )
-                corners.forEach { pos ->
-                    drawCircle(color = Color.Black, radius = 24f, center = pos)
-                    drawCircle(color = cropColor, radius = 20f, center = pos)
-                    drawCircle(color = Color.Black, radius = 8f, center = pos)
-                    drawCircle(color = cropColor, radius = 4f, center = pos)
-                }
-            }
-
             // 5. Draw Live Touch Press-and-Drag Preview Indicator under Finger
             activeTouchPos?.let { pos ->
-                if (!isPerspectiveMode && !isCropMode) {
+                if (!isScannerMode) {
                     if (mode == AnalysisMode.MARK_IMPACTS) {
                         drawCircle(color = Color.Yellow, radius = bulletRadiusPixels, center = pos, style = Stroke(width = 3.5f))
                         drawCircle(color = Color.Yellow, radius = 4f, center = pos)
@@ -849,6 +706,113 @@ fun TargetCanvasOverlay(
                         drawCircle(color = Color(0xFF00E5FF), radius = 6f, center = pos)
                         drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x - 45f, pos.y), end = Offset(pos.x + 45f, pos.y), strokeWidth = 2.5f)
                         drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x, pos.y - 45f), end = Offset(pos.x, pos.y + 45f), strokeWidth = 2.5f)
+                    }
+                }
+            }
+        }
+
+        // Bottom Action Bar (Document Scanner Mode)
+        if (targetBitmap != null && isScannerMode) {
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 16.dp),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shadowElevation = 8.dp
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    if (isScannerProcessing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .padding(8.dp)
+                                .size(28.dp),
+                            strokeWidth = 3.dp
+                        )
+                    } else {
+                        IconButton(
+                            onClick = onDiscardScanner,
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Discard Scan",
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
+                        IconButton(
+                            onClick = { onApproveScanner(canvasSize.width, canvasSize.height) },
+                            enabled = isQuadValid,
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = "Approve Scan & Crop",
+                                tint = if (isQuadValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+
+        // Floating M3 Action Column (Zoom & Scanner Controls)
+        if (targetBitmap != null && !isScannerMode) {
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(12.dp),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shadowElevation = 6.dp
+            ) {
+                Column(
+                    modifier = Modifier.padding(4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    IconButton(
+                        onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(
+                        onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(
+                        onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
+                    }
+                    IconButton(
+                        onClick = { onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AspectRatio,
+                            contentDescription = "Document Scanner (Perspective & Crop)",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    if (zoomScale > 1.0f || panOffset != Offset.Zero) {
+                        IconButton(
+                            onClick = {
+                                zoomScale = 1.0f
+                                panOffset = Offset.Zero
+                            },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                        }
                     }
                 }
             }
@@ -936,132 +900,6 @@ fun TargetCanvasOverlay(
                             fontWeight = FontWeight.Bold,
                             maxLines = 1
                         )
-                    }
-                }
-            }
-        }
-
-        // Top-Middle Action Bar (Perspective Mode & Crop Mode)
-        if (targetBitmap != null && (isPerspectiveMode || isCropMode)) {
-            val isProcessing = if (isCropMode) isCropProcessing else isPerspectiveProcessing
-            val isValid = if (isCropMode) isCropRectValid else isQuadValid
-            val onDiscard = if (isCropMode) onDiscardCrop else onDiscardPerspective
-            val onApprove = if (isCropMode) {
-                { onApproveCrop(canvasSize.width, canvasSize.height) }
-            } else {
-                { onApprovePerspective(canvasSize.width, canvasSize.height) }
-            }
-
-            Surface(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 12.dp),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shadowElevation = 6.dp
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    if (isProcessing) {
-                        CircularProgressIndicator(
-                            modifier = Modifier
-                                .padding(6.dp)
-                                .size(24.dp),
-                            strokeWidth = 2.5.dp
-                        )
-                    } else {
-                        IconButton(
-                            onClick = onDiscard,
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = if (isCropMode) "Discard Crop Edits" else "Discard Perspective Edits",
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                        }
-                        IconButton(
-                            onClick = onApprove,
-                            enabled = isValid,
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Check,
-                                contentDescription = if (isCropMode) "Approve Crop" else "Approve Perspective Warp",
-                                tint = if (isValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // Floating M3 Action Column (Zoom / Perspective / Crop Controls)
-        if (targetBitmap != null && !isPerspectiveMode && !isCropMode) {
-            Surface(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(12.dp),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shadowElevation = 6.dp
-            ) {
-                Column(
-                    modifier = Modifier.padding(4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    // Default Mode Controls: Zoom In, Zoom Out, Rotate, Perspective, Crop, Reset Zoom
-                    IconButton(
-                        onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    IconButton(
-                        onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    IconButton(
-                        onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
-                    }
-                    IconButton(
-                        onClick = { onStartPerspectiveEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AspectRatio,
-                            contentDescription = "Target Perspective Correction",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    IconButton(
-                        onClick = { onStartCropEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.ContentCut,
-                            contentDescription = "Target Photo Crop",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    if (zoomScale > 1.0f || panOffset != Offset.Zero) {
-                        IconButton(
-                            onClick = {
-                                zoomScale = 1.0f
-                                panOffset = Offset.Zero
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
-                        }
                     }
                 }
             }

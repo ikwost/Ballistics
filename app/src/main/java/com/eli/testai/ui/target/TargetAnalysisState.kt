@@ -66,13 +66,11 @@ sealed interface TargetAnalysisUiState {
         val showMetadataDialog: Boolean = false,
         val zoomScale: Float = 1.0f,
         val showGroupRow: Boolean = false,
-        val isPerspectiveMode: Boolean = false,
-        val perspectiveQuad: PerspectiveQuad? = null,
+        val isScannerMode: Boolean = false,
+        val scannerQuad: PerspectiveQuad? = null,
+        val isMagicColorEnabled: Boolean = false,
         val originalTargetImageUri: String? = null,
-        val isPerspectiveProcessing: Boolean = false,
-        val isCropMode: Boolean = false,
-        val cropRect: com.eli.testai.domain.util.CropRect? = null,
-        val isCropProcessing: Boolean = false
+        val isScannerProcessing: Boolean = false
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)
@@ -85,14 +83,8 @@ sealed interface TargetAnalysisUiState {
 
         val isQuadValid: Boolean
             get() {
-                val q = perspectiveQuad ?: return false
+                val q = scannerQuad ?: return false
                 return com.eli.testai.domain.util.PerspectiveWarpUtil.isConvexQuad(q)
-            }
-
-        val isCropRectValid: Boolean
-            get() {
-                val r = cropRect ?: return false
-                return r.width >= 20f && r.height >= 20f
             }
     }
 
@@ -133,12 +125,10 @@ sealed interface TargetAnalysisUiAction {
     data class UpdateMetadata(val metadata: TargetMetadata) : TargetAnalysisUiAction
     data class ToggleMetadataDialog(val show: Boolean) : TargetAnalysisUiAction
     data class SetZoomScale(val scale: Float) : TargetAnalysisUiAction
-    data class StartPerspectiveEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
-    data class UpdatePerspectiveCorner(val cornerIndex: Int, val offset: Offset) : TargetAnalysisUiAction
-    data class ApprovePerspective(val canvasWidth: Float, val canvasHeight: Float, val context: android.content.Context) : TargetAnalysisUiAction
-    data object DiscardPerspective : TargetAnalysisUiAction
-    data class StartCropEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
-    data class UpdateCropCorner(val cornerIndex: Int, val offset: Offset, val canvasWidth: Float, val canvasHeight: Float) : TargetAnalysisUiAction
-    data class ApproveCrop(val canvasWidth: Float, val canvasHeight: Float, val context: android.content.Context) : TargetAnalysisUiAction
-    data object DiscardCrop : TargetAnalysisUiAction
+    data class StartScannerEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
+    data class UpdateScannerCorner(val cornerIndex: Int, val offset: Offset) : TargetAnalysisUiAction
+    data object ToggleMagicColor : TargetAnalysisUiAction
+    data class ApproveScanner(val canvasWidth: Float, val canvasHeight: Float, val context: android.content.Context) : TargetAnalysisUiAction
+    data object DiscardScanner : TargetAnalysisUiAction
 }
+

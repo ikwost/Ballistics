@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.net.Uri
@@ -22,40 +24,7 @@ data class PerspectiveQuad(
     val bottomLeft: Offset
 )
 
-data class CropRect(
-    val left: Float,
-    val top: Float,
-    val right: Float,
-    val bottom: Float
-) {
-    val width: Float get() = (right - left).coerceAtLeast(0f)
-    val height: Float get() = (bottom - top).coerceAtLeast(0f)
-}
-
 object PerspectiveWarpUtil {
-
-    fun createDefaultCropRect(
-        canvasWidth: Float,
-        canvasHeight: Float,
-        bitmapWidth: Int = 1000,
-        bitmapHeight: Int = 1000
-    ): CropRect {
-        val scale = minOf(canvasWidth / bitmapWidth.toFloat(), canvasHeight / bitmapHeight.toFloat())
-        val drawWidth = bitmapWidth * scale
-        val drawHeight = bitmapHeight * scale
-        val left = (canvasWidth - drawWidth) / 2f
-        val top = 0f
-
-        val insetX = drawWidth * 0.1f
-        val insetY = drawHeight * 0.1f
-
-        return CropRect(
-            left = left + insetX,
-            top = top + insetY,
-            right = left + drawWidth - insetX,
-            bottom = top + drawHeight - insetY
-        )
-    }
 
     fun createDefaultQuad(
         canvasWidth: Float,
@@ -123,16 +92,20 @@ object PerspectiveWarpUtil {
         )
     }
 
-    suspend fun applyPerspectiveWarp(
+    /**
+     * Unified CamScanner-style single pass perspective rectifying warp, crop, and optional Magic Color filter enhancement.
+     */
+    suspend fun applyDocumentScan(
         context: Context,
         sourceImageUri: String,
         quad: PerspectiveQuad,
         canvasWidth: Float,
-        canvasHeight: Float
+        canvasHeight: Float,
+        applyMagicColor: Boolean = false
     ): Uri = withContext(Dispatchers.IO) {
         val uri = Uri.parse(sourceImageUri)
 
-        // 1. Load the source bitmap from URI with inSampleSize
+        // 1. Load source bitmap safely
         val options = BitmapFactory.Options()
         options.inJustDecodeBounds = true
         context.contentResolver.openInputStream(uri)?.use { 
@@ -150,7 +123,7 @@ object PerspectiveWarpUtil {
             BitmapFactory.decodeStream(it, null, options)
         } ?: throw IllegalArgumentException("Failed to decode bitmap from URI")
 
-        // 2. Read EXIF orientation and apply rotation
+        // 2. Handle EXIF rotation
         var orientation = ExifInterface.ORIENTATION_NORMAL
         context.contentResolver.openInputStream(uri)?.use { inputStream ->
             val exif = ExifInterface(inputStream)
@@ -175,7 +148,7 @@ object PerspectiveWarpUtil {
             }
         }
 
-        // 3. Convert canvas-coordinate quad to bitmap-pixel coordinates
+        // 3. Map canvas quad to bitmap pixel quad
         val bitmapQuad = canvasToBitmapQuad(
             quad,
             canvasWidth,
@@ -184,7 +157,7 @@ object PerspectiveWarpUtil {
             sourceBitmap.height
         )
 
-        // 4. Calculate 4-point homography matrix rectifying perspective while preserving the full photo
+        // 4. Perform single-pass homography warp & crop to output rectangle dimensions
         val outputBitmap = withContext(Dispatchers.Default) {
             val pTL = bitmapQuad.topLeft
             val pTR = bitmapQuad.topRight
@@ -196,8 +169,9 @@ object PerspectiveWarpUtil {
             val leftEdge = hypot(pBL.x - pTL.x, pBL.y - pTL.y)
             val rightEdge = hypot(pBR.x - pTR.x, pBR.y - pTR.y)
 
-            val refW = maxOf(topEdge, bottomEdge)
-            val refH = maxOf(leftEdge, rightEdge)
+            // Dynamic output size based on maximum edge length
+            val targetW = maxOf(topEdge, bottomEdge).toInt().coerceIn(100, 4096)
+            val targetH = maxOf(leftEdge, rightEdge).toInt().coerceIn(100, 4096)
 
             val srcQuad = floatArrayOf(
                 pTL.x, pTL.y,
@@ -207,141 +181,53 @@ object PerspectiveWarpUtil {
             )
             val dstQuad = floatArrayOf(
                 0f, 0f,
-                refW, 0f,
-                refW, refH,
-                0f, refH
+                targetW.toFloat(), 0f,
+                targetW.toFloat(), targetH.toFloat(),
+                0f, targetH.toFloat()
             )
 
             val matrix = Matrix()
             matrix.setPolyToPoly(srcQuad, 0, dstQuad, 0, 4)
 
-            // Map full photo outer corners through matrix to calculate total uncropped canvas bounds
-            val bmpW = sourceBitmap.width.toFloat()
-            val bmpH = sourceBitmap.height.toFloat()
-            val outerSrc = floatArrayOf(0f, 0f, bmpW, 0f, bmpW, bmpH, 0f, bmpH)
-            val outerDst = FloatArray(8)
-            matrix.mapPoints(outerDst, outerSrc)
-
-            val minX = minOf(outerDst[0], outerDst[2], outerDst[4], outerDst[6])
-            val maxX = maxOf(outerDst[0], outerDst[2], outerDst[4], outerDst[6])
-            val minY = minOf(outerDst[1], outerDst[3], outerDst[5], outerDst[7])
-            val maxY = maxOf(outerDst[1], outerDst[3], outerDst[5], outerDst[7])
-
-            val outWidth = (maxX - minX).toInt().coerceIn(100, 4096)
-            val outHeight = (maxY - minY).toInt().coerceIn(100, 4096)
-
-            // Post-translate matrix to shift entire transformed photo into [0, outWidth] x [0, outHeight]
-            matrix.postTranslate(-minX, -minY)
-
-            val outBmp = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.RGB_565)
+            val outBmp = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(outBmp)
             val paint = Paint().apply { isFilterBitmap = true }
+
+            // Optional CamScanner "Magic Color" contrast & sharpening filter
+            if (applyMagicColor) {
+                val contrast = 1.35f
+                val brightness = 10f
+                val cm = ColorMatrix(
+                    floatArrayOf(
+                        contrast, 0f, 0f, 0f, brightness,
+                        0f, contrast, 0f, 0f, brightness,
+                        0f, 0f, contrast, 0f, brightness,
+                        0f, 0f, 0f, 1f, 0f
+                    )
+                )
+                paint.colorFilter = ColorMatrixColorFilter(cm)
+            }
 
             canvas.drawBitmap(sourceBitmap, matrix, paint)
             outBmp
         }
 
-        // 5. Recycle source bitmap
         sourceBitmap.recycle()
 
-        // 6. Save output bitmap as JPEG
+        // 5. Save output image
         val timestamp = System.currentTimeMillis()
-        val outputFile = File(context.cacheDir, "perspective_warp_$timestamp.jpg")
+        val outputFile = File(context.cacheDir, "camscanner_$timestamp.jpg")
         FileOutputStream(outputFile).use { out ->
             outputBitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
         }
 
-        // 7. Set EXIF orientation to ORIENTATION_NORMAL
         val outExif = ExifInterface(outputFile.absolutePath)
         outExif.setAttribute(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL.toString())
         outExif.saveAttributes()
 
-        // 8. Recycle output bitmap
         outputBitmap.recycle()
-
-        // 9. Return Uri
-        Uri.fromFile(outputFile)
-    }
-
-    suspend fun applyImageCrop(
-        context: Context,
-        sourceImageUri: String,
-        cropRect: CropRect,
-        canvasWidth: Float,
-        canvasHeight: Float
-    ): Uri = withContext(Dispatchers.IO) {
-        val uri = Uri.parse(sourceImageUri)
-
-        val options = BitmapFactory.Options()
-        options.inJustDecodeBounds = true
-        context.contentResolver.openInputStream(uri)?.use { 
-            BitmapFactory.decodeStream(it, null, options)
-        }
-        
-        var inSampleSize = 1
-        while (options.outWidth / inSampleSize > 4096 || options.outHeight / inSampleSize > 4096) {
-            inSampleSize *= 2
-        }
-
-        options.inJustDecodeBounds = false
-        options.inSampleSize = inSampleSize
-        var sourceBitmap = context.contentResolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, options)
-        } ?: throw IllegalArgumentException("Failed to decode bitmap for cropping")
-
-        // Read EXIF orientation
-        var orientation = ExifInterface.ORIENTATION_NORMAL
-        context.contentResolver.openInputStream(uri)?.use { inputStream ->
-            val exif = ExifInterface(inputStream)
-            orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
-        }
-        
-        val rotationDegrees = when (orientation) {
-            ExifInterface.ORIENTATION_ROTATE_90 -> 90f
-            ExifInterface.ORIENTATION_ROTATE_180 -> 180f
-            ExifInterface.ORIENTATION_ROTATE_270 -> 270f
-            else -> 0f
-        }
-        
-        if (rotationDegrees != 0f) {
-            val matrix = Matrix().apply { postRotate(rotationDegrees) }
-            val rotatedBitmap = Bitmap.createBitmap(
-                sourceBitmap, 0, 0, sourceBitmap.width, sourceBitmap.height, matrix, true
-            )
-            if (rotatedBitmap != sourceBitmap) {
-                sourceBitmap.recycle()
-                sourceBitmap = rotatedBitmap
-            }
-        }
-
-        // Map canvas coordinates to bitmap pixel coordinates
-        val scale = minOf(canvasWidth / sourceBitmap.width.toFloat(), canvasHeight / sourceBitmap.height.toFloat())
-        val drawWidth = sourceBitmap.width * scale
-        val leftOffset = (canvasWidth - drawWidth) / 2f
-        val topOffset = 0f
-
-        val cropX = (((cropRect.left - leftOffset) / scale).toInt()).coerceIn(0, sourceBitmap.width - 1)
-        val cropY = (((cropRect.top - topOffset) / scale).toInt()).coerceIn(0, sourceBitmap.height - 1)
-        val cropW = (((cropRect.right - cropRect.left) / scale).toInt()).coerceIn(10, sourceBitmap.width - cropX)
-        val cropH = (((cropRect.bottom - cropRect.top) / scale).toInt()).coerceIn(10, sourceBitmap.height - cropY)
-
-        val croppedBitmap = Bitmap.createBitmap(sourceBitmap, cropX, cropY, cropW, cropH)
-        if (croppedBitmap != sourceBitmap) {
-            sourceBitmap.recycle()
-        }
-
-        val timestamp = System.currentTimeMillis()
-        val outputFile = File(context.cacheDir, "crop_$timestamp.jpg")
-        FileOutputStream(outputFile).use { out ->
-            croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
-        }
-
-        val outExif = ExifInterface(outputFile.absolutePath)
-        outExif.setAttribute(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL.toString())
-        outExif.saveAttributes()
-
-        croppedBitmap.recycle()
 
         Uri.fromFile(outputFile)
     }
 }
+
