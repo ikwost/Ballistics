@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
@@ -167,6 +168,60 @@ private fun TargetAnalysisSuccessContent(
         }
     }
 
+    // Google ML Kit Document Scanner Launcher setup
+    val mlKitScannerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) {
+            val scanResult = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(result.data)
+            scanResult?.pages?.firstOrNull()?.imageUri?.let { scannedUri ->
+                try {
+                    val file = File(context.cacheDir, "scanned_target_${System.currentTimeMillis()}.jpg")
+                    context.contentResolver.openInputStream(scannedUri)?.use { input ->
+                        FileOutputStream(file).use { output ->
+                            input.copyTo(output)
+                        }
+                    }
+                    onAction(TargetAnalysisUiAction.SetTargetImageUri(Uri.fromFile(file).toString()))
+                    onAction(TargetAnalysisUiAction.ResetCalibration)
+                    scope.launch {
+                        snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    onAction(TargetAnalysisUiAction.SetTargetImageUri(scannedUri.toString()))
+                }
+            }
+        }
+    }
+
+    val onLaunchMlKitScanner: () -> Unit = {
+        try {
+            val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
+                .setScannerMode(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.SCANNER_MODE_BASE)
+                .setGalleryImportAllowed(true)
+                .setPageLimit(1)
+                .setResultFormats(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
+                .build()
+
+            val scanner = com.google.mlkit.vision.documentscanner.GmsDocumentScanning.getClient(options)
+            scanner.getStartScanIntent(context as android.app.Activity)
+                .addOnSuccessListener { intentSender ->
+                    mlKitScannerLauncher.launch(
+                        androidx.activity.result.IntentSenderRequest.Builder(intentSender).build()
+                    )
+                }
+                .addOnFailureListener { e ->
+                    e.printStackTrace()
+                    scope.launch {
+                        snackbarHostState.showSnackbar("Unable to launch Document Scanner: ${e.localizedMessage}")
+                    }
+                }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
 
     val cameraLauncher = rememberLauncherForActivityResult(
@@ -244,6 +299,7 @@ private fun TargetAnalysisSuccessContent(
                 showGroupRow = successState.showGroupRow,
                 onTakeCameraPhoto = onTakeCameraPhoto,
                 onPickGalleryPhoto = onPickGalleryPhoto,
+                onLaunchMlKitScanner = onLaunchMlKitScanner,
                 onAction = onAction
             )
         },
@@ -329,6 +385,7 @@ private fun TargetAnalysisSuccessContent(
                     onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,
+                    onLaunchMlKitScanner = onLaunchMlKitScanner,
                     onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
                     onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
                     onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
@@ -520,6 +577,7 @@ private fun TargetAnalysisTopBar(
     showGroupRow: Boolean,
     onTakeCameraPhoto: () -> Unit,
     onPickGalleryPhoto: () -> Unit,
+    onLaunchMlKitScanner: () -> Unit,
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
     var photoMenuExpanded by remember { mutableStateOf(false) }
@@ -546,6 +604,20 @@ private fun TargetAnalysisTopBar(
                     expanded = photoMenuExpanded,
                     onDismissRequest = { photoMenuExpanded = false }
                 ) {
+                    DropdownMenuItem(
+                        text = { Text("Scan Target (Google ML Kit)") },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.DocumentScanner,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        },
+                        onClick = {
+                            photoMenuExpanded = false
+                            onLaunchMlKitScanner()
+                        }
+                    )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.take_photo_camera)) },
                         onClick = {
