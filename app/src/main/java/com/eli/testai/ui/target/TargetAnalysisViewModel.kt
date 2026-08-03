@@ -355,11 +355,25 @@ class TargetAnalysisViewModel(
             }
             is TargetAnalysisUiAction.UndoImpact -> {
                 val activeIdx = activeGroupIndexFlow.value
-                groupsFlow.update { currentGroups ->
-                    currentGroups.mapIndexed { idx, group ->
-                        if (idx == activeIdx && group.impacts.isNotEmpty()) {
-                            group.copy(impacts = group.impacts.dropLast(1))
-                        } else group
+                val currentMode = modeFlow.value
+                if (currentMode == AnalysisMode.SET_AIM_POINT) {
+                    groupsFlow.update { currentGroups ->
+                        currentGroups.mapIndexed { idx, group ->
+                            if (idx == activeIdx) group.copy(aimPoint = null) else group
+                        }
+                    }
+                    calibrationFlow.update { it.copy(aimPoint = null) }
+                } else {
+                    groupsFlow.update { currentGroups ->
+                        currentGroups.mapIndexed { idx, group ->
+                            if (idx == activeIdx) {
+                                if (group.impacts.isNotEmpty()) {
+                                    group.copy(impacts = group.impacts.dropLast(1))
+                                } else {
+                                    group.copy(aimPoint = null)
+                                }
+                            } else group
+                        }
                     }
                 }
             }

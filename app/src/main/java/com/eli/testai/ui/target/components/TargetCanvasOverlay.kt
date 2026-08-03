@@ -23,7 +23,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.RotateRight
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -109,6 +111,8 @@ fun TargetCanvasOverlay(
     onTakeCameraPhoto: () -> Unit = {},
     onPickGalleryPhoto: () -> Unit = {},
     onRotatePhoto: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
+    onBack: () -> Unit = {},
+    onToggleStatsCard: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
 
@@ -484,37 +488,37 @@ fun TargetCanvasOverlay(
             // 2. Draw Manual Reference Scale Dots (Dot 1 & Dot 2) & Connecting Line (Only in Calibrate Mode)
             if (mode == AnalysisMode.CALIBRATE_SCALE) {
                 if (p1 != null) {
-                    drawCircle(color = Color(0xFF00E676), radius = 18f, center = p1)
-                    drawCircle(color = Color.Black, radius = 8f, center = p1)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x - 28f, p1.y), end = Offset(p1.x + 28f, p1.y), strokeWidth = 2.5f)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x, p1.y - 28f), end = Offset(p1.x, p1.y + 28f), strokeWidth = 2.5f)
+                    drawCircle(color = Color(0xFF00E676), radius = 24f, center = p1)
+                    drawCircle(color = Color.Black, radius = 12f, center = p1)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x - 36f, p1.y), end = Offset(p1.x + 36f, p1.y), strokeWidth = 3.25f)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x, p1.y - 36f), end = Offset(p1.x, p1.y + 36f), strokeWidth = 3.25f)
 
                     val p1Text = textMeasurer.measure("Dot 1", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
-                    val badgePos1 = Offset(p1.x + 55f, p1.y - 35f)
+                    val badgePos1 = Offset(p1.x + 64f, p1.y - 44f)
                     val bw1 = p1Text.size.width + 20f
-                    val bh1 = p1Text.size.height + 10f
+                    val bh1 = p1Text.size.height + 12f
                     val rect1 = androidx.compose.ui.geometry.Rect(badgePos1.x - bw1 / 2f, badgePos1.y - bh1 / 2f, badgePos1.x + bw1 / 2f, badgePos1.y + bh1 / 2f)
 
                     drawRoundRect(color = Color(0xEE000000), topLeft = rect1.topLeft, size = rect1.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
                     drawRoundRect(color = Color(0xFF00E676), topLeft = rect1.topLeft, size = rect1.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
-                    drawText(p1Text, topLeft = Offset(rect1.left + 10f, rect1.top + 5f))
+                    drawText(p1Text, topLeft = Offset(rect1.left + 10f, rect1.top + 6f))
                 }
 
                 if (p2 != null) {
-                    drawCircle(color = Color(0xFF00E676), radius = 18f, center = p2)
-                    drawCircle(color = Color.Black, radius = 8f, center = p2)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x - 28f, p2.y), end = Offset(p2.x + 28f, p2.y), strokeWidth = 2.5f)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x, p2.y - 28f), end = Offset(p2.x, p2.y + 28f), strokeWidth = 2.5f)
+                    drawCircle(color = Color(0xFF00E676), radius = 24f, center = p2)
+                    drawCircle(color = Color.Black, radius = 12f, center = p2)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x - 36f, p2.y), end = Offset(p2.x + 36f, p2.y), strokeWidth = 3.25f)
+                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x, p2.y - 36f), end = Offset(p2.x, p2.y + 36f), strokeWidth = 3.25f)
 
                     val p2Text = textMeasurer.measure("Dot 2", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
-                    val badgePos2 = Offset(p2.x + 55f, p2.y - 35f)
+                    val badgePos2 = Offset(p2.x + 64f, p2.y - 44f)
                     val bw2 = p2Text.size.width + 20f
-                    val bh2 = p2Text.size.height + 10f
+                    val bh2 = p2Text.size.height + 12f
                     val rect2 = androidx.compose.ui.geometry.Rect(badgePos2.x - bw2 / 2f, badgePos2.y - bh2 / 2f, badgePos2.x + bw2 / 2f, badgePos2.y + bh2 / 2f)
 
                     drawRoundRect(color = Color(0xEE000000), topLeft = rect2.topLeft, size = rect2.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
                     drawRoundRect(color = Color(0xFF00E676), topLeft = rect2.topLeft, size = rect2.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
-                    drawText(p2Text, topLeft = Offset(rect2.left + 10f, rect2.top + 5f))
+                    drawText(p2Text, topLeft = Offset(rect2.left + 10f, rect2.top + 6f))
                 }
 
                 if (p1 != null && p2 != null) {
@@ -761,7 +765,7 @@ fun TargetCanvasOverlay(
         }
 
 
-        // Floating M3 Action Column (Zoom & Scanner Controls)
+        // Floating M3 Action Column Sidebar
         if (targetBitmap != null && !isScannerMode) {
             Surface(
                 modifier = Modifier
@@ -775,43 +779,80 @@ fun TargetCanvasOverlay(
                     modifier = Modifier.padding(4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    IconButton(
-                        onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    IconButton(
-                        onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    IconButton(
-                        onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
-                    }
-                    IconButton(
-                        onClick = { onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AspectRatio,
-                            contentDescription = "Document Scanner (Perspective & Crop)",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    if (zoomScale > 1.0f || panOffset != Offset.Zero) {
+                    if (mode == AnalysisMode.SET_AIM_POINT) {
+                        // Aim point stage: ONLY Back (undo) button
                         IconButton(
-                            onClick = {
-                                zoomScale = 1.0f
-                                panOffset = Offset.Zero
-                            },
+                            onClick = onBack,
                             modifier = Modifier.size(36.dp)
                         ) {
-                            Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                            Icon(
+                                imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Undo,
+                                contentDescription = "Undo / Back",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    } else if (mode == AnalysisMode.MARK_IMPACTS) {
+                        // Mark shots stage: Back (undo ctrl+z style) & Toggle bottom info view
+                        IconButton(
+                            onClick = onBack,
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Undo,
+                                contentDescription = "Undo / Back",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        IconButton(
+                            onClick = onToggleStatsCard,
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                imageVector = androidx.compose.material.icons.Icons.Default.Analytics,
+                                contentDescription = "Toggle Bottom Info View",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    } else {
+                        // Calibrate stage: Full Zoom & Scanner controls
+                        IconButton(
+                            onClick = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        IconButton(
+                            onClick = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        IconButton(
+                            onClick = { onRotatePhoto(canvasSize.width, canvasSize.height) },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
+                        }
+                        IconButton(
+                            onClick = { onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.AspectRatio,
+                                contentDescription = "Document Scanner (Perspective & Crop)",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        if (zoomScale > 1.0f || panOffset != Offset.Zero) {
+                            IconButton(
+                                onClick = {
+                                    zoomScale = 1.0f
+                                    panOffset = Offset.Zero
+                                },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                            }
                         }
                     }
                 }

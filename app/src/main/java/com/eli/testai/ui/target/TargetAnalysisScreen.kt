@@ -23,12 +23,12 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
@@ -330,6 +330,8 @@ private fun TargetAnalysisSuccessContent(
                     onTakeCameraPhoto = onTakeCameraPhoto,
                     onPickGalleryPhoto = onPickGalleryPhoto,
                     onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
+                    onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
+                    onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
 
                     onDragP1 = { offset ->
                         if (successState.targetImageUri != null) {
@@ -520,6 +522,7 @@ private fun TargetAnalysisTopBar(
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
     var photoMenuExpanded by remember { mutableStateOf(false) }
+    var overflowMenuExpanded by remember { mutableStateOf(false) }
 
     TopAppBar(
         title = {
@@ -530,9 +533,6 @@ private fun TargetAnalysisTopBar(
             )
         },
         actions = {
-            IconButton(onClick = { onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true)) }) {
-                Icon(Icons.Default.EditNote, contentDescription = "Notes", tint = MaterialTheme.colorScheme.secondary)
-            }
             Box {
                 IconButton(onClick = { photoMenuExpanded = true }) {
                     Icon(
@@ -585,11 +585,39 @@ private fun TargetAnalysisTopBar(
                     tint = if (showTargetGrid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
                 )
             }
-            IconButton(onClick = { onAction(TargetAnalysisUiAction.UndoImpact) }) {
-                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = stringResource(R.string.undo_impact_cd))
-            }
-            IconButton(onClick = { onAction(TargetAnalysisUiAction.ResetCalibration) }) {
-                Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.reset_calibration_cd))
+
+            Box {
+                IconButton(onClick = { overflowMenuExpanded = true }) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = "More Options"
+                    )
+                }
+                DropdownMenu(
+                    expanded = overflowMenuExpanded,
+                    onDismissRequest = { overflowMenuExpanded = false }
+                ) {
+                    DropdownMenuItem(
+                        text = { Text("Session Notes") },
+                        leadingIcon = {
+                            Icon(Icons.Default.EditNote, contentDescription = null)
+                        },
+                        onClick = {
+                            overflowMenuExpanded = false
+                            onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true))
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Reverse / Reset Calibration") },
+                        leadingIcon = {
+                            Icon(Icons.Default.Refresh, contentDescription = null)
+                        },
+                        onClick = {
+                            overflowMenuExpanded = false
+                            onAction(TargetAnalysisUiAction.ResetCalibration)
+                        }
+                    )
+                }
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
