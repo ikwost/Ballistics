@@ -244,6 +244,14 @@ fun TargetCanvasOverlay(
     ) {
         val handleRadius = 45.0f
 
+        // M3 Dynamic Accent Colors for Canvas drawing
+        val gridPrimaryColor = MaterialTheme.colorScheme.primary
+        val gridTertiaryColor = MaterialTheme.colorScheme.tertiary
+        val calibrationAccentColor = MaterialTheme.colorScheme.primary
+        val secondaryAccentColor = MaterialTheme.colorScheme.secondary
+        val onSurfaceColor = MaterialTheme.colorScheme.onSurface
+        val errorColor = MaterialTheme.colorScheme.error
+
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
@@ -449,8 +457,8 @@ fun TargetCanvasOverlay(
                 }
 
                 val shadowColor = Color(0x44000000) // Subtle dark drop shadow line
-                val minorGridColor = Color(0x7700E5FF) // Crisp precision cyan reticle line
-                val majorGridColor = Color(0xCC00E5FF) // Major grid line
+                val minorGridColor = gridTertiaryColor.copy(alpha = 0.47f) // Dynamic M3 tertiary grid line
+                val majorGridColor = gridTertiaryColor.copy(alpha = 0.80f) // Dynamic M3 tertiary major grid
 
                 // Draw Vertical Grid Lines aligned with Dot 1 (P1)
                 var stepX = 0
@@ -489,42 +497,42 @@ fun TargetCanvasOverlay(
             // 2. Draw Manual Reference Scale Dots (Dot 1 & Dot 2) & Connecting Line (Only in Calibrate Mode)
             if (mode == AnalysisMode.CALIBRATE_SCALE) {
                 if (p1 != null) {
-                    drawCircle(color = Color(0xFF00E676), radius = 24f, center = p1)
+                    drawCircle(color = calibrationAccentColor, radius = 24f, center = p1)
                     drawCircle(color = Color.Black, radius = 12f, center = p1)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x - 36f, p1.y), end = Offset(p1.x + 36f, p1.y), strokeWidth = 3.25f)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p1.x, p1.y - 36f), end = Offset(p1.x, p1.y + 36f), strokeWidth = 3.25f)
+                    drawLine(color = calibrationAccentColor, start = Offset(p1.x - 36f, p1.y), end = Offset(p1.x + 36f, p1.y), strokeWidth = 3.25f)
+                    drawLine(color = calibrationAccentColor, start = Offset(p1.x, p1.y - 36f), end = Offset(p1.x, p1.y + 36f), strokeWidth = 3.25f)
 
-                    val p1Text = textMeasurer.measure("Dot 1", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
+                    val p1Text = textMeasurer.measure("Dot 1", TextStyle(color = calibrationAccentColor, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
                     val badgePos1 = Offset(p1.x + 64f, p1.y - 44f)
                     val bw1 = p1Text.size.width + 20f
                     val bh1 = p1Text.size.height + 12f
                     val rect1 = androidx.compose.ui.geometry.Rect(badgePos1.x - bw1 / 2f, badgePos1.y - bh1 / 2f, badgePos1.x + bw1 / 2f, badgePos1.y + bh1 / 2f)
 
                     drawRoundRect(color = Color(0xEE000000), topLeft = rect1.topLeft, size = rect1.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
-                    drawRoundRect(color = Color(0xFF00E676), topLeft = rect1.topLeft, size = rect1.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
+                    drawRoundRect(color = calibrationAccentColor, topLeft = rect1.topLeft, size = rect1.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
                     drawText(p1Text, topLeft = Offset(rect1.left + 10f, rect1.top + 6f))
                 }
 
                 if (p2 != null) {
-                    drawCircle(color = Color(0xFF00E676), radius = 24f, center = p2)
+                    drawCircle(color = calibrationAccentColor, radius = 24f, center = p2)
                     drawCircle(color = Color.Black, radius = 12f, center = p2)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x - 36f, p2.y), end = Offset(p2.x + 36f, p2.y), strokeWidth = 3.25f)
-                    drawLine(color = Color(0xFF00E676), start = Offset(p2.x, p2.y - 36f), end = Offset(p2.x, p2.y + 36f), strokeWidth = 3.25f)
+                    drawLine(color = calibrationAccentColor, start = Offset(p2.x - 36f, p2.y), end = Offset(p2.x + 36f, p2.y), strokeWidth = 3.25f)
+                    drawLine(color = calibrationAccentColor, start = Offset(p2.x, p2.y - 36f), end = Offset(p2.x, p2.y + 36f), strokeWidth = 3.25f)
 
-                    val p2Text = textMeasurer.measure("Dot 2", TextStyle(color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
+                    val p2Text = textMeasurer.measure("Dot 2", TextStyle(color = calibrationAccentColor, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold))
                     val badgePos2 = Offset(p2.x + 64f, p2.y - 44f)
                     val bw2 = p2Text.size.width + 20f
                     val bh2 = p2Text.size.height + 12f
                     val rect2 = androidx.compose.ui.geometry.Rect(badgePos2.x - bw2 / 2f, badgePos2.y - bh2 / 2f, badgePos2.x + bw2 / 2f, badgePos2.y + bh2 / 2f)
 
                     drawRoundRect(color = Color(0xEE000000), topLeft = rect2.topLeft, size = rect2.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
-                    drawRoundRect(color = Color(0xFF00E676), topLeft = rect2.topLeft, size = rect2.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
+                    drawRoundRect(color = calibrationAccentColor, topLeft = rect2.topLeft, size = rect2.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.8f))
                     drawText(p2Text, topLeft = Offset(rect2.left + 10f, rect2.top + 6f))
                 }
 
                 if (p1 != null && p2 != null) {
                     drawLine(
-                        color = Color(0xFF00E676),
+                        color = calibrationAccentColor,
                         start = p1,
                         end = p2,
                         strokeWidth = 6f,
@@ -541,7 +549,7 @@ fun TargetCanvasOverlay(
                     val scaleText = "$formattedLength $scaleUnitSymbol"
                     val textLayout = textMeasurer.measure(
                         text = scaleText,
-                        style = TextStyle(color = Color(0xFF00E676), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        style = TextStyle(color = calibrationAccentColor, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     )
 
                     val bwMid = textLayout.size.width + 24f
@@ -549,7 +557,7 @@ fun TargetCanvasOverlay(
                     val rectMid = androidx.compose.ui.geometry.Rect(scaleMid.x - bwMid / 2f, scaleMid.y - bhMid / 2f, scaleMid.x + bwMid / 2f, scaleMid.y + bhMid / 2f)
 
                     drawRoundRect(color = Color(0xEE000000), topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f))
-                    drawRoundRect(color = Color(0xFF00E676), topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f), style = Stroke(width = 2.0f))
+                    drawRoundRect(color = calibrationAccentColor, topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f), style = Stroke(width = 2.0f))
                     drawText(
                         textLayoutResult = textLayout,
                         topLeft = Offset(rectMid.left + 12f, rectMid.top + 6f)
@@ -637,7 +645,7 @@ fun TargetCanvasOverlay(
 
                         group.aimPoint?.let { poa ->
                             drawLine(
-                                color = Color(0xFF29B6F6),
+                                color = secondaryAccentColor,
                                 start = poa,
                                 end = mpiOffset,
                                 strokeWidth = 2f,
@@ -645,9 +653,9 @@ fun TargetCanvasOverlay(
                             )
                         }
 
-                        drawCircle(color = Color(0xFF29B6F6), radius = 20f, center = mpiOffset, style = Stroke(width = 2f))
-                        drawLine(color = Color(0xFF29B6F6), start = Offset(mpiX - 30f, mpiY), end = Offset(mpiX + 30f, mpiY), strokeWidth = 1.5f)
-                        drawLine(color = Color(0xFF29B6F6), start = Offset(mpiX, mpiY - 30f), end = Offset(mpiX, mpiY + 30f), strokeWidth = 1.5f)
+                        drawCircle(color = secondaryAccentColor, radius = 20f, center = mpiOffset, style = Stroke(width = 2f))
+                        drawLine(color = secondaryAccentColor, start = Offset(mpiX - 30f, mpiY), end = Offset(mpiX + 30f, mpiY), strokeWidth = 1.5f)
+                        drawLine(color = secondaryAccentColor, start = Offset(mpiX, mpiY - 30f), end = Offset(mpiX, mpiY + 30f), strokeWidth = 1.5f)
                     }
                 }
             }
@@ -659,7 +667,7 @@ fun TargetCanvasOverlay(
                 val pBR = scannerQuad.bottomRight
                 val pBL = scannerQuad.bottomLeft
 
-                val quadColor = if (isQuadValid) Color(0xFF00E5FF) else Color(0xFFFF1744)
+                val quadColor = if (isQuadValid) gridTertiaryColor else errorColor
 
                 // 1. Outer Dark Mask (inverted clip)
                 val maskPath = Path().apply {
@@ -707,10 +715,10 @@ fun TargetCanvasOverlay(
                         drawLine(color = Color.Yellow, start = Offset(pos.x - 36f, pos.y), end = Offset(pos.x + 36f, pos.y), strokeWidth = 2f)
                         drawLine(color = Color.Yellow, start = Offset(pos.x, pos.y - 36f), end = Offset(pos.x, pos.y + 36f), strokeWidth = 2f)
                     } else if (mode == AnalysisMode.SET_AIM_POINT) {
-                        drawCircle(color = Color(0xFF00E5FF), radius = 30f, center = pos, style = Stroke(width = 3.5f))
-                        drawCircle(color = Color(0xFF00E5FF), radius = 6f, center = pos)
-                        drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x - 45f, pos.y), end = Offset(pos.x + 45f, pos.y), strokeWidth = 2.5f)
-                        drawLine(color = Color(0xFF00E5FF), start = Offset(pos.x, pos.y - 45f), end = Offset(pos.x, pos.y + 45f), strokeWidth = 2.5f)
+                        drawCircle(color = gridTertiaryColor, radius = 30f, center = pos, style = Stroke(width = 3.5f))
+                        drawCircle(color = gridTertiaryColor, radius = 6f, center = pos)
+                        drawLine(color = gridTertiaryColor, start = Offset(pos.x - 45f, pos.y), end = Offset(pos.x + 45f, pos.y), strokeWidth = 2.5f)
+                        drawLine(color = gridTertiaryColor, start = Offset(pos.x, pos.y - 45f), end = Offset(pos.x, pos.y + 45f), strokeWidth = 2.5f)
                     }
                 }
             }
@@ -757,7 +765,7 @@ fun TargetCanvasOverlay(
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = "Approve Scan & Crop",
-                                tint = if (isQuadValid) Color(0xFF00E676) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                tint = if (isQuadValid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
                             )
                         }
                     }
