@@ -3,18 +3,20 @@ package com.eli.testai.ui.target
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
+import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.ui.theme.TestAiTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
 
+@RunWith(AndroidJUnit4::class)
 class TargetAnalysisScreenTest {
 
     @get:Rule
@@ -25,7 +27,7 @@ class TargetAnalysisScreenTest {
         composeTestRule.setContent {
             TestAiTheme {
                 TargetAnalysisScreen(
-                    uiState = TargetAnalysisUiState(),
+                    uiState = TargetAnalysisUiState.Success(),
                     onAction = {}
                 )
             }
@@ -43,7 +45,7 @@ class TargetAnalysisScreenTest {
         composeTestRule.setContent {
             TestAiTheme {
                 TargetAnalysisScreen(
-                    uiState = TargetAnalysisUiState(
+                    uiState = TargetAnalysisUiState.Success(
                         targetImageUri = "file:///test.jpg",
                         calibration = TargetCalibration(
                             referenceP1 = Offset(0f, 0f),
@@ -69,7 +71,7 @@ class TargetAnalysisScreenTest {
         composeTestRule.setContent {
             TestAiTheme {
                 TargetAnalysisScreen(
-                    uiState = TargetAnalysisUiState(mode = AnalysisMode.CALIBRATE_SCALE),
+                    uiState = TargetAnalysisUiState.Success(mode = AnalysisMode.CALIBRATE_SCALE),
                     onAction = {}
                 )
             }
@@ -89,7 +91,7 @@ class TargetAnalysisScreenTest {
         composeTestRule.setContent {
             TestAiTheme {
                 TargetAnalysisScreen(
-                    uiState = TargetAnalysisUiState(
+                    uiState = TargetAnalysisUiState.Success(
                         mode = AnalysisMode.CALIBRATE_SCALE,
                         calibration = TargetCalibration(referenceP1 = p1, referenceP2 = p2)
                     ),
@@ -115,9 +117,9 @@ class TargetAnalysisScreenTest {
         composeTestRule.setContent {
             TestAiTheme {
                 TargetAnalysisScreen(
-                    uiState = TargetAnalysisUiState(
+                    uiState = TargetAnalysisUiState.Success(
                         mode = AnalysisMode.SET_AIM_POINT,
-                        groups = listOf(ShotGroup(id = "1", name = "A", colorHex = "#FF0000", aimPoint = aim, impacts = emptyList()))
+                        groups = listOf(ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000L, aimPoint = aim, impacts = emptyList()))
                     ),
                     onAction = { dispatchedAction = it }
                 )
@@ -138,9 +140,10 @@ class TargetAnalysisScreenTest {
         composeTestRule.setContent {
             TestAiTheme {
                 TargetAnalysisScreen(
-                    uiState = TargetAnalysisUiState(
+                    uiState = TargetAnalysisUiState.Success(
                         mode = AnalysisMode.CALIBRATE_SCALE,
-                        calibration = TargetCalibration(gunType = GunTypePreset.AR15, unit = MeasurementUnit.INCHES)
+                        calibration = TargetCalibration(referenceP1 = null, referenceP2 = null, gunType = GunTypePreset.AR15, unit = MeasurementUnit.INCHES)
+
                     ),
                     onAction = {}
                 )

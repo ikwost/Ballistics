@@ -3,6 +3,8 @@ package com.eli.testai.domain.usecase
 import androidx.compose.ui.geometry.Offset
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
+import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
@@ -80,6 +82,33 @@ class CalculateShotGroupUseCaseTest {
     }
 
     @Test
+    fun invoke_withMetricCentimetersAndMeters_calculatesCorrectBallistics() {
+        // 100 px = 2.54 cm (= 1.0 inch reference)
+        val calibration = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f),
+            referenceLength = 2.54f,
+            unit = MeasurementUnit.CENTIMETERS,
+            distanceUnit = DistanceUnit.METERS,
+            distanceValue = 100.0f, // 100 meters = 109.361 yards
+            turretIncrement = TurretIncrement.MIL_TENTH
+        )
+
+        val impacts = listOf(
+            BulletImpact("1", Offset(0f, 0f)),
+            BulletImpact("2", Offset(100f, 0f))
+        )
+
+        val result = useCase(impacts, calibration, aimPoint = Offset(50f, 0f))
+
+        assertNotNull(result)
+        result!!
+        assertEquals(2, result.shotCount)
+        assertEquals(1.0f, result.extremeSpreadInches, 0.01f)
+        assertEquals(2.54f, result.extremeSpreadCm, 0.01f)
+    }
+
+    @Test
     fun invoke_calculatesMeanPointOfImpact_correctly() {
         val calibration = TargetCalibration(
             referenceP1 = Offset(0f, 0f),
@@ -145,7 +174,7 @@ class CalculateShotGroupUseCaseTest {
             unit = MeasurementUnit.INCHES,
             distanceValue = 25.0f,
             zeroDistanceValue = 100.0f,
-            gunType = com.eli.testai.domain.model.GunTypePreset.AR15,
+            gunType = GunTypePreset.AR15,
             riserHeightInches = 1.0f
         )
 
@@ -165,7 +194,7 @@ class CalculateShotGroupUseCaseTest {
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f,
-            gunType = com.eli.testai.domain.model.GunTypePreset.AR15,
+            gunType = GunTypePreset.AR15,
             riserHeightInches = 0.0f
         )
 
@@ -179,5 +208,3 @@ class CalculateShotGroupUseCaseTest {
         assertEquals(2, result.frontSightElevationClicks)
     }
 }
-
-

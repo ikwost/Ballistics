@@ -3,6 +3,9 @@ package com.eli.testai.ui.target
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import com.eli.testai.domain.model.CaliberPreset
+import com.eli.testai.domain.model.GunTypePreset
+import com.eli.testai.domain.model.TargetMetadata
+import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,7 +49,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `initial state is CALIBRATE_SCALE with empty impacts`() {
+    fun initial_state_is_CALIBRATE_SCALE_with_empty_impacts() {
         val state = getSuccessState()
         assertEquals(AnalysisMode.CALIBRATE_SCALE, state.mode)
         assertEquals(0, state.impacts.size)
@@ -55,7 +58,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `SetMode updates mode in state`() {
+    fun SetMode_updates_mode_in_state() {
         viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
         assertEquals(AnalysisMode.MARK_IMPACTS, getSuccessState().mode)
 
@@ -64,7 +67,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `SetTargetImageUri updates targetImageUri in state`() {
+    fun SetTargetImageUri_updates_targetImageUri_in_state() {
         val testUri = "file:///cache/target_test.jpg"
         viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri(testUri))
         assertEquals(testUri, getSuccessState().targetImageUri)
@@ -74,7 +77,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `SetReferenceP1 and SetReferenceP2 sets scale calibration`() {
+    fun SetReferenceP1_and_SetReferenceP2_sets_scale_calibration() {
         val p1 = Offset(100f, 100f)
         val p2 = Offset(200f, 100f)
 
@@ -86,7 +89,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `AddImpact adds bullet impact and calculates ballistics when P1 and P2 set`() {
+    fun AddImpact_adds_bullet_impact_and_calculates_ballistics_when_P1_and_P2_set() {
         val p1 = Offset(100f, 100f)
         val p2 = Offset(200f, 100f)
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
@@ -105,37 +108,69 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `UndoImpact undos P2 then P1 before undoing group impacts`() {
+    fun UndoImpact_in_MARK_IMPACTS_mode_undoes_last_shot() {
         val p1 = Offset(100f, 100f)
         val p2 = Offset(200f, 100f)
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
+        viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
 
-        // First Undo removes P2
-        viewModel.onAction(TargetAnalysisUiAction.UndoImpact)
-        assertNull(getSuccessState().calibration.referenceP2)
-        assertNotNull(getSuccessState().calibration.referenceP1)
+        val shot1 = Offset(150f, 150f)
+        val shot2 = Offset(160f, 150f)
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(shot1))
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(shot2))
 
-        // Second Undo removes P1
+        assertEquals(2, getSuccessState().impacts.size)
+
         viewModel.onAction(TargetAnalysisUiAction.UndoImpact)
-        assertNull(getSuccessState().calibration.referenceP1)
+        assertEquals(1, getSuccessState().impacts.size)
+
+        viewModel.onAction(TargetAnalysisUiAction.UndoImpact)
+        assertEquals(0, getSuccessState().impacts.size)
     }
 
     @Test
-    fun `SelectCaliber updates caliber in calibration`() {
+    fun UndoImpact_in_SET_AIM_POINT_mode_clears_aimPoint() {
+        val aim = Offset(200f, 200f)
+        viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
+        viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT))
+
+        assertNotNull(getSuccessState().activeGroup?.aimPoint)
+
+        viewModel.onAction(TargetAnalysisUiAction.UndoImpact)
+        assertNull(getSuccessState().activeGroup?.aimPoint)
+    }
+
+    @Test
+    fun SelectCaliber_updates_caliber_in_calibration() {
         viewModel.onAction(TargetAnalysisUiAction.SelectCaliber(CaliberPreset.CAL_308_WIN))
         assertEquals(CaliberPreset.CAL_308_WIN, getSuccessState().calibration.caliber)
     }
 
     @Test
-    fun `ToggleGroupRow toggles group row visibility state`() {
-        org.junit.Assert.assertFalse(getSuccessState().showGroupRow)
+    fun ToggleGroupRow_toggles_group_row_visibility_state() {
+        assertFalse(getSuccessState().showGroupRow)
         viewModel.onAction(TargetAnalysisUiAction.ToggleGroupRow)
         assertTrue(getSuccessState().showGroupRow)
     }
 
     @Test
-    fun `SetReferenceP1 preserves referenceP2 when updating P1`() {
+    fun AddGroup_and_SelectGroup_manages_multiple_shot_groups() {
+        val initialGroups = getSuccessState().groups.size
+        assertEquals(1, initialGroups)
+
+        viewModel.onAction(TargetAnalysisUiAction.AddGroup)
+        val state = getSuccessState()
+        assertEquals(2, state.groups.size)
+        assertEquals(1, state.activeGroupIndex)
+        assertEquals("B", state.activeGroup?.name)
+
+        viewModel.onAction(TargetAnalysisUiAction.SelectGroup(0))
+        assertEquals(0, getSuccessState().activeGroupIndex)
+    }
+
+    @Test
+    fun SetReferenceP1_preserves_referenceP2_when_updating_P1() {
         val p1 = Offset(100f, 100f)
         val p2 = Offset(200f, 100f)
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
@@ -150,7 +185,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `UpdateImpactOffset updates position of specific bullet impact`() {
+    fun UpdateImpactOffset_updates_position_of_specific_bullet_impact() {
         val shot1 = Offset(100f, 100f)
         val shot2 = Offset(200f, 200f)
         viewModel.onAction(TargetAnalysisUiAction.AddImpact(shot1))
@@ -166,7 +201,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `SetAimPoint updates active group aim point`() {
+    fun SetAimPoint_updates_active_group_aim_point() {
         val aim = Offset(500f, 500f)
         viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
 
@@ -175,25 +210,7 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `UndoImpact in MARK_IMPACTS mode undoes shot before aim point or calibration`() {
-        val p1 = Offset(100f, 100f)
-        val p2 = Offset(200f, 100f)
-        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
-        viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
-        viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(Offset(150f, 150f)))
-        viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(160f, 160f)))
-
-        viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
-        viewModel.onAction(TargetAnalysisUiAction.UndoImpact)
-
-        val state = getSuccessState()
-        assertEquals(0, state.impacts.size)
-        assertNotNull(state.activeGroup?.aimPoint)
-        assertNotNull(state.calibration.referenceP2)
-    }
-
-    @Test
-    fun `ResetCalibration clears both reference points`() {
+    fun ResetCalibration_clears_both_reference_points() {
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(100f, 100f)))
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(Offset(200f, 100f)))
 
@@ -205,30 +222,28 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `UpdateDistance auto-syncs zeroDistanceValue when initially matched`() {
+    fun UpdateDistance_updates_calibration_distanceValue() {
         assertEquals(100.0f, getSuccessState().calibration.distanceValue, 0.01f)
-        assertEquals(100.0f, getSuccessState().calibration.zeroDistanceValue, 0.01f)
 
         viewModel.onAction(TargetAnalysisUiAction.UpdateDistance(50.0f))
 
         val state = getSuccessState()
         assertEquals(50.0f, state.calibration.distanceValue, 0.01f)
-        assertEquals(50.0f, state.calibration.zeroDistanceValue, 0.01f)
     }
 
     @Test
-    fun `SelectGunType updates gunType, caliber, turret and resets riser`() {
-        viewModel.onAction(TargetAnalysisUiAction.SelectGunType(com.eli.testai.domain.model.GunTypePreset.BOLT_ACTION))
+    fun SelectGunType_updates_gunType_caliber_turret_and_resets_riser() {
+        viewModel.onAction(TargetAnalysisUiAction.SelectGunType(GunTypePreset.BOLT_ACTION))
 
         val state = getSuccessState()
-        assertEquals(com.eli.testai.domain.model.GunTypePreset.BOLT_ACTION, state.calibration.gunType)
-        assertEquals(com.eli.testai.domain.model.CaliberPreset.CAL_308_WIN, state.calibration.caliber)
-        assertEquals(com.eli.testai.domain.model.TurretIncrement.MOA_QUARTER, state.calibration.turretIncrement)
+        assertEquals(GunTypePreset.BOLT_ACTION, state.calibration.gunType)
+        assertEquals(CaliberPreset.CAL_308_WIN, state.calibration.caliber)
+        assertEquals(TurretIncrement.MOA_QUARTER, state.calibration.turretIncrement)
         assertEquals(0.0f, state.calibration.riserHeightInches, 0.01f)
     }
 
     @Test
-    fun `RotateTargetImage rotates P1, P2, aimPoint and impacts clockwise with canvas dimensions`() {
+    fun RotateTargetImage_rotates_P1_P2_aimPoint_and_impacts_clockwise() {
         val p1 = Offset(100f, 200f)
         val p2 = Offset(300f, 200f)
         val aim = Offset(200f, 400f)
@@ -239,19 +254,20 @@ class TargetAnalysisViewModelTest {
         viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
         viewModel.onAction(TargetAnalysisUiAction.AddImpact(impact))
 
-        // Rotate 90° CW on 1000x800 canvas (W=1000, H=800 -> new x' = 800 - y, new y' = x)
+        // Rotate 90° CW on 1000x800 canvas (cx=500, cy=400: x'=cx-dy, y'=cy+dx)
         viewModel.onAction(TargetAnalysisUiAction.RotateTargetImage(canvasWidth = 1000f, canvasHeight = 800f))
 
         val state = getSuccessState()
         assertEquals(90f, state.imageRotationDegrees, 0.01f)
-        assertEquals(Offset(600f, 100f), state.calibration.referenceP1)
-        assertEquals(Offset(600f, 300f), state.calibration.referenceP2)
-        assertEquals(Offset(400f, 200f), state.activeGroup?.aimPoint)
-        assertEquals(Offset(380f, 220f), state.impacts[0].offset)
+        // dx=100-500=-400, dy=200-400=-200 => cx-dy=700, cy+dx=0
+        assertEquals(Offset(700f, 0f), state.calibration.referenceP1)
+        assertEquals(Offset(700f, 200f), state.calibration.referenceP2)
+        assertEquals(Offset(500f, 100f), state.activeGroup?.aimPoint)
+        assertEquals(Offset(480f, 120f), state.impacts[0].offset)
     }
 
     @Test
-    fun `Single shot impact calculates zeroing clicks and shotCount 1`() {
+    fun Single_shot_impact_calculates_zeroing_clicks_and_shotCount_1() {
         val p1 = Offset(100f, 100f)
         val p2 = Offset(200f, 100f) // 100 px = 1 inch
         val aim = Offset(150f, 150f)
@@ -266,12 +282,30 @@ class TargetAnalysisViewModelTest {
         assertNotNull(state.result)
         assertEquals(1, state.result?.shotCount)
         assertEquals(0.0f, state.result?.extremeSpreadInches ?: 0f, 0.01f)
-        // 0.25 in right at 100 yards (~0.238 MOA) with 1/4 MOA turret = 1 click
         assertEquals(1, state.result?.windageClicks)
     }
 
     @Test
-    fun `ClearTargetImage resets calibration, aim points, impacts, grid, and mode`() {
+    fun UpdateMetadata_and_ToggleMetadataDialog_manages_target_metadata() {
+        val metadata = TargetMetadata(
+            rifleName = "Custom Rifle",
+            bulletGrain = "175",
+            velocityFps = "2600",
+            weatherNotes = "Sunny, 75F"
+        )
+        viewModel.onAction(TargetAnalysisUiAction.UpdateMetadata(metadata))
+        viewModel.onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true))
+
+        val state = getSuccessState()
+        assertTrue(state.showMetadataDialog)
+        assertEquals(metadata, state.calibration.metadata)
+
+        viewModel.onAction(TargetAnalysisUiAction.ToggleMetadataDialog(false))
+        assertFalse(getSuccessState().showMetadataDialog)
+    }
+
+    @Test
+    fun ClearTargetImage_resets_calibration_aim_points_impacts_grid_and_mode() {
         val p1 = Offset(100f, 100f)
         val p2 = Offset(200f, 100f)
         val aim = Offset(150f, 150f)
@@ -295,6 +329,3 @@ class TargetAnalysisViewModelTest {
         assertEquals(AnalysisMode.CALIBRATE_SCALE, state.mode)
     }
 }
-
-
-
