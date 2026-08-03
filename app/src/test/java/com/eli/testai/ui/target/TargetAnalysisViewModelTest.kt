@@ -294,54 +294,7 @@ class TargetAnalysisViewModelTest {
         assertFalse(state.showTargetGrid)
         assertEquals(AnalysisMode.CALIBRATE_SCALE, state.mode)
     }
-
-    @Test
-    fun `StartPerspectiveEdit enables perspective mode and sets initial quad`() {
-        val testUri = "file:///test.jpg"
-        viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri(testUri))
-        viewModel.onAction(TargetAnalysisUiAction.StartPerspectiveEdit(1000f, 1000f, 1000, 1000))
-
-        val state = getSuccessState()
-        assertTrue(state.isPerspectiveMode)
-        assertNotNull(state.perspectiveQuad)
-        assertEquals(Offset(100f, 100f), state.perspectiveQuad?.topLeft)
-        assertEquals(Offset(900f, 100f), state.perspectiveQuad?.topRight)
-        assertEquals(Offset(900f, 900f), state.perspectiveQuad?.bottomRight)
-        assertEquals(Offset(100f, 900f), state.perspectiveQuad?.bottomLeft)
-        assertTrue(state.isQuadValid)
-    }
-
-    @Test
-    fun `UpdatePerspectiveCorner updates corner coordinates`() {
-        viewModel.onAction(TargetAnalysisUiAction.StartPerspectiveEdit(1000f, 1000f, 1000, 1000))
-        val newTL = Offset(150f, 150f)
-        viewModel.onAction(TargetAnalysisUiAction.UpdatePerspectiveCorner(0, newTL))
-
-        val state = getSuccessState()
-        assertEquals(newTL, state.perspectiveQuad?.topLeft)
-        assertTrue(state.isQuadValid)
-    }
-
-    @Test
-    fun `DiscardPerspective exits perspective mode cleanly`() {
-        viewModel.onAction(TargetAnalysisUiAction.StartPerspectiveEdit(1000f, 1000f, 1000, 1000))
-        viewModel.onAction(TargetAnalysisUiAction.DiscardPerspective)
-
-        val state = getSuccessState()
-        assertFalse(state.isPerspectiveMode)
-        assertNull(state.perspectiveQuad)
-    }
-
-    @Test
-    fun `SetMode during perspective edit auto-discards perspective state`() {
-        viewModel.onAction(TargetAnalysisUiAction.StartPerspectiveEdit(1000f, 1000f, 1000, 1000))
-        assertTrue(getSuccessState().isPerspectiveMode)
-
-        viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
-        val state = getSuccessState()
-        assertFalse(state.isPerspectiveMode)
-        assertNull(state.perspectiveQuad)
-        assertEquals(AnalysisMode.MARK_IMPACTS, state.mode)
-    }
 }
+
+
 

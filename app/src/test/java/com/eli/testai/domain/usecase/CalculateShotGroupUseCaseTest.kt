@@ -133,4 +133,51 @@ class CalculateShotGroupUseCaseTest {
         assertNotNull(resultMIL)
         assertEquals(3, resultMIL!!.elevationClicks) // 1 MOA = ~2.91 tenths of MIL -> rounded to 3
     }
+
+    @Test
+    fun invoke_calculatesHeightOverBoreAndTrajectoryOffset_atNearDistance() {
+        // 25 yards target distance with 100 yards zero distance
+        // Sight height = 2.6 inches (AR15 standard) + 1.0 inch riser = 3.6 inches height over bore
+        val calibration = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f),
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceValue = 25.0f,
+            zeroDistanceValue = 100.0f,
+            gunType = com.eli.testai.domain.model.GunTypePreset.AR15,
+            riserHeightInches = 1.0f
+        )
+
+        val impacts = listOf(BulletImpact("1", Offset(50f, 50f)))
+        val result = useCase(impacts, calibration, aimPoint = Offset(50f, 50f))
+
+        assertNotNull(result)
+        // At 25yd (1/4 of 100yd zero), expected trajectory offset is -3.6 * (1 - 0.25) = -2.7 inches below LOS
+        assertEquals(-2.7f, result!!.expectedTrajectoryOffsetInches, 0.01f)
+    }
+
+    @Test
+    fun invoke_calculatesAR15FrontSightElevationClicks() {
+        val calibration = TargetCalibration(
+            referenceP1 = Offset(0f, 0f),
+            referenceP2 = Offset(100f, 0f),
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceValue = 100.0f,
+            gunType = com.eli.testai.domain.model.GunTypePreset.AR15,
+            riserHeightInches = 0.0f
+        )
+
+        // Impact is high by 2.5 MOA (2.61799 inches = 261.799 pixels high in 100px=1in scale)
+        val impacts = listOf(BulletImpact("1", Offset(0f, -261.799f)))
+        val result = useCase(impacts, calibration, aimPoint = Offset(0f, 0f))
+
+        assertNotNull(result)
+        assertNotNull(result!!.frontSightElevationClicks)
+        // 2.5 MOA / 1.25 MOA per click = 2 clicks
+        assertEquals(2, result.frontSightElevationClicks)
+    }
 }
+
+

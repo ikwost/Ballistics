@@ -1,15 +1,23 @@
 package com.eli.testai.ui.target.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,13 +26,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.eli.testai.R
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
-import java.util.Locale
 
 @Composable
 fun BallisticStatsCard(
@@ -36,76 +42,120 @@ fun BallisticStatsCard(
     OutlinedCard(
         modifier = modifier
             .fillMaxWidth()
-            .padding(12.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.outlinedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
         ),
         border = CardDefaults.outlinedCardBorder(enabled = true),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Column(
-            modifier = Modifier.padding(14.dp)
+            modifier = Modifier.padding(12.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val groupTitle = activeGroup?.let { "BALLISTIC PRO [Group ${it.name}]" } ?: "BALLISTIC PRO"
-                Text(
-                    text = groupTitle,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Black,
-                    color = activeGroup?.let { Color(it.colorHex) } ?: MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = "${calibration.caliber.displayName} @ ${calibration.distanceValue.toInt()} ${calibration.distanceUnit.symbol}",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            if (result != null) {
+                // Header row: Group Title + Shot Count badge
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val groupTitle = activeGroup?.let { "Group ${it.name}" } ?: "Shot Group"
+                    val groupColor = activeGroup?.let { Color(it.colorHex) } ?: MaterialTheme.colorScheme.primary
+                    
+                    Text(
+                        text = groupTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = groupColor
+                    )
 
-            // Optional Metadata Tag Bar
-            val meta = calibration.metadata
-            if (meta.rifleName.isNotBlank() || meta.bulletGrain.isNotBlank()) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Row {
-                    if (meta.rifleName.isNotBlank()) {
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    ) {
                         Text(
-                            text = "Rifle: ${meta.rifleName}  ",
+                            text = stringResource(R.string.label_shots_count, result.shotCount),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    if (meta.bulletGrain.isNotBlank()) {
-                        Text(
-                            text = "Load: ${meta.bulletGrain}  ",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    if (meta.velocityFps.isNotBlank()) {
-                        Text(
-                            text = "Vel: ${meta.velocityFps}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
                 }
-            }
 
-            Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-            if (result != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth()
+                // Hero Sight / Scope Adjustment Box
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Build,
+                            contentDescription = "Scope Adjustments",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        
+                        Column {
+                            Text(
+                                text = "RECOMMENDED CORRECTION",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Black,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+
+                            val elevDir = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
+                            val windDir = if (result.windageClicks >= 0) stringResource(R.string.direction_right) else stringResource(R.string.direction_left)
+                            val frontClicks = result.frontSightElevationClicks
+                            
+                            val scopeText = if (frontClicks != null) {
+                                val frontDir = if (frontClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
+                                "Front: $frontDir ${kotlin.math.abs(frontClicks)} clk | Rear: $windDir ${kotlin.math.abs(result.windageClicks)} clk"
+                            } else {
+                                stringResource(
+                                    R.string.scope_adjustment_format,
+                                    calibration.turretIncrement.displayName,
+                                    kotlin.math.abs(result.elevationClicks),
+                                    elevDir,
+                                    kotlin.math.abs(result.windageClicks),
+                                    windDir
+                                )
+                            }
+
+                            Text(
+                                text = scopeText,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Secondary Row: Group Spread & Angular MOA
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
                         Text(
                             text = stringResource(R.string.label_group_size),
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         val spreadText = if (result.shotCount == 1) {
@@ -117,110 +167,47 @@ fun BallisticStatsCard(
                         }
                         Text(
                             text = spreadText,
-                            style = MaterialTheme.typography.titleLarge,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(horizontalAlignment = Alignment.End) {
                         Text(
                             text = stringResource(R.string.label_angular_moa),
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         val moaText = if (result.shotCount == 1) "1 Shot" else stringResource(R.string.format_moa_val, result.extremeSpreadMOA)
                         Text(
                             text = moaText,
-                            style = MaterialTheme.typography.titleLarge,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary
                         )
                     }
-
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.label_angular_mil),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        val milText = if (result.shotCount == 1) "1 Shot" else stringResource(R.string.format_mil_val, result.extremeSpreadMIL)
-                        Text(
-                            text = milText,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                if (result.expectedTrajectoryOffsetInches != 0f) {
-                    val trajText = if (calibration.unit == MeasurementUnit.INCHES) {
-                        String.format(Locale.US, "Expected Trajectory @ %d%s (%d%s Zero): %.2f in", 
-                            calibration.distanceValue.toInt(), calibration.distanceUnit.symbol,
-                            calibration.zeroDistanceValue.toInt(), calibration.distanceUnit.symbol,
-                            result.expectedTrajectoryOffsetInches)
-                    } else {
-                        String.format(Locale.US, "Expected Trajectory @ %d%s (%d%s Zero): %.1f cm", 
-                            calibration.distanceValue.toInt(), calibration.distanceUnit.symbol,
-                            calibration.zeroDistanceValue.toInt(), calibration.distanceUnit.symbol,
-                            result.expectedTrajectoryOffsetCm)
-                    }
-                    Text(
-                        text = trajText,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(bottom = 4.dp)
-                    )
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.label_shots_count, result.shotCount),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.width(16.dp))
-
-                    val elevDir = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
-                    val windDir = if (result.windageClicks >= 0) stringResource(R.string.direction_right) else stringResource(R.string.direction_left)
-                    val frontClicks = result.frontSightElevationClicks
-                    val scopeText = if (frontClicks != null) {
-                        val frontDir = if (frontClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
-                        "Front Post: $frontDir ${kotlin.math.abs(frontClicks)} clk (1.25 MOA) | Rear Windage: $windDir ${kotlin.math.abs(result.windageClicks)} clk (${calibration.turretIncrement.displayName})"
-                    } else {
-                        stringResource(
-                            R.string.scope_adjustment_format,
-                            calibration.turretIncrement.displayName,
-                            kotlin.math.abs(result.elevationClicks),
-                            elevDir,
-                            kotlin.math.abs(result.windageClicks),
-                            windDir
-                        )
-                    }
-
-                    Text(
-                        text = scopeText,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
                 }
             } else {
-                Text(
-                    text = stringResource(R.string.empty_impacts_prompt),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Info,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.empty_impacts_prompt),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
 }
+

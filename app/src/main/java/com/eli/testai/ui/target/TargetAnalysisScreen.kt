@@ -487,7 +487,8 @@ private fun TargetAnalysisSuccessContent(
                     }
                 }
 
-                if (successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS) {
+                val hasShots = (successState.impacts.isNotEmpty())
+                if (successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots) {
                     BallisticStatsCard(
                         calibration = successState.calibration,
                         activeGroup = successState.activeGroup,

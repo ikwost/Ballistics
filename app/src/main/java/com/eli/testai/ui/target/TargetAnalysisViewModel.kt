@@ -363,15 +363,11 @@ class TargetAnalysisViewModel(
                         }
                     }
                     calibrationFlow.update { it.copy(aimPoint = null) }
-                } else {
+                } else if (currentMode == AnalysisMode.MARK_IMPACTS) {
                     groupsFlow.update { currentGroups ->
                         currentGroups.mapIndexed { idx, group ->
-                            if (idx == activeIdx) {
-                                if (group.impacts.isNotEmpty()) {
-                                    group.copy(impacts = group.impacts.dropLast(1))
-                                } else {
-                                    group.copy(aimPoint = null)
-                                }
+                            if (idx == activeIdx && group.impacts.isNotEmpty()) {
+                                group.copy(impacts = group.impacts.dropLast(1))
                             } else group
                         }
                     }
