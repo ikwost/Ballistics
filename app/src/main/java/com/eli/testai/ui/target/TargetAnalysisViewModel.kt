@@ -1,9 +1,14 @@
 package com.eli.testai.ui.target
 
+import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eli.testai.data.database.TargetDatabase
+import com.eli.testai.data.entity.TargetAnalysisEntity
+import com.eli.testai.data.repository.OfflineFirstTargetRepository
+import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.MeasurementUnit
@@ -60,7 +65,8 @@ private data class UiControlsState(
 
 class TargetAnalysisViewModel(
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
-    private val calculateShotGroupUseCase: CalculateShotGroupUseCase = CalculateShotGroupUseCase()
+    private val calculateShotGroupUseCase: CalculateShotGroupUseCase = CalculateShotGroupUseCase(),
+    private var repository: TargetRepository? = null
 ) : ViewModel() {
 
     // 1. Reactive state flows backed by SavedStateHandle (Survives process death)
@@ -202,7 +208,36 @@ class TargetAnalysisViewModel(
         initialValue = TargetAnalysisUiState.Loading
     )
 
+    /**
+     * Persists the active session analysis to Room Database.
+     */
+    suspend fun saveCurrentSession(context: Context? = null) {
+        val currentState = uiState.value as? TargetAnalysisUiState.Success ?: return
+        val repo = repository ?: run {
+            val ctx = requireNotNull(context) { "Context is required to initialize TargetDatabase" }
+            OfflineFirstTargetRepository(TargetDatabase.getDatabase(ctx).targetDao()).also { repository = it }
+        }
 
+        val activeResult = currentState.result
+        val entity = TargetAnalysisEntity(
+            id = UUID.randomUUID().toString(),
+            title = currentState.calibration.metadata.rifleName.ifBlank { "Session Analysis" },
+            distanceYards = currentState.calibration.distanceValue,
+            caliberName = currentState.calibration.caliber.displayName,
+            unitSymbol = currentState.calibration.unit.name,
+            turretIncrementName = currentState.calibration.turretIncrement.displayName,
+            rifleName = currentState.calibration.metadata.rifleName,
+            bulletGrain = currentState.calibration.metadata.bulletGrain,
+            velocityFps = currentState.calibration.metadata.velocityFps,
+            groupCount = currentState.groups.size,
+            totalShotCount = currentState.groups.sumOf { it.impacts.size },
+            extremeSpreadInches = activeResult?.extremeSpreadInches ?: 0f,
+            extremeSpreadMOA = activeResult?.extremeSpreadMOA ?: 0f,
+            extremeSpreadMIL = activeResult?.extremeSpreadMIL ?: 0f,
+            timestampEpochMillis = System.currentTimeMillis()
+        )
+        repo.saveTargetAnalysis(entity)
+    }
 
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
@@ -547,4 +582,3 @@ class TargetAnalysisViewModel(
         originalTargetImageUriFlow.value = null
     }
 }
-

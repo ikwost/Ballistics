@@ -2,6 +2,8 @@ package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
+import com.eli.testai.data.entity.TargetAnalysisEntity
+import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.TargetMetadata
@@ -9,8 +11,11 @@ import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -21,18 +26,37 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+private class FakeTargetRepository : TargetRepository {
+    val savedEntities = mutableListOf<TargetAnalysisEntity>()
+    private val flow = MutableStateFlow<List<TargetAnalysisEntity>>(emptyList())
+
+    override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> = flow
+
+    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity) {
+        savedEntities.add(analysis)
+        flow.value = savedEntities.toList()
+    }
+
+    override suspend fun deleteTargetAnalysis(id: String) {
+        savedEntities.removeAll { it.id == id }
+        flow.value = savedEntities.toList()
+    }
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class TargetAnalysisViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var viewModel: TargetAnalysisViewModel
+    private lateinit var fakeRepository: FakeTargetRepository
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         val calculateUseCase = CalculateShotGroupUseCase()
         val savedStateHandle = SavedStateHandle()
-        viewModel = TargetAnalysisViewModel(savedStateHandle, calculateUseCase)
+        fakeRepository = FakeTargetRepository()
+        viewModel = TargetAnalysisViewModel(savedStateHandle, calculateUseCase, fakeRepository)
         testDispatcher.scheduler.advanceUntilIdle()
     }
 
@@ -254,12 +278,10 @@ class TargetAnalysisViewModelTest {
         viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(aim))
         viewModel.onAction(TargetAnalysisUiAction.AddImpact(impact))
 
-        // Rotate 90° CW on 1000x800 canvas (cx=500, cy=400: x'=cx-dy, y'=cy+dx)
         viewModel.onAction(TargetAnalysisUiAction.RotateTargetImage(canvasWidth = 1000f, canvasHeight = 800f))
 
         val state = getSuccessState()
         assertEquals(90f, state.imageRotationDegrees, 0.01f)
-        // dx=100-500=-400, dy=200-400=-200 => cx-dy=700, cy+dx=0
         assertEquals(Offset(700f, 0f), state.calibration.referenceP1)
         assertEquals(Offset(700f, 200f), state.calibration.referenceP2)
         assertEquals(Offset(500f, 100f), state.activeGroup?.aimPoint)
@@ -269,9 +291,9 @@ class TargetAnalysisViewModelTest {
     @Test
     fun Single_shot_impact_calculates_zeroing_clicks_and_shotCount_1() {
         val p1 = Offset(100f, 100f)
-        val p2 = Offset(200f, 100f) // 100 px = 1 inch
+        val p2 = Offset(200f, 100f)
         val aim = Offset(150f, 150f)
-        val impact = Offset(175f, 150f) // 25 px right = 0.25 inch right
+        val impact = Offset(175f, 150f)
 
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
@@ -327,5 +349,19 @@ class TargetAnalysisViewModelTest {
         assertTrue(state.impacts.isEmpty())
         assertFalse(state.showTargetGrid)
         assertEquals(AnalysisMode.CALIBRATE_SCALE, state.mode)
+    }
+
+    @Test
+    fun saveCurrentSession_saves_analysis_entity_to_repository() = runTest {
+        val metadata = TargetMetadata(rifleName = "Tikka T3x")
+        viewModel.onAction(TargetAnalysisUiAction.UpdateMetadata(metadata))
+        viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(100f, 100f)))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.saveCurrentSession()
+
+        assertEquals(1, fakeRepository.savedEntities.size)
+        assertEquals("Tikka T3x", fakeRepository.savedEntities[0].rifleName)
+        assertEquals(1, fakeRepository.savedEntities[0].totalShotCount)
     }
 }

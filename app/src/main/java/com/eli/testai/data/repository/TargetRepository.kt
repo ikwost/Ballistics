@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.Flow
 interface TargetRepository {
     fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>>
     suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity)
+    suspend fun deleteTargetAnalysis(id: String)
 }
 
 class OfflineFirstTargetRepository(
@@ -19,5 +20,9 @@ class OfflineFirstTargetRepository(
 
     override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity) {
         targetDao.upsertTargetAnalysis(analysis)
+    }
+
+    override suspend fun deleteTargetAnalysis(id: String) {
+        targetDao.deleteTargetAnalysis(id)
     }
 }
