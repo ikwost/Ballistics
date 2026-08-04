@@ -5,6 +5,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -350,7 +351,12 @@ private fun TargetAnalysisSuccessContent(
                 onAction = onAction
             )
 
-            ModeInstructionBanner(mode = successState.mode)
+            ModeInstructionBanner(
+                mode = successState.mode,
+                calibration = successState.calibration,
+                activeGroup = successState.activeGroup,
+                onAction = onAction
+            )
 
             Box(
                 modifier = Modifier
@@ -435,117 +441,6 @@ private fun TargetAnalysisSuccessContent(
                     }
 
                 )
-
-                if (successState.mode == AnalysisMode.CALIBRATE_SCALE && successState.calibration.referenceP1 != null && successState.calibration.referenceP2 != null) {
-                    val calLengthText = if (successState.calibration.unit == MeasurementUnit.INCHES) {
-                        "${successState.calibration.referenceLength} in"
-                    } else {
-                        "${successState.calibration.referenceLength} cm"
-                    }
-                    Surface(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .padding(top = 12.dp),
-                        shape = MaterialTheme.shapes.extraLarge,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        tonalElevation = 4.dp
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = "Calibrated",
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Text(
-                                text = "Calibrated ($calLengthText)",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Button(
-                                onClick = { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT)) },
-                                modifier = Modifier.height(32.dp),
-                                shape = MaterialTheme.shapes.extraLarge,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.primary,
-                                    contentColor = MaterialTheme.colorScheme.onPrimary
-                                ),
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
-                            ) {
-                                Text(
-                                    text = "Continue",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                    contentDescription = "Continue to Mark Shots",
-                                    modifier = Modifier.size(14.dp).padding(start = 4.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-
-                if (successState.mode == AnalysisMode.SET_AIM_POINT && (successState.activeGroup?.aimPoint != null || successState.calibration.aimPoint != null)) {
-                    Surface(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .padding(top = 12.dp),
-                        shape = MaterialTheme.shapes.extraLarge,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        tonalElevation = 4.dp
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = "Aim Point Set",
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Text(
-                                text = "Aim Point Set",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Button(
-                                onClick = { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS)) },
-                                modifier = Modifier.height(32.dp),
-                                shape = MaterialTheme.shapes.extraLarge,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.primary,
-                                    contentColor = MaterialTheme.colorScheme.onPrimary
-                                ),
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
-                            ) {
-                                Text(
-                                    text = "Continue",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                    contentDescription = "Continue to Mark Shots",
-                                    modifier = Modifier.size(14.dp).padding(start = 4.dp)
-                                )
-                            }
-                        }
-                    }
-                }
 
                 val hasShots = (successState.impacts.isNotEmpty())
                 if (successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots) {
@@ -1104,25 +999,152 @@ private fun BallisticParametersRow(
  * Contextual Instruction Banner Sub-Composable
  */
 @Composable
-private fun ModeInstructionBanner(mode: AnalysisMode) {
-    val modeInstruction = when (mode) {
-        AnalysisMode.CALIBRATE_SCALE -> stringResource(R.string.instruction_calibrate)
-        AnalysisMode.MARK_IMPACTS -> stringResource(R.string.instruction_mark_impacts)
-        AnalysisMode.SET_AIM_POINT -> stringResource(R.string.instruction_set_aim_point)
-    }
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(vertical = 4.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = modeInstruction,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = FontWeight.Medium
-        )
+private fun ModeInstructionBanner(
+    mode: AnalysisMode,
+    calibration: TargetCalibration,
+    activeGroup: com.eli.testai.domain.model.ShotGroup?,
+    onAction: (TargetAnalysisUiAction) -> Unit
+) {
+    val isCalibrated = mode == AnalysisMode.CALIBRATE_SCALE &&
+            calibration.referenceP1 != null && calibration.referenceP2 != null
+    val hasAimPoint = mode == AnalysisMode.SET_AIM_POINT &&
+            (activeGroup?.aimPoint != null || calibration.aimPoint != null)
+
+    if (isCalibrated) {
+        val calLengthText = if (calibration.unit == MeasurementUnit.INCHES) {
+            "${calibration.referenceLength} in"
+        } else {
+            "${calibration.referenceLength} cm"
+        }
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT)) },
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = "Calibrated",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = "Calibrated ($calLengthText)",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+                Button(
+                    onClick = { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT)) },
+                    modifier = Modifier.height(32.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
+                ) {
+                    Text(
+                        text = "Continue",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = "Continue",
+                        modifier = Modifier.size(14.dp).padding(start = 4.dp)
+                    )
+                }
+            }
+        }
+    } else if (hasAimPoint) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS)) },
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = "Aim Point Set",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = "Aim Point Set",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+                Button(
+                    onClick = { onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS)) },
+                    modifier = Modifier.height(32.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
+                ) {
+                    Text(
+                        text = "Continue",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = "Continue",
+                        modifier = Modifier.size(14.dp).padding(start = 4.dp)
+                    )
+                }
+            }
+        }
+    } else {
+        val modeInstruction = when (mode) {
+            AnalysisMode.CALIBRATE_SCALE -> stringResource(R.string.instruction_calibrate)
+            AnalysisMode.MARK_IMPACTS -> stringResource(R.string.instruction_mark_impacts)
+            AnalysisMode.SET_AIM_POINT -> stringResource(R.string.instruction_set_aim_point)
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .padding(vertical = 6.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = modeInstruction,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Medium
+            )
+        }
     }
 }
 
