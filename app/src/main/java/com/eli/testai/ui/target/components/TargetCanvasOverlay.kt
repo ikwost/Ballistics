@@ -266,6 +266,7 @@ fun TargetCanvasOverlay(
                     translationY = panOffset.y
                 )
                 .pointerInput(isScannerMode, mode) {
+                    val touchSlop = viewConfiguration.touchSlop
                     awaitEachGesture {
 
                         val down = awaitFirstDown(requireUnconsumed = false)
@@ -281,6 +282,9 @@ fun TargetCanvasOverlay(
                         val handleRadius = 52f
 
                         var isPinching = false
+                        var isPanningImage = false
+                        var totalPanDelta = Offset.Zero
+
                         var dragCalibrationHandle: Int? = null
                         var dragImpactIndex: Int? = null
                         var dragScannerCornerIndex: Int? = null
@@ -338,7 +342,14 @@ fun TargetCanvasOverlay(
                             }
                         }
 
-                        activeTouchPos = currentPos
+                        val isDraggingHandle = dragScannerCornerIndex != null ||
+                                dragCalibrationHandle != null ||
+                                dragImpactIndex != null ||
+                                isDraggingAimPoint
+
+                        if (isDraggingHandle) {
+                            activeTouchPos = currentPos
+                        }
 
                         do {
                             val event = awaitPointerEvent()
@@ -366,23 +377,48 @@ fun TargetCanvasOverlay(
                                 event.changes.forEach { it.consume() }
                             } else if (pointerCount == 1 && !isPinching) {
                                 val change = event.changes.first()
+                                val panChange = change.position - change.previousPosition
                                 currentPos = clampPos(change.position)
-                                activeTouchPos = currentPos
+                                totalPanDelta += panChange
                                 change.consume()
 
-                                if (isScannerMode) {
-                                    dragScannerCornerIndex?.let { cornerIdx ->
-                                        currentOnUpdateScannerCorner(cornerIdx, currentPos)
+                                if (isDraggingHandle) {
+                                    activeTouchPos = currentPos
+                                    if (isScannerMode) {
+                                        dragScannerCornerIndex?.let { cornerIdx ->
+                                            currentOnUpdateScannerCorner(cornerIdx, currentPos)
+                                        }
+                                    } else if (dragCalibrationHandle != null) {
+                                        when (dragCalibrationHandle) {
+                                            1 -> currentOnDragP1?.invoke(currentPos)
+                                            2 -> currentOnDragP2?.invoke(currentPos)
+                                        }
+                                    } else if (dragImpactIndex != null) {
+                                        currentOnDragImpact?.invoke(dragImpactIndex, currentPos)
+                                    } else if (isDraggingAimPoint) {
+                                        currentOnTap(currentPos)
                                     }
-                                } else if (dragCalibrationHandle != null) {
-                                    when (dragCalibrationHandle) {
-                                        1 -> currentOnDragP1?.invoke(currentPos)
-                                        2 -> currentOnDragP2?.invoke(currentPos)
+                                } else {
+                                    if (totalPanDelta.getDistance() > touchSlop && zoomScale > 1.0f) {
+                                        isPanningImage = true
+                                        activeTouchPos = null
                                     }
-                                } else if (dragImpactIndex != null) {
-                                    currentOnDragImpact?.invoke(dragImpactIndex, currentPos)
-                                } else if (isDraggingAimPoint) {
-                                    currentOnTap(currentPos)
+
+                                    if (isPanningImage && zoomScale > 1.0f) {
+                                        val maxPanX = (canvasWidth * (zoomScale - 1f)) / 2f
+                                        val maxPanY = (canvasHeight * (zoomScale - 1f)) / 2f
+                                        val panSpeedMultiplier = 1.5f
+                                        val newPan = panOffset + (panChange * panSpeedMultiplier)
+                                        panOffset = Offset(
+                                            newPan.x.coerceIn(-maxPanX, maxPanX),
+                                            newPan.y.coerceIn(-maxPanY, maxPanY)
+                                        )
+                                    } else {
+                                        if (zoomScale == 1.0f) {
+                                            panOffset = Offset.Zero
+                                        }
+                                        activeTouchPos = currentPos
+                                    }
                                 }
                             }
                         } while (event.changes.any { it.pressed })
@@ -390,7 +426,7 @@ fun TargetCanvasOverlay(
                         val finalPos = currentPos
                         activeTouchPos = null
 
-                        if (!isPinching) {
+                        if (!isPinching && !isPanningImage) {
                             if (isScannerMode) {
                                 dragScannerCornerIndex?.let { cornerIdx ->
                                     currentOnUpdateScannerCorner(cornerIdx, finalPos)
@@ -402,7 +438,7 @@ fun TargetCanvasOverlay(
                                 }
                             } else if (dragImpactIndex != null) {
                                 currentOnDragImpact?.invoke(dragImpactIndex, finalPos)
-                            } else if (!isScannerMode) {
+                            } else if (!isDraggingAimPoint && !isScannerMode) {
                                 currentOnTap(finalPos)
                             }
                         }
