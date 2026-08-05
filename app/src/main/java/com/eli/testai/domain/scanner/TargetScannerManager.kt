@@ -8,28 +8,25 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 import javax.inject.Singleton
+
+data class TargetScannerState(
+    val isScannerMode: Boolean = false,
+    val scannerQuad: PerspectiveQuad? = null,
+    val isMagicColorEnabled: Boolean = false,
+    val originalTargetImageUri: String? = null,
+    val isScannerProcessing: Boolean = false
+)
 
 @Singleton
 class TargetScannerManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
 
-    private val _isScannerMode = MutableStateFlow(false)
-    val isScannerMode: StateFlow<Boolean> = _isScannerMode.asStateFlow()
-
-    private val _scannerQuad = MutableStateFlow<PerspectiveQuad?>(null)
-    val scannerQuad: StateFlow<PerspectiveQuad?> = _scannerQuad.asStateFlow()
-
-    private val _isMagicColorEnabled = MutableStateFlow(false)
-    val isMagicColorEnabled: StateFlow<Boolean> = _isMagicColorEnabled.asStateFlow()
-
-    private val _originalTargetImageUri = MutableStateFlow<String?>(null)
-    val originalTargetImageUri: StateFlow<String?> = _originalTargetImageUri.asStateFlow()
-
-    private val _isScannerProcessing = MutableStateFlow(false)
-    val isScannerProcessing: StateFlow<Boolean> = _isScannerProcessing.asStateFlow()
+    private val _scannerState = MutableStateFlow(TargetScannerState())
+    val scannerState: StateFlow<TargetScannerState> = _scannerState.asStateFlow()
 
     fun startScannerEdit(
         canvasWidth: Float,
@@ -44,40 +41,45 @@ class TargetScannerManager @Inject constructor(
             bitmapWidth,
             bitmapHeight
         )
-        _scannerQuad.value = quad
-        _isScannerMode.value = true
-        if (_originalTargetImageUri.value == null) {
-            _originalTargetImageUri.value = currentImageUri
+        _scannerState.update { current ->
+            current.copy(
+                isScannerMode = true,
+                scannerQuad = quad,
+                originalTargetImageUri = current.originalTargetImageUri ?: currentImageUri
+            )
         }
     }
 
     fun updateCorner(cornerIndex: Int, offset: Offset) {
-        val currentQuad = _scannerQuad.value ?: return
-        val newQuad = when (cornerIndex) {
-            0 -> currentQuad.copy(topLeft = offset)
-            1 -> currentQuad.copy(topRight = offset)
-            2 -> currentQuad.copy(bottomRight = offset)
-            3 -> currentQuad.copy(bottomLeft = offset)
-            else -> currentQuad
+        _scannerState.update { current ->
+            val currentQuad = current.scannerQuad ?: return@update current
+            val newQuad = when (cornerIndex) {
+                0 -> currentQuad.copy(topLeft = offset)
+                1 -> currentQuad.copy(topRight = offset)
+                2 -> currentQuad.copy(bottomRight = offset)
+                3 -> currentQuad.copy(bottomLeft = offset)
+                else -> currentQuad
+            }
+            current.copy(scannerQuad = newQuad)
         }
-        _scannerQuad.value = newQuad
     }
 
     fun toggleMagicColor() {
-        _isMagicColorEnabled.value = !_isMagicColorEnabled.value
+        _scannerState.update { it.copy(isMagicColorEnabled = !it.isMagicColorEnabled) }
     }
 
     suspend fun applyScannerCrop(
         canvasWidth: Float,
         canvasHeight: Float,
         activeImageUri: String?
-    ): Result<String> {
-        val quad = _scannerQuad.value
-            ?: return Result.failure(IllegalStateException("No valid scanner quad defined"))
-        val sourceUri = _originalTargetImageUri.value ?: activeImageUri
-            ?: return Result.failure(IllegalStateException("No image URI available for document scanning"))
+    ): kotlin.Result<String> {
+        val currentState = _scannerState.value
+        val quad = currentState.scannerQuad
+            ?: return kotlin.Result.failure(IllegalStateException("No valid scanner quad defined"))
+        val sourceUri = currentState.originalTargetImageUri ?: activeImageUri
+            ?: return kotlin.Result.failure(IllegalStateException("No image URI available for document scanning"))
 
-        _isScannerProcessing.value = true
+        _scannerState.update { it.copy(isScannerProcessing = true) }
         return try {
             val scannedUri = PerspectiveWarpUtil.applyDocumentScan(
                 context = context,
@@ -85,24 +87,25 @@ class TargetScannerManager @Inject constructor(
                 quad = quad,
                 canvasWidth = canvasWidth,
                 canvasHeight = canvasHeight,
-                applyMagicColor = _isMagicColorEnabled.value
+                applyMagicColor = currentState.isMagicColorEnabled
             )
             val newUriString = scannedUri.toString()
-            _originalTargetImageUri.value = newUriString
-            _isScannerMode.value = false
-            _scannerQuad.value = null
-            _isScannerProcessing.value = false
-            Result.success(newUriString)
+            _scannerState.update {
+                TargetScannerState(
+                    originalTargetImageUri = newUriString,
+                    isScannerMode = false,
+                    scannerQuad = null,
+                    isScannerProcessing = false
+                )
+            }
+            kotlin.Result.success(newUriString)
         } catch (e: Exception) {
-            _isScannerProcessing.value = false
-            Result.failure(e)
+            _scannerState.update { it.copy(isScannerProcessing = false) }
+            kotlin.Result.failure(e)
         }
     }
 
     fun discardScannerState() {
-        _isScannerMode.value = false
-        _scannerQuad.value = null
-        _isScannerProcessing.value = false
-        _originalTargetImageUri.value = null
+        _scannerState.value = TargetScannerState()
     }
 }

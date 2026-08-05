@@ -1,9 +1,5 @@
 package com.eli.testai.ui.target
 
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -23,13 +19,10 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -41,9 +34,8 @@ import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
 import com.eli.testai.ui.target.dialogs.MetadataEditDialog
-import com.eli.testai.util.TargetImageFileHelper
+import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
-import java.io.File
 
 @Composable
 fun TargetAnalysisRoute(
@@ -114,117 +106,13 @@ private fun TargetAnalysisSuccessContent(
     onAction: (TargetAnalysisUiAction) -> Unit,
     onSaveSession: (() -> Unit)? = null
 ) {
-    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    val galleryLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia()
-    ) { uri: Uri? ->
-        uri?.let { sourceUri ->
-            scope.launch {
-                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, sourceUri, "target_photo_")
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
-            }
-        }
-    }
-
-    // Google ML Kit Document Scanner Launcher setup
-    val mlKitScannerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartIntentSenderForResult()
-    ) { result ->
-        if (result.resultCode == android.app.Activity.RESULT_OK) {
-            val scanResult = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(result.data)
-            scanResult?.pages?.firstOrNull()?.imageUri?.let { scannedUri ->
-                scope.launch {
-                    val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, scannedUri, "scanned_target_")
-                    onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
-                    onAction(TargetAnalysisUiAction.ResetCalibration)
-                    snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
-                }
-            }
-        }
-    }
-
-    val onLaunchMlKitScanner: () -> Unit = {
-        try {
-            val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
-                .setScannerMode(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.SCANNER_MODE_BASE)
-                .setGalleryImportAllowed(true)
-                .setPageLimit(1)
-                .setResultFormats(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
-                .build()
-
-            val scanner = com.google.mlkit.vision.documentscanner.GmsDocumentScanning.getClient(options)
-            scanner.getStartScanIntent(context as android.app.Activity)
-                .addOnSuccessListener { intentSender ->
-                    mlKitScannerLauncher.launch(
-                        androidx.activity.result.IntentSenderRequest.Builder(intentSender).build()
-                    )
-                }
-                .addOnFailureListener { e ->
-                    e.printStackTrace()
-                    scope.launch {
-                        snackbarHostState.showSnackbar("Unable to launch Document Scanner: ${e.localizedMessage}")
-                    }
-                }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
-
-    val cameraLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.TakePicture()
-    ) { success: Boolean ->
-        if (success) {
-            tempCameraUri?.let { uri ->
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(uri.toString()))
-            }
-        } else {
-            tempCameraUri?.path?.let { path ->
-                try {
-                    File(path).delete()
-                } catch (_: Exception) {
-                }
-            }
-            tempCameraUri = null
-        }
-    }
-
-    val onTakeCameraPhoto: () -> Unit = {
-        TargetImageFileHelper.createCameraTempUri(context)?.let { (photoFile, photoUri) ->
-            tempCameraUri = Uri.fromFile(photoFile)
-            cameraLauncher.launch(photoUri)
-        }
-    }
-
-    val fallbackGalleryLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { sourceUri: Uri? ->
-        if (sourceUri != null) {
-            scope.launch {
-                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, sourceUri, "target_photo_")
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
-            }
-        }
-    }
-
-    val onPickGalleryPhoto: () -> Unit = {
-        try {
-            galleryLauncher.launch(
-                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-            try {
-                fallbackGalleryLauncher.launch("image/*")
-            } catch (fallbackEx: Exception) {
-                fallbackEx.printStackTrace()
-            }
-        }
-    }
+    val launcherHolder = rememberTargetImageLaunchers(
+        onAction = onAction,
+        snackbarHostState = snackbarHostState
+    )
 
     val handleSaveSession: () -> Unit = {
         onSaveSession?.invoke()
@@ -239,9 +127,9 @@ private fun TargetAnalysisSuccessContent(
                 targetImageUri = successState.targetImageUri,
                 showTargetGrid = successState.showTargetGrid,
                 showGroupRow = successState.showGroupRow,
-                onTakeCameraPhoto = onTakeCameraPhoto,
-                onPickGalleryPhoto = onPickGalleryPhoto,
-                onLaunchMlKitScanner = onLaunchMlKitScanner,
+                onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
+                onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
+                onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
                 onAction = onAction,
                 onSaveSession = handleSaveSession
             )
@@ -337,9 +225,9 @@ private fun TargetAnalysisSuccessContent(
                     },
                     onDiscardScanner = { onAction(TargetAnalysisUiAction.DiscardScanner) },
                     onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
-                    onTakeCameraPhoto = onTakeCameraPhoto,
-                    onPickGalleryPhoto = onPickGalleryPhoto,
-                    onLaunchMlKitScanner = onLaunchMlKitScanner,
+                    onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
+                    onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
+                    onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
                     onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
                     onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
                     onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
@@ -386,7 +274,6 @@ private fun TargetAnalysisSuccessContent(
                             }
                         }
                     }
-
                 )
 
                 val hasShots = (successState.impacts.isNotEmpty())

@@ -85,6 +85,8 @@ fun TargetCanvasOverlay(
     val currentOnTap by rememberUpdatedState(onTap)
     val currentScannerQuad by rememberUpdatedState(scannerQuad)
     val currentOnUpdateScannerCorner by rememberUpdatedState(onUpdateScannerCorner)
+    val currentZoomScale by rememberUpdatedState(zoomScale)
+    val currentPanOffset by rememberUpdatedState(panOffset)
 
     val targetBitmap = rememberTargetBitmap(
         targetImageUri = targetImageUri,
@@ -137,8 +139,8 @@ fun TargetCanvasOverlay(
                         getGroups = { currentGroups },
                         getActiveGroupIndex = { currentActiveGroupIndex },
                         getScannerQuad = { currentScannerQuad },
-                        zoomScale = zoomScale,
-                        panOffset = panOffset,
+                        getZoomScale = { currentZoomScale },
+                        getPanOffset = { currentPanOffset },
                         onZoomChange = { zoomScale = it },
                         onPanChange = { panOffset = it },
                         onActiveTouchPosChange = { activeTouchPos = it },

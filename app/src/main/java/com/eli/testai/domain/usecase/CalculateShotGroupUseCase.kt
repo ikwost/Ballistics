@@ -1,26 +1,38 @@
 package com.eli.testai.domain.usecase
 
 import androidx.compose.ui.geometry.Offset
+import com.eli.testai.di.DefaultDispatcher
+import com.eli.testai.domain.model.BallisticError
 import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.BallisticMath
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
 /**
  * Mandatory Domain Use Case enforcing Ballistic-X precision target analysis math.
  * Single responsibility: Orchestrates Extreme Spread MOA/MIL/Inches, MPI, and Turret Clicks calculation via BallisticMath.
+ * Main-safe execution guaranteed via DefaultDispatcher.
  */
-class CalculateShotGroupUseCase @Inject constructor() {
+class CalculateShotGroupUseCase @Inject constructor(
+    @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher
+) {
 
-    operator fun invoke(
+    suspend operator fun invoke(
         impacts: List<BulletImpact>,
         calibration: TargetCalibration,
         aimPoint: Offset? = null
-    ): ShotGroupResult? {
-        if (impacts.isEmpty() || calibration.referenceP1 == null || calibration.referenceP2 == null) {
-            return null
+    ): Result<ShotGroupResult, BallisticError> = withContext(defaultDispatcher) {
+        if (calibration.referenceP1 == null || calibration.referenceP2 == null) {
+            return@withContext Result.Error(BallisticError.ReferencePointsMissing)
+        }
+
+        if (impacts.isEmpty()) {
+            return@withContext Result.Error(BallisticError.ZeroImpactsProvided)
         }
 
         val p1 = calibration.referenceP1
@@ -29,7 +41,7 @@ class CalculateShotGroupUseCase @Inject constructor() {
         // 1. Calculate Pixels-per-Inch Ratio
         val pixelsPerInch = BallisticMath.calculateRefPixelsPerInch(p1, p2, calibration.referenceLengthInches)
         if (pixelsPerInch <= 0f) {
-            return null
+            return@withContext Result.Error(BallisticError.InvalidPixelsPerInch)
         }
 
         // 2. Find Furthest Pair & Extreme Spread
@@ -71,7 +83,7 @@ class CalculateShotGroupUseCase @Inject constructor() {
             (elevationMOA / 1.25f).roundToInt()
         } else null
 
-        return ShotGroupResult(
+        val result = ShotGroupResult(
             extremeSpreadInches = spreadResult.extremeSpreadInches,
             extremeSpreadMOA = spreadResult.extremeSpreadMOA,
             extremeSpreadMIL = spreadResult.extremeSpreadMIL,
@@ -88,6 +100,7 @@ class CalculateShotGroupUseCase @Inject constructor() {
             furthestShotIndexB = spreadResult.indexB,
             expectedTrajectoryOffsetInches = expectedTrajectoryOffsetInches
         )
+
+        Result.Success(result)
     }
 }
-

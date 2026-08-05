@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.ui.target.AnalysisMode
@@ -55,70 +57,86 @@ fun TargetCanvasActionSidebar(
             if (mode == AnalysisMode.SET_AIM_POINT) {
                 IconButton(
                     onClick = onBack,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = "Undo / Back" }
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Undo,
-                        contentDescription = "Undo / Back",
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else if (mode == AnalysisMode.MARK_IMPACTS) {
                 IconButton(
                     onClick = onBack,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = "Undo / Back" }
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Undo,
-                        contentDescription = "Undo / Back",
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 IconButton(
                     onClick = onToggleStatsCard,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = "Toggle Bottom Info View" }
                 ) {
                     Icon(
                         imageVector = Icons.Default.Analytics,
-                        contentDescription = "Toggle Bottom Info View",
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
             } else {
                 IconButton(
                     onClick = onZoomIn,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = "Zoom In" }
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "Zoom In", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Icons.Default.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 IconButton(
                     onClick = onZoomOut,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = "Zoom Out" }
                 ) {
-                    Icon(Icons.Default.Remove, contentDescription = "Zoom Out", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Icons.Default.Remove, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 IconButton(
                     onClick = onRotatePhoto,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = "Rotate Photo 90°" }
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "Rotate Photo 90°", tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
                 IconButton(
                     onClick = onStartScannerEdit,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = "Manual Crop & Perspective" }
                 ) {
                     Icon(
                         imageVector = Icons.Default.AspectRatio,
-                        contentDescription = "Manual Crop & Perspective",
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
                 if (zoomScale > 1.0f || panOffset != Offset.Zero) {
                     IconButton(
                         onClick = onResetZoom,
-                        modifier = Modifier.size(36.dp)
+                        modifier = Modifier
+                            .size(48.dp)
+                            .semantics { contentDescription = "Reset Zoom" }
                     ) {
-                        Icon(Icons.Default.ZoomOutMap, contentDescription = "Reset Zoom", tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Default.ZoomOutMap, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     }
                 }
             }

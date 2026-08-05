@@ -26,11 +26,12 @@ class TargetScannerManagerTest {
 
     @Test
     fun initial_scanner_state_is_inactive() {
-        assertFalse(scannerManager.isScannerMode.value)
-        assertNull(scannerManager.scannerQuad.value)
-        assertFalse(scannerManager.isMagicColorEnabled.value)
-        assertNull(scannerManager.originalTargetImageUri.value)
-        assertFalse(scannerManager.isScannerProcessing.value)
+        val state = scannerManager.scannerState.value
+        assertFalse(state.isScannerMode)
+        assertNull(state.scannerQuad)
+        assertFalse(state.isMagicColorEnabled)
+        assertNull(state.originalTargetImageUri)
+        assertFalse(state.isScannerProcessing)
     }
 
     @Test
@@ -44,9 +45,10 @@ class TargetScannerManagerTest {
             currentImageUri = imageUri
         )
 
-        assertTrue(scannerManager.isScannerMode.value)
-        assertNotNull(scannerManager.scannerQuad.value)
-        assertEquals(imageUri, scannerManager.originalTargetImageUri.value)
+        val state = scannerManager.scannerState.value
+        assertTrue(state.isScannerMode)
+        assertNotNull(state.scannerQuad)
+        assertEquals(imageUri, state.originalTargetImageUri)
     }
 
     @Test
@@ -56,18 +58,18 @@ class TargetScannerManagerTest {
 
         scannerManager.updateCorner(0, newTopLeft)
 
-        val updatedQuad = scannerManager.scannerQuad.value
+        val updatedQuad = scannerManager.scannerState.value.scannerQuad
         assertNotNull(updatedQuad)
         assertEquals(newTopLeft, updatedQuad?.topLeft)
     }
 
     @Test
     fun toggleMagicColor_toggles_boolean_flag() {
-        assertFalse(scannerManager.isMagicColorEnabled.value)
+        assertFalse(scannerManager.scannerState.value.isMagicColorEnabled)
         scannerManager.toggleMagicColor()
-        assertTrue(scannerManager.isMagicColorEnabled.value)
+        assertTrue(scannerManager.scannerState.value.isMagicColorEnabled)
         scannerManager.toggleMagicColor()
-        assertFalse(scannerManager.isMagicColorEnabled.value)
+        assertFalse(scannerManager.scannerState.value.isMagicColorEnabled)
     }
 
     @Test
@@ -77,9 +79,10 @@ class TargetScannerManagerTest {
 
         scannerManager.discardScannerState()
 
-        assertFalse(scannerManager.isScannerMode.value)
-        assertNull(scannerManager.scannerQuad.value)
-        assertFalse(scannerManager.isScannerProcessing.value)
-        assertNull(scannerManager.originalTargetImageUri.value)
+        val state = scannerManager.scannerState.value
+        assertFalse(state.isScannerMode)
+        assertNull(state.scannerQuad)
+        assertFalse(state.isScannerProcessing)
+        assertNull(state.originalTargetImageUri)
     }
 }

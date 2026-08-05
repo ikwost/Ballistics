@@ -5,15 +5,20 @@ import androidx.test.core.app.ApplicationProvider
 import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.CaliberPreset
+import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.GunTypePreset
+import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -35,16 +40,17 @@ private class FakeTargetRepository : TargetRepository {
 
     override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> = flow
 
-    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity) {
+    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity): Result<Unit, DataError.LocalDatabase> {
         savedEntities.add(analysis)
         flow.value = savedEntities.toList()
+        return Result.Success(Unit)
     }
 
     override suspend fun saveTargetSession(
         calibration: com.eli.testai.domain.model.TargetCalibration,
         activeResult: com.eli.testai.domain.model.ShotGroupResult?,
         groups: List<com.eli.testai.domain.model.ShotGroup>
-    ) {
+    ): Result<Unit, DataError.LocalDatabase> {
         val entity = TargetAnalysisEntity(
             id = java.util.UUID.randomUUID().toString(),
             title = calibration.metadata.rifleName.ifBlank { "Session Analysis" },
@@ -62,12 +68,13 @@ private class FakeTargetRepository : TargetRepository {
             extremeSpreadMIL = activeResult?.extremeSpreadMIL ?: 0f,
             timestampEpochMillis = System.currentTimeMillis()
         )
-        saveTargetAnalysis(entity)
+        return saveTargetAnalysis(entity)
     }
 
-    override suspend fun deleteTargetAnalysis(id: String) {
+    override suspend fun deleteTargetAnalysis(id: String): Result<Unit, DataError.LocalDatabase> {
         savedEntities.removeAll { it.id == id }
         flow.value = savedEntities.toList()
+        return Result.Success(Unit)
     }
 }
 
@@ -79,19 +86,25 @@ class TargetAnalysisViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var viewModel: TargetAnalysisViewModel
     private lateinit var fakeRepository: FakeTargetRepository
+    private var collectionJob: Job? = null
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        val calculateUseCase = CalculateShotGroupUseCase()
+        val calculateUseCase = CalculateShotGroupUseCase(testDispatcher)
         fakeRepository = FakeTargetRepository()
         val scannerManager = com.eli.testai.domain.scanner.TargetScannerManager(ApplicationProvider.getApplicationContext())
         viewModel = TargetAnalysisViewModel(calculateUseCase, fakeRepository, scannerManager)
+
+        collectionJob = kotlinx.coroutines.GlobalScope.launch(UnconfinedTestDispatcher(testDispatcher.scheduler)) {
+            viewModel.uiState.collect {}
+        }
         testDispatcher.scheduler.advanceUntilIdle()
     }
 
     @After
     fun tearDown() {
+        collectionJob?.cancel()
         Dispatchers.resetMain()
     }
 

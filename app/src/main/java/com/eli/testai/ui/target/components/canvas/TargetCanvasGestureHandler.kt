@@ -21,8 +21,8 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
     getGroups: () -> List<ShotGroup>,
     getActiveGroupIndex: () -> Int,
     getScannerQuad: () -> PerspectiveQuad?,
-    zoomScale: Float,
-    panOffset: Offset,
+    getZoomScale: () -> Float,
+    getPanOffset: () -> Offset,
     onZoomChange: (Float) -> Unit,
     onPanChange: (Offset) -> Unit,
     onActiveTouchPosChange: (Offset?) -> Unit,
@@ -33,6 +33,8 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
     onUpdateScannerCorner: (cornerIndex: Int, offset: Offset) -> Unit
 ) {
     val touchSlop = viewConfiguration.touchSlop
+    val panSpeedMultiplier = 2.0f
+
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false)
         val canvasWidth = size.width.toFloat()
@@ -120,8 +122,8 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
             onActiveTouchPosChange(currentPos)
         }
 
-        var currentZoom = zoomScale
-        var currentPan = panOffset
+        var currentZoom = getZoomScale()
+        var currentPan = getPanOffset()
 
         do {
             val event = awaitPointerEvent()
@@ -131,7 +133,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 isPinching = true
                 onActiveTouchPosChange(null)
                 val zoomChange = event.calculateZoom()
-                val panChange = event.calculatePan()
+                val panChange = event.calculatePan() * panSpeedMultiplier
 
                 val newZoom = (currentZoom * zoomChange).coerceIn(1.0f, 5.0f)
                 currentZoom = newZoom
@@ -153,7 +155,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 event.changes.forEach { it.consume() }
             } else if (pointerCount == 1 && !isPinching) {
                 val change = event.changes.first()
-                val panChange = change.position - change.previousPosition
+                val panChange = (change.position - change.previousPosition) * panSpeedMultiplier
                 currentPos = clampPos(change.position)
                 totalPanDelta += panChange
                 change.consume()
@@ -183,8 +185,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                     if (isPanningImage && currentZoom > 1.0f) {
                         val maxPanX = (canvasWidth * (currentZoom - 1f)) / 2f
                         val maxPanY = (canvasHeight * (currentZoom - 1f)) / 2f
-                        val panSpeedMultiplier = 1.5f
-                        val newPan = currentPan + (panChange * panSpeedMultiplier)
+                        val newPan = currentPan + panChange
                         val clampedPan = Offset(
                             newPan.x.coerceIn(-maxPanX, maxPanX),
                             newPan.y.coerceIn(-maxPanY, maxPanY)
