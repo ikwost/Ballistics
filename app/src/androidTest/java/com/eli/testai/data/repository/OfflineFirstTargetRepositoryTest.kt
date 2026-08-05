@@ -37,7 +37,7 @@ class OfflineFirstTargetRepositoryTest {
     @Before
     fun setUp() {
         dao = FakeTargetDao()
-        repository = OfflineFirstTargetRepository(dao)
+        repository = OfflineFirstTargetRepository(dao, kotlinx.coroutines.Dispatchers.Unconfined)
     }
 
     @Test

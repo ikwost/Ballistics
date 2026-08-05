@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

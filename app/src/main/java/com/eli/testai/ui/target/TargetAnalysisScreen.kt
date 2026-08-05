@@ -27,8 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eli.testai.ui.target.components.AnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
 import com.eli.testai.ui.target.components.BallisticStatsCard
@@ -36,25 +36,24 @@ import com.eli.testai.ui.target.components.MetadataEditDialog
 import com.eli.testai.ui.target.components.ModeInstructionBanner
 import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
-import com.eli.testai.ui.target.components.TargetCanvasOverlay
+import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
 
 @Composable
 fun TargetAnalysisRoute(
-    viewModel: TargetAnalysisViewModel = viewModel()
+    viewModel: TargetAnalysisViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
 
     TargetAnalysisScreen(
         uiState = uiState,
         onAction = viewModel::onAction,
         onSaveSession = {
             scope.launch {
-                viewModel.saveCurrentSession(context)
+                viewModel.saveCurrentSession()
             }
         }
     )

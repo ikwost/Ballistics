@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture

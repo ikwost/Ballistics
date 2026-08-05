@@ -1,7 +1,6 @@
 package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
-import androidx.lifecycle.SavedStateHandle
 import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.CaliberPreset
@@ -54,9 +53,9 @@ class TargetAnalysisViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         val calculateUseCase = CalculateShotGroupUseCase()
-        val savedStateHandle = SavedStateHandle()
         fakeRepository = FakeTargetRepository()
-        viewModel = TargetAnalysisViewModel(savedStateHandle, calculateUseCase, fakeRepository)
+        val scannerManager = com.eli.testai.domain.scanner.TargetScannerManager()
+        viewModel = TargetAnalysisViewModel(calculateUseCase, fakeRepository, scannerManager)
         testDispatcher.scheduler.advanceUntilIdle()
     }
 

@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
+import javax.inject.Inject
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -11,7 +12,7 @@ import kotlin.math.roundToInt
  * Mandatory Domain Use Case enforcing Ballistic-X precision target analysis math.
  * Single responsibility: Computes Extreme Spread MOA/MIL/Inches, MPI, and Turret Clicks.
  */
-class CalculateShotGroupUseCase {
+class CalculateShotGroupUseCase @Inject constructor() {
 
     operator fun invoke(
         impacts: List<BulletImpact>,

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components.canvas
 
 import android.graphics.BitmapFactory
 import android.graphics.Matrix

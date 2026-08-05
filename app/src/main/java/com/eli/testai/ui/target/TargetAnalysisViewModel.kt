@@ -1,13 +1,8 @@
 package com.eli.testai.ui.target
 
-import android.content.Context
-import androidx.compose.ui.geometry.Offset
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.data.database.TargetDatabase
 import com.eli.testai.data.entity.TargetAnalysisEntity
-import com.eli.testai.data.repository.OfflineFirstTargetRepository
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
@@ -16,9 +11,10 @@ import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.domain.scanner.TargetScannerManager
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
-import com.eli.testai.domain.util.PerspectiveQuad
-import com.eli.testai.domain.util.PerspectiveWarpUtil
+import com.eli.testai.domain.util.ImageTransformUtil
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,18 +24,13 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
+import javax.inject.Inject
 
-/**
- * Type-safe Domain Calculation State Tuple
- */
 private data class BallisticDomainState(
     val calibration: TargetCalibration,
     val groups: List<ShotGroup>
 )
 
-/**
- * Type-safe UI Display Toggles Tuple
- */
 private data class UiToggles(
     val showStatsCard: Boolean,
     val showTargetGrid: Boolean,
@@ -48,9 +39,6 @@ private data class UiToggles(
     val showGroupRow: Boolean
 )
 
-/**
- * Type-safe UI Controls State Tuple
- */
 private data class UiControlsState(
     val mode: AnalysisMode,
     val targetImageUri: String?,
@@ -63,31 +51,24 @@ private data class UiControlsState(
     val showGroupRow: Boolean
 )
 
-class TargetAnalysisViewModel(
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+@HiltViewModel
+class TargetAnalysisViewModel @Inject constructor(
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase = CalculateShotGroupUseCase(),
-    private var repository: TargetRepository? = null
+    private val repository: TargetRepository,
+    private val scannerManager: TargetScannerManager = TargetScannerManager()
 ) : ViewModel() {
 
-    // 1. Reactive state flows backed by SavedStateHandle (Survives process death)
-    private val modeFlow = savedStateHandle.getStateFlow("mode", AnalysisMode.CALIBRATE_SCALE)
-    private val targetImageUriFlow = savedStateHandle.getStateFlow<String?>("target_image_uri", null)
-    private val imageRotationDegreesFlow = savedStateHandle.getStateFlow("image_rotation", 0f)
-    private val activeGroupIndexFlow = savedStateHandle.getStateFlow("active_group_idx", 0)
-    private val showStatsCardFlow = savedStateHandle.getStateFlow("show_stats_card", true)
-    private val showTargetGridFlow = savedStateHandle.getStateFlow("show_target_grid", false)
-    private val showMetadataDialogFlow = savedStateHandle.getStateFlow("show_meta_dialog", false)
-    private val zoomScaleFlow = savedStateHandle.getStateFlow("zoom_scale", 1.0f)
-    private val showGroupRowFlow = savedStateHandle.getStateFlow("show_group_row", false)
+    // Reactive in-memory state flows
+    private val modeFlow = MutableStateFlow(AnalysisMode.CALIBRATE_SCALE)
+    private val targetImageUriFlow = MutableStateFlow<String?>(null)
+    private val imageRotationDegreesFlow = MutableStateFlow(0f)
+    private val activeGroupIndexFlow = MutableStateFlow(0)
+    private val showStatsCardFlow = MutableStateFlow(true)
+    private val showTargetGridFlow = MutableStateFlow(false)
+    private val showMetadataDialogFlow = MutableStateFlow(false)
+    private val zoomScaleFlow = MutableStateFlow(1.0f)
+    private val showGroupRowFlow = MutableStateFlow(false)
 
-    // Document Scanner state flows
-    private val isScannerModeFlow = MutableStateFlow(false)
-    private val scannerQuadFlow = MutableStateFlow<PerspectiveQuad?>(null)
-    private val isMagicColorEnabledFlow = MutableStateFlow(false)
-    private val originalTargetImageUriFlow = MutableStateFlow<String?>(null)
-    private val isScannerProcessingFlow = MutableStateFlow(false)
-
-    // 2. Data Streams
     private val calibrationFlow = MutableStateFlow(
         TargetCalibration(
             referenceP1 = null,
@@ -113,7 +94,6 @@ class TargetAnalysisViewModel(
         )
     )
 
-    // Tier 1 Stream: Ballistic Math Calculations (Runs ONLY when calibration or groups change)
     private val ballisticDomainStream = combine(
         calibrationFlow,
         groupsFlow
@@ -129,7 +109,6 @@ class TargetAnalysisViewModel(
         BallisticDomainState(calibration = calib, groups = recalculatedGroups)
     }
 
-    // Tier 2 Sub-Stream: UI Toggles (5-flow combine)
     private val uiTogglesStream = combine(
         showStatsCardFlow,
         showTargetGridFlow,
@@ -140,7 +119,6 @@ class TargetAnalysisViewModel(
         UiToggles(showStats, showGrid, showMeta, zoom, showGroupRow)
     }
 
-    // Tier 2 Stream: Full UI Controls (multi-flow combine, 100% type-safe)
     private val uiControlsStream = combine(
         modeFlow,
         targetImageUriFlow,
@@ -161,19 +139,18 @@ class TargetAnalysisViewModel(
         )
     }
 
-    // Combined NiA 2-Tier Pipeline Output
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
         ballisticDomainStream,
         uiControlsStream,
-        isScannerModeFlow,
-        scannerQuadFlow,
-        isMagicColorEnabledFlow,
-        isScannerProcessingFlow
+        scannerManager.isScannerMode,
+        scannerManager.scannerQuad,
+        scannerManager.isMagicColorEnabled,
+        scannerManager.isScannerProcessing
     ) { flows: Array<Any?> ->
         val domainState = flows[0] as BallisticDomainState
         val controls = flows[1] as UiControlsState
         val isScannerMode = flows[2] as Boolean
-        val sQuad = flows[3] as PerspectiveQuad?
+        val sQuad = flows[3] as com.eli.testai.domain.util.PerspectiveQuad?
         val isMagic = flows[4] as Boolean
         val isProcessing = flows[5] as Boolean
 
@@ -197,7 +174,7 @@ class TargetAnalysisViewModel(
             isScannerMode = isScannerMode,
             scannerQuad = sQuad,
             isMagicColorEnabled = isMagic,
-            originalTargetImageUri = originalTargetImageUriFlow.value,
+            originalTargetImageUri = scannerManager.originalTargetImageUri.value,
             isScannerProcessing = isProcessing
         ) as TargetAnalysisUiState
     }
@@ -208,16 +185,8 @@ class TargetAnalysisViewModel(
         initialValue = TargetAnalysisUiState.Loading
     )
 
-    /**
-     * Persists the active session analysis to Room Database.
-     */
-    suspend fun saveCurrentSession(context: Context? = null) {
+    suspend fun saveCurrentSession() {
         val currentState = uiState.value as? TargetAnalysisUiState.Success ?: return
-        val repo = repository ?: run {
-            val ctx = requireNotNull(context) { "Context is required to initialize TargetDatabase" }
-            OfflineFirstTargetRepository(TargetDatabase.getDatabase(ctx).targetDao()).also { repository = it }
-        }
-
         val activeResult = currentState.result
         val entity = TargetAnalysisEntity(
             id = UUID.randomUUID().toString(),
@@ -236,75 +205,49 @@ class TargetAnalysisViewModel(
             extremeSpreadMIL = activeResult?.extremeSpreadMIL ?: 0f,
             timestampEpochMillis = System.currentTimeMillis()
         )
-        repo.saveTargetAnalysis(entity)
+        repository.saveTargetAnalysis(entity)
     }
 
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
             is TargetAnalysisUiAction.SetTargetImageUri -> {
-                val previousUri = savedStateHandle.get<String?>("target_image_uri")
-                savedStateHandle["target_image_uri"] = action.uriString
-                savedStateHandle["image_rotation"] = 0f
-                discardScannerState()
+                val previousUri = targetImageUriFlow.value
+                targetImageUriFlow.value = action.uriString
+                imageRotationDegreesFlow.value = 0f
+                scannerManager.discardScannerState()
                 if (previousUri != action.uriString) {
                     resetCalibrationState()
                 }
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
-                savedStateHandle["target_image_uri"] = null
-                savedStateHandle["image_rotation"] = 0f
-                savedStateHandle["show_target_grid"] = false
-                savedStateHandle["mode"] = AnalysisMode.CALIBRATE_SCALE
-                discardScannerState()
+                targetImageUriFlow.value = null
+                imageRotationDegreesFlow.value = 0f
+                showTargetGridFlow.value = false
+                modeFlow.value = AnalysisMode.CALIBRATE_SCALE
+                scannerManager.discardScannerState()
                 resetCalibrationState()
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
                 val current = imageRotationDegreesFlow.value
-                savedStateHandle["image_rotation"] = (current + 90f) % 360f
+                imageRotationDegreesFlow.value = (current + 90f) % 360f
 
                 val w = action.canvasWidth
                 val h = action.canvasHeight
                 if (w > 0f && h > 0f) {
-                    fun rotatePoint(o: Offset?): Offset? {
-                        if (o == null) return null
-                        val cx = w / 2f
-                        val cy = h / 2f
-                        val dx = o.x - cx
-                        val dy = o.y - cy
-                        return Offset(cx - dy, cy + dx)
-                    }
-
-                    calibrationFlow.update { cal ->
-                        cal.copy(
-                            referenceP1 = rotatePoint(cal.referenceP1),
-                            referenceP2 = rotatePoint(cal.referenceP2),
-                            aimPoint = rotatePoint(cal.aimPoint)
-                        )
-                    }
-
-                    groupsFlow.update { currentGroups ->
-                        currentGroups.map { g ->
-                            g.copy(
-                                aimPoint = rotatePoint(g.aimPoint),
-                                impacts = g.impacts.map { imp ->
-                                    imp.copy(offset = rotatePoint(imp.offset) ?: imp.offset)
-                                }
-                            )
-                        }
-                    }
+                    calibrationFlow.update { cal -> ImageTransformUtil.rotateCalibration(cal, w, h) }
+                    groupsFlow.update { groups -> ImageTransformUtil.rotateGroups(groups, w, h) }
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
-                if (!isScannerModeFlow.value) {
+                if (!scannerManager.isScannerMode.value) {
                     calibrationFlow.update { it.copy(referenceP1 = action.offset) }
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
-                if (!isScannerModeFlow.value) {
+                if (!scannerManager.isScannerMode.value) {
                     calibrationFlow.update { it.copy(referenceP2 = action.offset) }
                 }
             }
-
             is TargetAnalysisUiAction.UpdateReferenceLength -> {
                 val newLength = action.length.coerceAtLeast(0.01f)
                 calibrationFlow.update { it.copy(referenceLength = newLength) }
@@ -348,7 +291,7 @@ class TargetAnalysisViewModel(
                 calibrationFlow.update { it.copy(caliber = action.caliber) }
             }
             is TargetAnalysisUiAction.SetAimPoint -> {
-                if (!isScannerModeFlow.value) {
+                if (!scannerManager.isScannerMode.value) {
                     val activeIdx = activeGroupIndexFlow.value
                     groupsFlow.update { currentGroups ->
                         currentGroups.mapIndexed { idx, group ->
@@ -358,7 +301,7 @@ class TargetAnalysisViewModel(
                 }
             }
             is TargetAnalysisUiAction.AddImpact -> {
-                if (!isScannerModeFlow.value) {
+                if (!scannerManager.isScannerMode.value) {
                     val activeIdx = activeGroupIndexFlow.value
                     groupsFlow.update { currentGroups ->
                         currentGroups.mapIndexed { idx, group ->
@@ -373,8 +316,6 @@ class TargetAnalysisViewModel(
                     }
                 }
             }
-
-
             is TargetAnalysisUiAction.UpdateImpactOffset -> {
                 val activeIdx = activeGroupIndexFlow.value
                 groupsFlow.update { currentGroups ->
@@ -420,19 +361,16 @@ class TargetAnalysisViewModel(
                 resetCalibrationState()
             }
             is TargetAnalysisUiAction.SetMode -> {
-                savedStateHandle["mode"] = action.mode
+                modeFlow.value = action.mode
             }
             is TargetAnalysisUiAction.ToggleStatsCard -> {
-                val curr = showStatsCardFlow.value
-                savedStateHandle["show_stats_card"] = !curr
+                showStatsCardFlow.value = !showStatsCardFlow.value
             }
             is TargetAnalysisUiAction.ToggleTargetGrid -> {
-                val curr = showTargetGridFlow.value
-                savedStateHandle["show_target_grid"] = !curr
+                showTargetGridFlow.value = !showTargetGridFlow.value
             }
             is TargetAnalysisUiAction.ToggleGroupRow -> {
-                val curr = showGroupRowFlow.value
-                savedStateHandle["show_group_row"] = !curr
+                showGroupRowFlow.value = !showGroupRowFlow.value
             }
             is TargetAnalysisUiAction.AddGroup -> {
                 val currentGroups = groupsFlow.value
@@ -446,94 +384,62 @@ class TargetAnalysisViewModel(
                         impacts = emptyList()
                     )
                     groupsFlow.update { it + newGroup }
-                    savedStateHandle["active_group_idx"] = newIndex
+                    activeGroupIndexFlow.value = newIndex
                 }
             }
             is TargetAnalysisUiAction.SelectGroup -> {
                 val maxIdx = groupsFlow.value.size - 1
                 if (action.index in 0..maxIdx) {
-                    savedStateHandle["active_group_idx"] = action.index
+                    activeGroupIndexFlow.value = action.index
                 }
             }
             is TargetAnalysisUiAction.UpdateMetadata -> {
                 calibrationFlow.update { cal -> cal.copy(metadata = action.metadata) }
             }
             is TargetAnalysisUiAction.ToggleMetadataDialog -> {
-                savedStateHandle["show_meta_dialog"] = action.show
+                showMetadataDialogFlow.value = action.show
             }
             is TargetAnalysisUiAction.SetZoomScale -> {
-                val clamped = action.scale.coerceIn(0.5f, 5.0f)
-                savedStateHandle["zoom_scale"] = clamped
+                zoomScaleFlow.value = action.scale.coerceIn(0.5f, 5.0f)
             }
             is TargetAnalysisUiAction.StartScannerEdit -> {
-                val quad = PerspectiveWarpUtil.createDefaultQuad(
+                scannerManager.startScannerEdit(
                     action.canvasWidth,
                     action.canvasHeight,
                     action.bitmapWidth,
-                    action.bitmapHeight
+                    action.bitmapHeight,
+                    targetImageUriFlow.value
                 )
-                scannerQuadFlow.value = quad
-                isScannerModeFlow.value = true
-                if (originalTargetImageUriFlow.value == null) {
-                    originalTargetImageUriFlow.value = savedStateHandle.get<String?>("target_image_uri")
-                }
-                savedStateHandle["zoom_scale"] = 1.0f
+                zoomScaleFlow.value = 1.0f
                 resetCalibrationState()
             }
-
             is TargetAnalysisUiAction.UpdateScannerCorner -> {
-                val currentQuad = scannerQuadFlow.value ?: return
-                val newQuad = when (action.cornerIndex) {
-                    0 -> currentQuad.copy(topLeft = action.offset)
-                    1 -> currentQuad.copy(topRight = action.offset)
-                    2 -> currentQuad.copy(bottomRight = action.offset)
-                    3 -> currentQuad.copy(bottomLeft = action.offset)
-                    else -> currentQuad
-                }
-                scannerQuadFlow.value = newQuad
+                scannerManager.updateCorner(action.cornerIndex, action.offset)
             }
             is TargetAnalysisUiAction.ToggleMagicColor -> {
-                isMagicColorEnabledFlow.value = !isMagicColorEnabledFlow.value
+                scannerManager.toggleMagicColor()
             }
             is TargetAnalysisUiAction.ApproveScanner -> {
-                val quad = scannerQuadFlow.value ?: return
-                val sourceUri = originalTargetImageUriFlow.value
-                    ?: savedStateHandle.get<String?>("target_image_uri") ?: return
-
-                isScannerProcessingFlow.value = true
                 viewModelScope.launch {
-                    try {
-                        val scannedUri = PerspectiveWarpUtil.applyDocumentScan(
-                            context = action.context,
-                            sourceImageUri = sourceUri,
-                            quad = quad,
-                            canvasWidth = action.canvasWidth,
-                            canvasHeight = action.canvasHeight,
-                            applyMagicColor = isMagicColorEnabledFlow.value
-                        )
-                        val newUriString = scannedUri.toString()
-                        savedStateHandle["target_image_uri"] = newUriString
-                        originalTargetImageUriFlow.value = newUriString
-                        savedStateHandle["image_rotation"] = 0f
-                        isScannerModeFlow.value = false
-                        scannerQuadFlow.value = null
-                        isScannerProcessingFlow.value = false
+                    val result = scannerManager.applyScannerCrop(
+                        action.context,
+                        action.canvasWidth,
+                        action.canvasHeight,
+                        targetImageUriFlow.value
+                    )
+                    result.onSuccess { newUri ->
+                        targetImageUriFlow.value = newUri
+                        imageRotationDegreesFlow.value = 0f
                         resetCalibrationState()
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        isScannerProcessingFlow.value = false
                     }
                 }
             }
             is TargetAnalysisUiAction.DiscardScanner -> {
-                discardScannerState()
+                scannerManager.discardScannerState()
             }
         }
     }
 
-    /**
-     * Safe multi-character group label generator (A, B, ..., Z, AA, AB, ...)
-     */
     private fun generateGroupLabel(index: Int): String {
         var n = index
         val sb = StringBuilder()
@@ -546,9 +452,9 @@ class TargetAnalysisViewModel(
     }
 
     private fun resetCalibrationState() {
-        savedStateHandle["active_group_idx"] = 0
-        savedStateHandle["mode"] = AnalysisMode.CALIBRATE_SCALE
-        savedStateHandle["show_target_grid"] = false
+        activeGroupIndexFlow.value = 0
+        modeFlow.value = AnalysisMode.CALIBRATE_SCALE
+        showTargetGridFlow.value = false
         calibrationFlow.update { current ->
             current.copy(
                 referenceP1 = null,
@@ -567,18 +473,5 @@ class TargetAnalysisViewModel(
                 )
             )
         }
-    }
-
-    /**
-     * Cleanly exits document scanner mode and restores pre-edit state.
-     */
-    private fun discardScannerState() {
-        isScannerModeFlow.value = false
-        scannerQuadFlow.value = null
-        isScannerProcessingFlow.value = false
-        if (calibrationFlow.value.referenceP1 == null || calibrationFlow.value.referenceP2 == null) {
-            savedStateHandle["show_target_grid"] = false
-        }
-        originalTargetImageUriFlow.value = null
     }
 }
