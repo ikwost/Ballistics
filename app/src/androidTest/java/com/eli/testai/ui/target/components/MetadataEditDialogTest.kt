@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.testai.domain.model.TargetMetadata
+import com.eli.testai.ui.target.dialogs.MetadataEditDialog
 import com.eli.testai.ui.theme.TestAiTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

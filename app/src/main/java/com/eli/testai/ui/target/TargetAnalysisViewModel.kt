@@ -2,7 +2,6 @@ package com.eli.testai.ui.target
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
@@ -53,9 +52,9 @@ private data class UiControlsState(
 
 @HiltViewModel
 class TargetAnalysisViewModel @Inject constructor(
-    private val calculateShotGroupUseCase: CalculateShotGroupUseCase = CalculateShotGroupUseCase(),
+    private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
     private val repository: TargetRepository,
-    private val scannerManager: TargetScannerManager = TargetScannerManager()
+    private val scannerManager: TargetScannerManager
 ) : ViewModel() {
 
     // Reactive in-memory state flows
@@ -187,25 +186,11 @@ class TargetAnalysisViewModel @Inject constructor(
 
     suspend fun saveCurrentSession() {
         val currentState = uiState.value as? TargetAnalysisUiState.Success ?: return
-        val activeResult = currentState.result
-        val entity = TargetAnalysisEntity(
-            id = UUID.randomUUID().toString(),
-            title = currentState.calibration.metadata.rifleName.ifBlank { "Session Analysis" },
-            distanceYards = currentState.calibration.distanceValue,
-            caliberName = currentState.calibration.caliber.displayName,
-            unitSymbol = currentState.calibration.unit.name,
-            turretIncrementName = currentState.calibration.turretIncrement.displayName,
-            rifleName = currentState.calibration.metadata.rifleName,
-            bulletGrain = currentState.calibration.metadata.bulletGrain,
-            velocityFps = currentState.calibration.metadata.velocityFps,
-            groupCount = currentState.groups.size,
-            totalShotCount = currentState.groups.sumOf { it.impacts.size },
-            extremeSpreadInches = activeResult?.extremeSpreadInches ?: 0f,
-            extremeSpreadMOA = activeResult?.extremeSpreadMOA ?: 0f,
-            extremeSpreadMIL = activeResult?.extremeSpreadMIL ?: 0f,
-            timestampEpochMillis = System.currentTimeMillis()
+        repository.saveTargetSession(
+            calibration = currentState.calibration,
+            activeResult = currentState.result,
+            groups = currentState.groups
         )
-        repository.saveTargetAnalysis(entity)
     }
 
     fun onAction(action: TargetAnalysisUiAction) {
@@ -422,7 +407,6 @@ class TargetAnalysisViewModel @Inject constructor(
             is TargetAnalysisUiAction.ApproveScanner -> {
                 viewModelScope.launch {
                     val result = scannerManager.applyScannerCrop(
-                        action.context,
                         action.canvasWidth,
                         action.canvasHeight,
                         targetImageUriFlow.value

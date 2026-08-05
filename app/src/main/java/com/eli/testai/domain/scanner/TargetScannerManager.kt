@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import com.eli.testai.domain.util.PerspectiveQuad
 import com.eli.testai.domain.util.PerspectiveWarpUtil
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -11,7 +12,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class TargetScannerManager @Inject constructor() {
+class TargetScannerManager @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
 
     private val _isScannerMode = MutableStateFlow(false)
     val isScannerMode: StateFlow<Boolean> = _isScannerMode.asStateFlow()
@@ -65,7 +68,6 @@ class TargetScannerManager @Inject constructor() {
     }
 
     suspend fun applyScannerCrop(
-        context: Context,
         canvasWidth: Float,
         canvasHeight: Float,
         activeImageUri: String?

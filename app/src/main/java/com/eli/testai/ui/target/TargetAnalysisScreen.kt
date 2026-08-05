@@ -4,6 +4,11 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,11 +37,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.ui.target.components.AnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
 import com.eli.testai.ui.target.components.BallisticStatsCard
-import com.eli.testai.ui.target.components.MetadataEditDialog
 import com.eli.testai.ui.target.components.ModeInstructionBanner
 import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
+import com.eli.testai.ui.target.dialogs.MetadataEditDialog
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
@@ -322,12 +327,18 @@ private fun TargetAnalysisSuccessContent(
                 onAction = onAction
             )
 
-            ModeInstructionBanner(
-                mode = successState.mode,
-                calibration = successState.calibration,
-                activeGroup = successState.activeGroup,
-                onAction = onAction
-            )
+            AnimatedVisibility(
+                visible = true,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
+                ModeInstructionBanner(
+                    mode = successState.mode,
+                    calibration = successState.calibration,
+                    activeGroup = successState.activeGroup,
+                    onAction = onAction
+                )
+            }
 
             Box(
                 modifier = Modifier
@@ -354,7 +365,7 @@ private fun TargetAnalysisSuccessContent(
                     onUpdateScannerCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateScannerCorner(idx, offset)) },
                     onToggleMagicColor = { onAction(TargetAnalysisUiAction.ToggleMagicColor) },
                     onApproveScanner = { w, h ->
-                        onAction(TargetAnalysisUiAction.ApproveScanner(w, h, context))
+                        onAction(TargetAnalysisUiAction.ApproveScanner(w, h))
                         scope.launch {
                             snackbarHostState.showSnackbar("Document scanned & cropped. Calibration reset for processed image.")
                         }
@@ -414,12 +425,16 @@ private fun TargetAnalysisSuccessContent(
                 )
 
                 val hasShots = (successState.impacts.isNotEmpty())
-                if (successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots) {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                    modifier = Modifier.align(Alignment.BottomCenter)
+                ) {
                     BallisticStatsCard(
                         calibration = successState.calibration,
                         activeGroup = successState.activeGroup,
-                        result = successState.result,
-                        modifier = Modifier.align(Alignment.BottomCenter)
+                        result = successState.result
                     )
                 }
             }

@@ -128,7 +128,7 @@ sealed interface TargetAnalysisUiAction {
     data class StartScannerEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
     data class UpdateScannerCorner(val cornerIndex: Int, val offset: Offset) : TargetAnalysisUiAction
     data object ToggleMagicColor : TargetAnalysisUiAction
-    data class ApproveScanner(val canvasWidth: Float, val canvasHeight: Float, val context: android.content.Context) : TargetAnalysisUiAction
+    data class ApproveScanner(val canvasWidth: Float, val canvasHeight: Float) : TargetAnalysisUiAction
     data object DiscardScanner : TargetAnalysisUiAction
 }
 

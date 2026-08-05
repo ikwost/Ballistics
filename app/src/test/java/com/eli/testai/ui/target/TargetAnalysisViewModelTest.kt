@@ -1,6 +1,7 @@
 package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
+import androidx.test.core.app.ApplicationProvider
 import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.CaliberPreset
@@ -24,6 +25,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 private class FakeTargetRepository : TargetRepository {
     val savedEntities = mutableListOf<TargetAnalysisEntity>()
@@ -36,12 +40,39 @@ private class FakeTargetRepository : TargetRepository {
         flow.value = savedEntities.toList()
     }
 
+    override suspend fun saveTargetSession(
+        calibration: com.eli.testai.domain.model.TargetCalibration,
+        activeResult: com.eli.testai.domain.model.ShotGroupResult?,
+        groups: List<com.eli.testai.domain.model.ShotGroup>
+    ) {
+        val entity = TargetAnalysisEntity(
+            id = java.util.UUID.randomUUID().toString(),
+            title = calibration.metadata.rifleName.ifBlank { "Session Analysis" },
+            distanceYards = calibration.distanceValue,
+            caliberName = calibration.caliber.displayName,
+            unitSymbol = calibration.unit.name,
+            turretIncrementName = calibration.turretIncrement.displayName,
+            rifleName = calibration.metadata.rifleName,
+            bulletGrain = calibration.metadata.bulletGrain,
+            velocityFps = calibration.metadata.velocityFps,
+            groupCount = groups.size,
+            totalShotCount = groups.sumOf { it.impacts.size },
+            extremeSpreadInches = activeResult?.extremeSpreadInches ?: 0f,
+            extremeSpreadMOA = activeResult?.extremeSpreadMOA ?: 0f,
+            extremeSpreadMIL = activeResult?.extremeSpreadMIL ?: 0f,
+            timestampEpochMillis = System.currentTimeMillis()
+        )
+        saveTargetAnalysis(entity)
+    }
+
     override suspend fun deleteTargetAnalysis(id: String) {
         savedEntities.removeAll { it.id == id }
         flow.value = savedEntities.toList()
     }
 }
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 @OptIn(ExperimentalCoroutinesApi::class)
 class TargetAnalysisViewModelTest {
 
@@ -54,7 +85,7 @@ class TargetAnalysisViewModelTest {
         Dispatchers.setMain(testDispatcher)
         val calculateUseCase = CalculateShotGroupUseCase()
         fakeRepository = FakeTargetRepository()
-        val scannerManager = com.eli.testai.domain.scanner.TargetScannerManager()
+        val scannerManager = com.eli.testai.domain.scanner.TargetScannerManager(ApplicationProvider.getApplicationContext())
         viewModel = TargetAnalysisViewModel(calculateUseCase, fakeRepository, scannerManager)
         testDispatcher.scheduler.advanceUntilIdle()
     }
