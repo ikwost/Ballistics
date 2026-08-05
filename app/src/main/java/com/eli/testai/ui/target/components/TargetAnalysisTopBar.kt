@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,7 +43,8 @@ fun TargetAnalysisTopBar(
     onPickGalleryPhoto: () -> Unit,
     onLaunchMlKitScanner: () -> Unit,
     onAction: (TargetAnalysisUiAction) -> Unit,
-    onSaveSession: (() -> Unit)? = null
+    onSaveSession: (() -> Unit)? = null,
+    onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     var photoMenuExpanded by remember { mutableStateOf(false) }
     var overflowMenuExpanded by remember { mutableStateOf(false) }
@@ -156,6 +158,18 @@ fun TargetAnalysisTopBar(
                             onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true))
                         }
                     )
+                    if (onNavigateToBallisticTable != null) {
+                        DropdownMenuItem(
+                            text = { Text("Ballistic Trajectory Table") },
+                            leadingIcon = {
+                                Icon(Icons.Default.TableChart, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            },
+                            onClick = {
+                                overflowMenuExpanded = false
+                                onNavigateToBallisticTable()
+                            }
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text("Reverse / Reset Calibration") },
                         leadingIcon = {

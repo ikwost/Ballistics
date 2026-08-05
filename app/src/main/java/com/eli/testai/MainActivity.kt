@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.eli.testai.ui.target.TargetAnalysisRoute
+import com.eli.testai.ui.navigation.AppScreenNavigation
 import com.eli.testai.ui.theme.TestAiTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TestAiTheme {
-                TargetAnalysisRoute()
+                AppScreenNavigation()
             }
         }
     }

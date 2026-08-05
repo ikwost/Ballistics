@@ -296,23 +296,27 @@ class TargetAnalysisViewModel @Inject constructor(
             }
             is TargetAnalysisUiAction.UndoImpact -> {
                 _dataState.update { current ->
-                    if (current.mode == AnalysisMode.SET_AIM_POINT) {
-                        val updatedGroups = current.groups.mapIndexed { idx, group ->
-                            if (idx == current.activeGroupIndex) group.copy(aimPoint = null) else group
+                    when (current.mode) {
+                        AnalysisMode.SET_AIM_POINT -> {
+                            val updatedGroups = current.groups.mapIndexed { idx, group ->
+                                if (idx == current.activeGroupIndex) group.copy(aimPoint = null) else group
+                            }
+                            val updatedCal = current.calibration.copy(aimPoint = null)
+                            current.copy(
+                                calibration = updatedCal,
+                                groups = updatedGroups
+                            )
                         }
-                        val updatedCal = current.calibration.copy(aimPoint = null)
-                        current.copy(
-                            calibration = updatedCal,
-                            groups = updatedGroups
-                        )
-                    } else if (current.mode == AnalysisMode.MARK_IMPACTS) {
-                        val updatedGroups = current.groups.mapIndexed { idx, group ->
-                            if (idx == current.activeGroupIndex && group.impacts.isNotEmpty()) {
-                                group.copy(impacts = group.impacts.dropLast(1))
-                            } else group
+                        AnalysisMode.MARK_IMPACTS -> {
+                            val updatedGroups = current.groups.mapIndexed { idx, group ->
+                                if (idx == current.activeGroupIndex && group.impacts.isNotEmpty()) {
+                                    group.copy(impacts = group.impacts.dropLast(1))
+                                } else group
+                            }
+                            current.copy(groups = updatedGroups)
                         }
-                        current.copy(groups = updatedGroups)
-                    } else current
+                        else -> current
+                    }
                 }
             }
             is TargetAnalysisUiAction.ClearAllImpacts -> {

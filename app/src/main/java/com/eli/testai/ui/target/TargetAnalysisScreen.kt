@@ -39,6 +39,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun TargetAnalysisRoute(
+    onNavigateToBallisticTable: (() -> Unit)? = null,
     viewModel: TargetAnalysisViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -51,7 +52,8 @@ fun TargetAnalysisRoute(
             scope.launch {
                 viewModel.saveCurrentSession()
             }
-        }
+        },
+        onNavigateToBallisticTable = onNavigateToBallisticTable
     )
 }
 
@@ -62,7 +64,8 @@ fun TargetAnalysisRoute(
 fun TargetAnalysisScreen(
     uiState: TargetAnalysisUiState,
     onAction: (TargetAnalysisUiAction) -> Unit,
-    onSaveSession: (() -> Unit)? = null
+    onSaveSession: (() -> Unit)? = null,
+    onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     when (uiState) {
         is TargetAnalysisUiState.Loading -> {
@@ -94,7 +97,8 @@ fun TargetAnalysisScreen(
             TargetAnalysisSuccessContent(
                 successState = uiState,
                 onAction = onAction,
-                onSaveSession = onSaveSession
+                onSaveSession = onSaveSession,
+                onNavigateToBallisticTable = onNavigateToBallisticTable
             )
         }
     }
@@ -104,7 +108,8 @@ fun TargetAnalysisScreen(
 private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
     onAction: (TargetAnalysisUiAction) -> Unit,
-    onSaveSession: (() -> Unit)? = null
+    onSaveSession: (() -> Unit)? = null,
+    onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -131,7 +136,8 @@ private fun TargetAnalysisSuccessContent(
                 onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
                 onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
                 onAction = onAction,
-                onSaveSession = handleSaveSession
+                onSaveSession = handleSaveSession,
+                onNavigateToBallisticTable = onNavigateToBallisticTable
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
