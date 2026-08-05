@@ -31,8 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.core.content.FileProvider
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.ui.target.components.AnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
@@ -42,9 +41,9 @@ import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
 import com.eli.testai.ui.target.dialogs.MetadataEditDialog
+import com.eli.testai.util.TargetImageFileHelper
 import kotlinx.coroutines.launch
 import java.io.File
-import java.io.FileOutputStream
 
 @Composable
 fun TargetAnalysisRoute(
@@ -123,17 +122,9 @@ private fun TargetAnalysisSuccessContent(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
         uri?.let { sourceUri ->
-            try {
-                val file = File(context.cacheDir, "target_photo_${System.currentTimeMillis()}.jpg")
-                context.contentResolver.openInputStream(sourceUri)?.use { input ->
-                    FileOutputStream(file).use { output ->
-                        input.copyTo(output)
-                    }
-                }
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(Uri.fromFile(file).toString()))
-            } catch (e: Exception) {
-                e.printStackTrace()
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(sourceUri.toString()))
+            scope.launch {
+                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, sourceUri, "target_photo_")
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
             }
         }
     }
@@ -145,21 +136,11 @@ private fun TargetAnalysisSuccessContent(
         if (result.resultCode == android.app.Activity.RESULT_OK) {
             val scanResult = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(result.data)
             scanResult?.pages?.firstOrNull()?.imageUri?.let { scannedUri ->
-                try {
-                    val file = File(context.cacheDir, "scanned_target_${System.currentTimeMillis()}.jpg")
-                    context.contentResolver.openInputStream(scannedUri)?.use { input ->
-                        FileOutputStream(file).use { output ->
-                            input.copyTo(output)
-                        }
-                    }
-                    onAction(TargetAnalysisUiAction.SetTargetImageUri(Uri.fromFile(file).toString()))
+                scope.launch {
+                    val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, scannedUri, "scanned_target_")
+                    onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
                     onAction(TargetAnalysisUiAction.ResetCalibration)
-                    scope.launch {
-                        snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
-                    }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    onAction(TargetAnalysisUiAction.SetTargetImageUri(scannedUri.toString()))
+                    snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
                 }
             }
         }
@@ -213,17 +194,9 @@ private fun TargetAnalysisSuccessContent(
     }
 
     val onTakeCameraPhoto: () -> Unit = {
-        try {
-            val photoFile = File(context.cacheDir, "camera_target_${System.currentTimeMillis()}.jpg")
-            val photoUri = FileProvider.getUriForFile(
-                context,
-                "${context.packageName}.fileprovider",
-                photoFile
-            )
+        TargetImageFileHelper.createCameraTempUri(context)?.let { (photoFile, photoUri) ->
             tempCameraUri = Uri.fromFile(photoFile)
             cameraLauncher.launch(photoUri)
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 
@@ -231,17 +204,9 @@ private fun TargetAnalysisSuccessContent(
         contract = ActivityResultContracts.GetContent()
     ) { sourceUri: Uri? ->
         if (sourceUri != null) {
-            try {
-                val file = File(context.cacheDir, "target_photo_${System.currentTimeMillis()}.jpg")
-                context.contentResolver.openInputStream(sourceUri)?.use { input ->
-                    FileOutputStream(file).use { output ->
-                        input.copyTo(output)
-                    }
-                }
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(Uri.fromFile(file).toString()))
-            } catch (e: Exception) {
-                e.printStackTrace()
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(sourceUri.toString()))
+            scope.launch {
+                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, sourceUri, "target_photo_")
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
             }
         }
     }

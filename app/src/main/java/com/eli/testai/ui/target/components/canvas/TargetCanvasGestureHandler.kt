@@ -1,0 +1,225 @@
+package com.eli.testai.ui.target.components.canvas
+
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.PointerInputScope
+import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.ShotGroup
+import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.util.PerspectiveQuad
+import com.eli.testai.ui.target.AnalysisMode
+import kotlin.math.hypot
+
+suspend fun PointerInputScope.detectTargetCanvasGestures(
+    isScannerMode: Boolean,
+    mode: AnalysisMode,
+    getCalibration: () -> TargetCalibration,
+    getImpacts: () -> List<BulletImpact>,
+    getGroups: () -> List<ShotGroup>,
+    getActiveGroupIndex: () -> Int,
+    getScannerQuad: () -> PerspectiveQuad?,
+    zoomScale: Float,
+    panOffset: Offset,
+    onZoomChange: (Float) -> Unit,
+    onPanChange: (Offset) -> Unit,
+    onActiveTouchPosChange: (Offset?) -> Unit,
+    onTap: (Offset) -> Unit,
+    onDragP1: ((Offset) -> Unit)?,
+    onDragP2: ((Offset) -> Unit)?,
+    onDragImpact: ((index: Int, offset: Offset) -> Unit)?,
+    onUpdateScannerCorner: (cornerIndex: Int, offset: Offset) -> Unit
+) {
+    val touchSlop = viewConfiguration.touchSlop
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        val canvasWidth = size.width.toFloat()
+        val canvasHeight = size.height.toFloat()
+
+        fun clampPos(raw: Offset) = Offset(
+            raw.x.coerceIn(0f, canvasWidth),
+            raw.y.coerceIn(0f, canvasHeight)
+        )
+
+        var currentPos = clampPos(down.position)
+        val handleRadius = 52f
+
+        var isPinching = false
+        var isPanningImage = false
+        var totalPanDelta = Offset.Zero
+
+        var dragCalibrationHandle: Int? = null
+        var dragImpactIndex: Int? = null
+        var dragScannerCornerIndex: Int? = null
+        var isDraggingAimPoint = false
+
+        val currentCalibration = getCalibration()
+        val currentImpacts = getImpacts()
+        val currentGroups = getGroups()
+        val currentActiveGroupIndex = getActiveGroupIndex()
+        val currentScannerQuad = getScannerQuad()
+
+        val p1Dot = currentCalibration.referenceP1
+        val p2Dot = currentCalibration.referenceP2
+        val activeAimPoint = currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint
+
+        if (isScannerMode) {
+            val quad = currentScannerQuad
+            if (quad != null) {
+                val corners = listOf(quad.topLeft, quad.topRight, quad.bottomRight, quad.bottomLeft)
+                val hitIdx = corners.indexOfFirst { corner ->
+                    hypot((currentPos.x - corner.x).toDouble(), (currentPos.y - corner.y).toDouble()) <= handleRadius
+                }
+                val cornerIdx = if (hitIdx != -1) {
+                    hitIdx
+                } else {
+                    corners.indices.minByOrNull { idx ->
+                        hypot((currentPos.x - corners[idx].x).toDouble(), (currentPos.y - corners[idx].y).toDouble())
+                    } ?: 0
+                }
+                dragScannerCornerIndex = cornerIdx
+                onUpdateScannerCorner(cornerIdx, currentPos)
+            }
+        } else {
+            when (mode) {
+                AnalysisMode.CALIBRATE_SCALE -> {
+                    if (p1Dot != null && hypot((currentPos.x - p1Dot.x).toDouble(), (currentPos.y - p1Dot.y).toDouble()) <= handleRadius) {
+                        dragCalibrationHandle = 1
+                        onDragP1?.invoke(currentPos)
+                    } else if (p2Dot != null && hypot((currentPos.x - p2Dot.x).toDouble(), (currentPos.y - p2Dot.y).toDouble()) <= handleRadius) {
+                        dragCalibrationHandle = 2
+                        onDragP2?.invoke(currentPos)
+                    }
+                }
+                AnalysisMode.SET_AIM_POINT -> {
+                    if (activeAimPoint != null && hypot((currentPos.x - activeAimPoint.x).toDouble(), (currentPos.y - activeAimPoint.y).toDouble()) <= handleRadius) {
+                        isDraggingAimPoint = true
+                        onTap(currentPos)
+                    }
+                }
+                AnalysisMode.MARK_IMPACTS -> {
+                    val hitIdx = currentImpacts.indexOfFirst { impact ->
+                        hypot((currentPos.x - impact.offset.x).toDouble(), (currentPos.y - impact.offset.y).toDouble()) <= handleRadius
+                    }
+                    if (hitIdx != -1) {
+                        dragImpactIndex = hitIdx
+                        onDragImpact?.invoke(hitIdx, currentPos)
+                    }
+                }
+            }
+        }
+
+        val isDraggingHandle = dragScannerCornerIndex != null ||
+                dragCalibrationHandle != null ||
+                dragImpactIndex != null ||
+                isDraggingAimPoint
+
+        if (isDraggingHandle) {
+            onActiveTouchPosChange(currentPos)
+        }
+
+        var currentZoom = zoomScale
+        var currentPan = panOffset
+
+        do {
+            val event = awaitPointerEvent()
+            val pointerCount = event.changes.size
+
+            if (pointerCount > 1) {
+                isPinching = true
+                onActiveTouchPosChange(null)
+                val zoomChange = event.calculateZoom()
+                val panChange = event.calculatePan()
+
+                val newZoom = (currentZoom * zoomChange).coerceIn(1.0f, 5.0f)
+                currentZoom = newZoom
+                onZoomChange(newZoom)
+                if (newZoom > 1.0f) {
+                    val maxPanX = (canvasWidth * (newZoom - 1f)) / 2f
+                    val maxPanY = (canvasHeight * (newZoom - 1f)) / 2f
+                    val newPan = currentPan + panChange
+                    val clampedPan = Offset(
+                        newPan.x.coerceIn(-maxPanX, maxPanX),
+                        newPan.y.coerceIn(-maxPanY, maxPanY)
+                    )
+                    currentPan = clampedPan
+                    onPanChange(clampedPan)
+                } else {
+                    currentPan = Offset.Zero
+                    onPanChange(Offset.Zero)
+                }
+                event.changes.forEach { it.consume() }
+            } else if (pointerCount == 1 && !isPinching) {
+                val change = event.changes.first()
+                val panChange = change.position - change.previousPosition
+                currentPos = clampPos(change.position)
+                totalPanDelta += panChange
+                change.consume()
+
+                if (isDraggingHandle) {
+                    onActiveTouchPosChange(currentPos)
+                    if (isScannerMode) {
+                        dragScannerCornerIndex?.let { cornerIdx ->
+                            onUpdateScannerCorner(cornerIdx, currentPos)
+                        }
+                    } else if (dragCalibrationHandle != null) {
+                        when (dragCalibrationHandle) {
+                            1 -> onDragP1?.invoke(currentPos)
+                            2 -> onDragP2?.invoke(currentPos)
+                        }
+                    } else if (dragImpactIndex != null) {
+                        onDragImpact?.invoke(dragImpactIndex, currentPos)
+                    } else if (isDraggingAimPoint) {
+                        onTap(currentPos)
+                    }
+                } else {
+                    if (totalPanDelta.getDistance() > touchSlop && currentZoom > 1.0f) {
+                        isPanningImage = true
+                        onActiveTouchPosChange(null)
+                    }
+
+                    if (isPanningImage && currentZoom > 1.0f) {
+                        val maxPanX = (canvasWidth * (currentZoom - 1f)) / 2f
+                        val maxPanY = (canvasHeight * (currentZoom - 1f)) / 2f
+                        val panSpeedMultiplier = 1.5f
+                        val newPan = currentPan + (panChange * panSpeedMultiplier)
+                        val clampedPan = Offset(
+                            newPan.x.coerceIn(-maxPanX, maxPanX),
+                            newPan.y.coerceIn(-maxPanY, maxPanY)
+                        )
+                        currentPan = clampedPan
+                        onPanChange(clampedPan)
+                    } else {
+                        if (currentZoom == 1.0f) {
+                            currentPan = Offset.Zero
+                            onPanChange(Offset.Zero)
+                        }
+                        onActiveTouchPosChange(currentPos)
+                    }
+                }
+            }
+        } while (event.changes.any { it.pressed })
+
+        val finalPos = currentPos
+        onActiveTouchPosChange(null)
+
+        if (!isPinching && !isPanningImage) {
+            if (isScannerMode) {
+                dragScannerCornerIndex?.let { cornerIdx ->
+                    onUpdateScannerCorner(cornerIdx, finalPos)
+                }
+            } else if (dragCalibrationHandle != null) {
+                when (dragCalibrationHandle) {
+                    1 -> onDragP1?.invoke(finalPos)
+                    2 -> onDragP2?.invoke(finalPos)
+                }
+            } else if (dragImpactIndex != null) {
+                onDragImpact?.invoke(dragImpactIndex, finalPos)
+            } else if (!isDraggingAimPoint && !isScannerMode) {
+                onTap(finalPos)
+            }
+        }
+    }
+}

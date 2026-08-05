@@ -25,29 +25,35 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
 
-private data class BallisticDomainState(
-    val calibration: TargetCalibration,
-    val groups: List<ShotGroup>
-)
-
-private data class UiToggles(
-    val showStatsCard: Boolean,
-    val showTargetGrid: Boolean,
-    val showMetadataDialog: Boolean,
-    val zoomScale: Float,
-    val showGroupRow: Boolean
-)
-
-private data class UiControlsState(
-    val mode: AnalysisMode,
-    val targetImageUri: String?,
-    val imageRotationDegrees: Float,
-    val activeGroupIndex: Int,
-    val showStatsCard: Boolean,
-    val showTargetGrid: Boolean,
-    val showMetadataDialog: Boolean,
-    val zoomScale: Float,
-    val showGroupRow: Boolean
+internal data class TargetAnalysisDataState(
+    val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
+    val targetImageUri: String? = null,
+    val imageRotationDegrees: Float = 0f,
+    val activeGroupIndex: Int = 0,
+    val showStatsCard: Boolean = true,
+    val showTargetGrid: Boolean = false,
+    val showMetadataDialog: Boolean = false,
+    val zoomScale: Float = 1.0f,
+    val showGroupRow: Boolean = false,
+    val calibration: TargetCalibration = TargetCalibration(
+        referenceP1 = null,
+        referenceP2 = null,
+        referenceLength = 1.0f,
+        unit = MeasurementUnit.INCHES,
+        distanceValue = 100.0f,
+        caliber = CaliberPreset.CAL_223_REM,
+        turretIncrement = TurretIncrement.MOA_QUARTER,
+        metadata = TargetMetadata()
+    ),
+    val groups: List<ShotGroup> = listOf(
+        ShotGroup(
+            id = UUID.randomUUID().toString(),
+            name = "A",
+            colorHex = GROUP_COLORS[0],
+            aimPoint = null,
+            impacts = emptyList()
+        )
+    )
 )
 
 @HiltViewModel
@@ -57,119 +63,32 @@ class TargetAnalysisViewModel @Inject constructor(
     private val scannerManager: TargetScannerManager
 ) : ViewModel() {
 
-    // Reactive in-memory state flows
-    private val modeFlow = MutableStateFlow(AnalysisMode.CALIBRATE_SCALE)
-    private val targetImageUriFlow = MutableStateFlow<String?>(null)
-    private val imageRotationDegreesFlow = MutableStateFlow(0f)
-    private val activeGroupIndexFlow = MutableStateFlow(0)
-    private val showStatsCardFlow = MutableStateFlow(true)
-    private val showTargetGridFlow = MutableStateFlow(false)
-    private val showMetadataDialogFlow = MutableStateFlow(false)
-    private val zoomScaleFlow = MutableStateFlow(1.0f)
-    private val showGroupRowFlow = MutableStateFlow(false)
-
-    private val calibrationFlow = MutableStateFlow(
-        TargetCalibration(
-            referenceP1 = null,
-            referenceP2 = null,
-            referenceLength = 1.0f,
-            unit = MeasurementUnit.INCHES,
-            distanceValue = 100.0f,
-            caliber = CaliberPreset.CAL_223_REM,
-            turretIncrement = TurretIncrement.MOA_QUARTER,
-            metadata = TargetMetadata()
-        )
-    )
-
-    private val groupsFlow = MutableStateFlow(
-        listOf(
-            ShotGroup(
-                id = UUID.randomUUID().toString(),
-                name = "A",
-                colorHex = GROUP_COLORS[0],
-                aimPoint = null,
-                impacts = emptyList()
-            )
-        )
-    )
-
-    private val ballisticDomainStream = combine(
-        calibrationFlow,
-        groupsFlow
-    ) { calib, currentGroups ->
-        val recalculatedGroups = currentGroups.map { group ->
-            val res = calculateShotGroupUseCase(
-                impacts = group.impacts,
-                calibration = calib,
-                aimPoint = group.aimPoint
-            )
-            group.copy(result = res)
-        }
-        BallisticDomainState(calibration = calib, groups = recalculatedGroups)
-    }
-
-    private val uiTogglesStream = combine(
-        showStatsCardFlow,
-        showTargetGridFlow,
-        showMetadataDialogFlow,
-        zoomScaleFlow,
-        showGroupRowFlow
-    ) { showStats, showGrid, showMeta, zoom, showGroupRow ->
-        UiToggles(showStats, showGrid, showMeta, zoom, showGroupRow)
-    }
-
-    private val uiControlsStream = combine(
-        modeFlow,
-        targetImageUriFlow,
-        imageRotationDegreesFlow,
-        activeGroupIndexFlow,
-        uiTogglesStream
-    ) { mode, uri, rotation, index, toggles ->
-        UiControlsState(
-            mode = mode,
-            targetImageUri = uri,
-            imageRotationDegrees = rotation,
-            activeGroupIndex = index,
-            showStatsCard = toggles.showStatsCard,
-            showTargetGrid = toggles.showTargetGrid,
-            showMetadataDialog = toggles.showMetadataDialog,
-            zoomScale = toggles.zoomScale,
-            showGroupRow = toggles.showGroupRow
-        )
-    }
+    private val _dataState = MutableStateFlow(TargetAnalysisDataState())
 
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        ballisticDomainStream,
-        uiControlsStream,
+        _dataState,
         scannerManager.isScannerMode,
         scannerManager.scannerQuad,
         scannerManager.isMagicColorEnabled,
         scannerManager.isScannerProcessing
-    ) { flows: Array<Any?> ->
-        val domainState = flows[0] as BallisticDomainState
-        val controls = flows[1] as UiControlsState
-        val isScannerMode = flows[2] as Boolean
-        val sQuad = flows[3] as com.eli.testai.domain.util.PerspectiveQuad?
-        val isMagic = flows[4] as Boolean
-        val isProcessing = flows[5] as Boolean
-
-        val validGroupIndex = controls.activeGroupIndex.coerceIn(
+    ) { state, isScannerMode, sQuad, isMagic, isProcessing ->
+        val validGroupIndex = state.activeGroupIndex.coerceIn(
             0,
-            (domainState.groups.size - 1).coerceAtLeast(0)
+            (state.groups.size - 1).coerceAtLeast(0)
         )
 
         TargetAnalysisUiState.Success(
-            mode = controls.mode,
-            targetImageUri = controls.targetImageUri,
-            imageRotationDegrees = controls.imageRotationDegrees,
-            calibration = domainState.calibration,
-            groups = domainState.groups,
+            mode = state.mode,
+            targetImageUri = state.targetImageUri,
+            imageRotationDegrees = state.imageRotationDegrees,
+            calibration = state.calibration,
+            groups = state.groups,
             activeGroupIndex = validGroupIndex,
-            showStatsCard = controls.showStatsCard,
-            showTargetGrid = controls.showTargetGrid,
-            showMetadataDialog = controls.showMetadataDialog,
-            zoomScale = controls.zoomScale,
-            showGroupRow = controls.showGroupRow,
+            showStatsCard = state.showStatsCard,
+            showTargetGrid = state.showTargetGrid,
+            showMetadataDialog = state.showMetadataDialog,
+            zoomScale = state.zoomScale,
+            showGroupRow = state.showGroupRow,
             isScannerMode = isScannerMode,
             scannerQuad = sQuad,
             isMagicColorEnabled = isMagic,
@@ -196,101 +115,190 @@ class TargetAnalysisViewModel @Inject constructor(
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
             is TargetAnalysisUiAction.SetTargetImageUri -> {
-                val previousUri = targetImageUriFlow.value
-                targetImageUriFlow.value = action.uriString
-                imageRotationDegreesFlow.value = 0f
-                scannerManager.discardScannerState()
-                if (previousUri != action.uriString) {
-                    resetCalibrationState()
+                _dataState.update { current ->
+                    val isNewImage = current.targetImageUri != action.uriString
+                    scannerManager.discardScannerState()
+                    if (isNewImage) {
+                        createResetState(current.calibration).copy(
+                            targetImageUri = action.uriString,
+                            imageRotationDegrees = 0f
+                        )
+                    } else {
+                        current.copy(
+                            targetImageUri = action.uriString,
+                            imageRotationDegrees = 0f
+                        )
+                    }
                 }
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
-                targetImageUriFlow.value = null
-                imageRotationDegreesFlow.value = 0f
-                showTargetGridFlow.value = false
-                modeFlow.value = AnalysisMode.CALIBRATE_SCALE
                 scannerManager.discardScannerState()
-                resetCalibrationState()
+                _dataState.update { current ->
+                    createResetState(current.calibration).copy(
+                        targetImageUri = null,
+                        imageRotationDegrees = 0f,
+                        showTargetGrid = false,
+                        mode = AnalysisMode.CALIBRATE_SCALE
+                    )
+                }
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
-                val current = imageRotationDegreesFlow.value
-                imageRotationDegreesFlow.value = (current + 90f) % 360f
-
                 val w = action.canvasWidth
                 val h = action.canvasHeight
-                if (w > 0f && h > 0f) {
-                    calibrationFlow.update { cal -> ImageTransformUtil.rotateCalibration(cal, w, h) }
-                    groupsFlow.update { groups -> ImageTransformUtil.rotateGroups(groups, w, h) }
+                _dataState.update { current ->
+                    val newRotation = (current.imageRotationDegrees + 90f) % 360f
+                    if (w > 0f && h > 0f) {
+                        val rotatedCal = ImageTransformUtil.rotateCalibration(current.calibration, w, h)
+                        val rotatedGroups = ImageTransformUtil.rotateGroups(current.groups, w, h)
+                        current.copy(
+                            imageRotationDegrees = newRotation,
+                            calibration = rotatedCal,
+                            groups = recalculateShotGroups(rotatedGroups, rotatedCal)
+                        )
+                    } else {
+                        current.copy(imageRotationDegrees = newRotation)
+                    }
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
                 if (!scannerManager.isScannerMode.value) {
-                    calibrationFlow.update { it.copy(referenceP1 = action.offset) }
+                    _dataState.update { current ->
+                        val newCal = current.calibration.copy(referenceP1 = action.offset)
+                        current.copy(
+                            calibration = newCal,
+                            groups = recalculateShotGroups(current.groups, newCal)
+                        )
+                    }
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
                 if (!scannerManager.isScannerMode.value) {
-                    calibrationFlow.update { it.copy(referenceP2 = action.offset) }
+                    _dataState.update { current ->
+                        val newCal = current.calibration.copy(referenceP2 = action.offset)
+                        current.copy(
+                            calibration = newCal,
+                            groups = recalculateShotGroups(current.groups, newCal)
+                        )
+                    }
                 }
             }
             is TargetAnalysisUiAction.UpdateReferenceLength -> {
                 val newLength = action.length.coerceAtLeast(0.01f)
-                calibrationFlow.update { it.copy(referenceLength = newLength) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(referenceLength = newLength)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.SelectGunType -> {
-                calibrationFlow.update { cal ->
-                    cal.copy(
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(
                         gunType = action.gunType,
                         caliber = action.gunType.defaultCaliber,
                         turretIncrement = action.gunType.defaultTurret,
                         riserHeightInches = 0.0f
                     )
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
                 }
             }
             is TargetAnalysisUiAction.UpdateRiserHeight -> {
                 val validHeight = action.heightInches.coerceAtLeast(0.0f)
-                calibrationFlow.update { it.copy(riserHeightInches = validHeight) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(riserHeightInches = validHeight)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.SelectUnit -> {
-                calibrationFlow.update { it.copy(unit = action.unit) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(unit = action.unit)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.SelectTurretIncrement -> {
-                calibrationFlow.update { it.copy(turretIncrement = action.increment) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(turretIncrement = action.increment)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.UpdateDistance -> {
                 val newDist = action.yards.coerceAtLeast(1.0f)
-                calibrationFlow.update { it.copy(distanceValue = newDist) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(distanceValue = newDist)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.UpdateZeroDistance -> {
                 val newZeroDist = action.yards.coerceAtLeast(1.0f)
-                calibrationFlow.update { it.copy(zeroDistanceValue = newZeroDist) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(zeroDistanceValue = newZeroDist)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.UpdateSightHeight -> {
                 val newHeight = action.heightInches.coerceAtLeast(0.1f)
-                calibrationFlow.update { cal -> cal.copy(riserHeightInches = (newHeight - cal.gunType.baseSightHeightInches).coerceAtLeast(0.0f)) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(
+                        riserHeightInches = (newHeight - current.calibration.gunType.baseSightHeightInches).coerceAtLeast(0.0f)
+                    )
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.SelectDistanceUnit -> {
-                calibrationFlow.update { cal -> cal.copy(distanceUnit = action.unit) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(distanceUnit = action.unit)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.SelectCaliber -> {
-                calibrationFlow.update { it.copy(caliber = action.caliber) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(caliber = action.caliber)
+                    current.copy(
+                        calibration = newCal,
+                        groups = recalculateShotGroups(current.groups, newCal)
+                    )
+                }
             }
             is TargetAnalysisUiAction.SetAimPoint -> {
                 if (!scannerManager.isScannerMode.value) {
-                    val activeIdx = activeGroupIndexFlow.value
-                    groupsFlow.update { currentGroups ->
-                        currentGroups.mapIndexed { idx, group ->
-                            if (idx == activeIdx) group.copy(aimPoint = action.offset) else group
+                    _dataState.update { current ->
+                        val updatedGroups = current.groups.mapIndexed { idx, group ->
+                            if (idx == current.activeGroupIndex) group.copy(aimPoint = action.offset) else group
                         }
+                        current.copy(groups = recalculateShotGroups(updatedGroups, current.calibration))
                     }
                 }
             }
             is TargetAnalysisUiAction.AddImpact -> {
                 if (!scannerManager.isScannerMode.value) {
-                    val activeIdx = activeGroupIndexFlow.value
-                    groupsFlow.update { currentGroups ->
-                        currentGroups.mapIndexed { idx, group ->
-                            if (idx == activeIdx) {
+                    _dataState.update { current ->
+                        val updatedGroups = current.groups.mapIndexed { idx, group ->
+                            if (idx == current.activeGroupIndex) {
                                 val newImpact = BulletImpact(
                                     id = UUID.randomUUID().toString(),
                                     offset = action.offset
@@ -298,94 +306,109 @@ class TargetAnalysisViewModel @Inject constructor(
                                 group.copy(impacts = group.impacts + newImpact)
                             } else group
                         }
+                        current.copy(groups = recalculateShotGroups(updatedGroups, current.calibration))
                     }
                 }
             }
             is TargetAnalysisUiAction.UpdateImpactOffset -> {
-                val activeIdx = activeGroupIndexFlow.value
-                groupsFlow.update { currentGroups ->
-                    currentGroups.mapIndexed { idx, group ->
-                        if (idx == activeIdx && action.index in group.impacts.indices) {
+                _dataState.update { current ->
+                    val updatedGroups = current.groups.mapIndexed { idx, group ->
+                        if (idx == current.activeGroupIndex && action.index in group.impacts.indices) {
                             val updatedImpacts = group.impacts.toMutableList().apply {
                                 this[action.index] = this[action.index].copy(offset = action.offset)
                             }
                             group.copy(impacts = updatedImpacts)
                         } else group
                     }
+                    current.copy(groups = recalculateShotGroups(updatedGroups, current.calibration))
                 }
             }
             is TargetAnalysisUiAction.UndoImpact -> {
-                val activeIdx = activeGroupIndexFlow.value
-                val currentMode = modeFlow.value
-                if (currentMode == AnalysisMode.SET_AIM_POINT) {
-                    groupsFlow.update { currentGroups ->
-                        currentGroups.mapIndexed { idx, group ->
-                            if (idx == activeIdx) group.copy(aimPoint = null) else group
+                _dataState.update { current ->
+                    if (current.mode == AnalysisMode.SET_AIM_POINT) {
+                        val updatedGroups = current.groups.mapIndexed { idx, group ->
+                            if (idx == current.activeGroupIndex) group.copy(aimPoint = null) else group
                         }
-                    }
-                    calibrationFlow.update { it.copy(aimPoint = null) }
-                } else if (currentMode == AnalysisMode.MARK_IMPACTS) {
-                    groupsFlow.update { currentGroups ->
-                        currentGroups.mapIndexed { idx, group ->
-                            if (idx == activeIdx && group.impacts.isNotEmpty()) {
+                        val updatedCal = current.calibration.copy(aimPoint = null)
+                        current.copy(
+                            calibration = updatedCal,
+                            groups = recalculateShotGroups(updatedGroups, updatedCal)
+                        )
+                    } else if (current.mode == AnalysisMode.MARK_IMPACTS) {
+                        val updatedGroups = current.groups.mapIndexed { idx, group ->
+                            if (idx == current.activeGroupIndex && group.impacts.isNotEmpty()) {
                                 group.copy(impacts = group.impacts.dropLast(1))
                             } else group
                         }
-                    }
+                        current.copy(groups = recalculateShotGroups(updatedGroups, current.calibration))
+                    } else current
                 }
             }
             is TargetAnalysisUiAction.ClearAllImpacts -> {
-                val activeIdx = activeGroupIndexFlow.value
-                groupsFlow.update { currentGroups ->
-                    currentGroups.mapIndexed { idx, group ->
-                        if (idx == activeIdx) group.copy(impacts = emptyList()) else group
+                _dataState.update { current ->
+                    val updatedGroups = current.groups.mapIndexed { idx, group ->
+                        if (idx == current.activeGroupIndex) group.copy(impacts = emptyList()) else group
                     }
+                    current.copy(groups = recalculateShotGroups(updatedGroups, current.calibration))
                 }
             }
             is TargetAnalysisUiAction.ResetCalibration -> {
-                resetCalibrationState()
+                _dataState.update { current ->
+                    createResetState(current.calibration).copy(
+                        targetImageUri = current.targetImageUri,
+                        imageRotationDegrees = current.imageRotationDegrees
+                    )
+                }
             }
             is TargetAnalysisUiAction.SetMode -> {
-                modeFlow.value = action.mode
+                _dataState.update { it.copy(mode = action.mode) }
             }
             is TargetAnalysisUiAction.ToggleStatsCard -> {
-                showStatsCardFlow.value = !showStatsCardFlow.value
+                _dataState.update { it.copy(showStatsCard = !it.showStatsCard) }
             }
             is TargetAnalysisUiAction.ToggleTargetGrid -> {
-                showTargetGridFlow.value = !showTargetGridFlow.value
+                _dataState.update { it.copy(showTargetGrid = !it.showTargetGrid) }
             }
             is TargetAnalysisUiAction.ToggleGroupRow -> {
-                showGroupRowFlow.value = !showGroupRowFlow.value
+                _dataState.update { it.copy(showGroupRow = !it.showGroupRow) }
             }
             is TargetAnalysisUiAction.AddGroup -> {
-                val currentGroups = groupsFlow.value
-                if (currentGroups.size < 5) {
-                    val newIndex = currentGroups.size
-                    val newGroup = ShotGroup(
-                        id = UUID.randomUUID().toString(),
-                        name = generateGroupLabel(newIndex),
-                        colorHex = GROUP_COLORS[newIndex % GROUP_COLORS.size],
-                        aimPoint = null,
-                        impacts = emptyList()
-                    )
-                    groupsFlow.update { it + newGroup }
-                    activeGroupIndexFlow.value = newIndex
+                _dataState.update { current ->
+                    if (current.groups.size < 5) {
+                        val newIndex = current.groups.size
+                        val newGroup = ShotGroup(
+                            id = UUID.randomUUID().toString(),
+                            name = generateGroupLabel(newIndex),
+                            colorHex = GROUP_COLORS[newIndex % GROUP_COLORS.size],
+                            aimPoint = null,
+                            impacts = emptyList()
+                        )
+                        current.copy(
+                            groups = current.groups + newGroup,
+                            activeGroupIndex = newIndex
+                        )
+                    } else current
                 }
             }
             is TargetAnalysisUiAction.SelectGroup -> {
-                val maxIdx = groupsFlow.value.size - 1
-                if (action.index in 0..maxIdx) {
-                    activeGroupIndexFlow.value = action.index
+                _dataState.update { current ->
+                    val maxIdx = current.groups.size - 1
+                    if (action.index in 0..maxIdx) {
+                        current.copy(activeGroupIndex = action.index)
+                    } else current
                 }
             }
             is TargetAnalysisUiAction.UpdateMetadata -> {
-                calibrationFlow.update { cal -> cal.copy(metadata = action.metadata) }
+                _dataState.update { current ->
+                    val newCal = current.calibration.copy(metadata = action.metadata)
+                    current.copy(calibration = newCal)
+                }
             }
             is TargetAnalysisUiAction.ToggleMetadataDialog -> {
-                showMetadataDialogFlow.value = action.show
+                _dataState.update { it.copy(showMetadataDialog = action.show) }
             }
             is TargetAnalysisUiAction.SetZoomScale -> {
-                zoomScaleFlow.value = action.scale.coerceIn(0.5f, 5.0f)
+                _dataState.update { it.copy(zoomScale = action.scale.coerceIn(0.5f, 5.0f)) }
             }
             is TargetAnalysisUiAction.StartScannerEdit -> {
                 scannerManager.startScannerEdit(
@@ -393,10 +416,14 @@ class TargetAnalysisViewModel @Inject constructor(
                     action.canvasHeight,
                     action.bitmapWidth,
                     action.bitmapHeight,
-                    targetImageUriFlow.value
+                    _dataState.value.targetImageUri
                 )
-                zoomScaleFlow.value = 1.0f
-                resetCalibrationState()
+                _dataState.update { current ->
+                    createResetState(current.calibration).copy(
+                        targetImageUri = current.targetImageUri,
+                        zoomScale = 1.0f
+                    )
+                }
             }
             is TargetAnalysisUiAction.UpdateScannerCorner -> {
                 scannerManager.updateCorner(action.cornerIndex, action.offset)
@@ -409,18 +436,32 @@ class TargetAnalysisViewModel @Inject constructor(
                     val result = scannerManager.applyScannerCrop(
                         action.canvasWidth,
                         action.canvasHeight,
-                        targetImageUriFlow.value
+                        _dataState.value.targetImageUri
                     )
                     result.onSuccess { newUri ->
-                        targetImageUriFlow.value = newUri
-                        imageRotationDegreesFlow.value = 0f
-                        resetCalibrationState()
+                        _dataState.update { current ->
+                            createResetState(current.calibration).copy(
+                                targetImageUri = newUri,
+                                imageRotationDegrees = 0f
+                            )
+                        }
                     }
                 }
             }
             is TargetAnalysisUiAction.DiscardScanner -> {
                 scannerManager.discardScannerState()
             }
+        }
+    }
+
+    private fun recalculateShotGroups(groups: List<ShotGroup>, calibration: TargetCalibration): List<ShotGroup> {
+        return groups.map { group ->
+            val res = calculateShotGroupUseCase(
+                impacts = group.impacts,
+                calibration = calibration,
+                aimPoint = group.aimPoint
+            )
+            group.copy(result = res)
         }
     }
 
@@ -435,27 +476,25 @@ class TargetAnalysisViewModel @Inject constructor(
         return sb.reverse().toString()
     }
 
-    private fun resetCalibrationState() {
-        activeGroupIndexFlow.value = 0
-        modeFlow.value = AnalysisMode.CALIBRATE_SCALE
-        showTargetGridFlow.value = false
-        calibrationFlow.update { current ->
-            current.copy(
-                referenceP1 = null,
-                referenceP2 = null,
-                aimPoint = null
-            )
-        }
-        groupsFlow.update {
-            listOf(
-                ShotGroup(
-                    id = UUID.randomUUID().toString(),
-                    name = "A",
-                    colorHex = GROUP_COLORS[0],
-                    aimPoint = null,
-                    impacts = emptyList()
-                )
-            )
-        }
+    private fun createResetState(existingCalibration: TargetCalibration): TargetAnalysisDataState {
+        val resetCal = existingCalibration.copy(
+            referenceP1 = null,
+            referenceP2 = null,
+            aimPoint = null
+        )
+        val initialGroup = ShotGroup(
+            id = UUID.randomUUID().toString(),
+            name = "A",
+            colorHex = GROUP_COLORS[0],
+            aimPoint = null,
+            impacts = emptyList()
+        )
+        return TargetAnalysisDataState(
+            activeGroupIndex = 0,
+            mode = AnalysisMode.CALIBRATE_SCALE,
+            showTargetGrid = false,
+            calibration = resetCal,
+            groups = listOf(initialGroup)
+        )
     }
 }

@@ -25,38 +25,44 @@ class TargetScannerManagerTest {
     }
 
     @Test
-    fun startScannerEdit_initializesQuadAndEnablesScannerMode() {
+    fun initial_scanner_state_is_inactive() {
+        assertFalse(scannerManager.isScannerMode.value)
+        assertNull(scannerManager.scannerQuad.value)
+        assertFalse(scannerManager.isMagicColorEnabled.value)
+        assertNull(scannerManager.originalTargetImageUri.value)
+        assertFalse(scannerManager.isScannerProcessing.value)
+    }
+
+    @Test
+    fun startScannerEdit_activates_scanner_mode_and_sets_default_quad() {
+        val imageUri = "file:///test/target.jpg"
         scannerManager.startScannerEdit(
             canvasWidth = 1000f,
-            canvasHeight = 1000f,
-            bitmapWidth = 800,
+            canvasHeight = 800f,
+            bitmapWidth = 1000,
             bitmapHeight = 800,
-            currentImageUri = "file:///test/image.jpg"
+            currentImageUri = imageUri
         )
 
         assertTrue(scannerManager.isScannerMode.value)
         assertNotNull(scannerManager.scannerQuad.value)
-        assertEquals("file:///test/image.jpg", scannerManager.originalTargetImageUri.value)
+        assertEquals(imageUri, scannerManager.originalTargetImageUri.value)
     }
 
     @Test
-    fun updateCorner_updatesSpecifiedCornerInQuad() {
-        scannerManager.startScannerEdit(
-            canvasWidth = 1000f,
-            canvasHeight = 1000f,
-            bitmapWidth = 800,
-            bitmapHeight = 800,
-            currentImageUri = "file:///test/image.jpg"
-        )
+    fun updateCorner_updates_specified_quad_corner() {
+        scannerManager.startScannerEdit(1000f, 800f, 1000, 800, "file:///test.jpg")
+        val newTopLeft = Offset(50f, 50f)
 
-        val newTopLeft = Offset(150f, 150f)
         scannerManager.updateCorner(0, newTopLeft)
 
-        assertEquals(newTopLeft, scannerManager.scannerQuad.value?.topLeft)
+        val updatedQuad = scannerManager.scannerQuad.value
+        assertNotNull(updatedQuad)
+        assertEquals(newTopLeft, updatedQuad?.topLeft)
     }
 
     @Test
-    fun toggleMagicColor_togglesState() {
+    fun toggleMagicColor_toggles_boolean_flag() {
         assertFalse(scannerManager.isMagicColorEnabled.value)
         scannerManager.toggleMagicColor()
         assertTrue(scannerManager.isMagicColorEnabled.value)
@@ -65,20 +71,15 @@ class TargetScannerManagerTest {
     }
 
     @Test
-    fun discardScannerState_resetsState() {
-        scannerManager.startScannerEdit(
-            canvasWidth = 1000f,
-            canvasHeight = 1000f,
-            bitmapWidth = 800,
-            bitmapHeight = 800,
-            currentImageUri = "file:///test/image.jpg"
-        )
+    fun discardScannerState_resets_scanner_state_to_defaults() {
+        scannerManager.startScannerEdit(1000f, 800f, 1000, 800, "file:///test.jpg")
+        scannerManager.toggleMagicColor()
 
         scannerManager.discardScannerState()
 
         assertFalse(scannerManager.isScannerMode.value)
         assertNull(scannerManager.scannerQuad.value)
-        assertNull(scannerManager.originalTargetImageUri.value)
         assertFalse(scannerManager.isScannerProcessing.value)
+        assertNull(scannerManager.originalTargetImageUri.value)
     }
 }
