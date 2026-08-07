@@ -1,49 +1,67 @@
 package com.eli.testai.ui.navigation
 
-import androidx.compose.animation.AnimatedContent
+import android.content.Intent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.target.TargetAnalysisRoute
 
-enum class Screen {
-    TARGET_ANALYSIS,
-    BALLISTIC_TABLE
+/**
+ * App Navigation Route Destinations and Deep-Link Intent Resolver.
+ */
+object AppDestinations {
+    const val TARGET_ANALYSIS = "target_analysis"
+    const val BALLISTIC_TABLE = "ballistic_table"
+
+    /**
+     * Resolves external Intent / Deep-Link URI to target destination route.
+     */
+    fun fromIntent(intent: Intent?): String {
+        val data = intent?.dataString ?: return TARGET_ANALYSIS
+        return if (data.contains("ballistics")) BALLISTIC_TABLE else TARGET_ANALYSIS
+    }
 }
 
 /**
- * Top-Level App Screen Orchestrator managing navigation between Target Analysis and Ballistic Trajectory Table.
+ * Top-Level App Screen Orchestrator leveraging Jetpack Compose Navigation (NavHost)
+ * with full backstack state management, system back gesture support, and Material 3 horizontal slide motion.
  */
 @Composable
-fun AppScreenNavigation() {
-    var currentScreen by remember { mutableStateOf(Screen.TARGET_ANALYSIS) }
+fun AppScreenNavigation(
+    initialIntent: Intent? = null
+) {
+    val navController = rememberNavController()
+    val startDestination = AppDestinations.fromIntent(initialIntent)
 
-    AnimatedContent(
-        targetState = currentScreen,
-        transitionSpec = { fadeIn() togetherWith fadeOut() },
-        label = "AppScreenTransition"
-    ) { screen ->
-        when (screen) {
-            Screen.TARGET_ANALYSIS -> {
-                TargetAnalysisRoute(
-                    onNavigateToBallisticTable = {
-                        currentScreen = Screen.BALLISTIC_TABLE
+    NavHost(
+        navController = navController,
+        startDestination = startDestination,
+        enterTransition = { slideInHorizontally { width -> width } + fadeIn() },
+        exitTransition = { slideOutHorizontally { width -> -width / 3 } + fadeOut() },
+        popEnterTransition = { slideInHorizontally { width -> -width / 3 } + fadeIn() },
+        popExitTransition = { slideOutHorizontally { width -> width } + fadeOut() }
+    ) {
+        composable(AppDestinations.TARGET_ANALYSIS) {
+            TargetAnalysisRoute(
+                onNavigateToBallisticTable = {
+                    navController.navigate(AppDestinations.BALLISTIC_TABLE) {
+                        launchSingleTop = true
                     }
-                )
-            }
-            Screen.BALLISTIC_TABLE -> {
-                BallisticTableRoute(
-                    onNavigateBack = {
-                        currentScreen = Screen.TARGET_ANALYSIS
-                    }
-                )
-            }
+                }
+            )
+        }
+        composable(AppDestinations.BALLISTIC_TABLE) {
+            BallisticTableRoute(
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }

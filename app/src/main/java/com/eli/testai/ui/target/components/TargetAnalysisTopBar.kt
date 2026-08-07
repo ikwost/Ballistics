@@ -125,6 +125,16 @@ fun TargetAnalysisTopBar(
                 )
             }
 
+            if (onNavigateToBallisticTable != null) {
+                IconButton(onClick = onNavigateToBallisticTable) {
+                    Icon(
+                        imageVector = Icons.Default.TableChart,
+                        contentDescription = stringResource(R.string.ballistic_table_title),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+
             Box {
                 IconButton(onClick = { overflowMenuExpanded = true }) {
                     Icon(

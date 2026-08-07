@@ -1,5 +1,6 @@
 package com.eli.testai.ui.target
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -124,6 +125,11 @@ private fun TargetAnalysisSuccessContent(
         scope.launch {
             snackbarHostState.showSnackbar("Target session analysis saved to database")
         }
+    }
+
+    // Intercept system Back gesture when document scanner editor is active to discard crop mode without exiting app
+    BackHandler(enabled = successState.isScannerMode) {
+        onAction(TargetAnalysisUiAction.DiscardScanner)
     }
 
     Scaffold(

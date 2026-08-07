@@ -69,4 +69,5 @@
     <string name="peak_apex">Peak Apex Height</string>
     <string name="enter_custom_distance">Enter custom distance</string>
     <string name="invalid_distance_error">Please enter a valid distance (1 - 2000)</string>
+    <string name="back">Back</string>
 </resources>
