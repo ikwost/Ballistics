@@ -92,9 +92,10 @@ class TargetAnalysisViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         val calculateUseCase = CalculateShotGroupUseCase(testDispatcher)
+        val rotateUseCase = com.eli.testai.domain.usecase.RotateTargetImageUseCase()
         fakeRepository = FakeTargetRepository()
         val scannerManager = com.eli.testai.domain.scanner.TargetScannerManager(ApplicationProvider.getApplicationContext())
-        viewModel = TargetAnalysisViewModel(calculateUseCase, fakeRepository, scannerManager)
+        viewModel = TargetAnalysisViewModel(calculateUseCase, rotateUseCase, fakeRepository, scannerManager)
 
         collectionJob = kotlinx.coroutines.GlobalScope.launch(UnconfinedTestDispatcher(testDispatcher.scheduler)) {
             viewModel.uiState.collect {}

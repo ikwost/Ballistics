@@ -12,8 +12,9 @@ import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.model.getOrNull
 import com.eli.testai.domain.scanner.TargetScannerManager
+import com.eli.testai.domain.scanner.TargetScannerState
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
-import com.eli.testai.domain.util.ImageTransformUtil
+import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -60,6 +61,7 @@ internal data class TargetAnalysisDataState(
 @HiltViewModel
 class TargetAnalysisViewModel @Inject constructor(
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
+    private val rotateTargetImageUseCase: RotateTargetImageUseCase,
     private val repository: TargetRepository,
     private val scannerManager: TargetScannerManager
 ) : ViewModel() {
@@ -69,7 +71,7 @@ class TargetAnalysisViewModel @Inject constructor(
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
         _dataState,
         scannerManager.scannerState
-    ) { state, scannerState ->
+    ) { state: TargetAnalysisDataState, scannerState: TargetScannerState ->
         val validGroupIndex = state.activeGroupIndex.coerceIn(
             0,
             (state.groups.size - 1).coerceAtLeast(0)
@@ -150,21 +152,19 @@ class TargetAnalysisViewModel @Inject constructor(
                 }
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
-                val w = action.canvasWidth
-                val h = action.canvasHeight
                 _dataState.update { current ->
-                    val newRotation = (current.imageRotationDegrees + 90f) % 360f
-                    if (w > 0f && h > 0f) {
-                        val rotatedCal = ImageTransformUtil.rotateCalibration(current.calibration, w, h)
-                        val rotatedGroups = ImageTransformUtil.rotateGroups(current.groups, w, h)
-                        current.copy(
-                            imageRotationDegrees = newRotation,
-                            calibration = rotatedCal,
-                            groups = rotatedGroups
-                        )
-                    } else {
-                        current.copy(imageRotationDegrees = newRotation)
-                    }
+                    val rotatedResult = rotateTargetImageUseCase(
+                        currentRotationDegrees = current.imageRotationDegrees,
+                        calibration = current.calibration,
+                        groups = current.groups,
+                        canvasWidth = action.canvasWidth,
+                        canvasHeight = action.canvasHeight
+                    )
+                    current.copy(
+                        imageRotationDegrees = rotatedResult.newRotationDegrees,
+                        calibration = rotatedResult.calibration,
+                        groups = rotatedResult.groups
+                    )
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {

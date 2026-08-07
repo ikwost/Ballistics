@@ -1,7 +1,6 @@
 package com.eli.testai.ui.ballistics
 
-import android.content.Context
-import androidx.test.core.app.ApplicationProvider
+import app.cash.turbine.test
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
@@ -16,26 +15,19 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallisticTableViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var useCase: CalculateBallisticTrajectoryUseCase
-    private lateinit var context: Context
     private lateinit var viewModel: BallisticTableViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         useCase = CalculateBallisticTrajectoryUseCase(testDispatcher)
-        context = ApplicationProvider.getApplicationContext()
-        viewModel = BallisticTableViewModel(useCase, context)
+        viewModel = BallisticTableViewModel(useCase)
     }
 
     @After
@@ -88,5 +80,35 @@ class BallisticTableViewModelTest {
 
         val state = viewModel.uiState.value as BallisticTableUiState.Success
         assertTrue("Custom 175m distance should be added", state.params.customDistances.contains(175f))
+    }
+
+    @Test
+    fun `AddCustomDistance with invalid input emits ShowSnackbar event`() = runTest {
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(BallisticTableUiAction.UpdateCustomDistanceInput("-50"))
+            viewModel.onAction(BallisticTableUiAction.AddCustomDistance)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val event = awaitItem()
+            assertTrue("Event should be ShowSnackbar", event is BallisticTableUiEvent.ShowSnackbar)
+            assertEquals("Please enter a valid distance (1 - 2000)", (event as BallisticTableUiEvent.ShowSnackbar).message)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `ShareTable emits ShareTableAsImage event`() = runTest {
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.uiEvent.test {
+            viewModel.onAction(BallisticTableUiAction.ShareTable)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val event = awaitItem()
+            assertTrue("Event should be ShareTableAsImage", event is BallisticTableUiEvent.ShareTableAsImage)
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 }

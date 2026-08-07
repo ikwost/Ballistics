@@ -51,4 +51,22 @@
     <string name="label_group_name_format">Group %1$s</string>
     <string name="btn_save">Save</string>
     <string name="btn_cancel">Cancel</string>
+
+    <!-- Ballistic Table UI Strings -->
+    <string name="ballistic_table_title">Ballistic Trajectory Table</string>
+    <string name="ammo_preset">Ammunition Preset</string>
+    <string name="muzzle_velocity">Muzzle Velocity</string>
+    <string name="ballistic_coefficient">Ballistic Coefficient (G1)</string>
+    <string name="zero_distance">Zero Distance</string>
+    <string name="sight_height">Sight Height</string>
+    <string name="riser_height">Scope Riser Height</string>
+    <string name="unit_system">Unit System</string>
+    <string name="custom_distances">Custom Distances</string>
+    <string name="add_distance">Add Distance</string>
+    <string name="share_table">Share Table</string>
+    <string name="near_zero">Near Zero</string>
+    <string name="far_zero">Far Zero Range</string>
+    <string name="peak_apex">Peak Apex Height</string>
+    <string name="enter_custom_distance">Enter custom distance</string>
+    <string name="invalid_distance_error">Please enter a valid distance (1 - 2000)</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.eli.testai.ui.ballistics
 
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.AngularCorrectionUnit
 import com.eli.testai.domain.model.BallisticColumn
@@ -10,11 +12,15 @@ import com.eli.testai.domain.model.TrajectoryUnitSystem
 /**
  * Sealed UI State for Ballistic Trajectory Table Screen
  */
+@Stable
 sealed interface BallisticTableUiState {
+    @Immutable
     data object Loading : BallisticTableUiState
 
+    @Immutable
     data class Error(val message: String) : BallisticTableUiState
 
+    @Immutable
     data class Success(
         val params: BallisticTrajectoryParams,
         val result: BallisticTrajectoryResult,

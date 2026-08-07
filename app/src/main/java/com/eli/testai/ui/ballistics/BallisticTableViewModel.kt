@@ -1,28 +1,31 @@
 package com.eli.testai.ui.ballistics
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.domain.model.BallisticTrajectoryParams
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class BallisticTableViewModel @Inject constructor(
-    private val calculateBallisticTrajectoryUseCase: CalculateBallisticTrajectoryUseCase,
-    @ApplicationContext private val context: Context
+    private val calculateBallisticTrajectoryUseCase: CalculateBallisticTrajectoryUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<BallisticTableUiState>(BallisticTableUiState.Loading)
     val uiState: StateFlow<BallisticTableUiState> = _uiState.asStateFlow()
+
+    private val _uiEvent = Channel<BallisticTableUiEvent>(Channel.BUFFERED)
+    val uiEvent: Flow<BallisticTableUiEvent> = _uiEvent.receiveAsFlow()
 
     private var currentParams = BallisticTrajectoryParams()
 
@@ -100,10 +103,8 @@ class BallisticTableViewModel @Inject constructor(
                     val newParams = currentParams.copy(customDistances = updatedCustom)
                     recalculateTrajectory(newParams, customInputText = "")
                 } else {
-                    _uiState.update { currentState ->
-                        if (currentState is BallisticTableUiState.Success) {
-                            currentState.copy(userMessage = "Please enter a valid distance (1 - 2000)")
-                        } else currentState
+                    viewModelScope.launch {
+                        _uiEvent.send(BallisticTableUiEvent.ShowSnackbar("Please enter a valid distance (1 - 2000)"))
                     }
                 }
             }
@@ -155,6 +156,9 @@ class BallisticTableViewModel @Inject constructor(
 
     private fun shareTable() {
         val state = _uiState.value as? BallisticTableUiState.Success ?: return
-        BallisticTableExporter.shareTableAsImage(context, state)
+        viewModelScope.launch {
+            _uiEvent.send(BallisticTableUiEvent.ShareTableAsImage(state))
+        }
     }
 }
+
