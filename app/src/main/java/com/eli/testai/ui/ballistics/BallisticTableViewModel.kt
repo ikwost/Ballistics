@@ -1,7 +1,5 @@
 package com.eli.testai.ui.ballistics
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -114,8 +112,8 @@ class BallisticTableViewModel @Inject constructor(
                 val newParams = currentParams.copy(customDistances = updatedCustom)
                 recalculateTrajectory(newParams)
             }
-            is BallisticTableUiAction.CopyTableToClipboard -> {
-                copyTableToClipboard()
+            is BallisticTableUiAction.ShareTable -> {
+                shareTable()
             }
             is BallisticTableUiAction.ClearUserMessage -> {
                 _uiState.update { currentState ->
@@ -155,56 +153,8 @@ class BallisticTableViewModel @Inject constructor(
         }
     }
 
-    private fun copyTableToClipboard() {
+    private fun shareTable() {
         val state = _uiState.value as? BallisticTableUiState.Success ?: return
-        val res = state.result
-        val unit = state.unitSystem
-        val activeCols = com.eli.testai.domain.model.BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
-
-        val sb = StringBuilder()
-        sb.appendLine("=== Ballistic Trajectory Table ===")
-        sb.appendLine("Caliber / Preset: ${state.params.ammoPreset.displayName}")
-        sb.appendLine("Zero Distance: ${state.params.zeroDistance} ${unit.distanceUnitSymbol}")
-        sb.appendLine("Muzzle Velocity: ${"%.0f".format(state.params.muzzleVelocityMps)} m/s")
-        sb.appendLine("Ballistic Coeff (G1): ${"%.3f".format(state.params.ballisticCoefficientG1)}")
-        sb.appendLine("Sight Height: ${"%.2f".format(state.params.sightHeightInches)} in")
-        sb.appendLine("----------------------------------")
-        
-        // Header
-        val headerRow = activeCols.joinToString(" | ") { col ->
-            if (col == com.eli.testai.domain.model.BallisticColumn.SCOPE_CORRECTION) {
-                "Scope (${state.selectedCorrectionUnit.symbol})"
-            } else {
-                col.title
-            }
-        }
-        sb.appendLine(headerRow)
-        sb.appendLine("-".repeat(headerRow.length.coerceAtLeast(34)))
-
-        // Data rows
-        for (pt in res.points) {
-            val rowValues = activeCols.map { col ->
-                when (col) {
-                    com.eli.testai.domain.model.BallisticColumn.DISTANCE -> "${pt.distance.toInt()} ${unit.distanceUnitSymbol}"
-                    com.eli.testai.domain.model.BallisticColumn.ELEVATION -> pt.displayDeviation(unit)
-                    com.eli.testai.domain.model.BallisticColumn.SCOPE_CORRECTION -> pt.displayCorrection(state.selectedCorrectionUnit)
-                    com.eli.testai.domain.model.BallisticColumn.VELOCITY -> pt.displayVelocity(state.isMetric)
-                    com.eli.testai.domain.model.BallisticColumn.ENERGY -> pt.displayEnergy(state.isMetric)
-                    com.eli.testai.domain.model.BallisticColumn.FLIGHT_TIME -> "${pt.flightTimeMs.toInt()} ms"
-                }
-            }
-            sb.appendLine(rowValues.joinToString(" | "))
-        }
-
-        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-        if (clipboard != null) {
-            val clip = ClipData.newPlainText("Ballistic Trajectory Table", sb.toString())
-            clipboard.setPrimaryClip(clip)
-            _uiState.update { currentState ->
-                if (currentState is BallisticTableUiState.Success) {
-                    currentState.copy(userMessage = "Trajectory table copied to clipboard!")
-                } else currentState
-            }
-        }
+        BallisticTableExporter.shareTableAsImage(context, state)
     }
 }

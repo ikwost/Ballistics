@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +27,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -57,9 +58,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -126,10 +129,10 @@ fun BallisticTableScreen(
                 },
                 actions = {
                     if (uiState is BallisticTableUiState.Success) {
-                        IconButton(onClick = { onAction(BallisticTableUiAction.CopyTableToClipboard) }) {
+                        IconButton(onClick = { onAction(BallisticTableUiAction.ShareTable) }) {
                             Icon(
-                                imageVector = Icons.Default.ContentCopy,
-                                contentDescription = "Copy Table to Clipboard"
+                                imageVector = Icons.Default.Share,
+                                contentDescription = "Share Table"
                             )
                         }
                     }
@@ -427,30 +430,45 @@ private fun BallisticTableSuccessContent(
 
         val res = state.result
 
-        // 2. Custom Distance Entry & Column Customization Row
+        val keyboardController = LocalSoftwareKeyboardController.current
         var showAddColumnMenu by remember { mutableStateOf(false) }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             OutlinedTextField(
                 value = state.customDistanceInputText,
                 onValueChange = { onAction(BallisticTableUiAction.UpdateCustomDistanceInput(it)) },
-                label = { Text("Add Distance (${state.unitSystem.distanceUnitSymbol})") },
+                label = {
+                    Text(
+                        text = "Distance (${state.unitSystem.distanceUnitSymbol})",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
                 modifier = Modifier.weight(1f),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { onAction(BallisticTableUiAction.AddCustomDistance) }),
+                keyboardActions = KeyboardActions(
+                    onDone = {
+                        onAction(BallisticTableUiAction.AddCustomDistance)
+                        keyboardController?.hide()
+                    }
+                ),
                 singleLine = true
             )
 
             Button(
-                onClick = { onAction(BallisticTableUiAction.AddCustomDistance) },
+                onClick = {
+                    onAction(BallisticTableUiAction.AddCustomDistance)
+                    keyboardController?.hide()
+                },
                 modifier = Modifier.height(56.dp),
+                contentPadding = PaddingValues(horizontal = 10.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(Icons.Default.Add, contentDescription = null)
-                Spacer(Modifier.width(4.dp))
+                Spacer(Modifier.width(2.dp))
                 Text("Add")
             }
 
@@ -458,10 +476,11 @@ private fun BallisticTableSuccessContent(
                 OutlinedButton(
                     onClick = { showAddColumnMenu = true },
                     modifier = Modifier.height(56.dp),
+                    contentPadding = PaddingValues(horizontal = 10.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null)
-                    Spacer(Modifier.width(4.dp))
+                    Spacer(Modifier.width(2.dp))
                     Text("Column")
                 }
 

@@ -47,6 +47,6 @@ sealed interface BallisticTableUiAction {
     data class UpdateCustomDistanceInput(val text: String) : BallisticTableUiAction
     data object AddCustomDistance : BallisticTableUiAction
     data class RemoveCustomDistance(val distance: Float) : BallisticTableUiAction
-    data object CopyTableToClipboard : BallisticTableUiAction
+    data object ShareTable : BallisticTableUiAction
     data object ClearUserMessage : BallisticTableUiAction
 }
