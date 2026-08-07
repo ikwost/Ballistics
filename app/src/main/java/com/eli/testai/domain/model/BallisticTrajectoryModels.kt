@@ -165,13 +165,29 @@ data class TrajectoryPoint(
 }
 
 /**
+ * High-resolution point for continuous visual trajectory curve rendering
+ */
+data class DenseTrajectoryPoint(
+    val distance: Float,             // in selected unit system (m or yd)
+    val deviationCm: Float,          // pure height deviation relative to line of sight (cm)
+    val deviationInches: Float,      // pure height deviation relative to line of sight (inches)
+    val remainingVelocityMps: Float, // m/s
+    val remainingVelocityFps: Float, // fps
+    val flightTimeMs: Float,         // ms
+    val elevationMOA: Float,         // MOA
+    val elevationMIL: Float          // MIL
+)
+
+/**
  * Consolidated Ballistic Trajectory Calculation Result
  */
 data class BallisticTrajectoryResult(
     val params: BallisticTrajectoryParams,
     val points: List<TrajectoryPoint>,
+    val denseCurvePoints: List<DenseTrajectoryPoint> = emptyList(),
     val nearZeroDistance: Float?,   // near crossover distance in unit system
     val farZeroDistance: Float,     // far crossover distance in unit system
     val apexDistance: Float,        // max ordinate apex distance in unit system
     val apexHeightDeviation: Float  // max height above line of sight in unit system
 )
+

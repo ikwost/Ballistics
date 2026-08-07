@@ -718,7 +718,10 @@ private fun BallisticTableSuccessContent(
         }
 
         // 5. Visual Trajectory Mini-Chart
-        TrajectoryChartCanvas(result = res)
+        TrajectoryChartCanvas(
+            result = res,
+            selectedCorrectionUnit = state.selectedCorrectionUnit
+        )
     }
 }
 

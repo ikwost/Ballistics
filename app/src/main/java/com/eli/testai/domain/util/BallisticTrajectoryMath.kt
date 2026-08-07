@@ -2,6 +2,7 @@ package com.eli.testai.domain.util
 
 import com.eli.testai.domain.model.BallisticTrajectoryParams
 import com.eli.testai.domain.model.BallisticTrajectoryResult
+import com.eli.testai.domain.model.DenseTrajectoryPoint
 import com.eli.testai.domain.model.TrajectoryPoint
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -62,7 +63,37 @@ object BallisticTrajectoryMath {
             )
         }
 
-        // 4. Find Crossover & Apex Points
+        // 4. Compute Dense Curve Points from 0m to maxDistance for smooth chart rendering
+        val maxDistM = (allDistancesMeters.maxOrNull() ?: 300f).coerceAtLeast(100f)
+        val denseStepM = (maxDistM / 120f).coerceIn(1f, 5f) // ~120 fine-grained evaluation steps
+        val denseCurvePoints = mutableListOf<DenseTrajectoryPoint>()
+        var dM = 0f
+        while (dM <= maxDistM + 0.1f) {
+            val (yMeters, vMps, flightTimeSec) = integrateTrajectoryToDistance(dM, v0Mps, bcG1, sightHeightMeters, thetaBore)
+            val devCm = yMeters * 100f
+            val devIn = devCm / 2.54f
+
+            val evalDistM = dM.coerceAtLeast(0.1f)
+            val angleRad = atan2(-yMeters.toDouble(), evalDistM.toDouble()).toFloat()
+            val moa = Math.toDegrees(angleRad.toDouble()).toFloat() * 60f
+            val mil = angleRad * 1000f
+
+            denseCurvePoints.add(
+                DenseTrajectoryPoint(
+                    distance = if (unitSystem.isMetric) dM else dM * 1.09361f,
+                    deviationCm = devCm,
+                    deviationInches = devIn,
+                    remainingVelocityMps = vMps,
+                    remainingVelocityFps = vMps * 3.28084f,
+                    flightTimeMs = flightTimeSec * 1000f,
+                    elevationMOA = moa,
+                    elevationMIL = mil
+                )
+            )
+            dM += denseStepM
+        }
+
+        // 5. Find Crossover & Apex Points
         val apexPoint = findApex(v0Mps, bcG1, sightHeightMeters, thetaBore)
         val nearZeroMeters = findNearZero(v0Mps, bcG1, sightHeightMeters, thetaBore, zeroDistanceMeters)
 
@@ -77,6 +108,7 @@ object BallisticTrajectoryMath {
         return BallisticTrajectoryResult(
             params = params,
             points = points,
+            denseCurvePoints = denseCurvePoints,
             nearZeroDistance = nearZeroMeters?.let { toDisplayDistance(it) },
             farZeroDistance = toDisplayDistance(zeroDistanceMeters),
             apexDistance = toDisplayDistance(apexPoint.first),
