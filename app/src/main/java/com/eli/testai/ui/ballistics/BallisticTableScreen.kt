@@ -2,10 +2,12 @@ package com.eli.testai.ui.ballistics
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.Badge
@@ -36,6 +39,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -62,6 +66,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
+import com.eli.testai.domain.model.AngularCorrectionUnit
+import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryPoint
 import com.eli.testai.domain.model.TrajectoryUnitSystem
@@ -419,8 +425,257 @@ private fun BallisticTableSuccessContent(
             }
         }
 
-        // 2. Crossover Summary Card
         val res = state.result
+
+        // 2. Custom Distance Entry & Column Customization Row
+        var showAddColumnMenu by remember { mutableStateOf(false) }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OutlinedTextField(
+                value = state.customDistanceInputText,
+                onValueChange = { onAction(BallisticTableUiAction.UpdateCustomDistanceInput(it)) },
+                label = { Text("Add Distance (${state.unitSystem.distanceUnitSymbol})") },
+                modifier = Modifier.weight(1f),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { onAction(BallisticTableUiAction.AddCustomDistance) }),
+                singleLine = true
+            )
+
+            Button(
+                onClick = { onAction(BallisticTableUiAction.AddCustomDistance) },
+                modifier = Modifier.height(56.dp),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(Icons.Default.Add, contentDescription = null)
+                Spacer(Modifier.width(4.dp))
+                Text("Add")
+            }
+
+            Box(modifier = Modifier.align(Alignment.Bottom)) {
+                OutlinedButton(
+                    onClick = { showAddColumnMenu = true },
+                    modifier = Modifier.height(56.dp),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = null)
+                    Spacer(Modifier.width(4.dp))
+                    Text("Column")
+                }
+
+                DropdownMenu(
+                    expanded = showAddColumnMenu,
+                    onDismissRequest = { showAddColumnMenu = false }
+                ) {
+                    Text(
+                        text = "Add / Remove Columns",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                    HorizontalDivider()
+                    BallisticColumn.entries.filter { it.isRemovable }.forEach { col ->
+                        val isSelected = state.selectedColumns.contains(col)
+                        DropdownMenuItem(
+                            text = { Text(col.title) },
+                            onClick = {
+                                onAction(BallisticTableUiAction.ToggleColumn(col))
+                            },
+                            trailingIcon = {
+                                if (isSelected) {
+                                    Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
+        // 3. Custom Dynamic Ballistic Impact Table
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                val activeColumns = BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
+                var showScopeUnitMenu by remember { mutableStateOf(false) }
+                var showElevationUnitMenu by remember { mutableStateOf(false) }
+                val tableHorizontalScrollState = rememberScrollState()
+
+                // Table Header Row
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Max)
+                        .padding(bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Sticky Left Column Header: Distance
+                    Box(
+                        modifier = Modifier
+                            .width(105.dp)
+                            .padding(end = 4.dp),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        Text(
+                            text = "DISTANCE",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    // Scrollable Optional Column Headers
+                    Row(
+                        modifier = Modifier
+                            .weight(1f)
+                            .horizontalScroll(tableHorizontalScrollState),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        activeColumns.filter { it != BallisticColumn.DISTANCE }.forEach { col ->
+                            val colWidth = when (col) {
+                                BallisticColumn.SCOPE_CORRECTION -> 130.dp
+                                BallisticColumn.ELEVATION -> 125.dp
+                                else -> 105.dp
+                            }
+                            Box(
+                                modifier = Modifier.width(colWidth),
+                                contentAlignment = Alignment.CenterStart
+                            ) {
+                                if (col == BallisticColumn.SCOPE_CORRECTION) {
+                                    // Clickable unit picker chip inside Scope header
+                                    Box {
+                                        Surface(
+                                            onClick = { showScopeUnitMenu = true },
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = "SCOPE [${state.selectedCorrectionUnit.symbol}]",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                    fontSize = 11.sp
+                                                )
+                                                Icon(
+                                                    imageVector = Icons.Default.ArrowDropDown,
+                                                    contentDescription = "Select Scope Unit",
+                                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                    modifier = Modifier.height(16.dp)
+                                                )
+                                            }
+                                        }
+                                        DropdownMenu(
+                                            expanded = showScopeUnitMenu,
+                                            onDismissRequest = { showScopeUnitMenu = false }
+                                        ) {
+                                            AngularCorrectionUnit.entries.forEach { unit ->
+                                                DropdownMenuItem(
+                                                    text = { Text(unit.displayName) },
+                                                    onClick = {
+                                                        onAction(BallisticTableUiAction.SelectCorrectionUnit(unit))
+                                                        showScopeUnitMenu = false
+                                                    },
+                                                    trailingIcon = {
+                                                        if (unit == state.selectedCorrectionUnit) {
+                                                            Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                                        }
+                                                    }
+                                                )
+                                            }
+                                        }
+                                    }
+                                } else if (col == BallisticColumn.ELEVATION) {
+                                    // Clickable unit picker chip inside Elevation header
+                                    Box {
+                                        Surface(
+                                            onClick = { showElevationUnitMenu = true },
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = "ELEVATION [${state.unitSystem.deviationUnitSymbol}]",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                    fontSize = 11.sp
+                                                )
+                                                Icon(
+                                                    imageVector = Icons.Default.ArrowDropDown,
+                                                    contentDescription = "Select Elevation Unit",
+                                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                    modifier = Modifier.height(16.dp)
+                                                )
+                                            }
+                                        }
+                                        DropdownMenu(
+                                            expanded = showElevationUnitMenu,
+                                            onDismissRequest = { showElevationUnitMenu = false }
+                                        ) {
+                                            TrajectoryUnitSystem.entries.forEach { unitSys ->
+                                                DropdownMenuItem(
+                                                    text = { Text(unitSys.displayName) },
+                                                    onClick = {
+                                                        onAction(BallisticTableUiAction.ToggleUnitSystem(unitSys))
+                                                        showElevationUnitMenu = false
+                                                    },
+                                                    trailingIcon = {
+                                                        if (unitSys == state.unitSystem) {
+                                                            Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                                        }
+                                                    }
+                                                )
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    val headerText = when (col) {
+                                        BallisticColumn.VELOCITY -> "SPEED (${if (state.isMetric) "m/s" else "fps"})"
+                                        BallisticColumn.ENERGY -> "ENERGY (${if (state.isMetric) "J" else "ft-lb"})"
+                                        BallisticColumn.FLIGHT_TIME -> "TIME (ms)"
+                                        else -> col.title.uppercase()
+                                    }
+                                    Text(
+                                        text = headerText,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                HorizontalDivider(modifier = Modifier.padding(bottom = 4.dp))
+
+                // Table Data Rows
+                res.points.forEach { pt ->
+                    TrajectoryRowItem(
+                        pt = pt,
+                        state = state,
+                        activeColumns = activeColumns,
+                        scrollState = tableHorizontalScrollState,
+                        onRemoveCustom = { onAction(BallisticTableUiAction.RemoveCustomDistance(it)) }
+                    )
+                }
+            }
+        }
+
+        // 4. Crossover Summary Card
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f))
@@ -462,62 +717,8 @@ private fun BallisticTableSuccessContent(
             }
         }
 
-        // 3. Visual Trajectory Mini-Chart
+        // 5. Visual Trajectory Mini-Chart
         TrajectoryChartCanvas(result = res)
-
-        // 4. Custom Distance Entry Row
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            OutlinedTextField(
-                value = state.customDistanceInputText,
-                onValueChange = { onAction(BallisticTableUiAction.UpdateCustomDistanceInput(it)) },
-                label = { Text("Add Distance (${state.unitSystem.distanceUnitSymbol})") },
-                modifier = Modifier.weight(1f),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { onAction(BallisticTableUiAction.AddCustomDistance) }),
-                singleLine = true
-            )
-
-            Button(
-                onClick = { onAction(BallisticTableUiAction.AddCustomDistance) },
-                modifier = Modifier.height(56.dp),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Icon(Icons.Default.Add, contentDescription = null)
-                Spacer(Modifier.width(4.dp))
-                Text("Add")
-            }
-        }
-
-        // 5. Ballistic Impact Table
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text("DISTANCE", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                    Text("DEVIATION", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1.2f))
-                    Text("MOA / MIL", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1.2f))
-                }
-
-                res.points.forEach { pt ->
-                    TrajectoryRowItem(
-                        pt = pt,
-                        unitSystem = state.unitSystem,
-                        onRemoveCustom = { onAction(BallisticTableUiAction.RemoveCustomDistance(it)) }
-                    )
-                }
-            }
-        }
     }
 }
 
@@ -566,16 +767,18 @@ private fun ParameterDropdownField(
 @Composable
 private fun TrajectoryRowItem(
     pt: TrajectoryPoint,
-    unitSystem: TrajectoryUnitSystem,
+    state: BallisticTableUiState.Success,
+    activeColumns: List<BallisticColumn>,
+    scrollState: androidx.compose.foundation.ScrollState,
     onRemoveCustom: (Float) -> Unit
 ) {
-    val devVal = if (unitSystem.isMetric) pt.deviationCm else pt.deviationInches
-    val devSymbol = unitSystem.deviationUnitSymbol
+    val devVal = if (state.isMetric) pt.deviationCm else pt.deviationInches
+    val devSymbol = state.unitSystem.deviationUnitSymbol
 
     val badgeBg = when {
         pt.isZeroDistance -> MaterialTheme.colorScheme.primary
         devVal >= 0f -> Color(0xFF2E7D32) // Green for rise
-        else -> MaterialTheme.colorScheme.error // Coral for drop
+        else -> MaterialTheme.colorScheme.error // Muted coral for drop
     }
 
     val badgeText = when {
@@ -587,49 +790,112 @@ private fun TrajectoryRowItem(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = 3.dp),
         shape = RoundedCornerShape(8.dp),
         color = if (pt.isZeroDistance) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f) else Color.Transparent
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 8.dp, horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "${pt.distance.toInt()} ${unitSystem.distanceUnitSymbol}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (pt.isZeroDistance) FontWeight.Bold else FontWeight.Normal
-                )
-                if (pt.isCustomDistance) {
-                    IconButton(
-                        onClick = { onRemoveCustom(pt.distance) },
-                        modifier = Modifier.padding(start = 2.dp)
-                    ) {
-                        Icon(Icons.Default.Close, contentDescription = "Remove", tint = MaterialTheme.colorScheme.outline)
+            // Sticky Left Column Data: Range & Custom Delete Button
+            Box(
+                modifier = Modifier
+                    .width(105.dp)
+                    .padding(end = 4.dp),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = "${pt.distance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (pt.isZeroDistance) FontWeight.Bold else FontWeight.Normal
+                    )
+                    if (pt.isCustomDistance) {
+                        IconButton(
+                            onClick = { onRemoveCustom(pt.distance) },
+                            modifier = Modifier
+                                .padding(start = 2.dp)
+                                .height(20.dp)
+                                .width(20.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Remove Custom Distance",
+                                tint = MaterialTheme.colorScheme.outline,
+                                modifier = Modifier
+                                    .height(14.dp)
+                                    .width(14.dp)
+                            )
+                        }
                     }
                 }
             }
 
-            Box(modifier = Modifier.weight(1.2f)) {
-                Badge(
-                    containerColor = badgeBg,
-                    contentColor = Color.White,
-                    modifier = Modifier.padding(vertical = 2.dp, horizontal = 6.dp)
-                ) {
-                    Text(badgeText, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+            // Scrollable Optional Columns Data
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .horizontalScroll(scrollState),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                activeColumns.filter { it != BallisticColumn.DISTANCE }.forEach { col ->
+                    val colWidth = when (col) {
+                        BallisticColumn.SCOPE_CORRECTION -> 130.dp
+                        BallisticColumn.ELEVATION -> 125.dp
+                        else -> 105.dp
+                    }
+                    Box(
+                        modifier = Modifier.width(colWidth),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        when (col) {
+                            BallisticColumn.ELEVATION -> {
+                                Badge(
+                                    containerColor = badgeBg,
+                                    contentColor = Color.White,
+                                    modifier = Modifier.padding(vertical = 2.dp, horizontal = 6.dp)
+                                ) {
+                                    Text(badgeText, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                }
+                            }
+                            BallisticColumn.SCOPE_CORRECTION -> {
+                                Text(
+                                    text = pt.displayCorrection(state.selectedCorrectionUnit),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            BallisticColumn.VELOCITY -> {
+                                Text(
+                                    text = pt.displayVelocity(state.isMetric),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.ENERGY -> {
+                                Text(
+                                    text = pt.displayEnergy(state.isMetric),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.FLIGHT_TIME -> {
+                                Text(
+                                    text = "${pt.flightTimeMs.toInt()} ms",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            else -> {}
+                        }
+                    }
                 }
             }
-
-            Text(
-                text = "${"%.1f".format(pt.elevationMOA)} MOA",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1.2f)
-            )
         }
     }
 }

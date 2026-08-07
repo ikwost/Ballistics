@@ -67,6 +67,26 @@ class BallisticTableViewModel @Inject constructor(
                 val newParams = currentParams.copy(unitSystem = action.unitSystem)
                 recalculateTrajectory(newParams)
             }
+            is BallisticTableUiAction.ToggleColumn -> {
+                _uiState.update { currentState ->
+                    if (currentState is BallisticTableUiState.Success) {
+                        val currentCols = currentState.selectedColumns
+                        val newCols = if (action.column.isRemovable && currentCols.contains(action.column)) {
+                            currentCols - action.column
+                        } else {
+                            currentCols + action.column
+                        }
+                        currentState.copy(selectedColumns = newCols)
+                    } else currentState
+                }
+            }
+            is BallisticTableUiAction.SelectCorrectionUnit -> {
+                _uiState.update { currentState ->
+                    if (currentState is BallisticTableUiState.Success) {
+                        currentState.copy(selectedCorrectionUnit = action.unit)
+                    } else currentState
+                }
+            }
             is BallisticTableUiAction.UpdateCustomDistanceInput -> {
                 _uiState.update { currentState ->
                     if (currentState is BallisticTableUiState.Success) {
@@ -117,9 +137,13 @@ class BallisticTableViewModel @Inject constructor(
                 is Result.Success -> {
                     _uiState.update { currentState ->
                         val text = customInputText ?: (currentState as? BallisticTableUiState.Success)?.customDistanceInputText ?: ""
+                        val prevCols = (currentState as? BallisticTableUiState.Success)?.selectedColumns ?: setOf(com.eli.testai.domain.model.BallisticColumn.DISTANCE, com.eli.testai.domain.model.BallisticColumn.ELEVATION, com.eli.testai.domain.model.BallisticColumn.FLIGHT_TIME)
+                        val prevUnit = (currentState as? BallisticTableUiState.Success)?.selectedCorrectionUnit ?: com.eli.testai.domain.model.AngularCorrectionUnit.MOA
                         BallisticTableUiState.Success(
                             params = params,
                             result = result.data,
+                            selectedColumns = prevCols,
+                            selectedCorrectionUnit = prevUnit,
                             customDistanceInputText = text
                         )
                     }
@@ -135,6 +159,7 @@ class BallisticTableViewModel @Inject constructor(
         val state = _uiState.value as? BallisticTableUiState.Success ?: return
         val res = state.result
         val unit = state.unitSystem
+        val activeCols = com.eli.testai.domain.model.BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
 
         val sb = StringBuilder()
         sb.appendLine("=== Ballistic Trajectory Table ===")
@@ -144,14 +169,31 @@ class BallisticTableViewModel @Inject constructor(
         sb.appendLine("Ballistic Coeff (G1): ${"%.3f".format(state.params.ballisticCoefficientG1)}")
         sb.appendLine("Sight Height: ${"%.2f".format(state.params.sightHeightInches)} in")
         sb.appendLine("----------------------------------")
-        sb.appendLine(String.format("%-10s | %-12s | %-10s", "Distance", "Deviation", "Correction"))
-        sb.appendLine("----------------------------------")
+        
+        // Header
+        val headerRow = activeCols.joinToString(" | ") { col ->
+            if (col == com.eli.testai.domain.model.BallisticColumn.SCOPE_CORRECTION) {
+                "Scope (${state.selectedCorrectionUnit.symbol})"
+            } else {
+                col.title
+            }
+        }
+        sb.appendLine(headerRow)
+        sb.appendLine("-".repeat(headerRow.length.coerceAtLeast(34)))
 
+        // Data rows
         for (pt in res.points) {
-            val distStr = "${pt.distance.toInt()} ${unit.distanceUnitSymbol}"
-            val devStr = pt.displayDeviation(unit)
-            val moaStr = "${"%.1f".format(pt.elevationMOA)} MOA"
-            sb.appendLine(String.format("%-10s | %-12s | %-10s", distStr, devStr, moaStr))
+            val rowValues = activeCols.map { col ->
+                when (col) {
+                    com.eli.testai.domain.model.BallisticColumn.DISTANCE -> "${pt.distance.toInt()} ${unit.distanceUnitSymbol}"
+                    com.eli.testai.domain.model.BallisticColumn.ELEVATION -> pt.displayDeviation(unit)
+                    com.eli.testai.domain.model.BallisticColumn.SCOPE_CORRECTION -> pt.displayCorrection(state.selectedCorrectionUnit)
+                    com.eli.testai.domain.model.BallisticColumn.VELOCITY -> pt.displayVelocity(state.isMetric)
+                    com.eli.testai.domain.model.BallisticColumn.ENERGY -> pt.displayEnergy(state.isMetric)
+                    com.eli.testai.domain.model.BallisticColumn.FLIGHT_TIME -> "${pt.flightTimeMs.toInt()} ms"
+                }
+            }
+            sb.appendLine(rowValues.joinToString(" | "))
         }
 
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager

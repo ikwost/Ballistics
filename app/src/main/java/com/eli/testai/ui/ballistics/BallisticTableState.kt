@@ -1,6 +1,8 @@
 package com.eli.testai.ui.ballistics
 
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
+import com.eli.testai.domain.model.AngularCorrectionUnit
+import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.domain.model.BallisticTrajectoryParams
 import com.eli.testai.domain.model.BallisticTrajectoryResult
 import com.eli.testai.domain.model.TrajectoryUnitSystem
@@ -16,6 +18,8 @@ sealed interface BallisticTableUiState {
     data class Success(
         val params: BallisticTrajectoryParams,
         val result: BallisticTrajectoryResult,
+        val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
+        val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
         val customDistanceInputText: String = "",
         val userMessage: String? = null
     ) : BallisticTableUiState {
@@ -38,6 +42,8 @@ sealed interface BallisticTableUiAction {
     data class UpdateSightHeight(val sightHeightInches: Float) : BallisticTableUiAction
     data class UpdateRiserHeight(val riserHeightInches: Float) : BallisticTableUiAction
     data class ToggleUnitSystem(val unitSystem: TrajectoryUnitSystem) : BallisticTableUiAction
+    data class ToggleColumn(val column: BallisticColumn) : BallisticTableUiAction
+    data class SelectCorrectionUnit(val unit: AngularCorrectionUnit) : BallisticTableUiAction
     data class UpdateCustomDistanceInput(val text: String) : BallisticTableUiAction
     data object AddCustomDistance : BallisticTableUiAction
     data class RemoveCustomDistance(val distance: Float) : BallisticTableUiAction

@@ -18,7 +18,24 @@ enum class TrajectoryUnitSystem(
  */
 enum class AngularCorrectionUnit(val displayName: String, val symbol: String) {
     MOA("MOA", "MOA"),
-    MIL("MIL", "MIL")
+    MIL("MIL (MRAD)", "MIL"),
+    CLICKS_MOA("1/4 MOA Clicks", "clk"),
+    CLICKS_MIL("0.1 MIL Clicks", "clk")
+}
+
+/**
+ * Displayable columns in Ballistic Trajectory Table
+ */
+enum class BallisticColumn(
+    val title: String,
+    val isRemovable: Boolean = true
+) {
+    DISTANCE("Distance", isRemovable = false),
+    ELEVATION("Elevation", isRemovable = true),
+    SCOPE_CORRECTION("Scope", isRemovable = true),
+    VELOCITY("Velocity", isRemovable = true),
+    ENERGY("Energy", isRemovable = true),
+    FLIGHT_TIME("Time", isRemovable = true)
 }
 
 /**
@@ -119,6 +136,30 @@ data class TrajectoryPoint(
             kotlin.math.abs(value) < 0.05f -> "0.0 $symbol"
             value > 0f -> "+${"%.1f".format(value)} $symbol"
             else -> "${"%.1f".format(value)} $symbol"
+        }
+    }
+
+    fun displayCorrection(unit: AngularCorrectionUnit): String = when (unit) {
+        AngularCorrectionUnit.MOA -> "${"%.1f".format(elevationMOA)} MOA"
+        AngularCorrectionUnit.MIL -> "${"%.1f".format(elevationMIL)} MIL"
+        AngularCorrectionUnit.CLICKS_MOA -> "${if (turretClicksQuarterMOA > 0) "+$turretClicksQuarterMOA" else "$turretClicksQuarterMOA"} clk"
+        AngularCorrectionUnit.CLICKS_MIL -> "${if (turretClicksTenthMIL > 0) "+$turretClicksTenthMIL" else "$turretClicksTenthMIL"} clk"
+    }
+
+    fun displayVelocity(isMetric: Boolean): String {
+        return if (isMetric) {
+            "${remainingVelocityMps.toInt()} m/s"
+        } else {
+            "${remainingVelocityFps.toInt()} fps"
+        }
+    }
+
+    fun displayEnergy(isMetric: Boolean): String {
+        return if (isMetric) {
+            "${energyJoules.toInt()} J"
+        } else {
+            val ftLbs = energyJoules * 0.737562f
+            "${ftLbs.toInt()} ft-lbs"
         }
     }
 }
