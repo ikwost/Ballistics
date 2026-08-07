@@ -25,12 +25,16 @@ fun rememberTargetBitmap(
         key1 = targetImageUri,
         key2 = imageRotationDegrees
     ) {
-        value = if (targetImageUri == null) {
+        val decoded = if (targetImageUri == null) {
             null
         } else {
             withContext(Dispatchers.IO) {
                 decodeTargetImage(context, targetImageUri, imageRotationDegrees)
             }
+        }
+        value = decoded
+        awaitDispose {
+            value = null
         }
     }.value
 }

@@ -19,7 +19,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.toSize
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
@@ -124,6 +126,7 @@ fun TargetCanvasOverlay(
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
+                .onSizeChanged { canvasSize = it.toSize() }
                 .graphicsLayer(
                     scaleX = zoomScale,
                     scaleY = zoomScale,
@@ -152,10 +155,6 @@ fun TargetCanvasOverlay(
                     )
                 }
         ) {
-            if (canvasSize != size) {
-                canvasSize = size
-            }
-
             if (targetBitmap != null) {
                 drawTargetImage(targetBitmap)
             }

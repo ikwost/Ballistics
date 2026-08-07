@@ -21,11 +21,18 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
+
+private data class CalculationInput(
+    val groups: List<ShotGroup>,
+    val calibration: TargetCalibration
+)
 
 internal data class TargetAnalysisDataState(
     val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
@@ -68,30 +75,37 @@ class TargetAnalysisViewModel @Inject constructor(
 
     private val _dataState = MutableStateFlow(TargetAnalysisDataState())
 
-    val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        _dataState,
-        scannerManager.scannerState
-    ) { state: TargetAnalysisDataState, scannerState: TargetScannerState ->
-        val validGroupIndex = state.activeGroupIndex.coerceIn(
-            0,
-            (state.groups.size - 1).coerceAtLeast(0)
-        )
+    private val calculationInputsFlow = _dataState
+        .map { CalculationInput(it.groups, it.calibration) }
+        .distinctUntilChanged()
 
-        val groupsWithResults = state.groups.map { group ->
+    private val calculatedGroupsFlow = calculationInputsFlow.map { input ->
+        input.groups.map { group ->
             val res = calculateShotGroupUseCase(
                 impacts = group.impacts,
-                calibration = state.calibration,
+                calibration = input.calibration,
                 aimPoint = group.aimPoint
             )
             group.copy(result = res.getOrNull())
         }
+    }
+
+    val uiState: StateFlow<TargetAnalysisUiState> = combine(
+        _dataState,
+        calculatedGroupsFlow,
+        scannerManager.scannerState
+    ) { state: TargetAnalysisDataState, calculatedGroups: List<ShotGroup>, scannerState: TargetScannerState ->
+        val validGroupIndex = state.activeGroupIndex.coerceIn(
+            0,
+            (calculatedGroups.size - 1).coerceAtLeast(0)
+        )
 
         TargetAnalysisUiState.Success(
             mode = state.mode,
             targetImageUri = state.targetImageUri,
             imageRotationDegrees = state.imageRotationDegrees,
             calibration = state.calibration,
-            groups = groupsWithResults,
+            groups = calculatedGroups,
             activeGroupIndex = validGroupIndex,
             showStatsCard = state.showStatsCard,
             showTargetGrid = state.showTargetGrid,
