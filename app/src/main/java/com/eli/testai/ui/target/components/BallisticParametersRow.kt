@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -21,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.eli.testai.R
 import com.eli.testai.domain.model.CaliberPreset
@@ -31,6 +33,7 @@ import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.TargetAnalysisUiAction
+import kotlin.math.roundToInt
 
 /**
  * M3 Ballistic Parameters Row Sub-Composable (Horizontally Scrollable)
@@ -48,6 +51,11 @@ fun BallisticParametersRow(
     var riserMenuExpanded by remember { mutableStateOf(false) }
     var turretMenuExpanded by remember { mutableStateOf(false) }
     var scaleLengthMenuExpanded by remember { mutableStateOf(false) }
+
+    var showCustomScaleDialog by remember { mutableStateOf(false) }
+    var showCustomDistanceDialog by remember { mutableStateOf(false) }
+    var showCustomZeroDialog by remember { mutableStateOf(false) }
+    var showCustomRiserDialog by remember { mutableStateOf(false) }
 
     val presetDistances = listOf(10f, 25f, 50f, 100f, 200f, 300f, 500f)
     val presetZeroDistances = listOf(25f, 50f, 100f, 200f, 300f, 500f)
@@ -151,6 +159,14 @@ fun BallisticParametersRow(
                                 }
                             )
                         }
+                        HorizontalDivider()
+                        DropdownMenuItem(
+                            text = { Text("Custom...", color = MaterialTheme.colorScheme.primary) },
+                            onClick = {
+                                scaleLengthMenuExpanded = false
+                                showCustomScaleDialog = true
+                            }
+                        )
                     }
                 }
             }
@@ -191,6 +207,14 @@ fun BallisticParametersRow(
                                 }
                             )
                         }
+                        HorizontalDivider()
+                        DropdownMenuItem(
+                            text = { Text("Custom...", color = MaterialTheme.colorScheme.primary) },
+                            onClick = {
+                                riserMenuExpanded = false
+                                showCustomRiserDialog = true
+                            }
+                        )
                     }
                 }
 
@@ -286,6 +310,14 @@ fun BallisticParametersRow(
                                 }
                             )
                         }
+                        HorizontalDivider()
+                        DropdownMenuItem(
+                            text = { Text("Custom...", color = MaterialTheme.colorScheme.primary) },
+                            onClick = {
+                                distanceMenuExpanded = false
+                                showCustomDistanceDialog = true
+                            }
+                        )
                     }
                 }
 
@@ -311,9 +343,100 @@ fun BallisticParametersRow(
                                 }
                             )
                         }
+                        HorizontalDivider()
+                        DropdownMenuItem(
+                            text = { Text("Custom...", color = MaterialTheme.colorScheme.primary) },
+                            onClick = {
+                                zeroDistanceMenuExpanded = false
+                                showCustomZeroDialog = true
+                            }
+                        )
                     }
                 }
             }
         }
+    }
+
+    if (showCustomScaleDialog) {
+        val unitLabel = if (calibration.unit == MeasurementUnit.INCHES) "inches" else "cm"
+        CustomValueDialog(
+            title = "Custom Scale Reference ($unitLabel)",
+            label = "Reference length",
+            currentValue = calibration.referenceLength.toString(),
+            onDismiss = { showCustomScaleDialog = false },
+            onApply = { rawVal ->
+                val rounded = (rawVal * 100f).roundToInt() / 100f
+                onAction(TargetAnalysisUiAction.UpdateReferenceLength(rounded))
+            },
+            validate = { value ->
+                when {
+                    value < 0.1f -> "Minimum 0.1"
+                    value > 100f -> "Maximum 100"
+                    else -> null
+                }
+            },
+            keyboardType = KeyboardType.Decimal
+        )
+    }
+
+    if (showCustomRiserDialog) {
+        CustomValueDialog(
+            title = "Custom Riser Height (inches)",
+            label = "Riser height",
+            currentValue = calibration.riserHeightInches.toString(),
+            onDismiss = { showCustomRiserDialog = false },
+            onApply = { rawVal ->
+                val rounded = (rawVal * 100f).roundToInt() / 100f
+                onAction(TargetAnalysisUiAction.UpdateRiserHeight(rounded))
+            },
+            validate = { value ->
+                when {
+                    value < 0f -> "Must be 0 or greater"
+                    value > 3.0f -> "Maximum 3.0 inches"
+                    else -> null
+                }
+            },
+            keyboardType = KeyboardType.Decimal
+        )
+    }
+
+    if (showCustomDistanceDialog) {
+        CustomValueDialog(
+            title = "Custom Target Distance (${calibration.distanceUnit.symbol})",
+            label = "Target distance",
+            currentValue = calibration.distanceValue.toInt().toString(),
+            onDismiss = { showCustomDistanceDialog = false },
+            onApply = { value ->
+                onAction(TargetAnalysisUiAction.UpdateDistance(value.toInt().toFloat()))
+            },
+            validate = { value ->
+                when {
+                    value < 1f -> "Minimum 1"
+                    value > 2000f -> "Maximum 2000"
+                    else -> null
+                }
+            },
+            keyboardType = KeyboardType.Number
+        )
+    }
+
+    if (showCustomZeroDialog) {
+        CustomValueDialog(
+            title = "Custom Zero Distance (${calibration.distanceUnit.symbol})",
+            label = "Zero distance",
+            currentValue = calibration.zeroDistanceValue.toInt().toString(),
+            onDismiss = { showCustomZeroDialog = false },
+            onApply = { value ->
+                onAction(TargetAnalysisUiAction.UpdateZeroDistance(value.toInt().toFloat()))
+            },
+            validate = { value ->
+                when {
+                    value < 1f -> "Minimum 1"
+                    value > 2000f -> "Maximum 2000"
+                    else -> null
+                }
+            },
+            keyboardType = KeyboardType.Number
+        )
     }
 }
