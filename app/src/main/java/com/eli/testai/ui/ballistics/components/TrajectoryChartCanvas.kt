@@ -9,6 +9,8 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,6 +68,7 @@ import kotlin.math.roundToInt
  * dynamic Y-axis grid scaling, dual-tone rise/drop gradient shading,
  * Near/Far zero reticles, Apex callouts, and fluid touch crosshair inspection.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TrajectoryChartCanvas(
     result: BallisticTrajectoryResult,
@@ -105,10 +108,10 @@ fun TrajectoryChartCanvas(
             .padding(16.dp)
     ) {
         // Chart Header
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Column {
                 Text(

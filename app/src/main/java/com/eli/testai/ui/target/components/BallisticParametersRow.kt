@@ -101,6 +101,7 @@ fun BallisticParametersRow(
                 }
                 val unitLabel = if (calibration.unit == MeasurementUnit.INCHES) stringResource(R.string.unit_inches_label) else stringResource(R.string.unit_cm_label)
                 val errLengthMin = stringResource(R.string.err_length_min)
+                val errLengthMax = stringResource(R.string.err_length_max)
 
                 ParameterDropdownChip(
                     label = stringResource(R.string.label_reference),
@@ -114,7 +115,13 @@ fun BallisticParametersRow(
                     customInputLabel = stringResource(R.string.label_length_format, unitLabel),
                     customCurrentValue = calibration.referenceLength.toString(),
                     onApplyCustom = { len -> onAction(TargetAnalysisUiAction.UpdateReferenceLength(len)) },
-                    customValidate = { len -> if (len <= 0f) errLengthMin else null },
+                    customValidate = { len ->
+                        when {
+                            len <= 0f -> errLengthMin
+                            len > 500f -> errLengthMax
+                            else -> null
+                        }
+                    },
                     explanation = ParameterExplanations.REFERENCE_SCALE
                 )
             }

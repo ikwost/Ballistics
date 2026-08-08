@@ -62,7 +62,7 @@
     <string name="riser_height">Scope Riser Height</string>
     <string name="unit_system">Unit System</string>
     <string name="custom_distances">Custom Distances</string>
-    <string name="add_distance">Add Distance</string>
+    <string name="add_distance">Distance</string>
     <string name="share_table">Share Table</string>
     <string name="near_zero">Near Zero (1st Crossover)</string>
     <string name="far_zero">Far Zero (Main Zero)</string>
@@ -162,6 +162,7 @@
     <string name="err_value_empty">Value cannot be empty</string>
     <string name="err_invalid_number">Enter a valid number</string>
     <string name="err_length_min">Length must be greater than 0</string>
+    <string name="err_length_max">Maximum reference length is 500</string>
     <string name="err_riser_range">Enter height between 0 and 5 inches</string>
     <string name="err_distance_range">Enter distance between 1 and 3000</string>
     <string name="msg_session_saved">Target session analysis saved to database</string>
@@ -187,6 +188,8 @@
     <string name="distance_label_format">Distance (%1$s)</string>
     <string name="btn_column">Column</string>
     <string name="add_remove_columns_title">Add / Remove Table Columns</string>
+    <string name="add_remove_columns_subtitle">Toggle optional columns to display in table</string>
+    <string name="btn_done">Done</string>
     <string name="col_distance_header">DISTANCE</string>
     <string name="col_scope_header_format">SCOPE [%1$s]</string>
     <string name="select_scope_unit_cd">Select Scope Unit</string>

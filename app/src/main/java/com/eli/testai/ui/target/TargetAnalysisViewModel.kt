@@ -198,7 +198,7 @@ class TargetAnalysisViewModel @Inject constructor(
                 }
             }
             is TargetAnalysisUiAction.UpdateReferenceLength -> {
-                val newLength = action.length.coerceAtLeast(0.01f)
+                val newLength = action.length.coerceIn(0.01f, 500f)
                 _dataState.update { current ->
                     val newCal = current.calibration.copy(referenceLength = newLength)
                     current.copy(calibration = newCal)

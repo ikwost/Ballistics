@@ -2,9 +2,11 @@ package com.eli.testai.ui.ballistics.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.R
 import com.eli.testai.ui.ballistics.BallisticTableUiState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BallisticSummaryCard(
     state: BallisticTableUiState.Success,
@@ -28,13 +31,14 @@ fun BallisticSummaryCard(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f))
     ) {
-        Row(
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(16.dp, alignment = androidx.compose.ui.Alignment.Start),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column {
+            Column(modifier = Modifier.widthIn(min = 95.dp)) {
                 Text(
                     text = stringResource(R.string.near_zero),
                     style = MaterialTheme.typography.labelSmall,
@@ -47,7 +51,7 @@ fun BallisticSummaryCard(
                 )
             }
 
-            Column {
+            Column(modifier = Modifier.widthIn(min = 95.dp)) {
                 Text(
                     text = stringResource(R.string.far_zero),
                     style = MaterialTheme.typography.labelSmall,
@@ -61,7 +65,7 @@ fun BallisticSummaryCard(
                 )
             }
 
-            Column {
+            Column(modifier = Modifier.widthIn(min = 110.dp)) {
                 Text(
                     text = stringResource(R.string.peak_apex),
                     style = MaterialTheme.typography.labelSmall,

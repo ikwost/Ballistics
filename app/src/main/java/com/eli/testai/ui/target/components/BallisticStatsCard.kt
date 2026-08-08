@@ -6,6 +6,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +45,7 @@ import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.ui.theme.withTabularDigits
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BallisticStatsCard(
     calibration: TargetCalibration,
@@ -89,10 +92,10 @@ fun BallisticStatsCard(
         ) {
             if (result != null) {
                 // Header row: Group Title + Shot Count badge
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     val groupTitle = activeGroup?.let { stringResource(R.string.label_group_name_format, it.name) } ?: stringResource(R.string.default_shot_group)
                     val groupColor = activeGroup?.let { Color(it.colorHex) } ?: MaterialTheme.colorScheme.primary
@@ -180,10 +183,10 @@ fun BallisticStatsCard(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Secondary Row: Group Spread & Angular MOA
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Column {
                         Text(
@@ -206,7 +209,7 @@ fun BallisticStatsCard(
                         )
                     }
 
-                    Column(horizontalAlignment = Alignment.End) {
+                    Column {
                         Text(
                             text = stringResource(R.string.label_angular_moa),
                             style = MaterialTheme.typography.labelSmall,

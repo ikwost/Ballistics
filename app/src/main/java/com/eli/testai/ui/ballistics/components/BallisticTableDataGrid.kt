@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -74,7 +75,7 @@ fun BallisticTableDataGrid(
                 // Sticky Left Column Header: Distance
                 Box(
                     modifier = Modifier
-                        .width(105.dp)
+                        .widthIn(min = 105.dp)
                         .padding(end = 4.dp),
                     contentAlignment = Alignment.CenterStart
                 ) {
@@ -95,13 +96,13 @@ fun BallisticTableDataGrid(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     activeColumns.filter { it != BallisticColumn.DISTANCE }.forEach { col ->
-                        val colWidth = when (col) {
-                            BallisticColumn.SCOPE_CORRECTION -> 130.dp
-                            BallisticColumn.ELEVATION -> 125.dp
-                            else -> 105.dp
+                        val colMinWidth = when (col) {
+                            BallisticColumn.SCOPE_CORRECTION -> 135.dp
+                            BallisticColumn.ELEVATION -> 130.dp
+                            else -> 110.dp
                         }
                         Box(
-                            modifier = Modifier.width(colWidth),
+                            modifier = Modifier.widthIn(min = colMinWidth),
                             contentAlignment = Alignment.CenterStart
                         ) {
                             if (col == BallisticColumn.SCOPE_CORRECTION) {
@@ -269,7 +270,7 @@ private fun TrajectoryRowItem(
         ) {
             Box(
                 modifier = Modifier
-                    .width(105.dp)
+                    .widthIn(min = 105.dp)
                     .padding(end = 4.dp),
                 contentAlignment = Alignment.CenterStart
             ) {
@@ -308,13 +309,13 @@ private fun TrajectoryRowItem(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 activeColumns.filter { it != BallisticColumn.DISTANCE }.forEach { col ->
-                    val colWidth = when (col) {
-                        BallisticColumn.SCOPE_CORRECTION -> 130.dp
-                        BallisticColumn.ELEVATION -> 125.dp
-                        else -> 105.dp
+                    val colMinWidth = when (col) {
+                        BallisticColumn.SCOPE_CORRECTION -> 135.dp
+                        BallisticColumn.ELEVATION -> 130.dp
+                        else -> 110.dp
                     }
                     Box(
-                        modifier = Modifier.width(colWidth),
+                        modifier = Modifier.widthIn(min = colMinWidth),
                         contentAlignment = Alignment.CenterStart
                     ) {
                         when (col) {

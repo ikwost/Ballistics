@@ -46,11 +46,11 @@ fun CustomValueInputContent(
     val errEmpty = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.err_value_empty)
     val errInvalid = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.err_invalid_number)
 
-    val (parsedValue, errorMessage) = remember(inputText, errEmpty, errInvalid) {
+    val (parsedValue, errorMessage) = remember(inputText, errInvalid) {
         val sanitized = inputText.trim().replace(',', '.')
         val parsed = sanitized.toFloatOrNull()
         when {
-            inputText.isBlank() -> null to errEmpty
+            inputText.isBlank() -> null to null
             parsed == null -> null to errInvalid
             parsed.isNaN() || parsed.isInfinite() -> null to errInvalid
             else -> {
