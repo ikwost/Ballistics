@@ -36,7 +36,7 @@ fun <T> MultiSelectBottomSheet(
     title: String,
     items: List<T>,
     selectedItems: Set<T>,
-    itemLabel: (T) -> String,
+    itemLabel: @Composable (T) -> String,
     onItemToggled: (T) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -73,7 +73,7 @@ fun <T> MultiSelectBottomSheet(
                     )
                 ) {
                     Text(
-                        text = "Select",
+                        text = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.btn_select),
                         fontWeight = FontWeight.Bold
                     )
                 }

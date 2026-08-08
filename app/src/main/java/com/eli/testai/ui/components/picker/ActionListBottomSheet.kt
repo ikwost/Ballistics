@@ -112,7 +112,7 @@ fun ActionListBottomSheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Cancel",
+                    text = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.btn_cancel),
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

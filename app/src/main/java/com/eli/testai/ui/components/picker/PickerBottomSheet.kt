@@ -31,8 +31,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.R
 
 sealed class PickerWheelEntry<out T> {
     data class Option<T>(val item: T) : PickerWheelEntry<T>()
@@ -59,17 +61,20 @@ fun <T> PickerBottomSheet(
     onOptionSelected: (T) -> Unit,
     onDismiss: () -> Unit,
     onCustomClicked: (() -> Unit)? = null,
-    customOptionLabel: String = "Custom...",
+    customOptionLabel: String? = null,
     customContent: (@Composable (onDismissSheet: () -> Unit) -> Unit)? = null,
     explanation: ParameterExplanation? = null
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val hasCustom = onCustomClicked != null || customContent != null
 
-    val wheelEntries: List<PickerWheelEntry<T>> = remember(items, hasCustom, customOptionLabel) {
+    val defaultCustomLabel = stringResource(R.string.custom_option_default)
+    val effectiveCustomOptionLabel = customOptionLabel ?: defaultCustomLabel
+
+    val wheelEntries: List<PickerWheelEntry<T>> = remember(items, hasCustom, effectiveCustomOptionLabel) {
         val options = items.map { PickerWheelEntry.Option(it) }
         if (hasCustom) {
-            options + PickerWheelEntry.Custom(customOptionLabel)
+            options + PickerWheelEntry.Custom(effectiveCustomOptionLabel)
         } else {
             options
         }
@@ -140,12 +145,12 @@ fun <T> PickerBottomSheet(
                             IconButton(onClick = { viewMode = PickerSheetViewMode.WHEEL_PICKER }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "Back to list",
+                                    contentDescription = stringResource(R.string.cd_back_to_list),
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }
                             Text(
-                                text = "Custom $title",
+                                text = stringResource(R.string.custom_title_format, title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -159,12 +164,12 @@ fun <T> PickerBottomSheet(
                             IconButton(onClick = { viewMode = PickerSheetViewMode.WHEEL_PICKER }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "Back to list",
+                                    contentDescription = stringResource(R.string.cd_back_to_list),
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }
                             Text(
-                                text = "$title Info",
+                                text = stringResource(R.string.info_title_format, title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -178,7 +183,7 @@ fun <T> PickerBottomSheet(
                             )
                         ) {
                             Text(
-                                text = "Select",
+                                text = stringResource(R.string.btn_select),
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -196,7 +201,7 @@ fun <T> PickerBottomSheet(
                                 IconButton(onClick = { viewMode = PickerSheetViewMode.EXPLANATION }) {
                                     Icon(
                                         imageVector = Icons.Default.Info,
-                                        contentDescription = "Parameter Explanation",
+                                        contentDescription = stringResource(R.string.cd_parameter_explanation),
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
@@ -211,7 +216,7 @@ fun <T> PickerBottomSheet(
                             )
                         ) {
                             Text(
-                                text = "Select",
+                                text = stringResource(R.string.btn_select),
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -262,7 +267,7 @@ fun <T> PickerBottomSheet(
                             )
                         } else {
                             Text(
-                                text = "No options available",
+                                text = stringResource(R.string.no_options_available),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(vertical = 24.dp)

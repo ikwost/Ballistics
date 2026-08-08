@@ -35,9 +35,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.testai.R
 import com.eli.testai.domain.model.AngularCorrectionUnit
 import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.domain.model.TrajectoryPoint
@@ -77,7 +79,7 @@ fun BallisticTableDataGrid(
                     contentAlignment = Alignment.CenterStart
                 ) {
                     Text(
-                        text = "DISTANCE",
+                        text = stringResource(R.string.col_distance_header),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -114,7 +116,7 @@ fun BallisticTableDataGrid(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = "SCOPE [${state.selectedCorrectionUnit.symbol}]",
+                                                text = stringResource(R.string.col_scope_header_format, state.selectedCorrectionUnit.symbol),
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -122,7 +124,7 @@ fun BallisticTableDataGrid(
                                             )
                                             Icon(
                                                 imageVector = Icons.Default.ArrowDropDown,
-                                                contentDescription = "Select Scope Unit",
+                                                contentDescription = stringResource(R.string.select_scope_unit_cd),
                                                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                                 modifier = Modifier.height(16.dp)
                                             )
@@ -160,7 +162,7 @@ fun BallisticTableDataGrid(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = "ELEVATION [${state.unitSystem.deviationUnitSymbol}]",
+                                                text = stringResource(R.string.col_elevation_header_format, state.unitSystem.deviationUnitSymbol),
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -168,7 +170,7 @@ fun BallisticTableDataGrid(
                                             )
                                             Icon(
                                                 imageVector = Icons.Default.ArrowDropDown,
-                                                contentDescription = "Select Elevation Unit",
+                                                contentDescription = stringResource(R.string.select_elevation_unit_cd),
                                                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                                 modifier = Modifier.height(16.dp)
                                             )
@@ -196,9 +198,9 @@ fun BallisticTableDataGrid(
                                 }
                             } else {
                                 val headerText = when (col) {
-                                    BallisticColumn.VELOCITY -> "SPEED (${if (state.isMetric) "m/s" else "fps"})"
-                                    BallisticColumn.ENERGY -> "ENERGY (${if (state.isMetric) "J" else "ft-lb"})"
-                                    BallisticColumn.FLIGHT_TIME -> "TIME (ms)"
+                                    BallisticColumn.VELOCITY -> stringResource(R.string.col_speed_header_format, if (state.isMetric) "m/s" else "fps")
+                                    BallisticColumn.ENERGY -> stringResource(R.string.col_energy_header_format, if (state.isMetric) "J" else "ft-lb")
+                                    BallisticColumn.FLIGHT_TIME -> stringResource(R.string.col_time_header)
                                     else -> col.title.uppercase()
                                 }
                                 Text(
@@ -245,8 +247,9 @@ private fun TrajectoryRowItem(
         else -> MaterialTheme.colorScheme.error
     }
 
+    val zeroText = stringResource(R.string.badge_zero)
     val badgeText = when {
-        pt.isZeroDistance -> "ZERO"
+        pt.isZeroDistance -> zeroText
         devVal > 0f -> "+${"%.1f".format(devVal)} $devSymbol"
         else -> "${"%.1f".format(devVal)} $devSymbol"
     }

@@ -120,10 +120,12 @@ private fun TargetAnalysisSuccessContent(
         snackbarHostState = snackbarHostState
     )
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+
     val handleSaveSession: () -> Unit = {
         onSaveSession?.invoke()
         scope.launch {
-            snackbarHostState.showSnackbar("Target session analysis saved to database")
+            snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_session_saved))
         }
     }
 
@@ -163,13 +165,13 @@ private fun TargetAnalysisSuccessContent(
                     if (newMode != AnalysisMode.CALIBRATE_SCALE && !isCalibrated) {
                         if (snackbarHostState.currentSnackbarData == null) {
                             scope.launch {
-                                snackbarHostState.showSnackbar("Please calibrate scale first by tapping 2 points on reference line")
+                                snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_calibrate_scale_first))
                             }
                         }
                     } else if (newMode == AnalysisMode.MARK_IMPACTS && !hasAimPoint) {
                         if (snackbarHostState.currentSnackbarData == null) {
                             scope.launch {
-                                snackbarHostState.showSnackbar("Please set aim point first by tapping the target center")
+                                snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_set_aim_point_first))
                             }
                         }
                     } else {
@@ -232,7 +234,7 @@ private fun TargetAnalysisSuccessContent(
                     onApproveScanner = { w, h ->
                         onAction(TargetAnalysisUiAction.ApproveScanner(w, h))
                         scope.launch {
-                            snackbarHostState.showSnackbar("Document scanned & cropped. Calibration reset for processed image.")
+                            snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_scanned_cropped))
                         }
                     },
                     onDiscardScanner = { onAction(TargetAnalysisUiAction.DiscardScanner) },
@@ -264,7 +266,7 @@ private fun TargetAnalysisSuccessContent(
                             if (successState.targetImageUri == null) {
                                 if (snackbarHostState.currentSnackbarData == null) {
                                     scope.launch {
-                                        snackbarHostState.showSnackbar("Please select or take a target photo first")
+                                        snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_select_photo_first))
                                     }
                                 }
                             } else {

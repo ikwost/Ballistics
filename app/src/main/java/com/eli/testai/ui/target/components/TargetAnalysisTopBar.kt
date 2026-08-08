@@ -70,10 +70,11 @@ fun TargetAnalysisTopBar(
                 }
 
                 if (showPhotoSheet) {
+                    val scanMlKitText = stringResource(R.string.scan_target_mlkit)
                     val photoActions = buildList {
                         add(
                             BottomSheetActionItem(
-                                title = "Scan Target (Google ML Kit)",
+                                title = scanMlKitText,
                                 icon = Icons.Default.DocumentScanner,
                                 iconTint = MaterialTheme.colorScheme.primary,
                                 onClick = onLaunchMlKitScanner
@@ -106,7 +107,7 @@ fun TargetAnalysisTopBar(
                     }
 
                     ActionListBottomSheet(
-                        title = "Target Photo Options",
+                        title = stringResource(R.string.target_photo_options),
                         actions = photoActions,
                         onDismiss = { showPhotoSheet = false }
                     )
@@ -142,16 +143,21 @@ fun TargetAnalysisTopBar(
                 IconButton(onClick = { showOverflowSheet = true }) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
-                        contentDescription = "More Options"
+                        contentDescription = stringResource(R.string.more_options)
                     )
                 }
 
                 if (showOverflowSheet) {
+                    val saveSessionText = stringResource(R.string.save_target_session)
+                    val metadataText = stringResource(R.string.session_notes_metadata)
+                    val ballisticTableText = stringResource(R.string.ballistic_table_title)
+                    val resetCalibText = stringResource(R.string.reset_calibration)
+
                     val overflowActions = buildList {
                         if (onSaveSession != null) {
                             add(
                                 BottomSheetActionItem(
-                                    title = "Save Target Session",
+                                    title = saveSessionText,
                                     icon = Icons.Default.Save,
                                     iconTint = MaterialTheme.colorScheme.primary,
                                     onClick = onSaveSession
@@ -160,7 +166,7 @@ fun TargetAnalysisTopBar(
                         }
                         add(
                             BottomSheetActionItem(
-                                title = "Session Notes & Rifle Metadata",
+                                title = metadataText,
                                 icon = Icons.Default.EditNote,
                                 onClick = { onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true)) }
                             )
@@ -168,7 +174,7 @@ fun TargetAnalysisTopBar(
                         if (onNavigateToBallisticTable != null) {
                             add(
                                 BottomSheetActionItem(
-                                    title = "Ballistic Trajectory Table",
+                                    title = ballisticTableText,
                                     icon = Icons.Default.TableChart,
                                     iconTint = MaterialTheme.colorScheme.primary,
                                     onClick = onNavigateToBallisticTable
@@ -177,7 +183,7 @@ fun TargetAnalysisTopBar(
                         }
                         add(
                             BottomSheetActionItem(
-                                title = "Reverse / Reset Calibration",
+                                title = resetCalibText,
                                 icon = Icons.Default.Refresh,
                                 onClick = { onAction(TargetAnalysisUiAction.ResetCalibration) }
                             )
@@ -185,7 +191,7 @@ fun TargetAnalysisTopBar(
                     }
 
                     ActionListBottomSheet(
-                        title = "Options",
+                        title = stringResource(R.string.options),
                         actions = overflowActions,
                         onDismiss = { showOverflowSheet = false }
                     )

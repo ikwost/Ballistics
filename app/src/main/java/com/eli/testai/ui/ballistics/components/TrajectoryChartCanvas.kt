@@ -46,12 +46,14 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.testai.R
 import com.eli.testai.domain.model.AngularCorrectionUnit
 import com.eli.testai.domain.model.BallisticTrajectoryResult
 import com.eli.testai.domain.model.DenseTrajectoryPoint
@@ -110,13 +112,14 @@ fun TrajectoryChartCanvas(
         ) {
             Column {
                 Text(
-                    text = "Bullet Trajectory Profile",
+                    text = stringResource(R.string.chart_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
+                val maxDistInt = densePoints.lastOrNull()?.distance?.toInt() ?: 300
                 Text(
-                    text = "Muzzle (0 ${distanceSymbol}) to ${densePoints.lastOrNull()?.distance?.toInt() ?: 300} ${distanceSymbol}",
+                    text = stringResource(R.string.chart_subtitle_format, distanceSymbol, maxDistInt, distanceSymbol),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
@@ -136,7 +139,7 @@ fun TrajectoryChartCanvas(
                             .background(riseColor)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Rise (+)", style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
+                    Text(stringResource(R.string.legend_rise), style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
@@ -146,7 +149,7 @@ fun TrajectoryChartCanvas(
                             .background(dropColor)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Drop (-)", style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
+                    Text(stringResource(R.string.legend_drop), style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
                 }
             }
         }
@@ -165,6 +168,7 @@ fun TrajectoryChartCanvas(
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium
             )
+            val losText = stringResource(R.string.line_of_sight_label)
 
             Canvas(
                 modifier = Modifier
@@ -297,10 +301,10 @@ fun TrajectoryChartCanvas(
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 6f), 0f)
                 )
 
-                val losLabelLayout = textMeasurer.measure("LOS (0)", style = textStyle.copy(color = lineOfSightColor))
+                val losLabelLayout = textMeasurer.measure(losText, style = textStyle.copy(color = lineOfSightColor))
                 drawText(
                     textLayoutResult = losLabelLayout,
-                    topLeft = Offset(width - paddingRight - losLabelLayout.size.width, yZeroPx - losLabelLayout.size.height - 2.dp.toPx())
+                    topLeft = Offset(width - paddingRight - losLabelLayout.size.width.toFloat(), yZeroPx - losLabelLayout.size.height.toFloat() - 2.dp.toPx())
                 )
 
                 // 3. Build Continuous Physics Curve Path (clamped to animProgress)

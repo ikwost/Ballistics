@@ -32,7 +32,7 @@ fun <T> ParameterDropdownField(
     onOptionSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
     onCustomClicked: (() -> Unit)? = null,
-    customOptionLabel: String = "Custom...",
+    customOptionLabel: String? = null,
     customInputLabel: String? = null,
     customCurrentValue: String? = null,
     onApplyCustom: ((Float) -> Unit)? = null,

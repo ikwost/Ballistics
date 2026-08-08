@@ -43,13 +43,16 @@ fun CustomValueInputContent(
 ) {
     var inputText by remember { mutableStateOf(currentValue) }
 
-    val (parsedValue, errorMessage) = remember(inputText) {
+    val errEmpty = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.err_value_empty)
+    val errInvalid = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.err_invalid_number)
+
+    val (parsedValue, errorMessage) = remember(inputText, errEmpty, errInvalid) {
         val sanitized = inputText.trim().replace(',', '.')
         val parsed = sanitized.toFloatOrNull()
         when {
-            inputText.isBlank() -> null to "Value cannot be empty"
-            parsed == null -> null to "Enter a valid number"
-            parsed.isNaN() || parsed.isInfinite() -> null to "Enter a valid number"
+            inputText.isBlank() -> null to errEmpty
+            parsed == null -> null to errInvalid
+            parsed.isNaN() || parsed.isInfinite() -> null to errInvalid
             else -> {
                 val err = validate(parsed)
                 if (err != null) null to err else parsed to null
@@ -75,7 +78,7 @@ fun CustomValueInputContent(
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End
         ) {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(androidx.compose.ui.res.stringResource(com.eli.testai.R.string.btn_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(modifier = Modifier.width(8.dp))
             Button(
@@ -91,7 +94,7 @@ fun CustomValueInputContent(
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
-                Text("Apply", fontWeight = FontWeight.Bold)
+                Text(androidx.compose.ui.res.stringResource(com.eli.testai.R.string.btn_apply), fontWeight = FontWeight.Bold)
             }
         }
     }

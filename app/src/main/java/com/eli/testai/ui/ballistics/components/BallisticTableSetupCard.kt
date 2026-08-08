@@ -69,19 +69,22 @@ fun BallisticTableSetupCard(
                     modifier = Modifier.weight(1f)
                 )
 
+                val errMin1 = stringResource(R.string.err_min_1)
+                val errMax2000 = stringResource(R.string.err_max_2000)
+
                 ParameterDropdownField(
                     label = stringResource(R.string.zero_distance),
                     valueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
                     options = zeroDistances,
                     optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
                     onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
-                    customInputLabel = "Zero Distance (${state.unitSystem.distanceUnitSymbol})",
+                    customInputLabel = stringResource(R.string.zero_distance_format, state.unitSystem.distanceUnitSymbol),
                     customCurrentValue = state.params.zeroDistance.toInt().toString(),
                     onApplyCustom = { value -> onAction(BallisticTableUiAction.UpdateZeroDistance(value)) },
                     customValidate = { value ->
                         when {
-                            value < 1f -> "Minimum 1"
-                            value > 2000f -> "Maximum 2000"
+                            value < 1f -> errMin1
+                            value > 2000f -> errMax2000
                             else -> null
                         }
                     },
@@ -105,13 +108,18 @@ fun BallisticTableSetupCard(
                     modifier = Modifier.weight(1f)
                 )
 
+                val absentShort = stringResource(R.string.riser_preset_absent_short)
+                val riserLabelInches = stringResource(R.string.riser_height_inches)
+                val errRiserMin = stringResource(R.string.err_riser_min)
+                val errRiserMax = stringResource(R.string.err_riser_max)
+
                 ParameterDropdownField(
                     label = stringResource(R.string.riser_height),
-                    valueText = if (state.params.riserHeightInches == 0f) "Absent (0.0\")" else "+${state.params.riserHeightInches}\"",
+                    valueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
                     options = RiserPreset.PRESETS,
                     optionLabel = { it.label },
                     onOptionSelected = { onAction(BallisticTableUiAction.UpdateRiserHeight(it.heightInches)) },
-                    customInputLabel = "Riser Height (inches)",
+                    customInputLabel = riserLabelInches,
                     customCurrentValue = state.params.riserHeightInches.toString(),
                     onApplyCustom = { rawVal ->
                         val rounded = (rawVal * 100f).roundToInt() / 100f
@@ -119,8 +127,8 @@ fun BallisticTableSetupCard(
                     },
                     customValidate = { value ->
                         when {
-                            value < 0f -> "Must be 0 or greater"
-                            value > 3.0f -> "Maximum 3.0 inches"
+                            value < 0f -> errRiserMin
+                            value > 3.0f -> errRiserMax
                             else -> null
                         }
                     },
@@ -138,26 +146,34 @@ fun BallisticTableSetupCard(
                 mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
             }
 
-            val velocityError = remember(velocityInput) {
+            val errReq = stringResource(R.string.err_required)
+            val errInv = stringResource(R.string.err_invalid)
+            val errMinVel = stringResource(R.string.err_min_velocity)
+            val errMaxVel = stringResource(R.string.err_max_velocity)
+
+            val velocityError = remember(velocityInput, errReq, errInv, errMinVel, errMaxVel) {
                 val sanitized = velocityInput.trim().replace(',', '.')
                 val v = sanitized.toFloatOrNull()
                 when {
-                    velocityInput.isBlank() -> "Required"
-                    v == null || v.isNaN() || v.isInfinite() -> "Invalid"
-                    v < 50f -> "Min 50 m/s"
-                    v > 2000f -> "Max 2000 m/s"
+                    velocityInput.isBlank() -> errReq
+                    v == null || v.isNaN() || v.isInfinite() -> errInv
+                    v < 50f -> errMinVel
+                    v > 2000f -> errMaxVel
                     else -> null
                 }
             }
 
-            val bcError = remember(bcInput) {
+            val errMinBc = stringResource(R.string.err_min_bc)
+            val errMaxBc = stringResource(R.string.err_max_bc)
+
+            val bcError = remember(bcInput, errReq, errInv, errMinBc, errMaxBc) {
                 val sanitized = bcInput.trim().replace(',', '.')
                 val bc = sanitized.toFloatOrNull()
                 when {
-                    bcInput.isBlank() -> "Required"
-                    bc == null || bc.isNaN() || bc.isInfinite() -> "Invalid"
-                    bc < 0.01f -> "Min 0.01"
-                    bc > 1.50f -> "Max 1.50"
+                    bcInput.isBlank() -> errReq
+                    bc == null || bc.isNaN() || bc.isInfinite() -> errInv
+                    bc < 0.01f -> errMinBc
+                    bc > 1.50f -> errMaxBc
                     else -> null
                 }
             }

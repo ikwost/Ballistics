@@ -61,7 +61,7 @@ class OfflineFirstTargetRepository @Inject constructor(
                     distanceYards = calibration.distanceValue,
                     caliberName = calibration.caliber.displayName,
                     unitSymbol = calibration.unit.name,
-                    turretIncrementName = calibration.turretIncrement.displayName,
+                    turretIncrementName = calibration.turretIncrement.name,
                     rifleName = calibration.metadata.rifleName,
                     bulletGrain = calibration.metadata.bulletGrain,
                     velocityFps = calibration.metadata.velocityFps,

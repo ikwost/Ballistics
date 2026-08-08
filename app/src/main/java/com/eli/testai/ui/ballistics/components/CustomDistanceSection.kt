@@ -56,7 +56,7 @@ fun CustomDistanceSection(
             onValueChange = { onAction(BallisticTableUiAction.UpdateCustomDistanceInput(it)) },
             label = {
                 Text(
-                    text = "Distance (${state.unitSystem.distanceUnitSymbol})",
+                    text = stringResource(R.string.distance_label_format, state.unitSystem.distanceUnitSymbol),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -95,12 +95,12 @@ fun CustomDistanceSection(
             ) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.width(2.dp))
-                Text("Column")
+                Text(stringResource(R.string.btn_column))
             }
 
             if (showAddColumnMenu) {
                 MultiSelectBottomSheet(
-                    title = "Add / Remove Table Columns",
+                    title = stringResource(R.string.add_remove_columns_title),
                     items = BallisticColumn.entries.filter { it.isRemovable },
                     selectedItems = state.selectedColumns,
                     itemLabel = { it.title },

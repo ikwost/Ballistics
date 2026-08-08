@@ -73,12 +73,12 @@ fun ModeInstructionBanner(
                 ) {
                     Icon(
                         imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "Calibrated",
+                        contentDescription = stringResource(R.string.calibrated_format, calLengthText),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "Calibrated ($calLengthText)",
+                        text = stringResource(R.string.calibrated_format, calLengthText),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -95,13 +95,13 @@ fun ModeInstructionBanner(
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                 ) {
                     Text(
-                        text = "Continue",
+                        text = stringResource(R.string.btn_continue),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Continue",
+                        contentDescription = stringResource(R.string.btn_continue),
                         modifier = Modifier.size(14.dp).padding(start = 4.dp)
                     )
                 }
@@ -128,12 +128,12 @@ fun ModeInstructionBanner(
                 ) {
                     Icon(
                         imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "Aim Point Set",
+                        contentDescription = stringResource(R.string.aim_point_set),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "Aim Point Set",
+                        text = stringResource(R.string.aim_point_set),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -150,13 +150,13 @@ fun ModeInstructionBanner(
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                 ) {
                     Text(
-                        text = "Continue",
+                        text = stringResource(R.string.btn_continue),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Continue",
+                        contentDescription = stringResource(R.string.btn_continue),
                         modifier = Modifier.size(14.dp).padding(start = 4.dp)
                     )
                 }

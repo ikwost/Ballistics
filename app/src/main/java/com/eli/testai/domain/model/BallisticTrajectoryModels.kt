@@ -1,62 +1,83 @@
 package com.eli.testai.domain.model
 
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.eli.testai.R
+
 /**
  * Supported trajectory table display units
  */
 enum class TrajectoryUnitSystem(
-    val displayName: String,
+    @StringRes val nameRes: Int,
     val distanceUnitSymbol: String,
     val deviationUnitSymbol: String,
     val isMetric: Boolean
 ) {
-    METRIC("Metric (m / cm)", "m", "cm", true),
-    IMPERIAL("Imperial (yd / in)", "yd", "in", false)
+    METRIC(R.string.unit_system_metric, "m", "cm", true),
+    IMPERIAL(R.string.unit_system_imperial, "yd", "in", false);
+
+    val displayName: String
+        @Composable
+        get() = stringResource(nameRes)
 }
 
 /**
  * Angular correction units
  */
-enum class AngularCorrectionUnit(val displayName: String, val symbol: String) {
-    MOA("MOA", "MOA"),
-    MIL("MIL (MRAD)", "MIL"),
-    CLICKS_MOA("1/4 MOA Clicks", "clk"),
-    CLICKS_MIL("0.1 MIL Clicks", "clk")
+enum class AngularCorrectionUnit(@StringRes val nameRes: Int, val symbol: String) {
+    MOA(R.string.unit_moa, "MOA"),
+    MIL(R.string.unit_mil, "MIL"),
+    CLICKS_MOA(R.string.unit_clicks_moa, "clk"),
+    CLICKS_MIL(R.string.unit_clicks_mil, "clk");
+
+    val displayName: String
+        @Composable
+        get() = stringResource(nameRes)
 }
 
 /**
  * Displayable columns in Ballistic Trajectory Table
  */
 enum class BallisticColumn(
-    val title: String,
+    @StringRes val titleRes: Int,
     val isRemovable: Boolean = true
 ) {
-    DISTANCE("Distance", isRemovable = false),
-    ELEVATION("Elevation", isRemovable = true),
-    SCOPE_CORRECTION("Scope", isRemovable = true),
-    VELOCITY("Velocity", isRemovable = true),
-    ENERGY("Energy", isRemovable = true),
-    FLIGHT_TIME("Time", isRemovable = true)
+    DISTANCE(R.string.col_distance, isRemovable = false),
+    ELEVATION(R.string.col_elevation, isRemovable = true),
+    SCOPE_CORRECTION(R.string.col_scope, isRemovable = true),
+    VELOCITY(R.string.col_velocity, isRemovable = true),
+    ENERGY(R.string.col_energy, isRemovable = true),
+    FLIGHT_TIME(R.string.col_flight_time, isRemovable = true);
+
+    val title: String
+        @Composable
+        get() = stringResource(titleRes)
 }
 
 /**
  * Caliber / Ammo trajectory preset configuration
  */
 enum class AmmoTrajectoryPreset(
-    val displayName: String,
+    @StringRes val nameRes: Int,
     val defaultCaliber: CaliberPreset,
     val defaultMuzzleVelocityMps: Float, // m/s
     val defaultBCG1: Float,             // G1 Ballistic Coefficient
     val defaultSightHeightInches: Float
 ) {
-    NATO_556_M855("5.56 NATO (62gr M855)", CaliberPreset.CAL_223_REM, 930f, 0.304f, 2.60f),
-    NATO_556_M193("5.56 NATO (55gr M193)", CaliberPreset.CAL_223_REM, 975f, 0.243f, 2.60f),
-    WIN_308_M118LR(".308 Win (175gr M118LR)", CaliberPreset.CAL_308_WIN, 790f, 0.496f, 1.50f),
-    AK_762_39("7.62x39mm (123gr FMJ)", CaliberPreset.CAL_762_39, 710f, 0.294f, 1.90f),
-    BLK_300_SUPER(".300 BLK Supersonic (125gr)", CaliberPreset.CAL_300_BLK, 675f, 0.320f, 2.60f),
-    BLK_300_SUB(".300 BLK Subsonic (220gr)", CaliberPreset.CAL_300_BLK, 315f, 0.450f, 2.60f),
-    CREEDMOOR_65("6.5 Creedmoor (140gr ELD)", CaliberPreset.CAL_65_CREEDMOOR, 825f, 0.625f, 1.50f),
-    LUGER_9MM("9mm Luger (115gr FMJ)", CaliberPreset.CAL_9MM, 360f, 0.145f, 1.10f),
-    RIMFIRE_22LR(".22 LR (40gr LRN)", CaliberPreset.CAL_22LR, 330f, 0.125f, 1.50f);
+    NATO_556_M855(R.string.ammo_preset_nato_556_m855, CaliberPreset.CAL_223_REM, 930f, 0.304f, 2.60f),
+    NATO_556_M193(R.string.ammo_preset_nato_556_m193, CaliberPreset.CAL_223_REM, 975f, 0.243f, 2.60f),
+    WIN_308_M118LR(R.string.ammo_preset_win_308_m118lr, CaliberPreset.CAL_308_WIN, 790f, 0.496f, 1.50f),
+    AK_762_39(R.string.ammo_preset_ak_762_39, CaliberPreset.CAL_762_39, 710f, 0.294f, 1.90f),
+    BLK_300_SUPER(R.string.ammo_preset_blk_300_super, CaliberPreset.CAL_300_BLK, 675f, 0.320f, 2.60f),
+    BLK_300_SUB(R.string.ammo_preset_blk_300_sub, CaliberPreset.CAL_300_BLK, 315f, 0.450f, 2.60f),
+    CREEDMOOR_65(R.string.ammo_preset_creedmoor_65, CaliberPreset.CAL_65_CREEDMOOR, 825f, 0.625f, 1.50f),
+    LUGER_9MM(R.string.ammo_preset_luger_9mm, CaliberPreset.CAL_9MM, 360f, 0.145f, 1.10f),
+    RIMFIRE_22LR(R.string.ammo_preset_rimfire_22lr, CaliberPreset.CAL_22LR, 330f, 0.125f, 1.50f);
+
+    val displayName: String
+        @Composable
+        get() = stringResource(nameRes)
 
     val defaultMuzzleVelocityFps: Float
         get() = defaultMuzzleVelocityMps * 3.28084f
@@ -71,16 +92,20 @@ enum class AmmoTrajectoryPreset(
  */
 data class RiserPreset(
     val heightInches: Float,
-    val label: String
+    @StringRes val labelRes: Int
 ) {
+    val label: String
+        @Composable
+        get() = stringResource(labelRes)
+
     companion object {
         val PRESETS = listOf(
-            RiserPreset(0.00f, "Riser: Absent (0.0\")"),
-            RiserPreset(0.20f, "Absolute Cowitness (+0.20\")"),
-            RiserPreset(0.36f, "Lower 1/3 Cowitness (+0.36\")"),
-            RiserPreset(0.49f, "1.70\" Badger C1 (+0.49\")"),
-            RiserPreset(0.72f, "1.93\" Tall Mount (+0.72\")"),
-            RiserPreset(1.05f, "2.26\" Unity FAST (+1.05\")")
+            RiserPreset(0.00f, R.string.riser_preset_absent),
+            RiserPreset(0.20f, R.string.riser_preset_absolute_cowitness),
+            RiserPreset(0.36f, R.string.riser_preset_lower_third),
+            RiserPreset(0.49f, R.string.riser_preset_badger_c1),
+            RiserPreset(0.72f, R.string.riser_preset_tall_193),
+            RiserPreset(1.05f, R.string.riser_preset_unity_fast)
         )
     }
 }

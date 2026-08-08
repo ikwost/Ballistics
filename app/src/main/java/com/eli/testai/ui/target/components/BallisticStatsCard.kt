@@ -91,9 +91,10 @@ fun BallisticStatsCard(
                 // Header row: Group Title + Shot Count badge
                 Row(
                     modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val groupTitle = activeGroup?.let { "Group ${it.name}" } ?: "Shot Group"
+                    val groupTitle = activeGroup?.let { stringResource(R.string.label_group_name_format, it.name) } ?: stringResource(R.string.default_shot_group)
                     val groupColor = activeGroup?.let { Color(it.colorHex) } ?: MaterialTheme.colorScheme.primary
                     
                     Text(
@@ -102,8 +103,6 @@ fun BallisticStatsCard(
                         fontWeight = FontWeight.Bold,
                         color = groupColor
                     )
-
-                    Spacer(modifier = Modifier.weight(1f))
 
                     Surface(
                         shape = RoundedCornerShape(12.dp),
@@ -136,7 +135,7 @@ fun BallisticStatsCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Build,
-                            contentDescription = "Scope Adjustments",
+                            contentDescription = stringResource(R.string.recommended_correction),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.size(24.dp)
                         )
@@ -144,7 +143,7 @@ fun BallisticStatsCard(
                         
                         Column {
                             Text(
-                                text = "RECOMMENDED CORRECTION",
+                                text = stringResource(R.string.recommended_correction),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Black,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
@@ -156,7 +155,7 @@ fun BallisticStatsCard(
                             
                             val scopeText = if (frontClicks != null) {
                                 val frontDir = if (frontClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down)
-                                "Front: $frontDir ${kotlin.math.abs(frontClicks)} clk | Rear: $windDir ${kotlin.math.abs(result.windageClicks)} clk"
+                                stringResource(R.string.front_rear_adjustment_format, frontDir, kotlin.math.abs(frontClicks), windDir, kotlin.math.abs(result.windageClicks))
                             } else {
                                 stringResource(
                                     R.string.scope_adjustment_format,
@@ -193,7 +192,7 @@ fun BallisticStatsCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         val spreadText = if (result.shotCount == 1) {
-                            "1 Shot (Zero)"
+                            stringResource(R.string.one_shot_zero)
                         } else if (calibration.unit == MeasurementUnit.INCHES) {
                             stringResource(R.string.format_inches_val, result.extremeSpreadInches)
                         } else {
@@ -213,7 +212,7 @@ fun BallisticStatsCard(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        val moaText = if (result.shotCount == 1) "1 Shot" else stringResource(R.string.format_moa_val, result.extremeSpreadMOA)
+                        val moaText = if (result.shotCount == 1) stringResource(R.string.one_shot) else stringResource(R.string.format_moa_val, result.extremeSpreadMOA)
                         Text(
                             text = moaText,
                             style = MaterialTheme.typography.titleMedium.withTabularDigits(),

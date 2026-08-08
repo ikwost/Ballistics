@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">TestAi</string>
-    <string name="app_title">Calculadora de Precisión Ballistic-X</string>
+    <string name="app_name">Ballistic Pro</string>
+    <string name="app_title">Calculadora de Precisión Ballistic Pro</string>
     <string name="target_photo_cd">Foto del Blanco</string>
     <string name="take_photo_camera">📷 Tomar foto con la cámara</string>
     <string name="pick_photo_gallery">🖼️ Seleccionar foto de la galería</string>
@@ -11,8 +11,8 @@
     <string name="clear_impacts_cd">Borrar impactos</string>
     <string name="reset_calibration_cd">Restablecer calibración</string>
     <string name="mode_calibrate">1. Calibrar</string>
-    <string name="mode_mark_shots">2. Marcar disparos</string>
-    <string name="mode_aim_point">3. Punto de mira</string>
+    <string name="mode_aim_point">2. Punto de mira</string>
+    <string name="mode_mark_shots">3. Marcar disparos</string>
     <string name="distance_yds_format">%1$d YDS</string>
     <string name="distance_yards_format">%1$d Yardas</string>
     <string name="scale_inches_format">Escala: %1$.1f\"</string>
@@ -28,7 +28,7 @@
     <string name="instruction_calibrate">Toque 2 puntos en la línea de referencia del blanco para establecer la escala</string>
     <string name="instruction_mark_impacts">Toque el centro de cada impacto de bala</string>
     <string name="instruction_set_aim_point">Toque el punto de mira (centro de la diana)</string>
-    <string name="header_ballistic_x">BALLISTIC-X</string>
+    <string name="header_ballistic_x">BALLISTIC PRO</string>
     <string name="header_caliber_distance_format">%1$s @ %2$d YDS</string>
     <string name="label_group_size">TAMAÑO DE GRUPO</string>
     <string name="label_angular_moa">MOA ANGULAR</string>
@@ -51,4 +51,232 @@
     <string name="label_group_name_format">Grupo %1$s</string>
     <string name="btn_save">Guardar</string>
     <string name="btn_cancel">Cancelar</string>
+
+    <!-- Ballistic Table UI Strings (Spanish) -->
+    <string name="ballistic_table_title">Tabla de Trayectoria Balística</string>
+    <string name="ammo_preset">Ajuste de Munición</string>
+    <string name="muzzle_velocity">Velocidad de Salida</string>
+    <string name="ballistic_coefficient">Coeficiente Balístico (G1)</string>
+    <string name="zero_distance">Distancia de Cero</string>
+    <string name="sight_height">Altura de Mira</string>
+    <string name="riser_height">Altura de Elevador de Mira</string>
+    <string name="unit_system">Sistema de Unidades</string>
+    <string name="custom_distances">Distancias Personalizadas</string>
+    <string name="add_distance">Añadir Distancia</string>
+    <string name="share_table">Compartir Tabla</string>
+    <string name="near_zero">Cero Cercano</string>
+    <string name="far_zero">Rango Cero Lejano</string>
+    <string name="peak_apex">Altura Máxima Apex</string>
+    <string name="enter_custom_distance">Ingrese distancia personalizada</string>
+    <string name="invalid_distance_error">Por favor ingrese una distancia válida (1 - 2000)</string>
+    <string name="back">Atrás</string>
+
+    <!-- Refactored Localized Enum Names (Spanish) -->
+    <string name="gun_type_ar15">AR-15 / M4 / M16</string>
+    <string name="gun_type_ar10">AR-10 / SR-25 (Plataforma .308)</string>
+    <string name="gun_type_bolt_action">Rifle de Cerrojo</string>
+    <string name="gun_type_ak47">AK-47 / AK-74</string>
+    <string name="gun_type_handgun">Pistola / Arma corta (Miras de hierro)</string>
+    <string name="gun_type_handgun_rmr">Pistola con Punto Rojo (RMR)</string>
+    <string name="gun_type_pcc">PCC / Carabina 9mm</string>
+    <string name="gun_type_rimfire">Fuego Anular .22 LR</string>
+    <string name="gun_type_shotgun_slug">Escopeta (Bala/Slug)</string>
+
+    <string name="unit_inches_label">Pulgadas</string>
+    <string name="unit_cm_label">Centímetros</string>
+    <string name="unit_yards_label">Yardas</string>
+    <string name="unit_meters_label">Metros</string>
+    <string name="unit_symbol_yds">YDS</string>
+    <string name="unit_symbol_m">M</string>
+
+    <string name="turret_quarter_moa">1/4 MOA</string>
+    <string name="turret_half_moa">1/2 MOA</string>
+    <string name="turret_eighth_moa">1/8 MOA</string>
+    <string name="turret_tenth_mil">0.1 MIL</string>
+    <string name="turret_half_tenth_mil">0.05 MIL</string>
+
+    <string name="unit_system_metric">Métrico (m / cm)</string>
+    <string name="unit_system_imperial">Imperial (yd / in)</string>
+
+    <string name="unit_moa">MOA</string>
+    <string name="unit_mil">MIL (MRAD)</string>
+    <string name="unit_clicks_moa">Clics 1/4 MOA</string>
+    <string name="unit_clicks_mil">Clics 0.1 MIL</string>
+
+    <string name="col_distance">Distancia</string>
+    <string name="col_elevation">Elevación</string>
+    <string name="col_scope">Mira</string>
+    <string name="col_velocity">Velocidad</string>
+    <string name="col_energy">Energía</string>
+    <string name="col_flight_time">Tiempo</string>
+
+    <string name="ammo_preset_nato_556_m855">5.56 OTAN (62gr M855)</string>
+    <string name="ammo_preset_nato_556_m193">5.56 OTAN (55gr M193)</string>
+    <string name="ammo_preset_win_308_m118lr">.308 Win (175gr M118LR)</string>
+    <string name="ammo_preset_ak_762_39">7.62x39mm (123gr FMJ)</string>
+    <string name="ammo_preset_blk_300_super">.300 BLK Supersónico (125gr)</string>
+    <string name="ammo_preset_blk_300_sub">.300 BLK Subsónico (220gr)</string>
+    <string name="ammo_preset_creedmoor_65">6.5 Creedmoor (140gr ELD)</string>
+    <string name="ammo_preset_luger_9mm">9mm Luger (115gr FMJ)</string>
+    <string name="ammo_preset_rimfire_22lr">.22 LR (40gr LRN)</string>
+
+    <string name="riser_preset_absent">Elevador: Ausente (0.0\")</string>
+    <string name="riser_preset_absent_short">Ausente</string>
+    <string name="riser_preset_absolute_cowitness">Co-witness Absoluto (+0.20\")</string>
+    <string name="riser_preset_lower_third">Co-witness 1/3 Inferior (+0.36\")</string>
+    <string name="riser_preset_badger_c1">1.70\" Badger C1 (+0.49\")</string>
+    <string name="riser_preset_tall_193">Montura Alta 1.93\" (+0.72\")</string>
+    <string name="riser_preset_unity_fast">2.26\" Unity FAST (+1.05\")</string>
+
+    <!-- Additional Extracted UI Labels & Buttons (Spanish) -->
+    <string name="label_gun">Arma</string>
+    <string name="label_reference">Referencia</string>
+    <string name="label_length_format">Longitud (%1$s)</string>
+    <string name="label_riser">Elevador</string>
+    <string name="label_caliber">Calibre</string>
+    <string name="label_clicks">Clics</string>
+    <string name="label_target">Blanco</string>
+    <string name="label_zero">Cero</string>
+    <string name="btn_continue">Continuar</string>
+    <string name="calibrated_format">Calibrado (%1$s)</string>
+    <string name="aim_point_set">Punto de mira establecido</string>
+    <string name="recommended_correction">CORRECCIÓN RECOMENDADA</string>
+    <string name="front_rear_adjustment_format">Delantera: %1$s %2$d clics | Trasera: %3$s %4$d clics</string>
+    <string name="one_shot_zero">1 Disparo (Cero)</string>
+    <string name="one_shot">1 Disparo</string>
+    <string name="default_shot_group">Grupo de disparos</string>
+    <string name="no_target_photo_selected">Ninguna foto del blanco seleccionada</string>
+    <string name="add_photo_instruction">Añada una foto del blanco para calibrar la escala y medir grupos:</string>
+    <string name="add_target_photo">Añadir foto del blanco</string>
+    <string name="gallery">Galería</string>
+    <string name="camera">Cámara</string>
+    <string name="scan_target_mlkit">Escanear blanco (Google ML Kit)</string>
+    <string name="target_photo_options">Opciones de foto del blanco</string>
+    <string name="more_options">Más opciones</string>
+    <string name="save_target_session">Guardar sesión del blanco</string>
+    <string name="session_notes_metadata">Notas de sesión y metadatos del rifle</string>
+    <string name="reset_calibration">Restablecer calibración</string>
+    <string name="options">Opciones</string>
+    <string name="btn_apply">Aplicar</string>
+    <string name="btn_select">Seleccionar</string>
+    <string name="err_value_empty">El valor no puede estar vacío</string>
+    <string name="err_invalid_number">Ingrese un número válido</string>
+    <string name="err_length_min">La longitud debe ser mayor que 0</string>
+    <string name="err_riser_range">Ingrese una altura entre 0 y 5 pulgadas</string>
+    <string name="err_distance_range">Ingrese una distancia entre 1 y 3000</string>
+    <string name="msg_session_saved">Análisis de sesión guardado en la base de datos</string>
+    <string name="msg_calibrate_scale_first">Primero calibre la escala tocando 2 puntos en la línea de referencia</string>
+    <string name="msg_set_aim_point_first">Primero establezca el punto de mira tocando el centro del blanco</string>
+    <string name="msg_scanned_cropped">Documento escaneado y recortado. Calibración restablecida.</string>
+    <string name="msg_select_photo_first">Seleccione o tome una foto del blanco primero</string>
+    <string name="msg_scanned_mlkit">Blanco escaneado con Google ML Kit Document Scanner</string>
+    <string name="msg_err_document_scanner">No se pudo iniciar el escáner de documentos: %1$s</string>
+    <string name="ammo_rifle_params">Parámetros de munición y rifle</string>
+    <string name="zero_distance_format">Distancia de cero (%1$s)</string>
+    <string name="err_min_1">Mínimo 1</string>
+    <string name="err_max_2000">Máximo 2000</string>
+    <string name="riser_height_inches">Altura de elevador (pulgadas)</string>
+    <string name="err_riser_min">Debe ser 0 o mayor</string>
+    <string name="err_riser_max">Máximo 3.0 pulgadas</string>
+    <string name="err_required">Requerido</string>
+    <string name="err_invalid">Inválido</string>
+    <string name="err_min_velocity">Mín 50 m/s</string>
+    <string name="err_max_velocity">Máx 2000 m/s</string>
+    <string name="err_min_bc">Mín 0.01</string>
+    <string name="err_max_bc">Máx 1.50</string>
+    <string name="distance_label_format">Distancia (%1$s)</string>
+    <string name="btn_column">Columna</string>
+    <string name="add_remove_columns_title">Añadir / Eliminar columnas de la tabla</string>
+    <string name="col_distance_header">DISTANCIA</string>
+    <string name="col_scope_header_format">MIRA [%1$s]</string>
+    <string name="select_scope_unit_cd">Seleccionar unidad de mira</string>
+    <string name="col_elevation_header_format">ELEVACIÓN [%1$s]</string>
+    <string name="select_elevation_unit_cd">Seleccionar unidad de elevación</string>
+    <string name="col_speed_header_format">VELOCIDAD (%1$s)</string>
+    <string name="col_energy_header_format">ENERGÍA (%1$s)</string>
+    <string name="col_time_header">TIEMPO (ms)</string>
+    <string name="badge_zero">CERO</string>
+    <string name="cd_remove_custom_distance">Eliminar distancia personalizada</string>
+    <string name="chart_title">Perfil de trayectoria de la bala</string>
+    <string name="chart_subtitle_format">Boca (0 %1$s) a %2$d %3$s</string>
+    <string name="legend_rise">Elevación (+)</string>
+    <string name="legend_drop">Caída (-)</string>
+    <string name="line_of_sight_label">Línea de mira (0)</string>
+    <string name="cd_clear_inspection">Limpiar inspección</string>
+    <string name="cd_back_to_list">Volver a la lista</string>
+    <string name="custom_title_format">%1$s personalizado</string>
+    <string name="info_title_format">Información de %1$s</string>
+    <string name="cd_parameter_explanation">Explicación del parámetro</string>
+    <string name="no_options_available">No hay opciones disponibles</string>
+    <string name="custom_option_default">Personalizado...</string>
+    <string name="section_active_specs">Especificaciones de selección activa</string>
+    <string name="section_what_is_it">¿Qué es?</string>
+    <string name="section_how_it_influences">Cómo influye en los cálculos</string>
+    <string name="section_recommended_tips">Uso recomendado y consejos</string>
+    <string name="err_failed_calculate_trajectory">Error al calcular la trayectoria.</string>
+    <string name="export_table_title">TABLA DE TRAYECTORIA BALÍSTICA</string>
+    <string name="export_setup_title">Configuración de munición y rifle</string>
+    <string name="export_footer">Generado por Calculadora Balística TestAi</string>
+
+    <!-- Accessibility Content Descriptions (Spanish) -->
+    <string name="cd_undo_back">Deshacer / Volver</string>
+    <string name="cd_toggle_bottom_info">Alternar vista de información inferior</string>
+    <string name="cd_zoom_in">Acercar</string>
+    <string name="cd_zoom_out">Alejar</string>
+    <string name="cd_rotate_photo_90">Rotar foto 90°</string>
+    <string name="cd_manual_crop">Recorte manual y perspectiva</string>
+    <string name="cd_reset_zoom">Restablecer zoom</string>
+    <string name="cd_discard_scan">Descartar escaneo</string>
+    <string name="cd_approve_scan">Aprobar escaneo y recorte</string>
+    <string name="cd_dot_1">Punto 1</string>
+    <string name="cd_dot_2">Punto 2</string>
+    <string name="scale_canvas_format">Escala: %1$.2f %2$s</string>
+    <string name="poa_group_format">Punto de mira %1$s</string>
+    <string name="es_group_format">[%1$s] Dispersión: %2$.2f MOA</string>
+
+    <!-- Parameter Explanations Strings (Spanish) -->
+    <string name="exp_gun_type_title">Tipo de arma</string>
+    <string name="exp_gun_type_what">La clasificación del arma de fuego utilizada para el análisis del blanco (p. ej., Carabina AR-15, Pistola, Rifle de cerrojo de precisión o Escopeta).</string>
+    <string name="exp_gun_type_influence">Establece perfiles de calibre predeterminados, métricas de dispersión del grupo y escala de referencia ajustados a la geometría del arma.</string>
+    <string name="exp_gun_type_tips">Seleccione AR-15 / Carabina para rifles deportivos modernos o Pistola para agrupaciones con arma corta.</string>
+
+    <string name="exp_scale_title">Escala de referencia</string>
+    <string name="exp_scale_what">Una longitud física conocida en el papel del blanco (p. ej. un cuadrado de cuadrícula de 1.0 pulgada, caja de 2.5 cm o círculo de 10 cm).</string>
+    <string name="exp_scale_influence">Calibra la relación exacta de píxel a pulgada/cm de la foto, permitiendo calcular el diámetro del grupo, MOA y MRAD con precisión submilimétrica.</string>
+    <string name="exp_scale_tips">Trace una línea entre dos puntos de longitud conocida en su blanco y seleccione esa longitud exacta.</string>
+
+    <string name="exp_riser_title">Altura de elevador de mira</string>
+    <string name="exp_riser_what">El desplazamiento de altura de la línea central óptica del punto rojo o mira sobre la línea base del cajón de mecanismos.</string>
+    <string name="exp_riser_influence">Crucial para el cálculo de la trayectoria a corta distancia. Determina la compensación mecánica a corta distancia frente a la distancia de cero.</string>
+    <string name="exp_riser_tips">Use +0.36\" para monturas estándar lower 1/3, +0.72\" para monturas 1.93\", o +1.05\" para monturas Unity FAST 2.26\".</string>
+
+    <string name="exp_caliber_title">Calibre</string>
+    <string name="exp_caliber_what">El diámetro del proyectil disparado (p. ej., 5.56mm / .223, 9mm Luger, .308 Win, 6.5 Creedmoor).</string>
+    <string name="exp_caliber_influence">Escala el gráfico de los impactos de bala en la imagen y determina los parámetros de arrastre aerodinámico.</string>
+    <string name="exp_caliber_tips">Haga coincidir con el calibre exacto marcado en la caja de munición.</string>
+
+    <string name="exp_turret_title">Clics de torreta de mira</string>
+    <string name="exp_turret_what">El valor de ajuste angular de 1 clic en las torretas de elevación/deriva de su mira o punto rojo (p. ej., 0.1 MIL, 1/4 MOA).</string>
+    <string name="exp_turret_influence">Calcula el número exacto de clics de torreta necesarios para desplazar el centro del grupo al centro de la diana.</string>
+    <string name="exp_turret_tips">Verifique la tapa de la torreta: 0.1 MIL (1 cm a 100m) o 1/4 MOA (0.25\" a 100yd).</string>
+
+    <string name="exp_target_dist_title">Distancia al blanco</string>
+    <string name="exp_target_dist_what">La distancia en línea de visión desde la boca del rifle hasta el blanco (p. ej., 100 yardas, 300 metros).</string>
+    <string name="exp_target_dist_influence">Escala la dispersión angular del grupo (MOA / MRAD) y calcula la caída de trayectoria, pérdida de velocidad y tiempo de vuelo.</string>
+    <string name="exp_target_dist_tips">Use 100 yardas / metros para pruebas de precisión o 25-50 yardas para el colimado de carabina.</string>
+
+    <string name="exp_zero_dist_title">Distancia de cero</string>
+    <string name="exp_zero_dist_what">La distancia en la que el punto de impacto intercepta la línea de mira sin corrección vertical.</string>
+    <string name="exp_zero_dist_influence">Establece el punto de mira de referencia para la curva de trayectoria.</string>
+    <string name="exp_zero_dist_tips">Cero de 50yd / 200yd para rifles AR-15 5.56 OTAN; cero de 100yd para miras de precisión.</string>
+
+    <string name="exp_unit_sys_title">Sistema de unidades</string>
+    <string name="exp_unit_sys_what">El sistema de unidades utilizado en la aplicación (Imperial vs Métrico).</string>
+    <string name="exp_unit_sys_influence">Determina las unidades de visualización en la tabla de datos, ejes del gráfico y exportaciones.</string>
+    <string name="exp_unit_sys_tips">Elija Imperial para miras MOA y yardas, o Métrico para miras MRAD y metros.</string>
+
+    <string name="exp_ammo_title">Ajuste de munición</string>
+    <string name="exp_ammo_what">Un perfil de munición preconfigurado que contiene masa, velocidad de salida y coeficiente balístico G1.</string>
+    <string name="exp_ammo_influence">Impulsa las ecuaciones de vuelo aerodinámico, curvas de caída de trayectoria, velocidad restante y energía.</string>
+    <string name="exp_ammo_tips">Seleccione 5.56 OTAN M193 para munición AR-15 de 55gr o 6.5 Creedmoor para competición.</string>
 </resources>

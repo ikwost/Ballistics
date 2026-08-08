@@ -64,7 +64,7 @@ fun BallisticParametersRow(
             AnalysisMode.CALIBRATE_SCALE -> {
                 // Gun Type Selector
                 ParameterDropdownChip(
-                    label = "Gun",
+                    label = stringResource(R.string.label_gun),
                     selectedValueText = calibration.gunType.displayName,
                     options = GunTypePreset.entries,
                     optionLabel = { it.displayName },
@@ -99,10 +99,11 @@ fun BallisticParametersRow(
                 } else {
                     stringResource(R.string.scale_cm_format, calibration.referenceLength)
                 }
-                val unitLabel = if (calibration.unit == MeasurementUnit.INCHES) "Inches" else "Centimeters"
+                val unitLabel = if (calibration.unit == MeasurementUnit.INCHES) stringResource(R.string.unit_inches_label) else stringResource(R.string.unit_cm_label)
+                val errLengthMin = stringResource(R.string.err_length_min)
 
                 ParameterDropdownChip(
-                    label = "Reference",
+                    label = stringResource(R.string.label_reference),
                     selectedValueText = scaleText,
                     options = currentScalePresets,
                     optionLabel = { len ->
@@ -110,34 +111,38 @@ fun BallisticParametersRow(
                         else stringResource(R.string.cm_format, len)
                     },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateReferenceLength(it)) },
-                    customInputLabel = "Length ($unitLabel)",
+                    customInputLabel = stringResource(R.string.label_length_format, unitLabel),
                     customCurrentValue = calibration.referenceLength.toString(),
                     onApplyCustom = { len -> onAction(TargetAnalysisUiAction.UpdateReferenceLength(len)) },
-                    customValidate = { len -> if (len <= 0f) "Length must be greater than 0" else null },
+                    customValidate = { len -> if (len <= 0f) errLengthMin else null },
                     explanation = ParameterExplanations.REFERENCE_SCALE
                 )
             }
 
             AnalysisMode.MARK_IMPACTS -> {
                 // Riser Selector
-                val riserText = if (calibration.isRiserAbsent) "Absent" else "+${calibration.riserHeightInches}\""
+                val absentText = stringResource(R.string.riser_preset_absent_short)
+                val riserText = if (calibration.isRiserAbsent) absentText else "+${calibration.riserHeightInches}\""
+                val errRiserRange = stringResource(R.string.err_riser_range)
+                val riserHeightInchesLabel = stringResource(R.string.riser_height_inches)
+
                 ParameterDropdownChip(
-                    label = "Riser",
+                    label = stringResource(R.string.label_riser),
                     selectedValueText = riserText,
                     options = riserPresets,
                     optionLabel = { it.second },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateRiserHeight(it.first)) },
-                    customInputLabel = "Riser Height (Inches)",
+                    customInputLabel = riserHeightInchesLabel,
                     customCurrentValue = calibration.riserHeightInches.toString(),
                     onApplyCustom = { height -> onAction(TargetAnalysisUiAction.UpdateRiserHeight(height)) },
-                    customValidate = { height -> if (height < 0f || height > 5f) "Enter height between 0 and 5 inches" else null },
+                    customValidate = { height -> if (height < 0f || height > 5f) errRiserRange else null },
                     customKeyboardType = KeyboardType.Decimal,
                     explanation = ParameterExplanations.RISER_HEIGHT
                 )
 
                 // Caliber Selector
                 ParameterDropdownChip(
-                    label = "Caliber",
+                    label = stringResource(R.string.label_caliber),
                     selectedValueText = calibration.caliber.displayName,
                     options = CaliberPreset.entries,
                     optionLabel = { it.displayName },
@@ -147,7 +152,7 @@ fun BallisticParametersRow(
 
                 // Turret Increment Selector
                 ParameterDropdownChip(
-                    label = "Clicks",
+                    label = stringResource(R.string.label_clicks),
                     selectedValueText = calibration.turretIncrement.displayName,
                     options = TurretIncrement.entries,
                     optionLabel = { it.displayName },
@@ -177,31 +182,33 @@ fun BallisticParametersRow(
                     )
                 }
 
+                val errDistRange = stringResource(R.string.err_distance_range)
+
                 // Target Distance Selector
                 ParameterDropdownChip(
-                    label = "Target",
+                    label = stringResource(R.string.label_target),
                     selectedValueText = "${calibration.distanceValue.toInt()} ${calibration.distanceUnit.symbol}",
                     options = presetDistances,
                     optionLabel = { "${it.toInt()} ${calibration.distanceUnit.symbol}" },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateDistance(it)) },
-                    customInputLabel = "Distance (${calibration.distanceUnit.symbol})",
+                    customInputLabel = stringResource(R.string.distance_label_format, calibration.distanceUnit.symbol),
                     customCurrentValue = calibration.distanceValue.roundToInt().toString(),
                     onApplyCustom = { dist -> onAction(TargetAnalysisUiAction.UpdateDistance(dist)) },
-                    customValidate = { dist -> if (dist < 1f || dist > 3000f) "Enter distance between 1 and 3000" else null },
+                    customValidate = { dist -> if (dist < 1f || dist > 3000f) errDistRange else null },
                     explanation = ParameterExplanations.TARGET_DISTANCE
                 )
 
                 // Zero Distance Selector
                 ParameterDropdownChip(
-                    label = "Zero",
+                    label = stringResource(R.string.label_zero),
                     selectedValueText = "${calibration.zeroDistanceValue.toInt()} ${calibration.distanceUnit.symbol}",
                     options = presetZeroDistances,
                     optionLabel = { "${it.toInt()} ${calibration.distanceUnit.symbol}" },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateZeroDistance(it)) },
-                    customInputLabel = "Zero Distance (${calibration.distanceUnit.symbol})",
+                    customInputLabel = stringResource(R.string.zero_distance_format, calibration.distanceUnit.symbol),
                     customCurrentValue = calibration.zeroDistanceValue.roundToInt().toString(),
                     onApplyCustom = { zeroDist -> onAction(TargetAnalysisUiAction.UpdateZeroDistance(zeroDist)) },
-                    customValidate = { zeroDist -> if (zeroDist < 1f || zeroDist > 3000f) "Enter distance between 1 and 3000" else null },
+                    customValidate = { zeroDist -> if (zeroDist < 1f || zeroDist > 3000f) errDistRange else null },
                     explanation = ParameterExplanations.ZERO_DISTANCE
                 )
             }

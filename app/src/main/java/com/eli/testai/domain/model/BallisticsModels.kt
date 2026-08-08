@@ -1,24 +1,36 @@
 package com.eli.testai.domain.model
 
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
+import com.eli.testai.R
 
 /**
  * Supported measurement units for scale reference length
  */
-enum class MeasurementUnit(val label: String, val symbol: String) {
-    INCHES("Inches", "in"),
-    CENTIMETERS("Centimeters", "cm")
+enum class MeasurementUnit(@StringRes val nameRes: Int, val symbol: String) {
+    INCHES(R.string.unit_inches_label, "in"),
+    CENTIMETERS(R.string.unit_cm_label, "cm");
+
+    val label: String
+        @Composable
+        get() = stringResource(nameRes)
 }
 
 /**
  * Optic Turret Increment for Alteration To Zero (ATZ) calculations
  */
-enum class TurretIncrement(val displayName: String, val stepMOA: Float, val isMil: Boolean = false) {
-    MOA_QUARTER("1/4 MOA", 0.25f),
-    MOA_HALF("1/2 MOA", 0.5f),
-    MOA_EIGHTH("1/8 MOA", 0.125f),
-    MIL_TENTH("0.1 MIL", 0.343775f, isMil = true), // 0.1 MIL = ~0.3438 MOA (1 cm @ 100m)
-    MIL_HALF_TENTH("0.05 MIL", 0.171887f, isMil = true)
+enum class TurretIncrement(@StringRes val nameRes: Int, val stepMOA: Float, val isMil: Boolean = false) {
+    MOA_QUARTER(R.string.turret_quarter_moa, 0.25f),
+    MOA_HALF(R.string.turret_half_moa, 0.5f),
+    MOA_EIGHTH(R.string.turret_eighth_moa, 0.125f),
+    MIL_TENTH(R.string.turret_tenth_mil, 0.343775f, isMil = true), // 0.1 MIL = ~0.3438 MOA (1 cm @ 100m)
+    MIL_HALF_TENTH(R.string.turret_half_tenth_mil, 0.171887f, isMil = true);
+
+    val displayName: String
+        @Composable
+        get() = stringResource(nameRes)
 }
 
 /**
@@ -49,20 +61,24 @@ enum class CaliberPreset(val displayName: String, val diameterInches: Float) {
  * Rifle / Firearm Type Preset for automatic baseline sight height & defaults
  */
 enum class GunTypePreset(
-    val displayName: String,
+    @StringRes val nameRes: Int,
     val defaultCaliber: CaliberPreset,
     val baseSightHeightInches: Float,
     val defaultTurret: TurretIncrement
 ) {
-    AR15("AR-15 / M4 / M16", CaliberPreset.CAL_223_REM, 2.60f, TurretIncrement.MOA_HALF),
-    AR10("AR-10 / SR-25 (.308 Platform)", CaliberPreset.CAL_308_WIN, 2.65f, TurretIncrement.MOA_QUARTER),
-    BOLT_ACTION("Bolt Action Rifle", CaliberPreset.CAL_308_WIN, 1.50f, TurretIncrement.MOA_QUARTER),
-    AK47("AK-47 / AK-74", CaliberPreset.CAL_762_39, 1.90f, TurretIncrement.MOA_HALF),
-    HANDGUN("Handgun / Pistol (Iron Sights)", CaliberPreset.CAL_9MM, 0.80f, TurretIncrement.MOA_HALF),
-    HANDGUN_RMR("Handgun w/ Red Dot (RMR)", CaliberPreset.CAL_9MM, 1.10f, TurretIncrement.MOA_HALF),
-    PCC("PCC / Carbine 9mm", CaliberPreset.CAL_9MM, 2.60f, TurretIncrement.MOA_HALF),
-    RIMFIRE("Rimfire .22 LR", CaliberPreset.CAL_22LR, 1.50f, TurretIncrement.MOA_QUARTER),
-    SHOTGUN_SLUG("Shotgun (Slug)", CaliberPreset.CAL_12GA_SLUG, 1.40f, TurretIncrement.MOA_HALF);
+    AR15(R.string.gun_type_ar15, CaliberPreset.CAL_223_REM, 2.60f, TurretIncrement.MOA_HALF),
+    AR10(R.string.gun_type_ar10, CaliberPreset.CAL_308_WIN, 2.65f, TurretIncrement.MOA_QUARTER),
+    BOLT_ACTION(R.string.gun_type_bolt_action, CaliberPreset.CAL_308_WIN, 1.50f, TurretIncrement.MOA_QUARTER),
+    AK47(R.string.gun_type_ak47, CaliberPreset.CAL_762_39, 1.90f, TurretIncrement.MOA_HALF),
+    HANDGUN(R.string.gun_type_handgun, CaliberPreset.CAL_9MM, 0.80f, TurretIncrement.MOA_HALF),
+    HANDGUN_RMR(R.string.gun_type_handgun_rmr, CaliberPreset.CAL_9MM, 1.10f, TurretIncrement.MOA_HALF),
+    PCC(R.string.gun_type_pcc, CaliberPreset.CAL_9MM, 2.60f, TurretIncrement.MOA_HALF),
+    RIMFIRE(R.string.gun_type_rimfire, CaliberPreset.CAL_22LR, 1.50f, TurretIncrement.MOA_QUARTER),
+    SHOTGUN_SLUG(R.string.gun_type_shotgun_slug, CaliberPreset.CAL_12GA_SLUG, 1.40f, TurretIncrement.MOA_HALF);
+
+    val displayName: String
+        @Composable
+        get() = stringResource(nameRes)
 
     companion object {
         fun default() = AR15
@@ -99,9 +115,13 @@ data class ShotGroup(
     val result: ShotGroupResult? = null
 )
 
-enum class DistanceUnit(val displayName: String, val symbol: String) {
-    YARDS("Yards", "YDS"),
-    METERS("Meters", "M")
+enum class DistanceUnit(@StringRes val nameRes: Int, val symbol: String) {
+    YARDS(R.string.unit_yards_label, "YDS"),
+    METERS(R.string.unit_meters_label, "M");
+
+    val displayName: String
+        @Composable
+        get() = stringResource(nameRes)
 }
 
 /**
