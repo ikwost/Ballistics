@@ -139,7 +139,13 @@
     <string name="label_zero">Zero</string>
     <string name="btn_continue">Continue</string>
     <string name="calibrated_format">Calibrated (%1$s)</string>
+    <string name="calibrated_success_title">Scale Set: %1$s</string>
+    <string name="calibrated_success_subtitle">Reference distance calibrated. Tap next to set Aim Point.</string>
     <string name="aim_point_set">Aim Point Set</string>
+    <string name="aim_point_success_title">Aim Point (POA) Fixed</string>
+    <string name="aim_point_success_subtitle">Bullseye center fixed. Tap next to mark shot impacts.</string>
+    <string name="btn_next_aim_point">Next: Aim Point</string>
+    <string name="btn_next_mark_shots">Next: Mark Shots</string>
     <string name="recommended_correction">RECOMMENDED CORRECTION</string>
     <string name="front_rear_adjustment_format">Front: %1$s %2$d clk | Rear: %3$s %4$d clk</string>
     <string name="one_shot_zero">1 Shot (Zero)</string>
