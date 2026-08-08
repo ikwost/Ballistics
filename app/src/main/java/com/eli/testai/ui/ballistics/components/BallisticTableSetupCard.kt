@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -30,7 +28,6 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
-import com.eli.testai.ui.target.components.CustomValueDialog
 import kotlin.math.roundToInt
 
 @Composable
@@ -39,13 +36,7 @@ fun BallisticTableSetupCard(
     onAction: (BallisticTableUiAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var unitMenuExpanded by remember { mutableStateOf(false) }
-    var caliberMenuExpanded by remember { mutableStateOf(false) }
-    var riserMenuExpanded by remember { mutableStateOf(false) }
-    var zeroDistanceMenuExpanded by remember { mutableStateOf(false) }
-
-    var showCustomZeroDialog by remember { mutableStateOf(false) }
-    var showCustomRiserDialog by remember { mutableStateOf(false) }
+    val zeroDistances = listOf(25f, 50f, 100f, 200f, 300f, 500f)
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -70,46 +61,30 @@ fun BallisticTableSetupCard(
                 ParameterDropdownField(
                     label = stringResource(R.string.unit_system),
                     valueText = if (state.isMetric) "Metric (m / cm)" else "Imperial (yd / in)",
-                    expanded = unitMenuExpanded,
-                    onExpandedChange = { unitMenuExpanded = it },
+                    options = TrajectoryUnitSystem.entries,
+                    optionLabel = { it.displayName },
+                    onOptionSelected = { onAction(BallisticTableUiAction.ToggleUnitSystem(it)) },
                     modifier = Modifier.weight(1f)
-                ) {
-                    TrajectoryUnitSystem.entries.forEach { unitSys ->
-                        DropdownMenuItem(
-                            text = { Text(unitSys.displayName) },
-                            onClick = {
-                                onAction(BallisticTableUiAction.ToggleUnitSystem(unitSys))
-                                unitMenuExpanded = false
-                            }
-                        )
-                    }
-                }
+                )
 
                 ParameterDropdownField(
                     label = stringResource(R.string.zero_distance),
                     valueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
-                    expanded = zeroDistanceMenuExpanded,
-                    onExpandedChange = { zeroDistanceMenuExpanded = it },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    listOf(25f, 50f, 100f, 200f, 300f, 500f).forEach { zeroDist ->
-                        DropdownMenuItem(
-                            text = { Text("Zero @ ${zeroDist.toInt()} ${state.unitSystem.distanceUnitSymbol}") },
-                            onClick = {
-                                onAction(BallisticTableUiAction.UpdateZeroDistance(zeroDist))
-                                zeroDistanceMenuExpanded = false
-                            }
-                        )
-                    }
-                    HorizontalDivider()
-                    DropdownMenuItem(
-                        text = { Text("Custom...", color = MaterialTheme.colorScheme.primary) },
-                        onClick = {
-                            zeroDistanceMenuExpanded = false
-                            showCustomZeroDialog = true
+                    options = zeroDistances,
+                    optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
+                    onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
+                    customInputLabel = "Zero Distance (${state.unitSystem.distanceUnitSymbol})",
+                    customCurrentValue = state.params.zeroDistance.toInt().toString(),
+                    onApplyCustom = { value -> onAction(BallisticTableUiAction.UpdateZeroDistance(value)) },
+                    customValidate = { value ->
+                        when {
+                            value < 1f -> "Minimum 1"
+                            value > 2000f -> "Maximum 2000"
+                            else -> null
                         }
-                    )
-                }
+                    },
+                    modifier = Modifier.weight(1f)
+                )
             }
 
             // Row 2: Caliber Preset & Optic Riser Mount
@@ -120,86 +95,33 @@ fun BallisticTableSetupCard(
                 ParameterDropdownField(
                     label = stringResource(R.string.ammo_preset),
                     valueText = state.params.ammoPreset.displayName,
-                    expanded = caliberMenuExpanded,
-                    onExpandedChange = { caliberMenuExpanded = it },
+                    options = AmmoTrajectoryPreset.entries,
+                    optionLabel = { it.displayName },
+                    onOptionSelected = { onAction(BallisticTableUiAction.SelectAmmoPreset(it)) },
                     modifier = Modifier.weight(1f)
-                ) {
-                    AmmoTrajectoryPreset.entries.forEach { preset ->
-                        DropdownMenuItem(
-                            text = { Text(preset.displayName) },
-                            onClick = {
-                                onAction(BallisticTableUiAction.SelectAmmoPreset(preset))
-                                caliberMenuExpanded = false
-                            }
-                        )
-                    }
-                }
+                )
 
                 ParameterDropdownField(
                     label = stringResource(R.string.riser_height),
                     valueText = if (state.params.riserHeightInches == 0f) "Absent (0.0\")" else "+${state.params.riserHeightInches}\"",
-                    expanded = riserMenuExpanded,
-                    onExpandedChange = { riserMenuExpanded = it },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    RiserPreset.PRESETS.forEach { preset ->
-                        DropdownMenuItem(
-                            text = { Text(preset.label) },
-                            onClick = {
-                                onAction(BallisticTableUiAction.UpdateRiserHeight(preset.heightInches))
-                                riserMenuExpanded = false
-                            }
-                        )
-                    }
-                    HorizontalDivider()
-                    DropdownMenuItem(
-                        text = { Text("Custom...", color = MaterialTheme.colorScheme.primary) },
-                        onClick = {
-                            riserMenuExpanded = false
-                            showCustomRiserDialog = true
-                        }
-                    )
-                }
-            }
-
-            if (showCustomZeroDialog) {
-                CustomValueDialog(
-                    title = "Custom Zero Distance (${state.unitSystem.distanceUnitSymbol})",
-                    label = "Zero distance",
-                    currentValue = state.params.zeroDistance.toInt().toString(),
-                    onDismiss = { showCustomZeroDialog = false },
-                    onApply = { value ->
-                        onAction(BallisticTableUiAction.UpdateZeroDistance(value.toInt().toFloat()))
-                    },
-                    validate = { value ->
-                        when {
-                            value < 1f -> "Minimum 1"
-                            value > 2000f -> "Maximum 2000"
-                            else -> null
-                        }
-                    },
-                    keyboardType = KeyboardType.Number
-                )
-            }
-
-            if (showCustomRiserDialog) {
-                CustomValueDialog(
-                    title = "Custom Optic Riser (inches)",
-                    label = "Riser height",
-                    currentValue = state.params.riserHeightInches.toString(),
-                    onDismiss = { showCustomRiserDialog = false },
-                    onApply = { rawVal ->
+                    options = RiserPreset.PRESETS,
+                    optionLabel = { it.label },
+                    onOptionSelected = { onAction(BallisticTableUiAction.UpdateRiserHeight(it.heightInches)) },
+                    customInputLabel = "Riser Height (inches)",
+                    customCurrentValue = state.params.riserHeightInches.toString(),
+                    onApplyCustom = { rawVal ->
                         val rounded = (rawVal * 100f).roundToInt() / 100f
                         onAction(BallisticTableUiAction.UpdateRiserHeight(rounded))
                     },
-                    validate = { value ->
+                    customValidate = { value ->
                         when {
                             value < 0f -> "Must be 0 or greater"
                             value > 3.0f -> "Maximum 3.0 inches"
                             else -> null
                         }
                     },
-                    keyboardType = KeyboardType.Decimal
+                    customKeyboardType = KeyboardType.Decimal,
+                    modifier = Modifier.weight(1f)
                 )
             }
 

@@ -8,11 +8,11 @@ import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.TableChart
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,10 +28,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.eli.testai.R
+import com.eli.testai.ui.components.picker.ActionListBottomSheet
+import com.eli.testai.ui.components.picker.BottomSheetActionItem
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 
 /**
- * Top App Bar Composable for Target Analysis Screen
+ * Top App Bar Composable for Target Analysis Screen using iOS-style Action Sheets for popups
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,8 +48,8 @@ fun TargetAnalysisTopBar(
     onSaveSession: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
-    var photoMenuExpanded by remember { mutableStateOf(false) }
-    var overflowMenuExpanded by remember { mutableStateOf(false) }
+    var showPhotoSheet by remember { mutableStateOf(false) }
+    var showOverflowSheet by remember { mutableStateOf(false) }
 
     TopAppBar(
         title = {
@@ -59,54 +61,55 @@ fun TargetAnalysisTopBar(
         },
         actions = {
             Box {
-                IconButton(onClick = { photoMenuExpanded = true }) {
+                IconButton(onClick = { showPhotoSheet = true }) {
                     Icon(
                         imageVector = Icons.Default.PhotoCamera,
                         contentDescription = stringResource(R.string.target_photo_cd),
                         tint = if (targetImageUri != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                     )
                 }
-                DropdownMenu(
-                    expanded = photoMenuExpanded,
-                    onDismissRequest = { photoMenuExpanded = false }
-                ) {
-                    DropdownMenuItem(
-                        text = { Text("Scan Target (Google ML Kit)") },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.DocumentScanner,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary
+
+                if (showPhotoSheet) {
+                    val photoActions = buildList {
+                        add(
+                            BottomSheetActionItem(
+                                title = "Scan Target (Google ML Kit)",
+                                icon = Icons.Default.DocumentScanner,
+                                iconTint = MaterialTheme.colorScheme.primary,
+                                onClick = onLaunchMlKitScanner
                             )
-                        },
-                        onClick = {
-                            photoMenuExpanded = false
-                            onLaunchMlKitScanner()
-                        }
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.take_photo_camera)) },
-                        onClick = {
-                            photoMenuExpanded = false
-                            onTakeCameraPhoto()
-                        }
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.pick_photo_gallery)) },
-                        onClick = {
-                            photoMenuExpanded = false
-                            onPickGalleryPhoto()
-                        }
-                    )
-                    if (targetImageUri != null) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.remove_target_photo)) },
-                            onClick = {
-                                photoMenuExpanded = false
-                                onAction(TargetAnalysisUiAction.ClearTargetImage)
-                            }
                         )
+                        add(
+                            BottomSheetActionItem(
+                                title = stringResource(R.string.take_photo_camera),
+                                icon = Icons.Default.PhotoCamera,
+                                onClick = onTakeCameraPhoto
+                            )
+                        )
+                        add(
+                            BottomSheetActionItem(
+                                title = stringResource(R.string.pick_photo_gallery),
+                                icon = Icons.Default.PhotoLibrary,
+                                onClick = onPickGalleryPhoto
+                            )
+                        )
+                        if (targetImageUri != null) {
+                            add(
+                                BottomSheetActionItem(
+                                    title = stringResource(R.string.remove_target_photo),
+                                    icon = Icons.Default.RemoveCircleOutline,
+                                    isDestructive = true,
+                                    onClick = { onAction(TargetAnalysisUiAction.ClearTargetImage) }
+                                )
+                            )
+                        }
                     }
+
+                    ActionListBottomSheet(
+                        title = "Target Photo Options",
+                        actions = photoActions,
+                        onDismiss = { showPhotoSheet = false }
+                    )
                 }
             }
 
@@ -136,59 +139,55 @@ fun TargetAnalysisTopBar(
             }
 
             Box {
-                IconButton(onClick = { overflowMenuExpanded = true }) {
+                IconButton(onClick = { showOverflowSheet = true }) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
                         contentDescription = "More Options"
                     )
                 }
-                DropdownMenu(
-                    expanded = overflowMenuExpanded,
-                    onDismissRequest = { overflowMenuExpanded = false }
-                ) {
-                    if (onSaveSession != null) {
-                        DropdownMenuItem(
-                            text = { Text("Save Target Session") },
-                            leadingIcon = {
-                                Icon(Icons.Default.Save, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            },
-                            onClick = {
-                                overflowMenuExpanded = false
-                                onSaveSession()
-                            }
+
+                if (showOverflowSheet) {
+                    val overflowActions = buildList {
+                        if (onSaveSession != null) {
+                            add(
+                                BottomSheetActionItem(
+                                    title = "Save Target Session",
+                                    icon = Icons.Default.Save,
+                                    iconTint = MaterialTheme.colorScheme.primary,
+                                    onClick = onSaveSession
+                                )
+                            )
+                        }
+                        add(
+                            BottomSheetActionItem(
+                                title = "Session Notes & Rifle Metadata",
+                                icon = Icons.Default.EditNote,
+                                onClick = { onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true)) }
+                            )
+                        )
+                        if (onNavigateToBallisticTable != null) {
+                            add(
+                                BottomSheetActionItem(
+                                    title = "Ballistic Trajectory Table",
+                                    icon = Icons.Default.TableChart,
+                                    iconTint = MaterialTheme.colorScheme.primary,
+                                    onClick = onNavigateToBallisticTable
+                                )
+                            )
+                        }
+                        add(
+                            BottomSheetActionItem(
+                                title = "Reverse / Reset Calibration",
+                                icon = Icons.Default.Refresh,
+                                onClick = { onAction(TargetAnalysisUiAction.ResetCalibration) }
+                            )
                         )
                     }
-                    DropdownMenuItem(
-                        text = { Text("Session Notes") },
-                        leadingIcon = {
-                            Icon(Icons.Default.EditNote, contentDescription = null)
-                        },
-                        onClick = {
-                            overflowMenuExpanded = false
-                            onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true))
-                        }
-                    )
-                    if (onNavigateToBallisticTable != null) {
-                        DropdownMenuItem(
-                            text = { Text("Ballistic Trajectory Table") },
-                            leadingIcon = {
-                                Icon(Icons.Default.TableChart, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            },
-                            onClick = {
-                                overflowMenuExpanded = false
-                                onNavigateToBallisticTable()
-                            }
-                        )
-                    }
-                    DropdownMenuItem(
-                        text = { Text("Reverse / Reset Calibration") },
-                        leadingIcon = {
-                            Icon(Icons.Default.Refresh, contentDescription = null)
-                        },
-                        onClick = {
-                            overflowMenuExpanded = false
-                            onAction(TargetAnalysisUiAction.ResetCalibration)
-                        }
+
+                    ActionListBottomSheet(
+                        title = "Options",
+                        actions = overflowActions,
+                        onDismiss = { showOverflowSheet = false }
                     )
                 }
             }

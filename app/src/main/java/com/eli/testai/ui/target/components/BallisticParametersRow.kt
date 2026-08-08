@@ -10,14 +10,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.eli.testai.R
 import com.eli.testai.domain.model.CaliberPreset
@@ -32,7 +29,7 @@ import kotlin.math.roundToInt
 
 /**
  * M3 Ballistic Parameters Row Sub-Composable (Horizontally Scrollable)
- * Refactored using ParameterDropdownChip to eliminate repetitive dropdown code.
+ * Refactored to launch iOS Wheel Drum Picker BottomSheets with in-sheet custom value swap support.
  */
 @Composable
 fun BallisticParametersRow(
@@ -40,11 +37,6 @@ fun BallisticParametersRow(
     calibration: TargetCalibration,
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
-    var showCustomScaleDialog by remember { mutableStateOf(false) }
-    var showCustomDistanceDialog by remember { mutableStateOf(false) }
-    var showCustomZeroDialog by remember { mutableStateOf(false) }
-    var showCustomRiserDialog by remember { mutableStateOf(false) }
-
     val presetDistances = listOf(10f, 25f, 50f, 100f, 200f, 300f, 500f)
     val presetZeroDistances = listOf(25f, 50f, 100f, 200f, 300f, 500f)
     val presetScaleLengthsInches = listOf(0.5f, 1.0f, 2.0f, 3.0f, 4.0f)
@@ -105,6 +97,7 @@ fun BallisticParametersRow(
                 } else {
                     stringResource(R.string.scale_cm_format, calibration.referenceLength)
                 }
+                val unitLabel = if (calibration.unit == MeasurementUnit.INCHES) "Inches" else "Centimeters"
 
                 ParameterDropdownChip(
                     label = "Reference",
@@ -115,7 +108,10 @@ fun BallisticParametersRow(
                         else stringResource(R.string.cm_format, len)
                     },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateReferenceLength(it)) },
-                    onCustomClicked = { showCustomScaleDialog = true }
+                    customInputLabel = "Length ($unitLabel)",
+                    customCurrentValue = calibration.referenceLength.toString(),
+                    onApplyCustom = { len -> onAction(TargetAnalysisUiAction.UpdateReferenceLength(len)) },
+                    customValidate = { len -> if (len <= 0f) "Length must be greater than 0" else null }
                 )
             }
 
@@ -128,7 +124,11 @@ fun BallisticParametersRow(
                     options = riserPresets,
                     optionLabel = { it.second },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateRiserHeight(it.first)) },
-                    onCustomClicked = { showCustomRiserDialog = true }
+                    customInputLabel = "Riser Height (Inches)",
+                    customCurrentValue = calibration.riserHeightInches.toString(),
+                    onApplyCustom = { height -> onAction(TargetAnalysisUiAction.UpdateRiserHeight(height)) },
+                    customValidate = { height -> if (height < 0f || height > 5f) "Enter height between 0 and 5 inches" else null },
+                    customKeyboardType = KeyboardType.Decimal
                 )
 
                 // Caliber Selector
@@ -178,7 +178,10 @@ fun BallisticParametersRow(
                     options = presetDistances,
                     optionLabel = { "${it.toInt()} ${calibration.distanceUnit.symbol}" },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateDistance(it)) },
-                    onCustomClicked = { showCustomDistanceDialog = true }
+                    customInputLabel = "Distance (${calibration.distanceUnit.symbol})",
+                    customCurrentValue = calibration.distanceValue.roundToInt().toString(),
+                    onApplyCustom = { dist -> onAction(TargetAnalysisUiAction.UpdateDistance(dist)) },
+                    customValidate = { dist -> if (dist < 1f || dist > 3000f) "Enter distance between 1 and 3000" else null }
                 )
 
                 // Zero Distance Selector
@@ -188,75 +191,12 @@ fun BallisticParametersRow(
                     options = presetZeroDistances,
                     optionLabel = { "${it.toInt()} ${calibration.distanceUnit.symbol}" },
                     onOptionSelected = { onAction(TargetAnalysisUiAction.UpdateZeroDistance(it)) },
-                    onCustomClicked = { showCustomZeroDialog = true }
+                    customInputLabel = "Zero Distance (${calibration.distanceUnit.symbol})",
+                    customCurrentValue = calibration.zeroDistanceValue.roundToInt().toString(),
+                    onApplyCustom = { zeroDist -> onAction(TargetAnalysisUiAction.UpdateZeroDistance(zeroDist)) },
+                    customValidate = { zeroDist -> if (zeroDist < 1f || zeroDist > 3000f) "Enter distance between 1 and 3000" else null }
                 )
             }
         }
-    }
-
-    // Dialogs
-    if (showCustomScaleDialog) {
-        val unitLabel = if (calibration.unit == MeasurementUnit.INCHES) "Inches" else "Centimeters"
-        CustomValueDialog(
-            title = "Custom Scale Length ($unitLabel)",
-            label = "Length ($unitLabel)",
-            currentValue = calibration.referenceLength.toString(),
-            onDismiss = { showCustomScaleDialog = false },
-            onApply = { len ->
-                onAction(TargetAnalysisUiAction.UpdateReferenceLength(len))
-                showCustomScaleDialog = false
-            },
-            validate = { len ->
-                if (len <= 0f) "Length must be greater than 0" else null
-            }
-        )
-    }
-
-    if (showCustomDistanceDialog) {
-        CustomValueDialog(
-            title = "Custom Target Distance (${calibration.distanceUnit.symbol})",
-            label = "Distance (${calibration.distanceUnit.symbol})",
-            currentValue = calibration.distanceValue.roundToInt().toString(),
-            onDismiss = { showCustomDistanceDialog = false },
-            onApply = { dist ->
-                onAction(TargetAnalysisUiAction.UpdateDistance(dist))
-                showCustomDistanceDialog = false
-            },
-            validate = { dist ->
-                if (dist < 1f || dist > 3000f) "Enter distance between 1 and 3000" else null
-            }
-        )
-    }
-
-    if (showCustomZeroDialog) {
-        CustomValueDialog(
-            title = "Custom Zero Distance (${calibration.distanceUnit.symbol})",
-            label = "Zero Distance (${calibration.distanceUnit.symbol})",
-            currentValue = calibration.zeroDistanceValue.roundToInt().toString(),
-            onDismiss = { showCustomZeroDialog = false },
-            onApply = { zeroDist ->
-                onAction(TargetAnalysisUiAction.UpdateZeroDistance(zeroDist))
-                showCustomZeroDialog = false
-            },
-            validate = { zeroDist ->
-                if (zeroDist < 1f || zeroDist > 3000f) "Enter distance between 1 and 3000" else null
-            }
-        )
-    }
-
-    if (showCustomRiserDialog) {
-        CustomValueDialog(
-            title = "Custom Riser Height (Inches)",
-            label = "Riser Height (Inches)",
-            currentValue = calibration.riserHeightInches.toString(),
-            onDismiss = { showCustomRiserDialog = false },
-            onApply = { height ->
-                onAction(TargetAnalysisUiAction.UpdateRiserHeight(height))
-                showCustomRiserDialog = false
-            },
-            validate = { height ->
-                if (height < 0f || height > 5f) "Enter height between 0 and 5 inches" else null
-            }
-        )
     }
 }

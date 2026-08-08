@@ -7,20 +7,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -33,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -42,6 +35,7 @@ import com.eli.testai.R
 import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
+import com.eli.testai.ui.components.picker.MultiSelectBottomSheet
 
 @Composable
 fun CustomDistanceSection(
@@ -104,32 +98,15 @@ fun CustomDistanceSection(
                 Text("Column")
             }
 
-            DropdownMenu(
-                expanded = showAddColumnMenu,
-                onDismissRequest = { showAddColumnMenu = false }
-            ) {
-                Text(
-                    text = "Add / Remove Columns",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+            if (showAddColumnMenu) {
+                MultiSelectBottomSheet(
+                    title = "Add / Remove Table Columns",
+                    items = BallisticColumn.entries.filter { it.isRemovable },
+                    selectedItems = state.selectedColumns,
+                    itemLabel = { it.title },
+                    onItemToggled = { col -> onAction(BallisticTableUiAction.ToggleColumn(col)) },
+                    onDismiss = { showAddColumnMenu = false }
                 )
-                HorizontalDivider()
-                BallisticColumn.entries.filter { it.isRemovable }.forEach { col ->
-                    val isSelected = state.selectedColumns.contains(col)
-                    DropdownMenuItem(
-                        text = { Text(col.title) },
-                        onClick = {
-                            onAction(BallisticTableUiAction.ToggleColumn(col))
-                        },
-                        trailingIcon = {
-                            if (isSelected) {
-                                Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            }
-                        }
-                    )
-                }
             }
         }
     }

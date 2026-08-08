@@ -1,28 +1,39 @@
 package com.eli.testai.ui.target.components
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 
 /**
- * Reusable AlertDialog for typing custom parameter numbers.
- * Provides real-time reactive validation as the user types,
- * disabling the Apply button when invalid, with NaN/Infinity guards,
- * whitespace trimming, locale decimal replacement (comma -> dot), and initial value pre-filling.
+ * Custom numerical input content for in-sheet embedding or standalone BottomSheet usage.
+ * Features real-time reactive validation, numeric pre-filling, locale comma replacement,
+ * and NaN/Infinity guards.
  */
 @Composable
-fun CustomValueDialog(
-    title: String,
+fun CustomValueInputContent(
     label: String,
     currentValue: String,
     onDismiss: () -> Unit,
@@ -46,39 +57,91 @@ fun CustomValueDialog(
         }
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            OutlinedTextField(
-                value = inputText,
-                onValueChange = { inputText = it },
-                label = { Text(label) },
-                keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-                isError = errorMessage != null,
-                supportingText = errorMessage?.let { { Text(it) } },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        confirmButton = {
-            TextButton(
+    Column(modifier = Modifier.fillMaxWidth()) {
+        OutlinedTextField(
+            value = inputText,
+            onValueChange = { inputText = it },
+            label = { Text(label) },
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            isError = errorMessage != null,
+            supportingText = errorMessage?.let { { Text(it) } },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End
+        ) {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(
                 onClick = {
                     if (parsedValue != null) {
                         onApply(parsedValue)
                         onDismiss()
                     }
                 },
-                enabled = parsedValue != null
+                enabled = parsedValue != null,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
             ) {
-                Text("Apply")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("Apply", fontWeight = FontWeight.Bold)
             }
         }
-    )
+    }
 }
 
+/**
+ * Reusable Material 3 Modal BottomSheet for custom parameter inputs.
+ * Replaces the previous AlertDialog to ensure all popup inputs slide up as BottomSheets.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CustomValueDialog(
+    title: String,
+    label: String,
+    currentValue: String,
+    onDismiss: () -> Unit,
+    onApply: (Float) -> Unit,
+    validate: (Float) -> String?,
+    keyboardType: KeyboardType = KeyboardType.Number
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 16.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            CustomValueInputContent(
+                label = label,
+                currentValue = currentValue,
+                onDismiss = onDismiss,
+                onApply = onApply,
+                validate = validate,
+                keyboardType = keyboardType
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
