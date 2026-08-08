@@ -48,7 +48,7 @@ fun BallisticTableSetupCard(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Ammunition & Rifle Parameters",
+                text = stringResource(R.string.ammo_rifle_params),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary

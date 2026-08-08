@@ -289,7 +289,7 @@ private fun TrajectoryRowItem(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Remove Custom Distance",
+                                contentDescription = stringResource(R.string.cd_remove_custom_distance),
                                 tint = MaterialTheme.colorScheme.outline,
                                 modifier = Modifier
                                     .height(14.dp)

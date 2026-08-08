@@ -28,14 +28,14 @@ object ParameterExplanations {
         getItemSpecs = { item ->
             when (item) {
                 GunTypePreset.AR15 -> UiText.DynamicString("Active Pick: AR-15 / M4 / M16\n• Default Caliber: .223 Rem / 5.56mm NATO\n• Sight Height: 2.60\" (Receiver to Optic Center)\n• Typical Zero Distance: 50 yd / 200 yd")
-                GunTypePreset.AR10 -> UiText.DynamicString("Active Pick: AR-10 / SR-25 (.308 Platform)\n• Default Caliber: .308 Win / 7.62mm NATO\n• Sight Height: 2.65\" (Receiver to Optic Center)\n• Typical Zero Distance: 100 yards")
-                GunTypePreset.BOLT_ACTION -> UiText.DynamicString("Active Pick: Bolt Action Rifle\n• Default Caliber: .308 Win / 6.5 Creedmoor\n• Sight Height: 1.50\" (Baseline Scope Ring Level)\n• Typical Zero Distance: 100 yards")
-                GunTypePreset.AK47 -> UiText.DynamicString("Active Pick: AK-47 / AK-74\n• Default Caliber: 7.62x39mm\n• Sight Height: 1.90\" (Bore to Iron Sight Level)\n• Typical Zero Distance: 100 yards")
-                GunTypePreset.HANDGUN -> UiText.DynamicString("Active Pick: Handgun / Pistol (Iron Sights)\n• Default Caliber: 9mm Luger\n• Sight Height: 0.80\" (Bore to Top Sight)\n• Typical Zero Distance: 25 yards")
-                GunTypePreset.HANDGUN_RMR -> UiText.DynamicString("Active Pick: Handgun w/ Red Dot (RMR)\n• Default Caliber: 9mm Luger\n• Sight Height: 1.10\" (Bore to RMR Window)\n• Typical Zero Distance: 25 yards")
-                GunTypePreset.PCC -> UiText.DynamicString("Active Pick: PCC / Carbine 9mm\n• Default Caliber: 9mm Luger\n• Sight Height: 2.60\" (Carbine Optic Level)\n• Typical Zero Distance: 25 yd / 50 yd")
-                GunTypePreset.RIMFIRE -> UiText.DynamicString("Active Pick: Rimfire .22 LR\n• Default Caliber: .22 LR\n• Sight Height: 1.50\" (Scope Ring Level)\n• Typical Zero Distance: 50 yards")
-                GunTypePreset.SHOTGUN_SLUG -> UiText.DynamicString("Active Pick: Shotgun (Slug)\n• Default Caliber: 12 Gauge Slug\n• Sight Height: 1.40\" (Sight Line Level)\n• Typical Zero Distance: 50 yards")
+                GunTypePreset.AR10 -> UiText.DynamicString("Active Pick: AR-10 / SR-25 (.308 Platform)\n• Default Caliber: .308 Win / 7.62mm NATO\n• Sight Height: 2.65\" (Receiver to Optic Center)\n• Typical Zero Distance: 100 yd")
+                GunTypePreset.BOLT_ACTION -> UiText.DynamicString("Active Pick: Bolt-Action Rifle\n• Default Caliber: .308 Win / 6.5 Creedmoor\n• Sight Height: 1.50\" (Baseline Scope Ring Level)\n• Typical Zero Distance: 100 yd")
+                GunTypePreset.AK47 -> UiText.DynamicString("Active Pick: AK-47 / AK-74\n• Default Caliber: 7.62x39mm\n• Sight Height: 1.90\" (Bore to Iron Sight Level)\n• Typical Zero Distance: 100 yd")
+                GunTypePreset.HANDGUN -> UiText.DynamicString("Active Pick: Handgun / Pistol (Iron Sights)\n• Default Caliber: 9mm Luger\n• Sight Height: 0.80\" (Bore to Top Sight)\n• Typical Zero Distance: 25 yd")
+                GunTypePreset.HANDGUN_RMR -> UiText.DynamicString("Active Pick: Handgun w/ Red Dot (RDS)\n• Default Caliber: 9mm Luger\n• Sight Height: 1.10\" (Bore to RDS Window)\n• Typical Zero Distance: 25 yd")
+                GunTypePreset.PCC -> UiText.DynamicString("Active Pick: Pistol Caliber Carbine (PCC)\n• Default Caliber: 9mm Luger\n• Sight Height: 2.60\" (Carbine Optic Level)\n• Typical Zero Distance: 25 yd / 50 yd")
+                GunTypePreset.RIMFIRE -> UiText.DynamicString("Active Pick: Rimfire .22 LR\n• Default Caliber: .22 LR\n• Sight Height: 1.50\" (Scope Ring Level)\n• Typical Zero Distance: 50 yd")
+                GunTypePreset.SHOTGUN_SLUG -> UiText.DynamicString("Active Pick: Shotgun (Slug)\n• Default Caliber: 12 Gauge Slug\n• Sight Height: 1.40\" (Sight Line Level)\n• Typical Zero Distance: 50 yd")
                 else -> null
             }
         }
@@ -79,14 +79,14 @@ object ParameterExplanations {
         recommendations = UiText.StringResource(R.string.exp_caliber_tips),
         getItemSpecs = { item ->
             when (item) {
-                CaliberPreset.CAL_9MM -> UiText.DynamicString("Active Pick: 9mm Luger\n• Bullet Diameter: 0.355 inches (9.02 mm)\n• Visual Overlay: Shot impact circles drawn at exact 9mm scale.")
-                CaliberPreset.CAL_223_REM -> UiText.DynamicString("Active Pick: .223 Rem / 5.56mm NATO\n• Bullet Diameter: 0.224 inches (5.70 mm)\n• Visual Overlay: Shot impact circles drawn at exact 5.56mm scale.")
-                CaliberPreset.CAL_308_WIN -> UiText.DynamicString("Active Pick: .308 Win / 7.62mm NATO\n• Bullet Diameter: 0.308 inches (7.82 mm)\n• Visual Overlay: Shot impact circles drawn at exact 7.62mm scale.")
-                CaliberPreset.CAL_65_CREEDMOOR -> UiText.DynamicString("Active Pick: 6.5mm Creedmoor\n• Bullet Diameter: 0.264 inches (6.71 mm)\n• Visual Overlay: Shot impact circles drawn at exact 6.5mm scale.")
-                CaliberPreset.CAL_22LR -> UiText.DynamicString("Active Pick: .22 LR\n• Bullet Diameter: 0.223 inches (5.68 mm)\n• Visual Overlay: Shot impact circles drawn at exact .22 LR scale.")
-                CaliberPreset.CAL_762_39 -> UiText.DynamicString("Active Pick: 7.62x39mm\n• Bullet Diameter: 0.311 inches (7.90 mm)\n• Visual Overlay: Shot impact circles drawn at exact 7.62x39 scale.")
-                CaliberPreset.CAL_300_BLK -> UiText.DynamicString("Active Pick: .300 AAC Blackout\n• Bullet Diameter: 0.308 inches (7.82 mm)\n• Visual Overlay: Shot impact circles drawn at exact .300 BLK scale.")
-                CaliberPreset.CAL_12GA_SLUG -> UiText.DynamicString("Active Pick: 12 Gauge Slug\n• Bullet Diameter: 0.729 inches (18.5 mm)\n• Visual Overlay: Shot impact circles drawn at exact 12 gauge slug scale.")
+                CaliberPreset.CAL_9MM -> UiText.DynamicString("Active Pick: 9mm Luger\n• Bullet Diameter: 0.355 in (9.02 mm)\n• Visual Overlay: Shot impact circles drawn at exact 9mm scale.")
+                CaliberPreset.CAL_223_REM -> UiText.DynamicString("Active Pick: .223 Rem / 5.56mm NATO\n• Bullet Diameter: 0.224 in (5.70 mm)\n• Visual Overlay: Shot impact circles drawn at exact 5.56mm scale.")
+                CaliberPreset.CAL_308_WIN -> UiText.DynamicString("Active Pick: .308 Win / 7.62mm NATO\n• Bullet Diameter: 0.308 in (7.82 mm)\n• Visual Overlay: Shot impact circles drawn at exact 7.62mm scale.")
+                CaliberPreset.CAL_65_CREEDMOOR -> UiText.DynamicString("Active Pick: 6.5mm Creedmoor\n• Bullet Diameter: 0.264 in (6.71 mm)\n• Visual Overlay: Shot impact circles drawn at exact 6.5mm scale.")
+                CaliberPreset.CAL_22LR -> UiText.DynamicString("Active Pick: .22 LR\n• Bullet Diameter: 0.223 in (5.68 mm)\n• Visual Overlay: Shot impact circles drawn at exact .22 LR scale.")
+                CaliberPreset.CAL_762_39 -> UiText.DynamicString("Active Pick: 7.62x39mm\n• Bullet Diameter: 0.311 in (7.90 mm)\n• Visual Overlay: Shot impact circles drawn at exact 7.62x39 scale.")
+                CaliberPreset.CAL_300_BLK -> UiText.DynamicString("Active Pick: .300 AAC Blackout\n• Bullet Diameter: 0.308 in (7.82 mm)\n• Visual Overlay: Shot impact circles drawn at exact .300 BLK scale.")
+                CaliberPreset.CAL_12GA_SLUG -> UiText.DynamicString("Active Pick: 12 Gauge Slug\n• Bullet Diameter: 0.729 in (18.5 mm)\n• Visual Overlay: Shot impact circles drawn at exact 12 gauge slug scale.")
                 else -> null
             }
         }
@@ -99,11 +99,11 @@ object ParameterExplanations {
         recommendations = UiText.StringResource(R.string.exp_turret_tips),
         getItemSpecs = { item ->
             when (item) {
-                TurretIncrement.MIL_TENTH -> UiText.DynamicString("Active Pick: 0.1 MIL (MRAD)\n• Click Value: 1 click = 0.1 mrad\n• Impact Shift: 1.0 cm at 100 meters (0.36 inches at 100 yards).")
-                TurretIncrement.MOA_QUARTER -> UiText.DynamicString("Active Pick: 1/4 MOA\n• Click Value: 1 click = 0.25 MOA\n• Impact Shift: 0.26 inches at 100 yards (0.73 cm at 100 meters).")
-                TurretIncrement.MOA_HALF -> UiText.DynamicString("Active Pick: 1/2 MOA\n• Click Value: 1 click = 0.50 MOA\n• Impact Shift: 0.52 inches at 100 yards (1.45 cm at 100 meters).")
-                TurretIncrement.MOA_EIGHTH -> UiText.DynamicString("Active Pick: 1/8 MOA\n• Click Value: 1 click = 0.125 MOA\n• Impact Shift: 0.13 inches at 100 yards (0.36 cm at 100 meters).")
-                TurretIncrement.MIL_HALF_TENTH -> UiText.DynamicString("Active Pick: 0.05 MIL\n• Click Value: 1 click = 0.05 mrad\n• Impact Shift: 0.5 cm at 100 meters (0.18 inches at 100 yards).")
+                TurretIncrement.MIL_TENTH -> UiText.DynamicString("Active Pick: 0.1 MIL (MRAD)\n• Click Value: 1 click = 0.1 mrad\n• Impact Shift: 1.0 cm at 100 m (0.36 in at 100 yd).")
+                TurretIncrement.MOA_QUARTER -> UiText.DynamicString("Active Pick: 1/4 MOA\n• Click Value: 1 click = 0.25 MOA\n• Impact Shift: 0.26 in at 100 yd (0.73 cm at 100 m).")
+                TurretIncrement.MOA_HALF -> UiText.DynamicString("Active Pick: 1/2 MOA\n• Click Value: 1 click = 0.50 MOA\n• Impact Shift: 0.52 in at 100 yd (1.45 cm at 100 m).")
+                TurretIncrement.MOA_EIGHTH -> UiText.DynamicString("Active Pick: 1/8 MOA\n• Click Value: 1 click = 0.125 MOA\n• Impact Shift: 0.13 in at 100 yd (0.36 cm at 100 m).")
+                TurretIncrement.MIL_HALF_TENTH -> UiText.DynamicString("Active Pick: 0.05 MIL\n• Click Value: 1 click = 0.05 mrad\n• Impact Shift: 0.5 cm at 100 m (0.18 in at 100 yd).")
                 else -> null
             }
         }
@@ -123,7 +123,7 @@ object ParameterExplanations {
             if (dist != null) {
                 val moaInches = "%.2f".format(dist * 0.01047f)
                 val mradCm = "%.1f".format(dist * 0.1f)
-                UiText.DynamicString("Active Pick: Target Range @ $dist units\n• 1 MOA Group Size: $moaInches inches\n• 1 MRAD Group Size: $mradCm cm")
+                UiText.DynamicString("Active Pick: Target Range @ $dist units\n• 1 MOA Group Size: $moaInches in\n• 1 MRAD Group Size: $mradCm cm")
             } else null
         }
     )
@@ -140,11 +140,11 @@ object ParameterExplanations {
                 else -> null
             }
             when (dist) {
-                25 -> UiText.DynamicString("Active Pick: 25 Yard Zero\n• Trajectory: Close-range zero. Bullet trajectory rises significantly (~5-6 inches high) at 100-150 yards.")
-                50 -> UiText.DynamicString("Active Pick: 50 Yard Zero\n• Trajectory: Modern AR-15 combat zero. Bullet crosses sight line at 50yd and re-intersects at ~200yd (±2 inches trajectory window).")
-                100 -> UiText.DynamicString("Active Pick: 100 Yard Zero\n• Trajectory: Precision scope zero. Bullet reaches apex near 100yd (all long-range corrections are UP holds).")
-                200 -> UiText.DynamicString("Active Pick: 200 Yard Zero\n• Trajectory: Flat hunting zero. Maximum point-blank range for medium caliber rifles.")
-                300 -> UiText.DynamicString("Active Pick: 300 Yard Zero\n• Trajectory: Long-range zero. Bullet trajectory arcs ~6-8 inches high at mid-range 150 yards.")
+                25 -> UiText.DynamicString("Active Pick: 25 yd Zero\n• Trajectory: Close-range zero. Bullet trajectory rises significantly (~5-6 in high) at 100-150 yd.")
+                50 -> UiText.DynamicString("Active Pick: 50 yd Zero\n• Trajectory: Modern AR-15 combat zero. Bullet crosses sight line at 50 yd and re-intersects at ~200 yd (±2 in trajectory window).")
+                100 -> UiText.DynamicString("Active Pick: 100 yd Zero\n• Trajectory: Precision scope zero. Bullet reaches apex near 100 yd (all long-range corrections are UP holds).")
+                200 -> UiText.DynamicString("Active Pick: 200 yd Zero\n• Trajectory: Flat hunting zero. Maximum point-blank range for medium caliber rifles.")
+                300 -> UiText.DynamicString("Active Pick: 300 yd Zero\n• Trajectory: Long-range zero. Bullet trajectory arcs ~6-8 in high at mid-range 150 yd.")
                 else -> if (dist != null) UiText.DynamicString("Active Pick: Zero Distance @ $dist units\n• Trajectory zero reference baseline set to $dist units.") else null
             }
         }
@@ -177,7 +177,7 @@ object ParameterExplanations {
                 AmmoTrajectoryPreset.AK_762_39 -> UiText.DynamicString("Active Pick: 7.62x39mm (123gr FMJ)\n• Muzzle Velocity: 710 m/s (2,330 fps)\n• Ballistic Coefficient G1: 0.294\n• Sight Height Baseline: 1.90\"")
                 AmmoTrajectoryPreset.BLK_300_SUPER -> UiText.DynamicString("Active Pick: .300 BLK Supersonic (125gr)\n• Muzzle Velocity: 675 m/s (2,215 fps)\n• Ballistic Coefficient G1: 0.320\n• Sight Height Baseline: 2.60\"")
                 AmmoTrajectoryPreset.BLK_300_SUB -> UiText.DynamicString("Active Pick: .300 BLK Subsonic (220gr)\n• Muzzle Velocity: 315 m/s (1,030 fps)\n• Ballistic Coefficient G1: 0.450\n• Sight Height Baseline: 2.60\"")
-                AmmoTrajectoryPreset.CREEDMOOR_65 -> UiText.DynamicString("Active Pick: 6.5 Creedmoor (140gr ELD)\n• Muzzle Velocity: 825 m/s (2,700 fps)\n• Ballistic Coefficient G1: 0.625\n• Sight Height Baseline: 1.50\"")
+                AmmoTrajectoryPreset.CREEDMOOR_65 -> UiText.DynamicString("Active Pick: 6.5 Creedmoor (140gr ELD-M)\n• Muzzle Velocity: 825 m/s (2,700 fps)\n• Ballistic Coefficient G1: 0.625\n• Sight Height Baseline: 1.50\"")
                 AmmoTrajectoryPreset.LUGER_9MM -> UiText.DynamicString("Active Pick: 9mm Luger (115gr FMJ)\n• Muzzle Velocity: 360 m/s (1,180 fps)\n• Ballistic Coefficient G1: 0.145\n• Sight Height Baseline: 1.10\"")
                 AmmoTrajectoryPreset.RIMFIRE_22LR -> UiText.DynamicString("Active Pick: .22 LR (40gr LRN)\n• Muzzle Velocity: 330 m/s (1,080 fps)\n• Ballistic Coefficient G1: 0.125\n• Sight Height Baseline: 1.50\"")
                 else -> null
