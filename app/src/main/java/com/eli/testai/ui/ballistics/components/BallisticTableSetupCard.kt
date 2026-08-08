@@ -28,6 +28,7 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
+import com.eli.testai.ui.components.picker.ParameterExplanations
 import kotlin.math.roundToInt
 
 @Composable
@@ -64,6 +65,7 @@ fun BallisticTableSetupCard(
                     options = TrajectoryUnitSystem.entries,
                     optionLabel = { it.displayName },
                     onOptionSelected = { onAction(BallisticTableUiAction.ToggleUnitSystem(it)) },
+                    explanation = ParameterExplanations.UNIT_SYSTEM,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -83,6 +85,7 @@ fun BallisticTableSetupCard(
                             else -> null
                         }
                     },
+                    explanation = ParameterExplanations.ZERO_DISTANCE,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -98,6 +101,7 @@ fun BallisticTableSetupCard(
                     options = AmmoTrajectoryPreset.entries,
                     optionLabel = { it.displayName },
                     onOptionSelected = { onAction(BallisticTableUiAction.SelectAmmoPreset(it)) },
+                    explanation = ParameterExplanations.AMMO_PRESET,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -121,6 +125,7 @@ fun BallisticTableSetupCard(
                         }
                     },
                     customKeyboardType = KeyboardType.Decimal,
+                    explanation = ParameterExplanations.RISER_HEIGHT,
                     modifier = Modifier.weight(1f)
                 )
             }

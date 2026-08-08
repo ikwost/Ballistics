@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import com.eli.testai.ui.components.picker.ParameterExplanation
 import com.eli.testai.ui.components.picker.PickerBottomSheet
 import com.eli.testai.ui.target.components.CustomValueInputContent
 
@@ -36,7 +37,8 @@ fun <T> ParameterDropdownField(
     customCurrentValue: String? = null,
     onApplyCustom: ((Float) -> Unit)? = null,
     customValidate: ((Float) -> String?)? = null,
-    customKeyboardType: KeyboardType = KeyboardType.Decimal
+    customKeyboardType: KeyboardType = KeyboardType.Decimal,
+    explanation: ParameterExplanation? = null
 ) {
     var showSheet by remember { mutableStateOf(false) }
 
@@ -90,7 +92,8 @@ fun <T> ParameterDropdownField(
                             keyboardType = customKeyboardType
                         )
                     }
-                } else null
+                } else null,
+                explanation = explanation
             )
         }
     }

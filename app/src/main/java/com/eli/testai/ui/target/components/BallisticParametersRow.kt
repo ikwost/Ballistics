@@ -23,13 +23,14 @@ import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.ui.components.picker.ParameterExplanations
 import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import kotlin.math.roundToInt
 
 /**
  * M3 Ballistic Parameters Row Sub-Composable (Horizontally Scrollable)
- * Refactored to launch iOS Wheel Drum Picker BottomSheets with in-sheet custom value swap support.
+ * Refactored to launch iOS Wheel Drum Picker BottomSheets with in-sheet parameter explanations.
  */
 @Composable
 fun BallisticParametersRow(
@@ -67,7 +68,8 @@ fun BallisticParametersRow(
                     selectedValueText = calibration.gunType.displayName,
                     options = GunTypePreset.entries,
                     optionLabel = { it.displayName },
-                    onOptionSelected = { onAction(TargetAnalysisUiAction.SelectGunType(it)) }
+                    onOptionSelected = { onAction(TargetAnalysisUiAction.SelectGunType(it)) },
+                    explanation = ParameterExplanations.GUN_TYPE
                 )
 
                 // Unit Toggle (IN / CM)
@@ -111,7 +113,8 @@ fun BallisticParametersRow(
                     customInputLabel = "Length ($unitLabel)",
                     customCurrentValue = calibration.referenceLength.toString(),
                     onApplyCustom = { len -> onAction(TargetAnalysisUiAction.UpdateReferenceLength(len)) },
-                    customValidate = { len -> if (len <= 0f) "Length must be greater than 0" else null }
+                    customValidate = { len -> if (len <= 0f) "Length must be greater than 0" else null },
+                    explanation = ParameterExplanations.REFERENCE_SCALE
                 )
             }
 
@@ -128,7 +131,8 @@ fun BallisticParametersRow(
                     customCurrentValue = calibration.riserHeightInches.toString(),
                     onApplyCustom = { height -> onAction(TargetAnalysisUiAction.UpdateRiserHeight(height)) },
                     customValidate = { height -> if (height < 0f || height > 5f) "Enter height between 0 and 5 inches" else null },
-                    customKeyboardType = KeyboardType.Decimal
+                    customKeyboardType = KeyboardType.Decimal,
+                    explanation = ParameterExplanations.RISER_HEIGHT
                 )
 
                 // Caliber Selector
@@ -137,7 +141,8 @@ fun BallisticParametersRow(
                     selectedValueText = calibration.caliber.displayName,
                     options = CaliberPreset.entries,
                     optionLabel = { it.displayName },
-                    onOptionSelected = { onAction(TargetAnalysisUiAction.SelectCaliber(it)) }
+                    onOptionSelected = { onAction(TargetAnalysisUiAction.SelectCaliber(it)) },
+                    explanation = ParameterExplanations.CALIBER
                 )
 
                 // Turret Increment Selector
@@ -146,7 +151,8 @@ fun BallisticParametersRow(
                     selectedValueText = calibration.turretIncrement.displayName,
                     options = TurretIncrement.entries,
                     optionLabel = { it.displayName },
-                    onOptionSelected = { onAction(TargetAnalysisUiAction.SelectTurretIncrement(it)) }
+                    onOptionSelected = { onAction(TargetAnalysisUiAction.SelectTurretIncrement(it)) },
+                    explanation = ParameterExplanations.TURRET_INCREMENT
                 )
             }
 
@@ -181,7 +187,8 @@ fun BallisticParametersRow(
                     customInputLabel = "Distance (${calibration.distanceUnit.symbol})",
                     customCurrentValue = calibration.distanceValue.roundToInt().toString(),
                     onApplyCustom = { dist -> onAction(TargetAnalysisUiAction.UpdateDistance(dist)) },
-                    customValidate = { dist -> if (dist < 1f || dist > 3000f) "Enter distance between 1 and 3000" else null }
+                    customValidate = { dist -> if (dist < 1f || dist > 3000f) "Enter distance between 1 and 3000" else null },
+                    explanation = ParameterExplanations.TARGET_DISTANCE
                 )
 
                 // Zero Distance Selector
@@ -194,7 +201,8 @@ fun BallisticParametersRow(
                     customInputLabel = "Zero Distance (${calibration.distanceUnit.symbol})",
                     customCurrentValue = calibration.zeroDistanceValue.roundToInt().toString(),
                     onApplyCustom = { zeroDist -> onAction(TargetAnalysisUiAction.UpdateZeroDistance(zeroDist)) },
-                    customValidate = { zeroDist -> if (zeroDist < 1f || zeroDist > 3000f) "Enter distance between 1 and 3000" else null }
+                    customValidate = { zeroDist -> if (zeroDist < 1f || zeroDist > 3000f) "Enter distance between 1 and 3000" else null },
+                    explanation = ParameterExplanations.ZERO_DISTANCE
                 )
             }
         }

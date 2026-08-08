@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import com.eli.testai.ui.components.picker.ParameterExplanation
 import com.eli.testai.ui.components.picker.PickerBottomSheet
 
 /**
@@ -32,7 +33,8 @@ fun <T> ParameterDropdownChip(
     customCurrentValue: String? = null,
     onApplyCustom: ((Float) -> Unit)? = null,
     customValidate: ((Float) -> String?)? = null,
-    customKeyboardType: KeyboardType = KeyboardType.Number
+    customKeyboardType: KeyboardType = KeyboardType.Number,
+    explanation: ParameterExplanation? = null
 ) {
     var showSheet by remember { mutableStateOf(false) }
 
@@ -81,7 +83,8 @@ fun <T> ParameterDropdownChip(
                             keyboardType = customKeyboardType
                         )
                     }
-                } else null
+                } else null,
+                explanation = explanation
             )
         }
     }

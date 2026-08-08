@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,10 +39,15 @@ sealed class PickerWheelEntry<out T> {
     data class Custom(val label: String) : PickerWheelEntry<Nothing>()
 }
 
+enum class PickerSheetViewMode {
+    WHEEL_PICKER,
+    CUSTOM_INPUT,
+    EXPLANATION
+}
+
 /**
- * Material 3 Modal BottomSheet hosting the iOS Wheel Drum Picker.
- * Includes "Custom..." directly inside the carousel wheel drum.
- * Tapping an item inside the carousel or dismissing the sheet commits selection as "Select".
+ * Material 3 Modal BottomSheet hosting the iOS Wheel Drum Picker with dynamic parameter explanations.
+ * Supports in-sheet explanation view with active selection specs, custom input swap, and tap-to-select.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,7 +60,8 @@ fun <T> PickerBottomSheet(
     onDismiss: () -> Unit,
     onCustomClicked: (() -> Unit)? = null,
     customOptionLabel: String = "Custom...",
-    customContent: (@Composable (onDismissSheet: () -> Unit) -> Unit)? = null
+    customContent: (@Composable (onDismissSheet: () -> Unit) -> Unit)? = null,
+    explanation: ParameterExplanation? = null
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val hasCustom = onCustomClicked != null || customContent != null
@@ -74,7 +81,7 @@ fun <T> PickerBottomSheet(
     }
 
     var draftIndex by remember { mutableIntStateOf(initialIndex) }
-    var isCustomMode by remember { mutableStateOf(false) }
+    var viewMode by remember { mutableStateOf(PickerSheetViewMode.WHEEL_PICKER) }
 
     val commitSelectionAtIndex: (Int) -> Unit = { index ->
         if (index in wheelEntries.indices) {
@@ -85,7 +92,7 @@ fun <T> PickerBottomSheet(
                 }
                 is PickerWheelEntry.Custom -> {
                     if (customContent != null) {
-                        isCustomMode = true
+                        viewMode = PickerSheetViewMode.CUSTOM_INPUT
                     } else {
                         onCustomClicked?.invoke()
                         onDismiss()
@@ -95,9 +102,18 @@ fun <T> PickerBottomSheet(
         }
     }
 
+    val activeSelectedItem: Any? = remember(draftIndex, wheelEntries) {
+        if (draftIndex in wheelEntries.indices) {
+            when (val entry = wheelEntries[draftIndex]) {
+                is PickerWheelEntry.Option -> entry.item
+                is PickerWheelEntry.Custom -> entry.label
+            }
+        } else null
+    }
+
     ModalBottomSheet(
         onDismissRequest = {
-            if (!isCustomMode) {
+            if (viewMode == PickerSheetViewMode.WHEEL_PICKER) {
                 commitSelectionAtIndex(draftIndex)
             } else {
                 onDismiss()
@@ -118,80 +134,140 @@ fun <T> PickerBottomSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                if (isCustomMode) {
-                    IconButton(onClick = { isCustomMode = false }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back to list",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
+                when (viewMode) {
+                    PickerSheetViewMode.CUSTOM_INPUT -> {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { viewMode = PickerSheetViewMode.WHEEL_PICKER }) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Back to list",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            Text(
+                                text = "Custom $title",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                        Spacer(modifier = Modifier.weight(1f))
                     }
-                    Text(
-                        text = "Custom $title",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.weight(1f))
-                } else {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
 
-                    Button(
-                        onClick = { commitSelectionAtIndex(draftIndex) },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary
-                        )
-                    ) {
-                        Text(
-                            text = "Select",
-                            fontWeight = FontWeight.Bold
-                        )
+                    PickerSheetViewMode.EXPLANATION -> {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { viewMode = PickerSheetViewMode.WHEEL_PICKER }) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Back to list",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            Text(
+                                text = "$title Info",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                        Button(
+                            onClick = { commitSelectionAtIndex(draftIndex) },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        ) {
+                            Text(
+                                text = "Select",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+
+                    PickerSheetViewMode.WHEEL_PICKER -> {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = title,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            if (explanation != null) {
+                                IconButton(onClick = { viewMode = PickerSheetViewMode.EXPLANATION }) {
+                                    Icon(
+                                        imageVector = Icons.Default.Info,
+                                        contentDescription = "Parameter Explanation",
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
+                        }
+
+                        Button(
+                            onClick = { commitSelectionAtIndex(draftIndex) },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        ) {
+                            Text(
+                                text = "Select",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Body Content (Wheel Picker or Custom In-Sheet Input)
+            // Body Content (Wheel Picker, Custom Input, or Parameter Explanation)
             AnimatedContent(
-                targetState = isCustomMode,
+                targetState = viewMode,
                 transitionSpec = { fadeIn() togetherWith fadeOut() },
-                label = "PickerCustomModeTransition"
-            ) { inCustom ->
-                if (inCustom && customContent != null) {
-                    customContent(onDismiss)
-                } else {
-                    if (wheelEntries.isNotEmpty()) {
-                        IosWheelPicker(
-                            items = wheelEntries,
-                            initialSelectedIndex = draftIndex,
-                            onSelectedIndexChanged = { newIndex ->
-                                draftIndex = newIndex
-                            },
-                            onItemClick = { index ->
-                                commitSelectionAtIndex(index)
-                            },
-                            itemLabel = { entry ->
-                                when (entry) {
-                                    is PickerWheelEntry.Option -> itemLabel(entry.item)
-                                    is PickerWheelEntry.Custom -> entry.label
-                                }
-                            },
-                            modifier = Modifier.padding(vertical = 8.dp)
-                        )
-                    } else {
-                        Text(
-                            text = "No options available",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(vertical = 24.dp)
-                        )
+                label = "PickerSheetViewModeTransition"
+            ) { mode ->
+                when (mode) {
+                    PickerSheetViewMode.EXPLANATION -> {
+                        if (explanation != null) {
+                            ParameterExplanationContentView(
+                                explanation = explanation,
+                                activeSelectedItem = activeSelectedItem
+                            )
+                        }
+                    }
+                    PickerSheetViewMode.CUSTOM_INPUT -> {
+                        if (customContent != null) {
+                            customContent(onDismiss)
+                        }
+                    }
+                    PickerSheetViewMode.WHEEL_PICKER -> {
+                        if (wheelEntries.isNotEmpty()) {
+                            IosWheelPicker(
+                                items = wheelEntries,
+                                initialSelectedIndex = draftIndex,
+                                onSelectedIndexChanged = { newIndex ->
+                                    draftIndex = newIndex
+                                },
+                                onItemClick = { index ->
+                                    commitSelectionAtIndex(index)
+                                },
+                                itemLabel = { entry ->
+                                    when (entry) {
+                                        is PickerWheelEntry.Option -> itemLabel(entry.item)
+                                        is PickerWheelEntry.Custom -> entry.label
+                                    }
+                                },
+                                modifier = Modifier.padding(vertical = 8.dp)
+                            )
+                        } else {
+                            Text(
+                                text = "No options available",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 24.dp)
+                            )
+                        }
                     }
                 }
             }
