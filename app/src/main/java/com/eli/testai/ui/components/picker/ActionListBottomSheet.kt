@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 data class BottomSheetActionItem(
     val title: String,
@@ -57,11 +58,13 @@ fun ActionListBottomSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
             if (title != null) {
-                Text(
+                AutoResizeText(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    minFontSize = 13.sp,
                     modifier = Modifier.padding(bottom = 12.dp, start = 8.dp)
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))

@@ -62,7 +62,7 @@
     <string name="riser_height">Altura de Elevador de Mira</string>
     <string name="unit_system">Sistema de Unidades</string>
     <string name="custom_distances">Distancias Personalizadas</string>
-    <string name="add_distance">Añadir Distancia</string>
+    <string name="add_distance">Alcance</string>
     <string name="share_table">Compartir Tabla</string>
     <string name="near_zero">Cero Cercano</string>
     <string name="far_zero">Rango Cero Lejano</string>
@@ -103,8 +103,8 @@
     <string name="unit_clicks_moa">Clics 1/4 MOA</string>
     <string name="unit_clicks_mil">Clics 0.1 MIL</string>
 
-    <string name="col_distance">Distancia</string>
-    <string name="col_elevation">Elevación</string>
+    <string name="col_distance">Alcance</string>
+    <string name="col_elevation">Caída</string>
     <string name="col_scope">Mira</string>
     <string name="col_velocity">Velocidad</string>
     <string name="col_energy">Energía</string>
@@ -172,6 +172,7 @@
     <string name="msg_scanned_mlkit">Blanco escaneado con Google ML Kit Document Scanner</string>
     <string name="msg_err_document_scanner">No se pudo iniciar el escáner de documentos: %1$s</string>
     <string name="ammo_rifle_params">Parámetros de munición y rifle</string>
+    <string name="advanced_parameters">Parámetros avanzados</string>
     <string name="zero_distance_format">Distancia de cero (%1$s)</string>
     <string name="err_min_1">Mínimo 1</string>
     <string name="err_max_2000">Máximo 2000</string>
@@ -184,14 +185,14 @@
     <string name="err_max_velocity">Máx 2000 m/s</string>
     <string name="err_min_bc">Mín 0.01</string>
     <string name="err_max_bc">Máx 1.50</string>
-    <string name="distance_label_format">Distancia (%1$s)</string>
+    <string name="distance_label_format">Alcance (%1$s)</string>
     <string name="btn_column">Columna</string>
     <string name="add_remove_columns_title">Añadir / Eliminar columnas de la tabla</string>
-    <string name="col_distance_header">DISTANCIA</string>
+    <string name="col_distance_header">ALCANCE</string>
     <string name="col_scope_header_format">MIRA [%1$s]</string>
     <string name="select_scope_unit_cd">Seleccionar unidad de mira</string>
-    <string name="col_elevation_header_format">ELEVACIÓN [%1$s]</string>
-    <string name="select_elevation_unit_cd">Seleccionar unidad de elevación</string>
+    <string name="col_elevation_header_format">CAÍDA [%1$s]</string>
+    <string name="select_elevation_unit_cd">Seleccionar unidad de caída</string>
     <string name="col_speed_header_format">VELOCIDAD (%1$s)</string>
     <string name="col_energy_header_format">ENERGÍA (%1$s)</string>
     <string name="col_time_header">TIEMPO (ms)</string>

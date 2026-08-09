@@ -1,21 +1,35 @@
 package com.eli.testai.ui.ballistics.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -38,14 +52,15 @@ fun BallisticTableSetupCard(
     modifier: Modifier = Modifier
 ) {
     val zeroDistances = listOf(25f, 50f, 100f, 200f, 300f, 500f)
+    var isAdvancedExpanded by remember { mutableStateOf(false) }
 
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
                 text = stringResource(R.string.ammo_rifle_params),
@@ -138,85 +153,129 @@ fun BallisticTableSetupCard(
                 )
             }
 
-            // Row 3: Muzzle Velocity & BC Edit Row
-            var velocityInput by remember(state.params.muzzleVelocityMps) {
-                mutableStateOf("%.0f".format(state.params.muzzleVelocityMps))
-            }
-            var bcInput by remember(state.params.ballisticCoefficientG1) {
-                mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
-            }
-
-            val errReq = stringResource(R.string.err_required)
-            val errInv = stringResource(R.string.err_invalid)
-            val errMinVel = stringResource(R.string.err_min_velocity)
-            val errMaxVel = stringResource(R.string.err_max_velocity)
-
-            val velocityError = remember(velocityInput, errReq, errInv, errMinVel, errMaxVel) {
-                val sanitized = velocityInput.trim().replace(',', '.')
-                val v = sanitized.toFloatOrNull()
-                when {
-                    velocityInput.isBlank() -> errReq
-                    v == null || v.isNaN() || v.isInfinite() -> errInv
-                    v < 50f -> errMinVel
-                    v > 2000f -> errMaxVel
-                    else -> null
-                }
-            }
-
-            val errMinBc = stringResource(R.string.err_min_bc)
-            val errMaxBc = stringResource(R.string.err_max_bc)
-
-            val bcError = remember(bcInput, errReq, errInv, errMinBc, errMaxBc) {
-                val sanitized = bcInput.trim().replace(',', '.')
-                val bc = sanitized.toFloatOrNull()
-                when {
-                    bcInput.isBlank() -> errReq
-                    bc == null || bc.isNaN() || bc.isInfinite() -> errInv
-                    bc < 0.01f -> errMinBc
-                    bc > 1.50f -> errMaxBc
-                    else -> null
-                }
-            }
-
-            Row(
+            // Advanced Section + Toggle Button Container
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                OutlinedTextField(
-                    value = velocityInput,
-                    onValueChange = { input ->
-                        velocityInput = input
-                        val sanitized = input.trim().replace(',', '.')
-                        val v = sanitized.toFloatOrNull()
-                        if (v != null && !v.isNaN() && !v.isInfinite() && v in 50f..2000f) {
-                            onAction(BallisticTableUiAction.UpdateMuzzleVelocity(v))
+                AnimatedVisibility(
+                    visible = isAdvancedExpanded,
+                    enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+                    exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 6.dp)
+                    ) {
+                        var velocityInput by remember(state.params.muzzleVelocityMps) {
+                            mutableStateOf("%.0f".format(state.params.muzzleVelocityMps))
                         }
-                    },
-                    label = { Text(stringResource(R.string.muzzle_velocity)) },
-                    isError = velocityError != null,
-                    supportingText = velocityError?.let { { Text(it) } },
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                    singleLine = true
-                )
+                        var bcInput by remember(state.params.ballisticCoefficientG1) {
+                            mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
+                        }
 
-                OutlinedTextField(
-                    value = bcInput,
-                    onValueChange = { input ->
-                        bcInput = input
-                        val sanitized = input.trim().replace(',', '.')
-                        val bc = sanitized.toFloatOrNull()
-                        if (bc != null && !bc.isNaN() && !bc.isInfinite() && bc in 0.01f..1.50f) {
-                            onAction(BallisticTableUiAction.UpdateBallisticCoefficient(bc))
+                        val errReq = stringResource(R.string.err_required)
+                        val errInv = stringResource(R.string.err_invalid)
+                        val errMinVel = stringResource(R.string.err_min_velocity)
+                        val errMaxVel = stringResource(R.string.err_max_velocity)
+
+                        val velocityError = remember(velocityInput, errReq, errInv, errMinVel, errMaxVel) {
+                            val sanitized = velocityInput.trim().replace(',', '.')
+                            val v = sanitized.toFloatOrNull()
+                            when {
+                                velocityInput.isBlank() -> errReq
+                                v == null || v.isNaN() || v.isInfinite() -> errInv
+                                v < 50f -> errMinVel
+                                v > 2000f -> errMaxVel
+                                else -> null
+                            }
                         }
-                    },
-                    label = { Text(stringResource(R.string.ballistic_coefficient)) },
-                    isError = bcError != null,
-                    supportingText = bcError?.let { { Text(it) } },
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
-                    singleLine = true
-                )
+
+                        val errMinBc = stringResource(R.string.err_min_bc)
+                        val errMaxBc = stringResource(R.string.err_max_bc)
+
+                        val bcError = remember(bcInput, errReq, errInv, errMinBc, errMaxBc) {
+                            val sanitized = bcInput.trim().replace(',', '.')
+                            val bc = sanitized.toFloatOrNull()
+                            when {
+                                bcInput.isBlank() -> errReq
+                                bc == null || bc.isNaN() || bc.isInfinite() -> errInv
+                                bc < 0.01f -> errMinBc
+                                bc > 1.50f -> errMaxBc
+                                else -> null
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedTextField(
+                                value = velocityInput,
+                                onValueChange = { input ->
+                                    velocityInput = input
+                                    val sanitized = input.trim().replace(',', '.')
+                                    val v = sanitized.toFloatOrNull()
+                                    if (v != null && !v.isNaN() && !v.isInfinite() && v in 50f..2000f) {
+                                        onAction(BallisticTableUiAction.UpdateMuzzleVelocity(v))
+                                    }
+                                },
+                                label = { Text(stringResource(R.string.muzzle_velocity)) },
+                                isError = velocityError != null,
+                                supportingText = velocityError?.let { { Text(it) } },
+                                modifier = Modifier.weight(1f),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                                singleLine = true
+                            )
+
+                            OutlinedTextField(
+                                value = bcInput,
+                                onValueChange = { input ->
+                                    bcInput = input
+                                    val sanitized = input.trim().replace(',', '.')
+                                    val bc = sanitized.toFloatOrNull()
+                                    if (bc != null && !bc.isNaN() && !bc.isInfinite() && bc in 0.01f..1.50f) {
+                                        onAction(BallisticTableUiAction.UpdateBallisticCoefficient(bc))
+                                    }
+                                },
+                                label = { Text(stringResource(R.string.ballistic_coefficient)) },
+                                isError = bcError != null,
+                                supportingText = bcError?.let { { Text(it) } },
+                                modifier = Modifier.weight(1f),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+                                singleLine = true
+                            )
+                        }
+                    }
+                }
+
+                TextButton(
+                    onClick = { isAdvancedExpanded = !isAdvancedExpanded },
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = if (isAdvancedExpanded) PaddingValues(vertical = 0.dp) else PaddingValues(vertical = 2.dp)
+                ) {
+                    if (!isAdvancedExpanded) {
+                        Text(
+                            text = stringResource(R.string.advanced_parameters),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Icon(
+                            imageVector = Icons.Default.KeyboardArrowDown,
+                            contentDescription = stringResource(R.string.advanced_parameters),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.KeyboardArrowUp,
+                            contentDescription = stringResource(R.string.advanced_parameters),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
             }
         }
     }

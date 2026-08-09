@@ -62,7 +62,7 @@
     <string name="riser_height">Scope Riser Height</string>
     <string name="unit_system">Unit System</string>
     <string name="custom_distances">Custom Distances</string>
-    <string name="add_distance">Distance</string>
+    <string name="add_distance">Range</string>
     <string name="share_table">Share Table</string>
     <string name="near_zero">Near Zero (1st Crossover)</string>
     <string name="far_zero">Far Zero (Main Zero)</string>
@@ -103,8 +103,8 @@
     <string name="unit_clicks_moa">1/4 MOA Clicks</string>
     <string name="unit_clicks_mil">0.1 MIL Clicks</string>
 
-    <string name="col_distance">Distance</string>
-    <string name="col_elevation">Elevation</string>
+    <string name="col_distance">Range</string>
+    <string name="col_elevation">Drop</string>
     <string name="col_scope">Scope</string>
     <string name="col_velocity">Velocity</string>
     <string name="col_energy">Energy</string>
@@ -179,6 +179,7 @@
     <string name="msg_scanned_mlkit">Target paper auto-cropped &amp; aligned</string>
     <string name="msg_err_document_scanner">Unable to launch Document Scanner: %1$s</string>
     <string name="ammo_rifle_params">Ammunition &amp; Rifle Parameters</string>
+    <string name="advanced_parameters">Advanced Parameters</string>
     <string name="zero_distance_format">Zero Distance (%1$s)</string>
     <string name="err_min_1">Minimum 1</string>
     <string name="err_max_2000">Maximum 2000</string>
@@ -191,16 +192,16 @@
     <string name="err_max_velocity">Please enter a muzzle velocity between 50 and 2000.</string>
     <string name="err_min_bc">Min 0.01</string>
     <string name="err_max_bc">Max 1.50</string>
-    <string name="distance_label_format">Distance (%1$s)</string>
+    <string name="distance_label_format">Range (%1$s)</string>
     <string name="btn_column">Column</string>
     <string name="add_remove_columns_title">Add / Remove Table Columns</string>
     <string name="add_remove_columns_subtitle">Toggle optional columns to display in table</string>
     <string name="btn_done">Done</string>
-    <string name="col_distance_header">DISTANCE</string>
+    <string name="col_distance_header">RANGE</string>
     <string name="col_scope_header_format">SCOPE [%1$s]</string>
     <string name="select_scope_unit_cd">Select Scope Unit</string>
-    <string name="col_elevation_header_format">ELEVATION [%1$s]</string>
-    <string name="select_elevation_unit_cd">Select Elevation Unit</string>
+    <string name="col_elevation_header_format">DROP [%1$s]</string>
+    <string name="select_elevation_unit_cd">Select Drop Unit</string>
     <string name="col_speed_header_format">VELOCITY (%1$s)</string>
     <string name="col_energy_header_format">ENERGY (%1$s)</string>
     <string name="col_time_header">TIME (ms)</string>

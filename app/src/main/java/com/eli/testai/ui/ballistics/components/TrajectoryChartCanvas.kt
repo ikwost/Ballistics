@@ -105,13 +105,13 @@ fun TrajectoryChartCanvas(
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-            .padding(16.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         // Chart Header
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Column {
                 Text(
@@ -157,13 +157,13 @@ fun TrajectoryChartCanvas(
             }
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         // Chart Canvas Area
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(210.dp)
+                .height(240.dp)
         ) {
             val textMeasurer = rememberTextMeasurer()
             val textStyle = TextStyle(
@@ -189,7 +189,7 @@ fun TrajectoryChartCanvas(
                         }
 
                         detectTapGestures { offset ->
-                            updateInspectionPoint(offset.x, size.width.toFloat(), 38.dp.toPx(), 16.dp.toPx())
+                            updateInspectionPoint(offset.x, size.width.toFloat(), 30.dp.toPx(), 8.dp.toPx())
                         }
                     }
                     .pointerInput(densePoints) {
@@ -205,17 +205,17 @@ fun TrajectoryChartCanvas(
 
                         detectDragGestures { change, _ ->
                             change.consume()
-                            updateInspectionPoint(change.position.x, size.width.toFloat(), 38.dp.toPx(), 16.dp.toPx())
+                            updateInspectionPoint(change.position.x, size.width.toFloat(), 30.dp.toPx(), 8.dp.toPx())
                         }
                     }
             ) {
                 val width = size.width
                 val height = size.height
 
-                val paddingLeft = 38.dp.toPx()
-                val paddingRight = 16.dp.toPx()
-                val paddingTop = 20.dp.toPx()
-                val paddingBottom = 26.dp.toPx()
+                val paddingLeft = 30.dp.toPx()
+                val paddingRight = 8.dp.toPx()
+                val paddingTop = 10.dp.toPx()
+                val paddingBottom = 20.dp.toPx()
 
                 val drawWidth = width - (paddingLeft + paddingRight)
                 val drawHeight = height - (paddingTop + paddingBottom)
@@ -230,10 +230,10 @@ fun TrajectoryChartCanvas(
                 val maxDev = (densePoints.maxOfOrNull { getDev(it) } ?: 5f).coerceAtLeast(2f)
                 val minDev = (densePoints.minOfOrNull { getDev(it) } ?: -20f).coerceAtMost(-5f)
 
-                // Add 10% vertical padding so curve doesn't press hard against top/bottom edges
+                // Vertical padding so curve utilizes maximum plot space
                 val devRangeRaw = maxDev - minDev
-                val paddedMaxDev = maxDev + (devRangeRaw * 0.08f)
-                val paddedMinDev = minDev - (devRangeRaw * 0.08f)
+                val paddedMaxDev = maxDev + (devRangeRaw * 0.04f)
+                val paddedMinDev = minDev - (devRangeRaw * 0.04f)
                 val devRange = (paddedMaxDev - paddedMinDev).coerceAtLeast(5f)
 
                 val getXPx = { dist: Float ->

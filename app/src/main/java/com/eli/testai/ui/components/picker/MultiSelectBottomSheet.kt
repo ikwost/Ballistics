@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,7 +30,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.eli.testai.R
 
 /**
@@ -69,17 +73,21 @@ fun <T> MultiSelectBottomSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
+                    AutoResizeText(
                         text = title,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        minFontSize = 13.sp
                     )
                     val sub = subtitle ?: stringResource(R.string.add_remove_columns_subtitle)
                     Text(
                         text = sub,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
 
@@ -87,6 +95,7 @@ fun <T> MultiSelectBottomSheet(
 
                 Button(
                     onClick = onDismiss,
+                    modifier = Modifier.defaultMinSize(minWidth = 72.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary
@@ -167,5 +176,20 @@ fun <T> MultiSelectBottomSheet(
 
             Spacer(modifier = Modifier.height(24.dp))
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MultiSelectBottomSheetLongTitlePreview() {
+    MaterialTheme {
+        MultiSelectBottomSheet(
+            title = "Customize Display Columns For Ballistic Table Analysis Screen",
+            items = listOf("Velocity", "Drop", "Windage"),
+            selectedItems = setOf("Velocity"),
+            itemLabel = { it },
+            onItemToggled = {},
+            onDismiss = {}
+        )
     }
 }

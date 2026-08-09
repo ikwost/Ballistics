@@ -26,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.eli.testai.ui.components.picker.AutoResizeText
 
 /**
  * Custom numerical input content for in-sheet embedding or standalone BottomSheet usage.
@@ -128,11 +130,13 @@ fun CustomValueDialog(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 16.dp)
         ) {
-            Text(
+            AutoResizeText(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                minFontSize = 13.sp
             )
             Spacer(modifier = Modifier.height(16.dp))
 

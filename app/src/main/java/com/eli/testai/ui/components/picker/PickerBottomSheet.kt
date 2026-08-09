@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
@@ -33,7 +35,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.eli.testai.R
 
 sealed class PickerWheelEntry<out T> {
@@ -139,9 +143,12 @@ fun <T> PickerBottomSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                when (viewMode) {
-                    PickerSheetViewMode.CUSTOM_INPUT -> {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    when (viewMode) {
+                        PickerSheetViewMode.CUSTOM_INPUT -> {
                             IconButton(onClick = { viewMode = PickerSheetViewMode.WHEEL_PICKER }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -149,18 +156,18 @@ fun <T> PickerBottomSheet(
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }
-                            Text(
+                            AutoResizeText(
                                 text = stringResource(R.string.custom_title_format, title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                minFontSize = 13.sp,
+                                modifier = Modifier.weight(1f, fill = false)
                             )
                         }
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
 
-                    PickerSheetViewMode.EXPLANATION -> {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        PickerSheetViewMode.EXPLANATION -> {
                             IconButton(onClick = { viewMode = PickerSheetViewMode.WHEEL_PICKER }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -168,34 +175,26 @@ fun <T> PickerBottomSheet(
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }
-                            Text(
+                            AutoResizeText(
                                 text = stringResource(R.string.info_title_format, title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                minFontSize = 13.sp,
+                                modifier = Modifier.weight(1f, fill = false)
                             )
                         }
-                        Button(
-                            onClick = { commitSelectionAtIndex(draftIndex) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            )
-                        ) {
-                            Text(
-                                text = stringResource(R.string.btn_select),
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
 
-                    PickerSheetViewMode.WHEEL_PICKER -> {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
+                        PickerSheetViewMode.WHEEL_PICKER -> {
+                            AutoResizeText(
                                 text = title,
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                minFontSize = 13.sp,
+                                modifier = Modifier.weight(1f, fill = false)
                             )
                             if (explanation != null) {
                                 IconButton(onClick = { viewMode = PickerSheetViewMode.EXPLANATION }) {
@@ -207,19 +206,23 @@ fun <T> PickerBottomSheet(
                                 }
                             }
                         }
+                    }
+                }
 
-                        Button(
-                            onClick = { commitSelectionAtIndex(draftIndex) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            )
-                        ) {
-                            Text(
-                                text = stringResource(R.string.btn_select),
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+                if (viewMode != PickerSheetViewMode.CUSTOM_INPUT) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Button(
+                        onClick = { commitSelectionAtIndex(draftIndex) },
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.btn_select),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
@@ -279,5 +282,20 @@ fun <T> PickerBottomSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PickerBottomSheetLongTitlePreview() {
+    MaterialTheme {
+        PickerBottomSheet(
+            title = "Long Parameter Title With Multiple Extra Words That Tests Header Layout Space",
+            items = listOf("Option 1", "Option 2", "Option 3"),
+            selectedItem = "Option 1",
+            itemLabel = { it },
+            onOptionSelected = {},
+            onDismiss = {}
+        )
     }
 }

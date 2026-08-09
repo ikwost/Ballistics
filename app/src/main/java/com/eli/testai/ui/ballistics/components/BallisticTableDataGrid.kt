@@ -72,7 +72,7 @@ fun BallisticTableDataGrid(
                     .padding(bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Sticky Left Column Header: Distance
+                // Sticky Left Column Header: Range
                 Box(
                     modifier = Modifier
                         .widthIn(min = 105.dp)

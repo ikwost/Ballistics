@@ -26,8 +26,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.eli.testai.R
 import com.eli.testai.domain.model.TargetMetadata
+import com.eli.testai.ui.components.picker.AutoResizeText
 
 /**
  * M3 Session Notes & Rifle Metadata Modal Bottom Sheet
@@ -56,11 +58,13 @@ fun MetadataEditDialog(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 16.dp)
         ) {
-            Text(
+            AutoResizeText(
                 text = stringResource(R.string.label_metadata),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                minFontSize = 13.sp
             )
             Spacer(modifier = Modifier.height(16.dp))
 
