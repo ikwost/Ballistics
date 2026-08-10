@@ -73,7 +73,56 @@ class TargetAnalysisViewModel @Inject constructor(
     private val scannerManager: TargetScannerManager
 ) : ViewModel() {
 
+    val hasSavedProfiles: StateFlow<Boolean> = repository.getTargetAnalyses()
+        .map { it.isNotEmpty() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = false
+        )
+
     private val _dataState = MutableStateFlow(TargetAnalysisDataState())
+
+    init {
+        viewModelScope.launch {
+            repository.activeProfile.collect { profile ->
+                if (profile != null) {
+                    applyProfileToState(profile)
+                }
+            }
+        }
+        viewModelScope.launch {
+            repository.getTargetAnalyses().collect { profiles ->
+                if (repository.activeProfile.value == null && profiles.isNotEmpty()) {
+                    repository.setActiveProfile(profiles.first())
+                }
+            }
+        }
+    }
+
+    private fun applyProfileToState(profile: com.eli.testai.data.entity.TargetAnalysisEntity) {
+        val matchedCaliber = CaliberPreset.entries.find { it.displayName == profile.caliberName }
+            ?: CaliberPreset.default()
+        val matchedTurret = TurretIncrement.entries.find { it.name == profile.turretIncrementName }
+            ?: TurretIncrement.MOA_QUARTER
+        val matchedUnit = MeasurementUnit.entries.find { it.name == profile.unitSymbol }
+            ?: MeasurementUnit.INCHES
+
+        _dataState.update { current ->
+            val updatedCalibration = current.calibration.copy(
+                distanceValue = profile.distanceYards,
+                caliber = matchedCaliber,
+                turretIncrement = matchedTurret,
+                unit = matchedUnit,
+                metadata = TargetMetadata(
+                    rifleName = profile.title,
+                    bulletGrain = profile.bulletGrain,
+                    velocityFps = profile.velocityFps
+                )
+            )
+            current.copy(calibration = updatedCalibration)
+        }
+    }
 
     private val calculationInputsFlow = _dataState
         .map { CalculationInput(it.groups, it.calibration) }

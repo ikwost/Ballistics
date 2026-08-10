@@ -16,6 +16,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -37,6 +38,12 @@ import org.robolectric.annotation.Config
 private class FakeTargetRepository : TargetRepository {
     val savedEntities = mutableListOf<TargetAnalysisEntity>()
     private val flow = MutableStateFlow<List<TargetAnalysisEntity>>(emptyList())
+    private val _activeProfile = MutableStateFlow<TargetAnalysisEntity?>(null)
+    override val activeProfile: StateFlow<TargetAnalysisEntity?> = _activeProfile
+
+    override suspend fun setActiveProfile(profile: TargetAnalysisEntity?) {
+        _activeProfile.value = profile
+    }
 
     override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> = flow
 

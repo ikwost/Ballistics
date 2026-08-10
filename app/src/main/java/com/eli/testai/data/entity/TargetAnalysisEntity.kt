@@ -19,5 +19,12 @@ data class TargetAnalysisEntity(
     val extremeSpreadInches: Float,
     val extremeSpreadMOA: Float,
     val extremeSpreadMIL: Float,
-    val timestampEpochMillis: Long
+    val timestampEpochMillis: Long,
+    val gunTypeName: String = "AR15",
+    val riserHeightInches: Float = 0.0f,
+    val zeroDistanceYards: Float = 100.0f,
+    val ballisticCoefficient: Float = 0.243f,
+    val notes: String = "",
+    val imageUri: String? = null,
+    val isActive: Boolean = false
 )

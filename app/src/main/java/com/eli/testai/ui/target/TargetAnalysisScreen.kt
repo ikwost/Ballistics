@@ -40,18 +40,22 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun TargetAnalysisRoute(
+    onNavigateToFavorites: (() -> Unit)? = null,
+    onNavigateToAddProfile: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
     viewModel: TargetAnalysisViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
+    val hasSavedProfiles by viewModel.hasSavedProfiles.collectAsStateWithLifecycle()
 
     TargetAnalysisScreen(
         uiState = uiState,
         onAction = viewModel::onAction,
-        onSaveSession = {
-            scope.launch {
-                viewModel.saveCurrentSession()
+        onNavigateToFavorites = {
+            if (hasSavedProfiles) {
+                onNavigateToFavorites?.invoke()
+            } else {
+                onNavigateToAddProfile?.invoke()
             }
         },
         onNavigateToBallisticTable = onNavigateToBallisticTable
@@ -65,7 +69,7 @@ fun TargetAnalysisRoute(
 fun TargetAnalysisScreen(
     uiState: TargetAnalysisUiState,
     onAction: (TargetAnalysisUiAction) -> Unit,
-    onSaveSession: (() -> Unit)? = null,
+    onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     when (uiState) {
@@ -98,7 +102,7 @@ fun TargetAnalysisScreen(
             TargetAnalysisSuccessContent(
                 successState = uiState,
                 onAction = onAction,
-                onSaveSession = onSaveSession,
+                onNavigateToFavorites = onNavigateToFavorites,
                 onNavigateToBallisticTable = onNavigateToBallisticTable
             )
         }
@@ -109,25 +113,17 @@ fun TargetAnalysisScreen(
 private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
     onAction: (TargetAnalysisUiAction) -> Unit,
-    onSaveSession: (() -> Unit)? = null,
+    onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
 
     val launcherHolder = rememberTargetImageLaunchers(
         onAction = onAction,
         snackbarHostState = snackbarHostState
     )
-
-    val context = androidx.compose.ui.platform.LocalContext.current
-
-    val handleSaveSession: () -> Unit = {
-        onSaveSession?.invoke()
-        scope.launch {
-            snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_session_saved))
-        }
-    }
 
     // Intercept system Back gesture when document scanner editor is active to discard crop mode without exiting app
     BackHandler(enabled = successState.isScannerMode) {
@@ -144,7 +140,7 @@ private fun TargetAnalysisSuccessContent(
                 onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
                 onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
                 onAction = onAction,
-                onSaveSession = handleSaveSession,
+                onNavigateToFavorites = onNavigateToFavorites,
                 onNavigateToBallisticTable = onNavigateToBallisticTable
             )
         },

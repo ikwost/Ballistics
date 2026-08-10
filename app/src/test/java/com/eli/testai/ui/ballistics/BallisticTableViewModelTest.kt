@@ -1,11 +1,21 @@
 package com.eli.testai.ui.ballistics
 
 import app.cash.turbine.test
+import com.eli.testai.data.entity.TargetAnalysisEntity
+import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
+import com.eli.testai.domain.model.DataError
+import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShotGroup
+import com.eli.testai.domain.model.ShotGroupResult
+import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -16,18 +26,47 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+private class FakeTargetRepository : TargetRepository {
+    private val _activeProfile = MutableStateFlow<TargetAnalysisEntity?>(null)
+    override val activeProfile: StateFlow<TargetAnalysisEntity?> = _activeProfile
+
+    override suspend fun setActiveProfile(profile: TargetAnalysisEntity?) {
+        _activeProfile.value = profile
+    }
+
+    override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> = MutableStateFlow(emptyList())
+
+    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity): Result<Unit, DataError.LocalDatabase> {
+        return Result.Success(Unit)
+    }
+
+    override suspend fun saveTargetSession(
+        calibration: TargetCalibration,
+        activeResult: ShotGroupResult?,
+        groups: List<ShotGroup>
+    ): Result<Unit, DataError.LocalDatabase> {
+        return Result.Success(Unit)
+    }
+
+    override suspend fun deleteTargetAnalysis(id: String): Result<Unit, DataError.LocalDatabase> {
+        return Result.Success(Unit)
+    }
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallisticTableViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var useCase: CalculateBallisticTrajectoryUseCase
+    private lateinit var repository: TargetRepository
     private lateinit var viewModel: BallisticTableViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         useCase = CalculateBallisticTrajectoryUseCase(testDispatcher)
-        viewModel = BallisticTableViewModel(useCase)
+        repository = FakeTargetRepository()
+        viewModel = BallisticTableViewModel(useCase, repository)
     }
 
     @After

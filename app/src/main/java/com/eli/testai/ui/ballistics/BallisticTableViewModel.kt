@@ -2,6 +2,8 @@ package com.eli.testai.ui.ballistics
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eli.testai.data.repository.TargetRepository
+import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.BallisticTrajectoryParams
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
@@ -18,7 +20,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class BallisticTableViewModel @Inject constructor(
-    private val calculateBallisticTrajectoryUseCase: CalculateBallisticTrajectoryUseCase
+    private val calculateBallisticTrajectoryUseCase: CalculateBallisticTrajectoryUseCase,
+    private val targetRepository: TargetRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<BallisticTableUiState>(BallisticTableUiState.Loading)
@@ -31,6 +34,36 @@ class BallisticTableViewModel @Inject constructor(
 
     init {
         recalculateTrajectory(currentParams)
+
+        viewModelScope.launch {
+            targetRepository.activeProfile.collect { profile ->
+                if (profile != null) {
+                    applyProfileToTrajectory(profile)
+                }
+            }
+        }
+    }
+
+    private fun applyProfileToTrajectory(profile: com.eli.testai.data.entity.TargetAnalysisEntity) {
+        val matchedPreset = AmmoTrajectoryPreset.entries.find {
+            it.defaultCaliber.displayName == profile.caliberName
+        } ?: currentParams.ammoPreset
+
+        val velocityFps = profile.velocityFps.toFloatOrNull()
+        val velocityMps = if (velocityFps != null && velocityFps > 0f) {
+            velocityFps * 0.3048f
+        } else {
+            matchedPreset.defaultMuzzleVelocityMps
+        }
+
+        val updatedParams = currentParams.copy(
+            ammoPreset = matchedPreset,
+            zeroDistance = profile.distanceYards.coerceAtLeast(10f),
+            muzzleVelocityMps = velocityMps,
+            sightHeightInches = matchedPreset.defaultSightHeightInches
+        )
+        currentParams = updatedParams
+        recalculateTrajectory(updatedParams)
     }
 
     fun onAction(action: BallisticTableUiAction) {

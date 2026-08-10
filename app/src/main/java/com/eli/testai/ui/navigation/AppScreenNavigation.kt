@@ -6,10 +6,17 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.ui.ballistics.BallisticTableRoute
+import com.eli.testai.ui.favorites.AddProfileScreen
+import com.eli.testai.ui.favorites.FavoritesRoute
 import com.eli.testai.ui.target.TargetAnalysisRoute
 
 /**
@@ -18,6 +25,8 @@ import com.eli.testai.ui.target.TargetAnalysisRoute
 object AppDestinations {
     const val TARGET_ANALYSIS = "target_analysis"
     const val BALLISTIC_TABLE = "ballistic_table"
+    const val FAVORITES = "favorites"
+    const val ADD_PROFILE = "add_profile"
 
     /**
      * Resolves external Intent / Deep-Link URI to target destination route.
@@ -38,6 +47,7 @@ fun AppScreenNavigation(
 ) {
     val navController = rememberNavController()
     val startDestination = AppDestinations.fromIntent(initialIntent)
+    var activeEditingProfile by remember { mutableStateOf<TargetAnalysisEntity?>(null) }
 
     NavHost(
         navController = navController,
@@ -49,6 +59,17 @@ fun AppScreenNavigation(
     ) {
         composable(AppDestinations.TARGET_ANALYSIS) {
             TargetAnalysisRoute(
+                onNavigateToFavorites = {
+                    navController.navigate(AppDestinations.FAVORITES) {
+                        launchSingleTop = true
+                    }
+                },
+                onNavigateToAddProfile = {
+                    activeEditingProfile = null
+                    navController.navigate(AppDestinations.ADD_PROFILE) {
+                        launchSingleTop = true
+                    }
+                },
                 onNavigateToBallisticTable = {
                     navController.navigate(AppDestinations.BALLISTIC_TABLE) {
                         launchSingleTop = true
@@ -59,6 +80,41 @@ fun AppScreenNavigation(
         composable(AppDestinations.BALLISTIC_TABLE) {
             BallisticTableRoute(
                 onNavigateBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
+        composable(AppDestinations.FAVORITES) {
+            FavoritesRoute(
+                onNavigateBack = {
+                    navController.popBackStack()
+                },
+                onNavigateToAddProfile = {
+                    activeEditingProfile = null
+                    navController.navigate(AppDestinations.ADD_PROFILE)
+                },
+                onNavigateToEditProfile = { profile ->
+                    activeEditingProfile = profile
+                    navController.navigate(AppDestinations.ADD_PROFILE)
+                },
+                onProfileApplied = {
+                    navController.popBackStack(AppDestinations.TARGET_ANALYSIS, inclusive = false)
+                }
+            )
+        }
+        composable(AppDestinations.ADD_PROFILE) {
+            AddProfileScreen(
+                editingProfile = activeEditingProfile,
+                onNavigateBack = {
+                    val previousRoute = navController.previousBackStackEntry?.destination?.route
+                    if (previousRoute == AppDestinations.FAVORITES) {
+                        navController.popBackStack()
+                    } else {
+                        navController.popBackStack(AppDestinations.TARGET_ANALYSIS, inclusive = false)
+                    }
+                },
+                onProfileSaved = {
+                    activeEditingProfile = null
                     navController.popBackStack()
                 }
             )

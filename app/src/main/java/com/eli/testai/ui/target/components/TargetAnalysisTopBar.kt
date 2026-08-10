@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.MoreVert
@@ -11,7 +12,6 @@ import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RemoveCircleOutline
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -45,7 +45,7 @@ fun TargetAnalysisTopBar(
     onPickGalleryPhoto: () -> Unit,
     onLaunchMlKitScanner: () -> Unit,
     onAction: (TargetAnalysisUiAction) -> Unit,
-    onSaveSession: (() -> Unit)? = null,
+    onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     var showPhotoSheet by remember { mutableStateOf(false) }
@@ -148,19 +148,19 @@ fun TargetAnalysisTopBar(
                 }
 
                 if (showOverflowSheet) {
-                    val saveSessionText = stringResource(R.string.save_target_session)
+                    val favoritesText = stringResource(R.string.favorites_title)
                     val metadataText = stringResource(R.string.session_notes_metadata)
                     val ballisticTableText = stringResource(R.string.ballistic_table_title)
                     val resetCalibText = stringResource(R.string.reset_calibration)
 
                     val overflowActions = buildList {
-                        if (onSaveSession != null) {
+                        if (onNavigateToFavorites != null) {
                             add(
                                 BottomSheetActionItem(
-                                    title = saveSessionText,
-                                    icon = Icons.Default.Save,
+                                    title = favoritesText,
+                                    icon = Icons.Default.Favorite,
                                     iconTint = MaterialTheme.colorScheme.primary,
-                                    onClick = onSaveSession
+                                    onClick = onNavigateToFavorites
                                 )
                             )
                         }

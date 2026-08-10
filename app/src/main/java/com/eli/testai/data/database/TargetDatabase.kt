@@ -4,12 +4,14 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.entity.TargetAnalysisEntity
 
 @Database(
     entities = [TargetAnalysisEntity::class],
-    version = 1,
+    version = 4,
     exportSchema = false
 )
 abstract class TargetDatabase : RoomDatabase() {
@@ -17,6 +19,12 @@ abstract class TargetDatabase : RoomDatabase() {
     abstract fun targetDao(): TargetDao
 
     companion object {
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE target_analyses ADD COLUMN isActive INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         @Volatile
         private var INSTANCE: TargetDatabase? = null
 
@@ -26,7 +34,10 @@ abstract class TargetDatabase : RoomDatabase() {
                     context.applicationContext,
                     TargetDatabase::class.java,
                     "target_analysis_database"
-                ).fallbackToDestructiveMigration().build()
+                )
+                .addMigrations(MIGRATION_3_4)
+                .fallbackToDestructiveMigration(dropAllTables = true)
+                .build()
                 INSTANCE = instance
                 instance
             }

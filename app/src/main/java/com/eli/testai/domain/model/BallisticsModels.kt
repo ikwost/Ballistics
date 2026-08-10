@@ -31,6 +31,21 @@ enum class TurretIncrement(@StringRes val nameRes: Int, val stepMOA: Float, val 
     val displayName: String
         @Composable
         get() = stringResource(nameRes)
+
+    val shortLabel: String
+        get() = when (this) {
+            MOA_QUARTER -> "1/4 MOA"
+            MOA_HALF -> "1/2 MOA"
+            MOA_EIGHTH -> "1/8 MOA"
+            MIL_TENTH -> "0.1 MIL"
+            MIL_HALF_TENTH -> "0.05 MIL"
+        }
+
+    companion object {
+        fun fromString(value: String): TurretIncrement {
+            return entries.find { it.name == value || it.shortLabel == value } ?: MOA_QUARTER
+        }
+    }
 }
 
 /**
