@@ -69,11 +69,24 @@ class AddEditProfileViewModel @Inject constructor(
         val bulletGrain = editingProfile?.bulletGrain ?: activeCalibration?.metadata?.bulletGrain ?: ""
         val velocityValue = editingProfile?.velocityFps ?: activeCalibration?.metadata?.velocityFps ?: ""
         val ballisticCoefficient = editingProfile?.ballisticCoefficient?.toString() ?: "0.243"
-        val distanceValue = editingProfile?.distanceYards?.toInt()?.toString()
-            ?: activeCalibration?.distanceValue?.toInt()?.toString() ?: "100"
         val selectedDistanceUnit = activeCalibration?.distanceUnit ?: DistanceUnit.YARDS
-        val zeroDistanceValue = editingProfile?.zeroDistanceYards?.toInt()?.toString()
-            ?: activeCalibration?.zeroDistanceValue?.toInt()?.toString() ?: "100"
+        val rawDistanceYards = editingProfile?.distanceYards
+            ?: activeCalibration?.distanceValue ?: 100f
+        val rawZeroDistanceYards = editingProfile?.zeroDistanceYards
+            ?: activeCalibration?.zeroDistanceValue ?: 100f
+
+        val distanceValue = if (selectedDistanceUnit == DistanceUnit.METERS) {
+            (rawDistanceYards / 1.09361f).toInt().toString()
+        } else {
+            rawDistanceYards.toInt().toString()
+        }
+
+        val zeroDistanceValue = if (selectedDistanceUnit == DistanceUnit.METERS) {
+            (rawZeroDistanceYards / 1.09361f).toInt().toString()
+        } else {
+            rawZeroDistanceYards.toInt().toString()
+        }
+
         val selectedUnit = MeasurementUnit.entries.find { it.name == editingProfile?.unitSymbol }
             ?: activeCalibration?.unit
             ?: MeasurementUnit.INCHES
@@ -176,15 +189,15 @@ class AddEditProfileViewModel @Inject constructor(
     }
 
     fun onGrainChanged(grain: String) {
-        _uiState.update { it.copy(bulletGrain = grain, isModified = true) }
+        _uiState.update { it.copy(bulletGrain = grain, grainErrorResId = null, isModified = true) }
     }
 
     fun onBcChanged(bc: String) {
-        _uiState.update { it.copy(ballisticCoefficient = bc, isModified = true) }
+        _uiState.update { it.copy(ballisticCoefficient = bc, bcErrorResId = null, isModified = true) }
     }
 
     fun onVelocityChanged(velocity: String) {
-        _uiState.update { it.copy(velocityValue = velocity, isModified = true) }
+        _uiState.update { it.copy(velocityValue = velocity, velocityErrorResId = null, isModified = true) }
     }
 
     fun onVelocityUnitToggled(toMps: Boolean) {
@@ -205,21 +218,52 @@ class AddEditProfileViewModel @Inject constructor(
             currentState.copy(
                 isVelocityMps = toMps,
                 velocityValue = convertedVel,
+                velocityErrorResId = null,
                 isModified = true
             )
         }
     }
 
     fun onDistanceChanged(distance: String) {
-        _uiState.update { it.copy(distanceValue = distance, isModified = true) }
+        _uiState.update { it.copy(distanceValue = distance, distanceErrorResId = null, isModified = true) }
     }
 
     fun onZeroDistanceChanged(zeroDistance: String) {
-        _uiState.update { it.copy(zeroDistanceValue = zeroDistance, isModified = true) }
+        _uiState.update { it.copy(zeroDistanceValue = zeroDistance, zeroDistanceErrorResId = null, isModified = true) }
     }
 
     fun onDistanceUnitChanged(unit: DistanceUnit) {
-        _uiState.update { it.copy(selectedDistanceUnit = unit, isModified = true) }
+        _uiState.update { currentState ->
+            if (currentState.selectedDistanceUnit == unit) return@update currentState
+
+            val distNum = currentState.distanceValue.toFloatOrNull()
+            val zeroDistNum = currentState.zeroDistanceValue.toFloatOrNull()
+
+            val newDist = if (distNum != null) {
+                if (unit == DistanceUnit.METERS) {
+                    (distNum / 1.09361f).toInt().toString()
+                } else {
+                    (distNum * 1.09361f).toInt().toString()
+                }
+            } else currentState.distanceValue
+
+            val newZeroDist = if (zeroDistNum != null) {
+                if (unit == DistanceUnit.METERS) {
+                    (zeroDistNum / 1.09361f).toInt().toString()
+                } else {
+                    (zeroDistNum * 1.09361f).toInt().toString()
+                }
+            } else currentState.zeroDistanceValue
+
+            currentState.copy(
+                selectedDistanceUnit = unit,
+                distanceValue = newDist,
+                zeroDistanceValue = newZeroDist,
+                distanceErrorResId = null,
+                zeroDistanceErrorResId = null,
+                isModified = true
+            )
+        }
     }
 
     fun onUnitChanged(unit: MeasurementUnit) {
@@ -285,8 +329,21 @@ class AddEditProfileViewModel @Inject constructor(
     fun saveProfile() {
         viewModelScope.launch {
             val currentState = _uiState.value
-            val dist = currentState.distanceValue.toFloatOrNull() ?: 100f
-            val zeroDist = currentState.zeroDistanceValue.toFloatOrNull() ?: dist
+            val rawDist = currentState.distanceValue.toFloatOrNull() ?: 100f
+            val rawZeroDist = currentState.zeroDistanceValue.toFloatOrNull() ?: rawDist
+
+            val finalDistanceYards = if (currentState.selectedDistanceUnit == DistanceUnit.METERS) {
+                rawDist * 1.09361f
+            } else {
+                rawDist
+            }
+
+            val finalZeroDistanceYards = if (currentState.selectedDistanceUnit == DistanceUnit.METERS) {
+                rawZeroDist * 1.09361f
+            } else {
+                rawZeroDist
+            }
+
             val bc = currentState.ballisticCoefficient.toFloatOrNull() ?: 0.243f
 
             val rawVel = currentState.velocityValue.toFloatOrNull() ?: 0f
@@ -299,7 +356,7 @@ class AddEditProfileViewModel @Inject constructor(
             val input = ProfileInput(
                 id = currentState.id,
                 title = currentState.profileTitle,
-                distanceYards = dist,
+                distanceYards = finalDistanceYards,
                 caliberName = currentState.selectedCaliber.displayName,
                 unitSymbol = currentState.selectedUnit.name,
                 turretIncrementName = currentState.selectedTurret.name,
@@ -308,7 +365,7 @@ class AddEditProfileViewModel @Inject constructor(
                 velocityFps = finalVelocityFps,
                 gunTypeName = currentState.selectedGunType.name,
                 riserHeightInches = currentState.selectedRiser.heightInches,
-                zeroDistanceYards = zeroDist,
+                zeroDistanceYards = finalZeroDistanceYards,
                 ballisticCoefficient = bc,
                 notes = currentState.notes,
                 imageUri = currentState.selectedImageUri
@@ -318,11 +375,43 @@ class AddEditProfileViewModel @Inject constructor(
 
             when (saveResult) {
                 is Result.Success -> {
-                    _uiState.update { it.copy(nameErrorResId = null, isModified = false) }
+                    _uiState.update {
+                        it.copy(
+                            nameErrorResId = null,
+                            velocityErrorResId = null,
+                            bcErrorResId = null,
+                            distanceErrorResId = null,
+                            zeroDistanceErrorResId = null,
+                            grainErrorResId = null,
+                            isModified = false
+                        )
+                    }
                     _saveSuccessEvent.emit(Unit)
                 }
                 is Result.Error -> {
-                    _uiState.update { it.copy(nameErrorResId = saveResult.error.messageResId) }
+                    val err = saveResult.error
+                    _uiState.update { state ->
+                        when (err) {
+                            is ProfileSaveError.EmptyTitle, is ProfileSaveError.DuplicateTitle -> {
+                                state.copy(nameErrorResId = err.messageResId)
+                            }
+                            is ProfileSaveError.InvalidVelocity -> {
+                                state.copy(velocityErrorResId = err.messageResId)
+                            }
+                            is ProfileSaveError.InvalidBallisticCoefficient -> {
+                                state.copy(bcErrorResId = err.messageResId)
+                            }
+                            is ProfileSaveError.InvalidDistance -> {
+                                state.copy(distanceErrorResId = err.messageResId)
+                            }
+                            is ProfileSaveError.InvalidGrain -> {
+                                state.copy(grainErrorResId = err.messageResId)
+                            }
+                            is ProfileSaveError.DatabaseError -> {
+                                state.copy(nameErrorResId = err.messageResId)
+                            }
+                        }
+                    }
                 }
             }
         }

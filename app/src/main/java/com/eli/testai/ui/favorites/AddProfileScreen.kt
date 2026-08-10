@@ -161,6 +161,11 @@ fun AddProfileScreen(
     }
 
     val nameErrorMessage = uiState.nameErrorResId?.let { stringResource(it) }
+    val grainErrorMessage = uiState.grainErrorResId?.let { stringResource(it) }
+    val bcErrorMessage = uiState.bcErrorResId?.let { stringResource(it) }
+    val velocityErrorMessage = uiState.velocityErrorResId?.let { stringResource(it) }
+    val distanceErrorMessage = uiState.distanceErrorResId?.let { stringResource(it) }
+    val zeroDistanceErrorMessage = uiState.zeroDistanceErrorResId?.let { stringResource(it) }
 
     Scaffold(
         topBar = {
@@ -262,10 +267,13 @@ fun AddProfileScreen(
                 onAmmoPickerClick = { viewModel.setAmmoPickerVisible(true) },
                 bulletGrain = uiState.bulletGrain,
                 onBulletGrainChange = viewModel::onGrainChanged,
+                grainErrorMessage = grainErrorMessage,
                 ballisticCoefficient = uiState.ballisticCoefficient,
                 onBallisticCoefficientChange = viewModel::onBcChanged,
+                bcErrorMessage = bcErrorMessage,
                 velocityValue = uiState.velocityValue,
                 onVelocityValueChange = viewModel::onVelocityChanged,
+                velocityErrorMessage = velocityErrorMessage,
                 isVelocityMps = uiState.isVelocityMps,
                 onVelocityMpsToggle = viewModel::onVelocityUnitToggled
             )
@@ -273,10 +281,12 @@ fun AddProfileScreen(
             DistanceEnvironmentSection(
                 distanceValue = uiState.distanceValue,
                 onDistanceValueChange = viewModel::onDistanceChanged,
+                distanceErrorMessage = distanceErrorMessage,
                 selectedDistanceUnit = uiState.selectedDistanceUnit,
                 onDistanceUnitChange = viewModel::onDistanceUnitChanged,
                 zeroDistanceValue = uiState.zeroDistanceValue,
                 onZeroDistanceValueChange = viewModel::onZeroDistanceChanged,
+                zeroDistanceErrorMessage = zeroDistanceErrorMessage,
                 selectedUnit = uiState.selectedUnit,
                 onUnitChange = viewModel::onUnitChanged,
                 notes = uiState.notes,

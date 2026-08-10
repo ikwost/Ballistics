@@ -175,4 +175,22 @@ class SaveFavoriteProfileUseCaseTest {
         assertTrue(result is Result.Error)
         assertEquals(ProfileSaveError.InvalidBallisticCoefficient, (result as Result.Error).error)
     }
+
+    @Test
+    fun saveProfile_fails_on_invalid_bullet_grain() = runTest {
+        val input = ProfileInput(
+            title = "Invalid Grain Test",
+            distanceYards = 100f,
+            caliberName = ".223 Rem",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Test Rifle",
+            bulletGrain = "9999", // Out of 1..1000 range
+            velocityFps = "3000"
+        )
+
+        val result = useCase(input)
+        assertTrue(result is Result.Error)
+        assertEquals(ProfileSaveError.InvalidGrain, (result as Result.Error).error)
+    }
 }

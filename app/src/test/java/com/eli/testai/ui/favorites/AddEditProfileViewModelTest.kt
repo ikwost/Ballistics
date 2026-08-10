@@ -160,6 +160,49 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
+    fun `onDistanceUnitChanged converts distance between Yards and Meters`() {
+        viewModel.onDistanceChanged("109")
+        viewModel.onDistanceUnitChanged(com.eli.testai.domain.model.DistanceUnit.METERS)
+
+        val metersState = viewModel.uiState.value
+        assertEquals(com.eli.testai.domain.model.DistanceUnit.METERS, metersState.selectedDistanceUnit)
+        assertEquals("99", metersState.distanceValue)
+
+        viewModel.onDistanceUnitChanged(com.eli.testai.domain.model.DistanceUnit.YARDS)
+        val yardsState = viewModel.uiState.value
+        assertEquals(com.eli.testai.domain.model.DistanceUnit.YARDS, yardsState.selectedDistanceUnit)
+        assertEquals("108", yardsState.distanceValue)
+    }
+
+    @Test
+    fun `saveProfile with invalid velocity sets velocityErrorResId`() = runTest {
+        viewModel.onTitleChanged("Test Rifle")
+        viewModel.onVelocityChanged("99999") // Out of range
+
+        viewModel.saveProfile()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(com.eli.testai.R.string.err_invalid_velocity, state.velocityErrorResId)
+        assertNull(state.nameErrorResId)
+        assertFalse(state.isSaveEnabled)
+    }
+
+    @Test
+    fun `saveProfile with invalid grain sets grainErrorResId`() = runTest {
+        viewModel.onTitleChanged("Test Rifle")
+        viewModel.onGrainChanged("5000") // Out of 1..1000 range
+
+        viewModel.saveProfile()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(com.eli.testai.R.string.err_invalid_grain, state.grainErrorResId)
+        assertNull(state.nameErrorResId)
+        assertFalse(state.isSaveEnabled)
+    }
+
+    @Test
     fun `saveProfile when successful emits saveSuccessEvent`() = runTest {
         viewModel.onTitleChanged("My Rifle")
 

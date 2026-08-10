@@ -177,6 +177,7 @@
     <string name="err_invalid_velocity">Muzzle velocity must be between 100 and 5000 FPS</string>
     <string name="err_invalid_bc">Ballistic coefficient must be between 0.01 and 1.50</string>
     <string name="err_invalid_distance">Distance must be between 1 and 3000 yards</string>
+    <string name="err_invalid_grain">Bullet weight must be between 1 and 1000 grains</string>
     <string name="msg_profile_applied">Profile \"%1$s\" applied to session</string>
     <string name="msg_profile_saved">Profile \"%1$s\" saved to favorites</string>
     <string name="active_profile_badge">Active Profile</string>

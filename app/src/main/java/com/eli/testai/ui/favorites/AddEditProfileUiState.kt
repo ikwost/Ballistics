@@ -32,6 +32,11 @@ data class AddEditProfileUiState(
     val selectedImageUri: String? = null,
 
     val nameErrorResId: Int? = null,
+    val velocityErrorResId: Int? = null,
+    val bcErrorResId: Int? = null,
+    val distanceErrorResId: Int? = null,
+    val zeroDistanceErrorResId: Int? = null,
+    val grainErrorResId: Int? = null,
     val isModified: Boolean = false,
 
     // Modal Visibility States
@@ -47,5 +52,11 @@ data class AddEditProfileUiState(
         get() = selectedGunType.baseSightHeightInches + selectedRiser.heightInches
 
     val isSaveEnabled: Boolean
-        get() = profileTitle.isNotBlank() && nameErrorResId == null
+        get() = profileTitle.isNotBlank() &&
+                nameErrorResId == null &&
+                velocityErrorResId == null &&
+                bcErrorResId == null &&
+                distanceErrorResId == null &&
+                zeroDistanceErrorResId == null &&
+                grainErrorResId == null
 }

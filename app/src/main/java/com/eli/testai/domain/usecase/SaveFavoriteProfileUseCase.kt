@@ -48,6 +48,12 @@ class SaveFavoriteProfileUseCase @Inject constructor(
             return Result.Error(ProfileSaveError.InvalidVelocity)
         }
 
+        // Bullet Grain validation (1 to 1000 gr) if provided
+        val parsedGrain = input.bulletGrain.toFloatOrNull()
+        if (input.bulletGrain.isNotBlank() && (parsedGrain == null || parsedGrain < 1f || parsedGrain > 1000f)) {
+            return Result.Error(ProfileSaveError.InvalidGrain)
+        }
+
         val profile = ShootingProfile(
             id = input.id ?: UUID.randomUUID().toString(),
             title = trimmedTitle,
