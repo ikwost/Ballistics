@@ -133,58 +133,65 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
-    fun `onVelocityUnitToggled converts velocity between FPS and m-s`() {
-        viewModel.onVelocityChanged("3280")
+    fun `onVelocityUnitToggled converts velocity between FPS and m-s with zero drift`() {
+        viewModel.onVelocityChanged("3000")
         viewModel.onVelocityUnitToggled(true)
 
         val mpsState = viewModel.uiState.value
         assertTrue(mpsState.isVelocityMps)
-        assertEquals("999", mpsState.velocityValue)
+        assertEquals("914", mpsState.velocityValue)
 
         viewModel.onVelocityUnitToggled(false)
         val fpsState = viewModel.uiState.value
         assertFalse(fpsState.isVelocityMps)
-        assertEquals("3277", fpsState.velocityValue)
+        assertEquals("3000", fpsState.velocityValue)
     }
 
     @Test
-    fun `onAmmoPresetSelected auto fills caliber velocity and BC`() {
+    fun `onAmmoPresetSelected auto fills caliber velocity BC and grain`() {
         val preset = AmmoTrajectoryPreset.NATO_556_M193
         viewModel.onAmmoPresetSelected(preset)
 
         val state = viewModel.uiState.value
         assertEquals(CaliberPreset.CAL_223_REM, state.selectedCaliber)
-        assertEquals(preset.defaultMuzzleVelocityFps.toInt().toString(), state.velocityValue)
-        assertEquals(preset.defaultBCG1.toString(), state.ballisticCoefficient)
+        assertEquals(kotlin.math.round(preset.defaultMuzzleVelocityFps).toInt().toString(), state.velocityValue)
+        assertEquals("0.243", state.ballisticCoefficient)
+        assertEquals("55", state.bulletGrain)
         assertTrue(state.isModified)
     }
 
     @Test
-    fun `onDistanceUnitChanged converts distance between Yards and Meters`() {
-        viewModel.onDistanceChanged("109")
+    fun `editing velocity resets selectedAmmoPreset to custom load spec`() {
+        val preset = AmmoTrajectoryPreset.NATO_556_M193
+        viewModel.onAmmoPresetSelected(preset)
+        assertEquals(preset, viewModel.uiState.value.selectedAmmoPreset)
+
+        viewModel.onVelocityChanged("3100")
+        assertNull(viewModel.uiState.value.selectedAmmoPreset)
+    }
+
+    @Test
+    fun `onDistanceUnitChanged converts distance between Yards and Meters with zero drift`() {
+        viewModel.onDistanceChanged("100")
         viewModel.onDistanceUnitChanged(com.eli.testai.domain.model.DistanceUnit.METERS)
 
         val metersState = viewModel.uiState.value
         assertEquals(com.eli.testai.domain.model.DistanceUnit.METERS, metersState.selectedDistanceUnit)
-        assertEquals("99", metersState.distanceValue)
+        assertEquals("91.4", metersState.distanceValue)
 
         viewModel.onDistanceUnitChanged(com.eli.testai.domain.model.DistanceUnit.YARDS)
         val yardsState = viewModel.uiState.value
         assertEquals(com.eli.testai.domain.model.DistanceUnit.YARDS, yardsState.selectedDistanceUnit)
-        assertEquals("108", yardsState.distanceValue)
+        assertEquals("100", yardsState.distanceValue)
     }
 
     @Test
-    fun `saveProfile with invalid velocity sets velocityErrorResId`() = runTest {
-        viewModel.onTitleChanged("Test Rifle")
+    fun `live textfield validation sets error res id immediately`() {
+        viewModel.onTitleChanged("My Rifle")
         viewModel.onVelocityChanged("99999") // Out of range
-
-        viewModel.saveProfile()
-        testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
         assertEquals(com.eli.testai.R.string.err_invalid_velocity, state.velocityErrorResId)
-        assertNull(state.nameErrorResId)
         assertFalse(state.isSaveEnabled)
     }
 
@@ -193,12 +200,8 @@ class AddEditProfileViewModelTest {
         viewModel.onTitleChanged("Test Rifle")
         viewModel.onGrainChanged("5000") // Out of 1..1000 range
 
-        viewModel.saveProfile()
-        testDispatcher.scheduler.advanceUntilIdle()
-
         val state = viewModel.uiState.value
         assertEquals(com.eli.testai.R.string.err_invalid_grain, state.grainErrorResId)
-        assertNull(state.nameErrorResId)
         assertFalse(state.isSaveEnabled)
     }
 

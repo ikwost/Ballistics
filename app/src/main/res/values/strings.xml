@@ -2,9 +2,9 @@
     <string name="app_name">Ballistic Pro</string>
     <string name="app_title">Ballistic Pro</string>
     <string name="target_photo_cd">Target photo options</string>
-    <string name="take_photo_camera">📷 Take Photo with Camera</string>
-    <string name="pick_photo_gallery">🖼️ Pick Photo from Gallery</string>
-    <string name="remove_target_photo">❌ Remove Target Photo</string>
+    <string name="take_photo_camera">Camera</string>
+    <string name="pick_photo_gallery">Gallery</string>
+    <string name="remove_target_photo">Remove Photo</string>
     <string name="toggle_grid_cd">Toggle target grid overlay</string>
     <string name="toggle_group_row_cd">Toggle shot group bar</string>
     <string name="undo_impact_cd">Undo last bullet impact</string>
@@ -29,7 +29,7 @@
     <string name="instruction_mark_impacts">Tap center of each bullet hole (POI)</string>
     <string name="instruction_set_aim_point">Tap Point of Aim (POA / bullseye center)</string>
     <string name="header_ballistic_x">BALLISTIC PRO</string>
-    <string name="header_caliber_distance_format">%1$s @ %2$d YDS</string>
+    <string name="header_caliber_distance_format">%1$s @ %2$d yd</string>
     <string name="label_group_size">GROUP SIZE</string>
     <string name="label_angular_moa">ANGULAR MOA</string>
     <string name="label_angular_mil">ANGULAR MIL</string>
@@ -44,9 +44,8 @@
     <string name="label_turret">Turret: %1$s</string>
     <string name="label_metadata">Session Notes &amp; Rifle Info</string>
     <string name="label_rifle_name">Rifle / Firearm Model</string>
-    <string name="label_bullet_grain">Bullet Weight (gr)</string>
-    <string name="label_velocity_fps">Muzzle Velocity (fps / m/s)</string>
-    <string name="label_weather_notes">Weather &amp; Temperature Notes</string>
+    <string name="label_bullet_grain">Bullet Weight</string>
+    <string name="label_notes">Notes</string>
     <string name="label_add_group">+ Add Group</string>
     <string name="label_group_name_format">Group %1$s</string>
     <string name="btn_save">Save</string>
@@ -60,7 +59,7 @@
     <string name="ballistic_table_title">Ballistic Trajectory Table</string>
     <string name="ammo_preset">Ammunition Preset</string>
     <string name="muzzle_velocity">Muzzle Velocity</string>
-    <string name="ballistic_coefficient">Ballistic Coefficient (G1)</string>
+    <string name="ballistic_coefficient">Ballistic Coefficient</string>
     <string name="zero_distance">Zero Distance</string>
     <string name="sight_height">Sight Height</string>
     <string name="riser_height">Scope Riser Height</string>
@@ -175,8 +174,12 @@
     <string name="err_profile_name_empty">Profile name cannot be empty</string>
     <string name="err_profile_name_exists">A profile with this name already exists</string>
     <string name="err_invalid_velocity">Muzzle velocity must be between 100 and 5000 FPS</string>
-    <string name="err_invalid_bc">Ballistic coefficient must be between 0.01 and 1.50</string>
+    <string name="err_invalid_velocity_mps">Muzzle velocity must be between 30 and 1524 m/s</string>
+    <string name="err_invalid_bc">Ballistic coefficient must be between 0.001 and 1.500</string>
     <string name="err_invalid_distance">Distance must be between 1 and 3000 yards</string>
+    <string name="err_invalid_distance_meters">Distance must be between 1 and 2743 meters</string>
+    <string name="err_invalid_zero_distance_yards">Zero distance must be between 1 and 3000 yards</string>
+    <string name="err_invalid_zero_distance_meters">Zero distance must be between 1 and 2743 meters</string>
     <string name="err_invalid_grain">Bullet weight must be between 1 and 1000 grains</string>
     <string name="msg_profile_applied">Profile \"%1$s\" applied to session</string>
     <string name="msg_profile_saved">Profile \"%1$s\" saved to favorites</string>
@@ -186,23 +189,23 @@
     <string name="session_notes_metadata">Session Notes &amp; Firearm Metadata</string>
     <string name="reset_calibration">Reset Scale Calibration</string>
     <string name="options">Options</string>
-    <string name="section_profile_identity">Profile &amp; Firearm Platform</string>
+    <string name="section_profile_identity">Profile Identity &amp; Setup</string>
     <string name="section_optics_mounting">Optics &amp; Sight Mounting</string>
     <string name="section_ammunition_ballistics">Ammunition &amp; Ballistics</string>
-    <string name="section_distance_environment">Distance &amp; Environment Notes</string>
+    <string name="section_distance_settings">Distance &amp; Range</string>
+    <string name="section_notes">Notes</string>
     <string name="add_picture">Add Picture</string>
     <string name="attach_photo_desc">Attach a photo of your firearm, target or setup</string>
     <string name="btn_change">Change</string>
     <string name="btn_remove">Remove</string>
     <string name="firearm_platform_label">Firearm Platform</string>
     <string name="riser_mount_label">Riser Mount Height</string>
-    <string name="total_sight_height_label">Total Sight Height (Over-Bore):</string>
+    <string name="total_sight_height_label">Total Sight Height</string>
     <string name="quick_ammo_preset_label">Quick Ammo Preset</string>
     <string name="custom_load_spec">Custom Load Spec</string>
-    <string name="muzzle_velocity_fps">Muzzle Velocity (FPS)</string>
-    <string name="muzzle_velocity_mps">Muzzle Velocity (m/s)</string>
     <string name="unit_label">Unit</string>
-    <string name="optic_zero_distance_format">Optic Zero Distance (%1$s)</string>
+    <string name="optic_zero_distance_format">Optic Zero Distance</string>
+    <string name="optic_zero_distance">Optic Zero Distance</string>
     <string name="target_scale_unit_label">Target Measurement Scale Unit</string>
     <string name="btn_save_changes">Save Changes</string>
     <string name="err_profile_save_failed">Failed to save profile</string>
@@ -335,12 +338,18 @@
     <!-- Phase 2 Favorites Refactor Strings -->
     <string name="discard_changes_title">Discard Unsaved Changes?</string>
     <string name="discard_changes_message">You have unsaved edits in this profile. Are you sure you want to leave without saving?</string>
-    <string name="badge_zero_distance_format">Zero: %1$d YDS</string>
+    <string name="badge_zero_distance_format">Zero: %1$d yd</string>
     <string name="badge_sight_height_format">%1$.2f\" Ht</string>
-    <string name="badge_velocity_fps_format">%1$s FPS</string>
+    <string name="badge_velocity_fps_format">%1$s fps</string>
     <string name="badge_grain_bc_format">%1$s gr (BC %2$.3f)</string>
     <string name="badge_grain_format">%1$s gr</string>
-    <string name="badge_distance_yds_format">%1$d YDS</string>
+    <string name="badge_distance_yds_format">%1$d yd</string>
     <string name="err_generic_prefix">Error: %1$s</string>
     <string name="cd_back_button">Back</string>
+
+    <!-- Unit System Metric Chip Strings -->
+    <string name="unit_system_imperial_label">Imperial (yd, in, fps)</string>
+    <string name="unit_system_metric_label">Metric (m, cm, m/s)</string>
+    <string name="badge_metric_summary_imperial">%1$s yd · %2$s · %3$s fps</string>
+    <string name="badge_metric_summary_metric">%1$s m · %2$s · %3$s m/s</string>
 </resources>

@@ -24,6 +24,7 @@ data class AddEditProfileUiState(
     val ballisticCoefficient: String = "0.243",
     val velocityValue: String = "3000",
     val isVelocityMps: Boolean = false,
+    val isMetric: Boolean = false,
     val distanceValue: String = "100",
     val selectedDistanceUnit: DistanceUnit = DistanceUnit.YARDS,
     val zeroDistanceValue: String = "100",

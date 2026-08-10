@@ -63,17 +63,18 @@ enum class AmmoTrajectoryPreset(
     val defaultCaliber: CaliberPreset,
     val defaultMuzzleVelocityMps: Float, // m/s
     val defaultBCG1: Float,             // G1 Ballistic Coefficient
-    val defaultSightHeightInches: Float
+    val defaultSightHeightInches: Float,
+    val defaultGrain: Int
 ) {
-    NATO_556_M855(R.string.ammo_preset_nato_556_m855, CaliberPreset.CAL_223_REM, 930f, 0.304f, 2.60f),
-    NATO_556_M193(R.string.ammo_preset_nato_556_m193, CaliberPreset.CAL_223_REM, 975f, 0.243f, 2.60f),
-    WIN_308_M118LR(R.string.ammo_preset_win_308_m118lr, CaliberPreset.CAL_308_WIN, 790f, 0.496f, 1.50f),
-    AK_762_39(R.string.ammo_preset_ak_762_39, CaliberPreset.CAL_762_39, 710f, 0.294f, 1.90f),
-    BLK_300_SUPER(R.string.ammo_preset_blk_300_super, CaliberPreset.CAL_300_BLK, 675f, 0.320f, 2.60f),
-    BLK_300_SUB(R.string.ammo_preset_blk_300_sub, CaliberPreset.CAL_300_BLK, 315f, 0.450f, 2.60f),
-    CREEDMOOR_65(R.string.ammo_preset_creedmoor_65, CaliberPreset.CAL_65_CREEDMOOR, 825f, 0.625f, 1.50f),
-    LUGER_9MM(R.string.ammo_preset_luger_9mm, CaliberPreset.CAL_9MM, 360f, 0.145f, 1.10f),
-    RIMFIRE_22LR(R.string.ammo_preset_rimfire_22lr, CaliberPreset.CAL_22LR, 330f, 0.125f, 1.50f);
+    NATO_556_M855(R.string.ammo_preset_nato_556_m855, CaliberPreset.CAL_223_REM, 930f, 0.304f, 2.60f, 62),
+    NATO_556_M193(R.string.ammo_preset_nato_556_m193, CaliberPreset.CAL_223_REM, 975f, 0.243f, 2.60f, 55),
+    WIN_308_M118LR(R.string.ammo_preset_win_308_m118lr, CaliberPreset.CAL_308_WIN, 790f, 0.496f, 1.50f, 175),
+    AK_762_39(R.string.ammo_preset_ak_762_39, CaliberPreset.CAL_762_39, 710f, 0.294f, 1.90f, 123),
+    BLK_300_SUPER(R.string.ammo_preset_blk_300_super, CaliberPreset.CAL_300_BLK, 675f, 0.320f, 2.60f, 125),
+    BLK_300_SUB(R.string.ammo_preset_blk_300_sub, CaliberPreset.CAL_300_BLK, 315f, 0.450f, 2.60f, 220),
+    CREEDMOOR_65(R.string.ammo_preset_creedmoor_65, CaliberPreset.CAL_65_CREEDMOOR, 825f, 0.625f, 1.50f, 140),
+    LUGER_9MM(R.string.ammo_preset_luger_9mm, CaliberPreset.CAL_9MM, 360f, 0.145f, 1.10f, 115),
+    RIMFIRE_22LR(R.string.ammo_preset_rimfire_22lr, CaliberPreset.CAL_22LR, 330f, 0.125f, 1.50f, 40);
 
     val displayName: String
         @Composable

@@ -89,7 +89,7 @@ fun MetadataEditDialog(
             OutlinedTextField(
                 value = velocity,
                 onValueChange = { velocity = it },
-                label = { Text(stringResource(R.string.label_velocity_fps)) },
+                label = { Text(stringResource(R.string.muzzle_velocity)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -98,7 +98,7 @@ fun MetadataEditDialog(
             OutlinedTextField(
                 value = weather,
                 onValueChange = { weather = it },
-                label = { Text(stringResource(R.string.label_weather_notes)) },
+                label = { Text(stringResource(R.string.label_notes)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )

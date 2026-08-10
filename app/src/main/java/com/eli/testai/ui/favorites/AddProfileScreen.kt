@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,10 +30,14 @@ import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -61,12 +66,11 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.ui.components.picker.ActionListBottomSheet
-import com.eli.testai.ui.components.picker.BottomSheetActionItem
 import com.eli.testai.ui.components.picker.PickerBottomSheet
 import com.eli.testai.ui.favorites.components.AmmunitionBallisticsSection
-import com.eli.testai.ui.favorites.components.DistanceEnvironmentSection
+import com.eli.testai.ui.favorites.components.DistanceSection
 import com.eli.testai.ui.favorites.components.FirearmPlatformSection
+import com.eli.testai.ui.favorites.components.NotesSection
 import com.eli.testai.ui.favorites.components.OpticsMountingSection
 import com.eli.testai.ui.favorites.components.ProfilePhotoHeader
 import com.eli.testai.util.TargetImageFileHelper
@@ -92,6 +96,9 @@ fun AddProfileScreen(
 
     LaunchedEffect(Unit) {
         viewModel.saveSuccessEvent.collectLatest {
+            val title = uiState.profileTitle
+            val msg = context.getString(R.string.msg_profile_saved, title)
+            android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
             onProfileSaved()
         }
     }
@@ -249,7 +256,9 @@ fun AddProfileScreen(
                 onTitleChange = viewModel::onTitleChanged,
                 nameErrorMessage = nameErrorMessage,
                 selectedGunType = uiState.selectedGunType,
-                onGunTypePickerClick = { viewModel.setGunTypePickerVisible(true) }
+                onGunTypePickerClick = { viewModel.setGunTypePickerVisible(true) },
+                isMetric = uiState.isMetric,
+                onToggleMetric = viewModel::toggleMetricSystem
             )
 
             OpticsMountingSection(
@@ -258,8 +267,17 @@ fun AddProfileScreen(
                 selectedTurret = uiState.selectedTurret,
                 onTurretPickerClick = { viewModel.setTurretPickerVisible(true) },
                 selectedRiser = uiState.selectedRiser,
-                onRiserPickerClick = { viewModel.setRiserPickerVisible(true) },
-                totalSightHeightInches = uiState.totalSightHeightInches
+                onRiserPickerClick = { viewModel.setRiserPickerVisible(true) }
+            )
+
+            DistanceSection(
+                distanceValue = uiState.distanceValue,
+                onDistanceValueChange = viewModel::onDistanceChanged,
+                distanceErrorMessage = distanceErrorMessage,
+                selectedDistanceUnit = uiState.selectedDistanceUnit,
+                zeroDistanceValue = uiState.zeroDistanceValue,
+                onZeroDistanceValueChange = viewModel::onZeroDistanceChanged,
+                zeroDistanceErrorMessage = zeroDistanceErrorMessage
             )
 
             AmmunitionBallisticsSection(
@@ -274,26 +292,15 @@ fun AddProfileScreen(
                 velocityValue = uiState.velocityValue,
                 onVelocityValueChange = viewModel::onVelocityChanged,
                 velocityErrorMessage = velocityErrorMessage,
-                isVelocityMps = uiState.isVelocityMps,
-                onVelocityMpsToggle = viewModel::onVelocityUnitToggled
+                isVelocityMps = uiState.isVelocityMps
             )
 
-            DistanceEnvironmentSection(
-                distanceValue = uiState.distanceValue,
-                onDistanceValueChange = viewModel::onDistanceChanged,
-                distanceErrorMessage = distanceErrorMessage,
-                selectedDistanceUnit = uiState.selectedDistanceUnit,
-                onDistanceUnitChange = viewModel::onDistanceUnitChanged,
-                zeroDistanceValue = uiState.zeroDistanceValue,
-                onZeroDistanceValueChange = viewModel::onZeroDistanceChanged,
-                zeroDistanceErrorMessage = zeroDistanceErrorMessage,
-                selectedUnit = uiState.selectedUnit,
-                onUnitChange = viewModel::onUnitChanged,
+            NotesSection(
                 notes = uiState.notes,
                 onNotesChange = viewModel::onNotesChanged
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(88.dp))
         }
     }
 
@@ -355,46 +362,99 @@ fun AddProfileScreen(
     }
 
     if (uiState.showImagePickerSheet) {
-        val photoActions = buildList {
-            add(
-                BottomSheetActionItem(
-                    title = stringResource(R.string.take_photo_camera),
-                    icon = Icons.Default.PhotoCamera,
-                    onClick = {
-                        viewModel.setImagePickerSheetVisible(false)
-                        onTakeCameraPhoto()
-                    }
-                )
-            )
-            add(
-                BottomSheetActionItem(
-                    title = stringResource(R.string.pick_photo_gallery),
-                    icon = Icons.Default.PhotoLibrary,
-                    onClick = {
-                        viewModel.setImagePickerSheetVisible(false)
-                        onPickGalleryPhoto()
-                    }
-                )
-            )
-            if (uiState.selectedImageUri != null) {
-                add(
-                    BottomSheetActionItem(
-                        title = stringResource(R.string.remove_target_photo),
-                        icon = Icons.Default.RemoveCircleOutline,
-                        isDestructive = true,
+        ModalBottomSheet(
+            onDismissRequest = { viewModel.setImagePickerSheetVisible(false) },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Button(
                         onClick = {
+                            viewModel.setImagePickerSheetVisible(false)
+                            onTakeCameraPhoto()
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(56.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PhotoCamera,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.take_photo_camera),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    FilledTonalButton(
+                        onClick = {
+                            viewModel.setImagePickerSheetVisible(false)
+                            onPickGalleryPhoto()
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(56.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PhotoLibrary,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.pick_photo_gallery),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                if (uiState.selectedImageUri != null) {
+                    OutlinedButton(
+                        onClick = {
+                            viewModel.setImagePickerSheetVisible(false)
                             viewModel.onRemoveImage()
-                        }
-                    )
-                )
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.RemoveCircleOutline,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.remove_target_photo),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
             }
         }
-
-        ActionListBottomSheet(
-            title = stringResource(R.string.target_photo_options),
-            actions = photoActions,
-            onDismiss = { viewModel.setImagePickerSheetVisible(false) }
-        )
     }
 
     if (uiState.showDiscardDialog) {

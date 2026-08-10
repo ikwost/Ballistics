@@ -30,6 +30,10 @@ sealed interface ProfileSaveError {
         override val messageResId: Int = R.string.err_invalid_distance
     }
 
+    data object InvalidZeroDistance : ProfileSaveError {
+        override val messageResId: Int = R.string.err_invalid_zero_distance_yards
+    }
+
     data object InvalidGrain : ProfileSaveError {
         override val messageResId: Int = R.string.err_invalid_grain
     }

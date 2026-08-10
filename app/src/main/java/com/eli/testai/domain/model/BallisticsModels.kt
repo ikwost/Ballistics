@@ -131,8 +131,8 @@ data class ShotGroup(
 )
 
 enum class DistanceUnit(@StringRes val nameRes: Int, val symbol: String) {
-    YARDS(R.string.unit_yards_label, "YDS"),
-    METERS(R.string.unit_meters_label, "M");
+    YARDS(R.string.unit_yards_label, "yd"),
+    METERS(R.string.unit_meters_label, "m");
 
     val displayName: String
         @Composable

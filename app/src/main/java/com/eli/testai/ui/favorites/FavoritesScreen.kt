@@ -23,16 +23,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Adjust
-import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Height
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Straighten
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -417,7 +412,7 @@ private fun ProfileItemCard(
                 }
             }
 
-            // Row 2: Badges (Clean chips with icons)
+            // Row 2: Badges (Profile & Firearm followed by single combined metric chip)
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -433,42 +428,38 @@ private fun ProfileItemCard(
                     icon = Icons.Default.Adjust,
                     label = profile.caliberName
                 )
+
+                val isMetricProfile = profile.unitSymbol == "cm" || profile.unitSymbol == "CENTIMETERS"
+                val distanceText = if (isMetricProfile) {
+                    val metersVal = (profile.distanceYards * 0.9144f).let { if (kotlin.math.abs(it - kotlin.math.round(it)) < 0.05f) it.toInt().toString() else String.format(java.util.Locale.US, "%.2f", it) }
+                    "$metersVal m"
+                } else {
+                    "${profile.distanceYards.toInt()} yd"
+                }
+                val velText = if (profile.velocityFps.isNotBlank()) {
+                    val velNum = profile.velocityFps.toFloatOrNull()
+                    if (isMetricProfile && velNum != null) {
+                        val mpsVal = (velNum * 0.3048f).let { if (kotlin.math.abs(it - kotlin.math.round(it)) < 0.05f) it.toInt().toString() else String.format(java.util.Locale.US, "%.2f", it) }
+                        "$mpsVal m/s"
+                    } else {
+                        "${profile.velocityFps} fps"
+                    }
+                } else null
+
+                val combinedMetricSummary = buildString {
+                    append(distanceText)
+                    append(" · ")
+                    append(formattedTurret)
+                    if (velText != null) {
+                        append(" · ")
+                        append(velText)
+                    }
+                }
+
                 ProfileSpecBadge(
                     icon = Icons.Default.Straighten,
-                    label = stringResource(R.string.badge_distance_yds_format, profile.distanceYards.toInt())
+                    label = combinedMetricSummary
                 )
-                if (profile.zeroDistanceYards != profile.distanceYards) {
-                    ProfileSpecBadge(
-                        icon = Icons.Default.Visibility,
-                        label = stringResource(R.string.badge_zero_distance_format, profile.zeroDistanceYards.toInt())
-                    )
-                }
-                val totalSightHeight = (gunTypePreset?.baseSightHeightInches ?: 1.50f) + profile.riserHeightInches
-                ProfileSpecBadge(
-                    icon = Icons.Default.Height,
-                    label = stringResource(R.string.badge_sight_height_format, totalSightHeight)
-                )
-                ProfileSpecBadge(
-                    icon = Icons.Default.Tune,
-                    label = formattedTurret
-                )
-                if (profile.bulletGrain.isNotBlank()) {
-                    val grainLabel = if (profile.ballisticCoefficient > 0f) {
-                        stringResource(R.string.badge_grain_bc_format, profile.bulletGrain, profile.ballisticCoefficient)
-                    } else {
-                        stringResource(R.string.badge_grain_format, profile.bulletGrain)
-                    }
-                    ProfileSpecBadge(
-                        icon = Icons.Default.Balance,
-                        label = grainLabel
-                    )
-                }
-                if (profile.velocityFps.isNotBlank()) {
-                    ProfileSpecBadge(
-                        icon = Icons.Default.Speed,
-                        label = stringResource(R.string.badge_velocity_fps_format, profile.velocityFps)
-                    )
-                }
             }
         }
     }

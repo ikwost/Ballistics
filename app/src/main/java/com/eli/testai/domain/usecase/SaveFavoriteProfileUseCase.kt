@@ -31,14 +31,16 @@ class SaveFavoriteProfileUseCase @Inject constructor(
         }
 
         // Distance validation (1 to 3000 yards)
-        if (input.distanceYards < 1f || input.distanceYards > 3000f ||
-            input.zeroDistanceYards < 1f || input.zeroDistanceYards > 3000f
-        ) {
+        if (input.distanceYards < 1f || input.distanceYards > 3000f) {
             return Result.Error(ProfileSaveError.InvalidDistance)
         }
 
-        // Ballistic Coefficient validation (0.01 to 1.50)
-        if (input.ballisticCoefficient < 0.01f || input.ballisticCoefficient > 1.50f) {
+        if (input.zeroDistanceYards < 1f || input.zeroDistanceYards > 3000f) {
+            return Result.Error(ProfileSaveError.InvalidZeroDistance)
+        }
+
+        // Ballistic Coefficient validation (0.001 to 1.500)
+        if (input.ballisticCoefficient < 0.001f || input.ballisticCoefficient > 1.500f) {
             return Result.Error(ProfileSaveError.InvalidBallisticCoefficient)
         }
 
