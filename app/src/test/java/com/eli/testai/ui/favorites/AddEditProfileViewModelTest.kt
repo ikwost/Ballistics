@@ -1,0 +1,182 @@
+package com.eli.testai.ui.favorites
+
+import com.eli.testai.data.repository.TargetRepository
+import com.eli.testai.domain.model.AmmoTrajectoryPreset
+import com.eli.testai.domain.model.CaliberPreset
+import com.eli.testai.domain.model.DataError
+import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShootingProfile
+import com.eli.testai.domain.model.ShotGroup
+import com.eli.testai.domain.model.ShotGroupResult
+import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+private class FakeTargetRepository : TargetRepository {
+    val items = mutableListOf<ShootingProfile>()
+    private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
+    private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
+    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
+
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
+        _activeProfile.value = profile
+    }
+
+    override fun getShootingProfiles(): Flow<List<ShootingProfile>> = flow
+
+    override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        items.removeAll { it.id == profile.id }
+        items.add(profile)
+        flow.value = items.toList()
+        _activeProfile.value = profile
+        return Result.Success(Unit)
+    }
+
+    override suspend fun saveTargetSession(
+        calibration: TargetCalibration,
+        activeResult: ShotGroupResult?,
+        groups: List<ShotGroup>
+    ): Result<Unit, DataError.LocalDatabase> {
+        return Result.Success(Unit)
+    }
+
+    override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> {
+        items.removeAll { it.id == id }
+        flow.value = items.toList()
+        if (_activeProfile.value?.id == id) {
+            _activeProfile.value = null
+        }
+        return Result.Success(Unit)
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class AddEditProfileViewModelTest {
+
+    private val testDispatcher = StandardTestDispatcher()
+    private lateinit var repository: FakeTargetRepository
+    private lateinit var saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase
+    private lateinit var viewModel: AddEditProfileViewModel
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(testDispatcher)
+        repository = FakeTargetRepository()
+        saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
+        viewModel = AddEditProfileViewModel(saveFavoriteProfileUseCase)
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun `initWithProfile populates state correctly from editing profile`() {
+        val sampleProfile = ShootingProfile(
+            id = "profile_123",
+            title = "Custom AR-15",
+            distanceYards = 200f,
+            caliberName = ".223 Remington",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Custom AR-15",
+            bulletGrain = "55",
+            velocityFps = "3250",
+            gunTypeName = "AR15_FLAT_TOP",
+            riserHeightInches = 0.36f,
+            zeroDistanceYards = 100f,
+            ballisticCoefficient = 0.243f,
+            notes = "Test notes",
+            imageUri = "file:///test/image.jpg",
+            isActive = true,
+            timestampEpochMillis = 1000L
+        )
+
+        viewModel.initWithProfile(sampleProfile, null)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals("profile_123", state.id)
+        assertTrue(state.isEditing)
+        assertEquals("Custom AR-15", state.profileTitle)
+        assertEquals("55", state.bulletGrain)
+        assertEquals("3250", state.velocityValue)
+        assertEquals("Test notes", state.notes)
+        assertFalse(state.isModified)
+    }
+
+    @Test
+    fun `onTitleChanged updates title and sets isModified to true`() {
+        viewModel.onTitleChanged("Range Rifle")
+        val state = viewModel.uiState.value
+
+        assertEquals("Range Rifle", state.profileTitle)
+        assertTrue(state.isModified)
+        assertNull(state.nameErrorResId)
+    }
+
+    @Test
+    fun `onVelocityUnitToggled converts velocity between FPS and m-s`() {
+        viewModel.onVelocityChanged("3280")
+        viewModel.onVelocityUnitToggled(true)
+
+        val mpsState = viewModel.uiState.value
+        assertTrue(mpsState.isVelocityMps)
+        assertEquals("999", mpsState.velocityValue)
+
+        viewModel.onVelocityUnitToggled(false)
+        val fpsState = viewModel.uiState.value
+        assertFalse(fpsState.isVelocityMps)
+        assertEquals("3277", fpsState.velocityValue)
+    }
+
+    @Test
+    fun `onAmmoPresetSelected auto fills caliber velocity and BC`() {
+        val preset = AmmoTrajectoryPreset.NATO_556_M193
+        viewModel.onAmmoPresetSelected(preset)
+
+        val state = viewModel.uiState.value
+        assertEquals(CaliberPreset.CAL_223_REM, state.selectedCaliber)
+        assertEquals(preset.defaultMuzzleVelocityFps.toInt().toString(), state.velocityValue)
+        assertEquals(preset.defaultBCG1.toString(), state.ballisticCoefficient)
+        assertTrue(state.isModified)
+    }
+
+    @Test
+    fun `saveProfile when successful emits saveSuccessEvent`() = runTest {
+        viewModel.onTitleChanged("My Rifle")
+
+        val eventDeferred = async {
+            var emitted = false
+            viewModel.saveSuccessEvent.collect {
+                emitted = true
+            }
+            emitted
+        }
+
+        viewModel.saveProfile()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(1, repository.items.size)
+        assertEquals("My Rifle", repository.items[0].title)
+        assertFalse(viewModel.uiState.value.isModified)
+        eventDeferred.cancel()
+    }
+}

@@ -123,7 +123,7 @@ fun FavoritesScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.cd_back_button)
                         )
                     }
                 },
@@ -168,7 +168,7 @@ fun FavoritesScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Error: ${uiState.message}",
+                            text = stringResource(R.string.err_generic_prefix, uiState.message),
                             color = MaterialTheme.colorScheme.error
                         )
                     }
@@ -424,7 +424,7 @@ private fun ProfileItemCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 val gunTypePreset = GunTypePreset.entries.find { it.name == profile.gunTypeName }
-                val gunTypeName = gunTypePreset?.name ?: profile.gunTypeName
+                val gunTypeName = gunTypePreset?.displayName ?: profile.gunTypeName
                 ProfileSpecBadge(
                     icon = Icons.Default.Adjust,
                     label = gunTypeName
@@ -435,18 +435,18 @@ private fun ProfileItemCard(
                 )
                 ProfileSpecBadge(
                     icon = Icons.Default.Straighten,
-                    label = "${profile.distanceYards.toInt()} YDS"
+                    label = stringResource(R.string.badge_distance_yds_format, profile.distanceYards.toInt())
                 )
                 if (profile.zeroDistanceYards != profile.distanceYards) {
                     ProfileSpecBadge(
                         icon = Icons.Default.Visibility,
-                        label = "Zero: ${profile.zeroDistanceYards.toInt()} YDS"
+                        label = stringResource(R.string.badge_zero_distance_format, profile.zeroDistanceYards.toInt())
                     )
                 }
                 val totalSightHeight = (gunTypePreset?.baseSightHeightInches ?: 1.50f) + profile.riserHeightInches
                 ProfileSpecBadge(
                     icon = Icons.Default.Height,
-                    label = "${"%.2f".format(totalSightHeight)}\" Ht"
+                    label = stringResource(R.string.badge_sight_height_format, totalSightHeight)
                 )
                 ProfileSpecBadge(
                     icon = Icons.Default.Tune,
@@ -454,9 +454,9 @@ private fun ProfileItemCard(
                 )
                 if (profile.bulletGrain.isNotBlank()) {
                     val grainLabel = if (profile.ballisticCoefficient > 0f) {
-                        "${profile.bulletGrain} gr (BC ${profile.ballisticCoefficient})"
+                        stringResource(R.string.badge_grain_bc_format, profile.bulletGrain, profile.ballisticCoefficient)
                     } else {
-                        "${profile.bulletGrain} gr"
+                        stringResource(R.string.badge_grain_format, profile.bulletGrain)
                     }
                     ProfileSpecBadge(
                         icon = Icons.Default.Balance,
@@ -466,7 +466,7 @@ private fun ProfileItemCard(
                 if (profile.velocityFps.isNotBlank()) {
                     ProfileSpecBadge(
                         icon = Icons.Default.Speed,
-                        label = "${profile.velocityFps} FPS"
+                        label = stringResource(R.string.badge_velocity_fps_format, profile.velocityFps)
                     )
                 }
             }

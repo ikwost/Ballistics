@@ -331,4 +331,15 @@
     <string name="exp_ammo_what">A pre-configured ammunition profile containing projectile mass, muzzle velocity, and G1 ballistic coefficient.</string>
     <string name="exp_ammo_influence">Drives aerodynamic flight equations, trajectory drop curves, remaining velocity, energy decay, and wind drift calculation.</string>
     <string name="exp_ammo_tips">Select 5.56 NATO M193 for 55gr AR-15 ammo or 6.5 Creedmoor for long-range match ammunition.</string>
+    <!-- Phase 2 Favorites Refactor Strings -->
+    <string name="discard_changes_title">Discard Unsaved Changes?</string>
+    <string name="discard_changes_message">You have unsaved edits in this profile. Are you sure you want to leave without saving?</string>
+    <string name="badge_zero_distance_format">Zero: %1$d YDS</string>
+    <string name="badge_sight_height_format">%1$.2f\" Ht</string>
+    <string name="badge_velocity_fps_format">%1$s FPS</string>
+    <string name="badge_grain_bc_format">%1$s gr (BC %2$.3f)</string>
+    <string name="badge_grain_format">%1$s gr</string>
+    <string name="badge_distance_yds_format">%1$d YDS</string>
+    <string name="err_generic_prefix">Error: %1$s</string>
+    <string name="cd_back_button">Back</string>
 </resources>

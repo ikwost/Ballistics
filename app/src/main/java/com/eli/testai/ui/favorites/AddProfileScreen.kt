@@ -40,6 +40,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,13 +52,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.R
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
@@ -71,6 +70,7 @@ import com.eli.testai.ui.favorites.components.FirearmPlatformSection
 import com.eli.testai.ui.favorites.components.OpticsMountingSection
 import com.eli.testai.ui.favorites.components.ProfilePhotoHeader
 import com.eli.testai.util.TargetImageFileHelper
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -80,31 +80,35 @@ fun AddProfileScreen(
     activeCalibration: TargetCalibration? = null,
     onNavigateBack: () -> Unit,
     onProfileSaved: () -> Unit,
-    viewModel: FavoritesViewModel = hiltViewModel()
+    viewModel: AddEditProfileViewModel = hiltViewModel()
 ) {
-    val scope = rememberCoroutineScope()
-    val isEditing = editingProfile != null
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    // State Tracking & Unsaved Changes Detection
-    var isModified by remember { mutableStateOf(false) }
-    var showDiscardDialog by remember { mutableStateOf(false) }
+    LaunchedEffect(editingProfile, activeCalibration) {
+        viewModel.initWithProfile(editingProfile, activeCalibration)
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.saveSuccessEvent.collectLatest {
+            onProfileSaved()
+        }
+    }
 
     // Intercept Back Press for Unsaved Changes
-    BackHandler(enabled = isModified) {
-        showDiscardDialog = true
+    BackHandler(enabled = uiState.isModified) {
+        viewModel.setDiscardDialogVisible(true)
     }
 
     val safeNavigateBack = {
-        if (isModified) {
-            showDiscardDialog = true
+        if (uiState.isModified) {
+            viewModel.setDiscardDialogVisible(true)
         } else {
             onNavigateBack()
         }
     }
 
-    var selectedImageUri by remember { mutableStateOf(editingProfile?.imageUri) }
-    var showImagePickerSheet by remember { mutableStateOf(false) }
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
 
     val cameraLauncher = rememberLauncherForActivityResult(
@@ -112,8 +116,7 @@ fun AddProfileScreen(
     ) { success: Boolean ->
         if (success) {
             tempCameraUri?.let { uri ->
-                selectedImageUri = uri.toString()
-                isModified = true
+                viewModel.onImageUriSelected(uri.toString())
             }
         }
     }
@@ -124,8 +127,7 @@ fun AddProfileScreen(
         sourceUri?.let { uri ->
             scope.launch {
                 val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, uri, "profile_photo_")
-                selectedImageUri = cachedUri.toString()
-                isModified = true
+                viewModel.onImageUriSelected(cachedUri.toString())
             }
         }
     }
@@ -136,8 +138,7 @@ fun AddProfileScreen(
         sourceUri?.let { uri ->
             scope.launch {
                 val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, uri, "profile_photo_")
-                selectedImageUri = cachedUri.toString()
-                isModified = true
+                viewModel.onImageUriSelected(cachedUri.toString())
             }
         }
     }
@@ -159,135 +160,14 @@ fun AddProfileScreen(
         }
     }
 
-    // Pre-fill state from editing profile OR active calibration defaults
-    var profileTitle by remember {
-        mutableStateOf(editingProfile?.title ?: activeCalibration?.metadata?.rifleName ?: "")
-    }
-    var selectedGunType by remember {
-        mutableStateOf(
-            editingProfile?.let { entity -> GunTypePreset.entries.find { it.name == entity.gunTypeName } }
-                ?: activeCalibration?.gunType
-                ?: GunTypePreset.default()
-        )
-    }
-    var selectedCaliber by remember {
-        mutableStateOf(
-            CaliberPreset.entries.find { it.displayName == editingProfile?.caliberName }
-                ?: activeCalibration?.caliber
-                ?: selectedGunType.defaultCaliber
-        )
-    }
-    var selectedTurret by remember {
-        mutableStateOf(
-            editingProfile?.let { TurretIncrement.fromString(it.turretIncrementName) }
-                ?: activeCalibration?.turretIncrement
-                ?: selectedGunType.defaultTurret
-        )
-    }
-    var selectedRiser by remember {
-        mutableStateOf(
-            editingProfile?.let { entity -> RiserPreset.PRESETS.find { kotlin.math.abs(it.heightInches - entity.riserHeightInches) < 0.01f } }
-                ?: RiserPreset.PRESETS.first()
-        )
-    }
-    var selectedAmmoPreset by remember { mutableStateOf<AmmoTrajectoryPreset?>(null) }
-    var bulletGrain by remember {
-        mutableStateOf(editingProfile?.bulletGrain ?: activeCalibration?.metadata?.bulletGrain ?: "")
-    }
-
-    var isVelocityMps by remember { mutableStateOf(false) }
-    var velocityValue by remember {
-        mutableStateOf(editingProfile?.velocityFps ?: activeCalibration?.metadata?.velocityFps ?: "")
-    }
-
-    var ballisticCoefficient by remember {
-        mutableStateOf(editingProfile?.ballisticCoefficient?.toString() ?: "0.243")
-    }
-    var distanceValue by remember {
-        mutableStateOf(editingProfile?.distanceYards?.toInt()?.toString() ?: activeCalibration?.distanceValue?.toInt()?.toString() ?: "100")
-    }
-    var selectedDistanceUnit by remember {
-        mutableStateOf(activeCalibration?.distanceUnit ?: DistanceUnit.YARDS)
-    }
-    var zeroDistanceValue by remember {
-        mutableStateOf(editingProfile?.zeroDistanceYards?.toInt()?.toString() ?: activeCalibration?.zeroDistanceValue?.toInt()?.toString() ?: "100")
-    }
-    var selectedUnit by remember {
-        mutableStateOf(
-            MeasurementUnit.entries.find { it.name == editingProfile?.unitSymbol }
-                ?: activeCalibration?.unit
-                ?: MeasurementUnit.INCHES
-        )
-    }
-    var notes by remember {
-        mutableStateOf(editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: "")
-    }
-
-    var nameErrorMessage by remember { mutableStateOf<String?>(null) }
-
-    // BottomSheet Picker Active States
-    var showGunTypePicker by remember { mutableStateOf(false) }
-    var showCaliberPicker by remember { mutableStateOf(false) }
-    var showTurretPicker by remember { mutableStateOf(false) }
-    var showRiserPicker by remember { mutableStateOf(false) }
-    var showAmmoPicker by remember { mutableStateOf(false) }
-
-    fun calculateTotalSightHeight(): Float {
-        return selectedGunType.baseSightHeightInches + selectedRiser.heightInches
-    }
-
-    fun handleSave() {
-        scope.launch {
-            val dist = distanceValue.toFloatOrNull() ?: 100f
-            val zeroDist = zeroDistanceValue.toFloatOrNull() ?: dist
-            val bc = ballisticCoefficient.toFloatOrNull() ?: 0.243f
-
-            val rawVel = velocityValue.toFloatOrNull() ?: 0f
-            val finalVelocityFps = if (isVelocityMps && rawVel > 0f) {
-                (rawVel * 3.28084f).toInt().toString()
-            } else {
-                velocityValue
-            }
-
-            val input = ProfileInput(
-                id = editingProfile?.id,
-                title = profileTitle,
-                distanceYards = dist,
-                caliberName = selectedCaliber.displayName,
-                unitSymbol = selectedUnit.name,
-                turretIncrementName = selectedTurret.name,
-                rifleName = profileTitle,
-                bulletGrain = bulletGrain,
-                velocityFps = finalVelocityFps,
-                gunTypeName = selectedGunType.name,
-                riserHeightInches = selectedRiser.heightInches,
-                zeroDistanceYards = zeroDist,
-                ballisticCoefficient = bc,
-                notes = notes,
-                imageUri = selectedImageUri
-            )
-
-            val saveResult = viewModel.saveProfile(input)
-
-            when (saveResult) {
-                is Result.Success -> {
-                    nameErrorMessage = null
-                    isModified = false
-                    onProfileSaved()
-                }
-                is Result.Error -> {
-                    nameErrorMessage = context.getString(saveResult.error.messageResId)
-                }
-            }
-        }
-    }
+    val nameErrorMessage = uiState.nameErrorResId?.let { stringResource(it) }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = if (isEditing) stringResource(R.string.edit_profile_title) else stringResource(R.string.add_profile_title),
+                        text = if (uiState.isEditing) stringResource(R.string.edit_profile_title) else stringResource(R.string.add_profile_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -322,7 +202,8 @@ fun AddProfileScreen(
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 ) {
                     Button(
-                        onClick = { handleSave() },
+                        onClick = { viewModel.saveProfile() },
+                        enabled = uiState.isSaveEnabled,
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -334,7 +215,7 @@ fun AddProfileScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
+                            text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -353,93 +234,53 @@ fun AddProfileScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             ProfilePhotoHeader(
-                selectedImageUri = selectedImageUri,
-                onRequestImagePicker = { showImagePickerSheet = true },
-                onRemoveImage = {
-                    selectedImageUri = null
-                    isModified = true
-                }
+                selectedImageUri = uiState.selectedImageUri,
+                onRequestImagePicker = { viewModel.setImagePickerSheetVisible(true) },
+                onRemoveImage = { viewModel.onRemoveImage() }
             )
 
             FirearmPlatformSection(
-                profileTitle = profileTitle,
-                onTitleChange = {
-                    profileTitle = it
-                    nameErrorMessage = null
-                    isModified = true
-                },
+                profileTitle = uiState.profileTitle,
+                onTitleChange = viewModel::onTitleChanged,
                 nameErrorMessage = nameErrorMessage,
-                selectedGunType = selectedGunType,
-                onGunTypePickerClick = { showGunTypePicker = true }
+                selectedGunType = uiState.selectedGunType,
+                onGunTypePickerClick = { viewModel.setGunTypePickerVisible(true) }
             )
 
             OpticsMountingSection(
-                selectedCaliber = selectedCaliber,
-                onCaliberPickerClick = { showCaliberPicker = true },
-                selectedTurret = selectedTurret,
-                onTurretPickerClick = { showTurretPicker = true },
-                selectedRiser = selectedRiser,
-                onRiserPickerClick = { showRiserPicker = true },
-                totalSightHeightInches = calculateTotalSightHeight()
+                selectedCaliber = uiState.selectedCaliber,
+                onCaliberPickerClick = { viewModel.setCaliberPickerVisible(true) },
+                selectedTurret = uiState.selectedTurret,
+                onTurretPickerClick = { viewModel.setTurretPickerVisible(true) },
+                selectedRiser = uiState.selectedRiser,
+                onRiserPickerClick = { viewModel.setRiserPickerVisible(true) },
+                totalSightHeightInches = uiState.totalSightHeightInches
             )
 
             AmmunitionBallisticsSection(
-                selectedAmmoPreset = selectedAmmoPreset,
-                onAmmoPickerClick = { showAmmoPicker = true },
-                bulletGrain = bulletGrain,
-                onBulletGrainChange = {
-                    bulletGrain = it
-                    isModified = true
-                },
-                ballisticCoefficient = ballisticCoefficient,
-                onBallisticCoefficientChange = {
-                    ballisticCoefficient = it
-                    isModified = true
-                },
-                velocityValue = velocityValue,
-                onVelocityValueChange = {
-                    velocityValue = it
-                    isModified = true
-                },
-                isVelocityMps = isVelocityMps,
-                onVelocityMpsToggle = { toMps ->
-                    val velNum = velocityValue.toFloatOrNull()
-                    if (toMps && !isVelocityMps && velNum != null) {
-                        velocityValue = (velNum / 3.28084f).toInt().toString()
-                    } else if (!toMps && isVelocityMps && velNum != null) {
-                        velocityValue = (velNum * 3.28084f).toInt().toString()
-                    }
-                    isVelocityMps = toMps
-                    isModified = true
-                }
+                selectedAmmoPreset = uiState.selectedAmmoPreset,
+                onAmmoPickerClick = { viewModel.setAmmoPickerVisible(true) },
+                bulletGrain = uiState.bulletGrain,
+                onBulletGrainChange = viewModel::onGrainChanged,
+                ballisticCoefficient = uiState.ballisticCoefficient,
+                onBallisticCoefficientChange = viewModel::onBcChanged,
+                velocityValue = uiState.velocityValue,
+                onVelocityValueChange = viewModel::onVelocityChanged,
+                isVelocityMps = uiState.isVelocityMps,
+                onVelocityMpsToggle = viewModel::onVelocityUnitToggled
             )
 
             DistanceEnvironmentSection(
-                distanceValue = distanceValue,
-                onDistanceValueChange = {
-                    distanceValue = it
-                    isModified = true
-                },
-                selectedDistanceUnit = selectedDistanceUnit,
-                onDistanceUnitChange = {
-                    selectedDistanceUnit = it
-                    isModified = true
-                },
-                zeroDistanceValue = zeroDistanceValue,
-                onZeroDistanceValueChange = {
-                    zeroDistanceValue = it
-                    isModified = true
-                },
-                selectedUnit = selectedUnit,
-                onUnitChange = {
-                    selectedUnit = it
-                    isModified = true
-                },
-                notes = notes,
-                onNotesChange = {
-                    notes = it
-                    isModified = true
-                }
+                distanceValue = uiState.distanceValue,
+                onDistanceValueChange = viewModel::onDistanceChanged,
+                selectedDistanceUnit = uiState.selectedDistanceUnit,
+                onDistanceUnitChange = viewModel::onDistanceUnitChanged,
+                zeroDistanceValue = uiState.zeroDistanceValue,
+                onZeroDistanceValueChange = viewModel::onZeroDistanceChanged,
+                selectedUnit = uiState.selectedUnit,
+                onUnitChange = viewModel::onUnitChanged,
+                notes = uiState.notes,
+                onNotesChange = viewModel::onNotesChanged
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -448,98 +289,69 @@ fun AddProfileScreen(
 
     // --- BottomSheet Pickers ---
 
-    if (showGunTypePicker) {
+    if (uiState.showGunTypePicker) {
         PickerBottomSheet(
             title = stringResource(R.string.firearm_platform_label),
             items = GunTypePreset.entries,
-            selectedItem = selectedGunType,
+            selectedItem = uiState.selectedGunType,
             itemLabel = { it.displayName },
-            onOptionSelected = { preset ->
-                selectedGunType = preset
-                if (selectedCaliber == CaliberPreset.default()) {
-                    selectedCaliber = preset.defaultCaliber
-                }
-                if (selectedTurret == TurretIncrement.MOA_QUARTER) {
-                    selectedTurret = preset.defaultTurret
-                }
-                isModified = true
-                showGunTypePicker = false
-            },
-            onDismiss = { showGunTypePicker = false }
+            onOptionSelected = viewModel::onGunTypeSelected,
+            onDismiss = { viewModel.setGunTypePickerVisible(false) }
         )
     }
 
-    if (showCaliberPicker) {
+    if (uiState.showCaliberPicker) {
         PickerBottomSheet(
             title = stringResource(R.string.label_caliber),
             items = CaliberPreset.entries,
-            selectedItem = selectedCaliber,
+            selectedItem = uiState.selectedCaliber,
             itemLabel = { it.displayName },
-            onOptionSelected = { caliber ->
-                selectedCaliber = caliber
-                isModified = true
-                showCaliberPicker = false
-            },
-            onDismiss = { showCaliberPicker = false }
+            onOptionSelected = viewModel::onCaliberSelected,
+            onDismiss = { viewModel.setCaliberPickerVisible(false) }
         )
     }
 
-    if (showTurretPicker) {
+    if (uiState.showTurretPicker) {
         PickerBottomSheet(
             title = stringResource(R.string.label_turret_clicks),
             items = TurretIncrement.entries,
-            selectedItem = selectedTurret,
+            selectedItem = uiState.selectedTurret,
             itemLabel = { "${it.displayName} (${it.shortLabel})" },
-            onOptionSelected = { turret ->
-                selectedTurret = turret
-                isModified = true
-                showTurretPicker = false
-            },
-            onDismiss = { showTurretPicker = false }
+            onOptionSelected = viewModel::onTurretSelected,
+            onDismiss = { viewModel.setTurretPickerVisible(false) }
         )
     }
 
-    if (showRiserPicker) {
+    if (uiState.showRiserPicker) {
         PickerBottomSheet(
             title = stringResource(R.string.riser_mount_label),
             items = RiserPreset.PRESETS,
-            selectedItem = selectedRiser,
+            selectedItem = uiState.selectedRiser,
             itemLabel = { it.label },
-            onOptionSelected = { riser ->
-                selectedRiser = riser
-                isModified = true
-                showRiserPicker = false
-            },
-            onDismiss = { showRiserPicker = false }
+            onOptionSelected = viewModel::onRiserSelected,
+            onDismiss = { viewModel.setRiserPickerVisible(false) }
         )
     }
 
-    if (showAmmoPicker) {
+    if (uiState.showAmmoPicker) {
         PickerBottomSheet(
             title = stringResource(R.string.quick_ammo_preset_label),
             items = AmmoTrajectoryPreset.entries,
-            selectedItem = selectedAmmoPreset ?: AmmoTrajectoryPreset.default(),
+            selectedItem = uiState.selectedAmmoPreset ?: AmmoTrajectoryPreset.default(),
             itemLabel = { it.displayName },
-            onOptionSelected = { preset ->
-                selectedAmmoPreset = preset
-                selectedCaliber = preset.defaultCaliber
-                velocityValue = if (isVelocityMps) preset.defaultMuzzleVelocityMps.toInt().toString() else preset.defaultMuzzleVelocityFps.toInt().toString()
-                ballisticCoefficient = preset.defaultBCG1.toString()
-                isModified = true
-                showAmmoPicker = false
-            },
-            onDismiss = { showAmmoPicker = false }
+            onOptionSelected = viewModel::onAmmoPresetSelected,
+            onDismiss = { viewModel.setAmmoPickerVisible(false) }
         )
     }
 
-    if (showImagePickerSheet) {
+    if (uiState.showImagePickerSheet) {
         val photoActions = buildList {
             add(
                 BottomSheetActionItem(
                     title = stringResource(R.string.take_photo_camera),
                     icon = Icons.Default.PhotoCamera,
                     onClick = {
-                        showImagePickerSheet = false
+                        viewModel.setImagePickerSheetVisible(false)
                         onTakeCameraPhoto()
                     }
                 )
@@ -549,21 +361,19 @@ fun AddProfileScreen(
                     title = stringResource(R.string.pick_photo_gallery),
                     icon = Icons.Default.PhotoLibrary,
                     onClick = {
-                        showImagePickerSheet = false
+                        viewModel.setImagePickerSheetVisible(false)
                         onPickGalleryPhoto()
                     }
                 )
             )
-            if (selectedImageUri != null) {
+            if (uiState.selectedImageUri != null) {
                 add(
                     BottomSheetActionItem(
                         title = stringResource(R.string.remove_target_photo),
                         icon = Icons.Default.RemoveCircleOutline,
                         isDestructive = true,
                         onClick = {
-                            selectedImageUri = null
-                            isModified = true
-                            showImagePickerSheet = false
+                            viewModel.onRemoveImage()
                         }
                     )
                 )
@@ -573,19 +383,19 @@ fun AddProfileScreen(
         ActionListBottomSheet(
             title = stringResource(R.string.target_photo_options),
             actions = photoActions,
-            onDismiss = { showImagePickerSheet = false }
+            onDismiss = { viewModel.setImagePickerSheetVisible(false) }
         )
     }
 
-    if (showDiscardDialog) {
+    if (uiState.showDiscardDialog) {
         AlertDialog(
-            onDismissRequest = { showDiscardDialog = false },
-            title = { Text("Discard Unsaved Changes?") },
-            text = { Text("You have unsaved edits in this profile. Are you sure you want to leave without saving?") },
+            onDismissRequest = { viewModel.setDiscardDialogVisible(false) },
+            title = { Text(stringResource(R.string.discard_changes_title)) },
+            text = { Text(stringResource(R.string.discard_changes_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        showDiscardDialog = false
+                        viewModel.setDiscardDialogVisible(false)
                         onNavigateBack()
                     }
                 ) {
@@ -597,7 +407,7 @@ fun AddProfileScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDiscardDialog = false }) {
+                TextButton(onClick = { viewModel.setDiscardDialogVisible(false) }) {
                     Text(text = stringResource(R.string.cancel))
                 }
             }
