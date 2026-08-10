@@ -36,6 +36,7 @@ fun AmmunitionBallisticsSection(
     onVelocityValueChange: (String) -> Unit,
     velocityErrorMessage: String? = null,
     isVelocityMps: Boolean,
+    onInfoClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val focusManager = LocalFocusManager.current
@@ -43,7 +44,8 @@ fun AmmunitionBallisticsSection(
     FormSectionContainer(
         title = stringResource(R.string.section_ammunition_ballistics),
         icon = Icons.Default.Balance,
-        modifier = modifier
+        modifier = modifier,
+        onInfoClick = onInfoClick
     ) {
         PickerFieldSelector(
             label = stringResource(R.string.quick_ammo_preset_label),

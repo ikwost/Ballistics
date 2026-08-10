@@ -18,12 +18,14 @@ fun OpticsMountingSection(
     onTurretPickerClick: () -> Unit,
     selectedRiser: RiserPreset,
     onRiserPickerClick: () -> Unit,
+    onInfoClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     FormSectionContainer(
         title = stringResource(R.string.section_optics_mounting),
         icon = Icons.Default.Tune,
-        modifier = modifier
+        modifier = modifier,
+        onInfoClick = onInfoClick
     ) {
         PickerFieldSelector(
             label = stringResource(R.string.label_caliber),

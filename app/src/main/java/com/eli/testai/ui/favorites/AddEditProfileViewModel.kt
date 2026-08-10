@@ -148,6 +148,7 @@ class AddEditProfileViewModel @Inject constructor(
         val initialVelError = validateVelocity(velocityValue, isMetric)
         val initialDistError = validateDistance(distanceValue, selectedDistanceUnit)
         val initialZeroDistError = validateZeroDistance(zeroDistanceValue, selectedDistanceUnit)
+        val initialNotesError = validateNotes(notes)
 
         _uiState.update {
             it.copy(
@@ -175,6 +176,7 @@ class AddEditProfileViewModel @Inject constructor(
                 velocityErrorResId = initialVelError,
                 distanceErrorResId = initialDistError,
                 zeroDistanceErrorResId = initialZeroDistError,
+                notesErrorResId = initialNotesError,
                 isModified = false
             )
         }
@@ -445,11 +447,22 @@ class AddEditProfileViewModel @Inject constructor(
     }
 
     fun onNotesChanged(notes: String) {
-        val filtered = notes.take(500)
+        val filtered = notes.take(300)
         _uiState.update { currentState ->
-            val updated = currentState.copy(notes = filtered)
+            val updated = currentState.copy(
+                notes = filtered,
+                notesErrorResId = validateNotes(filtered)
+            )
             updated.copy(isModified = checkIsModified(updated))
         }
+    }
+
+    fun showSectionInfo(section: ProfileSectionInfo) {
+        _uiState.update { it.copy(activeSectionInfo = section) }
+    }
+
+    fun dismissSectionInfo() {
+        _uiState.update { it.copy(activeSectionInfo = null) }
     }
 
     fun onImageUriSelected(uri: String) {
@@ -666,6 +679,10 @@ class AddEditProfileViewModel @Inject constructor(
         } else {
             if (zd == null || zd < 1f || zd > 3000f) R.string.err_invalid_zero_distance_yards else null
         }
+    }
+
+    private fun validateNotes(notes: String): Int? {
+        return if (notes.length > 300) R.string.err_notes_too_long else null
     }
 
     private fun filterDecimal(input: String, maxDecimals: Int): String {

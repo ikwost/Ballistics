@@ -8,6 +8,14 @@ import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TurretIncrement
 
+enum class ProfileSectionInfo {
+    PROFILE_IDENTITY,
+    OPTICS_MOUNTING,
+    DISTANCE_RANGE,
+    AMMUNITION_BALLISTICS,
+    NOTES
+}
+
 /**
  * Immutable State Holder representing complete UI state for Add/Edit Profile form.
  */
@@ -38,7 +46,10 @@ data class AddEditProfileUiState(
     val distanceErrorResId: Int? = null,
     val zeroDistanceErrorResId: Int? = null,
     val grainErrorResId: Int? = null,
+    val notesErrorResId: Int? = null,
     val isModified: Boolean = false,
+
+    val activeSectionInfo: ProfileSectionInfo? = null,
 
     // Modal Visibility States
     val showGunTypePicker: Boolean = false,
@@ -59,5 +70,6 @@ data class AddEditProfileUiState(
                 bcErrorResId == null &&
                 distanceErrorResId == null &&
                 zeroDistanceErrorResId == null &&
-                grainErrorResId == null
+                grainErrorResId == null &&
+                notesErrorResId == null
 }

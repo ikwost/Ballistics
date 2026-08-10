@@ -225,4 +225,57 @@ class AddEditProfileViewModelTest {
         assertFalse(viewModel.uiState.value.isModified)
         eventDeferred.cancel()
     }
+
+    @Test
+    fun `onNotesChanged truncates notes to 300 characters max`() {
+        val longNotes = "A".repeat(350)
+        viewModel.onNotesChanged(longNotes)
+
+        val state = viewModel.uiState.value
+        assertEquals(300, state.notes.length)
+        assertEquals("A".repeat(300), state.notes)
+        assertNull(state.notesErrorResId)
+    }
+
+    @Test
+    fun `initWithProfile with notes exceeding 300 characters sets notesErrorResId and disables save`() {
+        val sampleProfile = ShootingProfile(
+            id = "profile_long_notes",
+            title = "Long Notes Rifle",
+            distanceYards = 100f,
+            caliberName = ".223 Remington",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Long Notes Rifle",
+            bulletGrain = "55",
+            velocityFps = "3000",
+            gunTypeName = "AR15_FLAT_TOP",
+            riserHeightInches = 0f,
+            zeroDistanceYards = 100f,
+            ballisticCoefficient = 0.243f,
+            notes = "B".repeat(350),
+            imageUri = null,
+            isActive = false,
+            timestampEpochMillis = 1000L
+        )
+
+        viewModel.initWithProfile(sampleProfile, null)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(350, state.notes.length)
+        assertEquals(com.eli.testai.R.string.err_notes_too_long, state.notesErrorResId)
+        assertFalse(state.isSaveEnabled)
+    }
+
+    @Test
+    fun `showSectionInfo and dismissSectionInfo update activeSectionInfo state`() {
+        assertNull(viewModel.uiState.value.activeSectionInfo)
+
+        viewModel.showSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)
+        assertEquals(ProfileSectionInfo.OPTICS_MOUNTING, viewModel.uiState.value.activeSectionInfo)
+
+        viewModel.dismissSectionInfo()
+        assertNull(viewModel.uiState.value.activeSectionInfo)
+    }
 }

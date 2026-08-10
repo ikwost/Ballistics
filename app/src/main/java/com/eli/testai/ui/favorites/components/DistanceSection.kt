@@ -31,6 +31,7 @@ fun DistanceSection(
     zeroDistanceValue: String,
     onZeroDistanceValueChange: (String) -> Unit,
     zeroDistanceErrorMessage: String? = null,
+    onInfoClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val focusManager = LocalFocusManager.current
@@ -38,7 +39,8 @@ fun DistanceSection(
     FormSectionContainer(
         title = stringResource(R.string.section_distance_settings),
         icon = Icons.Default.Straighten,
-        modifier = modifier
+        modifier = modifier,
+        onInfoClick = onInfoClick
     ) {
         OutlinedTextField(
             value = distanceValue,

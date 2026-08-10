@@ -181,6 +181,7 @@
     <string name="err_invalid_zero_distance_yards">Zero distance must be between 1 and 3000 yards</string>
     <string name="err_invalid_zero_distance_meters">Zero distance must be between 1 and 2743 meters</string>
     <string name="err_invalid_grain">Bullet weight must be between 1 and 1000 grains</string>
+    <string name="err_notes_too_long">Notes cannot exceed 300 characters</string>
     <string name="msg_profile_applied">Profile \"%1$s\" applied to session</string>
     <string name="msg_profile_saved">Profile \"%1$s\" saved to favorites</string>
     <string name="active_profile_badge">Active Profile</string>
@@ -243,6 +244,7 @@
     <string name="add_remove_columns_title">Add / Remove Table Columns</string>
     <string name="add_remove_columns_subtitle">Toggle optional columns to display in table</string>
     <string name="btn_done">Done</string>
+    <string name="btn_got_it">Got It</string>
     <string name="col_distance_header">RANGE</string>
     <string name="col_scope_header_format">SCOPE [%1$s]</string>
     <string name="select_scope_unit_cd">Select Scope Unit</string>

@@ -35,6 +35,7 @@ fun FirearmPlatformSection(
     onGunTypePickerClick: () -> Unit,
     isMetric: Boolean,
     onToggleMetric: () -> Unit,
+    onInfoClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val focusManager = LocalFocusManager.current
@@ -42,7 +43,8 @@ fun FirearmPlatformSection(
     FormSectionContainer(
         title = stringResource(R.string.section_profile_identity),
         icon = Icons.Default.Shield,
-        modifier = modifier
+        modifier = modifier,
+        onInfoClick = onInfoClick
     ) {
         OutlinedTextField(
             value = profileTitle,

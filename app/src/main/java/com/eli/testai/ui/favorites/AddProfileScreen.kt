@@ -73,6 +73,9 @@ import com.eli.testai.ui.favorites.components.FirearmPlatformSection
 import com.eli.testai.ui.favorites.components.NotesSection
 import com.eli.testai.ui.favorites.components.OpticsMountingSection
 import com.eli.testai.ui.favorites.components.ProfilePhotoHeader
+import com.eli.testai.ui.favorites.components.SectionExplanationBottomSheet
+import com.eli.testai.ui.favorites.components.SectionParamInfoItem
+import com.eli.testai.ui.util.UiText
 import com.eli.testai.util.TargetImageFileHelper
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -173,6 +176,7 @@ fun AddProfileScreen(
     val velocityErrorMessage = uiState.velocityErrorResId?.let { stringResource(it) }
     val distanceErrorMessage = uiState.distanceErrorResId?.let { stringResource(it) }
     val zeroDistanceErrorMessage = uiState.zeroDistanceErrorResId?.let { stringResource(it) }
+    val notesErrorMessage = uiState.notesErrorResId?.let { stringResource(it) }
 
     Scaffold(
         topBar = {
@@ -258,7 +262,8 @@ fun AddProfileScreen(
                 selectedGunType = uiState.selectedGunType,
                 onGunTypePickerClick = { viewModel.setGunTypePickerVisible(true) },
                 isMetric = uiState.isMetric,
-                onToggleMetric = viewModel::toggleMetricSystem
+                onToggleMetric = viewModel::toggleMetricSystem,
+                onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY) }
             )
 
             OpticsMountingSection(
@@ -267,7 +272,8 @@ fun AddProfileScreen(
                 selectedTurret = uiState.selectedTurret,
                 onTurretPickerClick = { viewModel.setTurretPickerVisible(true) },
                 selectedRiser = uiState.selectedRiser,
-                onRiserPickerClick = { viewModel.setRiserPickerVisible(true) }
+                onRiserPickerClick = { viewModel.setRiserPickerVisible(true) },
+                onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING) }
             )
 
             DistanceSection(
@@ -277,7 +283,8 @@ fun AddProfileScreen(
                 selectedDistanceUnit = uiState.selectedDistanceUnit,
                 zeroDistanceValue = uiState.zeroDistanceValue,
                 onZeroDistanceValueChange = viewModel::onZeroDistanceChanged,
-                zeroDistanceErrorMessage = zeroDistanceErrorMessage
+                zeroDistanceErrorMessage = zeroDistanceErrorMessage,
+                onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.DISTANCE_RANGE) }
             )
 
             AmmunitionBallisticsSection(
@@ -292,19 +299,117 @@ fun AddProfileScreen(
                 velocityValue = uiState.velocityValue,
                 onVelocityValueChange = viewModel::onVelocityChanged,
                 velocityErrorMessage = velocityErrorMessage,
-                isVelocityMps = uiState.isVelocityMps
+                isVelocityMps = uiState.isVelocityMps,
+                onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS) }
             )
 
             NotesSection(
                 notes = uiState.notes,
-                onNotesChange = viewModel::onNotesChanged
+                onNotesChange = viewModel::onNotesChanged,
+                notesErrorMessage = notesErrorMessage,
+                onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.NOTES) }
             )
 
-            Spacer(modifier = Modifier.height(88.dp))
+            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 
-    // --- BottomSheet Pickers ---
+    // --- BottomSheet Pickers & Info ---
+
+    val activeSectionInfo = uiState.activeSectionInfo
+    if (activeSectionInfo != null) {
+        val (titleStr, infoItems) = when (activeSectionInfo) {
+            ProfileSectionInfo.PROFILE_IDENTITY -> {
+                stringResource(R.string.section_profile_identity) to listOf(
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.profile_name_label),
+                        description = UiText.DynamicString("A unique name identifier for this firearm and ammunition setup in your saved favorites list.")
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.firearm_platform_label),
+                        description = UiText.StringResource(R.string.exp_gun_type_what),
+                        influence = UiText.StringResource(R.string.exp_gun_type_influence)
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.unit_system),
+                        description = UiText.StringResource(R.string.exp_unit_sys_what),
+                        influence = UiText.StringResource(R.string.exp_unit_sys_influence)
+                    )
+                )
+            }
+            ProfileSectionInfo.OPTICS_MOUNTING -> {
+                stringResource(R.string.section_optics_mounting) to listOf(
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.label_caliber),
+                        description = UiText.StringResource(R.string.exp_caliber_what),
+                        influence = UiText.StringResource(R.string.exp_caliber_influence)
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.label_turret_clicks),
+                        description = UiText.StringResource(R.string.exp_turret_what),
+                        influence = UiText.StringResource(R.string.exp_turret_influence)
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.riser_mount_label),
+                        description = UiText.StringResource(R.string.exp_riser_what),
+                        influence = UiText.StringResource(R.string.exp_riser_influence)
+                    )
+                )
+            }
+            ProfileSectionInfo.DISTANCE_RANGE -> {
+                stringResource(R.string.section_distance_settings) to listOf(
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.label_target_distance),
+                        description = UiText.StringResource(R.string.exp_target_dist_what),
+                        influence = UiText.StringResource(R.string.exp_target_dist_influence)
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.optic_zero_distance),
+                        description = UiText.StringResource(R.string.exp_zero_dist_what),
+                        influence = UiText.StringResource(R.string.exp_zero_dist_influence)
+                    )
+                )
+            }
+            ProfileSectionInfo.AMMUNITION_BALLISTICS -> {
+                stringResource(R.string.section_ammunition_ballistics) to listOf(
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.quick_ammo_preset_label),
+                        description = UiText.StringResource(R.string.exp_ammo_what),
+                        influence = UiText.StringResource(R.string.exp_ammo_influence)
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.label_bullet_grain),
+                        description = UiText.DynamicString("The total mass of the bullet projectile measured in grains (1 grain = 1/7000 lb)."),
+                        influence = UiText.DynamicString("Determines recoil, projectile momentum, kinetic energy, and flight stability.")
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.ballistic_coefficient),
+                        description = UiText.DynamicString("Aerodynamic efficiency rating (G1 drag model) of the projectile against atmospheric drag."),
+                        influence = UiText.DynamicString("Higher BC projectiles maintain speed better and experience less trajectory drop and wind drift.")
+                    ),
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.muzzle_velocity),
+                        description = UiText.DynamicString("Initial velocity of the projectile upon exiting the gun barrel (FPS or m/s)."),
+                        influence = UiText.DynamicString("Directly affects bullet flight time, drop trajectory curvature, and impact energy.")
+                    )
+                )
+            }
+            ProfileSectionInfo.NOTES -> {
+                stringResource(R.string.section_notes) to listOf(
+                    SectionParamInfoItem(
+                        title = UiText.StringResource(R.string.label_notes),
+                        description = UiText.DynamicString("Custom notes (up to 300 characters) for recording weather conditions, handload details, optic settings, or zero observations.")
+                    )
+                )
+            }
+        }
+
+        SectionExplanationBottomSheet(
+            title = titleStr,
+            items = infoItems,
+            onDismiss = { viewModel.dismissSectionInfo() }
+        )
+    }
 
     if (uiState.showGunTypePicker) {
         PickerBottomSheet(
