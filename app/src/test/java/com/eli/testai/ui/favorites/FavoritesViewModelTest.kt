@@ -1,12 +1,16 @@
 package com.eli.testai.ui.favorites
 
-import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
+import com.eli.testai.domain.usecase.GetFavoritesUseCase
+import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
+import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -23,22 +27,22 @@ import org.junit.Before
 import org.junit.Test
 
 private class TestTargetRepository : TargetRepository {
-    val items = mutableListOf<TargetAnalysisEntity>()
-    private val flow = MutableStateFlow<List<TargetAnalysisEntity>>(emptyList())
-    private val _activeProfile = MutableStateFlow<TargetAnalysisEntity?>(null)
-    override val activeProfile: StateFlow<TargetAnalysisEntity?> = _activeProfile
+    val items = mutableListOf<ShootingProfile>()
+    private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
+    private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
+    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
 
-    override suspend fun setActiveProfile(profile: TargetAnalysisEntity?) {
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         _activeProfile.value = profile
     }
 
-    override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> = flow
+    override fun getShootingProfiles(): Flow<List<ShootingProfile>> = flow
 
-    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity): Result<Unit, DataError.LocalDatabase> {
-        items.removeAll { it.id == analysis.id }
-        items.add(analysis)
+    override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        items.removeAll { it.id == profile.id }
+        items.add(profile)
         flow.value = items.toList()
-        _activeProfile.value = analysis
+        _activeProfile.value = profile
         return Result.Success(Unit)
     }
 
@@ -50,7 +54,7 @@ private class TestTargetRepository : TargetRepository {
         return Result.Success(Unit)
     }
 
-    override suspend fun deleteTargetAnalysis(id: String): Result<Unit, DataError.LocalDatabase> {
+    override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> {
         items.removeAll { it.id == id }
         flow.value = items.toList()
         if (_activeProfile.value?.id == id) {
@@ -71,7 +75,17 @@ class FavoritesViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         repository = TestTargetRepository()
-        viewModel = FavoritesViewModel(repository)
+        val getFavoritesUseCase = GetFavoritesUseCase(repository)
+        val saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
+        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository)
+        val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository)
+
+        viewModel = FavoritesViewModel(
+            getFavoritesUseCase = getFavoritesUseCase,
+            saveFavoriteProfileUseCase = saveFavoriteProfileUseCase,
+            selectActiveProfileUseCase = selectActiveProfileUseCase,
+            deleteFavoriteProfileUseCase = deleteFavoriteProfileUseCase
+        )
     }
 
     @After

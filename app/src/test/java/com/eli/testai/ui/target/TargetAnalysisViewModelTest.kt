@@ -2,12 +2,12 @@ package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.test.core.app.ApplicationProvider
-import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
@@ -36,20 +36,21 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 private class FakeTargetRepository : TargetRepository {
-    val savedEntities = mutableListOf<TargetAnalysisEntity>()
-    private val flow = MutableStateFlow<List<TargetAnalysisEntity>>(emptyList())
-    private val _activeProfile = MutableStateFlow<TargetAnalysisEntity?>(null)
-    override val activeProfile: StateFlow<TargetAnalysisEntity?> = _activeProfile
+    val savedProfiles = mutableListOf<ShootingProfile>()
+    private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
+    private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
+    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
 
-    override suspend fun setActiveProfile(profile: TargetAnalysisEntity?) {
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         _activeProfile.value = profile
     }
 
-    override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> = flow
+    override fun getShootingProfiles(): Flow<List<ShootingProfile>> = flow
 
-    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity): Result<Unit, DataError.LocalDatabase> {
-        savedEntities.add(analysis)
-        flow.value = savedEntities.toList()
+    override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        savedProfiles.add(profile)
+        flow.value = savedProfiles.toList()
+        _activeProfile.value = profile
         return Result.Success(Unit)
     }
 
@@ -58,7 +59,7 @@ private class FakeTargetRepository : TargetRepository {
         activeResult: com.eli.testai.domain.model.ShotGroupResult?,
         groups: List<com.eli.testai.domain.model.ShotGroup>
     ): Result<Unit, DataError.LocalDatabase> {
-        val entity = TargetAnalysisEntity(
+        val profile = ShootingProfile(
             id = java.util.UUID.randomUUID().toString(),
             title = calibration.metadata.rifleName.ifBlank { "Session Analysis" },
             distanceYards = calibration.distanceValue,
@@ -68,19 +69,17 @@ private class FakeTargetRepository : TargetRepository {
             rifleName = calibration.metadata.rifleName,
             bulletGrain = calibration.metadata.bulletGrain,
             velocityFps = calibration.metadata.velocityFps,
-            groupCount = groups.size,
-            totalShotCount = groups.sumOf { it.impacts.size },
-            extremeSpreadInches = activeResult?.extremeSpreadInches ?: 0f,
-            extremeSpreadMOA = activeResult?.extremeSpreadMOA ?: 0f,
-            extremeSpreadMIL = activeResult?.extremeSpreadMIL ?: 0f,
             timestampEpochMillis = System.currentTimeMillis()
         )
-        return saveTargetAnalysis(entity)
+        return saveShootingProfile(profile)
     }
 
-    override suspend fun deleteTargetAnalysis(id: String): Result<Unit, DataError.LocalDatabase> {
-        savedEntities.removeAll { it.id == id }
-        flow.value = savedEntities.toList()
+    override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> {
+        savedProfiles.removeAll { it.id == id }
+        flow.value = savedProfiles.toList()
+        if (_activeProfile.value?.id == id) {
+            _activeProfile.value = null
+        }
         return Result.Success(Unit)
     }
 }
@@ -411,8 +410,7 @@ class TargetAnalysisViewModelTest {
 
         viewModel.saveCurrentSession()
 
-        assertEquals(1, fakeRepository.savedEntities.size)
-        assertEquals("Tikka T3x", fakeRepository.savedEntities[0].rifleName)
-        assertEquals(1, fakeRepository.savedEntities[0].totalShotCount)
+        assertEquals(1, fakeRepository.savedProfiles.size)
+        assertEquals("Tikka T3x", fakeRepository.savedProfiles[0].rifleName)
     }
 }

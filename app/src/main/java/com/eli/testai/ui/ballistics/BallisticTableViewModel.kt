@@ -6,6 +6,7 @@ import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.BallisticTrajectoryParams
 import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -44,7 +45,7 @@ class BallisticTableViewModel @Inject constructor(
         }
     }
 
-    private fun applyProfileToTrajectory(profile: com.eli.testai.data.entity.TargetAnalysisEntity) {
+    private fun applyProfileToTrajectory(profile: ShootingProfile) {
         val matchedPreset = AmmoTrajectoryPreset.entries.find {
             it.defaultCaliber.displayName == profile.caliberName
         } ?: currentParams.ammoPreset

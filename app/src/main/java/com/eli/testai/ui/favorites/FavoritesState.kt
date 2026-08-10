@@ -1,11 +1,11 @@
 package com.eli.testai.ui.favorites
 
-import com.eli.testai.data.entity.TargetAnalysisEntity
+import com.eli.testai.domain.model.ShootingProfile
 
 sealed interface FavoritesUiState {
     data object Loading : FavoritesUiState
     data class Success(
-        val profiles: List<TargetAnalysisEntity>,
+        val profiles: List<ShootingProfile>,
         val activeProfileId: String? = null
     ) : FavoritesUiState
     data class Error(val message: String) : FavoritesUiState

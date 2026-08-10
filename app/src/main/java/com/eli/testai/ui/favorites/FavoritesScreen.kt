@@ -66,16 +66,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.eli.testai.R
-import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.domain.model.GunTypePreset
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TurretIncrement
 
 @Composable
 fun FavoritesRoute(
     onNavigateBack: () -> Unit,
     onNavigateToAddProfile: () -> Unit,
-    onNavigateToEditProfile: (TargetAnalysisEntity) -> Unit,
-    onProfileApplied: (TargetAnalysisEntity) -> Unit,
+    onNavigateToEditProfile: (ShootingProfile) -> Unit,
+    onProfileApplied: (ShootingProfile) -> Unit,
     viewModel: FavoritesViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -99,11 +99,11 @@ fun FavoritesScreen(
     uiState: FavoritesUiState,
     onNavigateBack: () -> Unit,
     onNavigateToAddProfile: () -> Unit,
-    onNavigateToEditProfile: (TargetAnalysisEntity) -> Unit,
-    onSelectProfile: (TargetAnalysisEntity) -> Unit,
+    onNavigateToEditProfile: (ShootingProfile) -> Unit,
+    onSelectProfile: (ShootingProfile) -> Unit,
     onDeleteProfile: (String) -> Unit
 ) {
-    var profileToDelete by remember { mutableStateOf<TargetAnalysisEntity?>(null) }
+    var profileToDelete by remember { mutableStateOf<ShootingProfile?>(null) }
     val lazyListState = rememberLazyListState()
 
     Scaffold(
@@ -299,7 +299,7 @@ fun FavoritesScreen(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProfileItemCard(
-    profile: TargetAnalysisEntity,
+    profile: ShootingProfile,
     isActive: Boolean,
     onSelect: () -> Unit,
     onEdit: () -> Unit,

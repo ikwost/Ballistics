@@ -18,6 +18,18 @@ sealed interface ProfileSaveError {
         override val messageResId: Int = R.string.err_profile_name_exists
     }
 
+    data object InvalidVelocity : ProfileSaveError {
+        override val messageResId: Int = R.string.err_invalid_velocity
+    }
+
+    data object InvalidBallisticCoefficient : ProfileSaveError {
+        override val messageResId: Int = R.string.err_invalid_bc
+    }
+
+    data object InvalidDistance : ProfileSaveError {
+        override val messageResId: Int = R.string.err_invalid_distance
+    }
+
     data object DatabaseError : ProfileSaveError {
         override val messageResId: Int = R.string.err_profile_save_failed
     }

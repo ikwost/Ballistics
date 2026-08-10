@@ -1,11 +1,11 @@
 package com.eli.testai.ui.ballistics
 
 import app.cash.turbine.test
-import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
@@ -27,16 +27,17 @@ import org.junit.Before
 import org.junit.Test
 
 private class FakeTargetRepository : TargetRepository {
-    private val _activeProfile = MutableStateFlow<TargetAnalysisEntity?>(null)
-    override val activeProfile: StateFlow<TargetAnalysisEntity?> = _activeProfile
+    private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
+    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
 
-    override suspend fun setActiveProfile(profile: TargetAnalysisEntity?) {
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         _activeProfile.value = profile
     }
 
-    override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> = MutableStateFlow(emptyList())
+    override fun getShootingProfiles(): Flow<List<ShootingProfile>> = MutableStateFlow(emptyList())
 
-    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity): Result<Unit, DataError.LocalDatabase> {
+    override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        _activeProfile.value = profile
         return Result.Success(Unit)
     }
 
@@ -48,7 +49,7 @@ private class FakeTargetRepository : TargetRepository {
         return Result.Success(Unit)
     }
 
-    override suspend fun deleteTargetAnalysis(id: String): Result<Unit, DataError.LocalDatabase> {
+    override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> {
         return Result.Success(Unit)
     }
 }

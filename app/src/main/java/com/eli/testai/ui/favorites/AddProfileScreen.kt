@@ -52,7 +52,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.eli.testai.R
-import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DistanceUnit
@@ -60,6 +59,7 @@ import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.RiserPreset
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.ui.components.picker.ActionListBottomSheet
@@ -76,7 +76,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddProfileScreen(
-    editingProfile: TargetAnalysisEntity? = null,
+    editingProfile: ShootingProfile? = null,
     activeCalibration: TargetCalibration? = null,
     onNavigateBack: () -> Unit,
     onProfileSaved: () -> Unit,

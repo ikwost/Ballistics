@@ -13,7 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.eli.testai.data.entity.TargetAnalysisEntity
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.favorites.AddProfileScreen
 import com.eli.testai.ui.favorites.FavoritesRoute
@@ -47,7 +47,7 @@ fun AppScreenNavigation(
 ) {
     val navController = rememberNavController()
     val startDestination = AppDestinations.fromIntent(initialIntent)
-    var activeEditingProfile by remember { mutableStateOf<TargetAnalysisEntity?>(null) }
+    var activeEditingProfile by remember { mutableStateOf<ShootingProfile?>(null) }
 
     NavHost(
         navController = navController,

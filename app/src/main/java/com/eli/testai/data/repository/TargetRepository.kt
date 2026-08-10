@@ -3,8 +3,11 @@ package com.eli.testai.data.repository
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.di.IoDispatcher
+import com.eli.testai.domain.mapper.toEntity
+import com.eli.testai.domain.mapper.toShootingProfile
 import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
@@ -15,6 +18,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import java.util.UUID
@@ -22,16 +26,16 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 interface TargetRepository {
-    val activeProfile: StateFlow<TargetAnalysisEntity?>
-    suspend fun setActiveProfile(profile: TargetAnalysisEntity?)
-    fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>>
-    suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity): Result<Unit, DataError.LocalDatabase>
+    val activeProfile: StateFlow<ShootingProfile?>
+    suspend fun setActiveShootingProfile(profile: ShootingProfile?)
+    fun getShootingProfiles(): Flow<List<ShootingProfile>>
+    suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase>
     suspend fun saveTargetSession(
         calibration: TargetCalibration,
         activeResult: ShotGroupResult?,
         groups: List<ShotGroup>
     ): Result<Unit, DataError.LocalDatabase>
-    suspend fun deleteTargetAnalysis(id: String): Result<Unit, DataError.LocalDatabase>
+    suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase>
 }
 
 @Singleton
@@ -42,7 +46,8 @@ class OfflineFirstTargetRepository @Inject constructor(
 
     private val repositoryScope = CoroutineScope(ioDispatcher + SupervisorJob())
 
-    override val activeProfile: StateFlow<TargetAnalysisEntity?> = targetDao.getActiveProfileStream()
+    override val activeProfile: StateFlow<ShootingProfile?> = targetDao.getActiveProfileStream()
+        .map { entity -> entity?.toShootingProfile() }
         .flowOn(ioDispatcher)
         .stateIn(
             scope = repositoryScope,
@@ -50,7 +55,7 @@ class OfflineFirstTargetRepository @Inject constructor(
             initialValue = null
         )
 
-    override suspend fun setActiveProfile(profile: TargetAnalysisEntity?) {
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         withContext(ioDispatcher) {
             if (profile == null) {
                 targetDao.clearActiveProfile()
@@ -60,15 +65,17 @@ class OfflineFirstTargetRepository @Inject constructor(
         }
     }
 
-    override fun getTargetAnalyses(): Flow<List<TargetAnalysisEntity>> {
-        return targetDao.getTargetAnalysesStream().flowOn(ioDispatcher)
+    override fun getShootingProfiles(): Flow<List<ShootingProfile>> {
+        return targetDao.getTargetAnalysesStream()
+            .map { list -> list.map { it.toShootingProfile() } }
+            .flowOn(ioDispatcher)
     }
 
-    override suspend fun saveTargetAnalysis(analysis: TargetAnalysisEntity): Result<Unit, DataError.LocalDatabase> {
+    override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
         return withContext(ioDispatcher) {
             try {
                 targetDao.clearAllActiveProfiles()
-                targetDao.upsertTargetAnalysis(analysis.copy(isActive = true))
+                targetDao.upsertTargetAnalysis(profile.toEntity().copy(isActive = true))
                 Result.Success(Unit)
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)
@@ -115,7 +122,7 @@ class OfflineFirstTargetRepository @Inject constructor(
         }
     }
 
-    override suspend fun deleteTargetAnalysis(id: String): Result<Unit, DataError.LocalDatabase> {
+    override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> {
         return withContext(ioDispatcher) {
             try {
                 val isCurrentlyActive = activeProfile.value?.id == id

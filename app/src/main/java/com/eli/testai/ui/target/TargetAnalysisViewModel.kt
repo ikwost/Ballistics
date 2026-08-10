@@ -6,6 +6,7 @@ import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
@@ -73,7 +74,7 @@ class TargetAnalysisViewModel @Inject constructor(
     private val scannerManager: TargetScannerManager
 ) : ViewModel() {
 
-    val hasSavedProfiles: StateFlow<Boolean> = repository.getTargetAnalyses()
+    val hasSavedProfiles: StateFlow<Boolean> = repository.getShootingProfiles()
         .map { it.isNotEmpty() }
         .stateIn(
             scope = viewModelScope,
@@ -92,15 +93,15 @@ class TargetAnalysisViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            repository.getTargetAnalyses().collect { profiles ->
+            repository.getShootingProfiles().collect { profiles ->
                 if (repository.activeProfile.value == null && profiles.isNotEmpty()) {
-                    repository.setActiveProfile(profiles.first())
+                    repository.setActiveShootingProfile(profiles.first())
                 }
             }
         }
     }
 
-    private fun applyProfileToState(profile: com.eli.testai.data.entity.TargetAnalysisEntity) {
+    private fun applyProfileToState(profile: ShootingProfile) {
         val matchedCaliber = CaliberPreset.entries.find { it.displayName == profile.caliberName }
             ?: CaliberPreset.default()
         val matchedTurret = TurretIncrement.entries.find { it.name == profile.turretIncrementName }
