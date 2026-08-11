@@ -1,12 +1,10 @@
 package com.eli.testai.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -57,6 +56,8 @@ fun BallisticTextField(
     placeholder: String? = null,
     unitBadge: String? = null,
     onUnitBadgeClick: (() -> Unit)? = null,
+    counterText: String? = null,
+    showClearButton: Boolean = true,
     leadingIcon: ImageVector? = null,
     isValid: Boolean? = null,
     outOfRangeText: String? = null,
@@ -64,6 +65,7 @@ fun BallisticTextField(
     isNumericOnly: Boolean = false,
     allowDecimals: Boolean = true,
     singleLine: Boolean = true,
+    minLines: Int = 1,
     maxLines: Int = 1,
     enabled: Boolean = true,
     readOnly: Boolean = false,
@@ -75,9 +77,16 @@ fun BallisticTextField(
     ),
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
+    val focusManager = LocalFocusManager.current
     val haptic = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
+
+    val effectiveKeyboardActions = if (keyboardActions == KeyboardActions.Default) {
+        KeyboardActions(onDone = { focusManager.clearFocus() })
+    } else {
+        keyboardActions
+    }
 
     val effectiveErrorText = errorText ?: outOfRangeText
     val isErrorState = !effectiveErrorText.isNullOrBlank() || isValid == false
@@ -95,6 +104,9 @@ fun BallisticTextField(
         }
     }
 
+    val hasTrailingContent = (showClearButton && value.isNotEmpty() && enabled && !readOnly) ||
+            isValid == true || isErrorState || !unitBadge.isNullOrEmpty()
+
     Column(modifier = modifier.fillMaxWidth()) {
         OutlinedTextField(
             value = value,
@@ -103,6 +115,7 @@ fun BallisticTextField(
             enabled = enabled,
             readOnly = readOnly,
             singleLine = singleLine,
+            minLines = minLines,
             maxLines = maxLines,
             interactionSource = interactionSource,
             label = if (label != null) {
@@ -120,76 +133,105 @@ fun BallisticTextField(
                     )
                 }
             } else null,
-            trailingIcon = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    // Clear 'X' button
-                    if (value.isNotEmpty() && enabled && !readOnly) {
-                        IconButton(
-                            onClick = { handleValueChange("") },
-                            modifier = Modifier.size(24.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Clear,
-                                contentDescription = "Clear text",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(4.dp))
-                    }
-
-                    // Validation Status Badge
-                    if (isValid == true && effectiveErrorText.isNullOrBlank()) {
-                        Icon(
-                            imageVector = Icons.Default.CheckCircle,
-                            contentDescription = "Valid Input",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                    } else if (isErrorState) {
-                        Icon(
-                            imageVector = Icons.Default.Warning,
-                            contentDescription = "Out of range",
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                    }
-
-                    // Interactive Unit Badge Chip
-                    if (!unitBadge.isNullOrEmpty()) {
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                            border = BorderStroke(
-                                1.dp,
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
-                            ),
-                            modifier = Modifier
-                                .padding(end = 8.dp)
-                                .then(
-                                    if (onUnitBadgeClick != null) {
-                                        Modifier.clickable {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                            onUnitBadgeClick()
-                                        }
-                                    } else Modifier
+            trailingIcon = if (hasTrailingContent) {
+                {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Clear 'X' button
+                        if (showClearButton && value.isNotEmpty() && enabled && !readOnly) {
+                            IconButton(
+                                onClick = { handleValueChange("") },
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Clear,
+                                    contentDescription = "Clear text",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
-                        ) {
+                            }
+                            Spacer(modifier = Modifier.width(4.dp))
+                        }
+
+                        // Validation Status Badge
+                        if (isValid == true && effectiveErrorText.isNullOrBlank()) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = "Valid Input",
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                        } else if (isErrorState) {
+                            Icon(
+                                imageVector = Icons.Default.Warning,
+                                contentDescription = "Out of range",
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                        }
+
+                        // Interactive Unit Badge Chip
+                        if (!unitBadge.isNullOrEmpty()) {
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                                border = BorderStroke(
+                                    1.dp,
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
+                                ),
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .then(
+                                        if (onUnitBadgeClick != null) {
+                                            Modifier.clickable {
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                onUnitBadgeClick()
+                                            }
+                                        } else Modifier
+                                    )
+                            ) {
+                                Text(
+                                    text = unitBadge,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            } else null,
+            supportingText = if ((isErrorState && !effectiveErrorText.isNullOrBlank()) || !counterText.isNullOrEmpty()) {
+                {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        if (isErrorState && !effectiveErrorText.isNullOrBlank()) {
                             Text(
-                                text = unitBadge,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                text = effectiveErrorText,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                        } else {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                        if (!counterText.isNullOrEmpty()) {
+                            Text(
+                                text = counterText,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 8.dp)
                             )
                         }
                     }
                 }
-            },
+            } else null,
             isError = isErrorState,
             keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
+            keyboardActions = effectiveKeyboardActions,
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -200,19 +242,6 @@ fun BallisticTextField(
                 errorBorderColor = MaterialTheme.colorScheme.error
             )
         )
-
-        AnimatedVisibility(
-            visible = isErrorState && !effectiveErrorText.isNullOrBlank(),
-            enter = fadeIn(),
-            exit = fadeOut()
-        ) {
-            Text(
-                text = effectiveErrorText.orEmpty(),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(start = 12.dp, top = 4.dp)
-            )
-        }
     }
 }
 

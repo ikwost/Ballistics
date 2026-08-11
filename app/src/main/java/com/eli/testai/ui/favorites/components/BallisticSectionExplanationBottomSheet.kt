@@ -44,13 +44,14 @@ fun BallisticSectionExplanationBottomSheet(
 
     BallisticBottomSheet(
         onDismissRequest = onDismiss,
-        title = title
+        title = title,
+        maxHeightRatio = 0.50f
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items.forEach { item ->
                 Surface(

@@ -99,7 +99,9 @@ fun MetadataEditDialog(
                 value = weather,
                 onValueChange = { weather = it },
                 label = { Text(stringResource(R.string.label_notes)) },
-                singleLine = true,
+                singleLine = false,
+                minLines = 3,
+                maxLines = 5,
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(24.dp))

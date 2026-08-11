@@ -20,7 +20,8 @@ fun BallisticParameterExplanationBottomSheet(
 
     BallisticBottomSheet(
         onDismissRequest = onDismiss,
-        title = titleText
+        title = titleText,
+        maxHeightRatio = 0.50f
     ) {
         ParameterExplanationContentView(
             explanation = explanation,

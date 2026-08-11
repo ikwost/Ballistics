@@ -38,12 +38,8 @@ fun <T> BallisticParameterDropdownChip(
     )
 
     if (showSheet) {
-        val inputLabel = customInputLabel
-        val currentValue = customCurrentValue
-        val applyCustom = onApplyCustom
-        val validateCustom = customValidate
 
-        val hasCustomInput = inputLabel != null && currentValue != null && applyCustom != null && validateCustom != null
+        val hasCustomInput = customInputLabel != null && customCurrentValue != null && onApplyCustom != null && customValidate != null
 
         BallisticPickerBottomSheet(
             title = label,
@@ -57,11 +53,11 @@ fun <T> BallisticParameterDropdownChip(
             customContent = if (hasCustomInput) {
                 { onDismissSheet ->
                     CustomValueInputContent(
-                        label = inputLabel,
-                        currentValue = currentValue,
+                        label = customInputLabel,
+                        currentValue = customCurrentValue,
                         onDismiss = onDismissSheet,
-                        onApply = applyCustom,
-                        validate = validateCustom,
+                        onApply = onApplyCustom,
+                        validate = customValidate,
                         keyboardType = customKeyboardType
                     )
                 }

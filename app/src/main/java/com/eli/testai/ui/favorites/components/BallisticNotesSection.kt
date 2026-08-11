@@ -37,8 +37,10 @@ fun BallisticNotesSection(
             label = stringResource(R.string.label_notes),
             errorText = notesErrorMessage,
             singleLine = false,
-            maxLines = 3,
-            unitBadge = "${notes.length}/300",
+            minLines = 3,
+            maxLines = 5,
+            showClearButton = false,
+            counterText = "${notes.length}/300",
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )

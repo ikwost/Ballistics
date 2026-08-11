@@ -58,7 +58,6 @@ fun ParameterExplanationContentView(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(360.dp)
             .nestedScroll(isolatedScrollConnection)
     ) {
         Column(
