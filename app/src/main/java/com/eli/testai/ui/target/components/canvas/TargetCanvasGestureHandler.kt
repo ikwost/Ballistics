@@ -46,7 +46,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         )
 
         var currentPos = clampPos(down.position)
-        val handleRadius = 64f
+        val handleRadius = 96f
 
         var isPinching = false
         var isPanningImage = false

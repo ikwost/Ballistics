@@ -121,22 +121,22 @@ fun DrawScope.drawCalibrationOverlay(
 
     p1?.let { pos ->
         // Black contrast shadow outlines
-        drawCircle(color = shadowColor, radius = 28f, center = pos, style = Stroke(width = 6f))
-        drawCircle(color = shadowColor, radius = 12f, center = pos, style = Stroke(width = 4f))
-        drawCircle(color = shadowColor, radius = 5f, center = pos)
-        drawLine(color = shadowColor, start = Offset(pos.x - 44f, pos.y), end = Offset(pos.x - 8f, pos.y), strokeWidth = 4.5f)
-        drawLine(color = shadowColor, start = Offset(pos.x + 8f, pos.y), end = Offset(pos.x + 44f, pos.y), strokeWidth = 4.5f)
-        drawLine(color = shadowColor, start = Offset(pos.x, pos.y - 44f), end = Offset(pos.x, pos.y - 8f), strokeWidth = 4.5f)
-        drawLine(color = shadowColor, start = Offset(pos.x, pos.y + 8f), end = Offset(pos.x, pos.y + 44f), strokeWidth = 4.5f)
+        drawCircle(color = shadowColor, radius = 42f, center = pos, style = Stroke(width = 6f))
+        drawCircle(color = shadowColor, radius = 18f, center = pos, style = Stroke(width = 4f))
+        drawCircle(color = shadowColor, radius = 7.5f, center = pos)
+        drawLine(color = shadowColor, start = Offset(pos.x - 66f, pos.y), end = Offset(pos.x - 12f, pos.y), strokeWidth = 4.5f)
+        drawLine(color = shadowColor, start = Offset(pos.x + 12f, pos.y), end = Offset(pos.x + 66f, pos.y), strokeWidth = 4.5f)
+        drawLine(color = shadowColor, start = Offset(pos.x, pos.y - 66f), end = Offset(pos.x, pos.y - 12f), strokeWidth = 4.5f)
+        drawLine(color = shadowColor, start = Offset(pos.x, pos.y + 12f), end = Offset(pos.x, pos.y + 66f), strokeWidth = 4.5f)
 
         // Accent reticle lines
-        drawCircle(color = calibrationAccentColor, radius = 28f, center = pos, style = Stroke(width = 3.5f))
-        drawCircle(color = calibrationAccentColor.copy(alpha = 0.6f), radius = 12f, center = pos, style = Stroke(width = 2f))
-        drawCircle(color = calibrationAccentColor, radius = 4f, center = pos)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x - 44f, pos.y), end = Offset(pos.x - 8f, pos.y), strokeWidth = 2.5f)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x + 8f, pos.y), end = Offset(pos.x + 44f, pos.y), strokeWidth = 2.5f)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y - 44f), end = Offset(pos.x, pos.y - 8f), strokeWidth = 2.5f)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y + 8f), end = Offset(pos.x, pos.y + 44f), strokeWidth = 2.5f)
+        drawCircle(color = calibrationAccentColor, radius = 42f, center = pos, style = Stroke(width = 3.5f))
+        drawCircle(color = calibrationAccentColor.copy(alpha = 0.6f), radius = 18f, center = pos, style = Stroke(width = 2f))
+        drawCircle(color = calibrationAccentColor, radius = 6f, center = pos)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x - 66f, pos.y), end = Offset(pos.x - 12f, pos.y), strokeWidth = 2.5f)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x + 12f, pos.y), end = Offset(pos.x + 66f, pos.y), strokeWidth = 2.5f)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y - 66f), end = Offset(pos.x, pos.y - 12f), strokeWidth = 2.5f)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y + 12f), end = Offset(pos.x, pos.y + 66f), strokeWidth = 2.5f)
 
         val textLayout = textMeasurer.measure(
             text = "Dot 1",
@@ -144,7 +144,7 @@ fun DrawScope.drawCalibrationOverlay(
         )
         val pillW = textLayout.size.width + 16f
         val pillH = textLayout.size.height + 6f
-        val pillTopLeft = Offset(pos.x + 30f, pos.y - 32f)
+        val pillTopLeft = Offset(pos.x + 44f, pos.y - 44f)
         val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
         drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
         drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
@@ -153,22 +153,22 @@ fun DrawScope.drawCalibrationOverlay(
 
     p2?.let { pos ->
         // Black contrast shadow outlines
-        drawCircle(color = shadowColor, radius = 28f, center = pos, style = Stroke(width = 6f))
-        drawCircle(color = shadowColor, radius = 12f, center = pos, style = Stroke(width = 4f))
-        drawCircle(color = shadowColor, radius = 5f, center = pos)
-        drawLine(color = shadowColor, start = Offset(pos.x - 44f, pos.y), end = Offset(pos.x - 8f, pos.y), strokeWidth = 4.5f)
-        drawLine(color = shadowColor, start = Offset(pos.x + 8f, pos.y), end = Offset(pos.x + 44f, pos.y), strokeWidth = 4.5f)
-        drawLine(color = shadowColor, start = Offset(pos.x, pos.y - 44f), end = Offset(pos.x, pos.y - 8f), strokeWidth = 4.5f)
-        drawLine(color = shadowColor, start = Offset(pos.x, pos.y + 8f), end = Offset(pos.x, pos.y + 44f), strokeWidth = 4.5f)
+        drawCircle(color = shadowColor, radius = 42f, center = pos, style = Stroke(width = 6f))
+        drawCircle(color = shadowColor, radius = 18f, center = pos, style = Stroke(width = 4f))
+        drawCircle(color = shadowColor, radius = 7.5f, center = pos)
+        drawLine(color = shadowColor, start = Offset(pos.x - 66f, pos.y), end = Offset(pos.x - 12f, pos.y), strokeWidth = 4.5f)
+        drawLine(color = shadowColor, start = Offset(pos.x + 12f, pos.y), end = Offset(pos.x + 66f, pos.y), strokeWidth = 4.5f)
+        drawLine(color = shadowColor, start = Offset(pos.x, pos.y - 66f), end = Offset(pos.x, pos.y - 12f), strokeWidth = 4.5f)
+        drawLine(color = shadowColor, start = Offset(pos.x, pos.y + 12f), end = Offset(pos.x, pos.y + 66f), strokeWidth = 4.5f)
 
         // Accent reticle lines
-        drawCircle(color = calibrationAccentColor, radius = 28f, center = pos, style = Stroke(width = 3.5f))
-        drawCircle(color = calibrationAccentColor.copy(alpha = 0.6f), radius = 12f, center = pos, style = Stroke(width = 2f))
-        drawCircle(color = calibrationAccentColor, radius = 4f, center = pos)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x - 44f, pos.y), end = Offset(pos.x - 8f, pos.y), strokeWidth = 2.5f)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x + 8f, pos.y), end = Offset(pos.x + 44f, pos.y), strokeWidth = 2.5f)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y - 44f), end = Offset(pos.x, pos.y - 8f), strokeWidth = 2.5f)
-        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y + 8f), end = Offset(pos.x, pos.y + 44f), strokeWidth = 2.5f)
+        drawCircle(color = calibrationAccentColor, radius = 42f, center = pos, style = Stroke(width = 3.5f))
+        drawCircle(color = calibrationAccentColor.copy(alpha = 0.6f), radius = 18f, center = pos, style = Stroke(width = 2f))
+        drawCircle(color = calibrationAccentColor, radius = 6f, center = pos)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x - 66f, pos.y), end = Offset(pos.x - 12f, pos.y), strokeWidth = 2.5f)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x + 12f, pos.y), end = Offset(pos.x + 66f, pos.y), strokeWidth = 2.5f)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y - 66f), end = Offset(pos.x, pos.y - 12f), strokeWidth = 2.5f)
+        drawLine(color = calibrationAccentColor, start = Offset(pos.x, pos.y + 12f), end = Offset(pos.x, pos.y + 66f), strokeWidth = 2.5f)
 
         val textLayout = textMeasurer.measure(
             text = "Dot 2",
@@ -176,7 +176,7 @@ fun DrawScope.drawCalibrationOverlay(
         )
         val pillW = textLayout.size.width + 16f
         val pillH = textLayout.size.height + 6f
-        val pillTopLeft = Offset(pos.x + 30f, pos.y - 32f)
+        val pillTopLeft = Offset(pos.x + 44f, pos.y - 44f)
         val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
         drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
         drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
@@ -237,7 +237,7 @@ fun DrawScope.drawShotGroupsOverlay(
 
         group.aimPoint?.let { poa ->
             // Tactical 4-tick scope diamond reticle
-            val r = 32f
+            val r = 48f
             val dPath = Path().apply {
                 moveTo(poa.x, poa.y - r)
                 lineTo(poa.x + r, poa.y)
@@ -248,19 +248,19 @@ fun DrawScope.drawShotGroupsOverlay(
 
             // Shadow outline
             drawPath(path = dPath, color = shadowColor, style = Stroke(width = if (isActiveGroup) 6f else 4f))
-            drawCircle(color = shadowColor, radius = 5f, center = poa)
-            drawLine(color = shadowColor, start = Offset(poa.x - 48f, poa.y), end = Offset(poa.x - 12f, poa.y), strokeWidth = 4.5f)
-            drawLine(color = shadowColor, start = Offset(poa.x + 12f, poa.y), end = Offset(poa.x + 48f, poa.y), strokeWidth = 4.5f)
-            drawLine(color = shadowColor, start = Offset(poa.x, poa.y - 48f), end = Offset(poa.x, poa.y - 12f), strokeWidth = 4.5f)
-            drawLine(color = shadowColor, start = Offset(poa.x, poa.y + 12f), end = Offset(poa.x, poa.y + 48f), strokeWidth = 4.5f)
+            drawCircle(color = shadowColor, radius = 7.5f, center = poa)
+            drawLine(color = shadowColor, start = Offset(poa.x - 72f, poa.y), end = Offset(poa.x - 18f, poa.y), strokeWidth = 4.5f)
+            drawLine(color = shadowColor, start = Offset(poa.x + 18f, poa.y), end = Offset(poa.x + 72f, poa.y), strokeWidth = 4.5f)
+            drawLine(color = shadowColor, start = Offset(poa.x, poa.y - 72f), end = Offset(poa.x, poa.y - 18f), strokeWidth = 4.5f)
+            drawLine(color = shadowColor, start = Offset(poa.x, poa.y + 18f), end = Offset(poa.x, poa.y + 72f), strokeWidth = 4.5f)
 
             // Accent diamond scope reticle
             drawPath(path = dPath, color = groupColor, style = Stroke(width = if (isActiveGroup) 3.5f else 2f))
-            drawCircle(color = groupColor, radius = 4f, center = poa)
-            drawLine(color = groupColor, start = Offset(poa.x - 48f, poa.y), end = Offset(poa.x - 12f, poa.y), strokeWidth = 2.5f)
-            drawLine(color = groupColor, start = Offset(poa.x + 12f, poa.y), end = Offset(poa.x + 48f, poa.y), strokeWidth = 2.5f)
-            drawLine(color = groupColor, start = Offset(poa.x, poa.y - 48f), end = Offset(poa.x, poa.y - 12f), strokeWidth = 2.5f)
-            drawLine(color = groupColor, start = Offset(poa.x, poa.y + 12f), end = Offset(poa.x, poa.y + 48f), strokeWidth = 2.5f)
+            drawCircle(color = groupColor, radius = 6f, center = poa)
+            drawLine(color = groupColor, start = Offset(poa.x - 72f, poa.y), end = Offset(poa.x - 18f, poa.y), strokeWidth = 2.5f)
+            drawLine(color = groupColor, start = Offset(poa.x + 18f, poa.y), end = Offset(poa.x + 72f, poa.y), strokeWidth = 2.5f)
+            drawLine(color = groupColor, start = Offset(poa.x, poa.y - 72f), end = Offset(poa.x, poa.y - 18f), strokeWidth = 2.5f)
+            drawLine(color = groupColor, start = Offset(poa.x, poa.y + 18f), end = Offset(poa.x, poa.y + 72f), strokeWidth = 2.5f)
 
             val poaTextLayout = textMeasurer.measure(
                 text = "POA ${group.name}",
@@ -268,7 +268,7 @@ fun DrawScope.drawShotGroupsOverlay(
             )
             val pillW = poaTextLayout.size.width + 16f
             val pillH = poaTextLayout.size.height + 6f
-            val pillTopLeft = Offset(poa.x + 36f, poa.y - 16f)
+            val pillTopLeft = Offset(poa.x + 52f, poa.y - 20f)
             val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
             drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
             drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
@@ -479,9 +479,9 @@ fun DrawScope.drawTouchPreviewIndicator(
             AnalysisMode.CALIBRATE_SCALE -> {
                 val p1 = calibration.referenceP1
                 val p2 = calibration.referenceP2
-                if (p1 != null && hypot((touchPos.x - p1.x).toDouble(), (touchPos.y - p1.y).toDouble()) < 64f) {
+                if (p1 != null && hypot((touchPos.x - p1.x).toDouble(), (touchPos.y - p1.y).toDouble()) < 96f) {
                     "Dot 1"
-                } else if (p2 != null && hypot((touchPos.x - p2.x).toDouble(), (touchPos.y - p2.y).toDouble()) < 64f) {
+                } else if (p2 != null && hypot((touchPos.x - p2.x).toDouble(), (touchPos.y - p2.y).toDouble()) < 96f) {
                     "Dot 2"
                 } else if (p1 == null) {
                     "Set Dot 1"

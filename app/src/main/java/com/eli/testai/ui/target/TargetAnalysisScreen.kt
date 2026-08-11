@@ -20,8 +20,10 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -209,6 +211,8 @@ private fun TargetAnalysisSuccessContent(
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
             ) {
+                var isBottomProximityActive by remember { mutableStateOf(false) }
+
                 TargetCanvasOverlay(
                     mode = successState.mode,
                     calibration = successState.calibration,
@@ -241,6 +245,7 @@ private fun TargetAnalysisSuccessContent(
                     onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
                     onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
                     onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
+                    onBottomProximityChanged = { isBottomProximityActive = it },
 
                     onDragP1 = { offset ->
                         if (successState.targetImageUri != null) {
@@ -288,7 +293,7 @@ private fun TargetAnalysisSuccessContent(
 
                 val hasShots = (successState.impacts.isNotEmpty())
                 androidx.compose.animation.AnimatedVisibility(
-                    visible = successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots,
+                    visible = successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots && !isBottomProximityActive,
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                     modifier = Modifier.align(Alignment.BottomCenter)

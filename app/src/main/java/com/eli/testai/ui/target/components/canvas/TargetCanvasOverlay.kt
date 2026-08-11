@@ -1,5 +1,7 @@
 package com.eli.testai.ui.target.components.canvas
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +22,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.toSize
 import com.eli.testai.domain.model.BulletImpact
@@ -29,6 +32,7 @@ import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.PerspectiveQuad
 import com.eli.testai.ui.target.AnalysisMode
+import kotlinx.coroutines.delay
 import kotlin.math.hypot
 
 @Composable
@@ -63,6 +67,7 @@ fun TargetCanvasOverlay(
     onRotatePhoto: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
     onBack: () -> Unit = {},
     onToggleStatsCard: () -> Unit = {},
+    onBottomProximityChanged: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
@@ -75,6 +80,54 @@ fun TargetCanvasOverlay(
     LaunchedEffect(targetImageUri, isScannerMode) {
         zoomScale = 1.0f
         panOffset = Offset.Zero
+    }
+
+    val isTouching = activeTouchPos != null
+    var isDebouncedTouching by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isTouching) {
+        if (isTouching) {
+            isDebouncedTouching = true
+        } else {
+            delay(150L)
+            isDebouncedTouching = false
+        }
+    }
+
+    val density = LocalDensity.current.density
+    val isTouchNearSidebar = remember(activeTouchPos, canvasSize, density) {
+        activeTouchPos?.let { pos ->
+            val rightEdge = canvasSize.width
+            val thresholdPx = 160f * density
+            (pos.x >= rightEdge - thresholdPx) && (pos.y <= thresholdPx)
+        } ?: false
+    }
+
+    val isTouchNearBottom = remember(activeTouchPos, canvasSize, density) {
+        activeTouchPos?.let { pos ->
+            val bottomEdge = canvasSize.height
+            val thresholdPx = 120f * density
+            pos.y >= (bottomEdge - thresholdPx)
+        } ?: false
+    }
+
+    val shouldHideSidebar = isTouching || isDebouncedTouching || isTouchNearSidebar
+    val sidebarAlpha by animateFloatAsState(
+        targetValue = if (shouldHideSidebar) 0f else 1f,
+        animationSpec = tween(durationMillis = 150),
+        label = "sidebarAlpha"
+    )
+
+    val shouldHideBottomOverlays = isTouching || isDebouncedTouching || isTouchNearBottom
+    val bottomOverlayAlpha by animateFloatAsState(
+        targetValue = if (shouldHideBottomOverlays) 0f else 1f,
+        animationSpec = tween(durationMillis = 150),
+        label = "bottomOverlayAlpha"
+    )
+
+    val currentOnBottomProximityChanged by rememberUpdatedState(onBottomProximityChanged)
+    LaunchedEffect(shouldHideBottomOverlays) {
+        currentOnBottomProximityChanged(shouldHideBottomOverlays)
     }
 
     val currentCalibration by rememberUpdatedState(calibration)
@@ -206,17 +259,19 @@ fun TargetCanvasOverlay(
             )
         }
 
-        if (targetBitmap != null && isScannerMode) {
+        if (targetBitmap != null && isScannerMode && bottomOverlayAlpha > 0.01f) {
             TargetCanvasScannerControls(
                 isScannerProcessing = isScannerProcessing,
                 isQuadValid = isQuadValid,
                 onDiscardScanner = onDiscardScanner,
                 onApproveScanner = { onApproveScanner(canvasSize.width, canvasSize.height) },
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .graphicsLayer { alpha = bottomOverlayAlpha }
             )
         }
 
-        if (targetBitmap != null && !isScannerMode) {
+        if (targetBitmap != null && !isScannerMode && sidebarAlpha > 0.01f) {
             TargetCanvasActionSidebar(
                 mode = mode,
                 targetBitmap = targetBitmap,
@@ -232,7 +287,9 @@ fun TargetCanvasOverlay(
                 },
                 onBack = onBack,
                 onToggleStatsCard = onToggleStatsCard,
-                modifier = Modifier.align(Alignment.TopEnd)
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .graphicsLayer { alpha = sidebarAlpha }
             )
         }
 
@@ -245,3 +302,4 @@ fun TargetCanvasOverlay(
         }
     }
 }
+
