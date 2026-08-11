@@ -24,12 +24,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.eli.testai.ui.ballistics.components.BallisticCustomDistanceSection
 import com.eli.testai.ui.ballistics.components.BallisticSummaryCard
 import com.eli.testai.ui.ballistics.components.BallisticTableDataGrid
 import com.eli.testai.ui.ballistics.components.BallisticTableHeader
 import com.eli.testai.ui.ballistics.components.BallisticTableSetupCard
-import com.eli.testai.ui.ballistics.components.CustomDistanceSection
-import com.eli.testai.ui.ballistics.components.TrajectoryChartCanvas
+import com.eli.testai.ui.ballistics.components.BallisticTrajectoryChartCanvas
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -127,7 +127,7 @@ private fun BallisticTableSuccessContent(
         )
 
         // 2. Custom Distance & Add Column Controls
-        CustomDistanceSection(
+        BallisticCustomDistanceSection(
             state = state,
             onAction = onAction
         )
@@ -144,7 +144,7 @@ private fun BallisticTableSuccessContent(
         )
 
         // 5. Visual Trajectory Mini-Chart
-        TrajectoryChartCanvas(
+        BallisticTrajectoryChartCanvas(
             result = state.result,
             selectedCorrectionUnit = state.selectedCorrectionUnit
         )

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -64,13 +63,10 @@ import kotlin.math.roundToInt
 
 /**
  * Modern Jetpack Compose Canvas rendering exterior bullet trajectory.
- * Features dense physical curve interpolation, entry path animation,
- * dynamic Y-axis grid scaling, dual-tone rise/drop gradient shading,
- * Near/Far zero reticles, Apex callouts, and fluid touch crosshair inspection.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TrajectoryChartCanvas(
+fun BallisticTrajectoryChartCanvas(
     result: BallisticTrajectoryResult,
     modifier: Modifier = Modifier,
     selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA
@@ -80,24 +76,21 @@ fun TrajectoryChartCanvas(
     val devSymbol = result.params.unitSystem.deviationUnitSymbol
 
     val primaryColor = MaterialTheme.colorScheme.primary
-    val riseColor = Color(0xFF2E7D32) // Tactical Green for Rise
-    val dropColor = MaterialTheme.colorScheme.error // Accent Red/Coral for Drop
+    val riseColor = Color(0xFF2E7D32)
+    val dropColor = MaterialTheme.colorScheme.error
     val gridColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.18f)
     val textLabelColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
     val lineOfSightColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
 
-    // Dense curve evaluation points starting from X=0 (muzzle)
     val densePoints = result.denseCurvePoints
     if (densePoints.isEmpty()) return
 
-    // Entry path drawing animation
     val animProgress = remember { Animatable(0f) }
     LaunchedEffect(result) {
         animProgress.snapTo(0f)
         animProgress.animateTo(1f, animationSpec = tween(durationMillis = 600))
     }
 
-    // Touch inspection crosshair state (parked until dismissed)
     var inspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
 
     Column(
@@ -107,11 +100,10 @@ fun TrajectoryChartCanvas(
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
             .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
-        // Chart Header
-        FlowRow(
+        Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
                 Text(
@@ -129,7 +121,6 @@ fun TrajectoryChartCanvas(
                 )
             }
 
-            // Legend indicators
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -159,7 +150,6 @@ fun TrajectoryChartCanvas(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        // Chart Canvas Area
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -183,8 +173,6 @@ fun TrajectoryChartCanvas(
                             val maxDist = densePoints.lastOrNull()?.distance ?: 300f
                             val clampedX = (touchX - paddingLeft).coerceIn(0f, drawWidth)
                             val targetDist = (clampedX / drawWidth) * maxDist
-
-                            // Find closest dense point
                             inspectPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
                         }
 
@@ -199,7 +187,6 @@ fun TrajectoryChartCanvas(
                             val maxDist = densePoints.lastOrNull()?.distance ?: 300f
                             val clampedX = (touchX - paddingLeft).coerceIn(0f, drawWidth)
                             val targetDist = (clampedX / drawWidth) * maxDist
-
                             inspectPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
                         }
 
@@ -222,7 +209,6 @@ fun TrajectoryChartCanvas(
 
                 val maxDist = (densePoints.maxOfOrNull { it.distance } ?: 300f).coerceAtLeast(10f)
 
-                // Deviation values in display unit (cm or in)
                 val getDev = { pt: DenseTrajectoryPoint ->
                     if (isMetric) pt.deviationCm else pt.deviationInches
                 }
@@ -230,7 +216,6 @@ fun TrajectoryChartCanvas(
                 val maxDev = (densePoints.maxOfOrNull { getDev(it) } ?: 5f).coerceAtLeast(2f)
                 val minDev = (densePoints.minOfOrNull { getDev(it) } ?: -20f).coerceAtMost(-5f)
 
-                // Vertical padding so curve utilizes maximum plot space
                 val devRangeRaw = maxDev - minDev
                 val paddedMaxDev = maxDev + (devRangeRaw * 0.04f)
                 val paddedMinDev = minDev - (devRangeRaw * 0.04f)
@@ -247,13 +232,11 @@ fun TrajectoryChartCanvas(
 
                 val yZeroPx = getYPx(0f)
 
-                // 1. Draw Background Grid Lines & Axis Tick Labels
                 val yStepCount = 4
                 for (i in 0..yStepCount) {
                     val devVal = paddedMinDev + (i * devRange / yStepCount)
                     val yPx = getYPx(devVal)
 
-                    // Grid line
                     drawLine(
                         color = gridColor,
                         start = Offset(paddingLeft, yPx),
@@ -261,7 +244,6 @@ fun TrajectoryChartCanvas(
                         strokeWidth = 1.dp.toPx()
                     )
 
-                    // Y Label
                     val labelText = when {
                         abs(devVal) < 0.1f -> "0 $devSymbol"
                         devVal > 0f -> "+${"%.0f".format(devVal)}"
@@ -274,7 +256,6 @@ fun TrajectoryChartCanvas(
                     )
                 }
 
-                // Vertical Grid Lines & X Axis Tick Labels (Distance)
                 val xStepCount = 4
                 for (i in 0..xStepCount) {
                     val distVal = (i * maxDist / xStepCount)
@@ -295,7 +276,6 @@ fun TrajectoryChartCanvas(
                     )
                 }
 
-                // 2. Draw Line of Sight (LOS y = 0) Line
                 drawLine(
                     color = lineOfSightColor,
                     start = Offset(paddingLeft, yZeroPx),
@@ -310,7 +290,6 @@ fun TrajectoryChartCanvas(
                     topLeft = Offset(width - paddingRight - losLabelLayout.size.width.toFloat(), yZeroPx - losLabelLayout.size.height.toFloat() - 2.dp.toPx())
                 )
 
-                // 3. Build Continuous Physics Curve Path (clamped to animProgress)
                 val progressMaxDist = maxDist * animProgress.value
                 val visibleDensePoints = densePoints.filter { it.distance <= progressMaxDist }
 
@@ -324,15 +303,12 @@ fun TrajectoryChartCanvas(
                         densePath.lineTo(getXPx(pt.distance), getYPx(getDev(pt)))
                     }
 
-                    // 4. Dual-Tone Gradient Area Fills
-                    // Rise Area Fill (Green above Y=0)
                     val riseFillPath = Path().apply { addPath(densePath) }
                     val lastPt = visibleDensePoints.last()
                     riseFillPath.lineTo(getXPx(lastPt.distance), yZeroPx)
                     riseFillPath.lineTo(getXPx(firstPt.distance), yZeroPx)
                     riseFillPath.close()
 
-                    // Clip Rise fill above yZeroPx
                     val riseClipRect = Rect(0f, 0f, width, yZeroPx)
                     clipPath(Path().apply { addRect(riseClipRect) }) {
                         drawPath(
@@ -345,7 +321,6 @@ fun TrajectoryChartCanvas(
                         )
                     }
 
-                    // Drop Area Fill (Red below Y=0)
                     val dropClipRect = Rect(0f, yZeroPx, width, height)
                     clipPath(Path().apply { addRect(dropClipRect) }) {
                         drawPath(
@@ -358,7 +333,6 @@ fun TrajectoryChartCanvas(
                         )
                     }
 
-                    // 5. Draw Curve Stroke Line
                     drawPath(
                         path = densePath,
                         color = primaryColor,
@@ -366,7 +340,6 @@ fun TrajectoryChartCanvas(
                     )
                 }
 
-                // 6. Draw Rifle Muzzle Origin Dot at (x=0, y=-sightHeight)
                 val muzzleX = getXPx(0f)
                 val muzzleY = getYPx(if (isMetric) -result.params.sightHeightCm else -result.params.totalSightHeightInches)
                 drawCircle(
@@ -375,7 +348,6 @@ fun TrajectoryChartCanvas(
                     center = Offset(muzzleX, muzzleY)
                 )
 
-                // 7. Draw Crossover Pins & Discrete Table Dots
                 for (pt in result.points) {
                     if (pt.distance > progressMaxDist) continue
                     val px = getXPx(pt.distance)
@@ -404,7 +376,6 @@ fun TrajectoryChartCanvas(
                     }
                 }
 
-                // Apex Callout Marker
                 val apexDist = result.apexDistance
                 if (apexDist <= progressMaxDist) {
                     val apexPx = getXPx(apexDist)
@@ -422,12 +393,10 @@ fun TrajectoryChartCanvas(
                     )
                 }
 
-                // 8. Parked Touch Inspection Crosshairs
                 inspectPoint?.let { pt ->
                     val ix = getXPx(pt.distance)
                     val iy = getYPx(getDev(pt))
 
-                    // Vertical crosshair line
                     drawLine(
                         color = primaryColor.copy(alpha = 0.7f),
                         start = Offset(ix, paddingTop),
@@ -436,7 +405,6 @@ fun TrajectoryChartCanvas(
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f), 0f)
                     )
 
-                    // Horizontal crosshair line
                     drawLine(
                         color = primaryColor.copy(alpha = 0.7f),
                         start = Offset(paddingLeft, iy),
@@ -445,7 +413,6 @@ fun TrajectoryChartCanvas(
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f), 0f)
                     )
 
-                    // Highlight target pulse ring
                     drawCircle(
                         color = primaryColor.copy(alpha = 0.3f),
                         radius = 11.dp.toPx(),
@@ -464,7 +431,6 @@ fun TrajectoryChartCanvas(
                 }
             }
 
-            // Parked Crosshair Tooltip Floating Overlay
             inspectPoint?.let { pt ->
                 val devVal = if (isMetric) pt.deviationCm else pt.deviationInches
                 val devStr = when {
@@ -536,7 +502,6 @@ fun TrajectoryChartCanvas(
                             }
                         }
 
-                        // Dismiss button
                         IconButton(
                             onClick = { inspectPoint = null },
                             modifier = Modifier.size(20.dp)

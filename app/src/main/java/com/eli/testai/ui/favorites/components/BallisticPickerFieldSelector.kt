@@ -18,21 +18,30 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
-fun PickerFieldSelector(
+fun BallisticPickerFieldSelector(
     label: String,
     selectedValue: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptic = LocalHapticFeedback.current
+
     Surface(
-        onClick = onClick,
+        onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+        },
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
         modifier = modifier.fillMaxWidth()
     ) {
         Row(
@@ -59,8 +68,32 @@ fun PickerFieldSelector(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.primary
             )
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticPickerFieldSelectorLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticPickerFieldSelector(
+            label = "Firearm Platform",
+            selectedValue = "AR-15 / M4 / M16",
+            onClick = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticPickerFieldSelectorDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticPickerFieldSelector(
+            label = "Firearm Platform",
+            selectedValue = "AR-15 / M4 / M16",
+            onClick = {}
+        )
     }
 }

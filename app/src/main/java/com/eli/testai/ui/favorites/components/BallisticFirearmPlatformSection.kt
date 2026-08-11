@@ -4,30 +4,29 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.R
 import com.eli.testai.domain.model.GunTypePreset
+import com.eli.testai.ui.components.BallisticSection
+import com.eli.testai.ui.components.BallisticSegmentedControl
+import com.eli.testai.ui.components.BallisticTextField
+import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
-fun FirearmPlatformSection(
+fun BallisticFirearmPlatformSection(
     profileTitle: String,
     onTitleChange: (String) -> Unit,
     nameErrorMessage: String?,
@@ -40,26 +39,23 @@ fun FirearmPlatformSection(
 ) {
     val focusManager = LocalFocusManager.current
 
-    FormSectionContainer(
+    BallisticSection(
         title = stringResource(R.string.section_profile_identity),
         icon = Icons.Default.Shield,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
-        OutlinedTextField(
+        BallisticTextField(
             value = profileTitle,
             onValueChange = onTitleChange,
-            label = { Text(stringResource(R.string.profile_name_label)) },
-            modifier = Modifier.fillMaxWidth(),
-            isError = nameErrorMessage != null,
-            supportingText = nameErrorMessage?.let { msg -> { Text(msg, color = MaterialTheme.colorScheme.error) } },
+            label = stringResource(R.string.profile_name_label),
+            errorText = nameErrorMessage,
             singleLine = true,
-            shape = RoundedCornerShape(12.dp),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions(onNext = { focusManager.moveFocus(FocusDirection.Down) })
         )
 
-        PickerFieldSelector(
+        BallisticPickerFieldSelector(
             label = stringResource(R.string.firearm_platform_label),
             selectedValue = selectedGunType.displayName,
             onClick = onGunTypePickerClick
@@ -72,36 +68,50 @@ fun FirearmPlatformSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(6.dp))
-            SingleChoiceSegmentedButtonRow(
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                SegmentedButton(
-                    selected = !isMetric,
-                    onClick = { if (isMetric) onToggleMetric() },
-                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                    icon = {}
-                ) {
-                    Text(
-                        text = stringResource(R.string.unit_system_imperial_label),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1
-                    )
+            BallisticSegmentedControl(
+                items = listOf(
+                    stringResource(R.string.unit_system_imperial_label),
+                    stringResource(R.string.unit_system_metric_label)
+                ),
+                selectedIndex = if (isMetric) 1 else 0,
+                onItemSelected = { index ->
+                    if ((index == 1 && !isMetric) || (index == 0 && isMetric)) {
+                        onToggleMetric()
+                    }
                 }
-                SegmentedButton(
-                    selected = isMetric,
-                    onClick = { if (!isMetric) onToggleMetric() },
-                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                    icon = {}
-                ) {
-                    Text(
-                        text = stringResource(R.string.unit_system_metric_label),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1
-                    )
-                }
-            }
+            )
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticFirearmPlatformSectionLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticFirearmPlatformSection(
+            profileTitle = "AR-15 Precision Setup",
+            onTitleChange = {},
+            nameErrorMessage = null,
+            selectedGunType = GunTypePreset.AR15,
+            onGunTypePickerClick = {},
+            isMetric = false,
+            onToggleMetric = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticFirearmPlatformSectionDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticFirearmPlatformSection(
+            profileTitle = "AR-15 Precision Setup",
+            onTitleChange = {},
+            nameErrorMessage = null,
+            selectedGunType = GunTypePreset.AR15,
+            onGunTypePickerClick = {},
+            isMetric = false,
+            onToggleMetric = {}
+        )
     }
 }

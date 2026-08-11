@@ -21,7 +21,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,6 +41,7 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
+import com.eli.testai.ui.components.BallisticTextField
 import com.eli.testai.ui.components.picker.ParameterExplanations
 import kotlin.math.roundToInt
 
@@ -74,10 +74,11 @@ fun BallisticTableSetupCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                ParameterDropdownField(
+                BallisticParameterDropdownField(
                     label = stringResource(R.string.unit_system),
                     valueText = if (state.isMetric) "Metric (m / cm)" else "Imperial (yd / in)",
                     options = TrajectoryUnitSystem.entries,
+                    selectedItem = state.params.unitSystem,
                     optionLabel = { it.displayName },
                     onOptionSelected = { onAction(BallisticTableUiAction.ToggleUnitSystem(it)) },
                     explanation = ParameterExplanations.UNIT_SYSTEM,
@@ -87,10 +88,11 @@ fun BallisticTableSetupCard(
                 val errMin1 = stringResource(R.string.err_min_1)
                 val errMax2000 = stringResource(R.string.err_max_2000)
 
-                ParameterDropdownField(
+                BallisticParameterDropdownField(
                     label = stringResource(R.string.zero_distance),
                     valueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
                     options = zeroDistances,
+                    selectedItem = zeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
                     optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
                     onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
                     customInputLabel = stringResource(R.string.zero_distance_format, state.unitSystem.distanceUnitSymbol),
@@ -113,10 +115,11 @@ fun BallisticTableSetupCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                ParameterDropdownField(
+                BallisticParameterDropdownField(
                     label = stringResource(R.string.ammo_preset),
                     valueText = state.params.ammoPreset.displayName,
                     options = AmmoTrajectoryPreset.entries,
+                    selectedItem = state.params.ammoPreset,
                     optionLabel = { it.displayName },
                     onOptionSelected = { onAction(BallisticTableUiAction.SelectAmmoPreset(it)) },
                     explanation = ParameterExplanations.AMMO_PRESET,
@@ -128,10 +131,11 @@ fun BallisticTableSetupCard(
                 val errRiserMin = stringResource(R.string.err_riser_min)
                 val errRiserMax = stringResource(R.string.err_riser_max)
 
-                ParameterDropdownField(
+                BallisticParameterDropdownField(
                     label = stringResource(R.string.riser_height),
                     valueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
                     options = RiserPreset.PRESETS,
+                    selectedItem = RiserPreset.PRESETS.find { it.heightInches == state.params.riserHeightInches },
                     optionLabel = { it.label },
                     onOptionSelected = { onAction(BallisticTableUiAction.UpdateRiserHeight(it.heightInches)) },
                     customInputLabel = riserLabelInches,
@@ -211,7 +215,7 @@ fun BallisticTableSetupCard(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            OutlinedTextField(
+                            BallisticTextField(
                                 value = velocityInput,
                                 onValueChange = { input ->
                                     velocityInput = input
@@ -221,15 +225,15 @@ fun BallisticTableSetupCard(
                                         onAction(BallisticTableUiAction.UpdateMuzzleVelocity(v))
                                     }
                                 },
-                                label = { Text(stringResource(R.string.muzzle_velocity)) },
-                                isError = velocityError != null,
-                                supportingText = velocityError?.let { { Text(it) } },
+                                label = stringResource(R.string.muzzle_velocity),
+                                errorText = velocityError,
+                                isNumericOnly = true,
                                 modifier = Modifier.weight(1f),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
                                 singleLine = true
                             )
 
-                            OutlinedTextField(
+                            BallisticTextField(
                                 value = bcInput,
                                 onValueChange = { input ->
                                     bcInput = input
@@ -239,9 +243,9 @@ fun BallisticTableSetupCard(
                                         onAction(BallisticTableUiAction.UpdateBallisticCoefficient(bc))
                                     }
                                 },
-                                label = { Text(stringResource(R.string.ballistic_coefficient)) },
-                                isError = bcError != null,
-                                supportingText = bcError?.let { { Text(it) } },
+                                label = stringResource(R.string.ballistic_coefficient),
+                                errorText = bcError,
+                                isNumericOnly = true,
                                 modifier = Modifier.weight(1f),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
                                 singleLine = true

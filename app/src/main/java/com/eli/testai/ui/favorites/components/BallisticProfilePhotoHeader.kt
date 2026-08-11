@@ -23,23 +23,32 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.eli.testai.R
+import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
-fun ProfilePhotoHeader(
+fun BallisticProfilePhotoHeader(
     selectedImageUri: String?,
     onRequestImagePicker: () -> Unit,
     onRemoveImage: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptic = LocalHapticFeedback.current
+
     if (selectedImageUri == null) {
         Surface(
-            onClick = onRequestImagePicker,
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onRequestImagePicker()
+            },
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
@@ -80,7 +89,7 @@ fun ProfilePhotoHeader(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
@@ -91,7 +100,11 @@ fun ProfilePhotoHeader(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
             modifier = modifier.fillMaxWidth()
         ) {
-            Box(modifier = Modifier.fillMaxWidth().height(200.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(200.dp)
+            ) {
                 AsyncImage(
                     model = selectedImageUri,
                     contentDescription = stringResource(R.string.add_picture),
@@ -100,7 +113,10 @@ fun ProfilePhotoHeader(
                 )
 
                 Surface(
-                    onClick = onRequestImagePicker,
+                    onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onRequestImagePicker()
+                    },
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
                     shadowElevation = 2.dp,
@@ -120,5 +136,29 @@ fun ProfilePhotoHeader(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticProfilePhotoHeaderLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticProfilePhotoHeader(
+            selectedImageUri = null,
+            onRequestImagePicker = {},
+            onRemoveImage = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticProfilePhotoHeaderDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticProfilePhotoHeader(
+            selectedImageUri = null,
+            onRequestImagePicker = {},
+            onRemoveImage = {}
+        )
     }
 }

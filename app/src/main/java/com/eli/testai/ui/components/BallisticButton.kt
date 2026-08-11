@@ -1,0 +1,229 @@
+package com.eli.testai.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.eli.testai.ui.theme.TestAiTheme
+
+enum class BallisticButtonVariant {
+    PRIMARY,
+    SECONDARY,
+    OUTLINED,
+    TEXT
+}
+
+/**
+ * Standardized tactical action button featuring built-in loading spinner,
+ * min 48dp touch target size, glowing focus borders, and tactile haptics.
+ */
+@Composable
+fun BallisticButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    text: String? = null,
+    icon: ImageVector? = null,
+    variant: BallisticButtonVariant = BallisticButtonVariant.PRIMARY,
+    loading: Boolean = false,
+    enabled: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+    content: (@Composable () -> Unit)? = null
+) {
+    val haptic = LocalHapticFeedback.current
+
+    val handleOnClick: () -> Unit = {
+        if (!loading && enabled) {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+        }
+    }
+
+    val buttonModifier = modifier.defaultMinSize(minWidth = 80.dp, minHeight = 48.dp)
+
+    val innerContent: @Composable () -> Unit = {
+        if (loading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(20.dp),
+                strokeWidth = 2.5.dp,
+                color = when (variant) {
+                    BallisticButtonVariant.PRIMARY -> MaterialTheme.colorScheme.onPrimary
+                    BallisticButtonVariant.SECONDARY -> MaterialTheme.colorScheme.onSecondaryContainer
+                    else -> MaterialTheme.colorScheme.primary
+                }
+            )
+        } else if (content != null) {
+            content()
+        } else {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (icon != null) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    if (!text.isNullOrEmpty()) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
+                }
+                if (!text.isNullOrEmpty()) {
+                    Text(
+                        text = text,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+
+    when (variant) {
+        BallisticButtonVariant.PRIMARY -> {
+            Button(
+                onClick = handleOnClick,
+                modifier = buttonModifier,
+                enabled = enabled && !loading,
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
+                contentPadding = contentPadding
+            ) {
+                innerContent()
+            }
+        }
+
+        BallisticButtonVariant.SECONDARY -> {
+            Button(
+                onClick = handleOnClick,
+                modifier = buttonModifier,
+                enabled = enabled && !loading,
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                ),
+                contentPadding = contentPadding
+            ) {
+                innerContent()
+            }
+        }
+
+        BallisticButtonVariant.OUTLINED -> {
+            OutlinedButton(
+                onClick = handleOnClick,
+                modifier = buttonModifier,
+                enabled = enabled && !loading,
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(
+                    1.dp,
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
+                ),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.primary
+                ),
+                contentPadding = contentPadding
+            ) {
+                innerContent()
+            }
+        }
+
+        BallisticButtonVariant.TEXT -> {
+            TextButton(
+                onClick = handleOnClick,
+                modifier = buttonModifier,
+                enabled = enabled && !loading,
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.primary
+                ),
+                contentPadding = contentPadding
+            ) {
+                innerContent()
+            }
+        }
+    }
+}
+
+/**
+ * Standardized tactical icon button with tactile haptic feedback and min 48dp touch target.
+ */
+@Composable
+fun BallisticIconButton(
+    onClick: () -> Unit,
+    icon: ImageVector,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    tint: Color = MaterialTheme.colorScheme.primary
+) {
+    val haptic = LocalHapticFeedback.current
+
+    IconButton(
+        onClick = {
+            if (enabled) {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onClick()
+            }
+        },
+        enabled = enabled,
+        modifier = modifier.size(48.dp)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = if (enabled) tint else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticButtonLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        Row(modifier = Modifier.padding(16.dp)) {
+            BallisticButton(onClick = {}, text = "Save Profile", variant = BallisticButtonVariant.PRIMARY)
+            Spacer(modifier = Modifier.width(8.dp))
+            BallisticButton(onClick = {}, text = "Cancel", variant = BallisticButtonVariant.OUTLINED)
+        }
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticButtonDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        Row(modifier = Modifier.padding(16.dp)) {
+            BallisticButton(onClick = {}, text = "Save Profile", variant = BallisticButtonVariant.PRIMARY)
+            Spacer(modifier = Modifier.width(8.dp))
+            BallisticButton(onClick = {}, text = "Cancel", variant = BallisticButtonVariant.OUTLINED)
+        }
+    }
+}

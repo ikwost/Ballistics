@@ -30,7 +30,6 @@ import kotlin.math.roundToInt
 
 /**
  * M3 Ballistic Parameters Row Sub-Composable (Horizontally Scrollable)
- * Refactored to launch iOS Wheel Drum Picker BottomSheets with in-sheet parameter explanations.
  */
 @Composable
 fun BallisticParametersRow(
@@ -63,7 +62,7 @@ fun BallisticParametersRow(
         when (mode) {
             AnalysisMode.CALIBRATE_SCALE -> {
                 // Gun Type Selector
-                ParameterDropdownChip(
+                BallisticParameterDropdownChip(
                     label = stringResource(R.string.label_gun),
                     selectedValueText = calibration.gunType.displayName,
                     options = GunTypePreset.entries,
@@ -103,7 +102,7 @@ fun BallisticParametersRow(
                 val errLengthMin = stringResource(R.string.err_length_min)
                 val errLengthMax = stringResource(R.string.err_length_max)
 
-                ParameterDropdownChip(
+                BallisticParameterDropdownChip(
                     label = stringResource(R.string.label_reference),
                     selectedValueText = scaleText,
                     options = currentScalePresets,
@@ -133,7 +132,7 @@ fun BallisticParametersRow(
                 val errRiserRange = stringResource(R.string.err_riser_range)
                 val riserHeightInchesLabel = stringResource(R.string.riser_height_inches)
 
-                ParameterDropdownChip(
+                BallisticParameterDropdownChip(
                     label = stringResource(R.string.label_riser),
                     selectedValueText = riserText,
                     options = riserPresets,
@@ -148,7 +147,7 @@ fun BallisticParametersRow(
                 )
 
                 // Caliber Selector
-                ParameterDropdownChip(
+                BallisticParameterDropdownChip(
                     label = stringResource(R.string.label_caliber),
                     selectedValueText = calibration.caliber.displayName,
                     options = CaliberPreset.entries,
@@ -158,7 +157,7 @@ fun BallisticParametersRow(
                 )
 
                 // Turret Increment Selector
-                ParameterDropdownChip(
+                BallisticParameterDropdownChip(
                     label = stringResource(R.string.label_clicks),
                     selectedValueText = calibration.turretIncrement.displayName,
                     options = TurretIncrement.entries,
@@ -192,7 +191,7 @@ fun BallisticParametersRow(
                 val errDistRange = stringResource(R.string.err_distance_range)
 
                 // Target Distance Selector
-                ParameterDropdownChip(
+                BallisticParameterDropdownChip(
                     label = stringResource(R.string.label_target),
                     selectedValueText = "${calibration.distanceValue.toInt()} ${calibration.distanceUnit.symbol}",
                     options = presetDistances,
@@ -206,7 +205,7 @@ fun BallisticParametersRow(
                 )
 
                 // Zero Distance Selector
-                ParameterDropdownChip(
+                BallisticParameterDropdownChip(
                     label = stringResource(R.string.label_zero),
                     selectedValueText = "${calibration.zeroDistanceValue.toInt()} ${calibration.distanceUnit.symbol}",
                     options = presetZeroDistances,

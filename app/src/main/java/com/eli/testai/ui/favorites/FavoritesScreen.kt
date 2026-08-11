@@ -5,8 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,7 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Adjust
 import androidx.compose.material.icons.filled.CheckCircle
@@ -28,21 +25,14 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Straighten
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +54,12 @@ import com.eli.testai.R
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.ui.components.BallisticButton
+import com.eli.testai.ui.components.BallisticButtonVariant
+import com.eli.testai.ui.components.BallisticCard
+import com.eli.testai.ui.components.BallisticDialog
+import com.eli.testai.ui.components.BallisticIconButton
+import com.eli.testai.ui.components.BallisticTopAppBar
 
 @Composable
 fun FavoritesRoute(
@@ -103,33 +99,14 @@ fun FavoritesScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.favorites_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(
-                        onClick = onNavigateBack,
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.cd_back_button)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+            BallisticTopAppBar(
+                title = stringResource(R.string.favorites_title),
+                onBackClick = onNavigateBack
             )
         },
         floatingActionButton = {
             val isExpanded = !lazyListState.isScrollInProgress
-            androidx.compose.material3.ExtendedFloatingActionButton(
+            ExtendedFloatingActionButton(
                 onClick = onNavigateToAddProfile,
                 expanded = isExpanded,
                 icon = { Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_profile_title)) },
@@ -170,7 +147,6 @@ fun FavoritesScreen(
                 }
                 is FavoritesUiState.Success -> {
                     if (uiState.profiles.isEmpty()) {
-                        // Empty State view with Create Profile CTA button
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -210,24 +186,13 @@ fun FavoritesScreen(
                                     modifier = Modifier.padding(horizontal = 16.dp)
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
-                                Button(
+                                BallisticButton(
                                     onClick = onNavigateToAddProfile,
-                                    shape = RoundedCornerShape(12.dp),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(52.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Add,
-                                        contentDescription = null
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = stringResource(R.string.add_profile_title),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
+                                    text = stringResource(R.string.add_profile_title),
+                                    icon = Icons.Default.Add,
+                                    variant = BallisticButtonVariant.PRIMARY,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
                             }
                         }
                     } else {
@@ -260,38 +225,21 @@ fun FavoritesScreen(
 
     // Delete Confirmation Dialog
     profileToDelete?.let { profile ->
-        AlertDialog(
+        BallisticDialog(
             onDismissRequest = { profileToDelete = null },
-            title = {
-                Text(text = stringResource(R.string.delete_profile_title))
+            title = stringResource(R.string.delete_profile_title),
+            message = stringResource(R.string.delete_profile_confirm_msg, profile.title),
+            confirmText = stringResource(R.string.delete),
+            onConfirm = {
+                onDeleteProfile(profile.id)
+                profileToDelete = null
             },
-            text = {
-                Text(text = stringResource(R.string.delete_profile_confirm_msg, profile.title))
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onDeleteProfile(profile.id)
-                        profileToDelete = null
-                    }
-                ) {
-                    Text(
-                        text = stringResource(R.string.delete),
-                        color = MaterialTheme.colorScheme.error,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { profileToDelete = null }) {
-                    Text(text = stringResource(R.string.cancel))
-                }
-            }
+            dismissText = stringResource(R.string.cancel),
+            onDismiss = { profileToDelete = null }
         )
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProfileItemCard(
     profile: ShootingProfile,
@@ -302,16 +250,13 @@ private fun ProfileItemCard(
 ) {
     val formattedTurret = TurretIncrement.fromString(profile.turretIncrementName).shortLabel
 
-    Card(
+    BallisticCard(
         onClick = onSelect,
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isActive) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            }
-        ),
+        containerColor = if (isActive) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
         border = BorderStroke(
             width = if (isActive) 1.5.dp else 1.dp,
             color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
@@ -319,9 +264,7 @@ private fun ProfileItemCard(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Row 1: Profile Name + Active Badge + Edit/Delete Buttons
@@ -330,7 +273,6 @@ private fun ProfileItemCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // Title and Active Badge
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
@@ -385,38 +327,27 @@ private fun ProfileItemCard(
                     }
                 }
 
-                // Edit & Delete Action Buttons
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(
+                    BallisticIconButton(
                         onClick = onEdit,
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = stringResource(R.string.edit_profile_title),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                    IconButton(
+                        icon = Icons.Default.Edit,
+                        contentDescription = stringResource(R.string.edit_profile_title),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    BallisticIconButton(
                         onClick = onDelete,
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = stringResource(R.string.delete_profile_title),
-                            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f),
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
+                        icon = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.delete_profile_title),
+                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f)
+                    )
                 }
             }
 
-            // Row 2: Badges (Profile & Firearm followed by single combined metric chip)
-            FlowRow(
+            // Row 2: Badges
+            Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 val gunTypePreset = GunTypePreset.entries.find { it.name == profile.gunTypeName }
                 val gunTypeName = gunTypePreset?.displayName ?: profile.gunTypeName

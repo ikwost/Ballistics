@@ -27,7 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.eli.testai.ui.target.components.AnalysisModeSegmentedRow
+import com.eli.testai.ui.target.components.BallisticAnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
 import com.eli.testai.ui.target.components.BallisticStatsCard
 import com.eli.testai.ui.target.components.ModeInstructionBanner
@@ -152,7 +152,7 @@ private fun TargetAnalysisSuccessContent(
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            AnalysisModeSegmentedRow(
+            BallisticAnalysisModeSegmentedRow(
                 currentMode = successState.mode,
                 onModeSelected = { newMode ->
                     val isCalibrated = successState.targetImageUri != null && successState.calibration.referenceP1 != null && successState.calibration.referenceP2 != null

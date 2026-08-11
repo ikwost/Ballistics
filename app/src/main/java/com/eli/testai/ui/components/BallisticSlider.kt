@@ -1,0 +1,122 @@
+package com.eli.testai.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.eli.testai.ui.theme.TestAiTheme
+
+/**
+ * Continuous range slider with live value callout badge and haptic feedback.
+ */
+@Composable
+fun BallisticSlider(
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    valueRange: ClosedFloatingPointRange<Float> = 0f..100f,
+    steps: Int = 0,
+    unit: String? = null,
+    valueFormatter: (Float) -> String = { "%.1f".format(it) }
+) {
+    val haptic = LocalHapticFeedback.current
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (label != null) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = valueFormatter(value),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )
+                if (!unit.isNullOrBlank()) {
+                    Text(
+                        text = " $unit",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        Slider(
+            value = value,
+            onValueChange = { newValue ->
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onValueChange(newValue)
+            },
+            valueRange = valueRange,
+            steps = steps,
+            colors = SliderDefaults.colors(
+                thumbColor = MaterialTheme.colorScheme.primary,
+                activeTrackColor = MaterialTheme.colorScheme.primary,
+                inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticSliderLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            BallisticSlider(
+                value = 300f,
+                onValueChange = {},
+                label = "Target Distance",
+                valueRange = 50f..1000f,
+                unit = "m"
+            )
+        }
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticSliderDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            BallisticSlider(
+                value = 300f,
+                onValueChange = {},
+                label = "Target Distance",
+                valueRange = 50f..1000f,
+                unit = "m"
+            )
+        }
+    }
+}

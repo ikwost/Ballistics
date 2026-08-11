@@ -1,0 +1,143 @@
+package com.eli.testai.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import com.eli.testai.ui.theme.TestAiTheme
+
+/**
+ * Universal tactical modal popup dialog wrapper.
+ */
+@Composable
+fun BallisticDialog(
+    onDismissRequest: () -> Unit,
+    title: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    message: String? = null,
+    confirmText: String = "OK",
+    onConfirm: () -> Unit,
+    dismissText: String? = null,
+    onDismiss: (() -> Unit)? = null,
+    content: (@Composable () -> Unit)? = null
+) {
+    Dialog(onDismissRequest = onDismissRequest) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+            modifier = modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp)
+            ) {
+                // Header Row
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (icon != null) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                    }
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                if (!message.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                if (content != null) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                    content()
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Action Buttons
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    if (dismissText != null && onDismiss != null) {
+                        BallisticButton(
+                            onClick = onDismiss,
+                            text = dismissText,
+                            variant = BallisticButtonVariant.OUTLINED
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
+                    BallisticButton(
+                        onClick = onConfirm,
+                        text = confirmText,
+                        variant = BallisticButtonVariant.PRIMARY
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticDialogLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticDialog(
+            onDismissRequest = {},
+            title = "Custom Value",
+            message = "Enter custom distance value in meters",
+            onConfirm = {},
+            dismissText = "Cancel"
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticDialogDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticDialog(
+            onDismissRequest = {},
+            title = "Custom Value",
+            message = "Enter custom distance value in meters",
+            onConfirm = {},
+            dismissText = "Cancel"
+        )
+    }
+}

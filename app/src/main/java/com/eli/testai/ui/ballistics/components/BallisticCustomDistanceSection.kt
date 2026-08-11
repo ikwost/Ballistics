@@ -3,17 +3,9 @@ package com.eli.testai.ui.ballistics.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,21 +14,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.eli.testai.R
 import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
-import com.eli.testai.ui.components.picker.MultiSelectBottomSheet
+import com.eli.testai.ui.components.BallisticButton
+import com.eli.testai.ui.components.BallisticButtonVariant
+import com.eli.testai.ui.components.picker.BallisticMultiSelectBottomSheet
+import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.ui.components.picker.ParameterExplanations
-import com.eli.testai.ui.components.picker.PickerBottomSheet
 import com.eli.testai.ui.target.components.CustomValueInputContent
 
 @Composable
-fun CustomDistanceSection(
+fun BallisticCustomDistanceSection(
     state: BallisticTableUiState.Success,
     onAction: (BallisticTableUiAction) -> Unit,
     modifier: Modifier = Modifier
@@ -54,49 +46,41 @@ fun CustomDistanceSection(
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // 1. Add Distance Button
-        Button(
+        BallisticButton(
             onClick = { showAddDistanceSheet = true },
-            modifier = Modifier
-                .weight(1f)
-                .height(48.dp),
-            shape = RoundedCornerShape(12.dp)
-        ) {
-            Icon(Icons.Default.Add, contentDescription = null)
-            Spacer(Modifier.width(4.dp))
-            Text(
-                text = stringResource(R.string.add_distance),
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+            text = stringResource(R.string.add_distance),
+            icon = Icons.Default.Add,
+            variant = BallisticButtonVariant.PRIMARY,
+            modifier = Modifier.weight(1f)
+        )
 
         // 2. Add Column Button
         Box(modifier = Modifier.weight(1f)) {
-            OutlinedButton(
+            BallisticButton(
                 onClick = { showAddColumnMenu = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Icon(Icons.Default.Add, contentDescription = null)
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = stringResource(R.string.btn_column),
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+                text = stringResource(R.string.btn_column),
+                icon = Icons.Default.Add,
+                variant = BallisticButtonVariant.OUTLINED,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             if (showAddColumnMenu) {
-                MultiSelectBottomSheet(
+                BallisticMultiSelectBottomSheet(
                     title = stringResource(R.string.add_remove_columns_title),
                     items = BallisticColumn.entries.filter { it.isRemovable },
                     selectedItems = state.selectedColumns,
                     itemLabel = { it.title },
-                    onItemToggled = { col -> onAction(BallisticTableUiAction.ToggleColumn(col)) },
+                    onConfirmSelection = { selectedSet ->
+                        // Toggle columns to match selectedSet
+                        val removable = BallisticColumn.entries.filter { it.isRemovable }
+                        removable.forEach { col ->
+                            val isCurrentlySelected = state.selectedColumns.contains(col)
+                            val isNewlySelected = selectedSet.contains(col)
+                            if (isCurrentlySelected != isNewlySelected) {
+                                onAction(BallisticTableUiAction.ToggleColumn(col))
+                            }
+                        }
+                    },
                     onDismiss = { showAddColumnMenu = false }
                 )
             }
@@ -110,10 +94,10 @@ fun CustomDistanceSection(
         val distanceSymbol = state.unitSystem.distanceUnitSymbol
         val customInputLabel = stringResource(R.string.distance_label_format, distanceSymbol)
 
-        PickerBottomSheet(
+        BallisticPickerBottomSheet(
             title = stringResource(R.string.add_distance),
             items = presetDistances,
-            selectedItem = presetDistances[3], // 100
+            selectedItem = presetDistances[3],
             itemLabel = { "${it.toInt()} $distanceSymbol" },
             onOptionSelected = { dist ->
                 onAction(BallisticTableUiAction.UpdateCustomDistanceInput(dist.toInt().toString()))

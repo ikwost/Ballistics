@@ -17,33 +17,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -66,15 +49,20 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.ui.components.picker.PickerBottomSheet
-import com.eli.testai.ui.favorites.components.AmmunitionBallisticsSection
-import com.eli.testai.ui.favorites.components.DistanceSection
-import com.eli.testai.ui.favorites.components.FirearmPlatformSection
-import com.eli.testai.ui.favorites.components.NotesSection
-import com.eli.testai.ui.favorites.components.OpticsMountingSection
-import com.eli.testai.ui.favorites.components.ProfilePhotoHeader
-import com.eli.testai.ui.favorites.components.SectionExplanationBottomSheet
-import com.eli.testai.ui.favorites.components.SectionParamInfoItem
+import com.eli.testai.ui.components.BallisticBottomSheet
+import com.eli.testai.ui.components.BallisticButton
+import com.eli.testai.ui.components.BallisticButtonVariant
+import com.eli.testai.ui.components.BallisticDialog
+import com.eli.testai.ui.components.BallisticTopAppBar
+import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
+import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
+import com.eli.testai.ui.favorites.components.BallisticDistanceSection
+import com.eli.testai.ui.favorites.components.BallisticFirearmPlatformSection
+import com.eli.testai.ui.favorites.components.BallisticNotesSection
+import com.eli.testai.ui.favorites.components.BallisticOpticsMountingSection
+import com.eli.testai.ui.favorites.components.BallisticProfilePhotoHeader
+import com.eli.testai.ui.favorites.components.BallisticSectionExplanationBottomSheet
+import com.eli.testai.ui.favorites.components.BallisticSectionParamInfoItem
 import com.eli.testai.ui.util.UiText
 import com.eli.testai.util.TargetImageFileHelper
 import kotlinx.coroutines.flow.collectLatest
@@ -106,7 +94,6 @@ fun AddProfileScreen(
         }
     }
 
-    // Intercept Back Press for Unsaved Changes
     BackHandler(enabled = uiState.isModified) {
         viewModel.setDiscardDialogVisible(true)
     }
@@ -180,33 +167,14 @@ fun AddProfileScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = if (uiState.isEditing) stringResource(R.string.edit_profile_title) else stringResource(R.string.add_profile_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(
-                        onClick = { safeNavigateBack() },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.cd_undo_back)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+            BallisticTopAppBar(
+                title = if (uiState.isEditing) stringResource(R.string.edit_profile_title) else stringResource(R.string.add_profile_title),
+                onBackClick = { safeNavigateBack() }
             )
         },
         bottomBar = {
             Surface(
-                color = MaterialTheme.colorScheme.surface,
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
                 tonalElevation = 6.dp,
                 shadowElevation = 8.dp,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
@@ -217,25 +185,14 @@ fun AddProfileScreen(
                         .navigationBarsPadding()
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 ) {
-                    Button(
+                    BallisticButton(
                         onClick = { viewModel.saveProfile() },
+                        text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
+                        icon = Icons.Default.Save,
                         enabled = uiState.isSaveEnabled,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Save,
-                            contentDescription = null
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
+                        variant = BallisticButtonVariant.PRIMARY,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         }
@@ -249,13 +206,13 @@ fun AddProfileScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            ProfilePhotoHeader(
+            BallisticProfilePhotoHeader(
                 selectedImageUri = uiState.selectedImageUri,
                 onRequestImagePicker = { viewModel.setImagePickerSheetVisible(true) },
                 onRemoveImage = { viewModel.onRemoveImage() }
             )
 
-            FirearmPlatformSection(
+            BallisticFirearmPlatformSection(
                 profileTitle = uiState.profileTitle,
                 onTitleChange = viewModel::onTitleChanged,
                 nameErrorMessage = nameErrorMessage,
@@ -266,7 +223,7 @@ fun AddProfileScreen(
                 onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY) }
             )
 
-            OpticsMountingSection(
+            BallisticOpticsMountingSection(
                 selectedCaliber = uiState.selectedCaliber,
                 onCaliberPickerClick = { viewModel.setCaliberPickerVisible(true) },
                 selectedTurret = uiState.selectedTurret,
@@ -276,7 +233,7 @@ fun AddProfileScreen(
                 onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING) }
             )
 
-            DistanceSection(
+            BallisticDistanceSection(
                 distanceValue = uiState.distanceValue,
                 onDistanceValueChange = viewModel::onDistanceChanged,
                 distanceErrorMessage = distanceErrorMessage,
@@ -287,7 +244,7 @@ fun AddProfileScreen(
                 onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.DISTANCE_RANGE) }
             )
 
-            AmmunitionBallisticsSection(
+            BallisticAmmunitionBallisticsSection(
                 selectedAmmoPreset = uiState.selectedAmmoPreset,
                 onAmmoPickerClick = { viewModel.setAmmoPickerVisible(true) },
                 bulletGrain = uiState.bulletGrain,
@@ -303,7 +260,7 @@ fun AddProfileScreen(
                 onInfoClick = { viewModel.showSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS) }
             )
 
-            NotesSection(
+            BallisticNotesSection(
                 notes = uiState.notes,
                 onNotesChange = viewModel::onNotesChanged,
                 notesErrorMessage = notesErrorMessage,
@@ -321,16 +278,16 @@ fun AddProfileScreen(
         val (titleStr, infoItems) = when (activeSectionInfo) {
             ProfileSectionInfo.PROFILE_IDENTITY -> {
                 stringResource(R.string.section_profile_identity) to listOf(
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.profile_name_label),
                         description = UiText.DynamicString("A unique name identifier for this firearm and ammunition setup in your saved favorites list.")
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.firearm_platform_label),
                         description = UiText.StringResource(R.string.exp_gun_type_what),
                         influence = UiText.StringResource(R.string.exp_gun_type_influence)
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.unit_system),
                         description = UiText.StringResource(R.string.exp_unit_sys_what),
                         influence = UiText.StringResource(R.string.exp_unit_sys_influence)
@@ -339,17 +296,17 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.OPTICS_MOUNTING -> {
                 stringResource(R.string.section_optics_mounting) to listOf(
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_caliber),
                         description = UiText.StringResource(R.string.exp_caliber_what),
                         influence = UiText.StringResource(R.string.exp_caliber_influence)
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_turret_clicks),
                         description = UiText.StringResource(R.string.exp_turret_what),
                         influence = UiText.StringResource(R.string.exp_turret_influence)
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.riser_mount_label),
                         description = UiText.StringResource(R.string.exp_riser_what),
                         influence = UiText.StringResource(R.string.exp_riser_influence)
@@ -358,12 +315,12 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.DISTANCE_RANGE -> {
                 stringResource(R.string.section_distance_settings) to listOf(
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_target_distance),
                         description = UiText.StringResource(R.string.exp_target_dist_what),
                         influence = UiText.StringResource(R.string.exp_target_dist_influence)
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.optic_zero_distance),
                         description = UiText.StringResource(R.string.exp_zero_dist_what),
                         influence = UiText.StringResource(R.string.exp_zero_dist_influence)
@@ -372,22 +329,22 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.AMMUNITION_BALLISTICS -> {
                 stringResource(R.string.section_ammunition_ballistics) to listOf(
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.quick_ammo_preset_label),
                         description = UiText.StringResource(R.string.exp_ammo_what),
                         influence = UiText.StringResource(R.string.exp_ammo_influence)
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_bullet_grain),
                         description = UiText.DynamicString("The total mass of the bullet projectile measured in grains (1 grain = 1/7000 lb)."),
                         influence = UiText.DynamicString("Determines recoil, projectile momentum, kinetic energy, and flight stability.")
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.ballistic_coefficient),
                         description = UiText.DynamicString("Aerodynamic efficiency rating (G1 drag model) of the projectile against atmospheric drag."),
                         influence = UiText.DynamicString("Higher BC projectiles maintain speed better and experience less trajectory drop and wind drift.")
                     ),
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.muzzle_velocity),
                         description = UiText.DynamicString("Initial velocity of the projectile upon exiting the gun barrel (FPS or m/s)."),
                         influence = UiText.DynamicString("Directly affects bullet flight time, drop trajectory curvature, and impact energy.")
@@ -396,7 +353,7 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.NOTES -> {
                 stringResource(R.string.section_notes) to listOf(
-                    SectionParamInfoItem(
+                    BallisticSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_notes),
                         description = UiText.DynamicString("Custom notes (up to 300 characters) for recording weather conditions, handload details, optic settings, or zero observations.")
                     )
@@ -404,7 +361,7 @@ fun AddProfileScreen(
             }
         }
 
-        SectionExplanationBottomSheet(
+        BallisticSectionExplanationBottomSheet(
             title = titleStr,
             items = infoItems,
             onDismiss = { viewModel.dismissSectionInfo() }
@@ -412,7 +369,7 @@ fun AddProfileScreen(
     }
 
     if (uiState.showGunTypePicker) {
-        PickerBottomSheet(
+        BallisticPickerBottomSheet(
             title = stringResource(R.string.firearm_platform_label),
             items = GunTypePreset.entries,
             selectedItem = uiState.selectedGunType,
@@ -423,7 +380,7 @@ fun AddProfileScreen(
     }
 
     if (uiState.showCaliberPicker) {
-        PickerBottomSheet(
+        BallisticPickerBottomSheet(
             title = stringResource(R.string.label_caliber),
             items = CaliberPreset.entries,
             selectedItem = uiState.selectedCaliber,
@@ -434,7 +391,7 @@ fun AddProfileScreen(
     }
 
     if (uiState.showTurretPicker) {
-        PickerBottomSheet(
+        BallisticPickerBottomSheet(
             title = stringResource(R.string.label_turret_clicks),
             items = TurretIncrement.entries,
             selectedItem = uiState.selectedTurret,
@@ -445,7 +402,7 @@ fun AddProfileScreen(
     }
 
     if (uiState.showRiserPicker) {
-        PickerBottomSheet(
+        BallisticPickerBottomSheet(
             title = stringResource(R.string.riser_mount_label),
             items = RiserPreset.PRESETS,
             selectedItem = uiState.selectedRiser,
@@ -456,7 +413,7 @@ fun AddProfileScreen(
     }
 
     if (uiState.showAmmoPicker) {
-        PickerBottomSheet(
+        BallisticPickerBottomSheet(
             title = stringResource(R.string.quick_ammo_preset_label),
             items = AmmoTrajectoryPreset.entries,
             selectedItem = uiState.selectedAmmoPreset ?: AmmoTrajectoryPreset.default(),
@@ -467,125 +424,73 @@ fun AddProfileScreen(
     }
 
     if (uiState.showImagePickerSheet) {
-        ModalBottomSheet(
+        BallisticBottomSheet(
             onDismissRequest = { viewModel.setImagePickerSheetVisible(false) },
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            contentColor = MaterialTheme.colorScheme.onSurface
+            title = stringResource(R.string.add_picture)
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Button(
+                    BallisticButton(
                         onClick = {
                             viewModel.setImagePickerSheetVisible(false)
                             onTakeCameraPhoto()
                         },
-                        shape = RoundedCornerShape(14.dp),
+                        text = stringResource(R.string.take_photo_camera),
+                        icon = Icons.Default.PhotoCamera,
+                        variant = BallisticButtonVariant.PRIMARY,
                         modifier = Modifier
                             .weight(1f)
                             .height(56.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PhotoCamera,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.take_photo_camera),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
+                    )
 
-                    FilledTonalButton(
+                    BallisticButton(
                         onClick = {
                             viewModel.setImagePickerSheetVisible(false)
                             onPickGalleryPhoto()
                         },
-                        shape = RoundedCornerShape(14.dp),
+                        text = stringResource(R.string.pick_photo_gallery),
+                        icon = Icons.Default.PhotoLibrary,
+                        variant = BallisticButtonVariant.SECONDARY,
                         modifier = Modifier
                             .weight(1f)
                             .height(56.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PhotoLibrary,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.pick_photo_gallery),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
+                    )
                 }
 
                 if (uiState.selectedImageUri != null) {
-                    OutlinedButton(
+                    BallisticButton(
                         onClick = {
                             viewModel.setImagePickerSheetVisible(false)
                             viewModel.onRemoveImage()
                         },
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.RemoveCircleOutline,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.remove_target_photo),
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
+                        text = stringResource(R.string.remove_target_photo),
+                        icon = Icons.Default.RemoveCircleOutline,
+                        variant = BallisticButtonVariant.OUTLINED,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
             }
         }
     }
 
     if (uiState.showDiscardDialog) {
-        AlertDialog(
+        BallisticDialog(
             onDismissRequest = { viewModel.setDiscardDialogVisible(false) },
-            title = { Text(stringResource(R.string.discard_changes_title)) },
-            text = { Text(stringResource(R.string.discard_changes_message)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.setDiscardDialogVisible(false)
-                        onNavigateBack()
-                    }
-                ) {
-                    Text(
-                        text = stringResource(R.string.delete),
-                        color = MaterialTheme.colorScheme.error,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+            title = stringResource(R.string.discard_changes_title),
+            message = stringResource(R.string.discard_changes_message),
+            confirmText = stringResource(R.string.delete),
+            onConfirm = {
+                viewModel.setDiscardDialogVisible(false)
+                onNavigateBack()
             },
-            dismissButton = {
-                TextButton(onClick = { viewModel.setDiscardDialogVisible(false) }) {
-                    Text(text = stringResource(R.string.cancel))
-                }
-            }
+            dismissText = stringResource(R.string.cancel),
+            onDismiss = { viewModel.setDiscardDialogVisible(false) }
         )
     }
 }

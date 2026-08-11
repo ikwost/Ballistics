@@ -1,0 +1,30 @@
+package com.eli.testai.ui.components.picker
+
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import com.eli.testai.ui.components.BallisticBottomSheet
+
+/**
+ * Modal explanation bottom sheet displaying parameter definitions, formula references, and unit guides.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun BallisticParameterExplanationBottomSheet(
+    explanation: ParameterExplanation,
+    onDismiss: () -> Unit,
+    activeSelectedItem: Any? = null
+) {
+    val context = LocalContext.current
+    val titleText = explanation.title.asString(context)
+
+    BallisticBottomSheet(
+        onDismissRequest = onDismiss,
+        title = titleText
+    ) {
+        ParameterExplanationContentView(
+            explanation = explanation,
+            activeSelectedItem = activeSelectedItem
+        )
+    }
+}

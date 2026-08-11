@@ -1,0 +1,135 @@
+package com.eli.testai.ui.components.picker
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.eli.testai.R
+import com.eli.testai.ui.components.BallisticBottomSheet
+import com.eli.testai.ui.components.BallisticButton
+import com.eli.testai.ui.components.BallisticButtonVariant
+import com.eli.testai.ui.theme.TestAiTheme
+
+/**
+ * Multi-selection bottom sheet using BallisticBottomSheet and checkboxes.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun <T> BallisticMultiSelectBottomSheet(
+    title: String,
+    items: List<T>,
+    selectedItems: Set<T>,
+    itemLabel: @Composable (T) -> String,
+    onConfirmSelection: (Set<T>) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val haptic = LocalHapticFeedback.current
+    val currentSelected = remember(selectedItems) {
+        mutableStateListOf<T>().apply { addAll(selectedItems) }
+    }
+
+    BallisticBottomSheet(
+        onDismissRequest = onDismiss,
+        title = title,
+        trailingAction = {
+            BallisticButton(
+                onClick = {
+                    onConfirmSelection(currentSelected.toSet())
+                    onDismiss()
+                },
+                text = stringResource(R.string.btn_select),
+                variant = BallisticButtonVariant.PRIMARY
+            )
+        }
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(280.dp)
+        ) {
+            items(items) { item ->
+                val isChecked = currentSelected.contains(item)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            if (isChecked) currentSelected.remove(item) else currentSelected.add(item)
+                        }
+                        .padding(vertical = 8.dp, horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = itemLabel(item),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (isChecked) FontWeight.Bold else FontWeight.Normal,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    Checkbox(
+                        checked = isChecked,
+                        onCheckedChange = { checked ->
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            if (checked) currentSelected.add(item) else currentSelected.remove(item)
+                        },
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = MaterialTheme.colorScheme.primary,
+                            uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticMultiSelectBottomSheetLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticMultiSelectBottomSheet(
+            title = "Select Columns",
+            items = listOf("Drop", "Windage", "Velocity", "Energy", "Time"),
+            selectedItems = setOf("Drop", "Velocity"),
+            itemLabel = { it },
+            onConfirmSelection = {},
+            onDismiss = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticMultiSelectBottomSheetDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticMultiSelectBottomSheet(
+            title = "Select Columns",
+            items = listOf("Drop", "Windage", "Velocity", "Energy", "Time"),
+            selectedItems = setOf("Drop", "Velocity"),
+            itemLabel = { it },
+            onConfirmSelection = {},
+            onDismiss = {}
+        )
+    }
+}
