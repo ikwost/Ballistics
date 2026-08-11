@@ -194,10 +194,15 @@ fun TargetCanvasOverlay(
 
             drawTouchPreviewIndicator(
                 activeTouchPos = activeTouchPos,
+                targetBitmap = targetBitmap,
                 isScannerMode = isScannerMode,
                 mode = mode,
-                bulletRadiusPixels = bulletRadiusPixels,
-                gridTertiaryColor = gridTertiaryColor
+                calibration = calibration,
+                groups = groups,
+                activeGroupIndex = activeGroupIndex,
+                calibrationAccentColor = calibrationAccentColor,
+                gridTertiaryColor = gridTertiaryColor,
+                textMeasurer = textMeasurer
             )
         }
 

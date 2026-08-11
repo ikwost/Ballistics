@@ -46,7 +46,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         )
 
         var currentPos = clampPos(down.position)
-        val handleRadius = 52f
+        val handleRadius = 64f
 
         var isPinching = false
         var isPanningImage = false
@@ -118,9 +118,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 dragImpactIndex != null ||
                 isDraggingAimPoint
 
-        if (isDraggingHandle) {
-            onActiveTouchPosChange(currentPos)
-        }
+        onActiveTouchPosChange(currentPos)
 
         var currentZoom = getZoomScale()
         var currentPan = getPanOffset()
