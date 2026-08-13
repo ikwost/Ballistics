@@ -47,11 +47,17 @@ fun BallisticTopAppBar(
                     icon = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Navigate back"
                 )
+            } else if (onOpenDrawer != null) {
+                BallisticIconButton(
+                    onClick = onOpenDrawer,
+                    icon = Icons.Default.Menu,
+                    contentDescription = "Open side menu"
+                )
             }
         },
         actions = {
             actions()
-            if (onOpenDrawer != null) {
+            if (onBackClick != null && onOpenDrawer != null) {
                 BallisticIconButton(
                     onClick = onOpenDrawer,
                     icon = Icons.Default.Menu,

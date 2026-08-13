@@ -58,6 +58,14 @@ fun TargetAnalysisTopBar(
                 fontWeight = FontWeight.Bold
             )
         },
+        navigationIcon = {
+            IconButton(onClick = onOpenDrawer) {
+                Icon(
+                    imageVector = Icons.Default.Menu,
+                    contentDescription = stringResource(R.string.more_options)
+                )
+            }
+        },
         actions = {
             Box {
                 IconButton(onClick = { showPhotoDropdown = true }) {
@@ -187,13 +195,6 @@ fun TargetAnalysisTopBar(
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
-            }
-
-            IconButton(onClick = onOpenDrawer) {
-                Icon(
-                    imageVector = Icons.Default.Menu,
-                    contentDescription = "Open side menu"
-                )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
