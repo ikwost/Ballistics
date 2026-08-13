@@ -86,8 +86,13 @@ fun DrawScope.drawPhysicalTargetGrid(
         val strokeW = if (isMajor) 1.8f else 1.0f
         val lineColor = if (isMajor) majorGridColor else minorGridColor
 
-        drawLine(color = shadowColor, start = Offset(x + 1f, 0f), end = Offset(x + 1f, canvasHeight), strokeWidth = strokeW)
-        drawLine(color = lineColor, start = Offset(x, 0f), end = Offset(x, canvasHeight), strokeWidth = strokeW)
+        val startShadow = Offset(x + 1f, 0f)
+        val endShadow = Offset(x + 1f, canvasHeight)
+        val startLine = Offset(x, 0f)
+        val endLine = Offset(x, canvasHeight)
+
+        drawLine(color = shadowColor, start = startShadow, end = endShadow, strokeWidth = strokeW)
+        drawLine(color = lineColor, start = startLine, end = endLine, strokeWidth = strokeW)
 
         x += gridSpacing
         stepX++
@@ -100,8 +105,13 @@ fun DrawScope.drawPhysicalTargetGrid(
         val strokeW = if (isMajor) 1.8f else 1.0f
         val lineColor = if (isMajor) majorGridColor else minorGridColor
 
-        drawLine(color = shadowColor, start = Offset(0f, y + 1f), end = Offset(canvasWidth, y + 1f), strokeWidth = strokeW)
-        drawLine(color = lineColor, start = Offset(0f, y), end = Offset(canvasWidth, y), strokeWidth = strokeW)
+        val startShadow = Offset(0f, y + 1f)
+        val endShadow = Offset(canvasWidth, y + 1f)
+        val startLine = Offset(0f, y)
+        val endLine = Offset(canvasWidth, y)
+
+        drawLine(color = shadowColor, start = startShadow, end = endShadow, strokeWidth = strokeW)
+        drawLine(color = lineColor, start = startLine, end = endLine, strokeWidth = strokeW)
 
         y += gridSpacing
         stepY++

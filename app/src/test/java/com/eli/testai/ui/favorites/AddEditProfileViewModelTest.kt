@@ -27,6 +27,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 private class FakeTargetRepository : TargetRepository {
     val items = mutableListOf<ShootingProfile>()
@@ -66,6 +69,8 @@ private class FakeTargetRepository : TargetRepository {
     }
 }
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 @OptIn(ExperimentalCoroutinesApi::class)
 class AddEditProfileViewModelTest {
 
@@ -79,7 +84,12 @@ class AddEditProfileViewModelTest {
         Dispatchers.setMain(testDispatcher)
         repository = FakeTargetRepository()
         saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
-        viewModel = AddEditProfileViewModel(saveFavoriteProfileUseCase)
+        val validateUseCase = com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase()
+        val imageFileHelper = com.eli.testai.util.TargetImageFileHelper(
+            androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+            testDispatcher
+        )
+        viewModel = AddEditProfileViewModel(saveFavoriteProfileUseCase, validateUseCase, imageFileHelper)
     }
 
     @After

@@ -60,7 +60,11 @@ class TargetScannerManager @Inject constructor(
                 3 -> currentQuad.copy(bottomLeft = offset)
                 else -> currentQuad
             }
-            current.copy(scannerQuad = newQuad)
+            if (PerspectiveWarpUtil.isConvexQuad(newQuad)) {
+                current.copy(scannerQuad = newQuad)
+            } else {
+                current
+            }
         }
     }
 

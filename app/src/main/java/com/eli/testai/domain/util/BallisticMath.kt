@@ -129,3 +129,15 @@ object BallisticMath {
         return (moa / validStep).roundToInt()
     }
 }
+
+// Unit Conversion & Precision Rounding Extension Functions
+fun Float.yardsToMeters(): Float = this * 0.9144f
+fun Float.metersToYards(): Float = this / 0.9144f
+fun Float.fpsToMps(): Float = this * 0.3048f
+fun Float.mpsToFps(): Float = this / 0.3048f
+
+fun Float.roundToDecimals(decimals: Int): String {
+    val pattern = "%.${decimals.coerceAtLeast(0)}f"
+    return String.format(java.util.Locale.US, pattern, this)
+}
+

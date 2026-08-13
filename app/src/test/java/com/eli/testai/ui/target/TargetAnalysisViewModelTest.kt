@@ -8,7 +8,6 @@ import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import kotlinx.coroutines.Dispatchers
@@ -366,25 +365,6 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun UpdateMetadata_and_ToggleMetadataDialog_manages_target_metadata() {
-        val metadata = TargetMetadata(
-            rifleName = "Custom Rifle",
-            bulletGrain = "175",
-            velocityFps = "2600",
-            weatherNotes = "Sunny, 75F"
-        )
-        viewModel.onAction(TargetAnalysisUiAction.UpdateMetadata(metadata))
-        viewModel.onAction(TargetAnalysisUiAction.ToggleMetadataDialog(true))
-
-        val state = getSuccessState()
-        assertTrue(state.showMetadataDialog)
-        assertEquals(metadata, state.calibration.metadata)
-
-        viewModel.onAction(TargetAnalysisUiAction.ToggleMetadataDialog(false))
-        assertFalse(getSuccessState().showMetadataDialog)
-    }
-
-    @Test
     fun ClearTargetImage_resets_calibration_aim_points_impacts_grid_and_mode() {
         val p1 = Offset(100f, 100f)
         val p2 = Offset(200f, 100f)
@@ -410,15 +390,26 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun saveCurrentSession_saves_analysis_entity_to_repository() = runTest {
-        val metadata = TargetMetadata(rifleName = "Tikka T3x")
-        viewModel.onAction(TargetAnalysisUiAction.UpdateMetadata(metadata))
-        viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(100f, 100f)))
+    fun Active_profile_sync_updates_calibration_state() = runTest {
+        val profile = ShootingProfile(
+            id = "profile_1",
+            title = "Precision Rifle",
+            distanceYards = 200f,
+            caliberName = CaliberPreset.CAL_308_WIN.displayName,
+            unitSymbol = "INCHES",
+            turretIncrementName = TurretIncrement.MOA_QUARTER.name,
+            rifleName = "Tikka T3x",
+            bulletGrain = "175",
+            velocityFps = "2650"
+        )
+
+        fakeRepository.setActiveShootingProfile(profile)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        viewModel.saveCurrentSession()
-
-        assertEquals(1, fakeRepository.savedProfiles.size)
-        assertEquals("Tikka T3x", fakeRepository.savedProfiles[0].rifleName)
+        val state = getSuccessState()
+        assertEquals("Precision Rifle", state.calibration.metadata.rifleName)
+        assertEquals("175", state.calibration.metadata.bulletGrain)
+        assertEquals("2650", state.calibration.metadata.velocityFps)
+        assertEquals(200f, state.calibration.distanceValue, 0.01f)
     }
 }

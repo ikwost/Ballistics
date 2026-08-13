@@ -3,7 +3,6 @@ package com.eli.testai.ui.favorites
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.R
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DistanceUnit
@@ -15,6 +14,8 @@ import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
+import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
+import com.eli.testai.util.TargetImageFileHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -33,7 +34,9 @@ import kotlin.math.roundToInt
 
 @HiltViewModel
 class AddEditProfileViewModel @Inject constructor(
-    private val saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase
+    private val saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase,
+    private val validateProfileInputUseCase: ValidateProfileInputUseCase,
+    private val imageFileHelper: TargetImageFileHelper
 ) : ViewModel() {
 
     private data class FormSnapshot(
@@ -640,49 +643,32 @@ class AddEditProfileViewModel @Inject constructor(
     }
 
     private fun validateTitle(title: String): Int? {
-        return if (title.isBlank()) R.string.err_profile_name_empty else null
+        return validateProfileInputUseCase.validateTitle(title)
     }
 
     private fun validateGrain(grain: String): Int? {
         if (grain.isBlank()) return null
-        val g = grain.toFloatOrNull()
-        return if (g == null || g < 1f || g > 1000f) R.string.err_invalid_grain else null
+        return validateProfileInputUseCase.validateGrain(grain)
     }
 
     private fun validateBc(bc: String): Int? {
-        val b = bc.toFloatOrNull()
-        return if (b == null || b < 0.001f || b > 1.500f) R.string.err_invalid_bc else null
+        return validateProfileInputUseCase.validateBc(bc)
     }
 
     private fun validateVelocity(velocity: String, isMps: Boolean): Int? {
-        val v = velocity.toFloatOrNull()
-        return if (isMps) {
-            if (v == null || v < 30f || v > 1524f) R.string.err_invalid_velocity_mps else null
-        } else {
-            if (v == null || v < 100f || v > 5000f) R.string.err_invalid_velocity else null
-        }
+        return validateProfileInputUseCase.validateVelocity(velocity, isMps)
     }
 
     private fun validateDistance(distance: String, unit: DistanceUnit): Int? {
-        val d = distance.toFloatOrNull()
-        return if (unit == DistanceUnit.METERS) {
-            if (d == null || d < 1f || d > 2743f) R.string.err_invalid_distance_meters else null
-        } else {
-            if (d == null || d < 1f || d > 3000f) R.string.err_invalid_distance else null
-        }
+        return validateProfileInputUseCase.validateDistance(distance, unit)
     }
 
     private fun validateZeroDistance(zeroDistance: String, unit: DistanceUnit): Int? {
-        val zd = zeroDistance.toFloatOrNull()
-        return if (unit == DistanceUnit.METERS) {
-            if (zd == null || zd < 1f || zd > 2743f) R.string.err_invalid_zero_distance_meters else null
-        } else {
-            if (zd == null || zd < 1f || zd > 3000f) R.string.err_invalid_zero_distance_yards else null
-        }
+        return validateProfileInputUseCase.validateZeroDistance(zeroDistance, unit)
     }
 
     private fun validateNotes(notes: String): Int? {
-        return if (notes.length > 300) R.string.err_notes_too_long else null
+        return validateProfileInputUseCase.validateNotes(notes)
     }
 
     private fun filterDecimal(input: String, maxDecimals: Int): String {

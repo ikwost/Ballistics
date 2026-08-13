@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -92,9 +93,11 @@ class TargetAnalysisViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            repository.getShootingProfiles().collect { profiles ->
-                if (repository.activeProfile.value == null && profiles.isNotEmpty()) {
-                    repository.setActiveShootingProfile(profiles.first())
+            if (repository.activeProfile.value == null) {
+                val profiles = repository.getShootingProfiles().firstOrNull()
+                val firstProfile = profiles?.firstOrNull()
+                if (firstProfile != null && repository.activeProfile.value == null) {
+                    repository.setActiveShootingProfile(firstProfile)
                 }
             }
         }
