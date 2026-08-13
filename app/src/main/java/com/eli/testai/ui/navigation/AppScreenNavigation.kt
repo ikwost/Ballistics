@@ -75,6 +75,7 @@ fun AppScreenNavigation(
 
     val targetUiState by targetViewModel.uiState.collectAsStateWithLifecycle()
     val tableUiState by tableViewModel.uiState.collectAsStateWithLifecycle()
+    val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()
 
     val successTargetState = targetUiState as? TargetAnalysisUiState.Success
     val targetImageUri = successTargetState?.targetImageUri
@@ -89,6 +90,7 @@ fun AppScreenNavigation(
     AppNavigationDrawer(
         drawerState = drawerState,
         currentRoute = currentRoute,
+        activeProfile = activeProfile,
         targetImageUri = targetImageUri,
         showGroupRow = showGroupRow,
         showTargetGrid = showTargetGrid,

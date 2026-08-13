@@ -82,6 +82,8 @@ class TargetAnalysisViewModel @Inject constructor(
             initialValue = false
         )
 
+    val activeProfile: StateFlow<ShootingProfile?> = repository.activeProfile
+
     private val _dataState = MutableStateFlow(TargetAnalysisDataState())
 
     init {

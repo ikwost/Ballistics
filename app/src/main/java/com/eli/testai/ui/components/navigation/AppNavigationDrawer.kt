@@ -65,6 +65,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.eli.testai.R
+import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.ui.navigation.AppDestinations
 import kotlinx.coroutines.launch
@@ -170,7 +171,7 @@ fun AppNavigationDrawer(
                             modifier = Modifier.padding(12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (activeProfile?.imageUri != null) {
+                            if (!activeProfile?.imageUri.isNullOrBlank()) {
                                 AsyncImage(
                                     model = activeProfile.imageUri,
                                     contentDescription = null,
@@ -208,7 +209,10 @@ fun AppNavigationDrawer(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 val subText = if (activeProfile != null) {
-                                    "${activeProfile.gunTypeName.substringBefore("/")} · ${activeProfile.caliberName.substringBefore("/")}"
+                                    val gunTypePreset = GunTypePreset.entries.find { it.name == activeProfile.gunTypeName }
+                                    val gunTypeName = (gunTypePreset?.displayName ?: activeProfile.gunTypeName).substringBefore(" / ")
+                                    val caliberLabel = activeProfile.caliberName.substringBefore(" / ").substringBefore(" (")
+                                    "$gunTypeName · $caliberLabel"
                                 } else {
                                     "Tap to select profile"
                                 }
