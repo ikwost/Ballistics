@@ -288,7 +288,7 @@
     <string name="cd_approve_scan">Approve Scan &amp; Crop</string>
     <string name="cd_dot_1">Dot 1</string>
     <string name="cd_dot_2">Dot 2</string>
-    <string name="scale_canvas_format">Scale: %1$.2f %2$s</string>
+    <string name="scale_canvas_format">%1$s %2$s</string>
     <string name="poa_group_format">POA %1$s</string>
     <string name="es_group_format">[%1$s] ES: %2$.2f MOA</string>
 

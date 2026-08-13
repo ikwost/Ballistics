@@ -125,6 +125,23 @@ fun DrawScope.drawCalibrationOverlay(
     val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1, bitmapW, bitmapH, canvasWidth, canvasHeight)
     val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2, bitmapW, bitmapH, canvasWidth, canvasHeight)
 
+    val (lineNormal, lineTangent) = if (p1 != null && p2 != null) {
+        val dx = p2.x - p1.x
+        val dy = p2.y - p1.y
+        val len = hypot(dx.toDouble(), dy.toDouble()).toFloat().coerceAtLeast(1f)
+        val tx = dx / len
+        val ty = dy / len
+        var nx = -ty
+        var ny = tx
+        if (ny > 0f) {
+            nx = -nx
+            ny = -ny
+        }
+        Pair(Offset(nx, ny), Offset(tx, ty))
+    } else {
+        Pair(Offset(0f, -1f), Offset(1f, 0f))
+    }
+
     val shadowColor = Color(0xBB000000)
 
     p1?.let { pos ->
@@ -152,8 +169,12 @@ fun DrawScope.drawCalibrationOverlay(
         )
         val pillW = textLayout.size.width + 16f
         val pillH = textLayout.size.height + 6f
-        val pillTopLeft = Offset(pos.x + 44f, pos.y - 44f)
-        val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+        val pillCenter = if (p2 != null) {
+            pos - lineTangent * 56f + lineNormal * 76f
+        } else {
+            Offset(pos.x + 64f, pos.y - 68f)
+        }
+        val pillRect = Rect(pillCenter.x - pillW / 2f, pillCenter.y - pillH / 2f, pillCenter.x + pillW / 2f, pillCenter.y + pillH / 2f)
         drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
         drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
         drawText(textLayoutResult = textLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
@@ -184,8 +205,12 @@ fun DrawScope.drawCalibrationOverlay(
         )
         val pillW = textLayout.size.width + 16f
         val pillH = textLayout.size.height + 6f
-        val pillTopLeft = Offset(pos.x + 44f, pos.y - 44f)
-        val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+        val pillCenter = if (p1 != null) {
+            pos + lineTangent * 56f + lineNormal * 76f
+        } else {
+            Offset(pos.x + 64f, pos.y - 68f)
+        }
+        val pillRect = Rect(pillCenter.x - pillW / 2f, pillCenter.y - pillH / 2f, pillCenter.x + pillW / 2f, pillCenter.y + pillH / 2f)
         drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
         drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
         drawText(textLayoutResult = textLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
@@ -196,9 +221,18 @@ fun DrawScope.drawCalibrationOverlay(
         drawLine(color = calibrationAccentColor, start = p1, end = p2, strokeWidth = 3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 12f), 0f))
 
         val unitStr = if (calibration.unit == MeasurementUnit.CENTIMETERS) "cm" else "in"
-        val scaleText = String.format(Locale.US, "Scale: %.2f %s", calibration.referenceLength, unitStr)
+        val lengthStr = if (calibration.referenceLength % 1f == 0f) {
+            calibration.referenceLength.toInt().toString()
+        } else {
+            String.format(Locale.US, "%.2f", calibration.referenceLength).trimEnd('0').trimEnd('.')
+        }
+        val scaleText = "$lengthStr $unitStr"
 
-        val scaleMid = Offset((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f)
+        val offsetDist = 56f
+        val scaleMid = Offset(
+            (p1.x + p2.x) / 2f + lineNormal.x * offsetDist,
+            (p1.y + p2.y) / 2f + lineNormal.y * offsetDist
+        )
         val textLayout = textMeasurer.measure(
             text = scaleText,
             style = TextStyle(color = calibrationAccentColor, fontSize = 13.sp, fontWeight = FontWeight.Bold)
@@ -283,7 +317,7 @@ fun DrawScope.drawShotGroupsOverlay(
             )
             val pillW = poaTextLayout.size.width + 16f
             val pillH = poaTextLayout.size.height + 6f
-            val pillTopLeft = Offset(poa.x + 52f, poa.y - 20f)
+            val pillTopLeft = Offset(poa.x + 56f, poa.y - 24f)
             val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
             drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
             drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
@@ -308,14 +342,28 @@ fun DrawScope.drawShotGroupsOverlay(
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f), 0f)
                     )
 
-                    val midX = (shotA.x + shotB.x) / 2f
-                    val midY = (shotA.y + shotB.y) / 2f - 20f
+                    val dx = shotB.x - shotA.x
+                    val dy = shotB.y - shotA.y
+                    val len = hypot(dx.toDouble(), dy.toDouble()).toFloat().coerceAtLeast(1f)
+                    var nx = -dy / len
+                    var ny = dx / len
+                    if (ny > 0f) { nx = -nx; ny = -ny }
+                    val offsetDist = 28f
+                    val esMid = Offset((shotA.x + shotB.x) / 2f + nx * offsetDist, (shotA.y + shotB.y) / 2f + ny * offsetDist)
+
                     val spreadText = String.format(Locale.US, "[%s] ES: %.2f MOA", group.name, groupRes.extremeSpreadMOA)
                     val spreadLayout = textMeasurer.measure(
                         text = spreadText,
-                        style = TextStyle(color = groupColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     )
-                    drawText(textLayoutResult = spreadLayout, topLeft = Offset(midX - spreadLayout.size.width / 2f, midY))
+
+                    val pillW = spreadLayout.size.width + 16f
+                    val pillH = spreadLayout.size.height + 6f
+                    val pillRect = Rect(esMid.x - pillW / 2f, esMid.y - pillH / 2f, esMid.x + pillW / 2f, esMid.y + pillH / 2f)
+
+                    drawRoundRect(color = Color(0xEE12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
+                    drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
+                    drawText(textLayoutResult = spreadLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
                 }
             }
         }
@@ -438,7 +486,9 @@ fun DrawScope.drawTouchPreviewIndicator(
     activeGroupIndex: Int,
     calibrationAccentColor: Color,
     gridTertiaryColor: Color,
-    textMeasurer: TextMeasurer
+    textMeasurer: TextMeasurer,
+    loupeCenterXOverride: Float? = null,
+    zoomScale: Float = 1.0f
 ) {
     val touchPos = activeTouchPos ?: return
     val bitmap = targetBitmap ?: return
@@ -462,7 +512,7 @@ fun DrawScope.drawTouchPreviewIndicator(
     // Loupe Lens dimensions & dynamic top corner position
     val loupeRadius = 130f
     val loupeMargin = 24f
-    val loupeCenterX = if (touchPos.x > canvasWidth / 2f) {
+    val loupeCenterX = loupeCenterXOverride ?: if (touchPos.x > canvasWidth / 2f) {
         loupeRadius + loupeMargin
     } else {
         canvasWidth - loupeRadius - loupeMargin
@@ -470,9 +520,10 @@ fun DrawScope.drawTouchPreviewIndicator(
     val loupeCenterY = loupeRadius + loupeMargin
     val loupeCenter = Offset(loupeCenterX, loupeCenterY)
 
-    // 3.0x Optical zoom crop size from raw bitmap
-    val cropW = ((loupeRadius * 2f) / displayScale) / 3.0f
-    val cropH = ((loupeRadius * 2f) / displayScale) / 3.0f
+    // Relative 3.0x Optical zoom crop size from raw bitmap
+    val effectiveZoom = 3.0f * zoomScale.coerceAtLeast(1.0f)
+    val cropW = ((loupeRadius * 2f) / displayScale) / effectiveZoom
+    val cropH = ((loupeRadius * 2f) / displayScale) / effectiveZoom
     val srcX = (bmX - cropW / 2f).coerceIn(0f, (imgW - cropW).coerceAtLeast(0f)).toInt()
     val srcY = (bmY - cropH / 2f).coerceIn(0f, (imgH - cropH).coerceAtLeast(0f)).toInt()
     val srcWidth = cropW.toInt().coerceAtLeast(1)

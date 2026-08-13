@@ -270,7 +270,7 @@
     <string name="cd_approve_scan">Aprobar escaneo y recorte</string>
     <string name="cd_dot_1">Punto 1</string>
     <string name="cd_dot_2">Punto 2</string>
-    <string name="scale_canvas_format">Escala: %1$.2f %2$s</string>
+    <string name="scale_canvas_format">%1$s %2$s</string>
     <string name="poa_group_format">Punto de mira %1$s</string>
     <string name="es_group_format">[%1$s] Dispersión: %2$.2f MOA</string>
 

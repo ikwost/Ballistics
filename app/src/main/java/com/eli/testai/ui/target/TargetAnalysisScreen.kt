@@ -39,6 +39,7 @@ import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
 import com.eli.testai.ui.target.dialogs.MetadataEditDialog
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
+import kotlin.math.hypot
 
 @Composable
 fun TargetAnalysisRoute(
@@ -273,17 +274,29 @@ private fun TargetAnalysisSuccessContent(
                             } else {
                                 when (successState.mode) {
                                     AnalysisMode.CALIBRATE_SCALE -> {
-                                        if (successState.calibration.referenceP1 == null || successState.calibration.referenceP2 != null) {
+                                        val p1 = successState.calibration.referenceP1
+                                        val p2 = successState.calibration.referenceP2
+                                        if (p1 == null) {
                                             onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
-                                        } else {
+                                        } else if (p2 == null) {
                                             onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                                        } else if (successState.zoomScale <= 1.05f) {
+                                            val distP1 = hypot((offset.x - p1.x).toDouble(), (offset.y - p1.y).toDouble())
+                                            val distP2 = hypot((offset.x - p2.x).toDouble(), (offset.y - p2.y).toDouble())
+                                            if (distP1 <= distP2) {
+                                                onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
+                                            } else {
+                                                onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                                            }
                                         }
                                     }
                                     AnalysisMode.MARK_IMPACTS -> {
                                         onAction(TargetAnalysisUiAction.AddImpact(offset))
                                     }
                                     AnalysisMode.SET_AIM_POINT -> {
-                                        onAction(TargetAnalysisUiAction.SetAimPoint(offset))
+                                        if (successState.activeGroup?.aimPoint == null || successState.zoomScale <= 1.05f) {
+                                            onAction(TargetAnalysisUiAction.SetAimPoint(offset))
+                                        }
                                     }
                                 }
                             }

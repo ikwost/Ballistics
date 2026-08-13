@@ -165,6 +165,43 @@ fun TargetCanvasOverlay(
         }
     }
 
+    var isLoupeOnLeft by remember { mutableStateOf(false) }
+
+    val loupeRadius = 130f
+    val loupeMargin = 24f
+    val proximityThreshold = loupeRadius * 2.5f
+
+    activeTouchPos?.let { pos ->
+        if (canvasSize.width > 0f) {
+            val topRightCenter = Offset(canvasSize.width - loupeRadius - loupeMargin, loupeRadius + loupeMargin)
+            val topLeftCenter = Offset(loupeRadius + loupeMargin, loupeRadius + loupeMargin)
+
+            if (!isLoupeOnLeft) {
+                val distToRight = hypot((pos.x - topRightCenter.x).toDouble(), (pos.y - topRightCenter.y).toDouble()).toFloat()
+                if (distToRight < proximityThreshold || (pos.x > canvasSize.width - proximityThreshold && pos.y < proximityThreshold)) {
+                    isLoupeOnLeft = true
+                }
+            } else {
+                val distToLeft = hypot((pos.x - topLeftCenter.x).toDouble(), (pos.y - topLeftCenter.y).toDouble()).toFloat()
+                if (distToLeft < proximityThreshold || (pos.x < proximityThreshold && pos.y < proximityThreshold)) {
+                    isLoupeOnLeft = false
+                }
+            }
+        }
+    }
+
+    val targetLoupeX = if (isLoupeOnLeft) {
+        loupeRadius + loupeMargin
+    } else {
+        (canvasSize.width - loupeRadius - loupeMargin).coerceAtLeast(loupeRadius + loupeMargin)
+    }
+
+    val animatedLoupeX by animateFloatAsState(
+        targetValue = if (canvasSize.width > 0f) targetLoupeX else (loupeRadius + loupeMargin),
+        animationSpec = androidx.compose.animation.core.spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow),
+        label = "animatedLoupeX"
+    )
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -246,19 +283,27 @@ fun TargetCanvasOverlay(
                 gridTertiaryColor = gridTertiaryColor,
                 errorColor = errorColor
             )
+        }
 
-            drawTouchPreviewIndicator(
-                activeTouchPos = activeTouchPos,
-                targetBitmap = targetBitmap,
-                isScannerMode = isScannerMode,
-                mode = mode,
-                calibration = calibration,
-                groups = groups,
-                activeGroupIndex = activeGroupIndex,
-                calibrationAccentColor = calibrationAccentColor,
-                gridTertiaryColor = gridTertiaryColor,
-                textMeasurer = textMeasurer
-            )
+        if (activeTouchPos != null && targetBitmap != null) {
+            Canvas(
+                modifier = Modifier.fillMaxSize()
+            ) {
+                drawTouchPreviewIndicator(
+                    activeTouchPos = activeTouchPos,
+                    targetBitmap = targetBitmap,
+                    isScannerMode = isScannerMode,
+                    mode = mode,
+                    calibration = calibration,
+                    groups = groups,
+                    activeGroupIndex = activeGroupIndex,
+                    calibrationAccentColor = calibrationAccentColor,
+                    gridTertiaryColor = gridTertiaryColor,
+                    textMeasurer = textMeasurer,
+                    loupeCenterXOverride = animatedLoupeX,
+                    zoomScale = zoomScale
+                )
+            }
         }
 
         if (targetBitmap != null && isScannerMode && bottomOverlayAlpha > 0.01f) {

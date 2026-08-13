@@ -34,7 +34,6 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
     onDragImpact: ((index: Int, offset: Offset) -> Unit)?,
     onUpdateScannerCorner: (cornerIndex: Int, offset: Offset) -> Unit
 ) {
-    val touchSlop = viewConfiguration.touchSlop
     val panSpeedMultiplier = 2.0f
 
     awaitEachGesture {
@@ -65,8 +64,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         val handleRadius = 96f
 
         var isPinching = false
-        var isPanningImage = false
-        var totalPanDelta = Offset.Zero
+        var totalDragDistance = 0f
 
         var dragCalibrationHandle: Int? = null
         var dragImpactIndex: Int? = null
@@ -91,15 +89,10 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 val hitIdx = corners.indexOfFirst { corner ->
                     hypot((currentPos.x - corner.x).toDouble(), (currentPos.y - corner.y).toDouble()) <= handleRadius
                 }
-                val cornerIdx = if (hitIdx != -1) {
-                    hitIdx
-                } else {
-                    corners.indices.minByOrNull { idx ->
-                        hypot((currentPos.x - corners[idx].x).toDouble(), (currentPos.y - corners[idx].y).toDouble())
-                    } ?: 0
+                if (hitIdx != -1) {
+                    dragScannerCornerIndex = hitIdx
+                    onUpdateScannerCorner(hitIdx, currentPos)
                 }
-                dragScannerCornerIndex = cornerIdx
-                onUpdateScannerCorner(cornerIdx, currentPos)
             }
         } else {
             when (mode) {
@@ -135,7 +128,11 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 dragImpactIndex != null ||
                 isDraggingAimPoint
 
-        onActiveTouchPosChange(currentPos)
+        if (isDraggingHandle) {
+            onActiveTouchPosChange(currentPos)
+        } else {
+            onActiveTouchPosChange(null)
+        }
 
         var currentZoom = getZoomScale()
         var currentPan = getPanOffset()
@@ -170,9 +167,9 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 event.changes.forEach { it.consume() }
             } else if (pointerCount == 1 && !isPinching) {
                 val change = event.changes.first()
-                val panChange = (change.position - change.previousPosition) * panSpeedMultiplier
+                val dragDelta = change.position - change.previousPosition
+                totalDragDistance += hypot(dragDelta.x.toDouble(), dragDelta.y.toDouble()).toFloat()
                 currentPos = clampPos(change.position)
-                totalPanDelta += panChange
                 change.consume()
 
                 if (isDraggingHandle) {
@@ -192,27 +189,20 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                         onTap(toNorm(currentPos))
                     }
                 } else {
-                    if (totalPanDelta.getDistance() > touchSlop && currentZoom > 1.0f) {
-                        isPanningImage = true
-                        onActiveTouchPosChange(null)
-                    }
-
-                    if (isPanningImage && currentZoom > 1.0f) {
-                        val maxPanX = (canvasWidth * (currentZoom - 1f)) / 2f
-                        val maxPanY = (canvasHeight * (currentZoom - 1f)) / 2f
-                        val newPan = currentPan + panChange
-                        val clampedPan = Offset(
-                            newPan.x.coerceIn(-maxPanX, maxPanX),
-                            newPan.y.coerceIn(-maxPanY, maxPanY)
-                        )
-                        currentPan = clampedPan
-                        onPanChange(clampedPan)
-                    } else {
-                        if (currentZoom == 1.0f) {
-                            currentPan = Offset.Zero
-                            onPanChange(Offset.Zero)
+                    onActiveTouchPosChange(null)
+                    if (currentZoom > 1.0f || totalDragDistance > 8f) {
+                        val panChange = dragDelta * panSpeedMultiplier
+                        if (currentZoom > 1.0f) {
+                            val maxPanX = (canvasWidth * (currentZoom - 1f)) / 2f
+                            val maxPanY = (canvasHeight * (currentZoom - 1f)) / 2f
+                            val newPan = currentPan + panChange
+                            val clampedPan = Offset(
+                                newPan.x.coerceIn(-maxPanX, maxPanX),
+                                newPan.y.coerceIn(-maxPanY, maxPanY)
+                            )
+                            currentPan = clampedPan
+                            onPanChange(clampedPan)
                         }
-                        onActiveTouchPosChange(currentPos)
                     }
                 }
             }
@@ -221,7 +211,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         val finalPos = currentPos
         onActiveTouchPosChange(null)
 
-        if (!isPinching && !isPanningImage) {
+        if (!isPinching) {
             if (isScannerMode) {
                 dragScannerCornerIndex?.let { cornerIdx ->
                     onUpdateScannerCorner(cornerIdx, finalPos)
@@ -233,7 +223,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 }
             } else if (dragImpactIndex != null) {
                 onDragImpact?.invoke(dragImpactIndex, toNorm(finalPos))
-            } else if (!isDraggingAimPoint && !isScannerMode) {
+            } else if (!isDraggingAimPoint && !isScannerMode && totalDragDistance <= 8f) {
                 onTap(toNorm(finalPos))
             }
         }
