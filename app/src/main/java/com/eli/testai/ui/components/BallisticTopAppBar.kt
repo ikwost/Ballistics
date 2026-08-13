@@ -3,6 +3,7 @@ package com.eli.testai.ui.components
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBar
@@ -16,7 +17,7 @@ import com.eli.testai.ui.components.picker.BallisticAutoResizeText
 import com.eli.testai.ui.theme.TestAiTheme
 
 /**
- * Standardized top app bar for screens with back navigation and action items.
+ * Standardized top app bar for screens with back navigation or right-placed side menu drawer button.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,6 +25,7 @@ fun BallisticTopAppBar(
     title: String,
     modifier: Modifier = Modifier,
     onBackClick: (() -> Unit)? = null,
+    onOpenDrawer: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     TopAppBar(
@@ -47,7 +49,16 @@ fun BallisticTopAppBar(
                 )
             }
         },
-        actions = actions,
+        actions = {
+            actions()
+            if (onOpenDrawer != null) {
+                BallisticIconButton(
+                    onClick = onOpenDrawer,
+                    icon = Icons.Default.Menu,
+                    contentDescription = "Open side menu"
+                )
+            }
+        },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,

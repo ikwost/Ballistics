@@ -36,13 +36,13 @@ import com.eli.testai.ui.target.components.ModeInstructionBanner
 import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
-import com.eli.testai.ui.target.dialogs.MetadataEditDialog
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
 import kotlin.math.hypot
 
 @Composable
 fun TargetAnalysisRoute(
+    onOpenDrawer: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToAddProfile: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
@@ -54,6 +54,7 @@ fun TargetAnalysisRoute(
     TargetAnalysisScreen(
         uiState = uiState,
         onAction = viewModel::onAction,
+        onOpenDrawer = onOpenDrawer,
         onNavigateToFavorites = {
             if (hasSavedProfiles) {
                 onNavigateToFavorites?.invoke()
@@ -72,6 +73,7 @@ fun TargetAnalysisRoute(
 fun TargetAnalysisScreen(
     uiState: TargetAnalysisUiState,
     onAction: (TargetAnalysisUiAction) -> Unit,
+    onOpenDrawer: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
@@ -105,6 +107,7 @@ fun TargetAnalysisScreen(
             TargetAnalysisSuccessContent(
                 successState = uiState,
                 onAction = onAction,
+                onOpenDrawer = onOpenDrawer,
                 onNavigateToFavorites = onNavigateToFavorites,
                 onNavigateToBallisticTable = onNavigateToBallisticTable
             )
@@ -116,6 +119,7 @@ fun TargetAnalysisScreen(
 private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
     onAction: (TargetAnalysisUiAction) -> Unit,
+    onOpenDrawer: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
@@ -139,11 +143,11 @@ private fun TargetAnalysisSuccessContent(
                 targetImageUri = successState.targetImageUri,
                 showTargetGrid = successState.showTargetGrid,
                 showGroupRow = successState.showGroupRow,
+                onOpenDrawer = onOpenDrawer,
                 onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
                 onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
                 onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
                 onAction = onAction,
-                onNavigateToFavorites = onNavigateToFavorites,
                 onNavigateToBallisticTable = onNavigateToBallisticTable
             )
         },
@@ -317,14 +321,6 @@ private fun TargetAnalysisSuccessContent(
                         result = successState.result
                     )
                 }
-            }
-
-            if (successState.showMetadataDialog) {
-                MetadataEditDialog(
-                    initialMetadata = successState.calibration.metadata,
-                    onSave = { onAction(TargetAnalysisUiAction.UpdateMetadata(it)) },
-                    onDismiss = { onAction(TargetAnalysisUiAction.ToggleMetadataDialog(false)) }
-                )
             }
         }
     }

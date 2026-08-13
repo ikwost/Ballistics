@@ -63,7 +63,6 @@ sealed interface TargetAnalysisUiState {
         val activeGroupIndex: Int = 0,
         val showStatsCard: Boolean = true,
         val showTargetGrid: Boolean = false,
-        val showMetadataDialog: Boolean = false,
         val zoomScale: Float = 1.0f,
         val showGroupRow: Boolean = false,
         val isScannerMode: Boolean = false,
@@ -122,8 +121,6 @@ sealed interface TargetAnalysisUiAction {
     data object ToggleGroupRow : TargetAnalysisUiAction
     data object AddGroup : TargetAnalysisUiAction
     data class SelectGroup(val index: Int) : TargetAnalysisUiAction
-    data class UpdateMetadata(val metadata: TargetMetadata) : TargetAnalysisUiAction
-    data class ToggleMetadataDialog(val show: Boolean) : TargetAnalysisUiAction
     data class SetZoomScale(val scale: Float) : TargetAnalysisUiAction
     data class StartScannerEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
     data class UpdateScannerCorner(val cornerIndex: Int, val offset: Offset) : TargetAnalysisUiAction

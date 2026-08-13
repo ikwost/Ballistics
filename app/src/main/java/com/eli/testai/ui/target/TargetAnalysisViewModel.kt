@@ -42,7 +42,6 @@ internal data class TargetAnalysisDataState(
     val activeGroupIndex: Int = 0,
     val showStatsCard: Boolean = true,
     val showTargetGrid: Boolean = false,
-    val showMetadataDialog: Boolean = false,
     val zoomScale: Float = 1.0f,
     val showGroupRow: Boolean = false,
     val calibration: TargetCalibration = TargetCalibration(
@@ -159,7 +158,6 @@ class TargetAnalysisViewModel @Inject constructor(
             activeGroupIndex = validGroupIndex,
             showStatsCard = state.showStatsCard,
             showTargetGrid = state.showTargetGrid,
-            showMetadataDialog = state.showMetadataDialog,
             zoomScale = state.zoomScale,
             showGroupRow = state.showGroupRow,
             isScannerMode = scannerState.isScannerMode,
@@ -436,15 +434,6 @@ class TargetAnalysisViewModel @Inject constructor(
                         current.copy(activeGroupIndex = action.index)
                     } else current
                 }
-            }
-            is TargetAnalysisUiAction.UpdateMetadata -> {
-                _dataState.update { current ->
-                    val newCal = current.calibration.copy(metadata = action.metadata)
-                    current.copy(calibration = newCal)
-                }
-            }
-            is TargetAnalysisUiAction.ToggleMetadataDialog -> {
-                _dataState.update { it.copy(showMetadataDialog = action.show) }
             }
             is TargetAnalysisUiAction.SetZoomScale -> {
                 _dataState.update { it.copy(zoomScale = action.scale.coerceIn(0.5f, 5.0f)) }
