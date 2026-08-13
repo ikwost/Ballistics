@@ -7,37 +7,40 @@ import com.eli.testai.domain.model.TargetCalibration
 object ImageTransformUtil {
 
     /**
-     * Rotates a point 90 degrees clockwise around the canvas center.
+     * Rotates a normalized point (0.0 .. 1.0) 90 degrees clockwise.
+     */
+    fun rotatePoint(point: Offset?): Offset? {
+        if (point == null) return null
+        return Offset(1.0f - point.y, point.x)
+    }
+
+    /**
+     * Overload preserving backward-compatibility signature.
      */
     fun rotatePoint(point: Offset?, canvasWidth: Float, canvasHeight: Float): Offset? {
-        if (point == null || canvasWidth <= 0f || canvasHeight <= 0f) return null
-        val cx = canvasWidth / 2f
-        val cy = canvasHeight / 2f
-        val dx = point.x - cx
-        val dy = point.y - cy
-        return Offset(cx - dy, cy + dx)
+        return rotatePoint(point)
     }
 
     /**
      * Rotates calibration reference points and active aim point by 90 degrees clockwise.
      */
-    fun rotateCalibration(calibration: TargetCalibration, canvasWidth: Float, canvasHeight: Float): TargetCalibration {
+    fun rotateCalibration(calibration: TargetCalibration, canvasWidth: Float = 0f, canvasHeight: Float = 0f): TargetCalibration {
         return calibration.copy(
-            referenceP1 = rotatePoint(calibration.referenceP1, canvasWidth, canvasHeight),
-            referenceP2 = rotatePoint(calibration.referenceP2, canvasWidth, canvasHeight),
-            aimPoint = rotatePoint(calibration.aimPoint, canvasWidth, canvasHeight)
+            referenceP1 = rotatePoint(calibration.referenceP1),
+            referenceP2 = rotatePoint(calibration.referenceP2),
+            aimPoint = rotatePoint(calibration.aimPoint)
         )
     }
 
     /**
      * Rotates all shot group aim points and impact offsets by 90 degrees clockwise.
      */
-    fun rotateGroups(groups: List<ShotGroup>, canvasWidth: Float, canvasHeight: Float): List<ShotGroup> {
+    fun rotateGroups(groups: List<ShotGroup>, canvasWidth: Float = 0f, canvasHeight: Float = 0f): List<ShotGroup> {
         return groups.map { g ->
             g.copy(
-                aimPoint = rotatePoint(g.aimPoint, canvasWidth, canvasHeight),
+                aimPoint = rotatePoint(g.aimPoint),
                 impacts = g.impacts.map { imp ->
-                    imp.copy(offset = rotatePoint(imp.offset, canvasWidth, canvasHeight) ?: imp.offset)
+                    imp.copy(offset = rotatePoint(imp.offset) ?: imp.offset)
                 }
             )
         }

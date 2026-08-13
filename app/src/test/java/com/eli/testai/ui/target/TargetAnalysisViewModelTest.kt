@@ -318,10 +318,10 @@ class TargetAnalysisViewModelTest {
 
     @Test
     fun RotateTargetImage_rotates_P1_P2_aimPoint_and_impacts_clockwise() {
-        val p1 = Offset(100f, 200f)
-        val p2 = Offset(300f, 200f)
-        val aim = Offset(200f, 400f)
-        val impact = Offset(220f, 420f)
+        val p1 = Offset(0.1f, 0.2f)
+        val p2 = Offset(0.3f, 0.2f)
+        val aim = Offset(0.2f, 0.4f)
+        val impact = Offset(0.22f, 0.42f)
 
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
         viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
@@ -332,10 +332,18 @@ class TargetAnalysisViewModelTest {
 
         val state = getSuccessState()
         assertEquals(90f, state.imageRotationDegrees, 0.01f)
-        assertEquals(Offset(700f, 0f), state.calibration.referenceP1)
-        assertEquals(Offset(700f, 200f), state.calibration.referenceP2)
-        assertEquals(Offset(500f, 100f), state.activeGroup?.aimPoint)
-        assertEquals(Offset(480f, 120f), state.impacts[0].offset)
+        val p1Rot = state.calibration.referenceP1!!
+        val p2Rot = state.calibration.referenceP2!!
+        val aimRot = state.activeGroup?.aimPoint!!
+
+        assertEquals(0.8f, p1Rot.x, 0.01f)
+        assertEquals(0.1f, p1Rot.y, 0.01f)
+        assertEquals(0.8f, p2Rot.x, 0.01f)
+        assertEquals(0.3f, p2Rot.y, 0.01f)
+        assertEquals(0.6f, aimRot.x, 0.01f)
+        assertEquals(0.2f, aimRot.y, 0.01f)
+        assertEquals(0.58f, state.impacts[0].offset.x, 0.01f)
+        assertEquals(0.22f, state.impacts[0].offset.y, 0.01f)
     }
 
     @Test

@@ -35,8 +35,18 @@ class CalculateShotGroupUseCase @Inject constructor(
             return@withContext Result.Error(BallisticError.ZeroImpactsProvided)
         }
 
-        val p1 = calibration.referenceP1
-        val p2 = calibration.referenceP2
+        val bmpW = 1000f
+        val bmpH = 1000f
+
+        val normP1 = calibration.referenceP1
+        val normP2 = calibration.referenceP2
+
+        val p1 = Offset(normP1.x * bmpW, normP1.y * bmpH)
+        val p2 = Offset(normP2.x * bmpW, normP2.y * bmpH)
+
+        val bitmapImpacts = impacts.map { imp ->
+            imp.copy(offset = Offset(imp.offset.x * bmpW, imp.offset.y * bmpH))
+        }
 
         // 1. Calculate Pixels-per-Inch Ratio
         val pixelsPerInch = BallisticMath.calculateRefPixelsPerInch(p1, p2, calibration.referenceLengthInches)
@@ -46,7 +56,7 @@ class CalculateShotGroupUseCase @Inject constructor(
 
         // 2. Find Furthest Pair & Extreme Spread
         val spreadResult = BallisticMath.calculateExtremeSpread(
-            impacts = impacts,
+            impacts = bitmapImpacts,
             pixelsPerInch = pixelsPerInch,
             distanceYards = calibration.distanceYards
         )
@@ -56,9 +66,14 @@ class CalculateShotGroupUseCase @Inject constructor(
 
         // 4. Mean Point of Impact (MPI)
         val defaultCenter = Offset((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f)
-        val centerPoint = aimPoint ?: calibration.aimPoint ?: defaultCenter
+        val rawAimPoint = aimPoint ?: calibration.aimPoint
+        val centerPoint = if (rawAimPoint != null) {
+            Offset(rawAimPoint.x * bmpW, rawAimPoint.y * bmpH)
+        } else {
+            defaultCenter
+        }
         val mpiOffsetInches = BallisticMath.calculateMeanPointOfImpact(
-            impacts = impacts,
+            impacts = bitmapImpacts,
             centerPoint = centerPoint,
             pixelsPerInch = pixelsPerInch
         )

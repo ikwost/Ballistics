@@ -16,6 +16,8 @@ import kotlin.math.hypot
 suspend fun PointerInputScope.detectTargetCanvasGestures(
     isScannerMode: Boolean,
     mode: AnalysisMode,
+    bitmapWidth: Int = 1000,
+    bitmapHeight: Int = 1000,
     getCalibration: () -> TargetCalibration,
     getImpacts: () -> List<BulletImpact>,
     getGroups: () -> List<ShotGroup>,
@@ -39,11 +41,25 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         val down = awaitFirstDown(requireUnconsumed = false)
         val canvasWidth = size.width.toFloat()
         val canvasHeight = size.height.toFloat()
+        val bmpW = bitmapWidth.toFloat().coerceAtLeast(1f)
+        val bmpH = bitmapHeight.toFloat().coerceAtLeast(1f)
 
         fun clampPos(raw: Offset) = Offset(
             raw.x.coerceIn(0f, canvasWidth),
             raw.y.coerceIn(0f, canvasHeight)
         )
+
+        fun toNorm(canvasOffset: Offset): Offset {
+            return com.eli.testai.domain.util.TargetImageCoordinateUtil.canvasToNormalized(
+                canvasOffset, bmpW, bmpH, canvasWidth, canvasHeight
+            )
+        }
+
+        fun toScreen(normOffset: Offset?): Offset? {
+            return com.eli.testai.domain.util.TargetImageCoordinateUtil.normalizedToCanvasOrNull(
+                normOffset, bmpW, bmpH, canvasWidth, canvasHeight
+            )
+        }
 
         var currentPos = clampPos(down.position)
         val handleRadius = 96f
@@ -63,9 +79,10 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         val currentActiveGroupIndex = getActiveGroupIndex()
         val currentScannerQuad = getScannerQuad()
 
-        val p1Dot = currentCalibration.referenceP1
-        val p2Dot = currentCalibration.referenceP2
-        val activeAimPoint = currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint
+        val p1Dot = toScreen(currentCalibration.referenceP1)
+        val p2Dot = toScreen(currentCalibration.referenceP2)
+        val activeAimPoint = toScreen(currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint)
+        val screenImpacts = currentImpacts.map { toScreen(it.offset) }
 
         if (isScannerMode) {
             val quad = currentScannerQuad
@@ -89,25 +106,25 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 AnalysisMode.CALIBRATE_SCALE -> {
                     if (p1Dot != null && hypot((currentPos.x - p1Dot.x).toDouble(), (currentPos.y - p1Dot.y).toDouble()) <= handleRadius) {
                         dragCalibrationHandle = 1
-                        onDragP1?.invoke(currentPos)
+                        onDragP1?.invoke(toNorm(currentPos))
                     } else if (p2Dot != null && hypot((currentPos.x - p2Dot.x).toDouble(), (currentPos.y - p2Dot.y).toDouble()) <= handleRadius) {
                         dragCalibrationHandle = 2
-                        onDragP2?.invoke(currentPos)
+                        onDragP2?.invoke(toNorm(currentPos))
                     }
                 }
                 AnalysisMode.SET_AIM_POINT -> {
                     if (activeAimPoint != null && hypot((currentPos.x - activeAimPoint.x).toDouble(), (currentPos.y - activeAimPoint.y).toDouble()) <= handleRadius) {
                         isDraggingAimPoint = true
-                        onTap(currentPos)
+                        onTap(toNorm(currentPos))
                     }
                 }
                 AnalysisMode.MARK_IMPACTS -> {
-                    val hitIdx = currentImpacts.indexOfFirst { impact ->
-                        hypot((currentPos.x - impact.offset.x).toDouble(), (currentPos.y - impact.offset.y).toDouble()) <= handleRadius
+                    val hitIdx = screenImpacts.indexOfFirst { screenOffset ->
+                        screenOffset != null && hypot((currentPos.x - screenOffset.x).toDouble(), (currentPos.y - screenOffset.y).toDouble()) <= handleRadius
                     }
                     if (hitIdx != -1) {
                         dragImpactIndex = hitIdx
-                        onDragImpact?.invoke(hitIdx, currentPos)
+                        onDragImpact?.invoke(hitIdx, toNorm(currentPos))
                     }
                 }
             }
@@ -166,13 +183,13 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                         }
                     } else if (dragCalibrationHandle != null) {
                         when (dragCalibrationHandle) {
-                            1 -> onDragP1?.invoke(currentPos)
-                            2 -> onDragP2?.invoke(currentPos)
+                            1 -> onDragP1?.invoke(toNorm(currentPos))
+                            2 -> onDragP2?.invoke(toNorm(currentPos))
                         }
                     } else if (dragImpactIndex != null) {
-                        onDragImpact?.invoke(dragImpactIndex, currentPos)
+                        onDragImpact?.invoke(dragImpactIndex, toNorm(currentPos))
                     } else if (isDraggingAimPoint) {
-                        onTap(currentPos)
+                        onTap(toNorm(currentPos))
                     }
                 } else {
                     if (totalPanDelta.getDistance() > touchSlop && currentZoom > 1.0f) {
@@ -211,13 +228,13 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 }
             } else if (dragCalibrationHandle != null) {
                 when (dragCalibrationHandle) {
-                    1 -> onDragP1?.invoke(finalPos)
-                    2 -> onDragP2?.invoke(finalPos)
+                    1 -> onDragP1?.invoke(toNorm(finalPos))
+                    2 -> onDragP2?.invoke(toNorm(finalPos))
                 }
             } else if (dragImpactIndex != null) {
-                onDragImpact?.invoke(dragImpactIndex, finalPos)
+                onDragImpact?.invoke(dragImpactIndex, toNorm(finalPos))
             } else if (!isDraggingAimPoint && !isScannerMode) {
-                onTap(finalPos)
+                onTap(toNorm(finalPos))
             }
         }
     }

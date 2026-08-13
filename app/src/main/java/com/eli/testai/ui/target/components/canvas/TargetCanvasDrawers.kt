@@ -21,6 +21,7 @@ import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.PerspectiveQuad
+import com.eli.testai.domain.util.TargetImageCoordinateUtil
 import com.eli.testai.ui.target.AnalysisMode
 import java.util.Locale
 import kotlin.math.hypot
@@ -45,7 +46,7 @@ fun DrawScope.drawTargetImage(targetBitmap: ImageBitmap) {
 }
 
 fun DrawScope.drawPhysicalTargetGrid(
-    targetImageUri: String?,
+    targetBitmap: ImageBitmap?,
     calibration: TargetCalibration,
     showTargetGrid: Boolean,
     gridTertiaryColor: Color
@@ -53,9 +54,11 @@ fun DrawScope.drawPhysicalTargetGrid(
     if (!showTargetGrid) return
     val canvasWidth = size.width
     val canvasHeight = size.height
+    val bitmapW = targetBitmap?.width?.toFloat() ?: canvasWidth
+    val bitmapH = targetBitmap?.height?.toFloat() ?: canvasHeight
 
-    val p1Dot = if (targetImageUri != null) calibration.referenceP1 else null
-    val p2Dot = if (targetImageUri != null) calibration.referenceP2 else null
+    val p1Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1, bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p2Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2, bitmapW, bitmapH, canvasWidth, canvasHeight)
 
     val (gridSpacing, startX, startY) = if (p1Dot != null && p2Dot != null && calibration.referenceLength > 0f) {
         val dist = hypot((p2Dot.x - p1Dot.x).toDouble(), (p2Dot.y - p1Dot.y).toDouble()).toFloat()
@@ -107,15 +110,20 @@ fun DrawScope.drawPhysicalTargetGrid(
 
 fun DrawScope.drawCalibrationOverlay(
     mode: AnalysisMode,
-    targetImageUri: String?,
+    targetBitmap: ImageBitmap?,
     calibration: TargetCalibration,
     calibrationAccentColor: Color,
     textMeasurer: TextMeasurer
 ) {
     if (mode != AnalysisMode.CALIBRATE_SCALE) return
 
-    val p1 = if (targetImageUri != null) calibration.referenceP1 else null
-    val p2 = if (targetImageUri != null) calibration.referenceP2 else null
+    val canvasWidth = size.width
+    val canvasHeight = size.height
+    val bitmapW = targetBitmap?.width?.toFloat() ?: canvasWidth
+    val bitmapH = targetBitmap?.height?.toFloat() ?: canvasHeight
+
+    val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1, bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2, bitmapW, bitmapH, canvasWidth, canvasHeight)
 
     val shadowColor = Color(0xBB000000)
 
@@ -220,8 +228,13 @@ fun DrawScope.drawShotGroupsOverlay(
 ) {
     if (targetBitmap == null || isScannerMode) return
 
-    val p1 = calibration.referenceP1
-    val p2 = calibration.referenceP2
+    val canvasWidth = size.width
+    val canvasHeight = size.height
+    val bitmapW = targetBitmap.width.toFloat()
+    val bitmapH = targetBitmap.height.toFloat()
+
+    val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1, bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2, bitmapW, bitmapH, canvasWidth, canvasHeight)
     val pixelsPerInch = if (p1 != null && p2 != null && calibration.referenceLengthInches > 0f) {
         hypot((p2.x - p1.x).toDouble(), (p2.y - p1.y).toDouble()).toFloat() / calibration.referenceLengthInches
     } else {
@@ -235,7 +248,9 @@ fun DrawScope.drawShotGroupsOverlay(
         val groupColor = Color(group.colorHex)
         val isActiveGroup = groupIdx == activeGroupIndex
 
-        group.aimPoint?.let { poa ->
+        val screenAimPoint = TargetImageCoordinateUtil.normalizedToCanvasOrNull(group.aimPoint, bitmapW, bitmapH, canvasWidth, canvasHeight)
+
+        screenAimPoint?.let { poa ->
             // Tactical 4-tick scope diamond reticle
             val r = 48f
             val dPath = Path().apply {
@@ -275,10 +290,14 @@ fun DrawScope.drawShotGroupsOverlay(
             drawText(textLayoutResult = poaTextLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
         }
 
+        val screenImpacts: List<Offset> = group.impacts.map { imp ->
+            TargetImageCoordinateUtil.normalizedToCanvas(imp.offset, bitmapW, bitmapH, canvasWidth, canvasHeight)
+        }
+
         group.result?.let { groupRes ->
-            if (group.impacts.size >= 2) {
-                val shotA = group.impacts.getOrNull(groupRes.furthestShotIndexA)?.offset
-                val shotB = group.impacts.getOrNull(groupRes.furthestShotIndexB)?.offset
+            if (screenImpacts.size >= 2) {
+                val shotA = screenImpacts.getOrNull(groupRes.furthestShotIndexA)
+                val shotB = screenImpacts.getOrNull(groupRes.furthestShotIndexB)
 
                 if (shotA != null && shotB != null) {
                     drawLine(
@@ -301,21 +320,21 @@ fun DrawScope.drawShotGroupsOverlay(
             }
         }
 
-        group.impacts.forEachIndexed { index, impact ->
+        screenImpacts.forEachIndexed { index, impactPos ->
             drawCircle(
                 color = shadowColor,
                 radius = bulletRadiusPixels,
-                center = impact.offset,
+                center = impactPos,
                 style = Stroke(width = if (isActiveGroup) 5f else 3.5f)
             )
             drawCircle(
                 color = groupColor,
                 radius = bulletRadiusPixels,
-                center = impact.offset,
+                center = impactPos,
                 style = Stroke(width = if (isActiveGroup) 3f else 2.0f)
             )
-            drawCircle(color = Color.Yellow, radius = 5f, center = impact.offset)
-            drawCircle(color = shadowColor, radius = 2f, center = impact.offset)
+            drawCircle(color = Color.Yellow, radius = 5f, center = impactPos)
+            drawCircle(color = shadowColor, radius = 2f, center = impactPos)
 
             val numberText = "${group.name}${index + 1}"
             val labelLayout = textMeasurer.measure(
@@ -324,7 +343,7 @@ fun DrawScope.drawShotGroupsOverlay(
             )
             val pillW = labelLayout.size.width + 12f
             val pillH = labelLayout.size.height + 4f
-            val pillTopLeft = Offset(impact.offset.x + bulletRadiusPixels + 4f, impact.offset.y - bulletRadiusPixels - 12f)
+            val pillTopLeft = Offset(impactPos.x + bulletRadiusPixels + 4f, impactPos.y - bulletRadiusPixels - 12f)
             val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
             drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
             drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
@@ -334,12 +353,12 @@ fun DrawScope.drawShotGroupsOverlay(
             )
         }
 
-        if (group.result != null && group.impacts.isNotEmpty()) {
-            val mpiX = group.impacts.map { it.offset.x }.average().toFloat()
-            val mpiY = group.impacts.map { it.offset.y }.average().toFloat()
+        if (group.result != null && screenImpacts.isNotEmpty()) {
+            val mpiX = screenImpacts.map { it.x.toDouble() }.average().toFloat()
+            val mpiY = screenImpacts.map { it.y.toDouble() }.average().toFloat()
             val mpiOffset = Offset(mpiX, mpiY)
 
-            group.aimPoint?.let { poa ->
+            screenAimPoint?.let { poa ->
                 drawLine(
                     color = secondaryAccentColor,
                     start = poa,

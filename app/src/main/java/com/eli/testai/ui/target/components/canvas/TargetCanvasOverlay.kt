@@ -186,10 +186,12 @@ fun TargetCanvasOverlay(
                     translationX = panOffset.x,
                     translationY = panOffset.y
                 )
-                .pointerInput(isScannerMode, mode) {
+                .pointerInput(isScannerMode, mode, targetBitmap) {
                     detectTargetCanvasGestures(
                         isScannerMode = isScannerMode,
                         mode = mode,
+                        bitmapWidth = targetBitmap?.width ?: 1000,
+                        bitmapHeight = targetBitmap?.height ?: 1000,
                         getCalibration = { currentCalibration },
                         getImpacts = { currentImpacts },
                         getGroups = { currentGroups },
@@ -213,7 +215,7 @@ fun TargetCanvasOverlay(
             }
 
             drawPhysicalTargetGrid(
-                targetImageUri = targetImageUri,
+                targetBitmap = targetBitmap,
                 calibration = calibration,
                 showTargetGrid = showTargetGrid,
                 gridTertiaryColor = gridTertiaryColor
@@ -221,7 +223,7 @@ fun TargetCanvasOverlay(
 
             drawCalibrationOverlay(
                 mode = mode,
-                targetImageUri = targetImageUri,
+                targetBitmap = targetBitmap,
                 calibration = calibration,
                 calibrationAccentColor = calibrationAccentColor,
                 textMeasurer = textMeasurer
