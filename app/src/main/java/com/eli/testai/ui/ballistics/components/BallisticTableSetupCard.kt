@@ -8,11 +8,12 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -30,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -41,6 +43,7 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
+import com.eli.testai.ui.components.BallisticSegmentedControl
 import com.eli.testai.ui.components.BallisticTextField
 import com.eli.testai.ui.components.picker.ParameterExplanations
 import kotlin.math.roundToInt
@@ -69,93 +72,96 @@ fun BallisticTableSetupCard(
                 color = MaterialTheme.colorScheme.primary
             )
 
-            // Row 1: Unit System & Zero Distance
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                BallisticParameterDropdownField(
-                    label = stringResource(R.string.unit_system),
-                    valueText = if (state.isMetric) "Metric (m / cm)" else "Imperial (yd / in)",
-                    options = TrajectoryUnitSystem.entries,
-                    selectedItem = state.params.unitSystem,
-                    optionLabel = { it.displayName },
-                    onOptionSelected = { onAction(BallisticTableUiAction.ToggleUnitSystem(it)) },
-                    explanation = ParameterExplanations.UNIT_SYSTEM,
-                    modifier = Modifier.weight(1f)
+            // Unit System Segmented Control
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.unit_system),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-
-                val errMin1 = stringResource(R.string.err_min_1)
-                val errMax2000 = stringResource(R.string.err_max_2000)
-
-                BallisticParameterDropdownField(
-                    label = stringResource(R.string.zero_distance),
-                    valueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
-                    options = zeroDistances,
-                    selectedItem = zeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
-                    optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
-                    onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
-                    customInputLabel = stringResource(R.string.zero_distance_format, state.unitSystem.distanceUnitSymbol),
-                    customCurrentValue = state.params.zeroDistance.toInt().toString(),
-                    onApplyCustom = { value -> onAction(BallisticTableUiAction.UpdateZeroDistance(value)) },
-                    customValidate = { value ->
-                        when {
-                            value < 1f -> errMin1
-                            value > 2000f -> errMax2000
-                            else -> null
+                Spacer(modifier = Modifier.height(6.dp))
+                BallisticSegmentedControl(
+                    items = listOf(
+                        stringResource(R.string.unit_system_imperial_label),
+                        stringResource(R.string.unit_system_metric_label)
+                    ),
+                    selectedIndex = if (state.isMetric) 1 else 0,
+                    onItemSelected = { index ->
+                        val newSystem = if (index == 1) TrajectoryUnitSystem.METRIC else TrajectoryUnitSystem.IMPERIAL
+                        if (newSystem != state.params.unitSystem) {
+                            onAction(BallisticTableUiAction.ToggleUnitSystem(newSystem))
                         }
-                    },
-                    explanation = ParameterExplanations.ZERO_DISTANCE,
-                    modifier = Modifier.weight(1f)
+                    }
                 )
             }
 
-            // Row 2: Caliber Preset & Optic Riser Mount
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                BallisticParameterDropdownField(
-                    label = stringResource(R.string.ammo_preset),
-                    valueText = state.params.ammoPreset.displayName,
-                    options = AmmoTrajectoryPreset.entries,
-                    selectedItem = state.params.ammoPreset,
-                    optionLabel = { it.displayName },
-                    onOptionSelected = { onAction(BallisticTableUiAction.SelectAmmoPreset(it)) },
-                    explanation = ParameterExplanations.AMMO_PRESET,
-                    modifier = Modifier.weight(1f)
-                )
+            // Zero Distance
+            val errMin1 = stringResource(R.string.err_min_1)
+            val errMax2000 = stringResource(R.string.err_max_2000)
 
-                val absentShort = stringResource(R.string.riser_preset_absent_short)
-                val riserLabelInches = stringResource(R.string.riser_height_inches)
-                val errRiserMin = stringResource(R.string.err_riser_min)
-                val errRiserMax = stringResource(R.string.err_riser_max)
+            BallisticParameterDropdownField(
+                label = stringResource(R.string.zero_distance),
+                valueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
+                options = zeroDistances,
+                selectedItem = zeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
+                optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
+                onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
+                customInputLabel = stringResource(R.string.zero_distance_format, state.unitSystem.distanceUnitSymbol),
+                customCurrentValue = state.params.zeroDistance.toInt().toString(),
+                onApplyCustom = { value -> onAction(BallisticTableUiAction.UpdateZeroDistance(value)) },
+                customValidate = { value ->
+                    when {
+                        value < 1f -> errMin1
+                        value > 2000f -> errMax2000
+                        else -> null
+                    }
+                },
+                explanation = ParameterExplanations.ZERO_DISTANCE,
+                modifier = Modifier.fillMaxWidth()
+            )
 
-                BallisticParameterDropdownField(
-                    label = stringResource(R.string.riser_height),
-                    valueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
-                    options = RiserPreset.PRESETS,
-                    selectedItem = RiserPreset.PRESETS.find { it.heightInches == state.params.riserHeightInches },
-                    optionLabel = { it.label },
-                    onOptionSelected = { onAction(BallisticTableUiAction.UpdateRiserHeight(it.heightInches)) },
-                    customInputLabel = riserLabelInches,
-                    customCurrentValue = state.params.riserHeightInches.toString(),
-                    onApplyCustom = { rawVal ->
-                        val rounded = (rawVal * 100f).roundToInt() / 100f
-                        onAction(BallisticTableUiAction.UpdateRiserHeight(rounded))
-                    },
-                    customValidate = { value ->
-                        when {
-                            value < 0f -> errRiserMin
-                            value > 3.0f -> errRiserMax
-                            else -> null
-                        }
-                    },
-                    customKeyboardType = KeyboardType.Decimal,
-                    explanation = ParameterExplanations.RISER_HEIGHT,
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            // Ammo Preset
+            BallisticParameterDropdownField(
+                label = stringResource(R.string.ammo_preset),
+                valueText = state.params.ammoPreset.displayName,
+                options = AmmoTrajectoryPreset.entries,
+                selectedItem = state.params.ammoPreset,
+                optionLabel = { it.displayName },
+                onOptionSelected = { onAction(BallisticTableUiAction.SelectAmmoPreset(it)) },
+                explanation = ParameterExplanations.AMMO_PRESET,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            // Riser Height
+            val absentShort = stringResource(R.string.riser_preset_absent_short)
+            val riserLabelInches = stringResource(R.string.riser_height_inches)
+            val errRiserMin = stringResource(R.string.err_riser_min)
+            val errRiserMax = stringResource(R.string.err_riser_max)
+
+            BallisticParameterDropdownField(
+                label = stringResource(R.string.riser_height),
+                valueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
+                options = RiserPreset.PRESETS,
+                selectedItem = RiserPreset.PRESETS.find { it.heightInches == state.params.riserHeightInches },
+                optionLabel = { it.label },
+                onOptionSelected = { onAction(BallisticTableUiAction.UpdateRiserHeight(it.heightInches)) },
+                customInputLabel = riserLabelInches,
+                customCurrentValue = state.params.riserHeightInches.toString(),
+                onApplyCustom = { rawVal ->
+                    val rounded = (rawVal * 100f).roundToInt() / 100f
+                    onAction(BallisticTableUiAction.UpdateRiserHeight(rounded))
+                },
+                customValidate = { value ->
+                    when {
+                        value < 0f -> errRiserMin
+                        value > 3.0f -> errRiserMax
+                        else -> null
+                    }
+                },
+                customKeyboardType = KeyboardType.Decimal,
+                explanation = ParameterExplanations.RISER_HEIGHT,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             // Advanced Section + Toggle Button Container
             Column(
@@ -170,10 +176,20 @@ fun BallisticTableSetupCard(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 6.dp)
+                            .padding(bottom = 6.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        var velocityInput by remember(state.params.muzzleVelocityMps) {
-                            mutableStateOf("%.0f".format(state.params.muzzleVelocityMps))
+                        val MPS_TO_FPS = 3.28084f
+                        val isMetric = state.isMetric
+                        val focusManager = LocalFocusManager.current
+
+                        var velocityInput by remember(state.params.muzzleVelocityMps, isMetric) {
+                            val displayVal = if (isMetric) {
+                                state.params.muzzleVelocityMps
+                            } else {
+                                state.params.muzzleVelocityMps * MPS_TO_FPS
+                            }
+                            mutableStateOf("%.0f".format(displayVal))
                         }
                         var bcInput by remember(state.params.ballisticCoefficientG1) {
                             mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
@@ -184,14 +200,17 @@ fun BallisticTableSetupCard(
                         val errMinVel = stringResource(R.string.err_min_velocity)
                         val errMaxVel = stringResource(R.string.err_max_velocity)
 
-                        val velocityError = remember(velocityInput, errReq, errInv, errMinVel, errMaxVel) {
+                        val minVelDisplay = if (isMetric) 50f else 50f * MPS_TO_FPS
+                        val maxVelDisplay = if (isMetric) 2000f else 2000f * MPS_TO_FPS
+
+                        val velocityError = remember(velocityInput, isMetric, errReq, errInv, errMinVel, errMaxVel) {
                             val sanitized = velocityInput.trim().replace(',', '.')
                             val v = sanitized.toFloatOrNull()
                             when {
                                 velocityInput.isBlank() -> errReq
                                 v == null || v.isNaN() || v.isInfinite() -> errInv
-                                v < 50f -> errMinVel
-                                v > 2000f -> errMaxVel
+                                v < minVelDisplay -> errMinVel
+                                v > maxVelDisplay -> errMaxVel
                                 else -> null
                             }
                         }
@@ -211,46 +230,42 @@ fun BallisticTableSetupCard(
                             }
                         }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            BallisticTextField(
-                                value = velocityInput,
-                                onValueChange = { input ->
-                                    velocityInput = input
-                                    val sanitized = input.trim().replace(',', '.')
-                                    val v = sanitized.toFloatOrNull()
-                                    if (v != null && !v.isNaN() && !v.isInfinite() && v in 50f..2000f) {
-                                        onAction(BallisticTableUiAction.UpdateMuzzleVelocity(v))
-                                    }
-                                },
-                                label = stringResource(R.string.muzzle_velocity),
-                                errorText = velocityError,
-                                isNumericOnly = true,
-                                modifier = Modifier.weight(1f),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                                singleLine = true
-                            )
+                        BallisticTextField(
+                            value = velocityInput,
+                            onValueChange = { input ->
+                                velocityInput = input
+                                val sanitized = input.trim().replace(',', '.')
+                                val v = sanitized.toFloatOrNull()
+                                if (v != null && !v.isNaN() && !v.isInfinite() && v in minVelDisplay..maxVelDisplay) {
+                                    val mps = if (isMetric) v else v / MPS_TO_FPS
+                                    onAction(BallisticTableUiAction.UpdateMuzzleVelocity(mps))
+                                }
+                            },
+                            label = stringResource(R.string.muzzle_velocity),
+                            unitBadge = if (isMetric) "m/s" else "fps",
+                            errorText = velocityError,
+                            isNumericOnly = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
+                        )
 
-                            BallisticTextField(
-                                value = bcInput,
-                                onValueChange = { input ->
-                                    bcInput = input
-                                    val sanitized = input.trim().replace(',', '.')
-                                    val bc = sanitized.toFloatOrNull()
-                                    if (bc != null && !bc.isNaN() && !bc.isInfinite() && bc in 0.01f..1.50f) {
-                                        onAction(BallisticTableUiAction.UpdateBallisticCoefficient(bc))
-                                    }
-                                },
-                                label = stringResource(R.string.ballistic_coefficient),
-                                errorText = bcError,
-                                isNumericOnly = true,
-                                modifier = Modifier.weight(1f),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
-                                singleLine = true
-                            )
-                        }
+                        BallisticTextField(
+                            value = bcInput,
+                            onValueChange = { input ->
+                                bcInput = input
+                                val sanitized = input.trim().replace(',', '.')
+                                val bc = sanitized.toFloatOrNull()
+                                if (bc != null && !bc.isNaN() && !bc.isInfinite() && bc in 0.01f..1.50f) {
+                                    onAction(BallisticTableUiAction.UpdateBallisticCoefficient(bc))
+                                }
+                            },
+                            label = stringResource(R.string.ballistic_coefficient),
+                            unitBadge = "G1",
+                            errorText = bcError,
+                            isNumericOnly = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+                            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
+                        )
                     }
                 }
 

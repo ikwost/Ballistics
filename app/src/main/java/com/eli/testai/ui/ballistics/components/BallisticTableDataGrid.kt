@@ -43,7 +43,6 @@ import com.eli.testai.R
 import com.eli.testai.domain.model.AngularCorrectionUnit
 import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.domain.model.TrajectoryPoint
-import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
 
@@ -60,7 +59,6 @@ fun BallisticTableDataGrid(
         Column(modifier = Modifier.padding(16.dp)) {
             val activeColumns = BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
             var showScopeUnitMenu by remember { mutableStateOf(false) }
-            var showElevationUnitMenu by remember { mutableStateOf(false) }
             val tableHorizontalScrollState = rememberScrollState()
 
             // Table Header Row
@@ -150,51 +148,12 @@ fun BallisticTableDataGrid(
                                     }
                                 }
                             } else if (col == BallisticColumn.ELEVATION) {
-                                Box {
-                                    Surface(
-                                        onClick = { showElevationUnitMenu = true },
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Text(
-                                                text = stringResource(R.string.col_elevation_header_format, state.unitSystem.deviationUnitSymbol),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                                fontSize = 11.sp
-                                            )
-                                            Icon(
-                                                imageVector = Icons.Default.ArrowDropDown,
-                                                contentDescription = stringResource(R.string.select_elevation_unit_cd),
-                                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                                modifier = Modifier.height(16.dp)
-                                            )
-                                        }
-                                    }
-                                    DropdownMenu(
-                                        expanded = showElevationUnitMenu,
-                                        onDismissRequest = { showElevationUnitMenu = false }
-                                    ) {
-                                        TrajectoryUnitSystem.entries.forEach { unitSys ->
-                                            DropdownMenuItem(
-                                                text = { Text(unitSys.displayName) },
-                                                onClick = {
-                                                    onAction(BallisticTableUiAction.ToggleUnitSystem(unitSys))
-                                                    showElevationUnitMenu = false
-                                                },
-                                                trailingIcon = {
-                                                    if (unitSys == state.unitSystem) {
-                                                        Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                                                    }
-                                                }
-                                            )
-                                        }
-                                    }
-                                }
+                                Text(
+                                    text = stringResource(R.string.col_elevation_header_format, state.unitSystem.deviationUnitSymbol),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             } else {
                                 val headerText = when (col) {
                                     BallisticColumn.VELOCITY -> stringResource(R.string.col_speed_header_format, if (state.isMetric) "m/s" else "fps")
