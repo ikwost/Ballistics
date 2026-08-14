@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,17 +80,22 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.R
+import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.AppLanguage
+import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.ImpactMarkerColor
-import com.eli.testai.domain.model.ImpactMarkerStyle
+import com.eli.testai.domain.model.DotColorPreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.ui.components.AimDotStyleIcon
 import com.eli.testai.ui.components.BallisticBottomSheet
 import com.eli.testai.ui.components.BallisticSegmentedControl
+import com.eli.testai.ui.components.CalibrationDotStyleIcon
+import com.eli.testai.ui.components.ShotDotStyleIcon
 
 @Composable
 fun SettingsRoute(
@@ -339,59 +345,70 @@ fun SettingsScreen(
 
             // --- Section 4: Target Canvas & Visual Style ---
             SettingsCard(title = stringResource(R.string.settings_category_canvas), icon = Icons.Default.Style) {
-                // Impact Marker Style
-                SettingRowDropdown(
-                    label = stringResource(R.string.impact_marker_style_label),
-                    selectedText = settings.impactMarkerStyle.displayName,
-                    options = ImpactMarkerStyle.entries,
-                    optionLabel = { it.displayName },
-                    onOptionSelected = { onAction(SettingsUiAction.SelectImpactMarkerStyle(it)) }
+                // Calibration Dot Style Cards
+                DotStyleSelectionRow(
+                    title = "Calibration Dot Style",
+                    options = CalibrationDotStyle.entries,
+                    selectedOption = settings.calibrationDotStyle,
+                    onOptionSelected = { onAction(SettingsUiAction.SelectCalibrationDotStyle(it)) },
+                    optionTitle = { it.displayName },
+                    renderIcon = { style -> CalibrationDotStyleIcon(style = style, color = Color(settings.calibrationDotColor.hex)) }
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                // Impact Marker Color Picker Palette
-                Text(
-                    text = stringResource(R.string.impact_marker_color_label),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    ImpactMarkerColor.entries.forEach { colorPreset ->
-                        val isSelected = settings.impactMarkerColor == colorPreset
-                        val color = Color(colorPreset.hex)
+                // Calibration Dot Color Picker
+                DotColorPresetPickerRow(
+                    title = "Calibration Dot Color",
+                    selectedColor = settings.calibrationDotColor,
+                    onColorSelected = { onAction(SettingsUiAction.SelectCalibrationDotColor(it)) }
+                )
 
-                        Box(
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(CircleShape)
-                                .background(color)
-                                .border(
-                                    width = if (isSelected) 3.dp else 1.dp,
-                                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                                    shape = CircleShape
-                                )
-                                .clickable { onAction(SettingsUiAction.SelectImpactMarkerColor(colorPreset)) },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (isSelected) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    tint = if (colorPreset == ImpactMarkerColor.BRIGHT_WHITE || colorPreset == ImpactMarkerColor.SIGNAL_YELLOW) Color.Black else Color.White,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    }
-                }
+                Spacer(modifier = Modifier.height(16.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Aim Point Style Cards
+                DotStyleSelectionRow(
+                    title = "Aim Point Style (POA)",
+                    options = AimDotStyle.entries,
+                    selectedOption = settings.aimDotStyle,
+                    onOptionSelected = { onAction(SettingsUiAction.SelectAimDotStyle(it)) },
+                    optionTitle = { it.displayName },
+                    renderIcon = { style -> AimDotStyleIcon(style = style, color = Color(settings.aimDotColor.hex)) }
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Aim Point Color Picker
+                DotColorPresetPickerRow(
+                    title = "Aim Point Color",
+                    selectedColor = settings.aimDotColor,
+                    onColorSelected = { onAction(SettingsUiAction.SelectAimDotColor(it)) }
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Shot Impact Style Cards
+                DotStyleSelectionRow(
+                    title = "Shot Impact Style",
+                    options = ShotDotStyle.entries,
+                    selectedOption = settings.shotDotStyle,
+                    onOptionSelected = { onAction(SettingsUiAction.SelectShotDotStyle(it)) },
+                    optionTitle = { it.displayName },
+                    renderIcon = { style -> ShotDotStyleIcon(style = style, color = Color(settings.shotDotColor.hex)) }
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Shot Impact Color Picker
+                DotColorPresetPickerRow(
+                    title = "Shot Impact Color",
+                    selectedColor = settings.shotDotColor,
+                    onColorSelected = { onAction(SettingsUiAction.SelectShotDotColor(it)) }
+                )
 
                 Spacer(modifier = Modifier.height(12.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
@@ -1008,3 +1025,112 @@ private fun <T> SettingRowDropdown(
         )
     }
 }
+
+@Composable
+private fun <T> DotStyleSelectionRow(
+    title: String,
+    options: List<T>,
+    selectedOption: T,
+    onOptionSelected: (T) -> Unit,
+    optionTitle: (T) -> String,
+    renderIcon: @Composable (T) -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            options.forEach { option ->
+                val isSelected = option == selectedOption
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerHigh
+                    },
+                    border = BorderStroke(
+                        width = if (isSelected) 2.dp else 1.dp,
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                    ),
+                    modifier = Modifier.clickable { onOptionSelected(option) }
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        renderIcon(option)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = optionTitle(option),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DotColorPresetPickerRow(
+    title: String,
+    selectedColor: DotColorPreset,
+    onColorSelected: (DotColorPreset) -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            DotColorPreset.entries.forEach { colorPreset ->
+                val isSelected = selectedColor == colorPreset
+                val color = Color(colorPreset.hex)
+
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(color)
+                        .border(
+                            width = if (isSelected) 3.dp else 1.dp,
+                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                            shape = CircleShape
+                        )
+                        .clickable { onColorSelected(colorPreset) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (isSelected) {
+                        Icon(
+                            imageVector = Icons.Default.Check,
+                            contentDescription = null,
+                            tint = if (colorPreset == DotColorPreset.BRIGHT_WHITE || colorPreset == DotColorPreset.SIGNAL_YELLOW) Color.Black else Color.White,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+

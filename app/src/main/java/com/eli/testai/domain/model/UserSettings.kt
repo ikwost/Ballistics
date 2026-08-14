@@ -64,6 +64,12 @@ data class UserSettings(
         TopBarAction.BALLISTIC_TABLE,
         TopBarAction.GRID_TOGGLE
     ),
+    val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+    val calibrationDotColor: DotColorPreset = DotColorPreset.ELECTRIC_BLUE,
+    val aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
+    val aimDotColor: DotColorPreset = DotColorPreset.AMBER_GOLD,
+    val shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
+    val shotDotColor: DotColorPreset = DotColorPreset.NEON_GREEN,
     val impactMarkerStyle: ImpactMarkerStyle = ImpactMarkerStyle.RING_WITH_DOT,
     val impactMarkerColor: ImpactMarkerColor = ImpactMarkerColor.NEON_GREEN,
     val showImpactNumbersOnCanvas: Boolean = true,

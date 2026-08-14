@@ -100,7 +100,8 @@ class TargetAnalysisViewModelTest {
         val rotateUseCase = com.eli.testai.domain.usecase.RotateTargetImageUseCase()
         fakeRepository = FakeTargetRepository()
         val scannerManager = com.eli.testai.domain.scanner.TargetScannerManager(ApplicationProvider.getApplicationContext())
-        viewModel = TargetAnalysisViewModel(calculateUseCase, rotateUseCase, fakeRepository, scannerManager)
+        val userSettingsRepo = TestUserSettingsRepository()
+        viewModel = TargetAnalysisViewModel(calculateUseCase, rotateUseCase, fakeRepository, scannerManager, userSettingsRepo)
 
         collectionJob = kotlinx.coroutines.GlobalScope.launch(UnconfinedTestDispatcher(testDispatcher.scheduler)) {
             viewModel.uiState.collect {}
@@ -412,4 +413,31 @@ class TargetAnalysisViewModelTest {
         assertEquals("2650", state.calibration.metadata.velocityFps)
         assertEquals(200f, state.calibration.distanceValue, 0.01f)
     }
+}
+
+private class TestUserSettingsRepository : com.eli.testai.data.repository.UserSettingsRepository {
+    private val _settings = kotlinx.coroutines.flow.MutableStateFlow(com.eli.testai.domain.model.UserSettings())
+    override val userSettings: kotlinx.coroutines.flow.StateFlow<com.eli.testai.domain.model.UserSettings> = _settings
+
+    override suspend fun updateThemeMode(themeMode: com.eli.testai.domain.model.ThemeMode) {}
+    override suspend fun updateLanguage(language: com.eli.testai.domain.model.AppLanguage) {}
+    override suspend fun updateUnitSystem(unitSystem: com.eli.testai.domain.model.MeasurementUnitSystem) {}
+    override suspend fun updateScaleUnit(scaleUnit: com.eli.testai.domain.model.MeasurementUnit) {}
+    override suspend fun updateDistanceUnit(distanceUnit: com.eli.testai.domain.model.DistanceUnit) {}
+    override suspend fun updateTurretIncrement(turretIncrement: com.eli.testai.domain.model.TurretIncrement) {}
+    override suspend fun updateHideInlineMetricButtons(hide: Boolean) {}
+    override suspend fun updateVisibleTopBarActions(actions: List<com.eli.testai.domain.model.TopBarAction>) {}
+    override suspend fun updateCalibrationDotStyle(style: com.eli.testai.domain.model.CalibrationDotStyle) {}
+    override suspend fun updateCalibrationDotColor(color: com.eli.testai.domain.model.DotColorPreset) {}
+    override suspend fun updateAimDotStyle(style: com.eli.testai.domain.model.AimDotStyle) {}
+    override suspend fun updateAimDotColor(color: com.eli.testai.domain.model.DotColorPreset) {}
+    override suspend fun updateShotDotStyle(style: com.eli.testai.domain.model.ShotDotStyle) {}
+    override suspend fun updateShotDotColor(color: com.eli.testai.domain.model.DotColorPreset) {}
+    override suspend fun updateImpactMarkerStyle(style: com.eli.testai.domain.model.ImpactMarkerStyle) {}
+    override suspend fun updateImpactMarkerColor(color: com.eli.testai.domain.model.ImpactMarkerColor) {}
+    override suspend fun updateShowImpactNumbers(show: Boolean) {}
+    override suspend fun updateHapticFeedback(enabled: Boolean) {}
+    override suspend fun updateAutoMagnifier(enabled: Boolean) {}
+    override suspend fun updateIncludeSummaryCardOnExport(include: Boolean) {}
+    override suspend fun resetToDefaults() {}
 }

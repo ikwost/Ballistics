@@ -264,6 +264,12 @@ private fun TargetAnalysisSuccessContent(
                     onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
                     onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
                     onBottomProximityChanged = { isBottomProximityActive = it },
+                    calibrationDotStyle = successState.calibrationDotStyle,
+                    calibrationDotColor = androidx.compose.ui.graphics.Color(successState.calibrationDotColor.hex),
+                    aimDotStyle = successState.aimDotStyle,
+                    aimDotColor = androidx.compose.ui.graphics.Color(successState.aimDotColor.hex),
+                    shotDotStyle = successState.shotDotStyle,
+                    shotDotColor = androidx.compose.ui.graphics.Color(successState.shotDotColor.hex),
 
                     onDragP1 = { offset ->
                         if (successState.targetImageUri != null) {

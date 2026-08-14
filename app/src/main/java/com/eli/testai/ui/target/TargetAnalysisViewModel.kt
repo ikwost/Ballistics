@@ -71,7 +71,8 @@ class TargetAnalysisViewModel @Inject constructor(
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
     private val rotateTargetImageUseCase: RotateTargetImageUseCase,
     private val repository: TargetRepository,
-    private val scannerManager: TargetScannerManager
+    private val scannerManager: TargetScannerManager,
+    private val userSettingsRepository: com.eli.testai.data.repository.UserSettingsRepository
 ) : ViewModel() {
 
     val hasSavedProfiles: StateFlow<Boolean> = repository.getShootingProfiles()
@@ -147,8 +148,9 @@ class TargetAnalysisViewModel @Inject constructor(
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
         _dataState,
         calculatedGroupsFlow,
-        scannerManager.scannerState
-    ) { state: TargetAnalysisDataState, calculatedGroups: List<ShotGroup>, scannerState: TargetScannerState ->
+        scannerManager.scannerState,
+        userSettingsRepository.userSettings
+    ) { state: TargetAnalysisDataState, calculatedGroups: List<ShotGroup>, scannerState: TargetScannerState, userSettings: com.eli.testai.domain.model.UserSettings ->
         val validGroupIndex = state.activeGroupIndex.coerceIn(
             0,
             (calculatedGroups.size - 1).coerceAtLeast(0)
@@ -169,7 +171,13 @@ class TargetAnalysisViewModel @Inject constructor(
             scannerQuad = scannerState.scannerQuad,
             isMagicColorEnabled = scannerState.isMagicColorEnabled,
             originalTargetImageUri = scannerState.originalTargetImageUri,
-            isScannerProcessing = scannerState.isScannerProcessing
+            isScannerProcessing = scannerState.isScannerProcessing,
+            calibrationDotStyle = userSettings.calibrationDotStyle,
+            calibrationDotColor = userSettings.calibrationDotColor,
+            aimDotStyle = userSettings.aimDotStyle,
+            aimDotColor = userSettings.aimDotColor,
+            shotDotStyle = userSettings.shotDotStyle,
+            shotDotColor = userSettings.shotDotColor
         ) as TargetAnalysisUiState
     }
     .catch { emit(TargetAnalysisUiState.Error(it.message ?: "Target Analysis Pipeline Error")) }

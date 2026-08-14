@@ -2,12 +2,16 @@ package com.eli.testai.ui.settings
 
 import app.cash.turbine.test
 import com.eli.testai.data.repository.UserSettingsRepository
+import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.AppLanguage
+import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.domain.model.DotColorPreset
 import com.eli.testai.domain.model.ImpactMarkerColor
 import com.eli.testai.domain.model.ImpactMarkerStyle
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
@@ -102,6 +106,54 @@ class SettingsViewModelTest {
 
         assertEquals(ThemeMode.SYSTEM, fakeRepository.userSettings.value.themeMode)
     }
+
+    @Test
+    fun selectCalibrationDotStyle_updatesUserSettings() = runTest {
+        viewModel.onAction(SettingsUiAction.SelectCalibrationDotStyle(CalibrationDotStyle.MINIMALIST_PIN))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(CalibrationDotStyle.MINIMALIST_PIN, fakeRepository.userSettings.value.calibrationDotStyle)
+    }
+
+    @Test
+    fun selectAimDotStyle_updatesUserSettings() = runTest {
+        viewModel.onAction(SettingsUiAction.SelectAimDotStyle(AimDotStyle.MIL_DOT_CROSSHAIR))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(AimDotStyle.MIL_DOT_CROSSHAIR, fakeRepository.userSettings.value.aimDotStyle)
+    }
+
+    @Test
+    fun selectShotDotStyle_updatesUserSettings() = runTest {
+        viewModel.onAction(SettingsUiAction.SelectShotDotStyle(ShotDotStyle.SOLID_BULLET_HOLE))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(ShotDotStyle.SOLID_BULLET_HOLE, fakeRepository.userSettings.value.shotDotStyle)
+    }
+
+    @Test
+    fun selectCalibrationDotColor_updatesUserSettings() = runTest {
+        viewModel.onAction(SettingsUiAction.SelectCalibrationDotColor(DotColorPreset.CRIMSON_RED))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(DotColorPreset.CRIMSON_RED, fakeRepository.userSettings.value.calibrationDotColor)
+    }
+
+    @Test
+    fun selectAimDotColor_updatesUserSettings() = runTest {
+        viewModel.onAction(SettingsUiAction.SelectAimDotColor(DotColorPreset.ELECTRIC_BLUE))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(DotColorPreset.ELECTRIC_BLUE, fakeRepository.userSettings.value.aimDotColor)
+    }
+
+    @Test
+    fun selectShotDotColor_updatesUserSettings() = runTest {
+        viewModel.onAction(SettingsUiAction.SelectShotDotColor(DotColorPreset.HOT_PINK))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(DotColorPreset.HOT_PINK, fakeRepository.userSettings.value.shotDotColor)
+    }
 }
 
 private class FakeUserSettingsRepository : UserSettingsRepository {
@@ -147,6 +199,30 @@ private class FakeUserSettingsRepository : UserSettingsRepository {
 
     override suspend fun updateVisibleTopBarActions(actions: List<TopBarAction>) {
         _settings.value = _settings.value.copy(visibleTopBarActions = actions)
+    }
+
+    override suspend fun updateCalibrationDotStyle(style: CalibrationDotStyle) {
+        _settings.value = _settings.value.copy(calibrationDotStyle = style)
+    }
+
+    override suspend fun updateCalibrationDotColor(color: DotColorPreset) {
+        _settings.value = _settings.value.copy(calibrationDotColor = color)
+    }
+
+    override suspend fun updateAimDotStyle(style: AimDotStyle) {
+        _settings.value = _settings.value.copy(aimDotStyle = style)
+    }
+
+    override suspend fun updateAimDotColor(color: DotColorPreset) {
+        _settings.value = _settings.value.copy(aimDotColor = color)
+    }
+
+    override suspend fun updateShotDotStyle(style: ShotDotStyle) {
+        _settings.value = _settings.value.copy(shotDotStyle = style)
+    }
+
+    override suspend fun updateShotDotColor(color: DotColorPreset) {
+        _settings.value = _settings.value.copy(shotDotColor = color)
     }
 
     override suspend fun updateImpactMarkerStyle(style: ImpactMarkerStyle) {

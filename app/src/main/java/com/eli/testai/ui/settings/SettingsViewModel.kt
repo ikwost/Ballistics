@@ -56,6 +56,12 @@ class SettingsViewModel @Inject constructor(
                     settingsRepository.updateVisibleTopBarActions(action.actions)
                     _showTopBarDialog.value = false
                 }
+                is SettingsUiAction.SelectCalibrationDotStyle -> settingsRepository.updateCalibrationDotStyle(action.style)
+                is SettingsUiAction.SelectCalibrationDotColor -> settingsRepository.updateCalibrationDotColor(action.color)
+                is SettingsUiAction.SelectAimDotStyle -> settingsRepository.updateAimDotStyle(action.style)
+                is SettingsUiAction.SelectAimDotColor -> settingsRepository.updateAimDotColor(action.color)
+                is SettingsUiAction.SelectShotDotStyle -> settingsRepository.updateShotDotStyle(action.style)
+                is SettingsUiAction.SelectShotDotColor -> settingsRepository.updateShotDotColor(action.color)
                 is SettingsUiAction.SelectImpactMarkerStyle -> settingsRepository.updateImpactMarkerStyle(action.style)
                 is SettingsUiAction.SelectImpactMarkerColor -> settingsRepository.updateImpactMarkerColor(action.color)
                 is SettingsUiAction.ToggleShowImpactNumbers -> settingsRepository.updateShowImpactNumbers(action.show)

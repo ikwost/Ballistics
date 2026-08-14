@@ -3,12 +3,16 @@ package com.eli.testai.data.repository
 import android.content.Context
 import android.content.SharedPreferences
 import com.eli.testai.di.IoDispatcher
+import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.AppLanguage
+import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.domain.model.DotColorPreset
 import com.eli.testai.domain.model.ImpactMarkerColor
 import com.eli.testai.domain.model.ImpactMarkerStyle
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
@@ -83,6 +87,24 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
             }
         }
 
+        val calibrationStyle = CalibrationDotStyle.valueOf(
+            prefs.getString(KEY_CALIBRATION_DOT_STYLE, CalibrationDotStyle.PRECISION_RETICLE.name) ?: CalibrationDotStyle.PRECISION_RETICLE.name
+        )
+        val calibrationColor = DotColorPreset.valueOf(
+            prefs.getString(KEY_CALIBRATION_DOT_COLOR, DotColorPreset.ELECTRIC_BLUE.name) ?: DotColorPreset.ELECTRIC_BLUE.name
+        )
+        val aimStyle = AimDotStyle.valueOf(
+            prefs.getString(KEY_AIM_DOT_STYLE, AimDotStyle.SCOPE_DIAMOND.name) ?: AimDotStyle.SCOPE_DIAMOND.name
+        )
+        val aimColor = DotColorPreset.valueOf(
+            prefs.getString(KEY_AIM_DOT_COLOR, DotColorPreset.AMBER_GOLD.name) ?: DotColorPreset.AMBER_GOLD.name
+        )
+        val shotStyle = ShotDotStyle.valueOf(
+            prefs.getString(KEY_SHOT_DOT_STYLE, ShotDotStyle.RING_WITH_DOT.name) ?: ShotDotStyle.RING_WITH_DOT.name
+        )
+        val shotColor = DotColorPreset.valueOf(
+            prefs.getString(KEY_SHOT_DOT_COLOR, DotColorPreset.NEON_GREEN.name) ?: DotColorPreset.NEON_GREEN.name
+        )
         val markerStyle = ImpactMarkerStyle.valueOf(
             prefs.getString(KEY_MARKER_STYLE, ImpactMarkerStyle.RING_WITH_DOT.name) ?: ImpactMarkerStyle.RING_WITH_DOT.name
         )
@@ -108,6 +130,12 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
             turretIncrement = turretIncrement,
             hideInlineMetricButtons = hideInline,
             visibleTopBarActions = visibleTopBar,
+            calibrationDotStyle = calibrationStyle,
+            calibrationDotColor = calibrationColor,
+            aimDotStyle = aimStyle,
+            aimDotColor = aimColor,
+            shotDotStyle = shotStyle,
+            shotDotColor = shotColor,
             impactMarkerStyle = markerStyle,
             impactMarkerColor = markerColor,
             showImpactNumbersOnCanvas = showNumbers,
@@ -200,6 +228,48 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         }
     }
 
+    override suspend fun updateCalibrationDotStyle(style: CalibrationDotStyle) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_CALIBRATION_DOT_STYLE, style.name).apply()
+            _userSettings.value = _userSettings.value.copy(calibrationDotStyle = style)
+        }
+    }
+
+    override suspend fun updateCalibrationDotColor(color: DotColorPreset) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_CALIBRATION_DOT_COLOR, color.name).apply()
+            _userSettings.value = _userSettings.value.copy(calibrationDotColor = color)
+        }
+    }
+
+    override suspend fun updateAimDotStyle(style: AimDotStyle) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_AIM_DOT_STYLE, style.name).apply()
+            _userSettings.value = _userSettings.value.copy(aimDotStyle = style)
+        }
+    }
+
+    override suspend fun updateAimDotColor(color: DotColorPreset) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_AIM_DOT_COLOR, color.name).apply()
+            _userSettings.value = _userSettings.value.copy(aimDotColor = color)
+        }
+    }
+
+    override suspend fun updateShotDotStyle(style: ShotDotStyle) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_SHOT_DOT_STYLE, style.name).apply()
+            _userSettings.value = _userSettings.value.copy(shotDotStyle = style)
+        }
+    }
+
+    override suspend fun updateShotDotColor(color: DotColorPreset) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_SHOT_DOT_COLOR, color.name).apply()
+            _userSettings.value = _userSettings.value.copy(shotDotColor = color)
+        }
+    }
+
     override suspend fun updateImpactMarkerStyle(style: ImpactMarkerStyle) {
         withContext(ioDispatcher) {
             prefs.edit().putString(KEY_MARKER_STYLE, style.name).apply()
@@ -262,6 +332,12 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         private const val KEY_HIDE_INLINE_METRIC = "hide_inline_metric"
         private const val KEY_TOP_BAR_ACTIONS = "top_bar_actions"
         private const val KEY_TOP_BAR_ACTIONS_ORDERED = "top_bar_actions_ordered"
+        private const val KEY_CALIBRATION_DOT_STYLE = "calibration_dot_style"
+        private const val KEY_CALIBRATION_DOT_COLOR = "calibration_dot_color"
+        private const val KEY_AIM_DOT_STYLE = "aim_dot_style"
+        private const val KEY_AIM_DOT_COLOR = "aim_dot_color"
+        private const val KEY_SHOT_DOT_STYLE = "shot_dot_style"
+        private const val KEY_SHOT_DOT_COLOR = "shot_dot_color"
         private const val KEY_MARKER_STYLE = "marker_style"
         private const val KEY_MARKER_COLOR = "marker_color"
         private const val KEY_SHOW_NUMBERS = "show_numbers"

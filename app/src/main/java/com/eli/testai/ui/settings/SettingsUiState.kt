@@ -27,6 +27,12 @@ sealed interface SettingsUiAction {
     data class SelectTurretIncrement(val turretIncrement: TurretIncrement) : SettingsUiAction
     data class ToggleHideInlineMetricButtons(val hide: Boolean) : SettingsUiAction
     data class UpdateVisibleTopBarActions(val actions: List<TopBarAction>) : SettingsUiAction
+    data class SelectCalibrationDotStyle(val style: com.eli.testai.domain.model.CalibrationDotStyle) : SettingsUiAction
+    data class SelectCalibrationDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
+    data class SelectAimDotStyle(val style: com.eli.testai.domain.model.AimDotStyle) : SettingsUiAction
+    data class SelectAimDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
+    data class SelectShotDotStyle(val style: com.eli.testai.domain.model.ShotDotStyle) : SettingsUiAction
+    data class SelectShotDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
     data class SelectImpactMarkerStyle(val style: ImpactMarkerStyle) : SettingsUiAction
     data class SelectImpactMarkerColor(val color: ImpactMarkerColor) : SettingsUiAction
     data class ToggleShowImpactNumbers(val show: Boolean) : SettingsUiAction

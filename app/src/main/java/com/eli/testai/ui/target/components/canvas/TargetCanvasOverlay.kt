@@ -19,14 +19,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.toSize
+import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
@@ -68,6 +72,12 @@ fun TargetCanvasOverlay(
     onBack: () -> Unit = {},
     onToggleStatsCard: () -> Unit = {},
     onBottomProximityChanged: (Boolean) -> Unit = {},
+    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+    calibrationDotColor: Color? = null,
+    aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
+    aimDotColor: Color? = null,
+    shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
+    shotDotColor: Color? = null,
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
@@ -262,8 +272,9 @@ fun TargetCanvasOverlay(
                 mode = mode,
                 targetBitmap = targetBitmap,
                 calibration = calibration,
-                calibrationAccentColor = calibrationAccentColor,
-                textMeasurer = textMeasurer
+                calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
+                textMeasurer = textMeasurer,
+                calibrationDotStyle = calibrationDotStyle
             )
 
             drawShotGroupsOverlay(
@@ -273,7 +284,11 @@ fun TargetCanvasOverlay(
                 activeGroupIndex = activeGroupIndex,
                 calibration = calibration,
                 secondaryAccentColor = secondaryAccentColor,
-                textMeasurer = textMeasurer
+                textMeasurer = textMeasurer,
+                aimDotStyle = aimDotStyle,
+                shotDotStyle = shotDotStyle,
+                aimDotColorOverride = aimDotColor,
+                shotDotColorOverride = shotDotColor
             )
 
             drawScannerQuadOverlay(
@@ -297,11 +312,16 @@ fun TargetCanvasOverlay(
                     calibration = calibration,
                     groups = groups,
                     activeGroupIndex = activeGroupIndex,
-                    calibrationAccentColor = calibrationAccentColor,
+                    calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
                     gridTertiaryColor = gridTertiaryColor,
                     textMeasurer = textMeasurer,
                     loupeCenterXOverride = animatedLoupeX,
-                    zoomScale = zoomScale
+                    zoomScale = currentZoomScale,
+                    calibrationDotStyle = calibrationDotStyle,
+                    aimDotStyle = aimDotStyle,
+                    shotDotStyle = shotDotStyle,
+                    aimDotColorOverride = aimDotColor,
+                    shotDotColorOverride = shotDotColor
                 )
             }
         }

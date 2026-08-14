@@ -69,7 +69,13 @@ sealed interface TargetAnalysisUiState {
         val scannerQuad: PerspectiveQuad? = null,
         val isMagicColorEnabled: Boolean = false,
         val originalTargetImageUri: String? = null,
-        val isScannerProcessing: Boolean = false
+        val isScannerProcessing: Boolean = false,
+        val calibrationDotStyle: com.eli.testai.domain.model.CalibrationDotStyle = com.eli.testai.domain.model.CalibrationDotStyle.PRECISION_RETICLE,
+        val calibrationDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.ELECTRIC_BLUE,
+        val aimDotStyle: com.eli.testai.domain.model.AimDotStyle = com.eli.testai.domain.model.AimDotStyle.SCOPE_DIAMOND,
+        val aimDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.AMBER_GOLD,
+        val shotDotStyle: com.eli.testai.domain.model.ShotDotStyle = com.eli.testai.domain.model.ShotDotStyle.RING_WITH_DOT,
+        val shotDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.NEON_GREEN
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)
