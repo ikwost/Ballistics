@@ -52,9 +52,36 @@ fun TargetAnalysisRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val hasSavedProfiles by viewModel.hasSavedProfiles.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        viewModel.uiEvent.collect { event ->
+            when (event) {
+                is TargetAnalysisUiEvent.ShowSnackbar -> {
+                    val message = if (event.formatArgs.isNotEmpty()) {
+                        context.getString(event.messageResId, *event.formatArgs.toTypedArray())
+                    } else {
+                        context.getString(event.messageResId)
+                    }
+                    snackbarHostState.showSnackbar(message)
+                }
+                is TargetAnalysisUiEvent.SessionSavedSuccessfully -> {
+                    snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_session_saved))
+                }
+                is TargetAnalysisUiEvent.NavigateToFavorites -> {
+                    if (hasSavedProfiles) onNavigateToFavorites?.invoke() else onNavigateToAddProfile?.invoke()
+                }
+                is TargetAnalysisUiEvent.NavigateToBallistics -> {
+                    onNavigateToBallisticTable?.invoke()
+                }
+            }
+        }
+    }
 
     TargetAnalysisScreen(
         uiState = uiState,
+        snackbarHostState = snackbarHostState,
         visibleTopBarActions = visibleTopBarActions,
         hideInlineMetricButtons = hideInlineMetricButtons,
         onAction = viewModel::onAction,
@@ -76,6 +103,7 @@ fun TargetAnalysisRoute(
 @Composable
 fun TargetAnalysisScreen(
     uiState: TargetAnalysisUiState,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction> = com.eli.testai.domain.model.TopBarAction.entries,
     hideInlineMetricButtons: Boolean = false,
     onAction: (TargetAnalysisUiAction) -> Unit,
@@ -112,6 +140,7 @@ fun TargetAnalysisScreen(
         is TargetAnalysisUiState.Success -> {
             TargetAnalysisSuccessContent(
                 successState = uiState,
+                snackbarHostState = snackbarHostState,
                 visibleTopBarActions = visibleTopBarActions,
                 hideInlineMetricButtons = hideInlineMetricButtons,
                 onAction = onAction,
@@ -126,6 +155,7 @@ fun TargetAnalysisScreen(
 @Composable
 private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
+    snackbarHostState: SnackbarHostState,
     visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction>,
     hideInlineMetricButtons: Boolean,
     onAction: (TargetAnalysisUiAction) -> Unit,
@@ -133,7 +163,6 @@ private fun TargetAnalysisSuccessContent(
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
-    val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
 
@@ -174,24 +203,7 @@ private fun TargetAnalysisSuccessContent(
             BallisticAnalysisModeSegmentedRow(
                 currentMode = successState.mode,
                 onModeSelected = { newMode ->
-                    val isCalibrated = successState.targetImageUri != null && successState.calibration.referenceP1 != null && successState.calibration.referenceP2 != null
-                    val hasAimPoint = successState.activeGroup?.aimPoint != null || successState.calibration.aimPoint != null
-
-                    if (newMode != AnalysisMode.CALIBRATE_SCALE && !isCalibrated) {
-                        if (snackbarHostState.currentSnackbarData == null) {
-                            scope.launch {
-                                snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_calibrate_scale_first))
-                            }
-                        }
-                    } else if (newMode == AnalysisMode.MARK_IMPACTS && !hasAimPoint) {
-                        if (snackbarHostState.currentSnackbarData == null) {
-                            scope.launch {
-                                snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_set_aim_point_first))
-                            }
-                        }
-                    } else {
-                        onAction(TargetAnalysisUiAction.SetMode(newMode))
-                    }
+                    onAction(TargetAnalysisUiAction.SetMode(newMode))
                 }
             )
 
@@ -251,9 +263,6 @@ private fun TargetAnalysisSuccessContent(
                     onToggleMagicColor = { onAction(TargetAnalysisUiAction.ToggleMagicColor) },
                     onApproveScanner = { w, h ->
                         onAction(TargetAnalysisUiAction.ApproveScanner(w, h))
-                        scope.launch {
-                            snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_scanned_cropped))
-                        }
                     },
                     onDiscardScanner = { onAction(TargetAnalysisUiAction.DiscardScanner) },
                     onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },

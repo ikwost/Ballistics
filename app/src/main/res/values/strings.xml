@@ -418,4 +418,5 @@
     <string name="show_impact_numbers_desc">Show text labels and numbers around or inside canvas dots</string>
     <string name="haptic_feedback_desc">Tactile vibration when tapping target canvas</string>
     <string name="auto_magnifier_desc">Show magnified lens loupe when positioning points</string>
+    <string name="err_scanner_crop_failed">Failed to crop target image. Please try again.</string>
 </resources>

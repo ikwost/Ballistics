@@ -32,6 +32,55 @@ val GROUP_COLORS = listOf(
 )
 
 /**
+ * One-shot UI side-effect events consumed by LaunchedEffect in the UI route
+ */
+sealed interface TargetAnalysisUiEvent {
+    data class ShowSnackbar(val messageResId: Int, val formatArgs: List<Any> = emptyList()) : TargetAnalysisUiEvent
+    data object SessionSavedSuccessfully : TargetAnalysisUiEvent
+    data object NavigateToFavorites : TargetAnalysisUiEvent
+    data object NavigateToBallistics : TargetAnalysisUiEvent
+}
+
+/**
+ * Tier 1 Domain Input State (Triggers heavy math calculations)
+ */
+internal data class TargetDomainState(
+    val targetImageUri: String? = null,
+    val imageRotationDegrees: Float = 0f,
+    val calibration: TargetCalibration = TargetCalibration(
+        referenceP1 = null,
+        referenceP2 = null,
+        referenceLength = 1.0f,
+        unit = MeasurementUnit.INCHES,
+        distanceValue = 100.0f,
+        caliber = CaliberPreset.CAL_223_REM,
+        turretIncrement = TurretIncrement.MOA_QUARTER,
+        metadata = TargetMetadata()
+    ),
+    val groups: List<ShotGroup> = listOf(
+        ShotGroup(
+            id = "group_a",
+            name = "A",
+            colorHex = GROUP_COLORS[0],
+            aimPoint = null,
+            impacts = emptyList()
+        )
+    )
+)
+
+/**
+ * Tier 2 Lightweight UI Toggles (Does NOT trigger math recalculation)
+ */
+internal data class TargetUiToggles(
+    val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
+    val activeGroupIndex: Int = 0,
+    val showStatsCard: Boolean = true,
+    val showTargetGrid: Boolean = false,
+    val zoomScale: Float = 1.0f,
+    val showGroupRow: Boolean = false
+)
+
+/**
  * Sealed MVI UiState hierarchy following Now in Android (NiA) architecture
  */
 sealed interface TargetAnalysisUiState {
