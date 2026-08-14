@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components
+package com.eli.testai.ui.components.picker
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,14 +18,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.R
 import com.eli.testai.ui.components.BallisticBottomSheet
 import com.eli.testai.ui.components.BallisticButton
 import com.eli.testai.ui.components.BallisticButtonVariant
 import com.eli.testai.ui.components.BallisticTextField
+import com.eli.testai.ui.theme.TestAiTheme
 
 /**
  * Custom numerical input content for in-sheet embedding or standalone BottomSheet usage.
@@ -41,6 +45,7 @@ fun CustomValueInputContent(
     validate: (Float) -> String?,
     keyboardType: KeyboardType = KeyboardType.Number
 ) {
+    val haptic = LocalHapticFeedback.current
     var inputText by remember { mutableStateOf(currentValue) }
 
     val errInvalid = stringResource(R.string.err_invalid_number)
@@ -76,12 +81,16 @@ fun CustomValueInputContent(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End
         ) {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onDismiss()
+            }) {
                 Text(stringResource(R.string.btn_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             BallisticButton(
                 onClick = {
                     if (parsedValue != null) {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onApply(parsedValue)
                         onDismiss()
                     }
@@ -99,7 +108,7 @@ fun CustomValueInputContent(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CustomValueDialog(
+fun BallisticCustomValueBottomSheet(
     title: String,
     label: String,
     currentValue: String,
@@ -126,5 +135,33 @@ fun CustomValueDialog(
                 keyboardType = keyboardType
             )
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticCustomValueBottomSheetLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        CustomValueInputContent(
+            label = "Custom Distance",
+            currentValue = "100.0",
+            onDismiss = {},
+            onApply = {},
+            validate = { null }
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticCustomValueBottomSheetDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        CustomValueInputContent(
+            label = "Custom Distance",
+            currentValue = "100.0",
+            onDismiss = {},
+            onApply = {},
+            validate = { null }
+        )
     }
 }

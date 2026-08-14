@@ -14,6 +14,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -21,9 +22,10 @@ import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
+import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
-fun CalibrationDotStyleIcon(
+fun BallisticCalibrationDotStyleIcon(
     style: CalibrationDotStyle,
     color: Color = Color(0xFF00E5FF),
     size: Dp = 36.dp,
@@ -156,7 +158,7 @@ fun CalibrationDotStyleIcon(
 }
 
 @Composable
-fun AimDotStyleIcon(
+fun BallisticAimDotStyleIcon(
     style: AimDotStyle,
     color: Color = Color(0xFFFFD600),
     size: Dp = 36.dp,
@@ -284,7 +286,7 @@ fun AimDotStyleIcon(
 }
 
 @Composable
-fun ShotDotStyleIcon(
+fun BallisticShotDotStyleIcon(
     style: ShotDotStyle,
     color: Color = Color(0xFF00FF66),
     size: Dp = 36.dp,
@@ -403,7 +405,7 @@ fun ShotDotStyleIcon(
 }
 
 @Composable
-fun MoaDotStyleIcon(
+fun BallisticMoaDotStyleIcon(
     style: MoaDotStyle,
     color: Color = Color(0xFFFF1744),
     size: Dp = 36.dp,
@@ -516,5 +518,21 @@ fun MoaDotStyleIcon(
                 drawCircle(color, radius = 2.5f, center = center)
             }
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticDotStylePreviewIconLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICLE)
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticDotStylePreviewIconDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICLE)
     }
 }

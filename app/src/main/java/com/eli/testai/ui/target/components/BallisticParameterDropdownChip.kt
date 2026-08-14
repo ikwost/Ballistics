@@ -7,10 +7,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.ui.components.BallisticDropdownChip
 import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
+import com.eli.testai.ui.components.picker.CustomValueInputContent
 import com.eli.testai.ui.components.picker.ParameterExplanation
+import com.eli.testai.ui.theme.TestAiTheme
 
+/**
+ * Dropdown selector chip integrating BallisticDropdownChip with BallisticPickerBottomSheet and custom value inputs.
+ */
 @Composable
 fun <T> BallisticParameterDropdownChip(
     label: String,
@@ -19,6 +25,7 @@ fun <T> BallisticParameterDropdownChip(
     optionLabel: @Composable (T) -> String,
     onOptionSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
+    selectedItem: T? = null,
     onCustomClicked: (() -> Unit)? = null,
     customOptionLabel: String? = null,
     customInputLabel: String? = null,
@@ -37,14 +44,14 @@ fun <T> BallisticParameterDropdownChip(
         modifier = modifier
     )
 
-    if (showSheet) {
-
+    if (showSheet && options.isNotEmpty()) {
         val hasCustomInput = customInputLabel != null && customCurrentValue != null && onApplyCustom != null && customValidate != null
+        val activeSelectedItem = selectedItem ?: options.firstOrNull() ?: options[0]
 
         BallisticPickerBottomSheet(
             title = label,
             items = options,
-            selectedItem = options.firstOrNull() ?: options[0],
+            selectedItem = activeSelectedItem,
             itemLabel = optionLabel,
             onOptionSelected = onOptionSelected,
             onDismiss = { showSheet = false },
@@ -63,6 +70,34 @@ fun <T> BallisticParameterDropdownChip(
                 }
             } else null,
             explanation = explanation
+        )
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticParameterDropdownChipLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticParameterDropdownChip(
+            label = "Distance",
+            selectedValueText = "100.0 yd",
+            options = listOf("100.0 yd", "200.0 yd", "300.0 yd"),
+            optionLabel = { it },
+            onOptionSelected = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticParameterDropdownChipDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticParameterDropdownChip(
+            label = "Distance",
+            selectedValueText = "100.0 yd",
+            options = listOf("100.0 yd", "200.0 yd", "300.0 yd"),
+            optionLabel = { it },
+            onOptionSelected = {}
         )
     }
 }

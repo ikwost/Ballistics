@@ -19,10 +19,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.domain.model.CalibrationDotStyle
+import com.eli.testai.ui.components.BallisticCalibrationDotStyleIcon
+import com.eli.testai.ui.theme.TestAiTheme
 
+/**
+ * Horizontal scrollable row presenting custom dot/reticle style selection cards.
+ */
 @Composable
 fun <T> DotStyleSelectionRow(
     title: String,
@@ -33,6 +42,8 @@ fun <T> DotStyleSelectionRow(
     renderIcon: @Composable (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptic = LocalHapticFeedback.current
+
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = title,
@@ -65,7 +76,12 @@ fun <T> DotStyleSelectionRow(
                     ),
                     modifier = Modifier.selectable(
                         selected = isSelected,
-                        onClick = { onOptionSelected(option) },
+                        onClick = {
+                            if (!isSelected) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onOptionSelected(option)
+                            }
+                        },
                         role = Role.RadioButton
                     )
                 ) {
@@ -88,5 +104,35 @@ fun <T> DotStyleSelectionRow(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun DotStyleSelectionRowLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        DotStyleSelectionRow(
+            title = "Calibration Dot Style",
+            options = CalibrationDotStyle.entries,
+            selectedOption = CalibrationDotStyle.PRECISION_RETICLE,
+            onOptionSelected = {},
+            optionTitle = { it.displayName },
+            renderIcon = { BallisticCalibrationDotStyleIcon(style = it) }
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun DotStyleSelectionRowDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        DotStyleSelectionRow(
+            title = "Calibration Dot Style",
+            options = CalibrationDotStyle.entries,
+            selectedOption = CalibrationDotStyle.PRECISION_RETICLE,
+            onOptionSelected = {},
+            optionTitle = { it.displayName },
+            renderIcon = { BallisticCalibrationDotStyleIcon(style = it) }
+        )
     }
 }

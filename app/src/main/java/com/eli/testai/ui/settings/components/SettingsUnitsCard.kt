@@ -70,7 +70,7 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
-        SettingRowDropdown(
+        SettingRowSegmentedControl(
             label = stringResource(R.string.scale_unit_override_label),
             selectedText = if (scaleUnit == MeasurementUnit.INCHES) "Inches (in)" else "Centimeters (cm)",
             options = MeasurementUnit.entries,
@@ -82,7 +82,7 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
-        SettingRowDropdown(
+        SettingRowSegmentedControl(
             label = stringResource(R.string.distance_unit_override_label),
             selectedText = if (distanceUnit == DistanceUnit.YARDS) "Yards (yd)" else "Meters (m)",
             options = DistanceUnit.entries,
@@ -94,7 +94,7 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
-        SettingRowDropdown(
+        SettingRowSegmentedControl(
             label = stringResource(R.string.turret_unit_override_label),
             selectedText = turretIncrement.shortLabel,
             options = TurretIncrement.entries,

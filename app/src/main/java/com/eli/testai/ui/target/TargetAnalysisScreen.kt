@@ -31,10 +31,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.ui.target.components.BallisticAnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
-import com.eli.testai.ui.target.components.BallisticStatsCard
 import com.eli.testai.ui.target.components.ModeInstructionBanner
 import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
+import com.eli.testai.ui.target.components.TargetGroupStatsCard
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
@@ -346,7 +346,7 @@ private fun TargetAnalysisSuccessContent(
                     exit = shrinkVertically() + fadeOut(),
                     modifier = Modifier.align(Alignment.BottomCenter)
                 ) {
-                    BallisticStatsCard(
+                    TargetGroupStatsCard(
                         calibration = successState.calibration,
                         activeGroup = successState.activeGroup,
                         result = successState.result

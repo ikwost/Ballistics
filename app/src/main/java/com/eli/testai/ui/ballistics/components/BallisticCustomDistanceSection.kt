@@ -24,8 +24,8 @@ import com.eli.testai.ui.components.BallisticButton
 import com.eli.testai.ui.components.BallisticButtonVariant
 import com.eli.testai.ui.components.picker.BallisticMultiSelectBottomSheet
 import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
+import com.eli.testai.ui.components.picker.CustomValueInputContent
 import com.eli.testai.ui.components.picker.ParameterExplanations
-import com.eli.testai.ui.target.components.CustomValueInputContent
 
 @Composable
 fun BallisticCustomDistanceSection(

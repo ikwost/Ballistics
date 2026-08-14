@@ -19,11 +19,11 @@ import com.eli.testai.domain.model.DotColorPreset
 import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.UserSettings
-import com.eli.testai.ui.components.AimDotStyleIcon
-import com.eli.testai.ui.components.CalibrationDotStyleIcon
-import com.eli.testai.ui.components.DotColorGradientSlider
-import com.eli.testai.ui.components.MoaDotStyleIcon
-import com.eli.testai.ui.components.ShotDotStyleIcon
+import com.eli.testai.ui.components.BallisticAimDotStyleIcon
+import com.eli.testai.ui.components.BallisticCalibrationDotStyleIcon
+import com.eli.testai.ui.components.BallisticDotColorGradientSlider
+import com.eli.testai.ui.components.BallisticMoaDotStyleIcon
+import com.eli.testai.ui.components.BallisticShotDotStyleIcon
 
 @Composable
 fun SettingsCanvasCard(
@@ -58,13 +58,13 @@ fun SettingsCanvasCard(
             selectedOption = settings.calibrationDotStyle,
             onOptionSelected = onSelectCalibrationDotStyle,
             optionTitle = { it.displayName },
-            renderIcon = { style -> CalibrationDotStyleIcon(style = style, color = calibrationColor) }
+            renderIcon = { style -> BallisticCalibrationDotStyleIcon(style = style, color = calibrationColor) }
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // Calibration Dot Color Picker
-        DotColorGradientSlider(
+        BallisticDotColorGradientSlider(
             title = stringResource(R.string.calibration_dot_color_title),
             selectedColor = settings.calibrationDotColor,
             onColorSelected = onSelectCalibrationDotColor
@@ -81,13 +81,13 @@ fun SettingsCanvasCard(
             selectedOption = settings.aimDotStyle,
             onOptionSelected = onSelectAimDotStyle,
             optionTitle = { it.displayName },
-            renderIcon = { style -> AimDotStyleIcon(style = style, color = aimColor) }
+            renderIcon = { style -> BallisticAimDotStyleIcon(style = style, color = aimColor) }
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // Aim Point Color Picker
-        DotColorGradientSlider(
+        BallisticDotColorGradientSlider(
             title = stringResource(R.string.aim_dot_color_title),
             selectedColor = settings.aimDotColor,
             onColorSelected = onSelectAimDotColor
@@ -104,13 +104,13 @@ fun SettingsCanvasCard(
             selectedOption = settings.shotDotStyle,
             onOptionSelected = onSelectShotDotStyle,
             optionTitle = { it.displayName },
-            renderIcon = { style -> ShotDotStyleIcon(style = style, color = shotColor) }
+            renderIcon = { style -> BallisticShotDotStyleIcon(style = style, color = shotColor) }
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // Shot Impact Color Picker
-        DotColorGradientSlider(
+        BallisticDotColorGradientSlider(
             title = stringResource(R.string.shot_dot_color_title),
             selectedColor = settings.shotDotColor,
             onColorSelected = onSelectShotDotColor
@@ -127,13 +127,13 @@ fun SettingsCanvasCard(
             selectedOption = settings.moaDotStyle,
             onOptionSelected = onSelectMoaDotStyle,
             optionTitle = { it.displayName },
-            renderIcon = { style -> MoaDotStyleIcon(style = style, color = moaColor) }
+            renderIcon = { style -> BallisticMoaDotStyleIcon(style = style, color = moaColor) }
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // MOA Group Center (MPI) Color Picker
-        DotColorGradientSlider(
+        BallisticDotColorGradientSlider(
             title = stringResource(R.string.moa_dot_color_title),
             selectedColor = settings.moaDotColor,
             onColorSelected = onSelectMoaDotColor

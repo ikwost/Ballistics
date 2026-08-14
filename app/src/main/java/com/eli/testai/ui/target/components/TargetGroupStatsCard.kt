@@ -35,16 +35,25 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.R
+import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.ui.theme.TestAiTheme
 import com.eli.testai.ui.theme.withTabularDigits
 
+/**
+ * Tactical target analysis shot group calculation statistics card.
+ * Displays group title, shot count badge, recommended scope/sight turret adjustments,
+ * extreme spread size, and angular MOA/MIL measurements.
+ */
 @Composable
-fun BallisticStatsCard(
+fun TargetGroupStatsCard(
     calibration: TargetCalibration,
     activeGroup: ShotGroup?,
     result: ShotGroupResult?,
@@ -244,4 +253,74 @@ fun BallisticStatsCard(
     }
 }
 
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun TargetGroupStatsCardLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        TargetGroupStatsCard(
+            calibration = TargetCalibration(
+                referenceP1 = null,
+                referenceP2 = null,
+                distanceValue = 100.0f,
+                distanceUnit = DistanceUnit.YARDS,
+                unit = MeasurementUnit.INCHES
+            ),
+            activeGroup = ShotGroup(
+                id = "1",
+                name = "Group A",
+                colorHex = 0xFFFF0000
+            ),
+            result = ShotGroupResult(
+                extremeSpreadInches = 0.85f,
+                extremeSpreadMOA = 0.81f,
+                extremeSpreadMIL = 0.24f,
+                meanPointOfImpactXInches = 0.1f,
+                meanPointOfImpactYInches = 0.2f,
+                elevationOffsetMOA = 0.5f,
+                windageOffsetMOA = 0.25f,
+                elevationClicks = 2,
+                windageClicks = -1,
+                turretIncrement = TurretIncrement.MOA_QUARTER,
+                shotCount = 5,
+                furthestShotIndexA = 0,
+                furthestShotIndexB = 1
+            )
+        )
+    }
+}
 
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun TargetGroupStatsCardDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        TargetGroupStatsCard(
+            calibration = TargetCalibration(
+                referenceP1 = null,
+                referenceP2 = null,
+                distanceValue = 100.0f,
+                distanceUnit = DistanceUnit.YARDS,
+                unit = MeasurementUnit.INCHES
+            ),
+            activeGroup = ShotGroup(
+                id = "1",
+                name = "Group A",
+                colorHex = 0xFFFF0000
+            ),
+            result = ShotGroupResult(
+                extremeSpreadInches = 0.85f,
+                extremeSpreadMOA = 0.81f,
+                extremeSpreadMIL = 0.24f,
+                meanPointOfImpactXInches = 0.1f,
+                meanPointOfImpactYInches = 0.2f,
+                elevationOffsetMOA = 0.5f,
+                windageOffsetMOA = 0.25f,
+                elevationClicks = 2,
+                windageClicks = -1,
+                turretIncrement = TurretIncrement.MOA_QUARTER,
+                shotCount = 5,
+                furthestShotIndexA = 0,
+                furthestShotIndexB = 1
+            )
+        )
+    }
+}

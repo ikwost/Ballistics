@@ -35,8 +35,10 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.domain.model.DotColorPreset
+import com.eli.testai.ui.theme.TestAiTheme
 import kotlin.math.roundToInt
 
 /**
@@ -59,7 +61,7 @@ private val orderedPresets = listOf(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DotColorGradientSlider(
+fun BallisticDotColorGradientSlider(
     title: String,
     selectedColor: DotColorPreset,
     onColorSelected: (DotColorPreset) -> Unit,
@@ -72,7 +74,6 @@ fun DotColorGradientSlider(
     }
     var sliderPosition by remember { mutableFloatStateOf(targetIndex) }
 
-    // Sync external selectedColor changes (e.g. reset defaults) without interrupting active drag
     LaunchedEffect(selectedColor) {
         val currentNearestIndex = sliderPosition.roundToInt().coerceIn(0, orderedPresets.lastIndex)
         if (orderedPresets[currentNearestIndex] != selectedColor) {
@@ -104,7 +105,6 @@ fun DotColorGradientSlider(
 
     val nearestPresetIndex = clampedPos.roundToInt().coerceIn(0, orderedPresets.lastIndex)
     val currentPreset = orderedPresets[nearestPresetIndex]
-    val formattedHex = "#${"%06X".format(currentPreset.hex and 0xFFFFFFL)}"
 
     Column(
         modifier = modifier
@@ -173,5 +173,29 @@ fun DotColorGradientSlider(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticDotColorGradientSliderLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticDotColorGradientSlider(
+            title = "Calibration Dot Color",
+            selectedColor = DotColorPreset.ELECTRIC_BLUE,
+            onColorSelected = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticDotColorGradientSliderDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticDotColorGradientSlider(
+            title = "Calibration Dot Color",
+            selectedColor = DotColorPreset.ELECTRIC_BLUE,
+            onColorSelected = {}
+        )
     }
 }
