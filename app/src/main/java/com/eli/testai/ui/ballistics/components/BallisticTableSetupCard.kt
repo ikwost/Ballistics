@@ -183,7 +183,7 @@ fun BallisticTableSetupCard(
                         val isMetric = state.isMetric
                         val focusManager = LocalFocusManager.current
 
-                        var velocityInput by remember(state.params.muzzleVelocityMps, isMetric) {
+                        var velocityInput by remember {
                             val displayVal = if (isMetric) {
                                 state.params.muzzleVelocityMps
                             } else {
@@ -191,8 +191,18 @@ fun BallisticTableSetupCard(
                             }
                             mutableStateOf("%.0f".format(displayVal))
                         }
-                        var bcInput by remember(state.params.ballisticCoefficientG1) {
+                        var bcInput by remember {
                             mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
+                        }
+
+                        androidx.compose.runtime.LaunchedEffect(state.params.ammoPreset, isMetric) {
+                            val displayVal = if (isMetric) {
+                                state.params.muzzleVelocityMps
+                            } else {
+                                state.params.muzzleVelocityMps * MPS_TO_FPS
+                            }
+                            velocityInput = "%.0f".format(displayVal)
+                            bcInput = "%.3f".format(state.params.ballisticCoefficientG1)
                         }
 
                         val errReq = stringResource(R.string.err_required)

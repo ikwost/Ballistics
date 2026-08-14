@@ -15,6 +15,9 @@ import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
+import com.eli.testai.ui.favorites.util.ProfileFormSnapshot
+import com.eli.testai.ui.favorites.util.ProfileFormSnapshotMapper
+import com.eli.testai.ui.favorites.util.ProfileUnitConverter
 import com.eli.testai.util.TargetImageFileHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +32,6 @@ import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
 import kotlin.math.abs
-import kotlin.math.round
 import kotlin.math.roundToInt
 
 @HiltViewModel
@@ -39,33 +41,13 @@ class AddEditProfileViewModel @Inject constructor(
     private val imageFileHelper: TargetImageFileHelper
 ) : ViewModel() {
 
-    private data class FormSnapshot(
-        val title: String,
-        val gunType: GunTypePreset,
-        val caliber: CaliberPreset,
-        val turret: TurretIncrement,
-        val riser: RiserPreset,
-        val ammoPreset: AmmoTrajectoryPreset?,
-        val grain: String,
-        val bc: String,
-        val velocity: String,
-        val isMps: Boolean,
-        val isMetric: Boolean,
-        val distance: String,
-        val distanceUnit: DistanceUnit,
-        val zeroDistance: String,
-        val unit: MeasurementUnit,
-        val notes: String,
-        val imageUri: String?
-    )
-
     private val _uiState = MutableStateFlow(AddEditProfileUiState())
     val uiState: StateFlow<AddEditProfileUiState> = _uiState.asStateFlow()
 
     private val _saveSuccessEvent = MutableSharedFlow<Unit>()
     val saveSuccessEvent: SharedFlow<Unit> = _saveSuccessEvent.asSharedFlow()
 
-    private var initialSnapshot: FormSnapshot? = null
+    private var initialSnapshot: ProfileFormSnapshot? = null
     private var isInitialized = false
     private val pendingImageDeletions = mutableListOf<String>()
 
@@ -104,110 +86,77 @@ class AddEditProfileViewModel @Inject constructor(
         val velocityValue = editingProfile?.velocityFps ?: activeCalibration?.metadata?.velocityFps ?: "3000"
         val ballisticCoefficient = editingProfile?.ballisticCoefficient?.toString() ?: "0.243"
         val selectedDistanceUnit = if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
-        val rawDistanceYards = editingProfile?.distanceYards
-            ?: activeCalibration?.distanceValue ?: 100f
-        val rawZeroDistanceYards = editingProfile?.zeroDistanceYards
-            ?: activeCalibration?.zeroDistanceValue ?: 100f
+        val rawDistanceYards = editingProfile?.distanceYards ?: activeCalibration?.distanceValue ?: 100f
+        val rawZeroDistanceYards = editingProfile?.zeroDistanceYards ?: activeCalibration?.zeroDistanceValue ?: 100f
 
-        val distanceValue = if (selectedDistanceUnit == DistanceUnit.METERS) {
-            convertYardsToMetersString(rawDistanceYards)
-        } else {
-            formatWholeOrDecimal(rawDistanceYards)
-        }
-
-        val zeroDistanceValue = if (selectedDistanceUnit == DistanceUnit.METERS) {
-            convertYardsToMetersString(rawZeroDistanceYards)
-        } else {
-            formatWholeOrDecimal(rawZeroDistanceYards)
-        }
-
+        val distanceValue = ProfileUnitConverter.formatDistanceValue(rawDistanceYards, selectedDistanceUnit)
+        val zeroDistanceValue = ProfileUnitConverter.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit)
         val selectedUnit = if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
         val notes = editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: ""
         val selectedImageUri = editingProfile?.imageUri
 
-        initialSnapshot = FormSnapshot(
-            title = profileTitle,
-            gunType = selectedGunType,
-            caliber = selectedCaliber,
-            turret = selectedTurret,
-            riser = selectedRiser,
-            ammoPreset = null,
-            grain = bulletGrain,
-            bc = ballisticCoefficient,
-            velocity = velocityValue,
-            isMps = isMetric,
+        val initialState = AddEditProfileUiState(
+            id = editingProfile?.id,
+            isEditing = isEditing,
+            profileTitle = profileTitle,
+            selectedGunType = selectedGunType,
+            selectedCaliber = selectedCaliber,
+            selectedTurret = selectedTurret,
+            selectedRiser = selectedRiser,
+            bulletGrain = bulletGrain,
+            velocityValue = velocityValue,
+            isVelocityMps = isMetric,
             isMetric = isMetric,
-            distance = distanceValue,
-            distanceUnit = selectedDistanceUnit,
-            zeroDistance = zeroDistanceValue,
-            unit = selectedUnit,
+            ballisticCoefficient = ballisticCoefficient,
+            distanceValue = distanceValue,
+            selectedDistanceUnit = selectedDistanceUnit,
+            zeroDistanceValue = zeroDistanceValue,
+            selectedUnit = selectedUnit,
             notes = notes,
-            imageUri = selectedImageUri
+            selectedImageUri = selectedImageUri,
+            nameErrorResId = validateProfileInputUseCase.validateTitle(profileTitle),
+            grainErrorResId = if (bulletGrain.isBlank()) null else validateProfileInputUseCase.validateGrain(bulletGrain),
+            bcErrorResId = validateProfileInputUseCase.validateBc(ballisticCoefficient),
+            velocityErrorResId = validateProfileInputUseCase.validateVelocity(velocityValue, isMetric),
+            distanceErrorResId = validateProfileInputUseCase.validateDistance(distanceValue, selectedDistanceUnit),
+            zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(zeroDistanceValue, selectedDistanceUnit),
+            notesErrorResId = validateProfileInputUseCase.validateNotes(notes),
+            isModified = false
         )
 
-        val initialTitleError = validateTitle(profileTitle)
-        val initialGrainError = validateGrain(bulletGrain)
-        val initialBcError = validateBc(ballisticCoefficient)
-        val initialVelError = validateVelocity(velocityValue, isMetric)
-        val initialDistError = validateDistance(distanceValue, selectedDistanceUnit)
-        val initialZeroDistError = validateZeroDistance(zeroDistanceValue, selectedDistanceUnit)
-        val initialNotesError = validateNotes(notes)
+        initialSnapshot = ProfileFormSnapshotMapper.fromState(initialState)
+        _uiState.value = initialState
+    }
 
-        _uiState.update {
-            it.copy(
-                id = editingProfile?.id,
-                isEditing = isEditing,
-                profileTitle = profileTitle,
-                selectedGunType = selectedGunType,
-                selectedCaliber = selectedCaliber,
-                selectedTurret = selectedTurret,
-                selectedRiser = selectedRiser,
-                bulletGrain = bulletGrain,
-                velocityValue = velocityValue,
-                isVelocityMps = isMetric,
-                isMetric = isMetric,
-                ballisticCoefficient = ballisticCoefficient,
-                distanceValue = distanceValue,
-                selectedDistanceUnit = selectedDistanceUnit,
-                zeroDistanceValue = zeroDistanceValue,
-                selectedUnit = selectedUnit,
-                notes = notes,
-                selectedImageUri = selectedImageUri,
-                nameErrorResId = initialTitleError,
-                grainErrorResId = initialGrainError,
-                bcErrorResId = initialBcError,
-                velocityErrorResId = initialVelError,
-                distanceErrorResId = initialDistError,
-                zeroDistanceErrorResId = initialZeroDistError,
-                notesErrorResId = initialNotesError,
-                isModified = false
-            )
+    private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {
+        _uiState.update { currentState ->
+            val updated = block(currentState)
+            updated.copy(isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated))
         }
     }
 
     fun onTitleChanged(newTitle: String) {
         val filtered = newTitle.take(50)
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
+        updateFormState { state ->
+            state.copy(
                 profileTitle = filtered,
-                nameErrorResId = validateTitle(filtered)
+                nameErrorResId = validateProfileInputUseCase.validateTitle(filtered)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onGunTypeSelected(preset: GunTypePreset) {
-        _uiState.update { currentState ->
+        updateFormState { state ->
             val matchingAmmo = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == preset.defaultCaliber }
             val newVelocity = matchingAmmo?.let {
-                if (currentState.isVelocityMps) it.defaultMuzzleVelocityMps.roundToInt().toString()
+                if (state.isVelocityMps) it.defaultMuzzleVelocityMps.roundToInt().toString()
                 else it.defaultMuzzleVelocityFps.roundToInt().toString()
-            } ?: currentState.velocityValue
+            } ?: state.velocityValue
 
-            val newBc = matchingAmmo?.defaultBCG1?.toString() ?: currentState.ballisticCoefficient
-            val newGrain = matchingAmmo?.defaultGrain?.toString() ?: currentState.bulletGrain
+            val newBc = matchingAmmo?.defaultBCG1?.toString() ?: state.ballisticCoefficient
+            val newGrain = matchingAmmo?.defaultGrain?.toString() ?: state.bulletGrain
 
-            val updated = currentState.copy(
+            state.copy(
                 selectedGunType = preset,
                 selectedCaliber = preset.defaultCaliber,
                 selectedTurret = preset.defaultTurret,
@@ -216,47 +165,28 @@ class AddEditProfileViewModel @Inject constructor(
                 ballisticCoefficient = newBc,
                 bulletGrain = newGrain,
                 showGunTypePicker = false,
-                velocityErrorResId = validateVelocity(newVelocity, currentState.isVelocityMps),
-                bcErrorResId = validateBc(newBc),
-                grainErrorResId = validateGrain(newGrain)
+                velocityErrorResId = validateProfileInputUseCase.validateVelocity(newVelocity, state.isVelocityMps),
+                bcErrorResId = validateProfileInputUseCase.validateBc(newBc),
+                grainErrorResId = validateProfileInputUseCase.validateGrain(newGrain)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onCaliberSelected(caliber: CaliberPreset) {
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
-                selectedCaliber = caliber,
-                showCaliberPicker = false
-            )
-            updated.copy(isModified = checkIsModified(updated))
-        }
+        updateFormState { it.copy(selectedCaliber = caliber, showCaliberPicker = false) }
     }
 
     fun onTurretSelected(turret: TurretIncrement) {
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
-                selectedTurret = turret,
-                showTurretPicker = false
-            )
-            updated.copy(isModified = checkIsModified(updated))
-        }
+        updateFormState { it.copy(selectedTurret = turret, showTurretPicker = false) }
     }
 
     fun onRiserSelected(riser: RiserPreset) {
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
-                selectedRiser = riser,
-                showRiserPicker = false
-            )
-            updated.copy(isModified = checkIsModified(updated))
-        }
+        updateFormState { it.copy(selectedRiser = riser, showRiserPicker = false) }
     }
 
     fun onAmmoPresetSelected(preset: AmmoTrajectoryPreset) {
-        _uiState.update { currentState ->
-            val newVelocity = if (currentState.isVelocityMps) {
+        updateFormState { state ->
+            val newVelocity = if (state.isVelocityMps) {
                 preset.defaultMuzzleVelocityMps.roundToInt().toString()
             } else {
                 preset.defaultMuzzleVelocityFps.roundToInt().toString()
@@ -264,199 +194,154 @@ class AddEditProfileViewModel @Inject constructor(
             val newGrain = preset.defaultGrain.toString()
             val newBc = preset.defaultBCG1.toString()
 
-            val updated = currentState.copy(
+            state.copy(
                 selectedAmmoPreset = preset,
                 selectedCaliber = preset.defaultCaliber,
                 bulletGrain = newGrain,
                 velocityValue = newVelocity,
                 ballisticCoefficient = newBc,
                 showAmmoPicker = false,
-                grainErrorResId = validateGrain(newGrain),
-                velocityErrorResId = validateVelocity(newVelocity, currentState.isVelocityMps),
-                bcErrorResId = validateBc(newBc)
+                grainErrorResId = validateProfileInputUseCase.validateGrain(newGrain),
+                velocityErrorResId = validateProfileInputUseCase.validateVelocity(newVelocity, state.isVelocityMps),
+                bcErrorResId = validateProfileInputUseCase.validateBc(newBc)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onGrainChanged(grain: String) {
-        val filtered = filterDecimal(grain, maxDecimals = 1)
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
+        val filtered = ProfileUnitConverter.filterDecimal(grain, maxDecimals = 1)
+        updateFormState { state ->
+            state.copy(
                 bulletGrain = filtered,
                 selectedAmmoPreset = null,
-                grainErrorResId = validateGrain(filtered)
+                grainErrorResId = validateProfileInputUseCase.validateGrain(filtered)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onBcChanged(bc: String) {
-        val filtered = filterDecimal(bc, maxDecimals = 3)
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
+        val filtered = ProfileUnitConverter.filterDecimal(bc, maxDecimals = 3)
+        updateFormState { state ->
+            state.copy(
                 ballisticCoefficient = filtered,
                 selectedAmmoPreset = null,
-                bcErrorResId = validateBc(filtered)
+                bcErrorResId = validateProfileInputUseCase.validateBc(filtered)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onVelocityChanged(velocity: String) {
         val filtered = velocity.filter { it.isDigit() }.take(5)
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
+        updateFormState { state ->
+            state.copy(
                 velocityValue = filtered,
                 selectedAmmoPreset = null,
-                velocityErrorResId = validateVelocity(filtered, currentState.isVelocityMps)
+                velocityErrorResId = validateProfileInputUseCase.validateVelocity(filtered, state.isVelocityMps)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onVelocityUnitToggled(toMps: Boolean) {
-        _uiState.update { currentState ->
-            if (currentState.isVelocityMps == toMps) return@update currentState
-
-            val velNum = currentState.velocityValue.toFloatOrNull()
-            val convertedVel = if (velNum != null) {
-                if (toMps) {
-                    convertFpsToMpsString(velNum)
-                } else {
-                    convertMpsToFpsString(velNum)
-                }
+        updateFormState { state ->
+            if (state.isVelocityMps == toMps) return@updateFormState state
+            val convertedVel = if (toMps) {
+                ProfileUnitConverter.fpsToMpsString(state.velocityValue)
             } else {
-                currentState.velocityValue
+                ProfileUnitConverter.mpsToFpsString(state.velocityValue)
             }
-
-            val updated = currentState.copy(
+            state.copy(
                 isVelocityMps = toMps,
-                velocityValue = convertedVel,
-                velocityErrorResId = validateVelocity(convertedVel, toMps)
+                velocityValue = convertedVel.ifEmpty { state.velocityValue },
+                velocityErrorResId = validateProfileInputUseCase.validateVelocity(convertedVel, toMps)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun toggleMetricSystem() {
-        _uiState.update { currentState ->
-            val targetMetric = !currentState.isMetric
+        updateFormState { state ->
+            val targetMetric = !state.isMetric
             val newDistanceUnit = if (targetMetric) DistanceUnit.METERS else DistanceUnit.YARDS
             val newUnit = if (targetMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
 
-            val distNum = currentState.distanceValue.toDoubleOrNull()
-            val zeroDistNum = currentState.zeroDistanceValue.toDoubleOrNull()
-            val velNum = currentState.velocityValue.toDoubleOrNull()
+            val distNum = state.distanceValue.toFloatOrNull()
+            val zeroDistNum = state.zeroDistanceValue.toFloatOrNull()
 
-            val newDist = if (distNum != null) {
-                if (targetMetric) formatTwoDecimals(distNum * 0.9144) else formatTwoDecimals(distNum / 0.9144)
-            } else currentState.distanceValue
+            val newDist = if (distNum != null) ProfileUnitConverter.formatDistanceValue(distNum, newDistanceUnit) else state.distanceValue
+            val newZeroDist = if (zeroDistNum != null) ProfileUnitConverter.formatDistanceValue(zeroDistNum, newDistanceUnit) else state.zeroDistanceValue
+            val newVel = if (targetMetric) ProfileUnitConverter.fpsToMpsString(state.velocityValue) else ProfileUnitConverter.mpsToFpsString(state.velocityValue)
 
-            val newZeroDist = if (zeroDistNum != null) {
-                if (targetMetric) formatTwoDecimals(zeroDistNum * 0.9144) else formatTwoDecimals(zeroDistNum / 0.9144)
-            } else currentState.zeroDistanceValue
-
-            val newVel = if (velNum != null) {
-                if (targetMetric) formatTwoDecimals(velNum * 0.3048) else formatTwoDecimals(velNum / 0.3048)
-            } else currentState.velocityValue
-
-            val updated = currentState.copy(
+            state.copy(
                 isMetric = targetMetric,
                 selectedDistanceUnit = newDistanceUnit,
                 selectedUnit = newUnit,
                 isVelocityMps = targetMetric,
-                distanceValue = newDist,
-                zeroDistanceValue = newZeroDist,
-                velocityValue = newVel,
-                distanceErrorResId = validateDistance(newDist, newDistanceUnit),
-                zeroDistanceErrorResId = validateZeroDistance(newZeroDist, newDistanceUnit),
-                velocityErrorResId = validateVelocity(newVel, targetMetric)
+                distanceValue = newDist.ifEmpty { state.distanceValue },
+                zeroDistanceValue = newZeroDist.ifEmpty { state.zeroDistanceValue },
+                velocityValue = newVel.ifEmpty { state.velocityValue },
+                distanceErrorResId = validateProfileInputUseCase.validateDistance(newDist, newDistanceUnit),
+                zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(newZeroDist, newDistanceUnit),
+                velocityErrorResId = validateProfileInputUseCase.validateVelocity(newVel, targetMetric)
             )
-            updated.copy(isModified = checkIsModified(updated))
-        }
-    }
-
-    private fun formatTwoDecimals(value: Double): String {
-        val rounded = round(value)
-        return if (abs(value - rounded) < 0.005) {
-            rounded.toInt().toString()
-        } else {
-            String.format(java.util.Locale.US, "%.2f", value)
         }
     }
 
     fun onDistanceChanged(distance: String) {
-        val filtered = filterDecimal(distance, maxDecimals = 1)
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
+        val filtered = ProfileUnitConverter.filterDecimal(distance, maxDecimals = 1)
+        updateFormState { state ->
+            state.copy(
                 distanceValue = filtered,
-                distanceErrorResId = validateDistance(filtered, currentState.selectedDistanceUnit)
+                distanceErrorResId = validateProfileInputUseCase.validateDistance(filtered, state.selectedDistanceUnit)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onZeroDistanceChanged(zeroDistance: String) {
-        val filtered = filterDecimal(zeroDistance, maxDecimals = 1)
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
+        val filtered = ProfileUnitConverter.filterDecimal(zeroDistance, maxDecimals = 1)
+        updateFormState { state ->
+            state.copy(
                 zeroDistanceValue = filtered,
-                zeroDistanceErrorResId = validateZeroDistance(filtered, currentState.selectedDistanceUnit)
+                zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(filtered, state.selectedDistanceUnit)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onDistanceUnitChanged(unit: DistanceUnit) {
-        _uiState.update { currentState ->
-            if (currentState.selectedDistanceUnit == unit) return@update currentState
-
-            val distNum = currentState.distanceValue.toFloatOrNull()
-            val zeroDistNum = currentState.zeroDistanceValue.toFloatOrNull()
+        updateFormState { state ->
+            if (state.selectedDistanceUnit == unit) return@updateFormState state
+            val distNum = state.distanceValue.toFloatOrNull()
+            val zeroDistNum = state.zeroDistanceValue.toFloatOrNull()
 
             val newDist = if (distNum != null) {
-                if (unit == DistanceUnit.METERS) {
-                    convertYardsToMetersString(distNum)
-                } else {
-                    convertMetersToYardsString(distNum)
-                }
-            } else currentState.distanceValue
+                if (unit == DistanceUnit.METERS) ProfileUnitConverter.convertYardsToMetersString(distNum)
+                else ProfileUnitConverter.convertMetersToYardsString(distNum)
+            } else state.distanceValue
 
             val newZeroDist = if (zeroDistNum != null) {
-                if (unit == DistanceUnit.METERS) {
-                    convertYardsToMetersString(zeroDistNum)
-                } else {
-                    convertMetersToYardsString(zeroDistNum)
-                }
-            } else currentState.zeroDistanceValue
+                if (unit == DistanceUnit.METERS) ProfileUnitConverter.convertYardsToMetersString(zeroDistNum)
+                else ProfileUnitConverter.convertMetersToYardsString(zeroDistNum)
+            } else state.zeroDistanceValue
 
-            val updated = currentState.copy(
+            state.copy(
                 selectedDistanceUnit = unit,
                 distanceValue = newDist,
                 zeroDistanceValue = newZeroDist,
-                distanceErrorResId = validateDistance(newDist, unit),
-                zeroDistanceErrorResId = validateZeroDistance(newZeroDist, unit)
+                distanceErrorResId = validateProfileInputUseCase.validateDistance(newDist, unit),
+                zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(newZeroDist, unit)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
     fun onUnitChanged(unit: MeasurementUnit) {
-        _uiState.update { currentState ->
-            val updated = currentState.copy(selectedUnit = unit)
-            updated.copy(isModified = checkIsModified(updated))
-        }
+        updateFormState { it.copy(selectedUnit = unit) }
     }
 
     fun onNotesChanged(notes: String) {
         val filtered = notes.take(300)
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
+        updateFormState { state ->
+            state.copy(
                 notes = filtered,
-                notesErrorResId = validateNotes(filtered)
+                notesErrorResId = validateProfileInputUseCase.validateNotes(filtered)
             )
-            updated.copy(isModified = checkIsModified(updated))
         }
     }
 
@@ -473,12 +358,8 @@ class AddEditProfileViewModel @Inject constructor(
         if (oldUri != null && oldUri != uri) {
             pendingImageDeletions.add(oldUri)
         }
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
-                selectedImageUri = uri,
-                showImagePickerSheet = false
-            )
-            updated.copy(isModified = checkIsModified(updated))
+        updateFormState { state ->
+            state.copy(selectedImageUri = uri, showImagePickerSheet = false)
         }
     }
 
@@ -487,12 +368,8 @@ class AddEditProfileViewModel @Inject constructor(
         if (oldUri != null) {
             pendingImageDeletions.add(oldUri)
         }
-        _uiState.update { currentState ->
-            val updated = currentState.copy(
-                selectedImageUri = null,
-                showImagePickerSheet = false
-            )
-            updated.copy(isModified = checkIsModified(updated))
+        updateFormState { state ->
+            state.copy(selectedImageUri = null, showImagePickerSheet = false)
         }
     }
 
@@ -527,26 +404,13 @@ class AddEditProfileViewModel @Inject constructor(
     fun saveProfile() {
         viewModelScope.launch {
             val currentState = _uiState.value
-            val rawDist = currentState.distanceValue.toFloatOrNull() ?: 100f
-            val rawZeroDist = currentState.zeroDistanceValue.toFloatOrNull() ?: rawDist
-
-            val finalDistanceYards = if (currentState.selectedDistanceUnit == DistanceUnit.METERS) {
-                rawDist * 1.09361f
-            } else {
-                rawDist
-            }
-
-            val finalZeroDistanceYards = if (currentState.selectedDistanceUnit == DistanceUnit.METERS) {
-                rawZeroDist * 1.09361f
-            } else {
-                rawZeroDist
-            }
-
+            val finalDistanceYards = ProfileUnitConverter.parseDistanceToYards(currentState.distanceValue, currentState.selectedDistanceUnit) ?: 100f
+            val finalZeroDistanceYards = ProfileUnitConverter.parseDistanceToYards(currentState.zeroDistanceValue, currentState.selectedDistanceUnit) ?: finalDistanceYards
             val bc = currentState.ballisticCoefficient.toFloatOrNull() ?: 0.243f
 
             val rawVel = currentState.velocityValue.toFloatOrNull() ?: 0f
             val finalVelocityFps = if (currentState.isVelocityMps && rawVel > 0f) {
-                (rawVel * 3.28084f).roundToInt().toString()
+                ProfileUnitConverter.mpsToFpsString(currentState.velocityValue)
             } else {
                 currentState.velocityValue
             }
@@ -592,133 +456,17 @@ class AddEditProfileViewModel @Inject constructor(
                     val err = saveResult.error
                     _uiState.update { state ->
                         when (err) {
-                            is ProfileSaveError.EmptyTitle, is ProfileSaveError.DuplicateTitle -> {
-                                state.copy(nameErrorResId = err.messageResId)
-                            }
-                            is ProfileSaveError.InvalidVelocity -> {
-                                state.copy(velocityErrorResId = err.messageResId)
-                            }
-                            is ProfileSaveError.InvalidBallisticCoefficient -> {
-                                state.copy(bcErrorResId = err.messageResId)
-                            }
-                            is ProfileSaveError.InvalidDistance -> {
-                                state.copy(distanceErrorResId = err.messageResId)
-                            }
-                            is ProfileSaveError.InvalidZeroDistance -> {
-                                state.copy(zeroDistanceErrorResId = err.messageResId)
-                            }
-                            is ProfileSaveError.InvalidGrain -> {
-                                state.copy(grainErrorResId = err.messageResId)
-                            }
-                            is ProfileSaveError.DatabaseError -> {
-                                state.copy(nameErrorResId = err.messageResId)
-                            }
+                            is ProfileSaveError.EmptyTitle, is ProfileSaveError.DuplicateTitle -> state.copy(nameErrorResId = err.messageResId)
+                            is ProfileSaveError.InvalidVelocity -> state.copy(velocityErrorResId = err.messageResId)
+                            is ProfileSaveError.InvalidBallisticCoefficient -> state.copy(bcErrorResId = err.messageResId)
+                            is ProfileSaveError.InvalidDistance -> state.copy(distanceErrorResId = err.messageResId)
+                            is ProfileSaveError.InvalidZeroDistance -> state.copy(zeroDistanceErrorResId = err.messageResId)
+                            is ProfileSaveError.InvalidGrain -> state.copy(grainErrorResId = err.messageResId)
+                            is ProfileSaveError.DatabaseError -> state.copy(nameErrorResId = err.messageResId)
                         }
                     }
                 }
             }
-        }
-    }
-
-    private fun checkIsModified(state: AddEditProfileUiState): Boolean {
-        val snapshot = initialSnapshot ?: return state.profileTitle.isNotBlank() ||
-                state.bulletGrain.isNotBlank() ||
-                state.notes.isNotBlank() ||
-                state.selectedImageUri != null
-        return state.profileTitle != snapshot.title ||
-                state.selectedGunType != snapshot.gunType ||
-                state.selectedCaliber != snapshot.caliber ||
-                state.selectedTurret != snapshot.turret ||
-                state.selectedRiser != snapshot.riser ||
-                state.bulletGrain != snapshot.grain ||
-                state.ballisticCoefficient != snapshot.bc ||
-                state.velocityValue != snapshot.velocity ||
-                state.isVelocityMps != snapshot.isMps ||
-                state.distanceValue != snapshot.distance ||
-                state.selectedDistanceUnit != snapshot.distanceUnit ||
-                state.zeroDistanceValue != snapshot.zeroDistance ||
-                state.selectedUnit != snapshot.unit ||
-                state.notes != snapshot.notes ||
-                state.selectedImageUri != snapshot.imageUri
-    }
-
-    private fun validateTitle(title: String): Int? {
-        return validateProfileInputUseCase.validateTitle(title)
-    }
-
-    private fun validateGrain(grain: String): Int? {
-        if (grain.isBlank()) return null
-        return validateProfileInputUseCase.validateGrain(grain)
-    }
-
-    private fun validateBc(bc: String): Int? {
-        return validateProfileInputUseCase.validateBc(bc)
-    }
-
-    private fun validateVelocity(velocity: String, isMps: Boolean): Int? {
-        return validateProfileInputUseCase.validateVelocity(velocity, isMps)
-    }
-
-    private fun validateDistance(distance: String, unit: DistanceUnit): Int? {
-        return validateProfileInputUseCase.validateDistance(distance, unit)
-    }
-
-    private fun validateZeroDistance(zeroDistance: String, unit: DistanceUnit): Int? {
-        return validateProfileInputUseCase.validateZeroDistance(zeroDistance, unit)
-    }
-
-    private fun validateNotes(notes: String): Int? {
-        return validateProfileInputUseCase.validateNotes(notes)
-    }
-
-    private fun filterDecimal(input: String, maxDecimals: Int): String {
-        val clean = input.filter { it.isDigit() || it == '.' }
-        val firstDotIndex = clean.indexOf('.')
-        if (firstDotIndex == -1) return clean.take(6)
-        val intPart = clean.substring(0, firstDotIndex)
-        val decPart = clean.substring(firstDotIndex + 1).replace(".", "").take(maxDecimals)
-        return "$intPart.$decPart"
-    }
-
-    private fun formatWholeOrDecimal(value: Float): String {
-        return if (abs(value - round(value)) < 0.05f) {
-            round(value).toInt().toString()
-        } else {
-            "%.1f".format(value)
-        }
-    }
-
-    private fun convertYardsToMetersString(yards: Float): String {
-        val meters = yards * 0.9144f
-        return if (abs(meters - round(meters)) < 0.05f) {
-            round(meters).toInt().toString()
-        } else {
-            "%.1f".format(meters)
-        }
-    }
-
-    private fun convertMetersToYardsString(meters: Float): String {
-        val yards = meters / 0.9144f
-        val roundedYards = round(yards)
-        return if (abs(yards - roundedYards) < 0.05f) {
-            roundedYards.toInt().toString()
-        } else {
-            "%.1f".format(yards)
-        }
-    }
-
-    private fun convertFpsToMpsString(fps: Float): String {
-        return (fps * 0.3048f).roundToInt().toString()
-    }
-
-    private fun convertMpsToFpsString(mps: Float): String {
-        val fps = mps / 0.3048f
-        val roundedFps = round(fps)
-        val tensRounded = round(fps / 10f) * 10f
-        return if (abs(fps - tensRounded) < 2.5f) {
-            tensRounded.toInt().toString()
-        } else {
-            roundedFps.toInt().toString()
         }
     }
 
