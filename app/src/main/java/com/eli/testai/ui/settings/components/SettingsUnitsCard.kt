@@ -45,6 +45,7 @@ fun SettingsUnitsCard(
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface
         )
+        Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = stringResource(R.string.unit_system_global_desc),
             style = MaterialTheme.typography.bodyMedium,
@@ -67,7 +68,7 @@ fun SettingsUnitsCard(
 
         Spacer(modifier = Modifier.height(12.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         SettingRowDropdown(
             label = stringResource(R.string.scale_unit_override_label),
@@ -77,7 +78,9 @@ fun SettingsUnitsCard(
             onOptionSelected = onSelectScaleUnit
         )
 
+        Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(modifier = Modifier.height(8.dp))
 
         SettingRowDropdown(
             label = stringResource(R.string.distance_unit_override_label),
@@ -87,7 +90,9 @@ fun SettingsUnitsCard(
             onOptionSelected = onSelectDistanceUnit
         )
 
+        Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(modifier = Modifier.height(8.dp))
 
         SettingRowDropdown(
             label = stringResource(R.string.turret_unit_override_label),
@@ -97,7 +102,9 @@ fun SettingsUnitsCard(
             onOptionSelected = onSelectTurretIncrement
         )
 
+        Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(modifier = Modifier.height(4.dp))
 
         SettingSwitchRow(
             label = stringResource(R.string.hide_inline_metric_buttons_label),

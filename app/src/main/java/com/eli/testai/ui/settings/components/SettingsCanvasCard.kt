@@ -61,7 +61,7 @@ fun SettingsCanvasCard(
             renderIcon = { style -> CalibrationDotStyleIcon(style = style, color = calibrationColor) }
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Calibration Dot Color Picker
         DotColorGradientSlider(
@@ -70,7 +70,7 @@ fun SettingsCanvasCard(
             onColorSelected = onSelectCalibrationDotColor
         )
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -84,7 +84,7 @@ fun SettingsCanvasCard(
             renderIcon = { style -> AimDotStyleIcon(style = style, color = aimColor) }
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Aim Point Color Picker
         DotColorGradientSlider(
@@ -93,7 +93,7 @@ fun SettingsCanvasCard(
             onColorSelected = onSelectAimDotColor
         )
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -107,7 +107,7 @@ fun SettingsCanvasCard(
             renderIcon = { style -> ShotDotStyleIcon(style = style, color = shotColor) }
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Shot Impact Color Picker
         DotColorGradientSlider(
@@ -116,7 +116,7 @@ fun SettingsCanvasCard(
             onColorSelected = onSelectShotDotColor
         )
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -130,7 +130,7 @@ fun SettingsCanvasCard(
             renderIcon = { style -> MoaDotStyleIcon(style = style, color = moaColor) }
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // MOA Group Center (MPI) Color Picker
         DotColorGradientSlider(
@@ -141,6 +141,7 @@ fun SettingsCanvasCard(
 
         Spacer(modifier = Modifier.height(12.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(modifier = Modifier.height(4.dp))
 
         // Canvas Switches
         SettingSwitchRow(
