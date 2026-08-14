@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RemoveCircleOutline
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.TableChart
@@ -98,7 +99,8 @@ fun AppNavigationDrawer(
     val isGestureEnabled = currentRoute in listOf(
         AppDestinations.TARGET_ANALYSIS,
         AppDestinations.BALLISTIC_TABLE,
-        AppDestinations.FAVORITES
+        AppDestinations.FAVORITES,
+        AppDestinations.SETTINGS
     )
 
     ModalNavigationDrawer(
@@ -383,6 +385,16 @@ fun AppNavigationDrawer(
                         onClick = {
                             scope.launch { drawerState.close() }
                             onResetCalibration()
+                        }
+                    )
+
+                    DrawerItem(
+                        label = stringResource(R.string.settings_title),
+                        icon = Icons.Default.Settings,
+                        selected = currentRoute == AppDestinations.SETTINGS,
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            onNavigateToRoute(AppDestinations.SETTINGS)
                         }
                     )
 

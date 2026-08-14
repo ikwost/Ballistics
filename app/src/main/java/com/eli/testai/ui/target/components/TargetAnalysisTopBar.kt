@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.RemoveCircleOutline
@@ -30,10 +32,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.R
+import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 
 /**
- * Top App Bar Composable for Target Analysis Screen with the side menu hamburger button placed on the right.
+ * Top App Bar Composable for Target Analysis Screen with dynamic shortcut configuration and overflow menu.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,14 +44,20 @@ fun TargetAnalysisTopBar(
     targetImageUri: String?,
     showTargetGrid: Boolean,
     showGroupRow: Boolean,
+    visibleTopBarActions: List<TopBarAction> = TopBarAction.entries,
     onOpenDrawer: () -> Unit,
     onTakeCameraPhoto: () -> Unit,
     onPickGalleryPhoto: () -> Unit,
     onLaunchMlKitScanner: () -> Unit,
     onAction: (TargetAnalysisUiAction) -> Unit,
-    onNavigateToBallisticTable: (() -> Unit)? = null
+    onNavigateToBallisticTable: (() -> Unit)? = null,
+    onNavigateToFavorites: (() -> Unit)? = null
 ) {
     var showPhotoDropdown by remember { mutableStateOf(false) }
+    var showOverflowMenu by remember { mutableStateOf(false) }
+
+    val primaryActions = visibleTopBarActions.take(3)
+    val overflowActions = visibleTopBarActions.drop(3)
 
     TopAppBar(
         title = {
@@ -67,8 +76,84 @@ fun TargetAnalysisTopBar(
             }
         },
         actions = {
+            primaryActions.forEach { action ->
+                RenderTopBarActionIcon(
+                    action = action,
+                    targetImageUri = targetImageUri,
+                    showTargetGrid = showTargetGrid,
+                    showGroupRow = showGroupRow,
+                    showPhotoDropdown = showPhotoDropdown,
+                    onTogglePhotoDropdown = { showPhotoDropdown = it },
+                    onTakeCameraPhoto = onTakeCameraPhoto,
+                    onPickGalleryPhoto = onPickGalleryPhoto,
+                    onLaunchMlKitScanner = onLaunchMlKitScanner,
+                    onAction = onAction,
+                    onNavigateToBallisticTable = onNavigateToBallisticTable,
+                    onNavigateToFavorites = onNavigateToFavorites
+                )
+            }
+
+            if (overflowActions.isNotEmpty()) {
+                Box {
+                    IconButton(onClick = { showOverflowMenu = true }) {
+                        Icon(
+                            imageVector = Icons.Default.MoreVert,
+                            contentDescription = stringResource(R.string.more_options)
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = showOverflowMenu,
+                        onDismissRequest = { showOverflowMenu = false },
+                        shape = RoundedCornerShape(16.dp),
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                    ) {
+                        overflowActions.forEach { action ->
+                            DropdownMenuItem(
+                                text = { Text(action.title) },
+                                onClick = {
+                                    showOverflowMenu = false
+                                    when (action) {
+                                        TopBarAction.PHOTO_DROPDOWN -> showPhotoDropdown = true
+                                        TopBarAction.GRID_TOGGLE -> onAction(TargetAnalysisUiAction.ToggleTargetGrid)
+                                        TopBarAction.GROUP_ROW_TOGGLE -> onAction(TargetAnalysisUiAction.ToggleGroupRow)
+                                        TopBarAction.BALLISTIC_TABLE -> onNavigateToBallisticTable?.invoke()
+                                        TopBarAction.FAVORITES -> onNavigateToFavorites?.invoke()
+                                    }
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurface
+        )
+    )
+}
+
+@Composable
+private fun RenderTopBarActionIcon(
+    action: TopBarAction,
+    targetImageUri: String?,
+    showTargetGrid: Boolean,
+    showGroupRow: Boolean,
+    showPhotoDropdown: Boolean,
+    onTogglePhotoDropdown: (Boolean) -> Unit,
+    onTakeCameraPhoto: () -> Unit,
+    onPickGalleryPhoto: () -> Unit,
+    onLaunchMlKitScanner: () -> Unit,
+    onAction: (TargetAnalysisUiAction) -> Unit,
+    onNavigateToBallisticTable: (() -> Unit)?,
+    onNavigateToFavorites: (() -> Unit)? = null
+) {
+    when (action) {
+        TopBarAction.PHOTO_DROPDOWN -> {
             Box {
-                IconButton(onClick = { showPhotoDropdown = true }) {
+                IconButton(onClick = { onTogglePhotoDropdown(true) }) {
                     Icon(
                         imageVector = Icons.Default.PhotoCamera,
                         contentDescription = stringResource(R.string.target_photo_cd),
@@ -78,7 +163,7 @@ fun TargetAnalysisTopBar(
 
                 DropdownMenu(
                     expanded = showPhotoDropdown,
-                    onDismissRequest = { showPhotoDropdown = false },
+                    onDismissRequest = { onTogglePhotoDropdown(false) },
                     shape = RoundedCornerShape(16.dp),
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                 ) {
@@ -98,7 +183,7 @@ fun TargetAnalysisTopBar(
                             )
                         },
                         onClick = {
-                            showPhotoDropdown = false
+                            onTogglePhotoDropdown(false)
                             onLaunchMlKitScanner()
                         }
                     )
@@ -119,7 +204,7 @@ fun TargetAnalysisTopBar(
                             )
                         },
                         onClick = {
-                            showPhotoDropdown = false
+                            onTogglePhotoDropdown(false)
                             onTakeCameraPhoto()
                         }
                     )
@@ -140,7 +225,7 @@ fun TargetAnalysisTopBar(
                             )
                         },
                         onClick = {
-                            showPhotoDropdown = false
+                            onTogglePhotoDropdown(false)
                             onPickGalleryPhoto()
                         }
                     )
@@ -164,14 +249,15 @@ fun TargetAnalysisTopBar(
                                 )
                             },
                             onClick = {
-                                showPhotoDropdown = false
+                                onTogglePhotoDropdown(false)
                                 onAction(TargetAnalysisUiAction.ClearTargetImage)
                             }
                         )
                     }
                 }
             }
-
+        }
+        TopBarAction.GROUP_ROW_TOGGLE -> {
             IconButton(onClick = { onAction(TargetAnalysisUiAction.ToggleGroupRow) }) {
                 Icon(
                     imageVector = Icons.Default.Layers,
@@ -179,6 +265,8 @@ fun TargetAnalysisTopBar(
                     tint = if (showGroupRow) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
                 )
             }
+        }
+        TopBarAction.GRID_TOGGLE -> {
             IconButton(onClick = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) }) {
                 Icon(
                     imageVector = Icons.Default.GridOn,
@@ -186,7 +274,8 @@ fun TargetAnalysisTopBar(
                     tint = if (showTargetGrid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
                 )
             }
-
+        }
+        TopBarAction.BALLISTIC_TABLE -> {
             if (onNavigateToBallisticTable != null) {
                 IconButton(onClick = onNavigateToBallisticTable) {
                     Icon(
@@ -196,11 +285,17 @@ fun TargetAnalysisTopBar(
                     )
                 }
             }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            titleContentColor = MaterialTheme.colorScheme.onSurface,
-            actionIconContentColor = MaterialTheme.colorScheme.onSurface
-        )
-    )
+        }
+        TopBarAction.FAVORITES -> {
+            if (onNavigateToFavorites != null) {
+                IconButton(onClick = onNavigateToFavorites) {
+                    Icon(
+                        imageVector = Icons.Default.Favorite,
+                        contentDescription = action.title,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+        }
+    }
 }

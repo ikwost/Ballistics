@@ -42,6 +42,8 @@ import kotlin.math.hypot
 
 @Composable
 fun TargetAnalysisRoute(
+    visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction> = com.eli.testai.domain.model.TopBarAction.entries,
+    hideInlineMetricButtons: Boolean = false,
     onOpenDrawer: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToAddProfile: (() -> Unit)? = null,
@@ -53,6 +55,8 @@ fun TargetAnalysisRoute(
 
     TargetAnalysisScreen(
         uiState = uiState,
+        visibleTopBarActions = visibleTopBarActions,
+        hideInlineMetricButtons = hideInlineMetricButtons,
         onAction = viewModel::onAction,
         onOpenDrawer = onOpenDrawer,
         onNavigateToFavorites = {
@@ -72,6 +76,8 @@ fun TargetAnalysisRoute(
 @Composable
 fun TargetAnalysisScreen(
     uiState: TargetAnalysisUiState,
+    visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction> = com.eli.testai.domain.model.TopBarAction.entries,
+    hideInlineMetricButtons: Boolean = false,
     onAction: (TargetAnalysisUiAction) -> Unit,
     onOpenDrawer: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
@@ -106,6 +112,8 @@ fun TargetAnalysisScreen(
         is TargetAnalysisUiState.Success -> {
             TargetAnalysisSuccessContent(
                 successState = uiState,
+                visibleTopBarActions = visibleTopBarActions,
+                hideInlineMetricButtons = hideInlineMetricButtons,
                 onAction = onAction,
                 onOpenDrawer = onOpenDrawer,
                 onNavigateToFavorites = onNavigateToFavorites,
@@ -118,6 +126,8 @@ fun TargetAnalysisScreen(
 @Composable
 private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
+    visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction>,
+    hideInlineMetricButtons: Boolean,
     onAction: (TargetAnalysisUiAction) -> Unit,
     onOpenDrawer: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
@@ -143,12 +153,14 @@ private fun TargetAnalysisSuccessContent(
                 targetImageUri = successState.targetImageUri,
                 showTargetGrid = successState.showTargetGrid,
                 showGroupRow = successState.showGroupRow,
+                visibleTopBarActions = visibleTopBarActions,
                 onOpenDrawer = onOpenDrawer,
                 onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
                 onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
                 onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
                 onAction = onAction,
-                onNavigateToBallisticTable = onNavigateToBallisticTable
+                onNavigateToBallisticTable = onNavigateToBallisticTable,
+                onNavigateToFavorites = onNavigateToFavorites
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
@@ -194,6 +206,7 @@ private fun TargetAnalysisSuccessContent(
             BallisticParametersRow(
                 mode = successState.mode,
                 calibration = successState.calibration,
+                hideInlineMetricButtons = hideInlineMetricButtons,
                 onAction = onAction
             )
 

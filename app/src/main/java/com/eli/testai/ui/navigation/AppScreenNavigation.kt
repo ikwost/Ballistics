@@ -27,6 +27,7 @@ import com.eli.testai.ui.ballistics.BallisticTableViewModel
 import com.eli.testai.ui.components.navigation.AppNavigationDrawer
 import com.eli.testai.ui.favorites.AddProfileScreen
 import com.eli.testai.ui.favorites.FavoritesRoute
+import com.eli.testai.ui.settings.SettingsRoute
 import com.eli.testai.ui.target.TargetAnalysisRoute
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.eli.testai.ui.target.TargetAnalysisUiState
@@ -42,6 +43,7 @@ object AppDestinations {
     const val BALLISTIC_TABLE = "ballistic_table"
     const val FAVORITES = "favorites"
     const val ADD_PROFILE = "add_profile"
+    const val SETTINGS = "settings"
 
     /**
      * Resolves external Intent / Deep-Link URI to target destination route.
@@ -76,6 +78,9 @@ fun AppScreenNavigation(
     val targetUiState by targetViewModel.uiState.collectAsStateWithLifecycle()
     val tableUiState by tableViewModel.uiState.collectAsStateWithLifecycle()
     val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()
+
+    val settingsViewModel: com.eli.testai.ui.settings.SettingsViewModel = hiltViewModel()
+    val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
     val successTargetState = targetUiState as? TargetAnalysisUiState.Success
     val targetImageUri = successTargetState?.targetImageUri
@@ -153,6 +158,8 @@ fun AppScreenNavigation(
         ) {
             composable(AppDestinations.TARGET_ANALYSIS) {
                 TargetAnalysisRoute(
+                    visibleTopBarActions = settingsState.userSettings.visibleTopBarActions,
+                    hideInlineMetricButtons = settingsState.userSettings.hideInlineMetricButtons,
                     onOpenDrawer = {
                         scope.launch { drawerState.open() }
                     },
@@ -222,6 +229,14 @@ fun AppScreenNavigation(
                         activeEditingProfile = null
                         navController.popBackStack()
                     }
+                )
+            }
+            composable(AppDestinations.SETTINGS) {
+                SettingsRoute(
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    },
+                    viewModel = settingsViewModel
                 )
             }
         }

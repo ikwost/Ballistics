@@ -35,6 +35,7 @@ import kotlin.math.roundToInt
 fun BallisticParametersRow(
     mode: AnalysisMode,
     calibration: TargetCalibration,
+    hideInlineMetricButtons: Boolean = false,
     onAction: (TargetAnalysisUiAction) -> Unit
 ) {
     val presetDistances = listOf(10f, 25f, 50f, 100f, 200f, 300f, 500f)
@@ -72,23 +73,25 @@ fun BallisticParametersRow(
                 )
 
                 // Unit Toggle (IN / CM)
-                OutlinedButton(
-                    onClick = {
-                        val nextUnit = if (calibration.unit == MeasurementUnit.INCHES) {
-                            MeasurementUnit.CENTIMETERS
-                        } else {
-                            MeasurementUnit.INCHES
-                        }
-                        onAction(TargetAnalysisUiAction.SelectUnit(nextUnit))
-                    },
-                    shape = MaterialTheme.shapes.small
-                ) {
-                    Text(
-                        text = if (calibration.unit == MeasurementUnit.INCHES) stringResource(R.string.unit_in) else stringResource(R.string.unit_cm),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.secondary,
-                        fontWeight = FontWeight.Bold
-                    )
+                if (!hideInlineMetricButtons) {
+                    OutlinedButton(
+                        onClick = {
+                            val nextUnit = if (calibration.unit == MeasurementUnit.INCHES) {
+                                MeasurementUnit.CENTIMETERS
+                            } else {
+                                MeasurementUnit.INCHES
+                            }
+                            onAction(TargetAnalysisUiAction.SelectUnit(nextUnit))
+                        },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Text(
+                            text = if (calibration.unit == MeasurementUnit.INCHES) stringResource(R.string.unit_in) else stringResource(R.string.unit_cm),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.secondary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
 
                 // Scale Length Selector
@@ -169,23 +172,25 @@ fun BallisticParametersRow(
 
             AnalysisMode.SET_AIM_POINT -> {
                 // Distance Unit Toggle (YDS / M)
-                OutlinedButton(
-                    onClick = {
-                        val nextUnit = if (calibration.distanceUnit == DistanceUnit.YARDS) {
-                            DistanceUnit.METERS
-                        } else {
-                            DistanceUnit.YARDS
-                        }
-                        onAction(TargetAnalysisUiAction.SelectDistanceUnit(nextUnit))
-                    },
-                    shape = MaterialTheme.shapes.small
-                ) {
-                    Text(
-                        text = calibration.distanceUnit.symbol,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.tertiary,
-                        fontWeight = FontWeight.Bold
-                    )
+                if (!hideInlineMetricButtons) {
+                    OutlinedButton(
+                        onClick = {
+                            val nextUnit = if (calibration.distanceUnit == DistanceUnit.YARDS) {
+                                DistanceUnit.METERS
+                            } else {
+                                DistanceUnit.YARDS
+                            }
+                            onAction(TargetAnalysisUiAction.SelectDistanceUnit(nextUnit))
+                        },
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Text(
+                            text = calibration.distanceUnit.symbol,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.tertiary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
 
                 val errDistRange = stringResource(R.string.err_distance_range)

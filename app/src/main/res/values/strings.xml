@@ -347,11 +347,56 @@
     <string name="badge_grain_format">%1$s gr</string>
     <string name="badge_distance_yds_format">%1$d yd</string>
     <string name="err_generic_prefix">Error: %1$s</string>
-    <string name="cd_back_button">Back</string>
-
     <!-- Unit System Metric Chip Strings -->
     <string name="unit_system_imperial_label">Imperial (yd, in, fps)</string>
     <string name="unit_system_metric_label">Metric (m, cm, m/s)</string>
     <string name="badge_metric_summary_imperial">%1$s yd · %2$s · %3$s fps</string>
     <string name="badge_metric_summary_metric">%1$s m · %2$s · %3$s m/s</string>
+
+    <!-- Settings Feature Strings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_category_appearance">Appearance &amp; Language</string>
+    <string name="settings_category_units">Measurement Unit System</string>
+    <string name="settings_category_top_bar">Top Bar Shortcuts</string>
+    <string name="settings_category_canvas">Target Canvas &amp; Visual Style</string>
+    <string name="settings_category_export">Export &amp; Sharing</string>
+    <string name="settings_category_system">System &amp; Data</string>
+    
+    <string name="theme_mode_label">Theme Mode</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    
+    <string name="language_label">Language</string>
+    
+    <string name="unit_system_global_label">Global Unit System</string>
+    <string name="unit_system_global_desc">Set default unit presets across all target analysis functions</string>
+    <string name="unit_system_imperial_desc">Inches, Yards, MOA</string>
+    <string name="unit_system_metric_desc">Centimeters, Meters, MIL</string>
+
+    <string name="scale_unit_override_label">Target Scale Unit</string>
+    <string name="distance_unit_override_label">Target Range Unit</string>
+    <string name="turret_unit_override_label">Scope Click Unit</string>
+    
+    <string name="hide_inline_metric_buttons_label">Hide Main Screen Metric Buttons</string>
+    <string name="hide_inline_metric_buttons_desc">Hide inline unit toggle buttons on parameter bar to keep main screen uncluttered</string>
+    
+    <string name="customize_top_bar_label">Customize Top Bar Shortcuts</string>
+    <string name="customize_top_bar_desc">Select which action icons appear on the top app bar</string>
+    <string name="customize_top_bar_dialog_title">Select Top Bar Action Shortcuts</string>
+    <string name="customize_top_bar_dialog_subtitle">Top 3 selected shortcuts display directly on top bar; extra items move to overflow menu (⋮).</string>
+
+    <string name="impact_marker_style_label">Impact Marker Visual Style</string>
+    <string name="impact_marker_color_label">Impact Marker Primary Color</string>
+    
+    <string name="show_impact_numbers_label">Show Shot Impact Numbers (#1, #2...)</string>
+    <string name="haptic_feedback_label">Haptic Vibration Touch Feedback</string>
+    <string name="auto_magnifier_label">Auto-Magnifier Loupe on Drag</string>
+    
+    <string name="include_export_summary_label">Include Summary Card on Exported Images</string>
+    <string name="include_export_summary_desc">Attach rifle &amp; group summary header at the top of shared target pictures</string>
+    
+    <string name="btn_reset_defaults">Reset All Settings to Defaults</string>
+    <string name="reset_defaults_dialog_title">Reset All Settings?</string>
+    <string name="reset_defaults_dialog_msg">This will restore all preferences (theme, units, top bar items, and canvas options) to factory defaults.</string>
 </resources>
