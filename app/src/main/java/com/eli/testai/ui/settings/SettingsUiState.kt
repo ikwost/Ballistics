@@ -1,11 +1,16 @@
 package com.eli.testai.ui.settings
 
+import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.AppLanguage
+import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.domain.model.DotColorPreset
 import com.eli.testai.domain.model.ImpactMarkerColor
 import com.eli.testai.domain.model.ImpactMarkerStyle
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.MoaDotStyle
+import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
@@ -27,14 +32,14 @@ sealed interface SettingsUiAction {
     data class SelectTurretIncrement(val turretIncrement: TurretIncrement) : SettingsUiAction
     data class ToggleHideInlineMetricButtons(val hide: Boolean) : SettingsUiAction
     data class UpdateVisibleTopBarActions(val actions: List<TopBarAction>) : SettingsUiAction
-    data class SelectCalibrationDotStyle(val style: com.eli.testai.domain.model.CalibrationDotStyle) : SettingsUiAction
-    data class SelectCalibrationDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
-    data class SelectAimDotStyle(val style: com.eli.testai.domain.model.AimDotStyle) : SettingsUiAction
-    data class SelectAimDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
-    data class SelectShotDotStyle(val style: com.eli.testai.domain.model.ShotDotStyle) : SettingsUiAction
-    data class SelectShotDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
-    data class SelectMoaDotStyle(val style: com.eli.testai.domain.model.MoaDotStyle) : SettingsUiAction
-    data class SelectMoaDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
+    data class SelectCalibrationDotStyle(val style: CalibrationDotStyle) : SettingsUiAction
+    data class SelectCalibrationDotColor(val color: DotColorPreset) : SettingsUiAction
+    data class SelectAimDotStyle(val style: AimDotStyle) : SettingsUiAction
+    data class SelectAimDotColor(val color: DotColorPreset) : SettingsUiAction
+    data class SelectShotDotStyle(val style: ShotDotStyle) : SettingsUiAction
+    data class SelectShotDotColor(val color: DotColorPreset) : SettingsUiAction
+    data class SelectMoaDotStyle(val style: MoaDotStyle) : SettingsUiAction
+    data class SelectMoaDotColor(val color: DotColorPreset) : SettingsUiAction
     data class SelectImpactMarkerStyle(val style: ImpactMarkerStyle) : SettingsUiAction
     data class SelectImpactMarkerColor(val color: ImpactMarkerColor) : SettingsUiAction
     data class ToggleShowImpactNumbers(val show: Boolean) : SettingsUiAction

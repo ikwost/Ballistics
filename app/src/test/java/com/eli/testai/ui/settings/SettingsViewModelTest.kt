@@ -155,6 +155,45 @@ class SettingsViewModelTest {
 
         assertEquals(DotColorPreset.HOT_PINK, fakeRepository.userSettings.value.shotDotColor)
     }
+
+    @Test
+    fun `ShowLanguagePicker and DismissLanguagePicker updates uiState`() = runTest {
+        viewModel.uiState.test {
+            assertFalse(awaitItem().showLanguagePickerDialog)
+
+            viewModel.onAction(SettingsUiAction.ShowLanguagePicker)
+            assertTrue(awaitItem().showLanguagePickerDialog)
+
+            viewModel.onAction(SettingsUiAction.DismissLanguagePicker)
+            assertFalse(awaitItem().showLanguagePickerDialog)
+        }
+    }
+
+    @Test
+    fun `ShowTopBarCustomization and DismissTopBarCustomization updates uiState`() = runTest {
+        viewModel.uiState.test {
+            assertFalse(awaitItem().showTopBarCustomizationDialog)
+
+            viewModel.onAction(SettingsUiAction.ShowTopBarCustomization)
+            assertTrue(awaitItem().showTopBarCustomizationDialog)
+
+            viewModel.onAction(SettingsUiAction.DismissTopBarCustomization)
+            assertFalse(awaitItem().showTopBarCustomizationDialog)
+        }
+    }
+
+    @Test
+    fun `DismissResetConfirmation updates uiState`() = runTest {
+        viewModel.uiState.test {
+            assertFalse(awaitItem().showResetConfirmationDialog)
+
+            viewModel.onAction(SettingsUiAction.ShowResetConfirmation)
+            assertTrue(awaitItem().showResetConfirmationDialog)
+
+            viewModel.onAction(SettingsUiAction.DismissResetConfirmation)
+            assertFalse(awaitItem().showResetConfirmationDialog)
+        }
+    }
 }
 
 private class FakeUserSettingsRepository : UserSettingsRepository {

@@ -12,6 +12,7 @@ import com.eli.testai.domain.model.ImpactMarkerColor
 import com.eli.testai.domain.model.ImpactMarkerStyle
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
@@ -19,8 +20,6 @@ import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.model.UserSettings
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,7 +35,6 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
 ) : UserSettingsRepository {
 
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    private val repositoryScope = CoroutineScope(ioDispatcher + SupervisorJob())
 
     private val _userSettings = MutableStateFlow(loadSettings())
     override val userSettings: StateFlow<UserSettings> = _userSettings.asStateFlow()
@@ -46,31 +44,19 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         val defaultSystem = if (isFirstRun) {
             detectDefaultUnitSystem()
         } else {
-            MeasurementUnitSystem.valueOf(
-                prefs.getString(KEY_UNIT_SYSTEM, MeasurementUnitSystem.IMPERIAL.name) ?: MeasurementUnitSystem.IMPERIAL.name
-            )
+            prefs.getEnum(KEY_UNIT_SYSTEM, MeasurementUnitSystem.IMPERIAL)
         }
 
-        val themeMode = ThemeMode.valueOf(
-            prefs.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.name) ?: ThemeMode.SYSTEM.name
-        )
-        val language = AppLanguage.valueOf(
-            prefs.getString(KEY_LANGUAGE, AppLanguage.SYSTEM.name) ?: AppLanguage.SYSTEM.name
-        )
+        val themeMode = prefs.getEnum(KEY_THEME_MODE, ThemeMode.SYSTEM)
+        val language = prefs.getEnum(KEY_LANGUAGE, AppLanguage.SYSTEM)
 
         val defaultScaleUnit = if (defaultSystem == MeasurementUnitSystem.METRIC) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
         val defaultDistanceUnit = if (defaultSystem == MeasurementUnitSystem.METRIC) DistanceUnit.METERS else DistanceUnit.YARDS
         val defaultTurret = if (defaultSystem == MeasurementUnitSystem.METRIC) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
 
-        val scaleUnit = MeasurementUnit.valueOf(
-            prefs.getString(KEY_SCALE_UNIT, defaultScaleUnit.name) ?: defaultScaleUnit.name
-        )
-        val distanceUnit = DistanceUnit.valueOf(
-            prefs.getString(KEY_DISTANCE_UNIT, defaultDistanceUnit.name) ?: defaultDistanceUnit.name
-        )
-        val turretIncrement = TurretIncrement.valueOf(
-            prefs.getString(KEY_TURRET_INCREMENT, defaultTurret.name) ?: defaultTurret.name
-        )
+        val scaleUnit = prefs.getEnum(KEY_SCALE_UNIT, defaultScaleUnit)
+        val distanceUnit = prefs.getEnum(KEY_DISTANCE_UNIT, defaultDistanceUnit)
+        val turretIncrement = prefs.getEnum(KEY_TURRET_INCREMENT, defaultTurret)
 
         val hideInline = prefs.getBoolean(KEY_HIDE_INLINE_METRIC, true)
 
@@ -87,36 +73,16 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
             }
         }
 
-        val calibrationStyle = CalibrationDotStyle.valueOf(
-            prefs.getString(KEY_CALIBRATION_DOT_STYLE, CalibrationDotStyle.PRECISION_RETICLE.name) ?: CalibrationDotStyle.PRECISION_RETICLE.name
-        )
-        val calibrationColor = DotColorPreset.valueOf(
-            prefs.getString(KEY_CALIBRATION_DOT_COLOR, DotColorPreset.ELECTRIC_BLUE.name) ?: DotColorPreset.ELECTRIC_BLUE.name
-        )
-        val aimStyle = AimDotStyle.valueOf(
-            prefs.getString(KEY_AIM_DOT_STYLE, AimDotStyle.SCOPE_DIAMOND.name) ?: AimDotStyle.SCOPE_DIAMOND.name
-        )
-        val aimColor = DotColorPreset.valueOf(
-            prefs.getString(KEY_AIM_DOT_COLOR, DotColorPreset.AMBER_GOLD.name) ?: DotColorPreset.AMBER_GOLD.name
-        )
-        val shotStyle = ShotDotStyle.valueOf(
-            prefs.getString(KEY_SHOT_DOT_STYLE, ShotDotStyle.RING_WITH_DOT.name) ?: ShotDotStyle.RING_WITH_DOT.name
-        )
-        val shotColor = DotColorPreset.valueOf(
-            prefs.getString(KEY_SHOT_DOT_COLOR, DotColorPreset.NEON_GREEN.name) ?: DotColorPreset.NEON_GREEN.name
-        )
-        val moaStyle = com.eli.testai.domain.model.MoaDotStyle.valueOf(
-            prefs.getString(KEY_MOA_DOT_STYLE, com.eli.testai.domain.model.MoaDotStyle.MPI_CROSSHAIR_RING.name) ?: com.eli.testai.domain.model.MoaDotStyle.MPI_CROSSHAIR_RING.name
-        )
-        val moaColor = DotColorPreset.valueOf(
-            prefs.getString(KEY_MOA_DOT_COLOR, DotColorPreset.CRIMSON_RED.name) ?: DotColorPreset.CRIMSON_RED.name
-        )
-        val markerStyle = ImpactMarkerStyle.valueOf(
-            prefs.getString(KEY_MARKER_STYLE, ImpactMarkerStyle.RING_WITH_DOT.name) ?: ImpactMarkerStyle.RING_WITH_DOT.name
-        )
-        val markerColor = ImpactMarkerColor.valueOf(
-            prefs.getString(KEY_MARKER_COLOR, ImpactMarkerColor.NEON_GREEN.name) ?: ImpactMarkerColor.NEON_GREEN.name
-        )
+        val calibrationStyle = prefs.getEnum(KEY_CALIBRATION_DOT_STYLE, CalibrationDotStyle.PRECISION_RETICLE)
+        val calibrationColor = prefs.getEnum(KEY_CALIBRATION_DOT_COLOR, DotColorPreset.ELECTRIC_BLUE)
+        val aimStyle = prefs.getEnum(KEY_AIM_DOT_STYLE, AimDotStyle.SCOPE_DIAMOND)
+        val aimColor = prefs.getEnum(KEY_AIM_DOT_COLOR, DotColorPreset.AMBER_GOLD)
+        val shotStyle = prefs.getEnum(KEY_SHOT_DOT_STYLE, ShotDotStyle.RING_WITH_DOT)
+        val shotColor = prefs.getEnum(KEY_SHOT_DOT_COLOR, DotColorPreset.NEON_GREEN)
+        val moaStyle = prefs.getEnum(KEY_MOA_DOT_STYLE, MoaDotStyle.MPI_CROSSHAIR_RING)
+        val moaColor = prefs.getEnum(KEY_MOA_DOT_COLOR, DotColorPreset.CRIMSON_RED)
+        val markerStyle = prefs.getEnum(KEY_MARKER_STYLE, ImpactMarkerStyle.RING_WITH_DOT)
+        val markerColor = prefs.getEnum(KEY_MARKER_COLOR, ImpactMarkerColor.NEON_GREEN)
 
         val showNumbers = prefs.getBoolean(KEY_SHOW_NUMBERS, true)
         val haptic = prefs.getBoolean(KEY_HAPTIC, true)
@@ -363,3 +329,13 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         private const val KEY_AUTO_MAGNIFIER = "auto_magnifier"
     }
 }
+
+private inline fun <reified T : Enum<T>> SharedPreferences.getEnum(key: String, defaultValue: T): T {
+    val rawName = getString(key, null) ?: return defaultValue
+    return try {
+        enumValueOf<T>(rawName)
+    } catch (e: IllegalArgumentException) {
+        defaultValue
+    }
+}
+
