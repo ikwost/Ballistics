@@ -433,11 +433,12 @@ private class TestUserSettingsRepository : com.eli.testai.data.repository.UserSe
     override suspend fun updateAimDotColor(color: com.eli.testai.domain.model.DotColorPreset) {}
     override suspend fun updateShotDotStyle(style: com.eli.testai.domain.model.ShotDotStyle) {}
     override suspend fun updateShotDotColor(color: com.eli.testai.domain.model.DotColorPreset) {}
+    override suspend fun updateMoaDotStyle(style: com.eli.testai.domain.model.MoaDotStyle) {}
+    override suspend fun updateMoaDotColor(color: com.eli.testai.domain.model.DotColorPreset) {}
     override suspend fun updateImpactMarkerStyle(style: com.eli.testai.domain.model.ImpactMarkerStyle) {}
     override suspend fun updateImpactMarkerColor(color: com.eli.testai.domain.model.ImpactMarkerColor) {}
     override suspend fun updateShowImpactNumbers(show: Boolean) {}
     override suspend fun updateHapticFeedback(enabled: Boolean) {}
     override suspend fun updateAutoMagnifier(enabled: Boolean) {}
-    override suspend fun updateIncludeSummaryCardOnExport(include: Boolean) {}
     override suspend fun resetToDefaults() {}
 }

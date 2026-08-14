@@ -13,15 +13,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -44,13 +45,17 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -72,7 +77,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -90,6 +97,7 @@ import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.domain.model.UserSettings
 import com.eli.testai.ui.components.AimDotStyleIcon
 import com.eli.testai.ui.components.BallisticBottomSheet
 import com.eli.testai.ui.components.BallisticSegmentedControl
@@ -97,6 +105,7 @@ import com.eli.testai.ui.components.CalibrationDotStyleIcon
 import com.eli.testai.ui.components.DotColorGradientSlider
 import com.eli.testai.ui.components.MoaDotStyleIcon
 import com.eli.testai.ui.components.ShotDotStyleIcon
+import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
 fun SettingsRoute(
@@ -127,7 +136,7 @@ fun SettingsScreen(
                 title = {
                     Text(
                         text = stringResource(R.string.settings_title),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -141,7 +150,8 @@ fun SettingsScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         }
@@ -150,21 +160,21 @@ fun SettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
+                .background(MaterialTheme.colorScheme.surface)
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // --- Section 1: Appearance & Language ---
             SettingsCard(title = stringResource(R.string.settings_category_appearance), icon = Icons.Default.Palette) {
-                // Theme Mode Selection (Copy: System, Light, Dark)
+                // Theme Mode Selection
                 Text(
                     text = stringResource(R.string.theme_mode_label),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 val themeOptions = listOf(
                     stringResource(R.string.theme_system),
@@ -191,63 +201,61 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-                // Language Grid Selector Trigger
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable { onAction(SettingsUiAction.ShowLanguagePicker) }
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                // Language Selector Row (M3 ListItem)
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.language_label),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    },
+                    leadingContent = {
                         Icon(
                             imageVector = Icons.Default.Language,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(24.dp)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.language_label),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-
-                    OutlinedButton(
-                        onClick = { onAction(SettingsUiAction.ShowLanguagePicker) },
-                        shape = MaterialTheme.shapes.small
-                    ) {
-                        Text(
-                            text = "${settings.language.flagEmoji} ${settings.language.nativeName}",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                    },
+                    trailingContent = {
+                        OutlinedButton(
+                            onClick = { onAction(SettingsUiAction.ShowLanguagePicker) },
+                            shape = MaterialTheme.shapes.small
+                        ) {
+                            Text(
+                                text = "${settings.language.flagEmoji} ${settings.language.nativeName}",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(MaterialTheme.shapes.medium)
+                        .clickable { onAction(SettingsUiAction.ShowLanguagePicker) }
+                )
             }
 
             // --- Section 2: Measurement Unit System ---
             SettingsCard(title = stringResource(R.string.settings_category_units), icon = Icons.Default.Straighten) {
                 Text(
                     text = stringResource(R.string.unit_system_global_label),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = stringResource(R.string.unit_system_global_desc),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // Segmented Toggle Button for Imperial / Metric
                 val unitSystemOptions = listOf("Imperial (yd, in, MOA)", "Metric (m, cm, MIL)")
@@ -264,8 +272,8 @@ fun SettingsScreen(
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Spacer(modifier = Modifier.height(4.dp))
 
                 // Granular Unit Overrides
                 SettingRowDropdown(
@@ -276,7 +284,7 @@ fun SettingsScreen(
                     onOptionSelected = { onAction(SettingsUiAction.SelectScaleUnit(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 SettingRowDropdown(
                     label = stringResource(R.string.distance_unit_override_label),
@@ -286,7 +294,7 @@ fun SettingsScreen(
                     onOptionSelected = { onAction(SettingsUiAction.SelectDistanceUnit(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 SettingRowDropdown(
                     label = stringResource(R.string.turret_unit_override_label),
@@ -296,9 +304,7 @@ fun SettingsScreen(
                     onOptionSelected = { onAction(SettingsUiAction.SelectTurretIncrement(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 // Hide Inline Metric Buttons Switch
                 SettingSwitchRow(
@@ -311,44 +317,47 @@ fun SettingsScreen(
 
             // --- Section 3: Top Bar Shortcuts ---
             SettingsCard(title = stringResource(R.string.settings_category_top_bar), icon = Icons.Default.Tune) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onAction(SettingsUiAction.ShowTopBarCustomization) },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                ListItem(
+                    headlineContent = {
                         Text(
                             text = stringResource(R.string.customize_top_bar_label),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
+                    },
+                    supportingContent = {
                         Text(
                             text = stringResource(R.string.customize_top_bar_desc),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                    }
-
-                    OutlinedButton(
-                        onClick = { onAction(SettingsUiAction.ShowTopBarCustomization) },
-                        shape = MaterialTheme.shapes.small
-                    ) {
-                        Text(
-                            text = "Configure (${settings.visibleTopBarActions.size})",
-                            style = MaterialTheme.typography.labelSmall
-                        )
-                    }
-                }
+                    },
+                    trailingContent = {
+                        OutlinedButton(
+                            onClick = { onAction(SettingsUiAction.ShowTopBarCustomization) },
+                            shape = MaterialTheme.shapes.small
+                        ) {
+                            Text(
+                                text = stringResource(R.string.configure_count_format, settings.visibleTopBarActions.size),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(MaterialTheme.shapes.medium)
+                        .clickable { onAction(SettingsUiAction.ShowTopBarCustomization) }
+                )
             }
 
             // --- Section 4: Target Canvas & Visual Style ---
             SettingsCard(title = stringResource(R.string.settings_category_canvas), icon = Icons.Default.Style) {
                 // Calibration Dot Style Cards
                 DotStyleSelectionRow(
-                    title = "Calibration Dot Style",
+                    title = stringResource(R.string.calibration_dot_style_title),
                     options = CalibrationDotStyle.entries,
                     selectedOption = settings.calibrationDotStyle,
                     onOptionSelected = { onAction(SettingsUiAction.SelectCalibrationDotStyle(it)) },
@@ -356,22 +365,22 @@ fun SettingsScreen(
                     renderIcon = { style -> CalibrationDotStyleIcon(style = style, color = Color(settings.calibrationDotColor.hex)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // Calibration Dot Color Picker
                 DotColorPresetPickerRow(
-                    title = "Calibration Dot Color",
+                    title = stringResource(R.string.calibration_dot_color_title),
                     selectedColor = settings.calibrationDotColor,
                     onColorSelected = { onAction(SettingsUiAction.SelectCalibrationDotColor(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                 Spacer(modifier = Modifier.height(14.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Aim Point Style Cards
                 DotStyleSelectionRow(
-                    title = "Aim Point Style (POA)",
+                    title = stringResource(R.string.aim_dot_style_title),
                     options = AimDotStyle.entries,
                     selectedOption = settings.aimDotStyle,
                     onOptionSelected = { onAction(SettingsUiAction.SelectAimDotStyle(it)) },
@@ -379,22 +388,22 @@ fun SettingsScreen(
                     renderIcon = { style -> AimDotStyleIcon(style = style, color = Color(settings.aimDotColor.hex)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // Aim Point Color Picker
                 DotColorPresetPickerRow(
-                    title = "Aim Point Color",
+                    title = stringResource(R.string.aim_dot_color_title),
                     selectedColor = settings.aimDotColor,
                     onColorSelected = { onAction(SettingsUiAction.SelectAimDotColor(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                 Spacer(modifier = Modifier.height(14.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Shot Impact Style Cards
                 DotStyleSelectionRow(
-                    title = "Shot Impact Style",
+                    title = stringResource(R.string.shot_dot_style_title),
                     options = ShotDotStyle.entries,
                     selectedOption = settings.shotDotStyle,
                     onOptionSelected = { onAction(SettingsUiAction.SelectShotDotStyle(it)) },
@@ -402,22 +411,22 @@ fun SettingsScreen(
                     renderIcon = { style -> ShotDotStyleIcon(style = style, color = Color(settings.shotDotColor.hex)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // Shot Impact Color Picker
                 DotColorPresetPickerRow(
-                    title = "Shot Impact Color",
+                    title = stringResource(R.string.shot_dot_color_title),
                     selectedColor = settings.shotDotColor,
                     onColorSelected = { onAction(SettingsUiAction.SelectShotDotColor(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                 Spacer(modifier = Modifier.height(14.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // MOA Group Center (MPI) Style Cards
                 DotStyleSelectionRow(
-                    title = "MOA Center Style (MPI)",
+                    title = stringResource(R.string.moa_dot_style_title),
                     options = MoaDotStyle.entries,
                     selectedOption = settings.moaDotStyle,
                     onOptionSelected = { onAction(SettingsUiAction.SelectMoaDotStyle(it)) },
@@ -425,41 +434,40 @@ fun SettingsScreen(
                     renderIcon = { style -> MoaDotStyleIcon(style = style, color = Color(settings.moaDotColor.hex)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // MOA Group Center (MPI) Color Picker
                 DotColorPresetPickerRow(
-                    title = "MOA Center Color",
+                    title = stringResource(R.string.moa_dot_color_title),
                     selectedColor = settings.moaDotColor,
                     onColorSelected = { onAction(SettingsUiAction.SelectMoaDotColor(it)) }
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 // Canvas Switches
                 SettingSwitchRow(
                     label = stringResource(R.string.show_impact_numbers_label),
-                    description = "Show text labels and numbers around or inside canvas dots",
+                    description = stringResource(R.string.show_impact_numbers_desc),
                     checked = settings.showImpactNumbersOnCanvas,
                     onCheckedChange = { onAction(SettingsUiAction.ToggleShowImpactNumbers(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 SettingSwitchRow(
                     label = stringResource(R.string.haptic_feedback_label),
-                    description = "Tactile vibration when tapping target canvas",
+                    description = stringResource(R.string.haptic_feedback_desc),
                     checked = settings.hapticFeedbackEnabled,
                     onCheckedChange = { onAction(SettingsUiAction.ToggleHapticFeedback(it)) }
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 SettingSwitchRow(
                     label = stringResource(R.string.auto_magnifier_label),
-                    description = "Show magnified lens loupe when positioning points",
+                    description = stringResource(R.string.auto_magnifier_desc),
                     checked = settings.autoMagnifierEnabled,
                     onCheckedChange = { onAction(SettingsUiAction.ToggleAutoMagnifier(it)) }
                 )
@@ -472,7 +480,7 @@ fun SettingsScreen(
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     ),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
                     shape = MaterialTheme.shapes.small,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -496,103 +504,85 @@ fun SettingsScreen(
 
     // --- Dialogs & Bottom Sheets ---
 
-    // Language Picker Grid List Dialog
+    // App Language Selection Modal Bottom Sheet (1-column list of ListItems)
     if (uiState.showLanguagePickerDialog) {
-        AlertDialog(
+        BallisticBottomSheet(
             onDismissRequest = { onAction(SettingsUiAction.DismissLanguagePicker) },
-            title = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            title = stringResource(R.string.language_picker_sheet_title),
+            trailingAction = {
+                IconButton(onClick = { onAction(SettingsUiAction.DismissLanguagePicker) }) {
                     Icon(
-                        imageVector = Icons.Default.Language,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "App Language",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.cancel)
                     )
                 }
-            },
-            text = {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+            }
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.language_picker_sheet_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(300.dp)
+                        .heightIn(max = 400.dp)
                 ) {
                     items(AppLanguage.entries) { lang ->
                         val isSelected = settings.language == lang
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f) else MaterialTheme.colorScheme.surfaceContainerHigh,
-                            border = BorderStroke(
-                                width = if (isSelected) 2.dp else 1.dp,
-                                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onAction(SettingsUiAction.SelectLanguage(lang)) }
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.weight(1f)
-                                ) {
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = lang.nativeName,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            },
+                            supportingContent = if (lang.nativeName != lang.displayName && lang != AppLanguage.SYSTEM) {
+                                {
                                     Text(
-                                        text = lang.flagEmoji,
-                                        style = MaterialTheme.typography.titleMedium
+                                        text = lang.displayName,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Column {
-                                        Text(
-                                            text = lang.nativeName,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1
-                                        )
-                                        if (lang.nativeName != lang.displayName && lang != AppLanguage.SYSTEM) {
-                                            Text(
-                                                text = lang.displayName,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 1
-                                            )
-                                        }
-                                    }
                                 }
-                                if (isSelected) {
+                            } else null,
+                            leadingContent = {
+                                Text(
+                                    text = lang.flagEmoji,
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                            },
+                            trailingContent = if (isSelected) {
+                                {
                                     Icon(
                                         imageVector = Icons.Default.Check,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Modifier.size(24.dp)
                                     )
                                 }
-                            }
-                        }
+                            } else null,
+                            colors = ListItemDefaults.colors(
+                                containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f) else Color.Transparent
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(MaterialTheme.shapes.medium)
+                                .clickable { onAction(SettingsUiAction.SelectLanguage(lang)) }
+                        )
                     }
                 }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { onAction(SettingsUiAction.DismissLanguagePicker) }) {
-                    Text(stringResource(R.string.cancel))
-                }
             }
-        )
+        }
     }
 
-    // Top Bar Customization Bottom Sheet with Long-Press Drag Reorder & Tap-to-Swap Mode
+    // Top Bar Customization Bottom Sheet
     if (uiState.showTopBarCustomizationDialog) {
         var currentOrderedList by remember(settings.visibleTopBarActions) {
             val allEntries = TopBarAction.entries
@@ -628,14 +618,14 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "Press & hold handle (≡) to drag, tap ▲▼ arrows, or tap items to swap order.",
+                    text = stringResource(R.string.top_bar_reorder_instruction),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 if (selectedSwapAction != null) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = MaterialTheme.shapes.small,
                         color = MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -645,20 +635,20 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Tap another item to swap position with '${selectedSwapAction?.title}'",
+                                text = stringResource(R.string.top_bar_swap_hint, selectedSwapAction?.title ?: ""),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                             TextButton(onClick = { selectedSwapAction = null }) {
-                                Text("Cancel", style = MaterialTheme.typography.labelSmall)
+                                Text(stringResource(R.string.cancel), style = MaterialTheme.typography.labelSmall)
                             }
                         }
                     }
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -683,7 +673,7 @@ fun SettingsScreen(
                             }
 
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                                 color = when {
                                     isBeingDragged -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.95f)
                                     isSelectedForSwap -> MaterialTheme.colorScheme.tertiaryContainer
@@ -753,7 +743,7 @@ fun SettingsScreen(
                                             val activeIndex = currentOrderedList.filter { it in activeSet }.indexOf(action)
                                             if (isActive && activeIndex >= 0) {
                                                 Text(
-                                                    text = if (activeIndex < 3) "Top Bar (#${activeIndex + 1})" else "Overflow Menu (#${activeIndex + 1})",
+                                                    text = if (activeIndex < 3) stringResource(R.string.top_bar_badge_main, activeIndex + 1) else stringResource(R.string.top_bar_badge_overflow, activeIndex + 1),
                                                     style = MaterialTheme.typography.labelSmall,
                                                     fontWeight = FontWeight.Bold,
                                                     color = if (activeIndex < 3) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
@@ -812,7 +802,7 @@ fun SettingsScreen(
                                         // Drag Handle with detectDragGesturesAfterLongPress
                                         Box(
                                             modifier = Modifier
-                                                .clip(RoundedCornerShape(8.dp))
+                                                .clip(MaterialTheme.shapes.small)
                                                 .pointerInput(Unit) {
                                                     detectDragGesturesAfterLongPress(
                                                         onDragStart = {
@@ -893,7 +883,7 @@ fun SettingsScreen(
         }
     }
 
-    // Reset Confirmation Dialog
+    // Reset Confirmation Dialog (Centered M3 AlertDialog with error tinting)
     if (uiState.showResetConfirmationDialog) {
         AlertDialog(
             onDismissRequest = { onAction(SettingsUiAction.DismissResetConfirmation) },
@@ -908,7 +898,8 @@ fun SettingsScreen(
             text = {
                 Text(
                     text = stringResource(R.string.reset_defaults_dialog_msg),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             },
             confirmButton = {
@@ -937,10 +928,12 @@ private fun SettingsCard(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     content: @Composable () -> Unit
 ) {
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+    OutlinedCard(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -980,34 +973,35 @@ private fun SettingSwitchRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onCheckedChange(!checked) },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
+    ListItem(
+        headlineContent = {
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            if (!description.isNullOrBlank()) {
+        },
+        supportingContent = if (!description.isNullOrBlank()) {
+            {
                 Text(
                     text = description,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-        }
-        Spacer(modifier = Modifier.width(8.dp))
-        Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange
-        )
-    }
+        } else null,
+        trailingContent = {
+            Switch(
+                checked = checked,
+                onCheckedChange = onCheckedChange
+            )
+        },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onCheckedChange(!checked) }
+    )
 }
 
 @Composable
@@ -1018,16 +1012,17 @@ private fun <T> SettingRowDropdown(
     optionLabel: (T) -> String,
     onOptionSelected: (T) -> Unit
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(bottom = 6.dp)
         )
 
         val selectedIndex = options.indexOfFirst { optionLabel(it) == selectedText }.coerceAtLeast(0)
@@ -1035,7 +1030,7 @@ private fun <T> SettingRowDropdown(
             items = options.map { optionLabel(it) },
             selectedIndex = selectedIndex,
             onItemSelected = { idx -> onOptionSelected(options[idx]) },
-            modifier = Modifier.width(200.dp)
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -1052,7 +1047,7 @@ private fun <T> DotStyleSelectionRow(
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -1060,26 +1055,33 @@ private fun <T> DotStyleSelectionRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
+                .horizontalScroll(rememberScrollState())
+                .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             options.forEach { option ->
                 val isSelected = option == selectedOption
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = if (isSelected) {
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
-                    },
+                OutlinedCard(
+                    shape = MaterialTheme.shapes.medium,
+                    colors = CardDefaults.outlinedCardColors(
+                        containerColor = if (isSelected) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerHigh
+                        }
+                    ),
                     border = BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
                     ),
-                    modifier = Modifier.clickable { onOptionSelected(option) }
+                    modifier = Modifier.selectable(
+                        selected = isSelected,
+                        onClick = { onOptionSelected(option) },
+                        role = Role.RadioButton
+                    )
                 ) {
                     Column(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
@@ -1111,3 +1113,26 @@ private fun DotColorPresetPickerRow(
     )
 }
 
+@Preview(name = "Settings Screen Light Mode", showBackground = true)
+@Composable
+private fun SettingsScreenLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        SettingsScreen(
+            uiState = SettingsUiState(userSettings = UserSettings()),
+            onAction = {},
+            onNavigateBack = {}
+        )
+    }
+}
+
+@Preview(name = "Settings Screen Dark Mode", showBackground = true)
+@Composable
+private fun SettingsScreenDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        SettingsScreen(
+            uiState = SettingsUiState(userSettings = UserSettings()),
+            onAction = {},
+            onNavigateBack = {}
+        )
+    }
+}

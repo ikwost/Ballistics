@@ -399,4 +399,23 @@
     <string name="btn_reset_defaults">Reset All Settings to Defaults</string>
     <string name="reset_defaults_dialog_title">Reset All Settings?</string>
     <string name="reset_defaults_dialog_msg">This will restore all preferences (theme, units, top bar items, and canvas options) to factory defaults.</string>
+    
+    <string name="language_picker_sheet_title">App Language</string>
+    <string name="language_picker_sheet_subtitle">Select your preferred application language</string>
+    <string name="top_bar_reorder_instruction">Press &amp; hold handle (≡) to drag, tap ▲▼ arrows, or tap items to swap order.</string>
+    <string name="top_bar_swap_hint">Tap another item to swap position with \'%1$s\'</string>
+    <string name="top_bar_badge_main">Top Bar (#%1$d)</string>
+    <string name="top_bar_badge_overflow">Overflow Menu (#%1$d)</string>
+    <string name="configure_count_format">Configure (%1$d)</string>
+    <string name="calibration_dot_style_title">Calibration Dot Style</string>
+    <string name="calibration_dot_color_title">Calibration Dot Color</string>
+    <string name="aim_dot_style_title">Aim Point Style (POA)</string>
+    <string name="aim_dot_color_title">Aim Point Color</string>
+    <string name="shot_dot_style_title">Shot Impact Style</string>
+    <string name="shot_dot_color_title">Shot Impact Color</string>
+    <string name="moa_dot_style_title">MOA Center Style (MPI)</string>
+    <string name="moa_dot_color_title">MOA Center Color</string>
+    <string name="show_impact_numbers_desc">Show text labels and numbers around or inside canvas dots</string>
+    <string name="haptic_feedback_desc">Tactile vibration when tapping target canvas</string>
+    <string name="auto_magnifier_desc">Show magnified lens loupe when positioning points</string>
 </resources>

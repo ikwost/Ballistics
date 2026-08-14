@@ -11,6 +11,7 @@ import com.eli.testai.domain.model.ImpactMarkerColor
 import com.eli.testai.domain.model.ImpactMarkerStyle
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
@@ -225,6 +226,14 @@ private class FakeUserSettingsRepository : UserSettingsRepository {
         _settings.value = _settings.value.copy(shotDotColor = color)
     }
 
+    override suspend fun updateMoaDotStyle(style: MoaDotStyle) {
+        _settings.value = _settings.value.copy(moaDotStyle = style)
+    }
+
+    override suspend fun updateMoaDotColor(color: DotColorPreset) {
+        _settings.value = _settings.value.copy(moaDotColor = color)
+    }
+
     override suspend fun updateImpactMarkerStyle(style: ImpactMarkerStyle) {
         _settings.value = _settings.value.copy(impactMarkerStyle = style)
     }
@@ -243,10 +252,6 @@ private class FakeUserSettingsRepository : UserSettingsRepository {
 
     override suspend fun updateAutoMagnifier(enabled: Boolean) {
         _settings.value = _settings.value.copy(autoMagnifierEnabled = enabled)
-    }
-
-    override suspend fun updateIncludeSummaryCardOnExport(include: Boolean) {
-        _settings.value = _settings.value.copy(includeSummaryCardOnExport = include)
     }
 
     override suspend fun resetToDefaults() {
