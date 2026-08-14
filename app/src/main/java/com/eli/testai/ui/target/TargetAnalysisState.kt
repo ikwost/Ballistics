@@ -75,7 +75,10 @@ sealed interface TargetAnalysisUiState {
         val aimDotStyle: com.eli.testai.domain.model.AimDotStyle = com.eli.testai.domain.model.AimDotStyle.SCOPE_DIAMOND,
         val aimDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.AMBER_GOLD,
         val shotDotStyle: com.eli.testai.domain.model.ShotDotStyle = com.eli.testai.domain.model.ShotDotStyle.RING_WITH_DOT,
-        val shotDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.NEON_GREEN
+        val shotDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.NEON_GREEN,
+        val moaDotStyle: com.eli.testai.domain.model.MoaDotStyle = com.eli.testai.domain.model.MoaDotStyle.MPI_CROSSHAIR_RING,
+        val moaDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.CRIMSON_RED,
+        val showImpactNumbersOnCanvas: Boolean = true
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)

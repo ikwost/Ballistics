@@ -105,6 +105,12 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         val shotColor = DotColorPreset.valueOf(
             prefs.getString(KEY_SHOT_DOT_COLOR, DotColorPreset.NEON_GREEN.name) ?: DotColorPreset.NEON_GREEN.name
         )
+        val moaStyle = com.eli.testai.domain.model.MoaDotStyle.valueOf(
+            prefs.getString(KEY_MOA_DOT_STYLE, com.eli.testai.domain.model.MoaDotStyle.MPI_CROSSHAIR_RING.name) ?: com.eli.testai.domain.model.MoaDotStyle.MPI_CROSSHAIR_RING.name
+        )
+        val moaColor = DotColorPreset.valueOf(
+            prefs.getString(KEY_MOA_DOT_COLOR, DotColorPreset.CRIMSON_RED.name) ?: DotColorPreset.CRIMSON_RED.name
+        )
         val markerStyle = ImpactMarkerStyle.valueOf(
             prefs.getString(KEY_MARKER_STYLE, ImpactMarkerStyle.RING_WITH_DOT.name) ?: ImpactMarkerStyle.RING_WITH_DOT.name
         )
@@ -115,10 +121,12 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         val showNumbers = prefs.getBoolean(KEY_SHOW_NUMBERS, true)
         val haptic = prefs.getBoolean(KEY_HAPTIC, true)
         val autoMagnifier = prefs.getBoolean(KEY_AUTO_MAGNIFIER, true)
-        val includeExportSummary = prefs.getBoolean(KEY_INCLUDE_EXPORT_SUMMARY, true)
 
         if (isFirstRun) {
-            prefs.edit().putBoolean(KEY_INITIALIZED, true).apply()
+            prefs.edit()
+                .putBoolean(KEY_INITIALIZED, true)
+                .putBoolean(KEY_SHOW_NUMBERS, true)
+                .apply()
         }
 
         return UserSettings(
@@ -136,12 +144,13 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
             aimDotColor = aimColor,
             shotDotStyle = shotStyle,
             shotDotColor = shotColor,
+            moaDotStyle = moaStyle,
+            moaDotColor = moaColor,
             impactMarkerStyle = markerStyle,
             impactMarkerColor = markerColor,
             showImpactNumbersOnCanvas = showNumbers,
             hapticFeedbackEnabled = haptic,
-            autoMagnifierEnabled = autoMagnifier,
-            includeSummaryCardOnExport = includeExportSummary
+            autoMagnifierEnabled = autoMagnifier
         )
     }
 
@@ -270,6 +279,20 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         }
     }
 
+    override suspend fun updateMoaDotStyle(style: com.eli.testai.domain.model.MoaDotStyle) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_MOA_DOT_STYLE, style.name).apply()
+            _userSettings.value = _userSettings.value.copy(moaDotStyle = style)
+        }
+    }
+
+    override suspend fun updateMoaDotColor(color: DotColorPreset) {
+        withContext(ioDispatcher) {
+            prefs.edit().putString(KEY_MOA_DOT_COLOR, color.name).apply()
+            _userSettings.value = _userSettings.value.copy(moaDotColor = color)
+        }
+    }
+
     override suspend fun updateImpactMarkerStyle(style: ImpactMarkerStyle) {
         withContext(ioDispatcher) {
             prefs.edit().putString(KEY_MARKER_STYLE, style.name).apply()
@@ -305,13 +328,6 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         }
     }
 
-    override suspend fun updateIncludeSummaryCardOnExport(include: Boolean) {
-        withContext(ioDispatcher) {
-            prefs.edit().putBoolean(KEY_INCLUDE_EXPORT_SUMMARY, include).apply()
-            _userSettings.value = _userSettings.value.copy(includeSummaryCardOnExport = include)
-        }
-    }
-
     override suspend fun resetToDefaults() {
         withContext(ioDispatcher) {
             prefs.edit().clear().putBoolean(KEY_INITIALIZED, true).apply()
@@ -338,11 +354,12 @@ class OfflineFirstUserSettingsRepository @Inject constructor(
         private const val KEY_AIM_DOT_COLOR = "aim_dot_color"
         private const val KEY_SHOT_DOT_STYLE = "shot_dot_style"
         private const val KEY_SHOT_DOT_COLOR = "shot_dot_color"
+        private const val KEY_MOA_DOT_STYLE = "moa_dot_style"
+        private const val KEY_MOA_DOT_COLOR = "moa_dot_color"
         private const val KEY_MARKER_STYLE = "marker_style"
         private const val KEY_MARKER_COLOR = "marker_color"
         private const val KEY_SHOW_NUMBERS = "show_numbers"
         private const val KEY_HAPTIC = "haptic"
         private const val KEY_AUTO_MAGNIFIER = "auto_magnifier"
-        private const val KEY_INCLUDE_EXPORT_SUMMARY = "include_export_summary"
     }
 }

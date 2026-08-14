@@ -70,10 +70,11 @@ data class UserSettings(
     val aimDotColor: DotColorPreset = DotColorPreset.AMBER_GOLD,
     val shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
     val shotDotColor: DotColorPreset = DotColorPreset.NEON_GREEN,
+    val moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
+    val moaDotColor: DotColorPreset = DotColorPreset.CRIMSON_RED,
     val impactMarkerStyle: ImpactMarkerStyle = ImpactMarkerStyle.RING_WITH_DOT,
     val impactMarkerColor: ImpactMarkerColor = ImpactMarkerColor.NEON_GREEN,
     val showImpactNumbersOnCanvas: Boolean = true,
     val hapticFeedbackEnabled: Boolean = true,
-    val autoMagnifierEnabled: Boolean = true,
-    val includeSummaryCardOnExport: Boolean = true
+    val autoMagnifierEnabled: Boolean = true
 )

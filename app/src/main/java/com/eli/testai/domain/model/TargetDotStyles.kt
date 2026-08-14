@@ -30,6 +30,16 @@ enum class ShotDotStyle(val displayName: String) {
     HEXAGON_MARKER("Hexagon Marker")
 }
 
+enum class MoaDotStyle(val displayName: String) {
+    MPI_CROSSHAIR_RING("MPI Crosshair Ring"),
+    TARGET_BULLSEYE("Target Bullseye"),
+    CONCENTRIC_CIRCLES("Concentric Circles"),
+    TACTICAL_DIAMOND("Tactical Diamond"),
+    STAR_RETICLE("Star Reticle"),
+    QUAD_TICK_CIRCLE("Quad-Tick Circle"),
+    DELTA_CENTER("Delta Center")
+}
+
 enum class DotColorPreset(val displayName: String, val hex: Long) {
     NEON_GREEN("Neon Green", 0xFF00FF66),
     ELECTRIC_BLUE("Electric Blue", 0xFF00E5FF),

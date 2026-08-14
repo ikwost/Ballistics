@@ -35,7 +35,6 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun BallisticTableRoute(
     onNavigateBack: () -> Unit,
-    onOpenDrawer: (() -> Unit)? = null,
     viewModel: BallisticTableViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -59,7 +58,6 @@ fun BallisticTableRoute(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onNavigateBack = onNavigateBack,
-        onOpenDrawer = onOpenDrawer,
         onAction = viewModel::onAction
     )
 }
@@ -69,14 +67,12 @@ fun BallisticTableScreen(
     uiState: BallisticTableUiState,
     snackbarHostState: SnackbarHostState,
     onNavigateBack: () -> Unit,
-    onOpenDrawer: (() -> Unit)? = null,
     onAction: (BallisticTableUiAction) -> Unit
 ) {
     Scaffold(
         topBar = {
             BallisticTableHeader(
                 onNavigateBack = onNavigateBack,
-                onOpenDrawer = onOpenDrawer,
                 onShareTable = { onAction(BallisticTableUiAction.ShareTable) }
             )
         },

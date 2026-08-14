@@ -31,11 +31,12 @@ interface UserSettingsRepository {
     suspend fun updateAimDotColor(color: com.eli.testai.domain.model.DotColorPreset)
     suspend fun updateShotDotStyle(style: ShotDotStyle)
     suspend fun updateShotDotColor(color: com.eli.testai.domain.model.DotColorPreset)
+    suspend fun updateMoaDotStyle(style: com.eli.testai.domain.model.MoaDotStyle)
+    suspend fun updateMoaDotColor(color: com.eli.testai.domain.model.DotColorPreset)
     suspend fun updateImpactMarkerStyle(style: ImpactMarkerStyle)
     suspend fun updateImpactMarkerColor(color: ImpactMarkerColor)
     suspend fun updateShowImpactNumbers(show: Boolean)
     suspend fun updateHapticFeedback(enabled: Boolean)
     suspend fun updateAutoMagnifier(enabled: Boolean)
-    suspend fun updateIncludeSummaryCardOnExport(include: Boolean)
     suspend fun resetToDefaults()
 }

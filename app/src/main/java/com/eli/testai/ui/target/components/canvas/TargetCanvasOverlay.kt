@@ -30,6 +30,7 @@ import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
@@ -78,6 +79,9 @@ fun TargetCanvasOverlay(
     aimDotColor: Color? = null,
     shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
     shotDotColor: Color? = null,
+    moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
+    moaDotColor: Color? = null,
+    showImpactNumbersOnCanvas: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
@@ -274,7 +278,8 @@ fun TargetCanvasOverlay(
                 calibration = calibration,
                 calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
                 textMeasurer = textMeasurer,
-                calibrationDotStyle = calibrationDotStyle
+                calibrationDotStyle = calibrationDotStyle,
+                showImpactNumbers = showImpactNumbersOnCanvas
             )
 
             drawShotGroupsOverlay(
@@ -288,7 +293,10 @@ fun TargetCanvasOverlay(
                 aimDotStyle = aimDotStyle,
                 shotDotStyle = shotDotStyle,
                 aimDotColorOverride = aimDotColor,
-                shotDotColorOverride = shotDotColor
+                shotDotColorOverride = shotDotColor,
+                moaDotStyle = moaDotStyle,
+                moaDotColorOverride = moaDotColor,
+                showImpactNumbers = showImpactNumbersOnCanvas
             )
 
             drawScannerQuadOverlay(
@@ -321,7 +329,8 @@ fun TargetCanvasOverlay(
                     aimDotStyle = aimDotStyle,
                     shotDotStyle = shotDotStyle,
                     aimDotColorOverride = aimDotColor,
-                    shotDotColorOverride = shotDotColor
+                    shotDotColorOverride = shotDotColor,
+                    showImpactNumbers = showImpactNumbersOnCanvas
                 )
             }
         }

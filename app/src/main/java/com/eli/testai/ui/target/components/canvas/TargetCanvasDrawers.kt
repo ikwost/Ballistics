@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
@@ -127,7 +128,8 @@ fun DrawScope.drawCalibrationOverlay(
     calibration: TargetCalibration,
     calibrationAccentColor: Color,
     textMeasurer: TextMeasurer,
-    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE
+    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+    showImpactNumbers: Boolean = true
 ) {
     if (mode != AnalysisMode.CALIBRATE_SCALE) return
 
@@ -161,75 +163,81 @@ fun DrawScope.drawCalibrationOverlay(
     p1?.let { pos ->
         drawCalibrationDotPoint(pos = pos, style = calibrationDotStyle, color = calibrationAccentColor, shadowColor = shadowColor)
 
-        val textLayout = textMeasurer.measure(
-            text = "Dot 1",
-            style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-        )
-        val pillW = textLayout.size.width + 16f
-        val pillH = textLayout.size.height + 6f
-        val pillCenter = if (p2 != null) {
-            pos - lineTangent * 56f + lineNormal * 76f
-        } else {
-            Offset(pos.x + 64f, pos.y - 68f)
+        if (showImpactNumbers) {
+            val textLayout = textMeasurer.measure(
+                text = "Dot 1",
+                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            )
+            val pillW = textLayout.size.width + 16f
+            val pillH = textLayout.size.height + 6f
+            val pillCenter = if (p2 != null) {
+                pos - lineTangent * 56f + lineNormal * 76f
+            } else {
+                Offset(pos.x + 64f, pos.y - 68f)
+            }
+            val pillRect = Rect(pillCenter.x - pillW / 2f, pillCenter.y - pillH / 2f, pillCenter.x + pillW / 2f, pillCenter.y + pillH / 2f)
+            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
+            drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
+            drawText(textLayoutResult = textLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
         }
-        val pillRect = Rect(pillCenter.x - pillW / 2f, pillCenter.y - pillH / 2f, pillCenter.x + pillW / 2f, pillCenter.y + pillH / 2f)
-        drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
-        drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
-        drawText(textLayoutResult = textLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
     }
 
     p2?.let { pos ->
         drawCalibrationDotPoint(pos = pos, style = calibrationDotStyle, color = calibrationAccentColor, shadowColor = shadowColor)
 
-        val textLayout = textMeasurer.measure(
-            text = "Dot 2",
-            style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-        )
-        val pillW = textLayout.size.width + 16f
-        val pillH = textLayout.size.height + 6f
-        val pillCenter = if (p1 != null) {
-            pos + lineTangent * 56f + lineNormal * 76f
-        } else {
-            Offset(pos.x + 64f, pos.y - 68f)
+        if (showImpactNumbers) {
+            val textLayout = textMeasurer.measure(
+                text = "Dot 2",
+                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            )
+            val pillW = textLayout.size.width + 16f
+            val pillH = textLayout.size.height + 6f
+            val pillCenter = if (p1 != null) {
+                pos + lineTangent * 56f + lineNormal * 76f
+            } else {
+                Offset(pos.x + 64f, pos.y - 68f)
+            }
+            val pillRect = Rect(pillCenter.x - pillW / 2f, pillCenter.y - pillH / 2f, pillCenter.x + pillW / 2f, pillCenter.y + pillH / 2f)
+            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
+            drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
+            drawText(textLayoutResult = textLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
         }
-        val pillRect = Rect(pillCenter.x - pillW / 2f, pillCenter.y - pillH / 2f, pillCenter.x + pillW / 2f, pillCenter.y + pillH / 2f)
-        drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
-        drawRoundRect(color = calibrationAccentColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
-        drawText(textLayoutResult = textLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
     }
 
     if (p1 != null && p2 != null) {
         drawLine(color = shadowColor, start = p1, end = p2, strokeWidth = 5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 12f), 0f))
         drawLine(color = calibrationAccentColor, start = p1, end = p2, strokeWidth = 3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 12f), 0f))
 
-        val unitStr = if (calibration.unit == MeasurementUnit.CENTIMETERS) "cm" else "in"
-        val lengthStr = if (calibration.referenceLength % 1f == 0f) {
-            calibration.referenceLength.toInt().toString()
-        } else {
-            String.format(Locale.US, "%.2f", calibration.referenceLength).trimEnd('0').trimEnd('.')
+        if (showImpactNumbers) {
+            val unitStr = if (calibration.unit == MeasurementUnit.CENTIMETERS) "cm" else "in"
+            val lengthStr = if (calibration.referenceLength % 1f == 0f) {
+                calibration.referenceLength.toInt().toString()
+            } else {
+                String.format(Locale.US, "%.2f", calibration.referenceLength).trimEnd('0').trimEnd('.')
+            }
+            val scaleText = "$lengthStr $unitStr"
+
+            val offsetDist = 56f
+            val scaleMid = Offset(
+                (p1.x + p2.x) / 2f + lineNormal.x * offsetDist,
+                (p1.y + p2.y) / 2f + lineNormal.y * offsetDist
+            )
+            val textLayout = textMeasurer.measure(
+                text = scaleText,
+                style = TextStyle(color = calibrationAccentColor, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            )
+
+            val bwMid = textLayout.size.width + 24f
+            val bhMid = textLayout.size.height + 12f
+            val rectMid = Rect(scaleMid.x - bwMid / 2f, scaleMid.y - bhMid / 2f, scaleMid.x + bwMid / 2f, scaleMid.y + bhMid / 2f)
+
+            drawRoundRect(color = Color(0xEE12131A), topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = CornerRadius(10f, 10f))
+            drawRoundRect(color = calibrationAccentColor, topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = CornerRadius(10f, 10f), style = Stroke(width = 2.0f))
+            drawText(
+                textLayoutResult = textLayout,
+                topLeft = Offset(rectMid.left + 12f, rectMid.top + 6f)
+            )
         }
-        val scaleText = "$lengthStr $unitStr"
-
-        val offsetDist = 56f
-        val scaleMid = Offset(
-            (p1.x + p2.x) / 2f + lineNormal.x * offsetDist,
-            (p1.y + p2.y) / 2f + lineNormal.y * offsetDist
-        )
-        val textLayout = textMeasurer.measure(
-            text = scaleText,
-            style = TextStyle(color = calibrationAccentColor, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-        )
-
-        val bwMid = textLayout.size.width + 24f
-        val bhMid = textLayout.size.height + 12f
-        val rectMid = Rect(scaleMid.x - bwMid / 2f, scaleMid.y - bhMid / 2f, scaleMid.x + bwMid / 2f, scaleMid.y + bhMid / 2f)
-
-        drawRoundRect(color = Color(0xEE12131A), topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = CornerRadius(10f, 10f))
-        drawRoundRect(color = calibrationAccentColor, topLeft = rectMid.topLeft, size = rectMid.size, cornerRadius = CornerRadius(10f, 10f), style = Stroke(width = 2.0f))
-        drawText(
-            textLayoutResult = textLayout,
-            topLeft = Offset(rectMid.left + 12f, rectMid.top + 6f)
-        )
     }
 }
 
@@ -368,7 +376,10 @@ fun DrawScope.drawShotGroupsOverlay(
     aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
     shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
     aimDotColorOverride: Color? = null,
-    shotDotColorOverride: Color? = null
+    shotDotColorOverride: Color? = null,
+    moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
+    moaDotColorOverride: Color? = null,
+    showImpactNumbers: Boolean = true
 ) {
     if (targetBitmap == null || isScannerMode) return
 
@@ -399,17 +410,19 @@ fun DrawScope.drawShotGroupsOverlay(
         screenAimPoint?.let { poa ->
             drawAimDotPoint(pos = poa, style = aimDotStyle, color = aimColor, shadowColor = shadowColor, isActiveGroup = isActiveGroup)
 
-            val poaTextLayout = textMeasurer.measure(
-                text = "POA ${group.name}",
-                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            val pillW = poaTextLayout.size.width + 16f
-            val pillH = poaTextLayout.size.height + 6f
-            val pillTopLeft = Offset(poa.x + 56f, poa.y - 24f)
-            val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
-            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
-            drawRoundRect(color = aimColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
-            drawText(textLayoutResult = poaTextLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
+            if (showImpactNumbers) {
+                val poaTextLayout = textMeasurer.measure(
+                    text = "POA ${group.name}",
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                )
+                val pillW = poaTextLayout.size.width + 16f
+                val pillH = poaTextLayout.size.height + 6f
+                val pillTopLeft = Offset(poa.x + 56f, poa.y - 24f)
+                val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+                drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f))
+                drawRoundRect(color = aimColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
+                drawText(textLayoutResult = poaTextLayout, topLeft = Offset(pillRect.left + 8f, pillRect.top + 3f))
+            }
         }
 
         val screenImpacts: List<Offset> = group.impacts.map { imp ->
@@ -466,7 +479,8 @@ fun DrawScope.drawShotGroupsOverlay(
                 isActiveGroup = isActiveGroup,
                 index = index,
                 groupName = group.name,
-                textMeasurer = textMeasurer
+                textMeasurer = textMeasurer,
+                showImpactNumbers = showImpactNumbers
             )
         }
 
@@ -474,10 +488,11 @@ fun DrawScope.drawShotGroupsOverlay(
             val mpiX = screenImpacts.map { it.x.toDouble() }.average().toFloat()
             val mpiY = screenImpacts.map { it.y.toDouble() }.average().toFloat()
             val mpiOffset = Offset(mpiX, mpiY)
+            val mpiColor = moaDotColorOverride ?: secondaryAccentColor
 
             screenAimPoint?.let { poa ->
                 drawLine(
-                    color = secondaryAccentColor,
+                    color = mpiColor,
                     start = poa,
                     end = mpiOffset,
                     strokeWidth = 2f,
@@ -485,9 +500,117 @@ fun DrawScope.drawShotGroupsOverlay(
                 )
             }
 
-            drawCircle(color = secondaryAccentColor, radius = 20f, center = mpiOffset, style = Stroke(width = 2f))
-            drawLine(color = secondaryAccentColor, start = Offset(mpiX - 30f, mpiY), end = Offset(mpiX + 30f, mpiY), strokeWidth = 1.5f)
-            drawLine(color = secondaryAccentColor, start = Offset(mpiX, mpiY - 30f), end = Offset(mpiX, mpiY + 30f), strokeWidth = 1.5f)
+            drawMoaDotPoint(pos = mpiOffset, style = moaDotStyle, color = mpiColor, shadowColor = shadowColor)
+        }
+    }
+}
+
+private fun DrawScope.drawMoaDotPoint(
+    pos: Offset,
+    style: MoaDotStyle,
+    color: Color,
+    shadowColor: Color
+) {
+    when (style) {
+        MoaDotStyle.MPI_CROSSHAIR_RING -> {
+            val r = 24f
+            val ext = 36f
+            drawCircle(color = shadowColor, radius = r, center = pos, style = Stroke(width = 4.5f))
+            drawLine(color = shadowColor, start = Offset(pos.x - ext, pos.y), end = Offset(pos.x + ext, pos.y), strokeWidth = 3.5f)
+            drawLine(color = shadowColor, start = Offset(pos.x, pos.y - ext), end = Offset(pos.x, pos.y + ext), strokeWidth = 3.5f)
+
+            drawCircle(color = color, radius = r, center = pos, style = Stroke(width = 2.5f))
+            drawLine(color = color, start = Offset(pos.x - ext, pos.y), end = Offset(pos.x + ext, pos.y), strokeWidth = 1.8f)
+            drawLine(color = color, start = Offset(pos.x, pos.y - ext), end = Offset(pos.x, pos.y + ext), strokeWidth = 1.8f)
+            drawCircle(color = color, radius = 4f, center = pos)
+        }
+        MoaDotStyle.TARGET_BULLSEYE -> {
+            val r1 = 26f
+            val r2 = 12f
+            drawCircle(color = shadowColor, radius = r1, center = pos, style = Stroke(width = 4.5f))
+            drawCircle(color = shadowColor, radius = r2, center = pos)
+
+            drawCircle(color = color, radius = r1, center = pos, style = Stroke(width = 2.5f))
+            drawCircle(color = color, radius = r2, center = pos)
+            drawCircle(color = Color.White, radius = 3f, center = pos)
+        }
+        MoaDotStyle.CONCENTRIC_CIRCLES -> {
+            val r1 = 28f
+            val r2 = 16f
+            val r3 = 6f
+            drawCircle(color = shadowColor, radius = r1, center = pos, style = Stroke(width = 4.5f))
+            drawCircle(color = shadowColor, radius = r2, center = pos, style = Stroke(width = 3.5f))
+            drawCircle(color = shadowColor, radius = r3, center = pos)
+
+            drawCircle(color = color, radius = r1, center = pos, style = Stroke(width = 2.5f))
+            drawCircle(color = color, radius = r2, center = pos, style = Stroke(width = 1.8f))
+            drawCircle(color = color, radius = r3, center = pos)
+        }
+        MoaDotStyle.TACTICAL_DIAMOND -> {
+            val r = 26f
+            val dPath = Path().apply {
+                moveTo(pos.x, pos.y - r)
+                lineTo(pos.x + r, pos.y)
+                lineTo(pos.x, pos.y + r)
+                lineTo(pos.x - r, pos.y)
+                close()
+            }
+            drawPath(path = dPath, color = shadowColor, style = Stroke(width = 4.5f))
+            drawLine(color = shadowColor, start = Offset(pos.x - r, pos.y), end = Offset(pos.x + r, pos.y), strokeWidth = 3.5f)
+            drawLine(color = shadowColor, start = Offset(pos.x, pos.y - r), end = Offset(pos.x, pos.y + r), strokeWidth = 3.5f)
+
+            drawPath(path = dPath, color = color, style = Stroke(width = 2.5f))
+            drawLine(color = color, start = Offset(pos.x - r, pos.y), end = Offset(pos.x + r, pos.y), strokeWidth = 1.8f)
+            drawLine(color = color, start = Offset(pos.x, pos.y - r), end = Offset(pos.x, pos.y + r), strokeWidth = 1.8f)
+            drawCircle(color = color, radius = 3.5f, center = pos)
+        }
+        MoaDotStyle.STAR_RETICLE -> {
+            val r = 28f
+            val rInner = 10f
+            drawCircle(color = shadowColor, radius = rInner, center = pos, style = Stroke(width = 3.5f))
+            drawLine(color = shadowColor, start = Offset(pos.x - r, pos.y), end = Offset(pos.x + r, pos.y), strokeWidth = 3.5f)
+            drawLine(color = shadowColor, start = Offset(pos.x, pos.y - r), end = Offset(pos.x, pos.y + r), strokeWidth = 3.5f)
+            drawLine(color = shadowColor, start = Offset(pos.x - r * 0.707f, pos.y - r * 0.707f), end = Offset(pos.x + r * 0.707f, pos.y + r * 0.707f), strokeWidth = 3f)
+            drawLine(color = shadowColor, start = Offset(pos.x - r * 0.707f, pos.y + r * 0.707f), end = Offset(pos.x + r * 0.707f, pos.y - r * 0.707f), strokeWidth = 3f)
+
+            drawCircle(color = color, radius = rInner, center = pos, style = Stroke(width = 2f))
+            drawLine(color = color, start = Offset(pos.x - r, pos.y), end = Offset(pos.x + r, pos.y), strokeWidth = 1.8f)
+            drawLine(color = color, start = Offset(pos.x, pos.y - r), end = Offset(pos.x, pos.y + r), strokeWidth = 1.8f)
+            drawLine(color = color, start = Offset(pos.x - r * 0.707f, pos.y - r * 0.707f), end = Offset(pos.x + r * 0.707f, pos.y + r * 0.707f), strokeWidth = 1.5f)
+            drawLine(color = color, start = Offset(pos.x - r * 0.707f, pos.y + r * 0.707f), end = Offset(pos.x + r * 0.707f, pos.y - r * 0.707f), strokeWidth = 1.5f)
+            drawCircle(color = color, radius = 3.5f, center = pos)
+        }
+        MoaDotStyle.QUAD_TICK_CIRCLE -> {
+            val r = 24f
+            val ext = 36f
+            val gap = 14f
+            drawCircle(color = shadowColor, radius = r, center = pos, style = Stroke(width = 4.5f))
+            drawLine(color = shadowColor, start = Offset(pos.x - ext, pos.y), end = Offset(pos.x - gap, pos.y), strokeWidth = 3.5f)
+            drawLine(color = shadowColor, start = Offset(pos.x + gap, pos.y), end = Offset(pos.x + ext, pos.y), strokeWidth = 3.5f)
+            drawLine(color = shadowColor, start = Offset(pos.x, pos.y - ext), end = Offset(pos.x, pos.y - gap), strokeWidth = 3.5f)
+            drawLine(color = shadowColor, start = Offset(pos.x, pos.y + gap), end = Offset(pos.x, pos.y + ext), strokeWidth = 3.5f)
+
+            drawCircle(color = color, radius = r, center = pos, style = Stroke(width = 2.5f))
+            drawLine(color = color, start = Offset(pos.x - ext, pos.y), end = Offset(pos.x - gap, pos.y), strokeWidth = 1.8f)
+            drawLine(color = color, start = Offset(pos.x + gap, pos.y), end = Offset(pos.x + ext, pos.y), strokeWidth = 1.8f)
+            drawLine(color = color, start = Offset(pos.x, pos.y - ext), end = Offset(pos.x, pos.y - gap), strokeWidth = 1.8f)
+            drawLine(color = color, start = Offset(pos.x, pos.y + gap), end = Offset(pos.x, pos.y + ext), strokeWidth = 1.8f)
+            drawCircle(color = color, radius = 3.5f, center = pos)
+        }
+        MoaDotStyle.DELTA_CENTER -> {
+            val h = 28f
+            val halfW = 22f
+            val deltaPath = Path().apply {
+                moveTo(pos.x, pos.y + h * 0.6f)
+                lineTo(pos.x + halfW, pos.y - h * 0.5f)
+                lineTo(pos.x - halfW, pos.y - h * 0.5f)
+                close()
+            }
+            drawPath(path = deltaPath, color = shadowColor, style = Stroke(width = 4.5f))
+            drawCircle(color = shadowColor, radius = 4f, center = pos)
+
+            drawPath(path = deltaPath, color = color, style = Stroke(width = 2.5f))
+            drawCircle(color = color, radius = 3.5f, center = pos)
         }
     }
 }
@@ -623,7 +746,8 @@ private fun DrawScope.drawShotDotPoint(
     isActiveGroup: Boolean,
     index: Int,
     groupName: String,
-    textMeasurer: TextMeasurer
+    textMeasurer: TextMeasurer,
+    showImpactNumbers: Boolean = true
 ) {
     val swActive = if (isActiveGroup) 2f else 1f
 
@@ -634,18 +758,20 @@ private fun DrawScope.drawShotDotPoint(
             drawCircle(color = Color.Yellow, radius = 5f, center = pos)
             drawCircle(color = shadowColor, radius = 2f, center = pos)
 
-            val numberText = "$groupName${index + 1}"
-            val labelLayout = textMeasurer.measure(
-                text = numberText,
-                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            val pillW = labelLayout.size.width + 12f
-            val pillH = labelLayout.size.height + 4f
-            val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
-            val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
-            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
-            drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
-            drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            if (showImpactNumbers) {
+                val numberText = "$groupName${index + 1}"
+                val labelLayout = textMeasurer.measure(
+                    text = numberText,
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                )
+                val pillW = labelLayout.size.width + 12f
+                val pillH = labelLayout.size.height + 4f
+                val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
+                val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+                drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
+                drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
+                drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            }
         }
         ShotDotStyle.TACTICAL_CROSSHAIR -> {
             val arm = bulletRadiusPixels * 1.4f
@@ -658,36 +784,40 @@ private fun DrawScope.drawShotDotPoint(
             drawLine(color = groupColor, start = Offset(pos.x, pos.y - arm), end = Offset(pos.x, pos.y + arm), strokeWidth = 2.0f + swActive)
             drawCircle(color = Color.White, radius = 3f, center = pos)
 
-            val numberText = "$groupName${index + 1}"
-            val labelLayout = textMeasurer.measure(
-                text = numberText,
-                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            val pillW = labelLayout.size.width + 12f
-            val pillH = labelLayout.size.height + 4f
-            val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
-            val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
-            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
-            drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
-            drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            if (showImpactNumbers) {
+                val numberText = "$groupName${index + 1}"
+                val labelLayout = textMeasurer.measure(
+                    text = numberText,
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                )
+                val pillW = labelLayout.size.width + 12f
+                val pillH = labelLayout.size.height + 4f
+                val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
+                val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+                drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
+                drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
+                drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            }
         }
         ShotDotStyle.SOLID_BULLET_HOLE -> {
             drawCircle(color = shadowColor, radius = bulletRadiusPixels + 2f, center = pos)
             drawCircle(color = Color(0xFF1B1E28), radius = bulletRadiusPixels, center = pos)
             drawCircle(color = groupColor, radius = bulletRadiusPixels, center = pos, style = Stroke(width = 2.0f + swActive))
 
-            val numberText = "$groupName${index + 1}"
-            val labelLayout = textMeasurer.measure(
-                text = numberText,
-                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            val pillW = labelLayout.size.width + 12f
-            val pillH = labelLayout.size.height + 4f
-            val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
-            val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
-            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
-            drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
-            drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            if (showImpactNumbers) {
+                val numberText = "$groupName${index + 1}"
+                val labelLayout = textMeasurer.measure(
+                    text = numberText,
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                )
+                val pillW = labelLayout.size.width + 12f
+                val pillH = labelLayout.size.height + 4f
+                val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
+                val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+                drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
+                drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
+                drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            }
         }
         ShotDotStyle.TRIANGLE_POINTER -> {
             val h = bulletRadiusPixels * 1.5f
@@ -704,36 +834,40 @@ private fun DrawScope.drawShotDotPoint(
             drawPath(path = triPath, color = groupColor, style = Stroke(width = 2.5f + swActive))
             drawCircle(color = Color.Yellow, radius = 3f, center = pos)
 
-            val numberText = "$groupName${index + 1}"
-            val labelLayout = textMeasurer.measure(
-                text = numberText,
-                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            val pillW = labelLayout.size.width + 12f
-            val pillH = labelLayout.size.height + 4f
-            val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
-            val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
-            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
-            drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
-            drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            if (showImpactNumbers) {
+                val numberText = "$groupName${index + 1}"
+                val labelLayout = textMeasurer.measure(
+                    text = numberText,
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                )
+                val pillW = labelLayout.size.width + 12f
+                val pillH = labelLayout.size.height + 4f
+                val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
+                val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+                drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
+                drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
+                drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            }
         }
         ShotDotStyle.NUMBERED_BADGE -> {
-            val numberText = "${index + 1}"
-            val labelLayout = textMeasurer.measure(
-                text = numberText,
-                style = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            )
-            val bw = (labelLayout.size.width + 18f).coerceAtLeast(32f)
-            val bh = (labelLayout.size.height + 10f).coerceAtLeast(32f)
+            val bw = (32f).coerceAtLeast(32f)
+            val bh = (32f).coerceAtLeast(32f)
             val badgeRect = Rect(pos.x - bw / 2f, pos.y - bh / 2f, pos.x + bw / 2f, pos.y + bh / 2f)
 
             drawRoundRect(color = shadowColor, topLeft = badgeRect.topLeft, size = badgeRect.size, cornerRadius = CornerRadius(8f, 8f))
             drawRoundRect(color = Color(0xEE12131A), topLeft = badgeRect.topLeft, size = badgeRect.size, cornerRadius = CornerRadius(8f, 8f))
             drawRoundRect(color = groupColor, topLeft = badgeRect.topLeft, size = badgeRect.size, cornerRadius = CornerRadius(8f, 8f), style = Stroke(width = 2.0f + swActive))
 
-            val textX = pos.x - labelLayout.size.width / 2f
-            val textY = pos.y - labelLayout.size.height / 2f
-            drawText(textLayoutResult = labelLayout, topLeft = Offset(textX, textY))
+            if (showImpactNumbers) {
+                val numberText = "${index + 1}"
+                val labelLayout = textMeasurer.measure(
+                    text = numberText,
+                    style = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                )
+                val textX = pos.x - labelLayout.size.width / 2f
+                val textY = pos.y - labelLayout.size.height / 2f
+                drawText(textLayoutResult = labelLayout, topLeft = Offset(textX, textY))
+            }
         }
         ShotDotStyle.DIAMOND_BADGE -> {
             val r = bulletRadiusPixels * 1.4f
@@ -748,14 +882,16 @@ private fun DrawScope.drawShotDotPoint(
             drawPath(path = dPath, color = Color(0xEE12131A))
             drawPath(path = dPath, color = groupColor, style = Stroke(width = 2.0f + swActive))
 
-            val numberText = "${index + 1}"
-            val labelLayout = textMeasurer.measure(
-                text = numberText,
-                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            val textX = pos.x - labelLayout.size.width / 2f
-            val textY = pos.y - labelLayout.size.height / 2f
-            drawText(textLayoutResult = labelLayout, topLeft = Offset(textX, textY))
+            if (showImpactNumbers) {
+                val numberText = "${index + 1}"
+                val labelLayout = textMeasurer.measure(
+                    text = numberText,
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                )
+                val textX = pos.x - labelLayout.size.width / 2f
+                val textY = pos.y - labelLayout.size.height / 2f
+                drawText(textLayoutResult = labelLayout, topLeft = Offset(textX, textY))
+            }
         }
         ShotDotStyle.HEXAGON_MARKER -> {
             val r = bulletRadiusPixels * 1.3f
@@ -776,18 +912,20 @@ private fun DrawScope.drawShotDotPoint(
             drawPath(path = hexPath, color = groupColor, style = Stroke(width = 2.5f + swActive))
             drawCircle(color = Color.Yellow, radius = 3f, center = pos)
 
-            val numberText = "$groupName${index + 1}"
-            val labelLayout = textMeasurer.measure(
-                text = numberText,
-                style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            val pillW = labelLayout.size.width + 12f
-            val pillH = labelLayout.size.height + 4f
-            val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
-            val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
-            drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
-            drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
-            drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            if (showImpactNumbers) {
+                val numberText = "$groupName${index + 1}"
+                val labelLayout = textMeasurer.measure(
+                    text = numberText,
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                )
+                val pillW = labelLayout.size.width + 12f
+                val pillH = labelLayout.size.height + 4f
+                val pillTopLeft = Offset(pos.x + bulletRadiusPixels + 4f, pos.y - bulletRadiusPixels - 12f)
+                val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+                drawRoundRect(color = Color(0xDD12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f))
+                drawRoundRect(color = groupColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(6f, 6f), style = Stroke(width = 1.0f))
+                drawText(textLayoutResult = labelLayout, topLeft = Offset(pillRect.left + 6f, pillRect.top + 2f))
+            }
         }
     }
 }
@@ -862,7 +1000,8 @@ fun DrawScope.drawTouchPreviewIndicator(
     aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
     shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
     aimDotColorOverride: Color? = null,
-    shotDotColorOverride: Color? = null
+    shotDotColorOverride: Color? = null,
+    showImpactNumbers: Boolean = true
 ) {
     val touchPos = activeTouchPos ?: return
     val bitmap = targetBitmap ?: return
@@ -971,7 +1110,7 @@ fun DrawScope.drawTouchPreviewIndicator(
         when (mode) {
             AnalysisMode.CALIBRATE_SCALE -> drawCalibrationDotPoint(pos = loupeCenter, style = calibrationDotStyle, color = reticleColor, shadowColor = shadowColor)
             AnalysisMode.SET_AIM_POINT -> drawAimDotPoint(pos = loupeCenter, style = aimDotStyle, color = reticleColor, shadowColor = shadowColor, isActiveGroup = true)
-            AnalysisMode.MARK_IMPACTS -> drawShotDotPoint(pos = loupeCenter, style = shotDotStyle, groupColor = reticleColor, shadowColor = shadowColor, bulletRadiusPixels = 18f, isActiveGroup = true, index = 0, groupName = activeGroup?.name ?: "", textMeasurer = textMeasurer)
+            AnalysisMode.MARK_IMPACTS -> drawShotDotPoint(pos = loupeCenter, style = shotDotStyle, groupColor = reticleColor, shadowColor = shadowColor, bulletRadiusPixels = 18f, isActiveGroup = true, index = 0, groupName = activeGroup?.name ?: "", textMeasurer = textMeasurer, showImpactNumbers = showImpactNumbers)
         }
     }
 
@@ -984,16 +1123,18 @@ fun DrawScope.drawTouchPreviewIndicator(
     drawCircle(color = Color(0xFF1E212B), radius = loupeRadius, center = loupeCenter, style = Stroke(width = 4f))
     drawCircle(color = reticleColor, radius = loupeRadius - 1f, center = loupeCenter, style = Stroke(width = 2.5f))
 
-    val titleLayout = textMeasurer.measure(
-        text = contextTitle,
-        style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-    )
-    val pillW = titleLayout.size.width + 20f
-    val pillH = titleLayout.size.height + 8f
-    val pillTopLeft = Offset(loupeCenter.x - pillW / 2f, loupeCenter.y - loupeRadius + 14f)
-    val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
+    if (showImpactNumbers) {
+        val titleLayout = textMeasurer.measure(
+            text = contextTitle,
+            style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        )
+        val pillW = titleLayout.size.width + 20f
+        val pillH = titleLayout.size.height + 8f
+        val pillTopLeft = Offset(loupeCenter.x - pillW / 2f, loupeCenter.y - loupeRadius + 14f)
+        val pillRect = Rect(pillTopLeft.x, pillTopLeft.y, pillTopLeft.x + pillW, pillTopLeft.y + pillH)
 
-    drawRoundRect(color = Color(0xEE12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(10f, 10f))
-    drawRoundRect(color = reticleColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(10f, 10f), style = Stroke(width = 1.5f))
-    drawText(textLayoutResult = titleLayout, topLeft = Offset(pillRect.left + 10f, pillRect.top + 4f))
+        drawRoundRect(color = Color(0xEE12131A), topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(10f, 10f))
+        drawRoundRect(color = reticleColor, topLeft = pillRect.topLeft, size = pillRect.size, cornerRadius = CornerRadius(10f, 10f), style = Stroke(width = 1.5f))
+        drawText(textLayoutResult = titleLayout, topLeft = Offset(pillRect.left + 10f, pillRect.top + 4f))
+    }
 }

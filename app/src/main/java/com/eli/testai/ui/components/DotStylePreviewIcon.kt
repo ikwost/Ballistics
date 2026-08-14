@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.CalibrationDotStyle
+import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 
 @Composable
@@ -396,6 +397,123 @@ fun ShotDotStyleIcon(
 
                 drawPath(hexPath, color, style = Stroke(width = 2f))
                 drawCircle(Color.Yellow, radius = 2.5f, center = center)
+            }
+        }
+    }
+}
+
+@Composable
+fun MoaDotStyleIcon(
+    style: MoaDotStyle,
+    color: Color = Color(0xFFFF1744),
+    size: Dp = 36.dp,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier.size(size)) {
+        val center = Offset(this.size.width / 2f, this.size.height / 2f)
+        val w = this.size.width
+        val shadowColor = Color(0xAA000000)
+
+        when (style) {
+            MoaDotStyle.MPI_CROSSHAIR_RING -> {
+                val r = w * 0.36f
+                val ext = w * 0.46f
+                drawCircle(shadowColor, radius = r, center = center, style = Stroke(width = 3.5f))
+                drawLine(shadowColor, start = Offset(center.x - ext, center.y), end = Offset(center.x + ext, center.y), strokeWidth = 3f)
+                drawLine(shadowColor, start = Offset(center.x, center.y - ext), end = Offset(center.x, center.y + ext), strokeWidth = 3f)
+
+                drawCircle(color, radius = r, center = center, style = Stroke(width = 2f))
+                drawLine(color, start = Offset(center.x - ext, center.y), end = Offset(center.x + ext, center.y), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x, center.y - ext), end = Offset(center.x, center.y + ext), strokeWidth = 1.5f)
+                drawCircle(color, radius = 2.5f, center = center)
+            }
+            MoaDotStyle.TARGET_BULLSEYE -> {
+                val r1 = w * 0.40f
+                val r2 = w * 0.20f
+                drawCircle(shadowColor, radius = r1, center = center, style = Stroke(width = 3.5f))
+                drawCircle(shadowColor, radius = r2, center = center)
+
+                drawCircle(color, radius = r1, center = center, style = Stroke(width = 2f))
+                drawCircle(color, radius = r2, center = center)
+                drawCircle(Color.White, radius = 2f, center = center)
+            }
+            MoaDotStyle.CONCENTRIC_CIRCLES -> {
+                val r1 = w * 0.42f
+                val r2 = w * 0.24f
+                val r3 = w * 0.10f
+                drawCircle(shadowColor, radius = r1, center = center, style = Stroke(width = 3.5f))
+                drawCircle(shadowColor, radius = r2, center = center, style = Stroke(width = 2.5f))
+                drawCircle(shadowColor, radius = r3, center = center)
+
+                drawCircle(color, radius = r1, center = center, style = Stroke(width = 2f))
+                drawCircle(color, radius = r2, center = center, style = Stroke(width = 1.5f))
+                drawCircle(color, radius = r3, center = center)
+            }
+            MoaDotStyle.TACTICAL_DIAMOND -> {
+                val r = w * 0.38f
+                val dPath = Path().apply {
+                    moveTo(center.x, center.y - r)
+                    lineTo(center.x + r, center.y)
+                    lineTo(center.x, center.y + r)
+                    lineTo(center.x - r, center.y)
+                    close()
+                }
+                drawPath(dPath, shadowColor, style = Stroke(width = 3.5f))
+                drawLine(shadowColor, start = Offset(center.x - r, center.y), end = Offset(center.x + r, center.y), strokeWidth = 3f)
+                drawLine(shadowColor, start = Offset(center.x, center.y - r), end = Offset(center.x, center.y + r), strokeWidth = 3f)
+
+                drawPath(dPath, color, style = Stroke(width = 2f))
+                drawLine(color, start = Offset(center.x - r, center.y), end = Offset(center.x + r, center.y), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x, center.y - r), end = Offset(center.x, center.y + r), strokeWidth = 1.5f)
+                drawCircle(color, radius = 2.5f, center = center)
+            }
+            MoaDotStyle.STAR_RETICLE -> {
+                val r = w * 0.40f
+                val rInner = w * 0.16f
+                drawCircle(shadowColor, radius = rInner, center = center, style = Stroke(width = 2.5f))
+                drawLine(shadowColor, start = Offset(center.x - r, center.y), end = Offset(center.x + r, center.y), strokeWidth = 3f)
+                drawLine(shadowColor, start = Offset(center.x, center.y - r), end = Offset(center.x, center.y + r), strokeWidth = 3f)
+                drawLine(shadowColor, start = Offset(center.x - r * 0.707f, center.y - r * 0.707f), end = Offset(center.x + r * 0.707f, center.y + r * 0.707f), strokeWidth = 2.5f)
+                drawLine(shadowColor, start = Offset(center.x - r * 0.707f, center.y + r * 0.707f), end = Offset(center.x + r * 0.707f, center.y - r * 0.707f), strokeWidth = 2.5f)
+
+                drawCircle(color, radius = rInner, center = center, style = Stroke(width = 1.5f))
+                drawLine(color, start = Offset(center.x - r, center.y), end = Offset(center.x + r, center.y), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x, center.y - r), end = Offset(center.x, center.y + r), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x - r * 0.707f, center.y - r * 0.707f), end = Offset(center.x + r * 0.707f, center.y + r * 0.707f), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x - r * 0.707f, center.y + r * 0.707f), end = Offset(center.x + r * 0.707f, center.y - r * 0.707f), strokeWidth = 1.5f)
+                drawCircle(color, radius = 2.5f, center = center)
+            }
+            MoaDotStyle.QUAD_TICK_CIRCLE -> {
+                val r = w * 0.36f
+                val ext = w * 0.46f
+                val gap = w * 0.22f
+                drawCircle(shadowColor, radius = r, center = center, style = Stroke(width = 3.5f))
+                drawLine(shadowColor, start = Offset(center.x - ext, center.y), end = Offset(center.x - gap, center.y), strokeWidth = 3f)
+                drawLine(shadowColor, start = Offset(center.x + gap, center.y), end = Offset(center.x + ext, center.y), strokeWidth = 3f)
+                drawLine(shadowColor, start = Offset(center.x, center.y - ext), end = Offset(center.x, center.y - gap), strokeWidth = 3f)
+                drawLine(shadowColor, start = Offset(center.x, center.y + gap), end = Offset(center.x, center.y + ext), strokeWidth = 3f)
+
+                drawCircle(color, radius = r, center = center, style = Stroke(width = 2f))
+                drawLine(color, start = Offset(center.x - ext, center.y), end = Offset(center.x - gap, center.y), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x + gap, center.y), end = Offset(center.x + ext, center.y), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x, center.y - ext), end = Offset(center.x, center.y - gap), strokeWidth = 1.5f)
+                drawLine(color, start = Offset(center.x, center.y + gap), end = Offset(center.x, center.y + ext), strokeWidth = 1.5f)
+                drawCircle(color, radius = 2.5f, center = center)
+            }
+            MoaDotStyle.DELTA_CENTER -> {
+                val h = w * 0.38f
+                val halfW = w * 0.30f
+                val deltaPath = Path().apply {
+                    moveTo(center.x, center.y + h * 0.6f)
+                    lineTo(center.x + halfW, center.y - h * 0.5f)
+                    lineTo(center.x - halfW, center.y - h * 0.5f)
+                    close()
+                }
+                drawPath(deltaPath, shadowColor, style = Stroke(width = 3.5f))
+                drawCircle(shadowColor, radius = 4f, center = center)
+
+                drawPath(deltaPath, color, style = Stroke(width = 2f))
+                drawCircle(color, radius = 2.5f, center = center)
             }
         }
     }

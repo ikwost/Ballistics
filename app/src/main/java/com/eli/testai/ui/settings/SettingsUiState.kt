@@ -33,12 +33,13 @@ sealed interface SettingsUiAction {
     data class SelectAimDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
     data class SelectShotDotStyle(val style: com.eli.testai.domain.model.ShotDotStyle) : SettingsUiAction
     data class SelectShotDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
+    data class SelectMoaDotStyle(val style: com.eli.testai.domain.model.MoaDotStyle) : SettingsUiAction
+    data class SelectMoaDotColor(val color: com.eli.testai.domain.model.DotColorPreset) : SettingsUiAction
     data class SelectImpactMarkerStyle(val style: ImpactMarkerStyle) : SettingsUiAction
     data class SelectImpactMarkerColor(val color: ImpactMarkerColor) : SettingsUiAction
     data class ToggleShowImpactNumbers(val show: Boolean) : SettingsUiAction
     data class ToggleHapticFeedback(val enabled: Boolean) : SettingsUiAction
     data class ToggleAutoMagnifier(val enabled: Boolean) : SettingsUiAction
-    data class ToggleIncludeSummaryCardOnExport(val include: Boolean) : SettingsUiAction
     object ShowResetConfirmation : SettingsUiAction
     object DismissResetConfirmation : SettingsUiAction
     object ConfirmResetToDefaults : SettingsUiAction

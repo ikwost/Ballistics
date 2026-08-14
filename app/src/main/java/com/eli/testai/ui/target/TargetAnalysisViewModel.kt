@@ -177,7 +177,10 @@ class TargetAnalysisViewModel @Inject constructor(
             aimDotStyle = userSettings.aimDotStyle,
             aimDotColor = userSettings.aimDotColor,
             shotDotStyle = userSettings.shotDotStyle,
-            shotDotColor = userSettings.shotDotColor
+            shotDotColor = userSettings.shotDotColor,
+            moaDotStyle = userSettings.moaDotStyle,
+            moaDotColor = userSettings.moaDotColor,
+            showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas
         ) as TargetAnalysisUiState
     }
     .catch { emit(TargetAnalysisUiState.Error(it.message ?: "Target Analysis Pipeline Error")) }

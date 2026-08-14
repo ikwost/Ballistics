@@ -389,7 +389,7 @@
     <string name="impact_marker_style_label">Impact Marker Visual Style</string>
     <string name="impact_marker_color_label">Impact Marker Primary Color</string>
     
-    <string name="show_impact_numbers_label">Show Shot Impact Numbers (#1, #2...)</string>
+    <string name="show_impact_numbers_label">Dot Text &amp; Number Labels</string>
     <string name="haptic_feedback_label">Haptic Vibration Touch Feedback</string>
     <string name="auto_magnifier_label">Auto-Magnifier Loupe on Drag</string>
     

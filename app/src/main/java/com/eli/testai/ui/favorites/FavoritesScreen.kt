@@ -69,7 +69,6 @@ fun FavoritesRoute(
     onNavigateToAddProfile: () -> Unit,
     onNavigateToEditProfile: (ShootingProfile) -> Unit,
     onProfileApplied: (ShootingProfile) -> Unit,
-    onOpenDrawer: (() -> Unit)? = null,
     viewModel: FavoritesViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -77,7 +76,6 @@ fun FavoritesRoute(
     FavoritesScreen(
         uiState = uiState,
         onNavigateBack = onNavigateBack,
-        onOpenDrawer = onOpenDrawer,
         onNavigateToAddProfile = onNavigateToAddProfile,
         onNavigateToEditProfile = onNavigateToEditProfile,
         onSelectProfile = { profile ->
@@ -96,8 +94,7 @@ fun FavoritesScreen(
     onNavigateToAddProfile: () -> Unit,
     onNavigateToEditProfile: (ShootingProfile) -> Unit,
     onSelectProfile: (ShootingProfile) -> Unit,
-    onDeleteProfile: (String) -> Unit,
-    onOpenDrawer: (() -> Unit)? = null
+    onDeleteProfile: (String) -> Unit
 ) {
     var profileToDelete by remember { mutableStateOf<ShootingProfile?>(null) }
     val lazyListState = rememberLazyListState()
@@ -106,8 +103,7 @@ fun FavoritesScreen(
         topBar = {
             BallisticTopAppBar(
                 title = stringResource(R.string.favorites_title),
-                onBackClick = if (onOpenDrawer == null) onNavigateBack else null,
-                onOpenDrawer = onOpenDrawer
+                onBackClick = onNavigateBack
             )
         },
         floatingActionButton = {

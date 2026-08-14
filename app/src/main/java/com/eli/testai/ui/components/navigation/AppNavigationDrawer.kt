@@ -36,7 +36,6 @@ import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.DrawerState
@@ -89,7 +88,6 @@ fun AppNavigationDrawer(
     onClearTargetImage: () -> Unit,
     onToggleGroupRow: (() -> Unit)? = null,
     onToggleTargetGrid: (() -> Unit)? = null,
-    onShareTable: () -> Unit,
     onResetCalibration: () -> Unit,
     content: @Composable () -> Unit
 ) {
@@ -367,16 +365,6 @@ fun AppNavigationDrawer(
                             }
                         }
                     }
-
-                    DrawerItem(
-                        label = stringResource(R.string.share_table),
-                        icon = Icons.Default.Share,
-                        selected = false,
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            onShareTable()
-                        }
-                    )
 
                     DrawerItem(
                         label = stringResource(R.string.reset_calibration),

@@ -62,12 +62,13 @@ class SettingsViewModel @Inject constructor(
                 is SettingsUiAction.SelectAimDotColor -> settingsRepository.updateAimDotColor(action.color)
                 is SettingsUiAction.SelectShotDotStyle -> settingsRepository.updateShotDotStyle(action.style)
                 is SettingsUiAction.SelectShotDotColor -> settingsRepository.updateShotDotColor(action.color)
+                is SettingsUiAction.SelectMoaDotStyle -> settingsRepository.updateMoaDotStyle(action.style)
+                is SettingsUiAction.SelectMoaDotColor -> settingsRepository.updateMoaDotColor(action.color)
                 is SettingsUiAction.SelectImpactMarkerStyle -> settingsRepository.updateImpactMarkerStyle(action.style)
                 is SettingsUiAction.SelectImpactMarkerColor -> settingsRepository.updateImpactMarkerColor(action.color)
                 is SettingsUiAction.ToggleShowImpactNumbers -> settingsRepository.updateShowImpactNumbers(action.show)
                 is SettingsUiAction.ToggleHapticFeedback -> settingsRepository.updateHapticFeedback(action.enabled)
                 is SettingsUiAction.ToggleAutoMagnifier -> settingsRepository.updateAutoMagnifier(action.enabled)
-                is SettingsUiAction.ToggleIncludeSummaryCardOnExport -> settingsRepository.updateIncludeSummaryCardOnExport(action.include)
                 SettingsUiAction.ShowResetConfirmation -> _showResetDialog.value = true
                 SettingsUiAction.DismissResetConfirmation -> _showResetDialog.value = false
                 SettingsUiAction.ConfirmResetToDefaults -> {

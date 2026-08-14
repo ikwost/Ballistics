@@ -2,7 +2,6 @@ package com.eli.testai.ui.ballistics.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -22,8 +21,7 @@ import com.eli.testai.R
 fun BallisticTableHeader(
     onNavigateBack: () -> Unit,
     onShareTable: () -> Unit,
-    modifier: Modifier = Modifier,
-    onOpenDrawer: (() -> Unit)? = null
+    modifier: Modifier = Modifier
 ) {
     TopAppBar(
         modifier = modifier,
@@ -47,14 +45,6 @@ fun BallisticTableHeader(
                     imageVector = Icons.Default.Share,
                     contentDescription = stringResource(R.string.share_table)
                 )
-            }
-            if (onOpenDrawer != null) {
-                IconButton(onClick = onOpenDrawer) {
-                    Icon(
-                        imageVector = Icons.Default.Menu,
-                        contentDescription = "Open side menu"
-                    )
-                }
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(

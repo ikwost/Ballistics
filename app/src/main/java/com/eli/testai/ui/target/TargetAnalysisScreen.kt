@@ -270,6 +270,9 @@ private fun TargetAnalysisSuccessContent(
                     aimDotColor = androidx.compose.ui.graphics.Color(successState.aimDotColor.hex),
                     shotDotStyle = successState.shotDotStyle,
                     shotDotColor = androidx.compose.ui.graphics.Color(successState.shotDotColor.hex),
+                    moaDotStyle = successState.moaDotStyle,
+                    moaDotColor = androidx.compose.ui.graphics.Color(successState.moaDotColor.hex),
+                    showImpactNumbersOnCanvas = successState.showImpactNumbersOnCanvas,
 
                     onDragP1 = { offset ->
                         if (successState.targetImageUri != null) {

@@ -2,7 +2,6 @@ package com.eli.testai.ui.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
@@ -38,7 +37,6 @@ import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.filled.Style
 import androidx.compose.material.icons.filled.TableChart
@@ -87,6 +85,7 @@ import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.DotColorPreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
@@ -95,6 +94,8 @@ import com.eli.testai.ui.components.AimDotStyleIcon
 import com.eli.testai.ui.components.BallisticBottomSheet
 import com.eli.testai.ui.components.BallisticSegmentedControl
 import com.eli.testai.ui.components.CalibrationDotStyleIcon
+import com.eli.testai.ui.components.DotColorGradientSlider
+import com.eli.testai.ui.components.MoaDotStyleIcon
 import com.eli.testai.ui.components.ShotDotStyleIcon
 
 @Composable
@@ -410,6 +411,29 @@ fun SettingsScreen(
                     onColorSelected = { onAction(SettingsUiAction.SelectShotDotColor(it)) }
                 )
 
+                Spacer(modifier = Modifier.height(16.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // MOA Group Center (MPI) Style Cards
+                DotStyleSelectionRow(
+                    title = "MOA Center Style (MPI)",
+                    options = MoaDotStyle.entries,
+                    selectedOption = settings.moaDotStyle,
+                    onOptionSelected = { onAction(SettingsUiAction.SelectMoaDotStyle(it)) },
+                    optionTitle = { it.displayName },
+                    renderIcon = { style -> MoaDotStyleIcon(style = style, color = Color(settings.moaDotColor.hex)) }
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // MOA Group Center (MPI) Color Picker
+                DotColorPresetPickerRow(
+                    title = "MOA Center Color",
+                    selectedColor = settings.moaDotColor,
+                    onColorSelected = { onAction(SettingsUiAction.SelectMoaDotColor(it)) }
+                )
+
                 Spacer(modifier = Modifier.height(12.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 Spacer(modifier = Modifier.height(12.dp))
@@ -417,7 +441,7 @@ fun SettingsScreen(
                 // Canvas Switches
                 SettingSwitchRow(
                     label = stringResource(R.string.show_impact_numbers_label),
-                    description = "Display numbered labels on impact markers",
+                    description = "Show text labels and numbers around or inside canvas dots",
                     checked = settings.showImpactNumbersOnCanvas,
                     onCheckedChange = { onAction(SettingsUiAction.ToggleShowImpactNumbers(it)) }
                 )
@@ -441,17 +465,7 @@ fun SettingsScreen(
                 )
             }
 
-            // --- Section 5: Export & Sharing ---
-            SettingsCard(title = stringResource(R.string.settings_category_export), icon = Icons.Default.Share) {
-                SettingSwitchRow(
-                    label = stringResource(R.string.include_export_summary_label),
-                    description = stringResource(R.string.include_export_summary_desc),
-                    checked = settings.includeSummaryCardOnExport,
-                    onCheckedChange = { onAction(SettingsUiAction.ToggleIncludeSummaryCardOnExport(it)) }
-                )
-            }
-
-            // --- Section 6: System & Data ---
+            // --- Section 5: System & Data ---
             SettingsCard(title = stringResource(R.string.settings_category_system), icon = Icons.Default.Refresh) {
                 OutlinedButton(
                     onClick = { onAction(SettingsUiAction.ShowResetConfirmation) },
@@ -1090,47 +1104,10 @@ private fun DotColorPresetPickerRow(
     selectedColor: DotColorPreset,
     onColorSelected: (DotColorPreset) -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            DotColorPreset.entries.forEach { colorPreset ->
-                val isSelected = selectedColor == colorPreset
-                val color = Color(colorPreset.hex)
-
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(color)
-                        .border(
-                            width = if (isSelected) 3.dp else 1.dp,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                            shape = CircleShape
-                        )
-                        .clickable { onColorSelected(colorPreset) },
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (isSelected) {
-                        Icon(
-                            imageVector = Icons.Default.Check,
-                            contentDescription = null,
-                            tint = if (colorPreset == DotColorPreset.BRIGHT_WHITE || colorPreset == DotColorPreset.SIGNAL_YELLOW) Color.Black else Color.White,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-            }
-        }
-    }
+    DotColorGradientSlider(
+        title = title,
+        selectedColor = selectedColor,
+        onColorSelected = onColorSelected
+    )
 }
 

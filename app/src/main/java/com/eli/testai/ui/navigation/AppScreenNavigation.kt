@@ -21,7 +21,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.ui.ballistics.BallisticTableExporter
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
 import com.eli.testai.ui.components.navigation.AppNavigationDrawer
@@ -133,14 +132,6 @@ fun AppScreenNavigation(
         onClearTargetImage = {
             targetViewModel.onAction(TargetAnalysisUiAction.ClearTargetImage)
         },
-        onShareTable = {
-            val successTableState = tableUiState as? com.eli.testai.ui.ballistics.BallisticTableUiState.Success
-            if (successTableState != null) {
-                BallisticTableExporter.shareTableAsImage(context, successTableState)
-            } else {
-                navController.navigate(AppDestinations.BALLISTIC_TABLE) { launchSingleTop = true }
-            }
-        },
         onResetCalibration = {
             targetViewModel.onAction(TargetAnalysisUiAction.ResetCalibration)
             if (currentRoute != AppDestinations.TARGET_ANALYSIS) {
@@ -187,9 +178,6 @@ fun AppScreenNavigation(
                     onNavigateBack = {
                         navController.popBackStack()
                     },
-                    onOpenDrawer = {
-                        scope.launch { drawerState.open() }
-                    },
                     viewModel = tableViewModel
                 )
             }
@@ -197,9 +185,6 @@ fun AppScreenNavigation(
                 FavoritesRoute(
                     onNavigateBack = {
                         navController.popBackStack()
-                    },
-                    onOpenDrawer = {
-                        scope.launch { drawerState.open() }
                     },
                     onNavigateToAddProfile = {
                         activeEditingProfile = null
