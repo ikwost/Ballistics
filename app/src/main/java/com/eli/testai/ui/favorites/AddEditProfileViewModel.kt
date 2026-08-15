@@ -49,7 +49,7 @@ class AddEditProfileViewModel @Inject constructor(
 
     private var initialSnapshot: ProfileFormSnapshot? = null
     private var isInitialized = false
-    private val pendingImageDeletions = mutableListOf<String>()
+    private val pendingImageDeletions = java.util.Collections.synchronizedList(mutableListOf<String>())
 
     fun initWithProfile(
         editingProfile: ShootingProfile?,
@@ -437,8 +437,12 @@ class AddEditProfileViewModel @Inject constructor(
 
             when (saveResult) {
                 is Result.Success -> {
-                    pendingImageDeletions.forEach { cleanUpTempFile(it) }
-                    pendingImageDeletions.clear()
+                    val toDelete = synchronized(pendingImageDeletions) {
+                        val list = pendingImageDeletions.toList()
+                        pendingImageDeletions.clear()
+                        list
+                    }
+                    toDelete.forEach { cleanUpTempFile(it) }
                     _uiState.update {
                         it.copy(
                             nameErrorResId = null,
@@ -485,3 +489,4 @@ class AddEditProfileViewModel @Inject constructor(
         }
     }
 }
+

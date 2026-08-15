@@ -59,11 +59,11 @@ sealed interface SettingsUiAction {
     data class ToggleShowImpactNumbers(val show: Boolean) : SettingsUiAction
     data class ToggleHapticFeedback(val enabled: Boolean) : SettingsUiAction
     data class ToggleAutoMagnifier(val enabled: Boolean) : SettingsUiAction
-    object ShowResetConfirmation : SettingsUiAction
-    object DismissResetConfirmation : SettingsUiAction
-    object ConfirmResetToDefaults : SettingsUiAction
-    object ShowTopBarCustomization : SettingsUiAction
-    object DismissTopBarCustomization : SettingsUiAction
-    object ShowLanguagePicker : SettingsUiAction
-    object DismissLanguagePicker : SettingsUiAction
+    data object ShowResetConfirmation : SettingsUiAction
+    data object DismissResetConfirmation : SettingsUiAction
+    data object ConfirmResetToDefaults : SettingsUiAction
+    data object ShowTopBarCustomization : SettingsUiAction
+    data object DismissTopBarCustomization : SettingsUiAction
+    data object ShowLanguagePicker : SettingsUiAction
+    data object DismissLanguagePicker : SettingsUiAction
 }

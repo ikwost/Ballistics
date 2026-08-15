@@ -37,4 +37,10 @@ interface TargetDao {
     suspend fun clearActiveProfile() {
         clearAllActiveProfiles()
     }
+
+    @Transaction
+    suspend fun replaceActiveProfile(target: TargetAnalysisEntity) {
+        clearAllActiveProfiles()
+        upsertTargetAnalysis(target)
+    }
 }

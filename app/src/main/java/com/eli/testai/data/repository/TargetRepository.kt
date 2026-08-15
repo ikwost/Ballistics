@@ -2,6 +2,7 @@ package com.eli.testai.data.repository
 
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.entity.TargetAnalysisEntity
+import com.eli.testai.di.ApplicationScope
 import com.eli.testai.di.IoDispatcher
 import com.eli.testai.domain.mapper.toEntity
 import com.eli.testai.domain.mapper.toShootingProfile
@@ -13,7 +14,6 @@ import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -41,10 +41,9 @@ interface TargetRepository {
 @Singleton
 class OfflineFirstTargetRepository @Inject constructor(
     private val targetDao: TargetDao,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @ApplicationScope private val repositoryScope: CoroutineScope
 ) : TargetRepository {
-
-    private val repositoryScope = CoroutineScope(ioDispatcher + SupervisorJob())
 
     override val activeProfile: StateFlow<ShootingProfile?> = targetDao.getActiveProfileStream()
         .map { entity -> entity?.toShootingProfile() }
@@ -74,8 +73,7 @@ class OfflineFirstTargetRepository @Inject constructor(
     override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
         return withContext(ioDispatcher) {
             try {
-                targetDao.clearAllActiveProfiles()
-                targetDao.upsertTargetAnalysis(profile.toEntity().copy(isActive = true))
+                targetDao.replaceActiveProfile(profile.toEntity().copy(isActive = true))
                 Result.Success(Unit)
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)
@@ -113,8 +111,7 @@ class OfflineFirstTargetRepository @Inject constructor(
                     notes = calibration.metadata.weatherNotes,
                     isActive = true
                 )
-                targetDao.clearAllActiveProfiles()
-                targetDao.upsertTargetAnalysis(entity)
+                targetDao.replaceActiveProfile(entity)
                 Result.Success(Unit)
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)

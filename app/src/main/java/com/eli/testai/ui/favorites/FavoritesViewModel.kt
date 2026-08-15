@@ -12,6 +12,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -24,15 +25,17 @@ class FavoritesViewModel @Inject constructor(
     private val deleteFavoriteProfileUseCase: DeleteFavoriteProfileUseCase
 ) : ViewModel() {
 
-    val uiState: StateFlow<FavoritesUiState> = combine(
+    val uiState: StateFlow<FavoritesUiState> = combine<List<ShootingProfile>, ShootingProfile?, FavoritesUiState>(
         getFavoritesUseCase.getProfiles(),
         getFavoritesUseCase.activeProfile
-    ) { profiles: List<ShootingProfile>, activeProfile: ShootingProfile? ->
+    ) { profiles, activeProfile ->
         FavoritesUiState.Success(
             profiles = profiles,
             activeProfileId = activeProfile?.id
-        ) as FavoritesUiState
-    }.stateIn(
+        )
+    }
+    .onStart { emit(FavoritesUiState.Loading) }
+    .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = FavoritesUiState.Loading

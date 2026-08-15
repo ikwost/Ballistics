@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -49,8 +50,20 @@ class TargetAnalysisViewModel @Inject constructor(
     private val userSettingsRepository: UserSettingsRepository
 ) : ViewModel() {
 
-    private val _domainState = MutableStateFlow(TargetDomainState())
-    private val _uiToggles = MutableStateFlow(TargetUiToggles())
+    private companion object {
+        const val KEY_TARGET_IMAGE_URI = "saved_target_image_uri"
+        const val KEY_ANALYSIS_MODE = "saved_analysis_mode"
+    }
+
+    private val savedImageUri: String? = savedStateHandle[KEY_TARGET_IMAGE_URI]
+    private val savedModeName: String? = savedStateHandle[KEY_ANALYSIS_MODE]
+
+    private val initialMode = savedModeName?.let {
+        try { AnalysisMode.valueOf(it) } catch (_: Exception) { null }
+    } ?: AnalysisMode.CALIBRATE_SCALE
+
+    private val _domainState = MutableStateFlow(TargetDomainState(targetImageUri = savedImageUri))
+    private val _uiToggles = MutableStateFlow(TargetUiToggles(mode = initialMode))
 
     private val _uiEvent = Channel<TargetAnalysisUiEvent>(Channel.BUFFERED)
     val uiEvent: Flow<TargetAnalysisUiEvent> = _uiEvent.receiveAsFlow()
@@ -65,7 +78,8 @@ class TargetAnalysisViewModel @Inject constructor(
 
     val activeProfile: StateFlow<ShootingProfile?> = repository.activeProfile
 
-    // Tier 1 Stream: Heavy Business Math execution ONLY when domain state changes
+    // Tier 1 Stream: Heavy Business Math execution ONLY when domain state changes.
+    // Offloaded to Dispatchers.Default to prevent UI thread stuttering during touch gestures.
     private val calculatedGroupsFlow = _domainState
         .map { domain ->
             domain.groups.map { group ->
@@ -118,6 +132,7 @@ class TargetAnalysisViewModel @Inject constructor(
             showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas
         ) as TargetAnalysisUiState
     }
+    .onStart { emit(TargetAnalysisUiState.Loading) }
     .catch { emit(TargetAnalysisUiState.Error(it.message ?: "Target Analysis Pipeline Error")) }
     .stateIn(
         scope = viewModelScope,
@@ -204,10 +219,12 @@ class TargetAnalysisViewModel @Inject constructor(
                     sendEvent(TargetAnalysisUiEvent.ShowSnackbar(com.eli.testai.R.string.msg_set_aim_point_first))
                     return
                 }
+                savedStateHandle[KEY_ANALYSIS_MODE] = action.mode.name
                 _uiToggles.update { it.copy(mode = action.mode) }
             }
 
             is TargetAnalysisUiAction.SetTargetImageUri -> {
+                savedStateHandle[KEY_TARGET_IMAGE_URI] = action.uriString
                 _domainState.update { current ->
                     val isNewImage = current.targetImageUri != action.uriString
                     scannerManager.discardScannerState()
@@ -225,6 +242,7 @@ class TargetAnalysisViewModel @Inject constructor(
                 }
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
+                savedStateHandle[KEY_TARGET_IMAGE_URI] = null
                 scannerManager.discardScannerState()
                 _domainState.update { current ->
                     createResetDomainState(current.calibration).copy(
@@ -500,6 +518,7 @@ class TargetAnalysisViewModel @Inject constructor(
                     )
                     result.fold(
                         onSuccess = { newUri ->
+                            savedStateHandle[KEY_TARGET_IMAGE_URI] = newUri
                             _domainState.update { current ->
                                 createResetDomainState(current.calibration).copy(
                                     targetImageUri = newUri,
@@ -555,4 +574,3 @@ class TargetAnalysisViewModel @Inject constructor(
         )
     }
 }
-
