@@ -33,9 +33,12 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,10 +82,10 @@ fun FavoritesRoute(
         onNavigateToAddProfile = onNavigateToAddProfile,
         onNavigateToEditProfile = onNavigateToEditProfile,
         onSelectProfile = { profile ->
-            viewModel.selectProfile(profile)
+            viewModel.onAction(FavoritesUiAction.SelectProfile(profile))
             onProfileApplied(profile)
         },
-        onDeleteProfile = viewModel::deleteProfile
+        onAction = viewModel::onAction
     )
 }
 
@@ -94,10 +97,19 @@ fun FavoritesScreen(
     onNavigateToAddProfile: () -> Unit,
     onNavigateToEditProfile: (ShootingProfile) -> Unit,
     onSelectProfile: (ShootingProfile) -> Unit,
-    onDeleteProfile: (String) -> Unit
+    onAction: (FavoritesUiAction) -> Unit
 ) {
     var profileToDelete by remember { mutableStateOf<ShootingProfile?>(null) }
     val lazyListState = rememberLazyListState()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(uiState) {
+        if (uiState is FavoritesUiState.Loaded && uiState.userMessages.isNotEmpty()) {
+            val message = uiState.userMessages.first()
+            snackbarHostState.showSnackbar(message.message)
+            onAction(FavoritesUiAction.MessageConsumed(message.id))
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -106,6 +118,7 @@ fun FavoritesScreen(
                 onBackClick = onNavigateBack
             )
         },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         floatingActionButton = {
             val isExpanded = !lazyListState.isScrollInProgress
             ExtendedFloatingActionButton(
@@ -147,7 +160,7 @@ fun FavoritesScreen(
                         )
                     }
                 }
-                is FavoritesUiState.Success -> {
+                is FavoritesUiState.Loaded -> {
                     if (uiState.profiles.isEmpty()) {
                         Box(
                             modifier = Modifier
@@ -233,7 +246,7 @@ fun FavoritesScreen(
             message = stringResource(R.string.delete_profile_confirm_msg, profile.title),
             confirmText = stringResource(R.string.delete),
             onConfirm = {
-                onDeleteProfile(profile.id)
+                onAction(FavoritesUiAction.DeleteProfile(profile.id))
                 profileToDelete = null
             },
             dismissText = stringResource(R.string.cancel),
