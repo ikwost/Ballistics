@@ -107,7 +107,8 @@ data class TargetMetadata(
     val rifleName: String = "",
     val bulletGrain: String = "",
     val velocityFps: String = "",
-    val weatherNotes: String = ""
+    val weatherNotes: String = "",
+    val ballisticCoefficient: Float = 0.243f
 )
 
 /**

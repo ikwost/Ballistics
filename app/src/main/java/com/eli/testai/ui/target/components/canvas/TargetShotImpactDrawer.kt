@@ -19,8 +19,8 @@ import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.TargetImageCoordinateUtil
-import java.util.Locale
 import kotlin.math.hypot
+import kotlin.math.roundToInt
 
 private val SHADOW_COLOR = Color(0xBB000000)
 private val PILL_BG_COLOR = Color(0xDD12131A)
@@ -118,7 +118,8 @@ fun DrawScope.drawShotGroupsOverlay(
                     val offsetDist = 28f
                     val esMid = Offset((shotA.x + shotB.x) / 2f + nx * offsetDist, (shotA.y + shotB.y) / 2f + ny * offsetDist)
 
-                    val spreadText = String.format(Locale.US, "[%s] ES: %.2f MOA", group.name, groupRes.extremeSpreadMOA)
+                    val formattedMOA = (groupRes.extremeSpreadMOA * 100f).roundToInt() / 100f
+                    val spreadText = "[${group.name}] ES: ${formattedMOA} MOA"
                     val spreadLayout = textMeasurer.measure(
                         text = spreadText,
                         style = POA_TEXT_STYLE

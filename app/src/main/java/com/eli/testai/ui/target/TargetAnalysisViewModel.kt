@@ -162,7 +162,8 @@ class TargetAnalysisViewModel @Inject constructor(
                 metadata = TargetMetadata(
                     rifleName = profile.title,
                     bulletGrain = profile.bulletGrain,
-                    velocityFps = profile.velocityFps
+                    velocityFps = profile.velocityFps,
+                    ballisticCoefficient = profile.ballisticCoefficient
                 )
             )
             current.copy(calibration = updatedCalibration)

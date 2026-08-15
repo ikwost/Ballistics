@@ -2,7 +2,6 @@ package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
-import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.data.repository.UserSettingsRepository
@@ -49,6 +48,16 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+private class FakeDocumentScannerEngine : com.eli.testai.domain.scanner.DocumentScannerEngine {
+    override suspend fun applyDocumentScan(
+        sourceImageUri: String,
+        quad: com.eli.testai.domain.util.PerspectiveQuad,
+        canvasWidth: Float,
+        canvasHeight: Float,
+        applyMagicColor: Boolean
+    ): String = "file:///scanned/test.jpg"
+}
+
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -73,7 +82,7 @@ class TargetAnalysisViewModelTest {
         Dispatchers.setMain(testDispatcher)
         savedStateHandle = SavedStateHandle()
         fakeRepository = FakeTargetRepository(fakeActiveProfile)
-        scannerManager = TargetScannerManager(ApplicationProvider.getApplicationContext())
+        scannerManager = TargetScannerManager(FakeDocumentScannerEngine())
         fakeUserSettingsRepository = FakeUserSettingsRepository(fakeUserSettings)
 
         viewModel = TargetAnalysisViewModel(

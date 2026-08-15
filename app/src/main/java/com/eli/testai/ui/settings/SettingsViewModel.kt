@@ -17,21 +17,15 @@ class SettingsViewModel @Inject constructor(
     private val settingsRepository: UserSettingsRepository
 ) : ViewModel() {
 
-    private val _showResetDialog = MutableStateFlow(false)
-    private val _showTopBarDialog = MutableStateFlow(false)
-    private val _showLanguageDialog = MutableStateFlow(false)
+    private val _dialogState = MutableStateFlow<SettingsDialogState>(SettingsDialogState.None)
 
     val uiState: StateFlow<SettingsUiState> = combine(
         settingsRepository.userSettings,
-        _showResetDialog,
-        _showTopBarDialog,
-        _showLanguageDialog
-    ) { settings, showReset, showTopBar, showLang ->
+        _dialogState
+    ) { settings, dialog ->
         SettingsUiState(
             userSettings = settings,
-            showResetConfirmationDialog = showReset,
-            showTopBarCustomizationDialog = showTopBar,
-            showLanguagePickerDialog = showLang
+            dialogState = dialog
         )
     }.stateIn(
         scope = viewModelScope,
@@ -41,19 +35,19 @@ class SettingsViewModel @Inject constructor(
 
     fun onAction(action: SettingsUiAction) {
         when (action) {
-            SettingsUiAction.ShowResetConfirmation -> _showResetDialog.value = true
-            SettingsUiAction.DismissResetConfirmation -> _showResetDialog.value = false
-            SettingsUiAction.ShowTopBarCustomization -> _showTopBarDialog.value = true
-            SettingsUiAction.DismissTopBarCustomization -> _showTopBarDialog.value = false
-            SettingsUiAction.ShowLanguagePicker -> _showLanguageDialog.value = true
-            SettingsUiAction.DismissLanguagePicker -> _showLanguageDialog.value = false
+            SettingsUiAction.ShowResetConfirmation -> _dialogState.value = SettingsDialogState.ResetConfirmation
+            SettingsUiAction.DismissResetConfirmation -> _dialogState.value = SettingsDialogState.None
+            SettingsUiAction.ShowTopBarCustomization -> _dialogState.value = SettingsDialogState.TopBarCustomization
+            SettingsUiAction.DismissTopBarCustomization -> _dialogState.value = SettingsDialogState.None
+            SettingsUiAction.ShowLanguagePicker -> _dialogState.value = SettingsDialogState.LanguagePicker
+            SettingsUiAction.DismissLanguagePicker -> _dialogState.value = SettingsDialogState.None
 
             else -> viewModelScope.launch {
                 when (action) {
                     is SettingsUiAction.SelectThemeMode -> settingsRepository.updateThemeMode(action.themeMode)
                     is SettingsUiAction.SelectLanguage -> {
                         settingsRepository.updateLanguage(action.language)
-                        _showLanguageDialog.value = false
+                        _dialogState.value = SettingsDialogState.None
                     }
                     is SettingsUiAction.SelectUnitSystem -> settingsRepository.updateUnitSystem(action.unitSystem)
                     is SettingsUiAction.SelectScaleUnit -> settingsRepository.updateScaleUnit(action.scaleUnit)
@@ -62,7 +56,7 @@ class SettingsViewModel @Inject constructor(
                     is SettingsUiAction.ToggleHideInlineMetricButtons -> settingsRepository.updateHideInlineMetricButtons(action.hide)
                     is SettingsUiAction.UpdateVisibleTopBarActions -> {
                         settingsRepository.updateVisibleTopBarActions(action.actions)
-                        _showTopBarDialog.value = false
+                        _dialogState.value = SettingsDialogState.None
                     }
                     is SettingsUiAction.SelectCalibrationDotStyle -> settingsRepository.updateCalibrationDotStyle(action.style)
                     is SettingsUiAction.SelectCalibrationDotColor -> settingsRepository.updateCalibrationDotColor(action.color)
@@ -79,7 +73,7 @@ class SettingsViewModel @Inject constructor(
                     is SettingsUiAction.ToggleAutoMagnifier -> settingsRepository.updateAutoMagnifier(action.enabled)
                     SettingsUiAction.ConfirmResetToDefaults -> {
                         settingsRepository.resetToDefaults()
-                        _showResetDialog.value = false
+                        _dialogState.value = SettingsDialogState.None
                     }
                 }
             }

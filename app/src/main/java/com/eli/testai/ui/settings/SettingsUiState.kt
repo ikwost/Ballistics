@@ -16,12 +16,26 @@ import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.model.UserSettings
 
+sealed interface SettingsDialogState {
+    data object None : SettingsDialogState
+    data object ResetConfirmation : SettingsDialogState
+    data object TopBarCustomization : SettingsDialogState
+    data object LanguagePicker : SettingsDialogState
+}
+
 data class SettingsUiState(
     val userSettings: UserSettings = UserSettings(),
-    val showResetConfirmationDialog: Boolean = false,
-    val showTopBarCustomizationDialog: Boolean = false,
-    val showLanguagePickerDialog: Boolean = false
-)
+    val dialogState: SettingsDialogState = SettingsDialogState.None
+) {
+    val showResetConfirmationDialog: Boolean
+        get() = dialogState is SettingsDialogState.ResetConfirmation
+
+    val showTopBarCustomizationDialog: Boolean
+        get() = dialogState is SettingsDialogState.TopBarCustomization
+
+    val showLanguagePickerDialog: Boolean
+        get() = dialogState is SettingsDialogState.LanguagePicker
+}
 
 sealed interface SettingsUiAction {
     data class SelectThemeMode(val themeMode: ThemeMode) : SettingsUiAction

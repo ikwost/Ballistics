@@ -226,6 +226,8 @@ fun TargetCanvasOverlay(
         val calibrationAccentColor = MaterialTheme.colorScheme.primary
         val secondaryAccentColor = MaterialTheme.colorScheme.secondary
         val errorColor = MaterialTheme.colorScheme.error
+        val dot1Label = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.cd_dot_1)
+        val dot2Label = androidx.compose.ui.res.stringResource(com.eli.testai.R.string.cd_dot_2)
 
         Canvas(
             modifier = Modifier
@@ -278,6 +280,8 @@ fun TargetCanvasOverlay(
                 calibration = calibration,
                 calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
                 textMeasurer = textMeasurer,
+                dot1Label = dot1Label,
+                dot2Label = dot2Label,
                 calibrationDotStyle = calibrationDotStyle,
                 showImpactNumbers = showImpactNumbersOnCanvas
             )

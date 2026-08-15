@@ -1,7 +1,6 @@
 package com.eli.testai.domain.scanner
 
 import androidx.compose.ui.geometry.Offset
-import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -13,6 +12,16 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+private class FakeDocumentScannerEngine : DocumentScannerEngine {
+    override suspend fun applyDocumentScan(
+        sourceImageUri: String,
+        quad: com.eli.testai.domain.util.PerspectiveQuad,
+        canvasWidth: Float,
+        canvasHeight: Float,
+        applyMagicColor: Boolean
+    ): String = "file:///scanned/test.jpg"
+}
+
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class TargetScannerManagerTest {
@@ -21,7 +30,7 @@ class TargetScannerManagerTest {
 
     @Before
     fun setUp() {
-        scannerManager = TargetScannerManager(ApplicationProvider.getApplicationContext())
+        scannerManager = TargetScannerManager(FakeDocumentScannerEngine())
     }
 
     @Test

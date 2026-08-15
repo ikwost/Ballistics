@@ -36,6 +36,8 @@ fun DrawScope.drawCalibrationOverlay(
     calibration: TargetCalibration,
     calibrationAccentColor: Color,
     textMeasurer: TextMeasurer,
+    dot1Label: String = "Dot 1",
+    dot2Label: String = "Dot 2",
     calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
     showImpactNumbers: Boolean = true
 ) {
@@ -71,7 +73,7 @@ fun DrawScope.drawCalibrationOverlay(
 
         if (showImpactNumbers) {
             val textLayout = textMeasurer.measure(
-                text = "Dot 1",
+                text = dot1Label,
                 style = DOT_LABEL_TEXT_STYLE
             )
             val pillW = textLayout.size.width + 16f
@@ -93,7 +95,7 @@ fun DrawScope.drawCalibrationOverlay(
 
         if (showImpactNumbers) {
             val textLayout = textMeasurer.measure(
-                text = "Dot 2",
+                text = dot2Label,
                 style = DOT_LABEL_TEXT_STYLE
             )
             val pillW = textLayout.size.width + 16f

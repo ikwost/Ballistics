@@ -1,0 +1,85 @@
+package com.eli.testai.domain.mapper
+
+import com.eli.testai.data.entity.TargetAnalysisEntity
+import com.eli.testai.domain.model.ShootingProfile
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ShootingProfileMapperTest {
+
+    @Test
+    fun `toShootingProfile maps all entity fields correctly`() {
+        val entity = TargetAnalysisEntity(
+            id = "test-id-123",
+            title = ".308 Win Precision",
+            distanceYards = 200f,
+            caliberName = "308_WIN",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Remington 700",
+            bulletGrain = "168",
+            velocityFps = "2650",
+            groupCount = 2,
+            totalShotCount = 10,
+            extremeSpreadInches = 0.85f,
+            extremeSpreadMOA = 0.40f,
+            extremeSpreadMIL = 0.12f,
+            timestampEpochMillis = 1700000000000L,
+            gunTypeName = "RIFLE",
+            riserHeightInches = 1.5f,
+            zeroDistanceYards = 100f,
+            ballisticCoefficient = 0.462f,
+            notes = "Cold bore shot included",
+            imageUri = "file:///test/image.jpg",
+            isActive = true
+        )
+
+        val profile = entity.toShootingProfile()
+
+        assertEquals("test-id-123", profile.id)
+        assertEquals(".308 Win Precision", profile.title)
+        assertEquals(200f, profile.distanceYards)
+        assertEquals("308_WIN", profile.caliberName)
+        assertEquals("Remington 700", profile.rifleName)
+        assertEquals("168", profile.bulletGrain)
+        assertEquals("2650", profile.velocityFps)
+        assertEquals(0.462f, profile.ballisticCoefficient)
+        assertEquals("Cold bore shot included", profile.notes)
+        assertTrue(profile.isActive)
+    }
+
+    @Test
+    fun `toEntity maps all shooting profile fields back to entity correctly`() {
+        val profile = ShootingProfile(
+            id = "profile-456",
+            title = "6.5 Creedmoor",
+            distanceYards = 300f,
+            caliberName = "6.5_CREEDMOOR",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MIL_TENTH",
+            rifleName = "Tikka T3x",
+            bulletGrain = "140",
+            velocityFps = "2710",
+            gunTypeName = "RIFLE",
+            riserHeightInches = 1.5f,
+            zeroDistanceYards = 100f,
+            ballisticCoefficient = 0.625f,
+            notes = "Match load test",
+            imageUri = null,
+            isActive = false,
+            timestampEpochMillis = 1700000000500L
+        )
+
+        val entity = profile.toEntity()
+
+        assertEquals("profile-456", entity.id)
+        assertEquals("6.5 Creedmoor", entity.title)
+        assertEquals(300f, entity.distanceYards)
+        assertEquals("Tikka T3x", entity.rifleName)
+        assertEquals("140", entity.bulletGrain)
+        assertEquals("2710", entity.velocityFps)
+        assertEquals(0.625f, entity.ballisticCoefficient)
+        assertEquals("Match load test", entity.notes)
+    }
+}

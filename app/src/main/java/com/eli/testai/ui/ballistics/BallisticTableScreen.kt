@@ -48,7 +48,7 @@ fun BallisticTableRoute(
                     BallisticTableExporter.shareTableAsImage(context, event.state)
                 }
                 is BallisticTableUiEvent.ShowSnackbar -> {
-                    snackbarHostState.showSnackbar(event.message)
+                    snackbarHostState.showSnackbar(event.message.asString(context))
                 }
             }
         }

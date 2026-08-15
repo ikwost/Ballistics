@@ -109,7 +109,7 @@ class OfflineFirstTargetRepository @Inject constructor(
                     gunTypeName = calibration.gunType.name,
                     riserHeightInches = calibration.riserHeightInches,
                     zeroDistanceYards = calibration.zeroDistanceValue,
-                    ballisticCoefficient = 0.243f,
+                    ballisticCoefficient = calibration.metadata.ballisticCoefficient,
                     notes = calibration.metadata.weatherNotes,
                     isActive = true
                 )

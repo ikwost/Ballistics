@@ -1,0 +1,67 @@
+package com.eli.testai.domain.util
+
+import com.eli.testai.domain.model.DistanceUnit
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class UnitConverterUtilTest {
+
+    @Test
+    fun `convertYardsToMeters accurately converts yards to meters`() {
+        assertEquals(91.44f, UnitConverterUtil.convertYardsToMeters(100f), 0.01f)
+        assertEquals(0f, UnitConverterUtil.convertYardsToMeters(0f), 0.01f)
+    }
+
+    @Test
+    fun `convertMetersToYards accurately converts meters to yards`() {
+        assertEquals(109.361f, UnitConverterUtil.convertMetersToYards(100f), 0.1f)
+    }
+
+    @Test
+    fun `fpsToMps and mpsToFps conversion accuracy`() {
+        val fps = 3000f
+        val mps = UnitConverterUtil.fpsToMps(fps)
+        assertEquals(914.4f, mps, 0.1f)
+        assertEquals(fps, UnitConverterUtil.mpsToFps(mps), 0.1f)
+    }
+
+    @Test
+    fun `fpsToMpsString formats string numbers correctly`() {
+        assertEquals("914", UnitConverterUtil.fpsToMpsString("3000"))
+        assertEquals("", UnitConverterUtil.fpsToMpsString("invalid"))
+        assertEquals("", UnitConverterUtil.fpsToMpsString(""))
+    }
+
+    @Test
+    fun `mpsToFpsString formats string numbers with appropriate rounding`() {
+        assertEquals("3000", UnitConverterUtil.mpsToFpsString("914.4"))
+        assertEquals("", UnitConverterUtil.mpsToFpsString("abc"))
+    }
+
+    @Test
+    fun `formatDistanceValue formats according to unit system`() {
+        assertEquals("91.4", UnitConverterUtil.formatDistanceValue(100f, DistanceUnit.METERS))
+        assertEquals("100", UnitConverterUtil.formatDistanceValue(100f, DistanceUnit.YARDS))
+    }
+
+    @Test
+    fun `parseDistanceToYards parses metric and imperial strings`() {
+        assertEquals(109.361f, UnitConverterUtil.parseDistanceToYards("100", DistanceUnit.METERS)!!, 0.1f)
+        assertEquals(100f, UnitConverterUtil.parseDistanceToYards("100", DistanceUnit.YARDS)!!, 0.01f)
+        assertNull(UnitConverterUtil.parseDistanceToYards("invalid", DistanceUnit.METERS))
+    }
+
+    @Test
+    fun `filterDecimal strips non-numeric characters and limits decimal places`() {
+        assertEquals("123.45", UnitConverterUtil.filterDecimal("123.4567", 2))
+        assertEquals("100", UnitConverterUtil.filterDecimal("100abc", 2))
+        assertEquals("50.5", UnitConverterUtil.filterDecimal("50.5", 2))
+    }
+
+    @Test
+    fun `formatWholeOrDecimal formats integers and decimals cleanly`() {
+        assertEquals("100", UnitConverterUtil.formatWholeOrDecimal(100.0f))
+        assertEquals("100.4", UnitConverterUtil.formatWholeOrDecimal(100.43f))
+    }
+}

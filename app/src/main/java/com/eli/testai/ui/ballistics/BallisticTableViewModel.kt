@@ -138,7 +138,7 @@ class BallisticTableViewModel @Inject constructor(
                     recalculateTrajectory(newParams, customInputText = "")
                 } else {
                     viewModelScope.launch {
-                        _uiEvent.send(BallisticTableUiEvent.ShowSnackbar("Please enter a valid distance (1 - 2000)"))
+                        _uiEvent.send(BallisticTableUiEvent.ShowSnackbar(com.eli.testai.ui.util.UiText.StringResource(com.eli.testai.R.string.invalid_distance_error)))
                     }
                 }
             }

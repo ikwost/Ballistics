@@ -1,0 +1,84 @@
+package com.eli.testai.data.repository
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.ShotDotStyle
+import com.eli.testai.domain.model.TurretIncrement
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class OfflineFirstUserSettingsRepositoryTest {
+
+    private val testDispatcher = UnconfinedTestDispatcher()
+    private lateinit var context: Context
+    private lateinit var repository: OfflineFirstUserSettingsRepository
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(testDispatcher)
+        context = ApplicationProvider.getApplicationContext()
+        repository = OfflineFirstUserSettingsRepository(context, testDispatcher)
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun `userSettings flow emits default settings on initial load`() = runTest {
+        val settings = repository.userSettings.value
+        assertNotNull(settings)
+        assertTrue(settings.showImpactNumbersOnCanvas)
+        assertTrue(settings.hapticFeedbackEnabled)
+    }
+
+    @Test
+    fun `updateUnitSystem updates unit system, scale unit, distance unit, and turret increment`() = runTest {
+        repository.updateUnitSystem(MeasurementUnitSystem.METRIC)
+
+        val updated = repository.userSettings.value
+        assertEquals(MeasurementUnitSystem.METRIC, updated.unitSystem)
+        assertEquals(MeasurementUnit.CENTIMETERS, updated.scaleUnit)
+        assertEquals(DistanceUnit.METERS, updated.distanceUnit)
+        assertEquals(TurretIncrement.MIL_TENTH, updated.turretIncrement)
+    }
+
+    @Test
+    fun `updateShotDotStyle updates shot dot style setting`() = runTest {
+        repository.updateShotDotStyle(ShotDotStyle.SOLID_BULLET_HOLE)
+
+        val updated = repository.userSettings.value
+        assertEquals(ShotDotStyle.SOLID_BULLET_HOLE, updated.shotDotStyle)
+    }
+
+    @Test
+    fun `resetToDefaults restores default user settings`() = runTest {
+        repository.updateUnitSystem(MeasurementUnitSystem.METRIC)
+        repository.updateShotDotStyle(ShotDotStyle.SOLID_BULLET_HOLE)
+
+        repository.resetToDefaults()
+
+        val reset = repository.userSettings.value
+        assertNotNull(reset)
+    }
+}

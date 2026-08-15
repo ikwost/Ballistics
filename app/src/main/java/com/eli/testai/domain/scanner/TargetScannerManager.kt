@@ -1,10 +1,8 @@
 package com.eli.testai.domain.scanner
 
-import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import com.eli.testai.domain.util.PerspectiveQuad
 import com.eli.testai.domain.util.PerspectiveWarpUtil
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +20,7 @@ data class TargetScannerState(
 
 @Singleton
 class TargetScannerManager @Inject constructor(
-    @ApplicationContext private val context: Context
+    private val scannerEngine: DocumentScannerEngine
 ) {
 
     private val _scannerState = MutableStateFlow(TargetScannerState())
@@ -85,15 +83,13 @@ class TargetScannerManager @Inject constructor(
 
         _scannerState.update { it.copy(isScannerProcessing = true) }
         return try {
-            val scannedUri = PerspectiveWarpUtil.applyDocumentScan(
-                context = context,
+            val newUriString = scannerEngine.applyDocumentScan(
                 sourceImageUri = sourceUri,
                 quad = quad,
                 canvasWidth = canvasWidth,
                 canvasHeight = canvasHeight,
                 applyMagicColor = currentState.isMagicColorEnabled
             )
-            val newUriString = scannedUri.toString()
             _scannerState.update {
                 TargetScannerState(
                     originalTargetImageUri = newUriString,
