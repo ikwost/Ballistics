@@ -20,8 +20,6 @@ ksp = "2.1.20-1.0.31"
 hiltNavigationCompose = "1.4.0"
 navigation3 = "1.1.6"
 androidxTestCore = "1.7.0"
-navigationCompose = "2.9.8"
-navigationEvent = "1.1.2"
 kotlinxCoroutinesTest = "1.11.0"
 turbine = "1.2.1"
 robolectric = "4.16.1"
@@ -50,8 +48,6 @@ androidx-room-compiler = { group = "androidx.room", name = "room-compiler", vers
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
-androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
-androidx-navigationevent = { group = "androidx.navigationevent", name = "navigationevent", version.ref = "navigationEvent" }
 androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation3" }
 androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "navigation3" }
 

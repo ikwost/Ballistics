@@ -76,12 +76,12 @@ import kotlinx.coroutines.launch
 @Composable
 fun AppNavigationDrawer(
     drawerState: DrawerState,
-    currentRoute: String?,
+    currentRoute: Any?,
     activeProfile: ShootingProfile? = null,
     targetImageUri: String? = null,
     showGroupRow: Boolean = false,
     showTargetGrid: Boolean = false,
-    onNavigateToRoute: (String) -> Unit,
+    onNavigateToRoute: (Any) -> Unit,
     onTakeCameraPhoto: () -> Unit,
     onPickGalleryPhoto: () -> Unit,
     onLaunchMlKitScanner: () -> Unit,
@@ -95,10 +95,10 @@ fun AppNavigationDrawer(
     var isAddPhotoExpanded by remember { mutableStateOf(false) }
 
     val isGestureEnabled = currentRoute in listOf(
-        AppDestinations.TARGET_ANALYSIS,
-        AppDestinations.BALLISTIC_TABLE,
-        AppDestinations.FAVORITES,
-        AppDestinations.SETTINGS
+        AppDestinations.TargetAnalysis,
+        AppDestinations.BallisticTable,
+        AppDestinations.Favorites,
+        AppDestinations.Settings
     )
 
     ModalNavigationDrawer(
@@ -164,7 +164,7 @@ fun AppNavigationDrawer(
                             .fillMaxWidth()
                             .clickable {
                                 scope.launch { drawerState.close() }
-                                onNavigateToRoute(AppDestinations.FAVORITES)
+                                onNavigateToRoute(AppDestinations.Favorites)
                             }
                     ) {
                         Row(
@@ -243,30 +243,30 @@ fun AppNavigationDrawer(
                     DrawerItem(
                         label = "Target Analysis",
                         icon = Icons.Default.Analytics,
-                        selected = currentRoute == AppDestinations.TARGET_ANALYSIS,
+                        selected = currentRoute == AppDestinations.TargetAnalysis,
                         onClick = {
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.TARGET_ANALYSIS)
+                            onNavigateToRoute(AppDestinations.TargetAnalysis)
                         }
                     )
 
                     DrawerItem(
                         label = stringResource(R.string.ballistic_table_title),
                         icon = Icons.Default.TableChart,
-                        selected = currentRoute == AppDestinations.BALLISTIC_TABLE,
+                        selected = currentRoute == AppDestinations.BallisticTable,
                         onClick = {
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.BALLISTIC_TABLE)
+                            onNavigateToRoute(AppDestinations.BallisticTable)
                         }
                     )
 
                     DrawerItem(
                         label = stringResource(R.string.favorites_title),
                         icon = Icons.Default.Favorite,
-                        selected = currentRoute == AppDestinations.FAVORITES,
+                        selected = currentRoute == AppDestinations.Favorites,
                         onClick = {
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.FAVORITES)
+                            onNavigateToRoute(AppDestinations.Favorites)
                         }
                     )
 
@@ -379,10 +379,10 @@ fun AppNavigationDrawer(
                     DrawerItem(
                         label = stringResource(R.string.settings_title),
                         icon = Icons.Default.Settings,
-                        selected = currentRoute == AppDestinations.SETTINGS,
+                        selected = currentRoute == AppDestinations.Settings,
                         onClick = {
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.SETTINGS)
+                            onNavigateToRoute(AppDestinations.Settings)
                         }
                     )
 

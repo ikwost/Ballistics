@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
@@ -20,10 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.ui.NavDisplay
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
@@ -31,34 +31,40 @@ import com.eli.testai.ui.components.navigation.AppNavigationDrawer
 import com.eli.testai.ui.favorites.AddProfileScreen
 import com.eli.testai.ui.favorites.FavoritesRoute
 import com.eli.testai.ui.settings.SettingsRoute
-import com.eli.testai.ui.target.TargetAnalysisRoute
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.eli.testai.ui.target.TargetAnalysisUiState
 import com.eli.testai.ui.target.TargetAnalysisViewModel
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import com.eli.testai.ui.target.TargetAnalysisRoute as TargetAnalysisScreenRoute
 
 /**
  * App Navigation Route Destinations and Deep-Link Intent Resolver.
  */
 object AppDestinations {
-    const val TARGET_ANALYSIS = "target_analysis"
-    const val BALLISTIC_TABLE = "ballistic_table"
-    const val FAVORITES = "favorites"
-    const val ADD_PROFILE = "add_profile"
-    const val SETTINGS = "settings"
+    @Serializable
+    data object TargetAnalysis : NavKey
+    @Serializable
+    data object BallisticTable : NavKey
+    @Serializable
+    data object Favorites : NavKey
+    @Serializable
+    data object AddProfile : NavKey
+    @Serializable
+    data object Settings : NavKey
 
     /**
      * Resolves external Intent / Deep-Link URI to target destination route.
      */
-    fun fromIntent(intent: Intent?): String {
-        val data = intent?.dataString ?: return TARGET_ANALYSIS
-        return if (data.contains("ballistics")) BALLISTIC_TABLE else TARGET_ANALYSIS
+    fun fromIntent(intent: Intent?): NavKey {
+        val data = intent?.dataString ?: return TargetAnalysis
+        return if (data.contains("ballistics")) BallisticTable else TargetAnalysis
     }
 }
 
 /**
- * Top-Level App Screen Orchestrator leveraging Jetpack Compose Navigation (NavHost)
+ * Top-Level App Screen Orchestrator leveraging Jetpack Navigation 3
  * with full backstack state management, system back gesture support, and Gmail-style side menu drawer.
  */
 @Composable
@@ -67,16 +73,15 @@ fun AppScreenNavigation(
     targetViewModel: TargetAnalysisViewModel = hiltViewModel(),
     tableViewModel: BallisticTableViewModel = hiltViewModel()
 ) {
-    val navController = rememberNavController()
     val startDestination = AppDestinations.fromIntent(initialIntent)
+    val backStack = remember { androidx.compose.runtime.mutableStateListOf<NavKey>(startDestination) }
     var activeEditingProfile by remember { mutableStateOf<ShootingProfile?>(null) }
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route ?: startDestination
+    val currentRoute = backStack.lastOrNull() ?: startDestination
 
     val targetUiState by targetViewModel.uiState.collectAsStateWithLifecycle()
     val tableUiState by tableViewModel.uiState.collectAsStateWithLifecycle()
@@ -106,30 +111,37 @@ fun AppScreenNavigation(
         onToggleTargetGrid = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
         onNavigateToRoute = { destinationRoute ->
             if (currentRoute != destinationRoute) {
-                navController.navigate(destinationRoute) {
-                    popUpTo(AppDestinations.TARGET_ANALYSIS) {
-                        saveState = true
+                // Clear backstack back to start destination if it's not the current
+                val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
+                if (idx != -1) {
+                    while (backStack.size > idx + 1) {
+                        backStack.removeLast()
                     }
-                    launchSingleTop = true
-                    restoreState = true
+                } else {
+                    backStack.clear()
+                    backStack.add(AppDestinations.TargetAnalysis)
+                }
+                
+                if (destinationRoute != AppDestinations.TargetAnalysis) {
+                    backStack.add(destinationRoute as NavKey)
                 }
             }
         },
         onTakeCameraPhoto = {
-            if (currentRoute != AppDestinations.TARGET_ANALYSIS) {
-                navController.navigate(AppDestinations.TARGET_ANALYSIS) { launchSingleTop = true }
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
             }
             launcherHolder.onTakeCameraPhoto()
         },
         onPickGalleryPhoto = {
-            if (currentRoute != AppDestinations.TARGET_ANALYSIS) {
-                navController.navigate(AppDestinations.TARGET_ANALYSIS) { launchSingleTop = true }
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
             }
             launcherHolder.onPickGalleryPhoto()
         },
         onLaunchMlKitScanner = {
-            if (currentRoute != AppDestinations.TARGET_ANALYSIS) {
-                navController.navigate(AppDestinations.TARGET_ANALYSIS) { launchSingleTop = true }
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
             }
             launcherHolder.onLaunchMlKitScanner()
         },
@@ -138,8 +150,8 @@ fun AppScreenNavigation(
         },
         onResetCalibration = {
             targetViewModel.onAction(TargetAnalysisUiAction.ResetCalibration)
-            if (currentRoute != AppDestinations.TARGET_ANALYSIS) {
-                navController.navigate(AppDestinations.TARGET_ANALYSIS) { launchSingleTop = true }
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
             }
         }
     ) {
@@ -147,92 +159,88 @@ fun AppScreenNavigation(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            NavHost(
-                navController = navController,
-                startDestination = startDestination,
-                enterTransition = { slideInHorizontally { width -> width } + fadeIn() },
-                exitTransition = { slideOutHorizontally { width -> -width / 3 } + fadeOut() },
-                popEnterTransition = { slideInHorizontally { width -> -width / 3 } + fadeIn() },
-                popExitTransition = { slideOutHorizontally { width -> width } + fadeOut() }
-            ) {
-                composable(AppDestinations.TARGET_ANALYSIS) {
-                    TargetAnalysisRoute(
-                        visibleTopBarActions = settingsState.userSettings.visibleTopBarActions,
-                        hideInlineMetricButtons = settingsState.userSettings.hideInlineMetricButtons,
-                        onOpenDrawer = {
-                            scope.launch { drawerState.open() }
-                        },
-                        onNavigateToFavorites = {
-                            navController.navigate(AppDestinations.FAVORITES) {
-                                launchSingleTop = true
+            NavDisplay(
+                backStack = backStack,
+                onBack = { backStack.removeLastOrNull() },
+                transitionSpec = {
+                    (slideInHorizontally { width -> width } + fadeIn()) togetherWith 
+                    (slideOutHorizontally { width -> -width / 3 } + fadeOut())
+                },
+                popTransitionSpec = {
+                    (slideInHorizontally { width -> -width / 3 } + fadeIn()) togetherWith 
+                    (slideOutHorizontally { width -> width } + fadeOut())
+                },
+                entryProvider = entryProvider {
+                    entry<AppDestinations.TargetAnalysis> {
+                        TargetAnalysisScreenRoute(
+                            visibleTopBarActions = settingsState.userSettings.visibleTopBarActions,
+                            hideInlineMetricButtons = settingsState.userSettings.hideInlineMetricButtons,
+                            onOpenDrawer = {
+                                scope.launch { drawerState.open() }
+                            },
+                            onNavigateToFavorites = {
+                                backStack.add(AppDestinations.Favorites)
+                            },
+                            onNavigateToAddProfile = {
+                                activeEditingProfile = null
+                                backStack.add(AppDestinations.AddProfile)
+                            },
+                            onNavigateToBallisticTable = {
+                                backStack.add(AppDestinations.BallisticTable)
+                            },
+                            viewModel = targetViewModel
+                        )
+                    }
+                    entry<AppDestinations.BallisticTable> {
+                        BallisticTableRoute(
+                            onNavigateBack = {
+                                backStack.removeLastOrNull()
+                            },
+                            viewModel = tableViewModel
+                        )
+                    }
+                    entry<AppDestinations.Favorites> {
+                        FavoritesRoute(
+                            onNavigateBack = {
+                                backStack.removeLastOrNull()
+                            },
+                            onNavigateToAddProfile = {
+                                activeEditingProfile = null
+                                backStack.add(AppDestinations.AddProfile)
+                            },
+                            onNavigateToEditProfile = { profile ->
+                                activeEditingProfile = profile
+                                backStack.add(AppDestinations.AddProfile)
+                            },
+                            onProfileApplied = {
+                                while(backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
+                                    backStack.removeLastOrNull()
+                                }
                             }
-                        },
-                        onNavigateToAddProfile = {
-                            activeEditingProfile = null
-                            navController.navigate(AppDestinations.ADD_PROFILE) {
-                                launchSingleTop = true
+                        )
+                    }
+                    entry<AppDestinations.AddProfile> {
+                        AddProfileScreen(
+                            editingProfile = activeEditingProfile,
+                            onNavigateBack = {
+                                backStack.removeLastOrNull()
+                            },
+                            onProfileSaved = {
+                                activeEditingProfile = null
+                                backStack.removeLastOrNull()
                             }
-                        },
-                        onNavigateToBallisticTable = {
-                            navController.navigate(AppDestinations.BALLISTIC_TABLE) {
-                                launchSingleTop = true
-                            }
-                        },
-                        viewModel = targetViewModel
-                    )
+                        )
+                    }
+                    entry<AppDestinations.Settings> {
+                        SettingsRoute(
+                            onNavigateBack = {
+                                backStack.removeLastOrNull()
+                            },
+                            viewModel = settingsViewModel
+                        )
+                    }
                 }
-                composable(AppDestinations.BALLISTIC_TABLE) {
-                    BallisticTableRoute(
-                        onNavigateBack = {
-                            navController.popBackStack()
-                        },
-                        viewModel = tableViewModel
-                    )
-                }
-                composable(AppDestinations.FAVORITES) {
-                    FavoritesRoute(
-                        onNavigateBack = {
-                            navController.popBackStack()
-                        },
-                        onNavigateToAddProfile = {
-                            activeEditingProfile = null
-                            navController.navigate(AppDestinations.ADD_PROFILE)
-                        },
-                        onNavigateToEditProfile = { profile ->
-                            activeEditingProfile = profile
-                            navController.navigate(AppDestinations.ADD_PROFILE)
-                        },
-                        onProfileApplied = {
-                            navController.popBackStack(AppDestinations.TARGET_ANALYSIS, inclusive = false)
-                        }
-                    )
-                }
-                composable(AppDestinations.ADD_PROFILE) {
-                    AddProfileScreen(
-                        editingProfile = activeEditingProfile,
-                        onNavigateBack = {
-                            val previousRoute = navController.previousBackStackEntry?.destination?.route
-                            if (previousRoute == AppDestinations.FAVORITES) {
-                                navController.popBackStack()
-                            } else {
-                                navController.popBackStack(AppDestinations.TARGET_ANALYSIS, inclusive = false)
-                            }
-                        },
-                        onProfileSaved = {
-                            activeEditingProfile = null
-                            navController.popBackStack()
-                        }
-                    )
-                }
-                composable(AppDestinations.SETTINGS) {
-                    SettingsRoute(
-                        onNavigateBack = {
-                            navController.popBackStack()
-                        },
-                        viewModel = settingsViewModel
-                    )
-                }
-            }
+            )
         }
     }
 }
