@@ -55,29 +55,7 @@ fun TargetAnalysisRoute(
     val snackbarHostState = remember { SnackbarHostState() }
     val context = androidx.compose.ui.platform.LocalContext.current
 
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        viewModel.uiEvent.collect { event ->
-            when (event) {
-                is TargetAnalysisUiEvent.ShowSnackbar -> {
-                    val message = if (event.formatArgs.isNotEmpty()) {
-                        context.getString(event.messageResId, *event.formatArgs.toTypedArray())
-                    } else {
-                        context.getString(event.messageResId)
-                    }
-                    snackbarHostState.showSnackbar(message)
-                }
-                is TargetAnalysisUiEvent.SessionSavedSuccessfully -> {
-                    snackbarHostState.showSnackbar(context.getString(com.eli.testai.R.string.msg_session_saved))
-                }
-                is TargetAnalysisUiEvent.NavigateToFavorites -> {
-                    if (hasSavedProfiles) onNavigateToFavorites?.invoke() else onNavigateToAddProfile?.invoke()
-                }
-                is TargetAnalysisUiEvent.NavigateToBallistics -> {
-                    onNavigateToBallisticTable?.invoke()
-                }
-            }
-        }
-    }
+    // No longer collecting uiEvents from ViewModel
 
     TargetAnalysisScreen(
         uiState = uiState,
@@ -174,6 +152,22 @@ private fun TargetAnalysisSuccessContent(
     // Intercept system Back gesture when document scanner editor is active to discard crop mode without exiting app
     BackHandler(enabled = successState.isScannerMode) {
         onAction(TargetAnalysisUiAction.DiscardScanner)
+    }
+
+    if (successState.userMessages.isNotEmpty()) {
+        val message = successState.userMessages.first()
+        androidx.compose.runtime.LaunchedEffect(message, snackbarHostState) {
+            val text = message.message ?: message.messageResId?.let { res ->
+                if (message.formatArgs.isNotEmpty()) {
+                    context.getString(res, *message.formatArgs.toTypedArray())
+                } else {
+                    context.getString(res)
+                }
+            } ?: "Unknown error"
+            
+            snackbarHostState.showSnackbar(text)
+            onAction(TargetAnalysisUiAction.MessageConsumed(message.id))
+        }
     }
 
     Scaffold(

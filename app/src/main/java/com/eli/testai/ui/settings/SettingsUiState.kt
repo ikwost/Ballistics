@@ -16,16 +16,28 @@ import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.model.UserSettings
 
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.serialization.Serializable
+
+@Serializable
 sealed interface SettingsDialogState {
+    @Serializable
     data object None : SettingsDialogState
+    @Serializable
     data object ResetConfirmation : SettingsDialogState
+    @Serializable
     data object TopBarCustomization : SettingsDialogState
+    @Serializable
     data object LanguagePicker : SettingsDialogState
 }
 
+data class UserMessage(val id: Long, val message: String)
+
 data class SettingsUiState(
     val userSettings: UserSettings = UserSettings(),
-    val dialogState: SettingsDialogState = SettingsDialogState.None
+    val dialogState: SettingsDialogState = SettingsDialogState.None,
+    val userMessages: ImmutableList<UserMessage> = persistentListOf()
 ) {
     val showResetConfirmationDialog: Boolean
         get() = dialogState is SettingsDialogState.ResetConfirmation
@@ -66,4 +78,5 @@ sealed interface SettingsUiAction {
     data object DismissTopBarCustomization : SettingsUiAction
     data object ShowLanguagePicker : SettingsUiAction
     data object DismissLanguagePicker : SettingsUiAction
+    data class MessageConsumed(val messageId: Long) : SettingsUiAction
 }

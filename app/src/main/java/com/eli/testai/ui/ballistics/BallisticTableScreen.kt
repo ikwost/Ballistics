@@ -30,7 +30,6 @@ import com.eli.testai.ui.ballistics.components.BallisticTableDataGrid
 import com.eli.testai.ui.ballistics.components.BallisticTableHeader
 import com.eli.testai.ui.ballistics.components.BallisticTableSetupCard
 import com.eli.testai.ui.ballistics.components.BallisticTrajectoryChartCanvas
-import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun BallisticTableRoute(
@@ -41,16 +40,12 @@ fun BallisticTableRoute(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    LaunchedEffect(viewModel.uiEvent) {
-        viewModel.uiEvent.collectLatest { event ->
-            when (event) {
-                is BallisticTableUiEvent.ShareTableAsImage -> {
-                    BallisticTableExporter.shareTableAsImage(context, event.state)
-                }
-                is BallisticTableUiEvent.ShowSnackbar -> {
-                    snackbarHostState.showSnackbar(event.message.asString(context))
-                }
-            }
+    val messages = (uiState as? BallisticTableUiState.Success)?.userMessages
+    LaunchedEffect(messages) {
+        if (!messages.isNullOrEmpty()) {
+            val message = messages.first()
+            snackbarHostState.showSnackbar(message.message)
+            viewModel.onAction(BallisticTableUiAction.MessageConsumed(message.id))
         }
     }
 
@@ -58,7 +53,10 @@ fun BallisticTableRoute(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onNavigateBack = onNavigateBack,
-        onAction = viewModel::onAction
+        onAction = viewModel::onAction,
+        onShareTable = { state ->
+            BallisticTableExporter.shareTableAsImage(context, state)
+        }
     )
 }
 
@@ -67,13 +65,18 @@ fun BallisticTableScreen(
     uiState: BallisticTableUiState,
     snackbarHostState: SnackbarHostState,
     onNavigateBack: () -> Unit,
-    onAction: (BallisticTableUiAction) -> Unit
+    onAction: (BallisticTableUiAction) -> Unit,
+    onShareTable: (BallisticTableUiState.Success) -> Unit
 ) {
     Scaffold(
         topBar = {
             BallisticTableHeader(
                 onNavigateBack = onNavigateBack,
-                onShareTable = { onAction(BallisticTableUiAction.ShareTable) }
+                onShareTable = {
+                    if (uiState is BallisticTableUiState.Success) {
+                        onShareTable(uiState)
+                    }
+                }
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }

@@ -9,6 +9,21 @@ import com.eli.testai.domain.model.BallisticTrajectoryParams
 import com.eli.testai.domain.model.BallisticTrajectoryResult
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class BallisticTransientState(
+    val params: BallisticTrajectoryParams = BallisticTrajectoryParams(),
+    val customDistances: List<Float> = emptyList(),
+    val customDistanceInputText: String = "",
+    val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
+    val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA
+)
+
+data class UserMessage(val id: Long, val message: String)
+
 /**
  * Sealed UI State for Ballistic Trajectory Table Screen
  */
@@ -27,7 +42,7 @@ sealed interface BallisticTableUiState {
         val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
         val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
         val customDistanceInputText: String = "",
-        val userMessage: String? = null
+        val userMessages: ImmutableList<UserMessage> = persistentListOf()
     ) : BallisticTableUiState {
         val unitSystem: TrajectoryUnitSystem
             get() = params.unitSystem
@@ -53,6 +68,5 @@ sealed interface BallisticTableUiAction {
     data class UpdateCustomDistanceInput(val text: String) : BallisticTableUiAction
     data object AddCustomDistance : BallisticTableUiAction
     data class RemoveCustomDistance(val distance: Float) : BallisticTableUiAction
-    data object ShareTable : BallisticTableUiAction
-    data object ClearUserMessage : BallisticTableUiAction
+    data class MessageConsumed(val messageId: Long) : BallisticTableUiAction
 }

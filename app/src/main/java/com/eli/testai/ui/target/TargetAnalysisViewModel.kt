@@ -21,9 +21,10 @@ import com.eli.testai.domain.scanner.TargetScannerState
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,8 +33,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -50,23 +51,35 @@ class TargetAnalysisViewModel @Inject constructor(
     private val userSettingsRepository: UserSettingsRepository
 ) : ViewModel() {
 
-    private companion object {
-        const val KEY_TARGET_IMAGE_URI = "saved_target_image_uri"
-        const val KEY_ANALYSIS_MODE = "saved_analysis_mode"
-    }
+    private val TRANSIENT_STATE_KEY = "transient_state"
+    var transientState: TargetTransientState
+        get() {
+            val jsonStr = savedStateHandle.get<String>(TRANSIENT_STATE_KEY)
+            return if (jsonStr != null) {
+                try {
+                    kotlinx.serialization.json.Json.decodeFromString(jsonStr)
+                } catch (e: Exception) { TargetTransientState() }
+            } else TargetTransientState()
+        }
+        private set(value) {
+            savedStateHandle[TRANSIENT_STATE_KEY] = kotlinx.serialization.json.Json.encodeToString(value)
+        }
 
-    private val savedImageUri: String? = savedStateHandle[KEY_TARGET_IMAGE_URI]
-    private val savedModeName: String? = savedStateHandle[KEY_ANALYSIS_MODE]
+    private val transientStateFlow = MutableStateFlow(transientState)
 
-    private val initialMode = savedModeName?.let {
-        try { AnalysisMode.valueOf(it) } catch (_: Exception) { null }
-    } ?: AnalysisMode.CALIBRATE_SCALE
+    private val initialMode = try { AnalysisMode.valueOf(transientState.modeName) } catch (_: Exception) { AnalysisMode.CALIBRATE_SCALE }
 
-    private val _domainState = MutableStateFlow(TargetDomainState(targetImageUri = savedImageUri))
-    private val _uiToggles = MutableStateFlow(TargetUiToggles(mode = initialMode))
+    private val _domainState = MutableStateFlow(TargetDomainState(targetImageUri = transientState.targetImageUri))
+    private val _uiToggles = MutableStateFlow(TargetUiToggles(
+        mode = initialMode,
+        activeGroupIndex = transientState.activeGroupIndex,
+        showStatsCard = transientState.showStatsCard,
+        showTargetGrid = transientState.showTargetGrid,
+        zoomScale = transientState.zoomScale,
+        showGroupRow = transientState.showGroupRow
+    ))
 
-    private val _uiEvent = Channel<TargetAnalysisUiEvent>(Channel.BUFFERED)
-    val uiEvent: Flow<TargetAnalysisUiEvent> = _uiEvent.receiveAsFlow()
+    private val userMessages = MutableStateFlow<ImmutableList<UserMessage>>(persistentListOf())
 
     val hasSavedProfiles: StateFlow<Boolean> = repository.getShootingProfiles()
         .map { it.isNotEmpty() }
@@ -78,8 +91,19 @@ class TargetAnalysisViewModel @Inject constructor(
 
     val activeProfile: StateFlow<ShootingProfile?> = repository.activeProfile
 
-    // Tier 1 Stream: Heavy Business Math execution ONLY when domain state changes.
-    // Offloaded to Dispatchers.Default to prevent UI thread stuttering during touch gestures.
+    private val activeProfileFlow = repository.activeProfile
+        .onEach { profile ->
+            if (profile != null) {
+                applyProfileToDomainState(profile)
+            } else {
+                val profiles = repository.getShootingProfiles().firstOrNull()
+                val firstProfile = profiles?.firstOrNull()
+                if (firstProfile != null) {
+                    repository.setActiveShootingProfile(firstProfile)
+                }
+            }
+        }
+
     private val calculatedGroupsFlow = _domainState
         .map { domain ->
             domain.groups.map { group ->
@@ -93,29 +117,50 @@ class TargetAnalysisViewModel @Inject constructor(
         }
         .distinctUntilChanged()
 
-    // Tier 2 Stream: Merge lightweight UI controls with Tier 1 math results
+    private val uiControlsFlow = combine(transientStateFlow, _uiToggles, userMessages) { trans, toggles, msgs ->
+        TargetUiControlsState(trans, toggles, msgs)
+    }
+
+    private val domainMathFlow = combine(activeProfileFlow, _domainState, calculatedGroupsFlow) { _, domain, groups ->
+        TargetDomainMathState(domain.calibration, groups, domain.imageRotationDegrees)
+    }
+
+    private val externalStateFlow = combine(scannerManager.scannerState, userSettingsRepository.userSettings) { scanner, settings ->
+        TargetExternalState(scanner, settings)
+    }
+
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        _domainState,
-        _uiToggles,
-        calculatedGroupsFlow,
-        scannerManager.scannerState,
-        userSettingsRepository.userSettings
-    ) { domain: TargetDomainState, toggles: TargetUiToggles, calculatedGroups: List<ShotGroup>, scannerState: TargetScannerState, userSettings: UserSettings ->
-        val validGroupIndex = toggles.activeGroupIndex.coerceIn(
+        uiControlsFlow,
+        domainMathFlow,
+        externalStateFlow
+    ) { uiControls, domainMath, external ->
+        val calculatedGroups = domainMath.groups
+        val validGroupIndex = uiControls.uiToggles.activeGroupIndex.coerceIn(
             0, (calculatedGroups.size - 1).coerceAtLeast(0)
         )
+        val scannerState = external.scannerState as TargetScannerState
+        val userSettings = external.userSettings as UserSettings
 
         TargetAnalysisUiState.Success(
-            mode = toggles.mode,
-            targetImageUri = domain.targetImageUri,
-            imageRotationDegrees = domain.imageRotationDegrees,
-            calibration = domain.calibration,
+            mode = uiControls.uiToggles.mode,
+            targetImageUri = uiControls.transientState.targetImageUri,
+            imageRotationDegrees = domainMath.imageRotationDegrees,
+            calibration = domainMath.baseCalibration ?: TargetCalibration(
+                referenceP1 = null,
+                referenceP2 = null,
+                referenceLength = 1.0f,
+                unit = MeasurementUnit.INCHES,
+                distanceValue = 100.0f,
+                caliber = CaliberPreset.CAL_223_REM,
+                turretIncrement = TurretIncrement.MOA_QUARTER,
+                metadata = TargetMetadata()
+            ),
             groups = calculatedGroups,
             activeGroupIndex = validGroupIndex,
-            showStatsCard = toggles.showStatsCard,
-            showTargetGrid = toggles.showTargetGrid,
-            zoomScale = toggles.zoomScale,
-            showGroupRow = toggles.showGroupRow,
+            showStatsCard = uiControls.uiToggles.showStatsCard,
+            showTargetGrid = uiControls.uiToggles.showTargetGrid,
+            zoomScale = uiControls.uiToggles.zoomScale,
+            showGroupRow = uiControls.uiToggles.showGroupRow,
             isScannerMode = scannerState.isScannerMode,
             scannerQuad = scannerState.scannerQuad,
             isMagicColorEnabled = scannerState.isMagicColorEnabled,
@@ -129,7 +174,8 @@ class TargetAnalysisViewModel @Inject constructor(
             shotDotColor = userSettings.shotDotColor,
             moaDotStyle = userSettings.moaDotStyle,
             moaDotColor = userSettings.moaDotColor,
-            showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas
+            showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas,
+            userMessages = uiControls.userMessages
         ) as TargetAnalysisUiState
     }
     .onStart { emit(TargetAnalysisUiState.Loading) }
@@ -139,26 +185,6 @@ class TargetAnalysisViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = TargetAnalysisUiState.Loading
     )
-
-    init {
-        observeActiveProfile()
-    }
-
-    private fun observeActiveProfile() {
-        viewModelScope.launch {
-            repository.activeProfile.collect { profile ->
-                if (profile != null) {
-                    applyProfileToDomainState(profile)
-                } else {
-                    val profiles = repository.getShootingProfiles().firstOrNull()
-                    val firstProfile = profiles?.firstOrNull()
-                    if (firstProfile != null) {
-                        repository.setActiveShootingProfile(firstProfile)
-                    }
-                }
-            }
-        }
-    }
 
     private fun applyProfileToDomainState(profile: ShootingProfile) {
         val matchedCaliber = CaliberPreset.entries.find { it.displayName == profile.caliberName }
@@ -185,8 +211,14 @@ class TargetAnalysisViewModel @Inject constructor(
         }
     }
 
-    private fun sendEvent(event: TargetAnalysisUiEvent) {
-        viewModelScope.launch { _uiEvent.send(event) }
+    private fun showMessage(messageResId: Int) {
+        val msg = UserMessage(id = UUID.randomUUID().mostSignificantBits, messageResId = messageResId)
+        userMessages.update { (it + msg).toImmutableList() }
+    }
+    
+    private fun showMessage(message: String) {
+        val msg = UserMessage(id = UUID.randomUUID().mostSignificantBits, message = message)
+        userMessages.update { (it + msg).toImmutableList() }
     }
 
     suspend fun saveCurrentSession() {
@@ -196,11 +228,16 @@ class TargetAnalysisViewModel @Inject constructor(
             activeResult = currentState.result,
             groups = currentState.groups
         )
-        sendEvent(TargetAnalysisUiEvent.SessionSavedSuccessfully)
+        showMessage(com.eli.testai.R.string.msg_session_saved)
     }
 
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
+            is TargetAnalysisUiAction.MessageConsumed -> {
+                userMessages.update { messages ->
+                    messages.filterNot { it.id == action.messageId }.toImmutableList()
+                }
+            }
             is TargetAnalysisUiAction.SetMode -> {
                 val currentDomain = _domainState.value
                 val currentToggles = _uiToggles.value
@@ -212,19 +249,21 @@ class TargetAnalysisViewModel @Inject constructor(
                 val hasAimPoint = activeGroup?.aimPoint != null || currentDomain.calibration.aimPoint != null
 
                 if (action.mode != AnalysisMode.CALIBRATE_SCALE && !isCalibrated) {
-                    sendEvent(TargetAnalysisUiEvent.ShowSnackbar(com.eli.testai.R.string.msg_calibrate_scale_first))
+                    showMessage(com.eli.testai.R.string.msg_calibrate_scale_first)
                     return
                 }
                 if (action.mode == AnalysisMode.MARK_IMPACTS && !hasAimPoint) {
-                    sendEvent(TargetAnalysisUiEvent.ShowSnackbar(com.eli.testai.R.string.msg_set_aim_point_first))
+                    showMessage(com.eli.testai.R.string.msg_set_aim_point_first)
                     return
                 }
-                savedStateHandle[KEY_ANALYSIS_MODE] = action.mode.name
+                transientState = transientState.copy(modeName = action.mode.name)
+                transientStateFlow.value = transientState
                 _uiToggles.update { it.copy(mode = action.mode) }
             }
 
             is TargetAnalysisUiAction.SetTargetImageUri -> {
-                savedStateHandle[KEY_TARGET_IMAGE_URI] = action.uriString
+                transientState = transientState.copy(targetImageUri = action.uriString)
+                transientStateFlow.value = transientState
                 _domainState.update { current ->
                     val isNewImage = current.targetImageUri != action.uriString
                     scannerManager.discardScannerState()
@@ -242,7 +281,8 @@ class TargetAnalysisViewModel @Inject constructor(
                 }
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
-                savedStateHandle[KEY_TARGET_IMAGE_URI] = null
+                transientState = transientState.copy(targetImageUri = null, modeName = AnalysisMode.CALIBRATE_SCALE.name)
+                transientStateFlow.value = transientState
                 scannerManager.discardScannerState()
                 _domainState.update { current ->
                     createResetDomainState(current.calibration).copy(
@@ -449,13 +489,19 @@ class TargetAnalysisViewModel @Inject constructor(
                 }
             }
             is TargetAnalysisUiAction.ToggleStatsCard -> {
-                _uiToggles.update { it.copy(showStatsCard = !it.showStatsCard) }
+                transientState = transientState.copy(showStatsCard = !transientState.showStatsCard)
+                transientStateFlow.value = transientState
+                _uiToggles.update { it.copy(showStatsCard = transientState.showStatsCard) }
             }
             is TargetAnalysisUiAction.ToggleTargetGrid -> {
-                _uiToggles.update { it.copy(showTargetGrid = !it.showTargetGrid) }
+                transientState = transientState.copy(showTargetGrid = !transientState.showTargetGrid)
+                transientStateFlow.value = transientState
+                _uiToggles.update { it.copy(showTargetGrid = transientState.showTargetGrid) }
             }
             is TargetAnalysisUiAction.ToggleGroupRow -> {
-                _uiToggles.update { it.copy(showGroupRow = !it.showGroupRow) }
+                transientState = transientState.copy(showGroupRow = !transientState.showGroupRow)
+                transientStateFlow.value = transientState
+                _uiToggles.update { it.copy(showGroupRow = transientState.showGroupRow) }
             }
             is TargetAnalysisUiAction.AddGroup -> {
                 _domainState.update { current ->
@@ -473,7 +519,10 @@ class TargetAnalysisViewModel @Inject constructor(
                 }
                 _uiToggles.update { current ->
                     if (_domainState.value.groups.size <= 5) {
-                        current.copy(activeGroupIndex = _domainState.value.groups.size - 1)
+                        val newIdx = _domainState.value.groups.size - 1
+                        transientState = transientState.copy(activeGroupIndex = newIdx)
+                        transientStateFlow.value = transientState
+                        current.copy(activeGroupIndex = newIdx)
                     } else current
                 }
             }
@@ -481,12 +530,16 @@ class TargetAnalysisViewModel @Inject constructor(
                 _uiToggles.update { current ->
                     val maxIdx = _domainState.value.groups.size - 1
                     if (action.index in 0..maxIdx) {
+                        transientState = transientState.copy(activeGroupIndex = action.index)
+                        transientStateFlow.value = transientState
                         current.copy(activeGroupIndex = action.index)
                     } else current
                 }
             }
             is TargetAnalysisUiAction.SetZoomScale -> {
-                _uiToggles.update { it.copy(zoomScale = action.scale.coerceIn(0.5f, 5.0f)) }
+                transientState = transientState.copy(zoomScale = action.scale.coerceIn(0.5f, 5.0f))
+                transientStateFlow.value = transientState
+                _uiToggles.update { it.copy(zoomScale = transientState.zoomScale) }
             }
             is TargetAnalysisUiAction.StartScannerEdit -> {
                 scannerManager.startScannerEdit(
@@ -501,6 +554,8 @@ class TargetAnalysisViewModel @Inject constructor(
                         targetImageUri = current.targetImageUri
                     )
                 }
+                transientState = transientState.copy(zoomScale = 1.0f)
+                transientStateFlow.value = transientState
                 _uiToggles.update { it.copy(zoomScale = 1.0f) }
             }
             is TargetAnalysisUiAction.UpdateScannerCorner -> {
@@ -518,17 +573,18 @@ class TargetAnalysisViewModel @Inject constructor(
                     )
                     result.fold(
                         onSuccess = { newUri ->
-                            savedStateHandle[KEY_TARGET_IMAGE_URI] = newUri
+                            transientState = transientState.copy(targetImageUri = newUri)
+                            transientStateFlow.value = transientState
                             _domainState.update { current ->
                                 createResetDomainState(current.calibration).copy(
                                     targetImageUri = newUri,
                                     imageRotationDegrees = 0f
                                 )
                             }
-                            sendEvent(TargetAnalysisUiEvent.ShowSnackbar(com.eli.testai.R.string.msg_scanned_cropped))
+                            showMessage(com.eli.testai.R.string.msg_scanned_cropped)
                         },
                         onFailure = {
-                            sendEvent(TargetAnalysisUiEvent.ShowSnackbar(com.eli.testai.R.string.err_scanner_crop_failed))
+                            showMessage(com.eli.testai.R.string.err_scanner_crop_failed)
                         }
                     )
                 }

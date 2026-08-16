@@ -10,6 +10,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -45,6 +46,7 @@ class FavoritesViewModel @Inject constructor(
         ) as FavoritesUiState
     }
     .onStart { /* Handled by UseCases */ }
+    .catch { emit(FavoritesUiState.Error(it.message ?: "Failed to load profiles") as FavoritesUiState) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),

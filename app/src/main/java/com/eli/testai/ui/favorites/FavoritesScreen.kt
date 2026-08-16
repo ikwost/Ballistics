@@ -103,9 +103,11 @@ fun FavoritesScreen(
     val lazyListState = rememberLazyListState()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    LaunchedEffect(uiState) {
-        if (uiState is FavoritesUiState.Loaded && uiState.userMessages.isNotEmpty()) {
-            val message = uiState.userMessages.first()
+    val userMessages = (uiState as? FavoritesUiState.Loaded)?.userMessages ?: emptyList()
+
+    LaunchedEffect(userMessages) {
+        if (userMessages.isNotEmpty()) {
+            val message = userMessages.first()
             snackbarHostState.showSnackbar(message.message)
             onAction(FavoritesUiAction.MessageConsumed(message.id))
         }

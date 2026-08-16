@@ -5,9 +5,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.eli.testai.R
 
+import kotlinx.serialization.Serializable
+
 /**
  * Supported trajectory table display units
  */
+@Serializable
 enum class TrajectoryUnitSystem(
     @StringRes val nameRes: Int,
     val distanceUnitSymbol: String,
@@ -25,6 +28,7 @@ enum class TrajectoryUnitSystem(
 /**
  * Angular correction units
  */
+@Serializable
 enum class AngularCorrectionUnit(@StringRes val nameRes: Int, val symbol: String) {
     MOA(R.string.unit_moa, "MOA"),
     MIL(R.string.unit_mil, "MIL"),
@@ -39,6 +43,7 @@ enum class AngularCorrectionUnit(@StringRes val nameRes: Int, val symbol: String
 /**
  * Displayable columns in Ballistic Trajectory Table
  */
+@Serializable
 enum class BallisticColumn(
     @StringRes val titleRes: Int,
     val isRemovable: Boolean = true
@@ -58,6 +63,7 @@ enum class BallisticColumn(
 /**
  * Caliber / Ammo trajectory preset configuration
  */
+@Serializable
 enum class AmmoTrajectoryPreset(
     @StringRes val nameRes: Int,
     val defaultCaliber: CaliberPreset,
@@ -114,6 +120,7 @@ data class RiserPreset(
 /**
  * Ballistic Trajectory Calculation Parameters
  */
+@Serializable
 data class BallisticTrajectoryParams(
     val ammoPreset: AmmoTrajectoryPreset = AmmoTrajectoryPreset.default(),
     val zeroDistance: Float = 100f, // in selected unit system (m or yd)

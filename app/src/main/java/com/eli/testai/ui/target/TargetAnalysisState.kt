@@ -10,6 +10,9 @@ import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.util.PerspectiveQuad
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.serialization.Serializable
 
 /**
  * Mode Step for Ballistic-X workflow
@@ -32,14 +35,48 @@ val GROUP_COLORS = listOf(
 )
 
 /**
- * One-shot UI side-effect events consumed by LaunchedEffect in the UI route
+ * Consumable message for Snackbars
  */
-sealed interface TargetAnalysisUiEvent {
-    data class ShowSnackbar(val messageResId: Int, val formatArgs: List<Any> = emptyList()) : TargetAnalysisUiEvent
-    data object SessionSavedSuccessfully : TargetAnalysisUiEvent
-    data object NavigateToFavorites : TargetAnalysisUiEvent
-    data object NavigateToBallistics : TargetAnalysisUiEvent
-}
+data class UserMessage(
+    val id: Long,
+    val messageResId: Int? = null,
+    val message: String? = null,
+    val formatArgs: List<Any> = emptyList()
+)
+
+/**
+ * Serializable transient state to persist lightweight UI states across process death
+ */
+@Serializable
+data class TargetTransientState(
+    val targetImageUri: String? = null,
+    val modeName: String = AnalysisMode.CALIBRATE_SCALE.name,
+    val activeGroupIndex: Int = 0,
+    val showStatsCard: Boolean = true,
+    val showTargetGrid: Boolean = false,
+    val zoomScale: Float = 1.0f,
+    val showGroupRow: Boolean = false
+)
+
+/**
+ * Sub-tuple state wrappers for ViewModel combine streams
+ */
+internal data class TargetUiControlsState(
+    val transientState: TargetTransientState,
+    val uiToggles: TargetUiToggles,
+    val userMessages: ImmutableList<UserMessage>
+)
+
+internal data class TargetDomainMathState(
+    val baseCalibration: TargetCalibration?,
+    val groups: List<ShotGroup>,
+    val imageRotationDegrees: Float
+)
+
+internal data class TargetExternalState(
+    val scannerState: Any?, // Adjust type based on actual scanner manager
+    val userSettings: Any?  // Adjust type based on actual user settings
+)
 
 /**
  * Tier 1 Domain Input State (Triggers heavy math calculations)
@@ -127,7 +164,8 @@ sealed interface TargetAnalysisUiState {
         val shotDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.NEON_GREEN,
         val moaDotStyle: com.eli.testai.domain.model.MoaDotStyle = com.eli.testai.domain.model.MoaDotStyle.MPI_CROSSHAIR_RING,
         val moaDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.CRIMSON_RED,
-        val showImpactNumbersOnCanvas: Boolean = true
+        val showImpactNumbersOnCanvas: Boolean = true,
+        val userMessages: ImmutableList<UserMessage> = persistentListOf()
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)
@@ -185,5 +223,6 @@ sealed interface TargetAnalysisUiAction {
     data object ToggleMagicColor : TargetAnalysisUiAction
     data class ApproveScanner(val canvasWidth: Float, val canvasHeight: Float) : TargetAnalysisUiAction
     data object DiscardScanner : TargetAnalysisUiAction
+    data class MessageConsumed(val messageId: Long) : TargetAnalysisUiAction
 }
 

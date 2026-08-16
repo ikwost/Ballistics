@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.stringResource
 import com.eli.testai.R
+import kotlinx.serialization.Serializable
 
 /**
  * Supported measurement units for scale reference length
@@ -51,6 +52,7 @@ enum class TurretIncrement(@StringRes val nameRes: Int, val stepMOA: Float, val 
 /**
  * SAAMI / CIP Compliant Bullet Caliber Presets with exact physical bullet diameter in inches
  */
+@Serializable
 enum class CaliberPreset(val displayName: String, val diameterInches: Float) {
     CAL_22LR(".22 LR", 0.223f),
     CAL_223_REM(".223 Rem / 5.56mm", 0.224f),
