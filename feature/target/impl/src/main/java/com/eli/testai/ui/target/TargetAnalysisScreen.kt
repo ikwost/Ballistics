@@ -1,7 +1,5 @@
 package com.eli.testai.ui.target
-import com.eli.testai.core.common.R
 
-import org.koin.androidx.compose.koinViewModel
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -39,6 +37,7 @@ import com.eli.testai.ui.target.components.TargetGroupStatsCard
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 import kotlin.math.hypot
 
 @Composable
@@ -143,6 +142,7 @@ private fun TargetAnalysisSuccessContent(
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     val scope = rememberCoroutineScope()
+    val msgSelectPhotoFirst = androidx.compose.ui.res.stringResource(com.eli.testai.core.common.R.string.msg_select_photo_first)
     val context = androidx.compose.ui.platform.LocalContext.current
 
     val launcherHolder = rememberTargetImageLaunchers(
@@ -157,15 +157,16 @@ private fun TargetAnalysisSuccessContent(
 
     if (successState.userMessages.isNotEmpty()) {
         val message = successState.userMessages.first()
+        
+        val text = message.message ?: message.messageResId?.let { res ->
+            if (message.formatArgs.isNotEmpty()) {
+                androidx.compose.ui.res.stringResource(res, *message.formatArgs.toTypedArray())
+            } else {
+                androidx.compose.ui.res.stringResource(res)
+            }
+        } ?: "Unknown error"
+
         androidx.compose.runtime.LaunchedEffect(message, snackbarHostState) {
-            val text = message.message ?: message.messageResId?.let { res ->
-                if (message.formatArgs.isNotEmpty()) {
-                    context.getString(res, *message.formatArgs.toTypedArray())
-                } else {
-                    context.getString(res)
-                }
-            } ?: "Unknown error"
-            
             snackbarHostState.showSnackbar(text)
             onAction(TargetAnalysisUiAction.MessageConsumed(message.id))
         }
@@ -298,7 +299,7 @@ private fun TargetAnalysisSuccessContent(
                             if (successState.targetImageUri == null) {
                                 if (snackbarHostState.currentSnackbarData == null) {
                                     scope.launch {
-                                        snackbarHostState.showSnackbar(context.getString(com.eli.testai.core.common.R.string.msg_select_photo_first))
+                                        snackbarHostState.showSnackbar(msgSelectPhotoFirst)
                                     }
                                 }
                             } else {

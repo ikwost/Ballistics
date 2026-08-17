@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -21,20 +22,16 @@ class SettingsViewModel (
 ) : ViewModel() {
 
     private val DIALOG_STATE_KEY = "dialog_state"
-    var dialogState: SettingsDialogState
-        get() {
-            val jsonStr = savedStateHandle.get<String>(DIALOG_STATE_KEY)
-            return if (jsonStr != null) {
+
+    private val dialogStateFlow = savedStateHandle.getStateFlow<String?>(DIALOG_STATE_KEY, null)
+        .map { jsonStr ->
+            if (jsonStr != null) {
                 try {
-                    kotlinx.serialization.json.Json.decodeFromString(jsonStr)
+                    kotlinx.serialization.json.Json.decodeFromString<SettingsDialogState>(jsonStr)
                 } catch (e: Exception) { SettingsDialogState.None }
             } else SettingsDialogState.None
         }
-        private set(value) {
-            savedStateHandle[DIALOG_STATE_KEY] = kotlinx.serialization.json.Json.encodeToString(value)
-        }
 
-    private val dialogStateFlow = MutableStateFlow(dialogState)
     private val userMessages = MutableStateFlow<List<UserMessage>>(emptyList())
 
     private fun showMessage(msg: String) {
@@ -42,8 +39,7 @@ class SettingsViewModel (
     }
 
     private fun updateDialogState(state: SettingsDialogState) {
-        dialogState = state
-        dialogStateFlow.value = state
+        savedStateHandle[DIALOG_STATE_KEY] = kotlinx.serialization.json.Json.encodeToString(state)
     }
 
     val uiState: StateFlow<SettingsUiState> = combine(
@@ -51,18 +47,18 @@ class SettingsViewModel (
         dialogStateFlow,
         userMessages
     ) { settings, dialog, messages ->
-        SettingsUiState(
+        SettingsUiState.Success(
             userSettings = settings,
             dialogState = dialog,
             userMessages = messages.toImmutableList()
-        )
+        ) as SettingsUiState
     }
     .onStart { /* Declarative stream initialization */ }
     .catch { showMessage(it.message ?: "An error occurred loading settings") }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = SettingsUiState()
+        initialValue = SettingsUiState.Loading
     )
 
     fun onAction(action: SettingsUiAction) {

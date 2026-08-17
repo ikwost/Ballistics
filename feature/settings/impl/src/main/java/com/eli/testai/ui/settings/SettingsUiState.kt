@@ -34,19 +34,25 @@ sealed interface SettingsDialogState {
 
 data class UserMessage(val id: Long, val message: String)
 
-data class SettingsUiState(
-    val userSettings: UserSettings = UserSettings(),
-    val dialogState: SettingsDialogState = SettingsDialogState.None,
-    val userMessages: ImmutableList<UserMessage> = persistentListOf()
-) {
-    val showResetConfirmationDialog: Boolean
-        get() = dialogState is SettingsDialogState.ResetConfirmation
+sealed interface SettingsUiState {
+    data object Loading : SettingsUiState
 
-    val showTopBarCustomizationDialog: Boolean
-        get() = dialogState is SettingsDialogState.TopBarCustomization
+    data class Success(
+        val userSettings: UserSettings = UserSettings(),
+        val dialogState: SettingsDialogState = SettingsDialogState.None,
+        val userMessages: ImmutableList<UserMessage> = persistentListOf()
+    ) : SettingsUiState {
+        val showResetConfirmationDialog: Boolean
+            get() = dialogState is SettingsDialogState.ResetConfirmation
 
-    val showLanguagePickerDialog: Boolean
-        get() = dialogState is SettingsDialogState.LanguagePicker
+        val showTopBarCustomizationDialog: Boolean
+            get() = dialogState is SettingsDialogState.TopBarCustomization
+
+        val showLanguagePickerDialog: Boolean
+            get() = dialogState is SettingsDialogState.LanguagePicker
+    }
+
+    data class Error(val message: String) : SettingsUiState
 }
 
 sealed interface SettingsUiAction {

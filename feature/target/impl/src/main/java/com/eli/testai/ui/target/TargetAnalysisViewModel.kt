@@ -1,5 +1,4 @@
 package com.eli.testai.ui.target
-import com.eli.testai.core.common.R
 
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
@@ -39,6 +38,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
+
 class TargetAnalysisViewModel (
     private val savedStateHandle: SavedStateHandle,
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
@@ -49,7 +49,8 @@ class TargetAnalysisViewModel (
 ) : ViewModel() {
 
     private val TRANSIENT_STATE_KEY = "transient_state"
-    var transientState: TargetTransientState
+
+    private var transientState: TargetTransientState
         get() {
             val jsonStr = savedStateHandle.get<String>(TRANSIENT_STATE_KEY)
             return if (jsonStr != null) {
@@ -58,11 +59,18 @@ class TargetAnalysisViewModel (
                 } catch (e: Exception) { TargetTransientState() }
             } else TargetTransientState()
         }
-        private set(value) {
+        set(value) {
             savedStateHandle[TRANSIENT_STATE_KEY] = kotlinx.serialization.json.Json.encodeToString(value)
         }
 
-    private val transientStateFlow = MutableStateFlow(transientState)
+    private val transientStateFlow = savedStateHandle.getStateFlow<String?>(TRANSIENT_STATE_KEY, null)
+        .map { jsonStr ->
+            if (jsonStr != null) {
+                try {
+                    kotlinx.serialization.json.Json.decodeFromString<TargetTransientState>(jsonStr)
+                } catch (e: Exception) { TargetTransientState() }
+            } else TargetTransientState()
+        }
 
     private val initialMode = try { AnalysisMode.valueOf(transientState.modeName) } catch (_: Exception) { AnalysisMode.CALIBRATE_SCALE }
 
@@ -254,13 +262,13 @@ class TargetAnalysisViewModel (
                     return
                 }
                 transientState = transientState.copy(modeName = action.mode.name)
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 _uiToggles.update { it.copy(mode = action.mode) }
             }
 
             is TargetAnalysisUiAction.SetTargetImageUri -> {
                 transientState = transientState.copy(targetImageUri = action.uriString)
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 _domainState.update { current ->
                     val isNewImage = current.targetImageUri != action.uriString
                     scannerManager.discardScannerState()
@@ -279,7 +287,7 @@ class TargetAnalysisViewModel (
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
                 transientState = transientState.copy(targetImageUri = null, modeName = AnalysisMode.CALIBRATE_SCALE.name)
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 scannerManager.discardScannerState()
                 _domainState.update { current ->
                     createResetDomainState(current.calibration).copy(
@@ -487,17 +495,17 @@ class TargetAnalysisViewModel (
             }
             is TargetAnalysisUiAction.ToggleStatsCard -> {
                 transientState = transientState.copy(showStatsCard = !transientState.showStatsCard)
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 _uiToggles.update { it.copy(showStatsCard = transientState.showStatsCard) }
             }
             is TargetAnalysisUiAction.ToggleTargetGrid -> {
                 transientState = transientState.copy(showTargetGrid = !transientState.showTargetGrid)
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 _uiToggles.update { it.copy(showTargetGrid = transientState.showTargetGrid) }
             }
             is TargetAnalysisUiAction.ToggleGroupRow -> {
                 transientState = transientState.copy(showGroupRow = !transientState.showGroupRow)
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 _uiToggles.update { it.copy(showGroupRow = transientState.showGroupRow) }
             }
             is TargetAnalysisUiAction.AddGroup -> {
@@ -518,7 +526,7 @@ class TargetAnalysisViewModel (
                     if (_domainState.value.groups.size <= 5) {
                         val newIdx = _domainState.value.groups.size - 1
                         transientState = transientState.copy(activeGroupIndex = newIdx)
-                        transientStateFlow.value = transientState
+                        /* Flow automatically synced via SavedStateHandle */
                         current.copy(activeGroupIndex = newIdx)
                     } else current
                 }
@@ -528,14 +536,14 @@ class TargetAnalysisViewModel (
                     val maxIdx = _domainState.value.groups.size - 1
                     if (action.index in 0..maxIdx) {
                         transientState = transientState.copy(activeGroupIndex = action.index)
-                        transientStateFlow.value = transientState
+                        /* Flow automatically synced via SavedStateHandle */
                         current.copy(activeGroupIndex = action.index)
                     } else current
                 }
             }
             is TargetAnalysisUiAction.SetZoomScale -> {
                 transientState = transientState.copy(zoomScale = action.scale.coerceIn(0.5f, 5.0f))
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 _uiToggles.update { it.copy(zoomScale = transientState.zoomScale) }
             }
             is TargetAnalysisUiAction.StartScannerEdit -> {
@@ -552,7 +560,7 @@ class TargetAnalysisViewModel (
                     )
                 }
                 transientState = transientState.copy(zoomScale = 1.0f)
-                transientStateFlow.value = transientState
+                /* Flow automatically synced via SavedStateHandle */
                 _uiToggles.update { it.copy(zoomScale = 1.0f) }
             }
             is TargetAnalysisUiAction.UpdateScannerCorner -> {
@@ -571,7 +579,7 @@ class TargetAnalysisViewModel (
                     result.fold(
                         onSuccess = { newUri ->
                             transientState = transientState.copy(targetImageUri = newUri)
-                            transientStateFlow.value = transientState
+                            /* Flow automatically synced via SavedStateHandle */
                             _domainState.update { current ->
                                 createResetDomainState(current.calibration).copy(
                                     targetImageUri = newUri,

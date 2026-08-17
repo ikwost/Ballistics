@@ -19,7 +19,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -37,6 +36,7 @@ import com.eli.testai.ui.target.TargetAnalysisViewModel
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import org.koin.androidx.compose.koinViewModel
 import com.eli.testai.ui.target.TargetAnalysisRoute as TargetAnalysisScreenRoute
 
 /**
@@ -173,8 +173,8 @@ fun AppScreenNavigation(
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
                         TargetAnalysisScreenRoute(
-                            visibleTopBarActions = settingsState.userSettings.visibleTopBarActions,
-                            hideInlineMetricButtons = settingsState.userSettings.hideInlineMetricButtons,
+                            visibleTopBarActions = (settingsState as? com.eli.testai.ui.settings.SettingsUiState.Success)?.userSettings?.visibleTopBarActions ?: emptyList(),
+                            hideInlineMetricButtons = (settingsState as? com.eli.testai.ui.settings.SettingsUiState.Success)?.userSettings?.hideInlineMetricButtons ?: false,
                             onOpenDrawer = {
                                 scope.launch { drawerState.open() }
                             },

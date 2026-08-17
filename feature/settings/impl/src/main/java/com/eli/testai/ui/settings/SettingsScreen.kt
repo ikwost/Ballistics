@@ -1,6 +1,5 @@
 package com.eli.testai.ui.settings
 
-import org.koin.androidx.compose.koinViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,6 +44,7 @@ import com.eli.testai.ui.settings.components.SettingsTopBarCard
 import com.eli.testai.ui.settings.components.SettingsUnitsCard
 import com.eli.testai.ui.settings.components.TopBarCustomizationBottomSheet
 import com.eli.testai.ui.theme.TestAiTheme
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SettingsRoute(
@@ -53,17 +53,37 @@ fun SettingsRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    SettingsScreen(
-        uiState = uiState,
-        onAction = viewModel::onAction,
-        onNavigateBack = onNavigateBack
-    )
+    when (val state = uiState) {
+        is SettingsUiState.Loading -> {
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
+                androidx.compose.material3.CircularProgressIndicator()
+            }
+        }
+        is SettingsUiState.Error -> {
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
+                Text(state.message, color = MaterialTheme.colorScheme.error)
+            }
+        }
+        is SettingsUiState.Success -> {
+            SettingsScreen(
+                uiState = state,
+                onAction = viewModel::onAction,
+                onNavigateBack = onNavigateBack
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
-    uiState: SettingsUiState,
+    uiState: SettingsUiState.Success,
     onAction: (SettingsUiAction) -> Unit,
     onNavigateBack: () -> Unit
 ) {
@@ -227,7 +247,7 @@ fun SettingsScreen(
 private fun SettingsScreenLightPreview() {
     TestAiTheme(darkTheme = false) {
         SettingsScreen(
-            uiState = SettingsUiState(userSettings = UserSettings()),
+            uiState = SettingsUiState.Success(userSettings = UserSettings()),
             onAction = {},
             onNavigateBack = {}
         )
@@ -239,7 +259,7 @@ private fun SettingsScreenLightPreview() {
 private fun SettingsScreenDarkPreview() {
     TestAiTheme(darkTheme = true) {
         SettingsScreen(
-            uiState = SettingsUiState(userSettings = UserSettings()),
+            uiState = SettingsUiState.Success(userSettings = UserSettings()),
             onAction = {},
             onNavigateBack = {}
         )
