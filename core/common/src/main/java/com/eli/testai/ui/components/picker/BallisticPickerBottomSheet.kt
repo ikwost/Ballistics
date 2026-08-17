@@ -28,10 +28,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.ui.components.BallisticBottomSheet
-import com.eli.testai.ui.components.BallisticButton
-import com.eli.testai.ui.components.BallisticButtonVariant
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 sealed class BallisticPickerWheelEntry<out T> {
     data class Option<T>(val item: T) : BallisticPickerWheelEntry<T>()
@@ -111,7 +111,7 @@ fun <T> BallisticPickerBottomSheet(
         } else null
     }
 
-    BallisticBottomSheet(
+    BallisticSpecBottomSheet(
         onDismissRequest = {
             if (viewMode == BallisticPickerSheetViewMode.WHEEL_PICKER) {
                 commitSelectionAtIndex(draftIndex)
@@ -148,10 +148,10 @@ fun <T> BallisticPickerBottomSheet(
                 }
                 if (viewMode != BallisticPickerSheetViewMode.CUSTOM_INPUT) {
                     Spacer(modifier = Modifier.width(8.dp))
-                    BallisticButton(
+                    BallisticSpecButton(
                         onClick = { commitSelectionAtIndex(draftIndex) },
                         text = stringResource(R.string.btn_select),
-                        variant = BallisticButtonVariant.PRIMARY
+                        variant = BallisticSpecButtonVariant.PRIMARY
                     )
                 }
             }
@@ -234,3 +234,4 @@ private fun BallisticPickerBottomSheetDarkPreview() {
         )
     }
 }
+

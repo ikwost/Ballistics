@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,13 +19,13 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Continuous range slider with live value callout badge and haptic feedback.
  */
 @Composable
-fun BallisticSlider(
+fun BallisticSpecSlider(
     value: Float,
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
@@ -91,10 +91,10 @@ fun BallisticSlider(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticSliderLightPreview() {
+private fun BallisticSpecSliderLightPreview() {
     TestAiTheme(darkTheme = false) {
         Column(modifier = Modifier.padding(16.dp)) {
-            BallisticSlider(
+            BallisticSpecSlider(
                 value = 300f,
                 onValueChange = {},
                 label = "Target Distance",
@@ -107,10 +107,10 @@ private fun BallisticSliderLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticSliderDarkPreview() {
+private fun BallisticSpecSliderDarkPreview() {
     TestAiTheme(darkTheme = true) {
         Column(modifier = Modifier.padding(16.dp)) {
-            BallisticSlider(
+            BallisticSpecSlider(
                 value = 300f,
                 onValueChange = {},
                 label = "Target Distance",

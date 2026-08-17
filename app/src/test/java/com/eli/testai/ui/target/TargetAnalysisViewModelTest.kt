@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target
+﻿package com.eli.testai.core.designsystem.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
@@ -214,3 +214,4 @@ private class FakeUserSettingsRepository(
     override suspend fun updateAutoMagnifier(enabled: Boolean) {}
     override suspend fun resetToDefaults() {}
 }
+

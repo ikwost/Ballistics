@@ -25,11 +25,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.ui.components.BallisticBottomSheet
-import com.eli.testai.ui.components.BallisticButton
-import com.eli.testai.ui.components.BallisticButtonVariant
-import com.eli.testai.ui.components.BallisticTextField
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Custom numerical input content for in-sheet embedding or standalone BottomSheet usage.
@@ -65,7 +65,7 @@ fun CustomValueInputContent(
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        BallisticTextField(
+        BallisticSpecTextField(
             value = inputText,
             onValueChange = { inputText = it },
             label = label,
@@ -87,7 +87,7 @@ fun CustomValueInputContent(
             }) {
                 Text(stringResource(R.string.btn_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            BallisticButton(
+            BallisticSpecButton(
                 onClick = {
                     if (parsedValue != null) {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -97,7 +97,7 @@ fun CustomValueInputContent(
                 },
                 text = stringResource(R.string.btn_apply),
                 enabled = parsedValue != null,
-                variant = BallisticButtonVariant.PRIMARY
+                variant = BallisticSpecButtonVariant.PRIMARY
             )
         }
     }
@@ -117,7 +117,7 @@ fun BallisticCustomValueBottomSheet(
     validate: (Float) -> String?,
     keyboardType: KeyboardType = KeyboardType.Number
 ) {
-    BallisticBottomSheet(
+    BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title
     ) {
@@ -165,3 +165,4 @@ private fun BallisticCustomValueBottomSheetDarkPreview() {
         )
     }
 }
+

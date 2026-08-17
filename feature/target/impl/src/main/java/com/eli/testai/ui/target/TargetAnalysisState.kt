@@ -226,3 +226,4 @@ sealed interface TargetAnalysisUiAction {
     data class MessageConsumed(val messageId: Long) : TargetAnalysisUiAction
 }
 
+

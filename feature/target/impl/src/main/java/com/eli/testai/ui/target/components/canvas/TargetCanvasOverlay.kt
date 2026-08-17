@@ -1,5 +1,4 @@
 package com.eli.testai.ui.target.components.canvas
-import com.eli.testai.core.common.R
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -383,4 +382,5 @@ fun TargetCanvasOverlay(
         }
     }
 }
+
 

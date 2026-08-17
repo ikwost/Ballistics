@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -41,14 +41,14 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Tactical text field composable with interactive unit badge chip,
  * real-time range validation indicator, clear button, and focus outline glow.
  */
 @Composable
-fun BallisticTextField(
+fun BallisticSpecTextField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -248,10 +248,10 @@ fun BallisticTextField(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticTextFieldLightPreview() {
+private fun BallisticSpecTextFieldLightPreview() {
     TestAiTheme(darkTheme = false) {
         Column(modifier = Modifier.padding(16.dp)) {
-            BallisticTextField(
+            BallisticSpecTextField(
                 value = "850.5",
                 onValueChange = {},
                 label = "Muzzle Velocity",
@@ -259,7 +259,7 @@ private fun BallisticTextFieldLightPreview() {
                 isValid = true
             )
             Spacer(modifier = Modifier.height(12.dp))
-            BallisticTextField(
+            BallisticSpecTextField(
                 value = "15000",
                 onValueChange = {},
                 label = "Muzzle Velocity",
@@ -272,10 +272,10 @@ private fun BallisticTextFieldLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticTextFieldDarkPreview() {
+private fun BallisticSpecTextFieldDarkPreview() {
     TestAiTheme(darkTheme = true) {
         Column(modifier = Modifier.padding(16.dp)) {
-            BallisticTextField(
+            BallisticSpecTextField(
                 value = "850.5",
                 onValueChange = {},
                 label = "Muzzle Velocity",
@@ -283,7 +283,7 @@ private fun BallisticTextFieldDarkPreview() {
                 isValid = true
             )
             Spacer(modifier = Modifier.height(12.dp))
-            BallisticTextField(
+            BallisticSpecTextField(
                 value = "15000",
                 onValueChange = {},
                 label = "Muzzle Velocity",

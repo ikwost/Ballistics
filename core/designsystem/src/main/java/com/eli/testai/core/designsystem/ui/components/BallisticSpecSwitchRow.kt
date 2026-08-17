@@ -1,4 +1,4 @@
-package com.eli.testai.ui.settings.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SettingSwitchRow(
+fun BallisticSpecSwitchRow(
     label: String,
     description: String? = null,
     checked: Boolean,

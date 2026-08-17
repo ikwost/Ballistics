@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -37,15 +37,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.core.common.R
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Universal section container card with 18dp rounded corners, section icon,
  * parameter explanation button trigger, trailing action slot, and expand/collapse support.
  */
 @Composable
-fun BallisticSection(
+fun BallisticSpecSection(
     title: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
@@ -108,7 +107,7 @@ fun BallisticSection(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Info,
-                                contentDescription = stringResource(R.string.cd_parameter_explanation),
+                                contentDescription = "Explanation",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -160,9 +159,9 @@ fun BallisticSection(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticSectionLightPreview() {
+private fun BallisticSpecSectionLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticSection(
+        BallisticSpecSection(
             title = "Ammunition & Ballistics",
             icon = Icons.Default.Info,
             onInfoClick = {}
@@ -174,9 +173,9 @@ private fun BallisticSectionLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticSectionDarkPreview() {
+private fun BallisticSpecSectionDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticSection(
+        BallisticSpecSection(
             title = "Ammunition & Ballistics",
             icon = Icons.Default.Info,
             onInfoClick = {}

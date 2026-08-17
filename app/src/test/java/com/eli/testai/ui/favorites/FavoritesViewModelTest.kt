@@ -1,4 +1,4 @@
-package com.eli.testai.ui.favorites
+﻿package com.eli.testai.core.designsystem.ui.favorites
 
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.DataError
@@ -185,3 +185,4 @@ class FavoritesViewModelTest {
         assertTrue(repository.items.isEmpty())
     }
 }
+

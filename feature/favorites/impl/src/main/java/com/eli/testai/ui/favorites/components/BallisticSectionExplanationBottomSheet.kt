@@ -20,11 +20,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.components.BallisticBottomSheet
-import com.eli.testai.ui.theme.TestAiTheme
-import com.eli.testai.ui.util.UiText
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.util.UiText
 
-data class BallisticSectionParamInfoItem(
+data class BallisticSpecSectionParamInfoItem(
     val title: UiText,
     val description: UiText,
     val influence: UiText? = null
@@ -35,14 +35,14 @@ data class BallisticSectionParamInfoItem(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BallisticSectionExplanationBottomSheet(
+fun BallisticSpecSectionExplanationBottomSheet(
     title: String,
-    items: List<BallisticSectionParamInfoItem>,
+    items: List<BallisticSpecSectionParamInfoItem>,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
 
-    BallisticBottomSheet(
+    BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title,
         maxHeightRatio = 0.50f
@@ -95,12 +95,12 @@ fun BallisticSectionExplanationBottomSheet(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticSectionExplanationBottomSheetLightPreview() {
+private fun BallisticSpecSectionExplanationBottomSheetLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticSectionExplanationBottomSheet(
+        BallisticSpecSectionExplanationBottomSheet(
             title = "Profile Identity Info",
             items = listOf(
-                BallisticSectionParamInfoItem(
+                BallisticSpecSectionParamInfoItem(
                     title = UiText.DynamicString("Profile Name"),
                     description = UiText.DynamicString("A unique name identifier for your rifle setup.")
                 )
@@ -112,12 +112,12 @@ private fun BallisticSectionExplanationBottomSheetLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticSectionExplanationBottomSheetDarkPreview() {
+private fun BallisticSpecSectionExplanationBottomSheetDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticSectionExplanationBottomSheet(
+        BallisticSpecSectionExplanationBottomSheet(
             title = "Profile Identity Info",
             items = listOf(
-                BallisticSectionParamInfoItem(
+                BallisticSpecSectionParamInfoItem(
                     title = UiText.DynamicString("Profile Name"),
                     description = UiText.DynamicString("A unique name identifier for your rifle setup.")
                 )
@@ -126,3 +126,4 @@ private fun BallisticSectionExplanationBottomSheetDarkPreview() {
         )
     }
 }
+

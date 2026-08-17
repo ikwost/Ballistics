@@ -17,11 +17,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
-import com.eli.testai.ui.components.BallisticButton
-import com.eli.testai.ui.components.BallisticButtonVariant
 import com.eli.testai.ui.components.picker.BallisticMultiSelectBottomSheet
 import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.ui.components.picker.CustomValueInputContent
@@ -46,21 +46,21 @@ fun BallisticCustomDistanceSection(
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // 1. Add Distance Button
-        BallisticButton(
+        BallisticSpecButton(
             onClick = { showAddDistanceSheet = true },
             text = stringResource(R.string.add_distance),
             icon = Icons.Default.Add,
-            variant = BallisticButtonVariant.PRIMARY,
+            variant = BallisticSpecButtonVariant.PRIMARY,
             modifier = Modifier.weight(1f)
         )
 
         // 2. Add Column Button
         Box(modifier = Modifier.weight(1f)) {
-            BallisticButton(
+            BallisticSpecButton(
                 onClick = { showAddColumnMenu = true },
                 text = stringResource(R.string.btn_column),
                 icon = Icons.Default.Add,
-                variant = BallisticButtonVariant.OUTLINED,
+                variant = BallisticSpecButtonVariant.OUTLINED,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -127,3 +127,4 @@ fun BallisticCustomDistanceSection(
         )
     }
 }
+

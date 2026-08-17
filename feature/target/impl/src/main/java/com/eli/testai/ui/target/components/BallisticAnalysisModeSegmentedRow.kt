@@ -8,9 +8,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.ui.components.BallisticSegmentedControl
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.ui.target.AnalysisMode
-import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
 fun BallisticAnalysisModeSegmentedRow(
@@ -30,7 +30,7 @@ fun BallisticAnalysisModeSegmentedRow(
         AnalysisMode.MARK_IMPACTS -> 2
     }
 
-    BallisticSegmentedControl(
+    BallisticSpecSegmentedControl(
         items = modes,
         selectedIndex = selectedIndex,
         onItemSelected = { index ->
@@ -68,3 +68,4 @@ private fun BallisticAnalysisModeSegmentedRowDarkPreview() {
         )
     }
 }
+

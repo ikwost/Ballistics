@@ -25,3 +25,4 @@ sealed interface FavoritesUiAction {
     data class DeleteProfile(val id: String) : FavoritesUiAction
     data class MessageConsumed(val messageId: Long) : FavoritesUiAction
 }
+

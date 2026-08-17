@@ -21,8 +21,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.components.BallisticBottomSheet
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 data class BallisticActionListItem(
     val id: String,
@@ -32,7 +32,7 @@ data class BallisticActionListItem(
 )
 
 /**
- * List-based action sheet composable using BallisticBottomSheet.
+ * List-based action sheet composable using BallisticSpecBottomSheet.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,7 +44,7 @@ fun BallisticActionListBottomSheet(
 ) {
     val haptic = LocalHapticFeedback.current
 
-    BallisticBottomSheet(
+    BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title
     ) {
@@ -116,3 +116,4 @@ private fun BallisticActionListBottomSheetDarkPreview() {
         )
     }
 }
+

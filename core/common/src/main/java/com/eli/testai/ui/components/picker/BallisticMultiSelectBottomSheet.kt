@@ -25,13 +25,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.ui.components.BallisticBottomSheet
-import com.eli.testai.ui.components.BallisticButton
-import com.eli.testai.ui.components.BallisticButtonVariant
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
- * Multi-selection bottom sheet using BallisticBottomSheet and checkboxes.
+ * Multi-selection bottom sheet using BallisticSpecBottomSheet and checkboxes.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,17 +48,17 @@ fun <T> BallisticMultiSelectBottomSheet(
         mutableStateListOf<T>().apply { addAll(selectedItems) }
     }
 
-    BallisticBottomSheet(
+    BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title,
         trailingAction = {
-            BallisticButton(
+            BallisticSpecButton(
                 onClick = {
                     onConfirmSelection(currentSelected.toSet())
                     onDismiss()
                 },
                 text = stringResource(R.string.btn_select),
-                variant = BallisticButtonVariant.PRIMARY
+                variant = BallisticSpecButtonVariant.PRIMARY
             )
         }
     ) {
@@ -133,3 +133,4 @@ private fun BallisticMultiSelectBottomSheetDarkPreview() {
         )
     }
 }
+

@@ -238,3 +238,4 @@ private fun CompletedBannerCard(
         }
     }
 }
+

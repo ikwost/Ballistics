@@ -1,4 +1,4 @@
-package com.eli.testai.ui.favorites
+﻿package com.eli.testai.core.designsystem.ui.favorites
 
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
@@ -289,3 +289,4 @@ class AddEditProfileViewModelTest {
         assertNull(viewModel.uiState.value.activeSectionInfo)
     }
 }
+

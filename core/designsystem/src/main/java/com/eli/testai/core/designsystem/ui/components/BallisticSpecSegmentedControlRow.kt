@@ -1,4 +1,4 @@
-package com.eli.testai.ui.settings.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,14 +12,14 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.components.BallisticSegmentedControl
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Labeled settings row presenting option choices as an animated segmented pill control.
  */
 @Composable
-fun <T> SettingRowSegmentedControl(
+fun <T> BallisticSpecSegmentedControlRow(
     label: String,
     selectedText: String,
     options: List<T>,
@@ -43,7 +43,7 @@ fun <T> SettingRowSegmentedControl(
         )
 
         val selectedIndex = options.indexOfFirst { optionLabel(it) == selectedText }.coerceAtLeast(0)
-        BallisticSegmentedControl(
+        BallisticSpecSegmentedControl(
             items = options.map { optionLabel(it) },
             selectedIndex = selectedIndex,
             onItemSelected = { idx ->
@@ -57,9 +57,9 @@ fun <T> SettingRowSegmentedControl(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun SettingRowSegmentedControlLightPreview() {
+private fun BallisticSpecSegmentedControlRowLightPreview() {
     TestAiTheme(darkTheme = false) {
-        SettingRowSegmentedControl(
+        BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
             selectedText = "Yards (yd)",
             options = listOf("Yards (yd)", "Meters (m)"),
@@ -71,9 +71,9 @@ private fun SettingRowSegmentedControlLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun SettingRowSegmentedControlDarkPreview() {
+private fun BallisticSpecSegmentedControlRowDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        SettingRowSegmentedControl(
+        BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
             selectedText = "Yards (yd)",
             options = listOf("Yards (yd)", "Meters (m)"),

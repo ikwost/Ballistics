@@ -9,9 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecStatCard
 import com.eli.testai.ui.ballistics.BallisticTableUiState
-import com.eli.testai.ui.components.BallisticCard
-import com.eli.testai.ui.components.BallisticStatCard
 
 @Composable
 fun BallisticSummaryCard(
@@ -19,7 +19,7 @@ fun BallisticSummaryCard(
     modifier: Modifier = Modifier
 ) {
     val res = state.result
-    BallisticCard(
+    BallisticSpecCard(
         modifier = modifier.fillMaxWidth()
     ) {
         Row(
@@ -27,19 +27,19 @@ fun BallisticSummaryCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            BallisticStatCard(
+            BallisticSpecStatCard(
                 label = stringResource(R.string.near_zero),
                 value = res.nearZeroDistance?.let { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" } ?: "N/A",
                 modifier = Modifier.weight(1f)
             )
 
-            BallisticStatCard(
+            BallisticSpecStatCard(
                 label = stringResource(R.string.far_zero),
                 value = "${res.farZeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
                 modifier = Modifier.weight(1f)
             )
 
-            BallisticStatCard(
+            BallisticSpecStatCard(
                 label = stringResource(R.string.peak_apex),
                 value = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol}",
                 subtitle = "@ ${res.apexDistance.toInt()}${state.unitSystem.distanceUnitSymbol}",
@@ -48,3 +48,4 @@ fun BallisticSummaryCard(
         }
     }
 }
+

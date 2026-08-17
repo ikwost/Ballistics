@@ -18,11 +18,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
-import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
 fun BallisticCalibrationDotStyleIcon(

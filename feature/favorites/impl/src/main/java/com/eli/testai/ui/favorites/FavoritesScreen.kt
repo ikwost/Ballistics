@@ -1,6 +1,5 @@
 package com.eli.testai.ui.favorites
 
-import org.koin.androidx.compose.koinViewModel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -56,15 +55,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.ui.components.BallisticButton
-import com.eli.testai.ui.components.BallisticButtonVariant
-import com.eli.testai.ui.components.BallisticCard
-import com.eli.testai.ui.components.BallisticDialog
-import com.eli.testai.ui.components.BallisticIconButton
-import com.eli.testai.ui.components.BallisticTopAppBar
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun FavoritesRoute(
@@ -115,7 +115,7 @@ fun FavoritesScreen(
 
     Scaffold(
         topBar = {
-            BallisticTopAppBar(
+            BallisticSpecTopAppBar(
                 title = stringResource(R.string.favorites_title),
                 onBackClick = onNavigateBack
             )
@@ -203,11 +203,11 @@ fun FavoritesScreen(
                                     modifier = Modifier.padding(horizontal = 16.dp)
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
-                                BallisticButton(
+                                BallisticSpecButton(
                                     onClick = onNavigateToAddProfile,
                                     text = stringResource(R.string.add_profile_title),
                                     icon = Icons.Default.Add,
-                                    variant = BallisticButtonVariant.PRIMARY,
+                                    variant = BallisticSpecButtonVariant.PRIMARY,
                                     modifier = Modifier.fillMaxWidth()
                                 )
                             }
@@ -242,7 +242,7 @@ fun FavoritesScreen(
 
     // Delete Confirmation Dialog
     profileToDelete?.let { profile ->
-        BallisticDialog(
+        BallisticSpecDialog(
             onDismissRequest = { profileToDelete = null },
             title = stringResource(R.string.delete_profile_title),
             message = stringResource(R.string.delete_profile_confirm_msg, profile.title),
@@ -268,7 +268,7 @@ private fun ProfileItemCard(
 ) {
     val formattedTurret = TurretIncrement.fromString(profile.turretIncrementName).shortLabel
 
-    BallisticCard(
+    BallisticSpecCard(
         onClick = onSelect,
         containerColor = if (isActive) {
             MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
@@ -346,13 +346,13 @@ private fun ProfileItemCard(
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    BallisticIconButton(
+                    BallisticSpecIconButton(
                         onClick = onEdit,
                         icon = Icons.Default.Edit,
                         contentDescription = stringResource(R.string.edit_profile_title),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    BallisticIconButton(
+                    BallisticSpecIconButton(
                         onClick = onDelete,
                         icon = Icons.Default.Delete,
                         contentDescription = stringResource(R.string.delete_profile_title),
@@ -399,10 +399,10 @@ private fun ProfileItemCard(
 
                 val combinedMetricSummary = buildString {
                     append(distanceText)
-                    append(" · ")
+                    append(" ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ")
                     append(formattedTurret)
                     if (velText != null) {
-                        append(" · ")
+                        append(" ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ")
                         append(velText)
                     }
                 }
@@ -448,3 +448,4 @@ private fun ProfileSpecBadge(
         }
     }
 }
+

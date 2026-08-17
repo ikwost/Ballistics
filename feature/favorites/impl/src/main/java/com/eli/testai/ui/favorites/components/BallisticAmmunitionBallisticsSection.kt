@@ -11,10 +11,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.ui.components.BallisticSection
-import com.eli.testai.ui.components.BallisticTextField
-import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
 fun BallisticAmmunitionBallisticsSection(
@@ -36,7 +36,7 @@ fun BallisticAmmunitionBallisticsSection(
 ) {
     val focusManager = LocalFocusManager.current
 
-    BallisticSection(
+    BallisticSpecSection(
         title = stringResource(R.string.section_ammunition_ballistics),
         icon = Icons.Default.Balance,
         modifier = modifier,
@@ -48,7 +48,7 @@ fun BallisticAmmunitionBallisticsSection(
             onClick = onAmmoPickerClick
         )
 
-        BallisticTextField(
+        BallisticSpecTextField(
             value = bulletGrain,
             onValueChange = onBulletGrainChange,
             label = stringResource(R.string.label_bullet_grain),
@@ -59,7 +59,7 @@ fun BallisticAmmunitionBallisticsSection(
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
 
-        BallisticTextField(
+        BallisticSpecTextField(
             value = ballisticCoefficient,
             onValueChange = onBallisticCoefficientChange,
             label = stringResource(R.string.ballistic_coefficient),
@@ -70,7 +70,7 @@ fun BallisticAmmunitionBallisticsSection(
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
 
-        BallisticTextField(
+        BallisticSpecTextField(
             value = velocityValue,
             onValueChange = onVelocityValueChange,
             label = stringResource(R.string.muzzle_velocity),
@@ -119,3 +119,4 @@ private fun BallisticAmmunitionBallisticsSectionDarkPreview() {
         )
     }
 }
+

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target
+﻿package com.eli.testai.core.designsystem.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
@@ -6,11 +6,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.ui.theme.TestAiTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -155,3 +155,4 @@ class TargetAnalysisScreenTest {
         composeTestRule.onNodeWithText("CM").assertIsDisplayed()
     }
 }
+

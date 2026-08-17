@@ -494,7 +494,7 @@ fun BallisticTrajectoryChartCanvas(
                                     )
                                 }
                                 Text(
-                                    text = "$velocityStr • ${pt.flightTimeMs.toInt()}ms",
+                                    text = "$velocityStr ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ ${pt.flightTimeMs.toInt()}ms",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 10.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -519,3 +519,4 @@ fun BallisticTrajectoryChartCanvas(
         }
     }
 }
+

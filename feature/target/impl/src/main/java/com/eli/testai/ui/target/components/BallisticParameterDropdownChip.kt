@@ -8,14 +8,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
-import com.eli.testai.ui.components.BallisticDropdownChip
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDropdownChip
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.ui.components.picker.CustomValueInputContent
 import com.eli.testai.ui.components.picker.ParameterExplanation
-import com.eli.testai.ui.theme.TestAiTheme
 
 /**
- * Dropdown selector chip integrating BallisticDropdownChip with BallisticPickerBottomSheet and custom value inputs.
+ * Dropdown selector chip integrating BallisticSpecDropdownChip with BallisticPickerBottomSheet and custom value inputs.
  */
 @Composable
 fun <T> BallisticParameterDropdownChip(
@@ -37,7 +37,7 @@ fun <T> BallisticParameterDropdownChip(
 ) {
     var showSheet by remember { mutableStateOf(false) }
 
-    BallisticDropdownChip(
+    BallisticSpecDropdownChip(
         label = label,
         value = selectedValueText,
         onClick = { showSheet = true },
@@ -101,3 +101,4 @@ private fun BallisticParameterDropdownChipDarkPreview() {
         )
     }
 }
+

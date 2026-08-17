@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -28,13 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Animated segmented pill tab control with smooth sliding selection indicator and haptic feedback.
  */
 @Composable
-fun <T> BallisticSegmentedControl(
+fun <T> BallisticSpecSegmentedControl(
     items: List<T>,
     selectedIndex: Int,
     onItemSelected: (Int) -> Unit,
@@ -121,10 +121,10 @@ fun <T> BallisticSegmentedControl(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticSegmentedControlLightPreview() {
+private fun BallisticSpecSegmentedControlLightPreview() {
     TestAiTheme(darkTheme = false) {
         Box(modifier = Modifier.padding(16.dp)) {
-            BallisticSegmentedControl(
+            BallisticSpecSegmentedControl(
                 items = listOf("Group 1", "Group 2", "Combined"),
                 selectedIndex = 0,
                 onItemSelected = {}
@@ -135,10 +135,10 @@ private fun BallisticSegmentedControlLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticSegmentedControlDarkPreview() {
+private fun BallisticSpecSegmentedControlDarkPreview() {
     TestAiTheme(darkTheme = true) {
         Box(modifier = Modifier.padding(16.dp)) {
-            BallisticSegmentedControl(
+            BallisticSpecSegmentedControl(
                 items = listOf("Group 1", "Group 2", "Combined"),
                 selectedIndex = 0,
                 onItemSelected = {}

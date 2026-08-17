@@ -49,8 +49,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.testai.domain.model.TopBarAction
-import com.eli.testai.ui.components.BallisticBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,7 +76,7 @@ fun TopBarCustomizationBottomSheet(
     var dragOffsetY by remember { mutableStateOf(0f) }
     val itemHeightPx = with(LocalDensity.current) { 56.dp.toPx() }
 
-    BallisticBottomSheet(
+    BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.customize_top_bar_dialog_title),
         trailingAction = {
@@ -355,3 +355,4 @@ fun TopBarCustomizationBottomSheet(
         }
     }
 }
+

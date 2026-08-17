@@ -32,3 +32,4 @@ object ProfileUnitConverter {
     fun formatWholeOrDecimal(value: Float): String =
         UnitConverterUtil.formatWholeOrDecimal(value)
 }
+

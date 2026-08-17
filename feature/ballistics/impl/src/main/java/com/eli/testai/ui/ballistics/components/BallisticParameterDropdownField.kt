@@ -10,7 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
-import com.eli.testai.ui.components.BallisticTextField
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.ui.components.picker.CustomValueInputContent
 import com.eli.testai.ui.components.picker.ParameterExplanation
@@ -36,7 +36,7 @@ fun <T> BallisticParameterDropdownField(
     var showSheet by remember { mutableStateOf(false) }
 
     Box(modifier = modifier) {
-        BallisticTextField(
+        BallisticSpecTextField(
             value = valueText,
             onValueChange = {},
             readOnly = true,
@@ -86,3 +86,4 @@ fun <T> BallisticParameterDropdownField(
         }
     }
 }
+

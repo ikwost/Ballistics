@@ -1,4 +1,4 @@
-package com.eli.testai.ui.util
+package com.eli.testai.core.designsystem.ui.util
 
 import android.content.Context
 import androidx.annotation.StringRes

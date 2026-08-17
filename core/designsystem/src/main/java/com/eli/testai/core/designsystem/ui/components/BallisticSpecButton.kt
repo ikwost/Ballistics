@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,9 +28,9 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
-enum class BallisticButtonVariant {
+enum class BallisticSpecButtonVariant {
     PRIMARY,
     SECONDARY,
     OUTLINED,
@@ -42,12 +42,12 @@ enum class BallisticButtonVariant {
  * min 48dp touch target size, glowing focus borders, and tactile haptics.
  */
 @Composable
-fun BallisticButton(
+fun BallisticSpecButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     text: String? = null,
     icon: ImageVector? = null,
-    variant: BallisticButtonVariant = BallisticButtonVariant.PRIMARY,
+    variant: BallisticSpecButtonVariant = BallisticSpecButtonVariant.PRIMARY,
     loading: Boolean = false,
     enabled: Boolean = true,
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
@@ -70,8 +70,8 @@ fun BallisticButton(
                 modifier = Modifier.size(20.dp),
                 strokeWidth = 2.5.dp,
                 color = when (variant) {
-                    BallisticButtonVariant.PRIMARY -> MaterialTheme.colorScheme.onPrimary
-                    BallisticButtonVariant.SECONDARY -> MaterialTheme.colorScheme.onSecondaryContainer
+                    BallisticSpecButtonVariant.PRIMARY -> MaterialTheme.colorScheme.onPrimary
+                    BallisticSpecButtonVariant.SECONDARY -> MaterialTheme.colorScheme.onSecondaryContainer
                     else -> MaterialTheme.colorScheme.primary
                 }
             )
@@ -103,7 +103,7 @@ fun BallisticButton(
     }
 
     when (variant) {
-        BallisticButtonVariant.PRIMARY -> {
+        BallisticSpecButtonVariant.PRIMARY -> {
             Button(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
@@ -119,7 +119,7 @@ fun BallisticButton(
             }
         }
 
-        BallisticButtonVariant.SECONDARY -> {
+        BallisticSpecButtonVariant.SECONDARY -> {
             Button(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
@@ -135,7 +135,7 @@ fun BallisticButton(
             }
         }
 
-        BallisticButtonVariant.OUTLINED -> {
+        BallisticSpecButtonVariant.OUTLINED -> {
             OutlinedButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
@@ -154,7 +154,7 @@ fun BallisticButton(
             }
         }
 
-        BallisticButtonVariant.TEXT -> {
+        BallisticSpecButtonVariant.TEXT -> {
             TextButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
@@ -175,7 +175,7 @@ fun BallisticButton(
  * Standardized tactical icon button with tactile haptic feedback and min 48dp touch target.
  */
 @Composable
-fun BallisticIconButton(
+fun BallisticSpecIconButton(
     onClick: () -> Unit,
     icon: ImageVector,
     contentDescription: String?,
@@ -206,24 +206,24 @@ fun BallisticIconButton(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticButtonLightPreview() {
+private fun BallisticSpecButtonLightPreview() {
     TestAiTheme(darkTheme = false) {
         Row(modifier = Modifier.padding(16.dp)) {
-            BallisticButton(onClick = {}, text = "Save Profile", variant = BallisticButtonVariant.PRIMARY)
+            BallisticSpecButton(onClick = {}, text = "Save Profile", variant = BallisticSpecButtonVariant.PRIMARY)
             Spacer(modifier = Modifier.width(8.dp))
-            BallisticButton(onClick = {}, text = "Cancel", variant = BallisticButtonVariant.OUTLINED)
+            BallisticSpecButton(onClick = {}, text = "Cancel", variant = BallisticSpecButtonVariant.OUTLINED)
         }
     }
 }
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticButtonDarkPreview() {
+private fun BallisticSpecButtonDarkPreview() {
     TestAiTheme(darkTheme = true) {
         Row(modifier = Modifier.padding(16.dp)) {
-            BallisticButton(onClick = {}, text = "Save Profile", variant = BallisticButtonVariant.PRIMARY)
+            BallisticSpecButton(onClick = {}, text = "Save Profile", variant = BallisticSpecButtonVariant.PRIMARY)
             Spacer(modifier = Modifier.width(8.dp))
-            BallisticButton(onClick = {}, text = "Cancel", variant = BallisticButtonVariant.OUTLINED)
+            BallisticSpecButton(onClick = {}, text = "Cancel", variant = BallisticSpecButtonVariant.OUTLINED)
         }
     }
 }

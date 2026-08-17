@@ -1,4 +1,4 @@
-package com.eli.testai.ui.theme
+package com.eli.testai.core.designsystem.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

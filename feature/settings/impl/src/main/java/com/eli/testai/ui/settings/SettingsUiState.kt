@@ -86,3 +86,4 @@ sealed interface SettingsUiAction {
     data object DismissLanguagePicker : SettingsUiAction
     data class MessageConsumed(val messageId: Long) : SettingsUiAction
 }
+

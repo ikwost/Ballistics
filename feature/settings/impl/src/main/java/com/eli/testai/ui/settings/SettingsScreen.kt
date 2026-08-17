@@ -35,6 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.UserSettings
 import com.eli.testai.ui.settings.components.LanguagePickerBottomSheet
 import com.eli.testai.ui.settings.components.SettingsAppearanceCard
@@ -43,7 +44,6 @@ import com.eli.testai.ui.settings.components.SettingsSystemCard
 import com.eli.testai.ui.settings.components.SettingsTopBarCard
 import com.eli.testai.ui.settings.components.SettingsUnitsCard
 import com.eli.testai.ui.settings.components.TopBarCustomizationBottomSheet
-import com.eli.testai.ui.theme.TestAiTheme
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -190,7 +190,7 @@ fun SettingsScreen(
     // Modal Bottom Sheets & Confirmation Dialogs
     if (uiState.showLanguagePickerDialog) {
         LanguagePickerBottomSheet(
-            currentLanguage = settings.language,
+currentLanguage = settings.language,
             onSelectLanguage = { onAction(SettingsUiAction.SelectLanguage(it)) },
             onDismiss = { onAction(SettingsUiAction.DismissLanguagePicker) }
         )
@@ -265,3 +265,4 @@ private fun SettingsScreenDarkPreview() {
         )
     }
 }
+

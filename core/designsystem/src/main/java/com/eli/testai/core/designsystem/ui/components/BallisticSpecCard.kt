@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -28,14 +28,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.eli.testai.ui.components.picker.BallisticAutoResizeText
-import com.eli.testai.ui.theme.TestAiTheme
+
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Standard container card with glassmorphism surface styling and 16dp rounded corners.
  */
 @Composable
-fun BallisticCard(
+fun BallisticSpecCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     border: BorderStroke? = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
@@ -67,7 +67,7 @@ fun BallisticCard(
  * unit badges, optional subtitles, and optional explanation callbacks.
  */
 @Composable
-fun BallisticStatCard(
+fun BallisticSpecStatCard(
     label: String,
     value: String,
     modifier: Modifier = Modifier,
@@ -77,7 +77,7 @@ fun BallisticStatCard(
     onClick: (() -> Unit)? = null,
     onInfoClick: (() -> Unit)? = null
 ) {
-    BallisticCard(
+    BallisticSpecCard(
         modifier = modifier,
         onClick = onClick
     ) {
@@ -128,7 +128,7 @@ fun BallisticStatCard(
         Row(
             verticalAlignment = Alignment.Bottom
         ) {
-            BallisticAutoResizeText(
+            BallisticSpecAutoResizeText(
                 text = value,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
@@ -163,10 +163,10 @@ fun BallisticStatCard(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticStatCardLightPreview() {
+private fun BallisticSpecStatCardLightPreview() {
     TestAiTheme(darkTheme = false) {
         Column(modifier = Modifier.padding(16.dp)) {
-            BallisticStatCard(
+            BallisticSpecStatCard(
                 label = "Muzzle Velocity",
                 value = "850.0",
                 unit = "m/s",
@@ -178,10 +178,10 @@ private fun BallisticStatCardLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticStatCardDarkPreview() {
+private fun BallisticSpecStatCardDarkPreview() {
     TestAiTheme(darkTheme = true) {
         Column(modifier = Modifier.padding(16.dp)) {
-            BallisticStatCard(
+            BallisticSpecStatCard(
                 label = "Muzzle Velocity",
                 value = "850.0",
                 unit = "m/s",

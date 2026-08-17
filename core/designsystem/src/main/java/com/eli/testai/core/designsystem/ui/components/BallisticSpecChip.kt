@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -24,13 +24,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Tactical selection chip composable with active highlights and tactile haptics.
  */
 @Composable
-fun BallisticChip(
+fun BallisticSpecChip(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -79,7 +79,7 @@ fun BallisticChip(
  * Dropdown selector chip displaying label, active value, and dropdown arrow icon.
  */
 @Composable
-fun BallisticDropdownChip(
+fun BallisticSpecDropdownChip(
     label: String,
     value: String,
     onClick: () -> Unit,
@@ -136,24 +136,24 @@ fun BallisticDropdownChip(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticChipLightPreview() {
+private fun BallisticSpecChipLightPreview() {
     TestAiTheme(darkTheme = false) {
         Row(modifier = Modifier.padding(16.dp)) {
-            BallisticChip(label = "100m", onClick = {}, isSelected = true)
+            BallisticSpecChip(label = "100m", onClick = {}, isSelected = true)
             Spacer(modifier = Modifier.width(8.dp))
-            BallisticDropdownChip(label = "Distance", value = "100 m", onClick = {})
+            BallisticSpecDropdownChip(label = "Distance", value = "100 m", onClick = {})
         }
     }
 }
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticChipDarkPreview() {
+private fun BallisticSpecChipDarkPreview() {
     TestAiTheme(darkTheme = true) {
         Row(modifier = Modifier.padding(16.dp)) {
-            BallisticChip(label = "100m", onClick = {}, isSelected = true)
+            BallisticSpecChip(label = "100m", onClick = {}, isSelected = true)
             Spacer(modifier = Modifier.width(8.dp))
-            BallisticDropdownChip(label = "Distance", value = "100 m", onClick = {})
+            BallisticSpecDropdownChip(label = "Distance", value = "100 m", onClick = {})
         }
     }
 }

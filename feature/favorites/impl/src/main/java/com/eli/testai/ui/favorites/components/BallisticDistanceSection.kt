@@ -11,10 +11,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.ui.components.BallisticSection
-import com.eli.testai.ui.components.BallisticTextField
-import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
 fun BallisticDistanceSection(
@@ -30,13 +30,13 @@ fun BallisticDistanceSection(
 ) {
     val focusManager = LocalFocusManager.current
 
-    BallisticSection(
+    BallisticSpecSection(
         title = stringResource(R.string.section_distance_settings),
         icon = Icons.Default.Straighten,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
-        BallisticTextField(
+        BallisticSpecTextField(
             value = distanceValue,
             onValueChange = onDistanceValueChange,
             label = stringResource(R.string.label_target_distance),
@@ -47,7 +47,7 @@ fun BallisticDistanceSection(
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
 
-        BallisticTextField(
+        BallisticSpecTextField(
             value = zeroDistanceValue,
             onValueChange = onZeroDistanceValueChange,
             label = stringResource(R.string.optic_zero_distance),
@@ -87,3 +87,4 @@ private fun BallisticDistanceSectionDarkPreview() {
         )
     }
 }
+

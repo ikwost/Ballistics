@@ -22,7 +22,8 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TestAi"
+rootProject.name = "BallisticSpec"
+include(":core:designsystem")
 include(":app")
 include(":core:navigation")
 include(":feature:target:api")

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.theme
+package com.eli.testai.core.designsystem.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

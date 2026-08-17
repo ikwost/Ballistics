@@ -18,11 +18,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.ui.components.BallisticSection
-import com.eli.testai.ui.components.BallisticSegmentedControl
-import com.eli.testai.ui.components.BallisticTextField
-import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
 fun BallisticFirearmPlatformSection(
@@ -38,13 +38,13 @@ fun BallisticFirearmPlatformSection(
 ) {
     val focusManager = LocalFocusManager.current
 
-    BallisticSection(
+    BallisticSpecSection(
         title = stringResource(R.string.section_profile_identity),
         icon = Icons.Default.Shield,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
-        BallisticTextField(
+        BallisticSpecTextField(
             value = profileTitle,
             onValueChange = onTitleChange,
             label = stringResource(R.string.profile_name_label),
@@ -67,7 +67,7 @@ fun BallisticFirearmPlatformSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(6.dp))
-            BallisticSegmentedControl(
+            BallisticSpecSegmentedControl(
                 items = listOf(
                     stringResource(R.string.unit_system_imperial_label),
                     stringResource(R.string.unit_system_metric_label)
@@ -114,3 +114,4 @@ private fun BallisticFirearmPlatformSectionDarkPreview() {
         )
     }
 }
+

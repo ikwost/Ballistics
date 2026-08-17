@@ -1,4 +1,4 @@
-package com.eli.testai.ui.settings
+﻿package com.eli.testai.core.designsystem.ui.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -56,3 +56,4 @@ class SettingsScreenTest {
         assertTrue(actionEmitted is SettingsUiAction.ConfirmResetToDefaults)
     }
 }
+

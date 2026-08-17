@@ -1,4 +1,4 @@
-package com.eli.testai.ui.settings
+﻿package com.eli.testai.core.designsystem.ui.settings
 
 import app.cash.turbine.test
 import com.eli.testai.data.repository.UserSettingsRepository
@@ -297,3 +297,4 @@ private class FakeUserSettingsRepository : UserSettingsRepository {
         _settings.value = UserSettings()
     }
 }
+

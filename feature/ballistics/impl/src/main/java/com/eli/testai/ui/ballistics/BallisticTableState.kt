@@ -70,3 +70,4 @@ sealed interface BallisticTableUiAction {
     data class RemoveCustomDistance(val distance: Float) : BallisticTableUiAction
     data class MessageConsumed(val messageId: Long) : BallisticTableUiAction
 }
+

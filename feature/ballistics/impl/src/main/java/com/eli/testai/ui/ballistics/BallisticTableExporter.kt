@@ -164,10 +164,10 @@ object BallisticTableExporter {
         // Row 2 Left & Right
         val zeroStr = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}"
         val velStr = "${state.params.muzzleVelocityMps.toInt()} m/s | BC: ${"%.3f".format(state.params.ballisticCoefficientG1)}"
-        canvas.drawText("Zero: $zeroStr  •  V0: $velStr", col1X, row2Y, valuePaint)
+        canvas.drawText("Zero: $zeroStr  ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢  V0: $velStr", col1X, row2Y, valuePaint)
 
         val riserStr = if (state.params.riserHeightInches == 0f) "0.0\"" else "+${state.params.riserHeightInches}\""
-        canvas.drawText("Sight Ht: ${"%.2f".format(state.params.sightHeightInches)}\"  •  Riser: $riserStr", col2X, row2Y, valuePaint)
+        canvas.drawText("Sight Ht: ${"%.2f".format(state.params.sightHeightInches)}\"  ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢  Riser: $riserStr", col2X, row2Y, valuePaint)
 
         currentY += headerCardHeight + 32f
 
@@ -370,3 +370,4 @@ object BallisticTableExporter {
         context.startActivity(chooser)
     }
 }
+

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.navigation
+﻿package com.eli.testai.core.designsystem.ui.navigation
 
 import android.content.Intent
 import android.net.Uri
@@ -39,3 +39,4 @@ class AppScreenNavigationTest {
         assertEquals(AppDestinations.TARGET_ANALYSIS, route)
     }
 }
+

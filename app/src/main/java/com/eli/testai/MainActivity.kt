@@ -11,10 +11,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.data.repository.UserSettingsRepository
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.ui.navigation.AppScreenNavigation
-import com.eli.testai.ui.theme.TestAiTheme
 import org.koin.android.ext.android.inject
 
 class MainActivity : ComponentActivity() {

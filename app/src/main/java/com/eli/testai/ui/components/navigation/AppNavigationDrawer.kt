@@ -212,7 +212,7 @@ fun AppNavigationDrawer(
                                     val gunTypePreset = GunTypePreset.entries.find { it.name == activeProfile.gunTypeName }
                                     val gunTypeName = (gunTypePreset?.displayName ?: activeProfile.gunTypeName).substringBefore(" / ")
                                     val caliberLabel = activeProfile.caliberName.substringBefore(" / ").substringBefore(" (")
-                                    "$gunTypeName · $caliberLabel"
+                                    "$gunTypeName Â· $caliberLabel"
                                 } else {
                                     "Tap to select profile"
                                 }
@@ -391,7 +391,7 @@ fun AppNavigationDrawer(
 
                     // --- Footer: App Version Info ---
                     Text(
-                        text = "v1.0.0 · Test AI Ballistics",
+                        text = "v1.0.0 Â· Test AI Ballistics",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier.padding(start = 12.dp, bottom = 8.dp)
@@ -495,3 +495,4 @@ private fun DrawerItem(
             .padding(vertical = 2.dp)
     )
 }
+

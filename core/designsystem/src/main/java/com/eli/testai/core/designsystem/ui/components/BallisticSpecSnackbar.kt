@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Row
@@ -21,13 +21,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * High-contrast tactical notification banner for toasts and inline alert notifications.
  */
 @Composable
-fun BallisticSnackbar(
+fun BallisticSpecSnackbar(
     message: String,
     modifier: Modifier = Modifier,
     actionText: String? = null,
@@ -59,10 +59,10 @@ fun BallisticSnackbar(
 
             if (actionText != null && onActionClick != null) {
                 Spacer(modifier = Modifier.width(8.dp))
-                BallisticButton(
+                BallisticSpecButton(
                     onClick = onActionClick,
                     text = actionText,
-                    variant = BallisticButtonVariant.TEXT
+                    variant = BallisticSpecButtonVariant.TEXT
                 )
             }
 
@@ -82,9 +82,9 @@ fun BallisticSnackbar(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticSnackbarLightPreview() {
+private fun BallisticSpecSnackbarLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticSnackbar(
+        BallisticSpecSnackbar(
             message = "Profile saved successfully to favorites.",
             actionText = "VIEW",
             onActionClick = {},
@@ -95,9 +95,9 @@ private fun BallisticSnackbarLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticSnackbarDarkPreview() {
+private fun BallisticSpecSnackbarDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticSnackbar(
+        BallisticSpecSnackbar(
             message = "Profile saved successfully to favorites.",
             actionText = "VIEW",
             onActionClick = {},

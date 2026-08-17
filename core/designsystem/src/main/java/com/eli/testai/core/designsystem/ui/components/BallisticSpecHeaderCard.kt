@@ -1,4 +1,4 @@
-package com.eli.testai.ui.settings.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
@@ -25,14 +25,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Settings category container card aligned with BallisticSection / BallisticCard design system tokens.
  * Features 16dp rounded corners, glassmorphism surface background, outline border, and circle icon badge.
  */
 @Composable
-fun SettingsCard(
+fun BallisticSpecHeaderCard(
     title: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
@@ -76,9 +76,9 @@ fun SettingsCard(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun SettingsCardLightPreview() {
+private fun BallisticSpecHeaderCardLightPreview() {
     TestAiTheme(darkTheme = false) {
-        SettingsCard(
+        BallisticSpecHeaderCard(
             title = "Appearance Settings",
             icon = Icons.Default.Tune
         ) {
@@ -89,9 +89,9 @@ private fun SettingsCardLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun SettingsCardDarkPreview() {
+private fun BallisticSpecHeaderCardDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        SettingsCard(
+        BallisticSpecHeaderCard(
             title = "Appearance Settings",
             icon = Icons.Default.Tune
         ) {

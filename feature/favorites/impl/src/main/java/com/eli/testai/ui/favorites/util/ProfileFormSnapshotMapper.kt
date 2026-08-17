@@ -71,3 +71,4 @@ object ProfileFormSnapshotMapper {
         return initial != currentSnapshot
     }
 }
+

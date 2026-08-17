@@ -1,5 +1,7 @@
 package com.eli.testai.ui.settings.components
 
+
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,11 +16,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecHeaderCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControlRow
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSwitchRow
 import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.MeasurementUnitSystem
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.ui.components.BallisticSegmentedControl
 
 @Composable
 fun SettingsUnitsCard(
@@ -34,7 +39,7 @@ fun SettingsUnitsCard(
     onToggleHideInlineMetric: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    SettingsCard(
+    BallisticSpecHeaderCard(
         title = stringResource(R.string.settings_category_units),
         icon = Icons.Default.Straighten,
         modifier = modifier
@@ -56,7 +61,7 @@ fun SettingsUnitsCard(
         val unitSystemOptions = listOf("Imperial (yd, in, MOA)", "Metric (m, cm, MIL)")
         val unitSystemSelectedIndex = if (unitSystem == MeasurementUnitSystem.IMPERIAL) 0 else 1
 
-        BallisticSegmentedControl(
+        BallisticSpecSegmentedControl(
             items = unitSystemOptions,
             selectedIndex = unitSystemSelectedIndex,
             onItemSelected = { idx ->
@@ -70,7 +75,7 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
-        SettingRowSegmentedControl(
+        BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.scale_unit_override_label),
             selectedText = if (scaleUnit == MeasurementUnit.INCHES) "Inches (in)" else "Centimeters (cm)",
             options = MeasurementUnit.entries,
@@ -82,7 +87,7 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
-        SettingRowSegmentedControl(
+        BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.distance_unit_override_label),
             selectedText = if (distanceUnit == DistanceUnit.YARDS) "Yards (yd)" else "Meters (m)",
             options = DistanceUnit.entries,
@@ -94,7 +99,7 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
-        SettingRowSegmentedControl(
+        BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.turret_unit_override_label),
             selectedText = turretIncrement.shortLabel,
             options = TurretIncrement.entries,
@@ -106,7 +111,7 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(4.dp))
 
-        SettingSwitchRow(
+        BallisticSpecSwitchRow(
             label = stringResource(R.string.hide_inline_metric_buttons_label),
             description = stringResource(R.string.hide_inline_metric_buttons_desc),
             checked = hideInlineMetricButtons,
@@ -114,3 +119,4 @@ fun SettingsUnitsCard(
         )
     }
 }
+

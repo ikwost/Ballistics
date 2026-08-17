@@ -65,3 +65,4 @@ fun DrawScope.drawScannerQuadOverlay(
         drawCircle(color = quadColor, radius = 4f, center = pos)
     }
 }
+

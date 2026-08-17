@@ -1,4 +1,4 @@
-package com.eli.testai.ui.theme
+package com.eli.testai.core.designsystem.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

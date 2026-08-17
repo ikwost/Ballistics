@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
@@ -13,15 +13,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import com.eli.testai.ui.components.picker.BallisticAutoResizeText
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecAutoResizeText
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Standardized top app bar for screens with back navigation or right-placed side menu drawer button.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BallisticTopAppBar(
+fun BallisticSpecTopAppBar(
     title: String,
     modifier: Modifier = Modifier,
     onBackClick: (() -> Unit)? = null,
@@ -30,7 +30,7 @@ fun BallisticTopAppBar(
 ) {
     TopAppBar(
         title = {
-            BallisticAutoResizeText(
+            BallisticSpecAutoResizeText(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
@@ -42,13 +42,13 @@ fun BallisticTopAppBar(
         modifier = modifier,
         navigationIcon = {
             if (onBackClick != null) {
-                BallisticIconButton(
+                BallisticSpecIconButton(
                     onClick = onBackClick,
                     icon = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Navigate back"
                 )
             } else if (onOpenDrawer != null) {
-                BallisticIconButton(
+                BallisticSpecIconButton(
                     onClick = onOpenDrawer,
                     icon = Icons.Default.Menu,
                     contentDescription = "Open side menu"
@@ -58,7 +58,7 @@ fun BallisticTopAppBar(
         actions = {
             actions()
             if (onBackClick != null && onOpenDrawer != null) {
-                BallisticIconButton(
+                BallisticSpecIconButton(
                     onClick = onOpenDrawer,
                     icon = Icons.Default.Menu,
                     contentDescription = "Open side menu"
@@ -75,9 +75,9 @@ fun BallisticTopAppBar(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticTopAppBarLightPreview() {
+private fun BallisticSpecTopAppBarLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticTopAppBar(
+        BallisticSpecTopAppBar(
             title = "Target Analysis & Grouping",
             onBackClick = {}
         )
@@ -86,9 +86,9 @@ private fun BallisticTopAppBarLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticTopAppBarDarkPreview() {
+private fun BallisticSpecTopAppBarDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticTopAppBar(
+        BallisticSpecTopAppBar(
             title = "Target Analysis & Grouping",
             onBackClick = {}
         )

@@ -38,13 +38,13 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
-import com.eli.testai.ui.components.BallisticSegmentedControl
-import com.eli.testai.ui.components.BallisticTextField
 import com.eli.testai.ui.components.picker.ParameterExplanations
 import kotlin.math.roundToInt
 
@@ -80,7 +80,7 @@ fun BallisticTableSetupCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(6.dp))
-                BallisticSegmentedControl(
+                BallisticSpecSegmentedControl(
                     items = listOf(
                         stringResource(R.string.unit_system_imperial_label),
                         stringResource(R.string.unit_system_metric_label)
@@ -240,7 +240,7 @@ fun BallisticTableSetupCard(
                             }
                         }
 
-                        BallisticTextField(
+                        BallisticSpecTextField(
                             value = velocityInput,
                             onValueChange = { input ->
                                 velocityInput = input
@@ -259,7 +259,7 @@ fun BallisticTableSetupCard(
                             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
                         )
 
-                        BallisticTextField(
+                        BallisticSpecTextField(
                             value = bcInput,
                             onValueChange = { input ->
                                 bcInput = input
@@ -309,3 +309,4 @@ fun BallisticTableSetupCard(
         }
     }
 }
+

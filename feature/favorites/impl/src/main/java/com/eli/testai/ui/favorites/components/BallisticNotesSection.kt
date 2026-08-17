@@ -11,9 +11,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
-import com.eli.testai.ui.components.BallisticSection
-import com.eli.testai.ui.components.BallisticTextField
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 @Composable
 fun BallisticNotesSection(
@@ -25,13 +25,13 @@ fun BallisticNotesSection(
 ) {
     val focusManager = LocalFocusManager.current
 
-    BallisticSection(
+    BallisticSpecSection(
         title = stringResource(R.string.section_notes),
         icon = Icons.Default.Description,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
-        BallisticTextField(
+        BallisticSpecTextField(
             value = notes,
             onValueChange = onNotesChange,
             label = stringResource(R.string.label_notes),
@@ -68,3 +68,4 @@ private fun BallisticNotesSectionDarkPreview() {
         )
     }
 }
+

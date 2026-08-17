@@ -23,7 +23,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 @Composable
 fun BallisticPickerFieldSelector(
@@ -97,3 +97,4 @@ private fun BallisticPickerFieldSelectorDarkPreview() {
         )
     }
 }
+

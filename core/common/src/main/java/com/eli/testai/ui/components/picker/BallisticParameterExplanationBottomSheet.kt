@@ -3,7 +3,7 @@ package com.eli.testai.ui.components.picker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import com.eli.testai.ui.components.BallisticBottomSheet
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
 
 /**
  * Modal explanation bottom sheet displaying parameter definitions, formula references, and unit guides.
@@ -18,7 +18,7 @@ fun BallisticParameterExplanationBottomSheet(
     val context = LocalContext.current
     val titleText = explanation.title.asString(context)
 
-    BallisticBottomSheet(
+    BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = titleText,
         maxHeightRatio = 0.50f
@@ -29,3 +29,4 @@ fun BallisticParameterExplanationBottomSheet(
         )
     }
 }
+

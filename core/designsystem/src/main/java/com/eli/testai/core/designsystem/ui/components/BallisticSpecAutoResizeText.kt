@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components.picker
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Modern App Standard text composable that auto-scales font size down to [minFontSize]
@@ -29,7 +29,7 @@ import com.eli.testai.ui.theme.TestAiTheme
  * Built without SubcomposeLayout to ensure safe measurement inside FlowRows and Intrinsic layouts.
  */
 @Composable
-fun BallisticAutoResizeText(
+fun BallisticSpecAutoResizeText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
@@ -90,9 +90,9 @@ fun BallisticAutoResizeText(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticAutoResizeTextLightPreview() {
+private fun BallisticSpecAutoResizeTextLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticAutoResizeText(
+        BallisticSpecAutoResizeText(
             text = "Long Ballistic Parameter Title Example That Scales Down",
             style = MaterialTheme.typography.titleLarge
         )
@@ -101,9 +101,9 @@ private fun BallisticAutoResizeTextLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticAutoResizeTextDarkPreview() {
+private fun BallisticSpecAutoResizeTextDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticAutoResizeText(
+        BallisticSpecAutoResizeText(
             text = "Long Ballistic Parameter Title Example That Scales Down",
             style = MaterialTheme.typography.titleLarge
         )

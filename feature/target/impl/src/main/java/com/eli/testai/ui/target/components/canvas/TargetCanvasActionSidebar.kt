@@ -24,8 +24,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.ui.target.AnalysisMode
-import com.eli.testai.ui.theme.TestAiTheme
 
 @Composable
 fun TargetCanvasActionSidebar(
@@ -113,7 +113,7 @@ fun TargetCanvasActionSidebar(
                     onClick = onRotatePhoto,
                     modifier = Modifier
                         .size(48.dp)
-                        .semantics { contentDescription = "Rotate Photo 90°" }
+                        .semantics { contentDescription = "Rotate Photo 90Ãƒâ€šÃ‚Â°" }
                 ) {
                     Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
@@ -163,3 +163,4 @@ private fun TargetCanvasActionSidebarPreview() {
         )
     }
 }
+

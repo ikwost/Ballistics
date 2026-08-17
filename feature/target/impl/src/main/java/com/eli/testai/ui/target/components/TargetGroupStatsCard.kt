@@ -38,14 +38,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.withTabularDigits
 import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.ui.theme.TestAiTheme
-import com.eli.testai.ui.theme.withTabularDigits
 
 /**
  * Tactical target analysis shot group calculation statistics card.
@@ -324,3 +324,4 @@ private fun TargetGroupStatsCardDarkPreview() {
         )
     }
 }
+

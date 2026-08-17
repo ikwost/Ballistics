@@ -1,4 +1,4 @@
-package com.eli.testai.ui.ballistics
+﻿package com.eli.testai.core.designsystem.ui.ballistics
 
 import app.cash.turbine.test
 import com.eli.testai.data.repository.TargetRepository
@@ -134,8 +134,8 @@ class BallisticTableViewModelTest {
             val event = awaitItem()
             assertTrue("Event should be ShowSnackbar", event is BallisticTableUiEvent.ShowSnackbar)
             val msg = (event as BallisticTableUiEvent.ShowSnackbar).message
-            assertTrue("Message should be StringResource", msg is com.eli.testai.ui.util.UiText.StringResource)
-            assertEquals(com.eli.testai.R.string.invalid_distance_error, (msg as com.eli.testai.ui.util.UiText.StringResource).resId)
+            assertTrue("Message should be StringResource", msg is com.eli.testai.core.designsystem.ui.util.UiText.StringResource)
+            assertEquals(com.eli.testai.R.string.invalid_distance_error, (msg as com.eli.testai.core.designsystem.ui.util.UiText.StringResource).resId)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -154,3 +154,4 @@ class BallisticTableViewModelTest {
         }
     }
 }
+

@@ -1,6 +1,5 @@
 package com.eli.testai.ui.ballistics
 
-import org.koin.androidx.compose.koinViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +29,7 @@ import com.eli.testai.ui.ballistics.components.BallisticTableDataGrid
 import com.eli.testai.ui.ballistics.components.BallisticTableHeader
 import com.eli.testai.ui.ballistics.components.BallisticTableSetupCard
 import com.eli.testai.ui.ballistics.components.BallisticTrajectoryChartCanvas
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun BallisticTableRoute(
@@ -153,3 +153,4 @@ private fun BallisticTableSuccessContent(
         )
     }
 }
+

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.ballistics
+﻿package com.eli.testai.core.designsystem.ui.ballistics
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.test.assertIsDisplayed
@@ -63,3 +63,4 @@ class BallisticTableScreenTest {
         composeTestRule.onNodeWithText("Ammunition & Rifle Parameters").assertIsDisplayed()
     }
 }
+

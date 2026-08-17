@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -23,13 +23,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.eli.testai.ui.theme.TestAiTheme
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Universal tactical modal popup dialog wrapper.
  */
 @Composable
-fun BallisticDialog(
+fun BallisticSpecDialog(
     onDismissRequest: () -> Unit,
     title: String,
     modifier: Modifier = Modifier,
@@ -96,17 +96,17 @@ fun BallisticDialog(
                     horizontalArrangement = Arrangement.End
                 ) {
                     if (dismissText != null && onDismiss != null) {
-                        BallisticButton(
+                        BallisticSpecButton(
                             onClick = onDismiss,
                             text = dismissText,
-                            variant = BallisticButtonVariant.OUTLINED
+                            variant = BallisticSpecButtonVariant.OUTLINED
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                     }
-                    BallisticButton(
+                    BallisticSpecButton(
                         onClick = onConfirm,
                         text = confirmText,
-                        variant = BallisticButtonVariant.PRIMARY
+                        variant = BallisticSpecButtonVariant.PRIMARY
                     )
                 }
             }
@@ -116,9 +116,9 @@ fun BallisticDialog(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticDialogLightPreview() {
+private fun BallisticSpecDialogLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticDialog(
+        BallisticSpecDialog(
             onDismissRequest = {},
             title = "Custom Value",
             message = "Enter custom distance value in meters",
@@ -130,9 +130,9 @@ private fun BallisticDialogLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticDialogDarkPreview() {
+private fun BallisticSpecDialogDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticDialog(
+        BallisticSpecDialog(
             onDismissRequest = {},
             title = "Custom Value",
             message = "Enter custom distance value in meters",

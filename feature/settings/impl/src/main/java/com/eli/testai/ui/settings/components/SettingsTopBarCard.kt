@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecHeaderCard
 import com.eli.testai.domain.model.TopBarAction
 
 @Composable
@@ -30,7 +31,7 @@ fun SettingsTopBarCard(
     onOpenCustomization: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    SettingsCard(
+    BallisticSpecHeaderCard(
         title = stringResource(R.string.settings_category_top_bar),
         icon = Icons.Default.Tune,
         modifier = modifier
@@ -72,3 +73,4 @@ fun SettingsTopBarCard(
         }
     }
 }
+

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,8 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.eli.testai.ui.components.picker.BallisticAutoResizeText
-import com.eli.testai.ui.theme.TestAiTheme
+
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
  * Universal Modal Bottom Sheet container featuring 28dp top corners,
@@ -40,7 +40,7 @@ import com.eli.testai.ui.theme.TestAiTheme
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BallisticBottomSheet(
+fun BallisticSpecBottomSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
@@ -106,7 +106,7 @@ fun BallisticBottomSheet(
                             Spacer(modifier = Modifier.width(8.dp))
                         }
                         if (title != null) {
-                            BallisticAutoResizeText(
+                            BallisticSpecAutoResizeText(
                                 text = title,
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
@@ -136,9 +136,9 @@ fun BallisticBottomSheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticBottomSheetLightPreview() {
+private fun BallisticSpecBottomSheetLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticBottomSheet(
+        BallisticSpecBottomSheet(
             onDismissRequest = {},
             title = "Ballistic Parameter Selection",
             trailingAction = {
@@ -162,9 +162,9 @@ private fun BallisticBottomSheetLightPreview() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticBottomSheetDarkPreview() {
+private fun BallisticSpecBottomSheetDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticBottomSheet(
+        BallisticSpecBottomSheet(
             onDismissRequest = {},
             title = "Ballistic Parameter Selection",
             trailingAction = {

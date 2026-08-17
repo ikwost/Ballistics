@@ -1,6 +1,5 @@
 package com.eli.testai.ui.favorites
 
-import org.koin.androidx.compose.koinViewModel
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -47,6 +46,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
+import com.eli.testai.core.designsystem.ui.util.UiText
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.GunTypePreset
@@ -54,11 +59,6 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.ui.components.BallisticBottomSheet
-import com.eli.testai.ui.components.BallisticButton
-import com.eli.testai.ui.components.BallisticButtonVariant
-import com.eli.testai.ui.components.BallisticDialog
-import com.eli.testai.ui.components.BallisticTopAppBar
 import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
 import com.eli.testai.ui.favorites.components.BallisticDistanceSection
@@ -66,12 +66,12 @@ import com.eli.testai.ui.favorites.components.BallisticFirearmPlatformSection
 import com.eli.testai.ui.favorites.components.BallisticNotesSection
 import com.eli.testai.ui.favorites.components.BallisticOpticsMountingSection
 import com.eli.testai.ui.favorites.components.BallisticProfilePhotoHeader
-import com.eli.testai.ui.favorites.components.BallisticSectionExplanationBottomSheet
-import com.eli.testai.ui.favorites.components.BallisticSectionParamInfoItem
-import com.eli.testai.ui.util.UiText
+import com.eli.testai.ui.favorites.components.BallisticSpecSectionExplanationBottomSheet
+import com.eli.testai.ui.favorites.components.BallisticSpecSectionParamInfoItem
 import com.eli.testai.util.TargetImageFileHelper
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -173,7 +173,7 @@ fun AddProfileScreen(
 
     Scaffold(
         topBar = {
-            BallisticTopAppBar(
+            BallisticSpecTopAppBar(
                 title = if (uiState.isEditing) stringResource(R.string.edit_profile_title) else stringResource(R.string.add_profile_title),
                 onBackClick = { safeNavigateBack() }
             )
@@ -191,12 +191,12 @@ fun AddProfileScreen(
                         .navigationBarsPadding()
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 ) {
-                    BallisticButton(
+                    BallisticSpecButton(
                         onClick = { viewModel.saveProfile() },
                         text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
                         icon = Icons.Default.Save,
                         enabled = uiState.isSaveEnabled,
-                        variant = BallisticButtonVariant.PRIMARY,
+                        variant = BallisticSpecButtonVariant.PRIMARY,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -289,16 +289,16 @@ fun AddProfileScreen(
         val (titleStr, infoItems) = when (activeSectionInfo) {
             ProfileSectionInfo.PROFILE_IDENTITY -> {
                 stringResource(R.string.section_profile_identity) to listOf(
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.profile_name_label),
                         description = UiText.DynamicString("A unique name identifier for this firearm and ammunition setup in your saved favorites list.")
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.firearm_platform_label),
                         description = UiText.StringResource(R.string.exp_gun_type_what),
                         influence = UiText.StringResource(R.string.exp_gun_type_influence)
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.unit_system),
                         description = UiText.StringResource(R.string.exp_unit_sys_what),
                         influence = UiText.StringResource(R.string.exp_unit_sys_influence)
@@ -307,17 +307,17 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.OPTICS_MOUNTING -> {
                 stringResource(R.string.section_optics_mounting) to listOf(
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_caliber),
                         description = UiText.StringResource(R.string.exp_caliber_what),
                         influence = UiText.StringResource(R.string.exp_caliber_influence)
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_turret_clicks),
                         description = UiText.StringResource(R.string.exp_turret_what),
                         influence = UiText.StringResource(R.string.exp_turret_influence)
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.riser_mount_label),
                         description = UiText.StringResource(R.string.exp_riser_what),
                         influence = UiText.StringResource(R.string.exp_riser_influence)
@@ -326,12 +326,12 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.DISTANCE_RANGE -> {
                 stringResource(R.string.section_distance_settings) to listOf(
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_target_distance),
                         description = UiText.StringResource(R.string.exp_target_dist_what),
                         influence = UiText.StringResource(R.string.exp_target_dist_influence)
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.optic_zero_distance),
                         description = UiText.StringResource(R.string.exp_zero_dist_what),
                         influence = UiText.StringResource(R.string.exp_zero_dist_influence)
@@ -340,22 +340,22 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.AMMUNITION_BALLISTICS -> {
                 stringResource(R.string.section_ammunition_ballistics) to listOf(
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.quick_ammo_preset_label),
                         description = UiText.StringResource(R.string.exp_ammo_what),
                         influence = UiText.StringResource(R.string.exp_ammo_influence)
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_bullet_grain),
                         description = UiText.DynamicString("The total mass of the bullet projectile measured in grains (1 grain = 1/7000 lb)."),
                         influence = UiText.DynamicString("Determines recoil, projectile momentum, kinetic energy, and flight stability.")
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.ballistic_coefficient),
                         description = UiText.DynamicString("Aerodynamic efficiency rating (G1 drag model) of the projectile against atmospheric drag."),
                         influence = UiText.DynamicString("Higher BC projectiles maintain speed better and experience less trajectory drop and wind drift.")
                     ),
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.muzzle_velocity),
                         description = UiText.DynamicString("Initial velocity of the projectile upon exiting the gun barrel (FPS or m/s)."),
                         influence = UiText.DynamicString("Directly affects bullet flight time, drop trajectory curvature, and impact energy.")
@@ -364,7 +364,7 @@ fun AddProfileScreen(
             }
             ProfileSectionInfo.NOTES -> {
                 stringResource(R.string.section_notes) to listOf(
-                    BallisticSectionParamInfoItem(
+                    BallisticSpecSectionParamInfoItem(
                         title = UiText.StringResource(R.string.label_notes),
                         description = UiText.DynamicString("Custom notes (up to 300 characters) for recording weather conditions, handload details, optic settings, or zero observations.")
                     )
@@ -372,7 +372,7 @@ fun AddProfileScreen(
             }
         }
 
-        BallisticSectionExplanationBottomSheet(
+        BallisticSpecSectionExplanationBottomSheet(
             title = titleStr,
             items = infoItems,
             onDismiss = { viewModel.dismissSectionInfo() }
@@ -435,7 +435,7 @@ fun AddProfileScreen(
     }
 
     if (uiState.showImagePickerSheet) {
-        BallisticBottomSheet(
+        BallisticSpecBottomSheet(
             onDismissRequest = { viewModel.setImagePickerSheetVisible(false) },
             title = stringResource(R.string.add_picture)
         ) {
@@ -447,27 +447,27 @@ fun AddProfileScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    BallisticButton(
+                    BallisticSpecButton(
                         onClick = {
                             viewModel.setImagePickerSheetVisible(false)
                             onTakeCameraPhoto()
                         },
                         text = stringResource(R.string.take_photo_camera),
                         icon = Icons.Default.PhotoCamera,
-                        variant = BallisticButtonVariant.PRIMARY,
+                        variant = BallisticSpecButtonVariant.PRIMARY,
                         modifier = Modifier
                             .weight(1f)
                             .height(56.dp)
                     )
 
-                    BallisticButton(
+                    BallisticSpecButton(
                         onClick = {
                             viewModel.setImagePickerSheetVisible(false)
                             onPickGalleryPhoto()
                         },
                         text = stringResource(R.string.pick_photo_gallery),
                         icon = Icons.Default.PhotoLibrary,
-                        variant = BallisticButtonVariant.SECONDARY,
+                        variant = BallisticSpecButtonVariant.SECONDARY,
                         modifier = Modifier
                             .weight(1f)
                             .height(56.dp)
@@ -475,14 +475,14 @@ fun AddProfileScreen(
                 }
 
                 if (uiState.selectedImageUri != null) {
-                    BallisticButton(
+                    BallisticSpecButton(
                         onClick = {
                             viewModel.setImagePickerSheetVisible(false)
                             viewModel.onRemoveImage()
                         },
                         text = stringResource(R.string.remove_target_photo),
                         icon = Icons.Default.RemoveCircleOutline,
-                        variant = BallisticButtonVariant.OUTLINED,
+                        variant = BallisticSpecButtonVariant.OUTLINED,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -491,7 +491,7 @@ fun AddProfileScreen(
     }
 
     if (uiState.showDiscardDialog) {
-        BallisticDialog(
+        BallisticSpecDialog(
             onDismissRequest = { viewModel.setDiscardDialogVisible(false) },
             title = stringResource(R.string.discard_changes_title),
             message = stringResource(R.string.discard_changes_message),
@@ -505,3 +505,4 @@ fun AddProfileScreen(
         )
     }
 }
+

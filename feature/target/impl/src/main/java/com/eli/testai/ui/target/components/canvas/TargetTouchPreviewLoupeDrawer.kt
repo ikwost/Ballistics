@@ -184,3 +184,4 @@ fun DrawScope.drawTouchPreviewIndicator(
         drawText(textLayoutResult = titleLayout, topLeft = Offset(pillRect.left + 10f, pillRect.top + 4f))
     }
 }
+
