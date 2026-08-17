@@ -15,14 +15,11 @@ import com.eli.testai.data.repository.UserSettingsRepository
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.ui.navigation.AppScreenNavigation
 import com.eli.testai.ui.theme.TestAiTheme
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import org.koin.android.ext.android.inject
 
-@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    @Inject
-    lateinit var settingsRepository: UserSettingsRepository
+    val settingsRepository: UserSettingsRepository by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

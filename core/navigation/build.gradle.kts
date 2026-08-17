@@ -1,0 +1,24 @@
+plugins {
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace = "com.eli.testai.core.navigation"
+    compileSdk = 37
+
+    defaultConfig {
+        minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+
+dependencies {
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+}

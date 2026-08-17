@@ -24,4 +24,13 @@ dependencyResolutionManagement {
 
 rootProject.name = "TestAi"
 include(":app")
- 
+include(":core:navigation")
+include(":feature:target:api")
+include(":feature:target:impl")
+include(":feature:ballistics:api")
+include(":feature:ballistics:impl")
+include(":feature:favorites:api")
+include(":feature:favorites:impl")
+include(":feature:settings:api")
+include(":feature:settings:impl") 
+include(":core:common")

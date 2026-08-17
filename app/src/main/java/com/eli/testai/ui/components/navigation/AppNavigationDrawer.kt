@@ -64,7 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.eli.testai.R
+import com.eli.testai.core.common.R
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.ui.navigation.AppDestinations

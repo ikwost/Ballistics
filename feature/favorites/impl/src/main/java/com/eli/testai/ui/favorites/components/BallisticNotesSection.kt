@@ -1,0 +1,70 @@
+package com.eli.testai.ui.favorites.components
+
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
+import com.eli.testai.core.common.R
+import com.eli.testai.ui.components.BallisticSection
+import com.eli.testai.ui.components.BallisticTextField
+import com.eli.testai.ui.theme.TestAiTheme
+
+@Composable
+fun BallisticNotesSection(
+    notes: String,
+    onNotesChange: (String) -> Unit,
+    notesErrorMessage: String? = null,
+    onInfoClick: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    val focusManager = LocalFocusManager.current
+
+    BallisticSection(
+        title = stringResource(R.string.section_notes),
+        icon = Icons.Default.Description,
+        modifier = modifier,
+        onInfoClick = onInfoClick
+    ) {
+        BallisticTextField(
+            value = notes,
+            onValueChange = onNotesChange,
+            label = stringResource(R.string.label_notes),
+            errorText = notesErrorMessage,
+            singleLine = false,
+            minLines = 3,
+            maxLines = 5,
+            showClearButton = false,
+            counterText = "${notes.length}/300",
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
+        )
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun BallisticNotesSectionLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        BallisticNotesSection(
+            notes = "Range session notes for match barrel setup.",
+            onNotesChange = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun BallisticNotesSectionDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        BallisticNotesSection(
+            notes = "Range session notes for match barrel setup.",
+            onNotesChange = {}
+        )
+    }
+}

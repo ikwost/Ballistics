@@ -19,7 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -70,8 +70,8 @@ object AppDestinations {
 @Composable
 fun AppScreenNavigation(
     initialIntent: Intent? = null,
-    targetViewModel: TargetAnalysisViewModel = hiltViewModel(),
-    tableViewModel: BallisticTableViewModel = hiltViewModel()
+    targetViewModel: TargetAnalysisViewModel = koinViewModel(),
+    tableViewModel: BallisticTableViewModel = koinViewModel()
 ) {
     val startDestination = AppDestinations.fromIntent(initialIntent)
     val backStack = remember { androidx.compose.runtime.mutableStateListOf<NavKey>(startDestination) }
@@ -87,7 +87,7 @@ fun AppScreenNavigation(
     val tableUiState by tableViewModel.uiState.collectAsStateWithLifecycle()
     val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()
 
-    val settingsViewModel: com.eli.testai.ui.settings.SettingsViewModel = hiltViewModel()
+    val settingsViewModel: com.eli.testai.ui.settings.SettingsViewModel = koinViewModel()
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
     val successTargetState = targetUiState as? TargetAnalysisUiState.Success

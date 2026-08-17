@@ -1,7 +1,15 @@
 package com.eli.testai
 
 import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
-@HiltAndroidApp
-class TestAiApplication : Application()
+class TestAiApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@TestAiApplication)
+            modules(appModule)
+        }
+    }
+}
