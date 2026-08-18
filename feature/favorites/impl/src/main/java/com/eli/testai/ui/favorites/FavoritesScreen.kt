@@ -320,32 +320,6 @@ private fun ProfileItemCard(
                         modifier = Modifier.weight(1f, fill = false)
                     )
 
-                    if (isActive) {
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.primary
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.CheckCircle,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(11.dp)
-                                )
-                                Spacer(modifier = Modifier.width(3.dp))
-                                Text(
-                                    text = stringResource(R.string.active_profile_badge),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimary
-                                )
-                            }
-                        }
-                    }
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -370,6 +344,32 @@ private fun ProfileItemCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                if (isActive) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.primary
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.active_profile_badge),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimary
+                            )
+                        }
+                    }
+                }
+
                 val gunTypePreset = GunTypePreset.entries.find { it.name == profile.gunTypeName }
                 val gunTypeName = (gunTypePreset?.displayName ?: profile.gunTypeName).substringBefore(" / ")
                 ProfileSpecBadge(
@@ -402,10 +402,10 @@ private fun ProfileItemCard(
 
                 val combinedMetricSummary = buildString {
                     append(distanceText)
-                    append(" ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ")
+                    append(" · ")
                     append(formattedTurret)
                     if (velText != null) {
-                        append(" ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ")
+                        append(" · ")
                         append(velText)
                     }
                 }
