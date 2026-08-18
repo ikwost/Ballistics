@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.settings
+﻿package com.eli.testai.ui.settings
 
 import app.cash.turbine.test
 import com.eli.testai.data.repository.UserSettingsRepository
@@ -44,7 +44,7 @@ class SettingsViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeUserSettingsRepository()
-        viewModel = SettingsViewModel(fakeRepository)
+        viewModel = SettingsViewModel(fakeRepository, androidx.lifecycle.SavedStateHandle())
     }
 
     @After
@@ -55,7 +55,8 @@ class SettingsViewModelTest {
     @Test
     fun `initial uiState contains default settings`() = runTest {
         viewModel.uiState.test {
-            val state = awaitItem()
+            awaitItem()
+            val state = awaitItem() as SettingsUiState.Success
             assertEquals(ThemeMode.SYSTEM, state.userSettings.themeMode)
             assertEquals(MeasurementUnitSystem.IMPERIAL, state.userSettings.unitSystem)
             assertTrue(state.userSettings.hideInlineMetricButtons)
@@ -159,39 +160,42 @@ class SettingsViewModelTest {
     @Test
     fun `ShowLanguagePicker and DismissLanguagePicker updates uiState`() = runTest {
         viewModel.uiState.test {
-            assertFalse(awaitItem().showLanguagePickerDialog)
+            awaitItem()
+            assertFalse((awaitItem() as SettingsUiState.Success).showLanguagePickerDialog)
 
             viewModel.onAction(SettingsUiAction.ShowLanguagePicker)
-            assertTrue(awaitItem().showLanguagePickerDialog)
+            assertTrue((awaitItem() as SettingsUiState.Success).showLanguagePickerDialog)
 
             viewModel.onAction(SettingsUiAction.DismissLanguagePicker)
-            assertFalse(awaitItem().showLanguagePickerDialog)
+            assertFalse((awaitItem() as SettingsUiState.Success).showLanguagePickerDialog)
         }
     }
 
     @Test
     fun `ShowTopBarCustomization and DismissTopBarCustomization updates uiState`() = runTest {
         viewModel.uiState.test {
-            assertFalse(awaitItem().showTopBarCustomizationDialog)
+            awaitItem()
+            assertFalse((awaitItem() as SettingsUiState.Success).showTopBarCustomizationDialog)
 
             viewModel.onAction(SettingsUiAction.ShowTopBarCustomization)
-            assertTrue(awaitItem().showTopBarCustomizationDialog)
+            assertTrue((awaitItem() as SettingsUiState.Success).showTopBarCustomizationDialog)
 
             viewModel.onAction(SettingsUiAction.DismissTopBarCustomization)
-            assertFalse(awaitItem().showTopBarCustomizationDialog)
+            assertFalse((awaitItem() as SettingsUiState.Success).showTopBarCustomizationDialog)
         }
     }
 
     @Test
     fun `DismissResetConfirmation updates uiState`() = runTest {
         viewModel.uiState.test {
-            assertFalse(awaitItem().showResetConfirmationDialog)
+            awaitItem()
+            assertFalse((awaitItem() as SettingsUiState.Success).showResetConfirmationDialog)
 
             viewModel.onAction(SettingsUiAction.ShowResetConfirmation)
-            assertTrue(awaitItem().showResetConfirmationDialog)
+            assertTrue((awaitItem() as SettingsUiState.Success).showResetConfirmationDialog)
 
             viewModel.onAction(SettingsUiAction.DismissResetConfirmation)
-            assertFalse(awaitItem().showResetConfirmationDialog)
+            assertFalse((awaitItem() as SettingsUiState.Success).showResetConfirmationDialog)
         }
     }
 }
@@ -297,4 +301,5 @@ private class FakeUserSettingsRepository : UserSettingsRepository {
         _settings.value = UserSettings()
     }
 }
+
 

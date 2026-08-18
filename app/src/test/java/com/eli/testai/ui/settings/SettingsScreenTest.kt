@@ -1,10 +1,12 @@
-﻿package com.eli.testai.core.designsystem.ui.settings
+﻿package com.eli.testai.ui.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.eli.testai.domain.model.MeasurementUnitSystem
+import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.UserSettings
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -24,7 +26,13 @@ class SettingsScreenTest {
     fun `settings screen displays top app bar title and settings sections`() {
         composeTestRule.setContent {
             SettingsScreen(
-                uiState = SettingsUiState(userSettings = UserSettings()),
+                uiState = SettingsUiState.Success(
+                    userSettings = UserSettings(
+                        themeMode = ThemeMode.DARK,
+                        unitSystem = MeasurementUnitSystem.METRIC,
+                        hideInlineMetricButtons = false
+                    )
+                ),
                 onAction = {},
                 onNavigateBack = {}
             )
@@ -39,7 +47,7 @@ class SettingsScreenTest {
 
         composeTestRule.setContent {
             SettingsScreen(
-                uiState = SettingsUiState(
+                uiState = SettingsUiState.Success(
                     userSettings = UserSettings(),
                     dialogState = SettingsDialogState.ResetConfirmation
                 ),
@@ -56,4 +64,6 @@ class SettingsScreenTest {
         assertTrue(actionEmitted is SettingsUiAction.ConfirmResetToDefaults)
     }
 }
+
+
 

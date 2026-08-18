@@ -1,12 +1,10 @@
-﻿package com.eli.testai.core.designsystem.ui.target.components
+﻿package com.eli.testai.ui.target.components
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.testai.core.designsystem.ui.target.AnalysisMode
-import com.eli.testai.core.designsystem.ui.target.TargetAnalysisUiAction
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.GunTypePreset
@@ -14,6 +12,8 @@ import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.ui.target.TargetAnalysisUiAction
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -93,4 +93,6 @@ class BallisticParametersRowTest {
         composeTestRule.onNodeWithText("Zero: 100 YDS").assertIsDisplayed()
     }
 }
+
+
 

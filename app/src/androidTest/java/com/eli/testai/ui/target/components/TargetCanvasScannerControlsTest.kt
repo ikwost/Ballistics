@@ -1,12 +1,12 @@
-﻿package com.eli.testai.core.designsystem.ui.target.components
+﻿package com.eli.testai.ui.target.components
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.testai.core.designsystem.ui.target.components.canvas.TargetCanvasScannerControls
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.ui.target.components.canvas.TargetCanvasScannerControls
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -71,4 +71,6 @@ class TargetCanvasScannerControlsTest {
         assertTrue(approveTriggered)
     }
 }
+
+
 

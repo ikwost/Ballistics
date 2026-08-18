@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.favorites
+﻿package com.eli.testai.ui.favorites
 
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.DataError
@@ -9,7 +9,6 @@ import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
-import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -21,7 +20,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -76,13 +74,11 @@ class FavoritesViewModelTest {
         Dispatchers.setMain(testDispatcher)
         repository = TestTargetRepository()
         val getFavoritesUseCase = GetFavoritesUseCase(repository)
-        val saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
         val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository)
         val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository)
 
         viewModel = FavoritesViewModel(
             getFavoritesUseCase = getFavoritesUseCase,
-            saveFavoriteProfileUseCase = saveFavoriteProfileUseCase,
             selectActiveProfileUseCase = selectActiveProfileUseCase,
             deleteFavoriteProfileUseCase = deleteFavoriteProfileUseCase
         )
@@ -94,95 +90,29 @@ class FavoritesViewModelTest {
     }
 
     @Test
-    fun saveProfile_succeeds_for_unique_name() = runTest {
-        val input = ProfileInput(
-            title = "Custom .308 Rifle",
-            distanceYards = 200f,
-            caliberName = ".308 Win / 7.62mm NATO",
-            unitSymbol = "INCHES",
-            turretIncrementName = "MOA_QUARTER",
-            rifleName = "Remington 700",
-            bulletGrain = "168",
-            velocityFps = "2650"
-        )
-        val result = viewModel.saveProfile(input)
-
-        assertTrue(result is Result.Success)
-        assertEquals(1, repository.items.size)
-        assertEquals("Custom .308 Rifle", repository.items[0].title)
-        assertTrue(repository.items[0].isActive)
-    }
-
-    @Test
-    fun saveProfile_fails_on_empty_name() = runTest {
-        val input = ProfileInput(
-            title = "   ",
+    fun `delete profile removes it from repository`() = runTest {
+        val testProfile = ShootingProfile(
+            id = "test_profile_id",
+            title = "Test Profile",
+            isActive = false,
             distanceYards = 100f,
-            caliberName = ".223 Rem / 5.56mm",
+            caliberName = ".308 Win",
             unitSymbol = "INCHES",
-            turretIncrementName = "MOA_QUARTER",
-            rifleName = "Alpha",
-            bulletGrain = "55",
-            velocityFps = "3000"
+            turretIncrementName = "MOA",
+            rifleName = "Test Rifle",
+            bulletGrain = "168",
+            velocityFps = "2600"
         )
-
-        val result = viewModel.saveProfile(input)
-        assertTrue(result is Result.Error)
-        assertEquals(ProfileSaveError.EmptyTitle, (result as Result.Error).error)
-    }
-
-    @Test
-    fun saveProfile_fails_on_duplicate_name_case_insensitive() = runTest {
-        viewModel.saveProfile(
-            ProfileInput(
-                title = "Alpha Rifle",
-                distanceYards = 100f,
-                caliberName = ".223 Rem / 5.56mm",
-                unitSymbol = "INCHES",
-                turretIncrementName = "MOA_QUARTER",
-                rifleName = "Alpha",
-                bulletGrain = "55",
-                velocityFps = "3000"
-            )
-        )
-
-        val duplicateResult = viewModel.saveProfile(
-            ProfileInput(
-                title = "alpha rifle",
-                distanceYards = 200f,
-                caliberName = ".308 Win / 7.62mm NATO",
-                unitSymbol = "INCHES",
-                turretIncrementName = "MOA_QUARTER",
-                rifleName = "Alpha 2",
-                bulletGrain = "168",
-                velocityFps = "2650"
-            )
-        )
-
-        assertTrue(duplicateResult is Result.Error)
-        assertEquals(ProfileSaveError.DuplicateTitle, (duplicateResult as Result.Error).error)
-    }
-
-    @Test
-    fun deleteProfile_removes_profile_from_repository() = runTest {
-        viewModel.saveProfile(
-            ProfileInput(
-                title = "Profile To Delete",
-                distanceYards = 100f,
-                caliberName = ".223 Rem / 5.56mm",
-                unitSymbol = "INCHES",
-                turretIncrementName = "MOA_QUARTER",
-                rifleName = "Test Rifle",
-                bulletGrain = "55",
-                velocityFps = "3000"
-            )
-        )
-
-        val profileId = repository.items[0].id
-        viewModel.deleteProfile(profileId)
+        repository.items.add(testProfile)
+        
+        viewModel.onAction(FavoritesUiAction.DeleteProfile(testProfile.id))
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertTrue(repository.items.isEmpty())
     }
 }
+
+
+
+
 

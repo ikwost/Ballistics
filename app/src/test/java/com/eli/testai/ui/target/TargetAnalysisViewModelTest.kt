@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.target
+package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
@@ -158,12 +158,15 @@ class TargetAnalysisViewModelTest {
 
     @Test
     fun `SetMode to MARK_IMPACTS emits ShowSnackbar if not calibrated`() = runTest {
-        viewModel.uiEvent.test {
+        viewModel.uiState.test {
+            awaitItem() // Loading
+            awaitItem() // Initial Success
+
             viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
-            val event = awaitItem()
-            assertTrue(event is TargetAnalysisUiEvent.ShowSnackbar)
-            val snackbarEvent = event as TargetAnalysisUiEvent.ShowSnackbar
-            assertEquals(com.eli.testai.R.string.msg_calibrate_scale_first, snackbarEvent.messageResId)
+            
+            val updatedState = awaitItem() as TargetAnalysisUiState.Success
+            assertTrue(updatedState.userMessages.isNotEmpty())
+            assertEquals(com.eli.testai.core.common.R.string.msg_calibrate_scale_first, updatedState.userMessages[0].messageResId)
         }
     }
 }
@@ -214,4 +217,5 @@ private class FakeUserSettingsRepository(
     override suspend fun updateAutoMagnifier(enabled: Boolean) {}
     override suspend fun resetToDefaults() {}
 }
+
 

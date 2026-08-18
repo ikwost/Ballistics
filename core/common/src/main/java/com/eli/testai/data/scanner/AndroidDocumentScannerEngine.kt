@@ -18,14 +18,15 @@ class AndroidDocumentScannerEngine (
         canvasHeight: Float,
         applyMagicColor: Boolean
     ): String = withContext(ioDispatcher) {
-        val resultUri = PerspectiveWarpUtil.applyDocumentScan(
-            context = context,
-            sourceImageUri = sourceImageUri,
-            quad = quad,
-            canvasWidth = canvasWidth,
-            canvasHeight = canvasHeight,
-            applyMagicColor = applyMagicColor
-        )
+        val resultUri = with(context) { 
+            PerspectiveWarpUtil.applyDocumentScan(
+                sourceImageUri = sourceImageUri,
+                quad = quad,
+                canvasWidth = canvasWidth,
+                canvasHeight = canvasHeight,
+                applyMagicColor = applyMagicColor
+            )
+        }
         resultUri.toString()
     }
 }

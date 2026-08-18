@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.target.components
+﻿package com.eli.testai.ui.target.components
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -6,10 +6,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.testai.core.designsystem.ui.target.TargetAnalysisUiAction
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.ui.target.TargetAnalysisUiAction
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,7 +30,7 @@ class TargetAnalysisTopBarTest {
                     onTakeCameraPhoto = {},
                     onPickGalleryPhoto = {},
                     onLaunchMlKitScanner = {},
-                    onAction = {}
+                    onAction = {}, onOpenDrawer = {}
                 )
             }
         }
@@ -50,7 +49,7 @@ class TargetAnalysisTopBarTest {
                     onTakeCameraPhoto = {},
                     onPickGalleryPhoto = {},
                     onLaunchMlKitScanner = {},
-                    onAction = {}
+                    onAction = {}, onOpenDrawer = {}
                 )
             }
         }
@@ -71,6 +70,7 @@ class TargetAnalysisTopBarTest {
                     targetImageUri = null,
                     showTargetGrid = false,
                     showGroupRow = false,
+                    onOpenDrawer = {},
                     onTakeCameraPhoto = {},
                     onPickGalleryPhoto = {},
                     onLaunchMlKitScanner = {},
@@ -92,6 +92,7 @@ class TargetAnalysisTopBarTest {
                     targetImageUri = null,
                     showTargetGrid = false,
                     showGroupRow = false,
+                    onOpenDrawer = {},
                     onTakeCameraPhoto = {},
                     onPickGalleryPhoto = {},
                     onLaunchMlKitScanner = {},
@@ -104,29 +105,11 @@ class TargetAnalysisTopBarTest {
         assertEquals(TargetAnalysisUiAction.ToggleTargetGrid, actionReceived)
     }
 
-    @Test
-    fun topBar_overflowMenu_showsOptions_and_invokes_onSaveSession() {
-        var saveInvoked = false
-        composeTestRule.setContent {
-            TestAiTheme {
-                TargetAnalysisTopBar(
-                    targetImageUri = "file:///test.jpg",
-                    showTargetGrid = false,
-                    showGroupRow = false,
-                    onTakeCameraPhoto = {},
-                    onPickGalleryPhoto = {},
-                    onLaunchMlKitScanner = {},
-                    onAction = {},
-                    onSaveSession = { saveInvoked = true }
-                )
-            }
-        }
-
-        composeTestRule.onNodeWithContentDescription("More Options").performClick()
-        composeTestRule.onNodeWithText("Save Target Session").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Save Target Session").performClick()
-
-        assertTrue(saveInvoked)
-    }
+    
 }
+
+
+
+
+
 

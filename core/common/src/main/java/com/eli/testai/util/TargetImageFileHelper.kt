@@ -1,14 +1,14 @@
 package com.eli.testai.util
 
-import androidx.core.net.toUri
-
 import android.content.Context
 import android.net.Uri
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+
 class TargetImageFileHelper (
     private val context: Context,
     private val ioDispatcher: CoroutineDispatcher
@@ -73,14 +73,15 @@ class TargetImageFileHelper (
     }
 
     companion object {
+        context(ctx: Context)
         suspend fun copyUriToCacheFile(
-            context: Context,
             sourceUri: Uri,
             prefix: String = "target_photo_"
-        ): Uri = TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO).copyUriToCacheFile(sourceUri, prefix)
+        ): Uri = TargetImageFileHelper(ctx, kotlinx.coroutines.Dispatchers.IO).copyUriToCacheFile(sourceUri, prefix)
 
-        fun createCameraTempUri(context: Context): Pair<File, Uri>? =
-            TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO).createCameraTempUri()
+        context(ctx: Context)
+        fun createCameraTempUri(): Pair<File, Uri>? =
+            TargetImageFileHelper(ctx, kotlinx.coroutines.Dispatchers.IO).createCameraTempUri()
     }
 }
 

@@ -7,9 +7,11 @@ import org.koin.core.context.startKoin
 class TestAiApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        startKoin {
-            androidContext(this@TestAiApplication)
-            modules(appModule)
+        if (org.koin.core.context.GlobalContext.getOrNull() == null) {
+            startKoin {
+                androidContext(this@TestAiApplication)
+                modules(appModule)
+            }
         }
     }
 }

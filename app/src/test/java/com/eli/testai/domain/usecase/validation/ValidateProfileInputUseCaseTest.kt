@@ -1,6 +1,5 @@
-package com.eli.testai.domain.usecase.validation
+﻿package com.eli.testai.domain.usecase.validation
 
-import com.eli.testai.R
 import com.eli.testai.domain.model.DistanceUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -44,38 +43,41 @@ class ValidateProfileInputUseCaseTest {
     @Test
     fun `empty title returns title error`() {
         val error = useCase.validateTitle("   ")
-        assertEquals(R.string.err_profile_name_empty, error)
+        assertEquals(com.eli.testai.core.common.R.string.err_profile_name_empty, error)
     }
 
     @Test
     fun `out of range bullet grain returns grain error`() {
-        assertEquals(R.string.err_invalid_grain, useCase.validateGrain("0"))
-        assertEquals(R.string.err_invalid_grain, useCase.validateGrain("1500"))
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_grain, useCase.validateGrain("0"))
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_grain, useCase.validateGrain("1500"))
         assertNull(useCase.validateGrain("168"))
     }
 
     @Test
     fun `out of range ballistic coefficient returns BC error`() {
-        assertEquals(R.string.err_invalid_bc, useCase.validateBc("0.0"))
-        assertEquals(R.string.err_invalid_bc, useCase.validateBc("2.0"))
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_bc, useCase.validateBc("0.0"))
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_bc, useCase.validateBc("2.0"))
         assertNull(useCase.validateBc("0.462"))
     }
 
     @Test
     fun `velocity validation respects mps vs fps velocity limits`() {
         // FPS bounds: 100 to 5000
-        assertEquals(R.string.err_invalid_velocity, useCase.validateVelocity("50", isMps = false))
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_velocity, useCase.validateVelocity("50", isMps = false))
         assertNull(useCase.validateVelocity("2800", isMps = false))
 
         // MPS bounds: 30 to 1524
-        assertEquals(R.string.err_invalid_velocity_mps, useCase.validateVelocity("10", isMps = true))
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_velocity_mps, useCase.validateVelocity("10", isMps = true))
         assertNull(useCase.validateVelocity("850", isMps = true))
     }
 
     @Test
     fun `notes longer than 300 characters returns notes error`() {
         val longNotes = "a".repeat(301)
-        assertEquals(R.string.err_notes_too_long, useCase.validateNotes(longNotes))
+        assertEquals(com.eli.testai.core.common.R.string.err_notes_too_long, useCase.validateNotes(longNotes))
         assertNull(useCase.validateNotes("Normal length notes"))
     }
 }
+
+
+

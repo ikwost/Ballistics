@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.favorites
+﻿package com.eli.testai.ui.favorites
 
 import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
@@ -201,7 +201,7 @@ class AddEditProfileViewModelTest {
         viewModel.onVelocityChanged("99999") // Out of range
 
         val state = viewModel.uiState.value
-        assertEquals(com.eli.testai.R.string.err_invalid_velocity, state.velocityErrorResId)
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_velocity, state.velocityErrorResId)
         assertFalse(state.isSaveEnabled)
     }
 
@@ -211,7 +211,7 @@ class AddEditProfileViewModelTest {
         viewModel.onGrainChanged("5000") // Out of 1..1000 range
 
         val state = viewModel.uiState.value
-        assertEquals(com.eli.testai.R.string.err_invalid_grain, state.grainErrorResId)
+        assertEquals(com.eli.testai.core.common.R.string.err_invalid_grain, state.grainErrorResId)
         assertFalse(state.isSaveEnabled)
     }
 
@@ -274,7 +274,7 @@ class AddEditProfileViewModelTest {
 
         val state = viewModel.uiState.value
         assertEquals(350, state.notes.length)
-        assertEquals(com.eli.testai.R.string.err_notes_too_long, state.notesErrorResId)
+        assertEquals(com.eli.testai.core.common.R.string.err_notes_too_long, state.notesErrorResId)
         assertFalse(state.isSaveEnabled)
     }
 
@@ -289,4 +289,6 @@ class AddEditProfileViewModelTest {
         assertNull(viewModel.uiState.value.activeSectionInfo)
     }
 }
+
+
 

@@ -129,7 +129,7 @@ fun AddProfileScreen(
     ) { sourceUri: Uri? ->
         sourceUri?.let { uri ->
             scope.launch {
-                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, uri, "profile_photo_")
+                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(uri, "profile_photo_") }
                 viewModel.onImageUriSelected(cachedUri.toString())
             }
         }
@@ -140,14 +140,14 @@ fun AddProfileScreen(
     ) { sourceUri: Uri? ->
         sourceUri?.let { uri ->
             scope.launch {
-                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, uri, "profile_photo_")
+                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(uri, "profile_photo_") }
                 viewModel.onImageUriSelected(cachedUri.toString())
             }
         }
     }
 
     val onTakeCameraPhoto = {
-        TargetImageFileHelper.createCameraTempUri(context)?.let { (photoFile, photoUri) ->
+        with(context) { TargetImageFileHelper.createCameraTempUri() }?.let { (photoFile, photoUri) ->
             tempCameraUri = Uri.fromFile(photoFile)
             cameraLauncher.launch(photoUri)
         }

@@ -41,7 +41,7 @@ fun rememberTargetImageLaunchers(
     ) { uri: Uri? ->
         uri?.let { sourceUri ->
             scope.launch {
-                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, sourceUri, "target_photo_")
+                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(sourceUri, "target_photo_") }
                 onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
             }
         }
@@ -54,7 +54,7 @@ fun rememberTargetImageLaunchers(
             val scanResult = GmsDocumentScanningResult.fromActivityResultIntent(result.data)
             scanResult?.pages?.firstOrNull()?.imageUri?.let { scannedUri ->
                 scope.launch {
-                    val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, scannedUri, "scanned_target_")
+                    val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(scannedUri, "scanned_target_") }
                     onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
                     onAction(TargetAnalysisUiAction.ResetCalibration)
                     snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
@@ -111,7 +111,7 @@ fun rememberTargetImageLaunchers(
     }
 
     val onTakeCameraPhoto: () -> Unit = {
-        TargetImageFileHelper.createCameraTempUri(context)?.let { (photoFile, photoUri) ->
+        with(context) { TargetImageFileHelper.createCameraTempUri() }?.let { (photoFile, photoUri) ->
             tempCameraUri = Uri.fromFile(photoFile)
             cameraLauncher.launch(photoUri)
         }
@@ -122,7 +122,7 @@ fun rememberTargetImageLaunchers(
     ) { sourceUri: Uri? ->
         if (sourceUri != null) {
             scope.launch {
-                val cachedUri = TargetImageFileHelper.copyUriToCacheFile(context, sourceUri, "target_photo_")
+                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(sourceUri, "target_photo_") }
                 onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
             }
         }

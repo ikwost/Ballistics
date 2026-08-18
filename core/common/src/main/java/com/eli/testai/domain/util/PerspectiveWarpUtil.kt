@@ -1,8 +1,5 @@
 package com.eli.testai.domain.util
 
-import androidx.core.net.toUri
-import androidx.core.graphics.createBitmap
-
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -13,6 +10,8 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.net.Uri
 import androidx.compose.ui.geometry.Offset
+import androidx.core.graphics.createBitmap
+import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -98,8 +97,8 @@ object PerspectiveWarpUtil {
     /**
      * Unified CamScanner-style single pass perspective rectifying warp, crop, and optional Magic Color filter enhancement.
      */
+    context(context: Context)
     suspend fun applyDocumentScan(
-        context: Context,
         sourceImageUri: String,
         quad: PerspectiveQuad,
         canvasWidth: Float,

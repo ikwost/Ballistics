@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.favorites
+﻿package com.eli.testai.ui.favorites
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -23,15 +23,15 @@ class FavoritesScreenTest {
     fun `empty favorites displays empty state title and add profile button`() {
         composeTestRule.setContent {
             FavoritesScreen(
-                uiState = FavoritesUiState.Success(
-                    profiles = emptyList(),
+                uiState = FavoritesUiState.Loaded(
+                    profiles = kotlinx.collections.immutable.persistentListOf(),
                     activeProfileId = null
                 ),
                 onNavigateBack = {},
                 onNavigateToAddProfile = {},
                 onNavigateToEditProfile = {},
                 onSelectProfile = {},
-                onDeleteProfile = {}
+                onAction = {}
             )
         }
 
@@ -57,15 +57,15 @@ class FavoritesScreenTest {
 
         composeTestRule.setContent {
             FavoritesScreen(
-                uiState = FavoritesUiState.Success(
-                    profiles = listOf(testProfile),
+                uiState = FavoritesUiState.Loaded(
+                    profiles = kotlinx.collections.immutable.persistentListOf(testProfile),
                     activeProfileId = "fav-1"
                 ),
                 onNavigateBack = {},
                 onNavigateToAddProfile = {},
                 onNavigateToEditProfile = {},
                 onSelectProfile = { selectedProfileId = it.id },
-                onDeleteProfile = {}
+                onAction = {}
             )
         }
 
@@ -76,4 +76,8 @@ class FavoritesScreenTest {
         assertEquals("fav-1", selectedProfileId)
     }
 }
+
+
+
+
 

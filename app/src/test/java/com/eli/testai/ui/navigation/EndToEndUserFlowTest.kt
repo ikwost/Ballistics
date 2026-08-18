@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.navigation
+﻿package com.eli.testai.ui.navigation
 
 import android.content.Intent
 import android.net.Uri
@@ -16,11 +16,13 @@ class EndToEndUserFlowTest {
     fun `deep link navigation resolves destination routes correctly`() {
         // Deep link to Ballistic Table
         val ballisticIntent = Intent(Intent.ACTION_VIEW, Uri.parse("testai://ballistics"))
-        assertEquals(AppDestinations.BALLISTIC_TABLE, AppDestinations.fromIntent(ballisticIntent))
+        assertEquals(AppDestinations.BallisticTable, AppDestinations.fromIntent(ballisticIntent))
 
         // Default intent falls back to TARGET_ANALYSIS
         val defaultIntent = Intent()
-        assertEquals(AppDestinations.TARGET_ANALYSIS, AppDestinations.fromIntent(defaultIntent))
+        assertEquals(AppDestinations.TargetAnalysis, AppDestinations.fromIntent(defaultIntent))
     }
 }
+
+
 

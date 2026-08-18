@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.target
+﻿package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
@@ -28,7 +28,7 @@ class TargetAnalysisScreenTest {
             TestAiTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(),
-                    onAction = {}
+                    onAction = {}, onOpenDrawer = {}
                 )
             }
         }
@@ -53,7 +53,7 @@ class TargetAnalysisScreenTest {
                             aimPoint = Offset(50f, 50f)
                         )
                     ),
-                    onAction = { action -> dispatchedAction = action }
+                    onAction = { action -> dispatchedAction = action }, onOpenDrawer = {}
                 )
             }
         }
@@ -72,7 +72,7 @@ class TargetAnalysisScreenTest {
             TestAiTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(mode = AnalysisMode.CALIBRATE_SCALE),
-                    onAction = {}
+                    onAction = {}, onOpenDrawer = {}
                 )
             }
         }
@@ -95,7 +95,7 @@ class TargetAnalysisScreenTest {
                         mode = AnalysisMode.CALIBRATE_SCALE,
                         calibration = TargetCalibration(referenceP1 = p1, referenceP2 = p2)
                     ),
-                    onAction = { dispatchedAction = it }
+                    onAction = { dispatchedAction = it }, onOpenDrawer = {}
                 )
             }
         }
@@ -121,7 +121,7 @@ class TargetAnalysisScreenTest {
                         mode = AnalysisMode.SET_AIM_POINT,
                         groups = listOf(ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000L, aimPoint = aim, impacts = emptyList()))
                     ),
-                    onAction = { dispatchedAction = it }
+                    onAction = { dispatchedAction = it }, onOpenDrawer = {}
                 )
             }
         }
@@ -145,7 +145,7 @@ class TargetAnalysisScreenTest {
                         calibration = TargetCalibration(referenceP1 = null, referenceP2 = null, gunType = GunTypePreset.AR15, unit = MeasurementUnit.INCHES)
 
                     ),
-                    onAction = {}
+                    onAction = {}, onOpenDrawer = {}
                 )
             }
         }
@@ -155,4 +155,9 @@ class TargetAnalysisScreenTest {
         composeTestRule.onNodeWithText("CM").assertIsDisplayed()
     }
 }
+
+
+
+
+
 
