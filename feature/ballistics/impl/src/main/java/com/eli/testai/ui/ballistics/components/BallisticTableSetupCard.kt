@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.components.BallisticUnitTextField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.RiserPreset
@@ -183,26 +184,8 @@ fun BallisticTableSetupCard(
                         val isMetric = state.isMetric
                         val focusManager = LocalFocusManager.current
 
-                        var velocityInput by remember {
-                            val displayVal = if (isMetric) {
-                                state.params.muzzleVelocityMps
-                            } else {
-                                state.params.muzzleVelocityMps * MPS_TO_FPS
-                            }
-                            mutableStateOf("%.0f".format(displayVal))
-                        }
-                        var bcInput by remember {
+                        var bcInput by remember(state.params.ammoPreset, isMetric) {
                             mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
-                        }
-
-                        androidx.compose.runtime.LaunchedEffect(state.params.ammoPreset, isMetric) {
-                            val displayVal = if (isMetric) {
-                                state.params.muzzleVelocityMps
-                            } else {
-                                state.params.muzzleVelocityMps * MPS_TO_FPS
-                            }
-                            velocityInput = "%.0f".format(displayVal)
-                            bcInput = "%.3f".format(state.params.ballisticCoefficientG1)
                         }
 
                         val errReq = stringResource(R.string.err_required)
@@ -210,20 +193,29 @@ fun BallisticTableSetupCard(
                         val errMinVel = stringResource(R.string.err_min_velocity)
                         val errMaxVel = stringResource(R.string.err_max_velocity)
 
-                        val minVelDisplay = if (isMetric) 50f else 50f * MPS_TO_FPS
-                        val maxVelDisplay = if (isMetric) 2000f else 2000f * MPS_TO_FPS
-
-                        val velocityError = remember(velocityInput, isMetric, errReq, errInv, errMinVel, errMaxVel) {
-                            val sanitized = velocityInput.trim().replace(',', '.')
-                            val v = sanitized.toFloatOrNull()
-                            when {
-                                velocityInput.isBlank() -> errReq
-                                v == null || v.isNaN() || v.isInfinite() -> errInv
-                                v < minVelDisplay -> errMinVel
-                                v > maxVelDisplay -> errMaxVel
-                                else -> null
-                            }
-                        }
+                        BallisticUnitTextField(
+                            canonicalValue = state.params.muzzleVelocityMps,
+                            onCanonicalValueChange = { mps -> onAction(BallisticTableUiAction.UpdateMuzzleVelocity(mps)) },
+                            isMetric = isMetric,
+                            metricUnitBadge = "m/s",
+                            imperialUnitBadge = "fps",
+                            metricToImperial = { it * MPS_TO_FPS },
+                            imperialToMetric = { it / MPS_TO_FPS },
+                            formatDisplay = { "%.0f".format(it) },
+                            validateDisplay = { raw, v, metric ->
+                                val min = if (metric) 50f else 50f * MPS_TO_FPS
+                                val max = if (metric) 2000f else 2000f * MPS_TO_FPS
+                                when {
+                                    raw.isBlank() -> errReq
+                                    v == null || v.isNaN() || v.isInfinite() -> errInv
+                                    v < min -> errMinVel
+                                    v > max -> errMaxVel
+                                    else -> null
+                                }
+                            },
+                            externalResetKey = state.params.ammoPreset,
+                            label = stringResource(R.string.muzzle_velocity)
+                        )
 
                         val errMinBc = stringResource(R.string.err_min_bc)
                         val errMaxBc = stringResource(R.string.err_max_bc)
@@ -239,25 +231,6 @@ fun BallisticTableSetupCard(
                                 else -> null
                             }
                         }
-
-                        BallisticSpecTextField(
-                            value = velocityInput,
-                            onValueChange = { input ->
-                                velocityInput = input
-                                val sanitized = input.trim().replace(',', '.')
-                                val v = sanitized.toFloatOrNull()
-                                if (v != null && !v.isNaN() && !v.isInfinite() && v in minVelDisplay..maxVelDisplay) {
-                                    val mps = if (isMetric) v else v / MPS_TO_FPS
-                                    onAction(BallisticTableUiAction.UpdateMuzzleVelocity(mps))
-                                }
-                            },
-                            label = stringResource(R.string.muzzle_velocity),
-                            unitBadge = if (isMetric) "m/s" else "fps",
-                            errorText = velocityError,
-                            isNumericOnly = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
-                        )
 
                         BallisticSpecTextField(
                             value = bcInput,

@@ -94,7 +94,7 @@ fun BallisticSpecTextField(
     val handleValueChange: (String) -> Unit = { newValue ->
         if (isNumericOnly) {
             val filtered = if (allowDecimals) {
-                newValue.filter { it.isDigit() || it == '.' || it == '-' }
+                newValue.filter { it.isDigit() || it == '.' || it == ',' || it == '-' }
             } else {
                 newValue.filter { it.isDigit() || it == '-' }
             }
