@@ -3,8 +3,8 @@ package com.eli.testai.ui.settings.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionRow
+import com.eli.testai.core.ui.components.BallisticCalibrationDotStyleIcon
 import com.eli.testai.domain.model.CalibrationDotStyle
-import com.eli.testai.ui.components.BallisticCalibrationDotStyleIcon
 
 @Composable
 fun DotStyleSelectionRow(

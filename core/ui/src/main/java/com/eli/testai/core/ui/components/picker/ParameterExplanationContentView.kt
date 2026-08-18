@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components.picker
+package com.eli.testai.core.ui.components.picker
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

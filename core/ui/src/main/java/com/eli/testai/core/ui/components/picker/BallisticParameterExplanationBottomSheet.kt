@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components.picker
+package com.eli.testai.core.ui.components.picker
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable

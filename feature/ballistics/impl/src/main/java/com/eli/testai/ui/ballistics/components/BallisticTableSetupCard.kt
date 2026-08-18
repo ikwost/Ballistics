@@ -40,12 +40,12 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
-import com.eli.testai.ui.components.picker.ParameterExplanations
 import kotlin.math.roundToInt
 
 @Composable

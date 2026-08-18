@@ -15,20 +15,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecHeaderCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionRow
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSwitchRow
+import com.eli.testai.core.ui.components.BallisticAimDotStyleIcon
+import com.eli.testai.core.ui.components.BallisticCalibrationDotStyleIcon
+import com.eli.testai.core.ui.components.BallisticDotColorGradientSlider
+import com.eli.testai.core.ui.components.BallisticMoaDotStyleIcon
+import com.eli.testai.core.ui.components.BallisticShotDotStyleIcon
 import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.DotColorPreset
 import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.UserSettings
-import com.eli.testai.ui.components.BallisticAimDotStyleIcon
-import com.eli.testai.ui.components.BallisticCalibrationDotStyleIcon
-import com.eli.testai.ui.components.BallisticDotColorGradientSlider
-import com.eli.testai.ui.components.BallisticMoaDotStyleIcon
-import com.eli.testai.ui.components.BallisticShotDotStyleIcon
 
 @Composable
 fun SettingsCanvasCard(
@@ -51,7 +51,7 @@ fun SettingsCanvasCard(
     val shotColor = remember(settings.shotDotColor) { Color(settings.shotDotColor.hex) }
     val moaColor = remember(settings.moaDotColor) { Color(settings.moaDotColor.hex) }
 
-    BallisticSpecHeaderCard(
+    BallisticSpecSection(
         title = stringResource(R.string.settings_category_canvas),
         icon = Icons.Default.Style,
         modifier = modifier

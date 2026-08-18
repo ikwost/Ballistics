@@ -11,9 +11,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
-import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
-import com.eli.testai.ui.components.picker.CustomValueInputContent
-import com.eli.testai.ui.components.picker.ParameterExplanation
+import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
+import com.eli.testai.core.ui.components.picker.CustomValueInputContent
+import com.eli.testai.core.ui.components.picker.ParameterExplanation
 
 @Composable
 fun <T> BallisticParameterDropdownField(

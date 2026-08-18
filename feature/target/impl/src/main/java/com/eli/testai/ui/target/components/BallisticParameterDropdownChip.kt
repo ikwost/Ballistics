@@ -10,9 +10,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDropdownChip
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
-import com.eli.testai.ui.components.picker.CustomValueInputContent
-import com.eli.testai.ui.components.picker.ParameterExplanation
+import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
+import com.eli.testai.core.ui.components.picker.CustomValueInputContent
+import com.eli.testai.core.ui.components.picker.ParameterExplanation
 
 /**
  * Dropdown selector chip integrating BallisticSpecDropdownChip with BallisticPickerBottomSheet and custom value inputs.

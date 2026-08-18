@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components.picker
+package com.eli.testai.core.ui.components.picker
 
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.util.UiText

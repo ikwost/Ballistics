@@ -56,6 +56,8 @@ kotlin {
 dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:common"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:ui"))
     implementation(project(":feature:target:impl"))
     implementation(project(":feature:ballistics:impl"))
     implementation(project(":feature:favorites:impl"))

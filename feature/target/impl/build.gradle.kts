@@ -27,6 +27,7 @@ android {
 dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:common"))
+    implementation(project(":core:ui"))
     implementation(project(":feature:target:api"))
     implementation(project(":feature:ballistics:api"))
 

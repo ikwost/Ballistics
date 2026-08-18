@@ -31,5 +31,4 @@ dependencies {
     api(libs.koin.core)
     api(libs.koin.android)
     api(libs.koin.androidx.compose)
-    api(project(":core:designsystem"))
 }

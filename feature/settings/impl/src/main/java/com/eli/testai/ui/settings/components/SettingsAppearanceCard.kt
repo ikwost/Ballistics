@@ -25,7 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecHeaderCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.domain.model.AppLanguage
 import com.eli.testai.domain.model.ThemeMode
@@ -38,7 +38,7 @@ fun SettingsAppearanceCard(
     onOpenLanguagePicker: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    BallisticSpecHeaderCard(
+    BallisticSpecSection(
         title = stringResource(R.string.settings_category_appearance),
         icon = Icons.Default.Palette,
         modifier = modifier

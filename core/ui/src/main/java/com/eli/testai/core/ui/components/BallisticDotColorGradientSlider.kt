@@ -1,4 +1,4 @@
-package com.eli.testai.ui.components
+package com.eli.testai.core.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring

@@ -52,6 +52,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.util.UiText
+import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.GunTypePreset
@@ -59,7 +60,6 @@ import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
 import com.eli.testai.ui.favorites.components.BallisticDistanceSection
 import com.eli.testai.ui.favorites.components.BallisticFirearmPlatformSection
