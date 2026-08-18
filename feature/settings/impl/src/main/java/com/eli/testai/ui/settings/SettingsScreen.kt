@@ -90,10 +90,12 @@ fun SettingsScreen(
     val settings = uiState.userSettings
     val snackbarHostState = remember { SnackbarHostState() }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(uiState.userMessages) {
         if (uiState.userMessages.isNotEmpty()) {
             val message = uiState.userMessages.first()
-            snackbarHostState.showSnackbar(message.message)
+            val text = message.message ?: message.messageResId?.let { context.getString(it, *message.formatArgs.toTypedArray()) } ?: ""
+            snackbarHostState.showSnackbar(text)
             onAction(SettingsUiAction.MessageConsumed(message.id))
         }
     }

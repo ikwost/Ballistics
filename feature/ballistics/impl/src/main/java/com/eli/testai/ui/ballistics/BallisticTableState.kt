@@ -2,13 +2,13 @@ package com.eli.testai.ui.ballistics
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
+import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.AngularCorrectionUnit
 import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.domain.model.BallisticTrajectoryParams
 import com.eli.testai.domain.model.BallisticTrajectoryResult
 import com.eli.testai.domain.model.TrajectoryUnitSystem
-
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
@@ -21,8 +21,6 @@ data class BallisticTransientState(
     val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
     val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA
 )
-
-data class UserMessage(val id: Long, val message: String)
 
 /**
  * Sealed UI State for Ballistic Trajectory Table Screen

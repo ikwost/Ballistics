@@ -1,5 +1,6 @@
 package com.eli.testai.ui.settings
 
+import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.AppLanguage
 import com.eli.testai.domain.model.CalibrationDotStyle
@@ -15,7 +16,6 @@ import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.model.UserSettings
-
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
@@ -31,8 +31,6 @@ sealed interface SettingsDialogState {
     @Serializable
     data object LanguagePicker : SettingsDialogState
 }
-
-data class UserMessage(val id: Long, val message: String)
 
 sealed interface SettingsUiState {
     data object Loading : SettingsUiState

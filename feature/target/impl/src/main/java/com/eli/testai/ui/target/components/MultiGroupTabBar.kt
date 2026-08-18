@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components
+﻿package com.eli.testai.ui.target.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -72,7 +72,7 @@ fun MultiGroupTabBar(
             ) {
                 Icon(
                     Icons.Default.Add,
-                    contentDescription = "Add Group",
+                    contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_target_add_group),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(end = 2.dp)
                 )
@@ -85,4 +85,8 @@ fun MultiGroupTabBar(
         }
     }
 }
+
+
+
+
 

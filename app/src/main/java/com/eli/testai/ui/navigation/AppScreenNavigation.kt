@@ -1,6 +1,5 @@
 package com.eli.testai.ui.navigation
 
-import android.content.Intent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -13,17 +12,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
 import com.eli.testai.ui.components.navigation.AppNavigationDrawer
@@ -50,17 +46,9 @@ object AppDestinations {
     @Serializable
     data object Favorites : NavKey
     @Serializable
-    data object AddProfile : NavKey
+    data class AddProfile(val profileId: String? = null) : NavKey
     @Serializable
     data object Settings : NavKey
-
-    /**
-     * Resolves external Intent / Deep-Link URI to target destination route.
-     */
-    fun fromIntent(intent: Intent?): NavKey {
-        val data = intent?.dataString ?: return TargetAnalysis
-        return if (data.contains("ballistics")) BallisticTable else TargetAnalysis
-    }
 }
 
 /**
@@ -69,13 +57,11 @@ object AppDestinations {
  */
 @Composable
 fun AppScreenNavigation(
-    initialIntent: Intent? = null,
+    startDestination: NavKey = AppDestinations.TargetAnalysis,
     targetViewModel: TargetAnalysisViewModel = koinViewModel(),
     tableViewModel: BallisticTableViewModel = koinViewModel()
 ) {
-    val startDestination = AppDestinations.fromIntent(initialIntent)
     val backStack = remember { androidx.compose.runtime.mutableStateListOf<NavKey>(startDestination) }
-    var activeEditingProfile by remember { mutableStateOf<ShootingProfile?>(null) }
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -182,8 +168,7 @@ fun AppScreenNavigation(
                                 backStack.add(AppDestinations.Favorites)
                             },
                             onNavigateToAddProfile = {
-                                activeEditingProfile = null
-                                backStack.add(AppDestinations.AddProfile)
+                                backStack.add(AppDestinations.AddProfile())
                             },
                             onNavigateToBallisticTable = {
                                 backStack.add(AppDestinations.BallisticTable)
@@ -205,12 +190,10 @@ fun AppScreenNavigation(
                                 backStack.removeLastOrNull()
                             },
                             onNavigateToAddProfile = {
-                                activeEditingProfile = null
-                                backStack.add(AppDestinations.AddProfile)
+                                backStack.add(AppDestinations.AddProfile())
                             },
                             onNavigateToEditProfile = { profile ->
-                                activeEditingProfile = profile
-                                backStack.add(AppDestinations.AddProfile)
+                                backStack.add(AppDestinations.AddProfile(profileId = profile.id))
                             },
                             onProfileApplied = {
                                 while(backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
@@ -219,14 +202,14 @@ fun AppScreenNavigation(
                             }
                         )
                     }
-                    entry<AppDestinations.AddProfile> {
+                    entry<AppDestinations.AddProfile> { navKey ->
                         AddProfileScreen(
-                            editingProfile = activeEditingProfile,
+                            profileId = navKey.profileId,
+                            activeCalibration = (targetViewModel.uiState.value as? TargetAnalysisUiState.Success)?.calibration,
                             onNavigateBack = {
                                 backStack.removeLastOrNull()
                             },
                             onProfileSaved = {
-                                activeEditingProfile = null
                                 backStack.removeLastOrNull()
                             }
                         )

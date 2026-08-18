@@ -1,6 +1,7 @@
 package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
+import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.MeasurementUnit
@@ -32,16 +33,6 @@ val GROUP_COLORS = listOf(
     0xFF29B6F6, // Blue
     0xFFFFD600, // Yellow
     0xFFE040FB  // Purple
-)
-
-/**
- * Consumable message for Snackbars
- */
-data class UserMessage(
-    val id: Long,
-    val messageResId: Int? = null,
-    val message: String? = null,
-    val formatArgs: List<Any> = emptyList()
 )
 
 /**

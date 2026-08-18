@@ -23,6 +23,7 @@ import com.eli.testai.core.ui.components.picker.BallisticMultiSelectBottomSheet
 import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.core.ui.components.picker.CustomValueInputContent
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
+import com.eli.testai.core.ui.title
 import com.eli.testai.domain.model.BallisticColumn
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState

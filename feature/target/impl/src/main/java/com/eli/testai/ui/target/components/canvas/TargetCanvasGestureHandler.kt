@@ -6,6 +6,7 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerInputScope
+import com.eli.testai.core.ui.toOffset
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
@@ -77,10 +78,10 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         val currentActiveGroupIndex = getActiveGroupIndex()
         val currentScannerQuad = getScannerQuad()
 
-        val p1Dot = toScreen(currentCalibration.referenceP1)
-        val p2Dot = toScreen(currentCalibration.referenceP2)
-        val activeAimPoint = toScreen(currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint)
-        val screenImpacts = currentImpacts.map { toScreen(it.offset) }
+        val p1Dot = toScreen(currentCalibration.referenceP1?.toOffset())
+        val p2Dot = toScreen(currentCalibration.referenceP2?.toOffset())
+        val activeAimPoint = toScreen(currentGroups.getOrNull(currentActiveGroupIndex)?.aimPoint?.toOffset())
+        val screenImpacts = currentImpacts.map { toScreen(it.offset.toOffset()) }
 
         if (isScannerMode) {
             val quad = currentScannerQuad

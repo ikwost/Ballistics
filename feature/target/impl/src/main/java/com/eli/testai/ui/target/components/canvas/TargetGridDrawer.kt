@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import com.eli.testai.core.ui.toOffset
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.TargetImageCoordinateUtil
 import kotlin.math.hypot
@@ -25,8 +26,8 @@ fun DrawScope.drawPhysicalTargetGrid(
     val bitmapW = targetBitmap?.width?.toFloat() ?: canvasWidth
     val bitmapH = targetBitmap?.height?.toFloat() ?: canvasHeight
 
-    val p1Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1, bitmapW, bitmapH, canvasWidth, canvasHeight)
-    val p2Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2, bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p1Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p2Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
 
     val (gridSpacing, startX, startY) = if (p1Dot != null && p2Dot != null && calibration.referenceLength > 0f) {
         val dist = hypot((p2Dot.x - p1Dot.x).toDouble(), (p2Dot.y - p1Dot.y).toDouble()).toFloat()

@@ -1,12 +1,13 @@
-﻿package com.eli.testai
+package com.eli.testai
 
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.database.TargetDatabase
 import com.eli.testai.data.repository.OfflineFirstTargetRepository
 import com.eli.testai.data.repository.OfflineFirstUserSettingsRepository
-import com.eli.testai.data.repository.TargetRepository
-import com.eli.testai.data.repository.UserSettingsRepository
 import com.eli.testai.data.scanner.AndroidDocumentScannerEngine
+import com.eli.testai.data.util.TargetImageFileHelper
+import com.eli.testai.domain.repository.TargetRepository
+import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.DocumentScannerEngine
 import com.eli.testai.domain.scanner.TargetScannerManager
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
@@ -22,14 +23,13 @@ import com.eli.testai.ui.favorites.AddEditProfileViewModel
 import com.eli.testai.ui.favorites.FavoritesViewModel
 import com.eli.testai.ui.settings.SettingsViewModel
 import com.eli.testai.ui.target.TargetAnalysisViewModel
-import com.eli.testai.util.TargetImageFileHelper
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
@@ -86,43 +86,14 @@ val appModule = module {
     factoryOf(::ValidateProfileInputUseCase)
 
     // ViewModels
-    viewModel { 
-        BallisticTableViewModel(
-            calculateBallisticTrajectoryUseCase = get(),
-            targetRepository = get(),
-            savedStateHandle = get()
-        ) 
-    }
-    viewModel { 
-        AddEditProfileViewModel(
-            saveFavoriteProfileUseCase = get(),
-            validateProfileInputUseCase = get(),
-            imageFileHelper = get()
-        ) 
-    }
-    viewModel { 
-        FavoritesViewModel(
-            getFavoritesUseCase = get(),
-            deleteFavoriteProfileUseCase = get(),
-            selectActiveProfileUseCase = get()
-        ) 
-    }
-    viewModel { 
-        SettingsViewModel(
-            settingsRepository = get(),
-            savedStateHandle = get()
-        ) 
-    }
-    viewModel { 
-        TargetAnalysisViewModel(
-            scannerManager = get(),
-            calculateShotGroupUseCase = get(),
-            repository = get(),
-            rotateTargetImageUseCase = get(),
-            userSettingsRepository = get(),
-            savedStateHandle = get()
-        ) 
-    }
+    viewModelOf(::BallisticTableViewModel)
+    viewModelOf(::AddEditProfileViewModel)
+    viewModelOf(::FavoritesViewModel)
+    viewModelOf(::SettingsViewModel)
+    viewModelOf(::TargetAnalysisViewModel)
+    viewModelOf(::MainActivityViewModel)
 }
+
+
 
 

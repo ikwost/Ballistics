@@ -3,6 +3,7 @@ package com.eli.testai.ui.favorites
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DistanceUnit
@@ -10,7 +11,6 @@ import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.RiserPreset
-import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
@@ -18,7 +18,6 @@ import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshot
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshotMapper
 import com.eli.testai.ui.favorites.util.ProfileUnitConverter
-import com.eli.testai.util.TargetImageFileHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +25,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
@@ -35,7 +35,8 @@ import kotlin.math.roundToInt
 class AddEditProfileViewModel (
     private val saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase,
     private val validateProfileInputUseCase: ValidateProfileInputUseCase,
-    private val imageFileHelper: TargetImageFileHelper
+    private val imageFileHelper: TargetImageFileHelper,
+    private val repository: com.eli.testai.domain.repository.TargetRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddEditProfileUiState())
@@ -49,14 +50,19 @@ class AddEditProfileViewModel (
     private val pendingImageDeletions = java.util.Collections.synchronizedList(mutableListOf<String>())
 
     fun initWithProfile(
-        editingProfile: ShootingProfile?,
+        profileId: String?,
         activeCalibration: TargetCalibration?
     ) {
         if (isInitialized) return
         isInitialized = true
 
-        val isEditing = editingProfile != null
-        val profileTitle = editingProfile?.title ?: activeCalibration?.metadata?.rifleName ?: ""
+        viewModelScope.launch {
+            val editingProfile = profileId?.let { id ->
+                repository.getShootingProfiles().first().find { it.id == id }
+            }
+
+            val isEditing = editingProfile != null
+            val profileTitle = editingProfile?.title ?: activeCalibration?.metadata?.rifleName ?: ""
 
         val selectedGunType = editingProfile?.let { entity ->
             GunTypePreset.entries.find { it.name == entity.gunTypeName }
@@ -121,8 +127,9 @@ class AddEditProfileViewModel (
             isModified = false
         )
 
-        initialSnapshot = ProfileFormSnapshotMapper.fromState(initialState)
-        _uiState.value = initialState
+            initialSnapshot = ProfileFormSnapshotMapper.fromState(initialState)
+            _uiState.value = initialState
+        }
     }
 
     private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {
@@ -486,5 +493,7 @@ class AddEditProfileViewModel (
         }
     }
 }
+
+
 
 

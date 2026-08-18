@@ -1,12 +1,12 @@
-﻿package com.eli.testai.ui.favorites
+package com.eli.testai.ui.favorites
 
-import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
@@ -111,6 +111,7 @@ class FavoritesViewModelTest {
         assertTrue(repository.items.isEmpty())
     }
 }
+
 
 
 

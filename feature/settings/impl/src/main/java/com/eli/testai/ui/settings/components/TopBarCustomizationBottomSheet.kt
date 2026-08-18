@@ -1,4 +1,4 @@
-package com.eli.testai.ui.settings.components
+﻿package com.eli.testai.ui.settings.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -245,7 +245,7 @@ fun TopBarCustomizationBottomSheet(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.KeyboardArrowUp,
-                                                contentDescription = "Move Up",
+                                                contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_settings_move_up),
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
@@ -265,7 +265,7 @@ fun TopBarCustomizationBottomSheet(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.KeyboardArrowDown,
-                                                contentDescription = "Move Down",
+                                                contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_settings_move_down),
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
@@ -325,7 +325,7 @@ fun TopBarCustomizationBottomSheet(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.DragHandle,
-                                            contentDescription = "Long press and drag to reorder",
+                                            contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_settings_long_press_reorder),
                                             tint = if (isBeingDragged) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                             modifier = Modifier.size(24.dp)
                                         )
@@ -355,4 +355,8 @@ fun TopBarCustomizationBottomSheet(
         }
     }
 }
+
+
+
+
 

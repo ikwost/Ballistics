@@ -13,6 +13,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.ui.toOffset
 import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.ShotDotStyle
@@ -55,8 +56,8 @@ fun DrawScope.drawShotGroupsOverlay(
     val bitmapW = targetBitmap.width.toFloat()
     val bitmapH = targetBitmap.height.toFloat()
 
-    val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1, bitmapW, bitmapH, canvasWidth, canvasHeight)
-    val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2, bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
     val pixelsPerInch = if (p1 != null && p2 != null && calibration.referenceLengthInches > 0f) {
         hypot((p2.x - p1.x).toDouble(), (p2.y - p1.y).toDouble()).toFloat() / calibration.referenceLengthInches
     } else {
@@ -71,7 +72,7 @@ fun DrawScope.drawShotGroupsOverlay(
         val shotColor = shotDotColorOverride ?: groupColor
         val isActiveGroup = groupIdx == activeGroupIndex
 
-        val screenAimPoint = TargetImageCoordinateUtil.normalizedToCanvasOrNull(group.aimPoint, bitmapW, bitmapH, canvasWidth, canvasHeight)
+        val screenAimPoint = TargetImageCoordinateUtil.normalizedToCanvasOrNull(group.aimPoint?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
 
         screenAimPoint?.let { poa ->
             drawAimDotPoint(pos = poa, style = aimDotStyle, color = aimColor, shadowColor = SHADOW_COLOR, isActiveGroup = isActiveGroup)
@@ -92,7 +93,7 @@ fun DrawScope.drawShotGroupsOverlay(
         }
 
         val screenImpacts: List<Offset> = group.impacts.map { imp ->
-            TargetImageCoordinateUtil.normalizedToCanvas(imp.offset, bitmapW, bitmapH, canvasWidth, canvasHeight)
+            TargetImageCoordinateUtil.normalizedToCanvas(imp.offset.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
         }
 
         group.result?.let { groupRes ->

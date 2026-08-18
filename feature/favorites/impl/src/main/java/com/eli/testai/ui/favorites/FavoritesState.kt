@@ -1,11 +1,9 @@
 package com.eli.testai.ui.favorites
 
+import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.model.ShootingProfile
-
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-
-data class UserMessage(val id: Long, val message: String)
 
 sealed interface FavoritesUiState {
     data object Loading : FavoritesUiState

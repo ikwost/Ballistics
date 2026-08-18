@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components.canvas
+﻿package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -71,14 +72,14 @@ fun TargetCanvasEmptyState(
         }
         Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = "No Target Photo Selected",
+            text = stringResource(com.eli.testai.core.common.R.string.target_no_photo_selected),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "Add a target photo to calibrate scale & measure shot groups:",
+            text = stringResource(com.eli.testai.core.common.R.string.target_add_photo_instruction),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -101,7 +102,7 @@ fun TargetCanvasEmptyState(
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "Add Target Photo",
+                text = stringResource(com.eli.testai.core.common.R.string.btn_target_add_photo),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -128,7 +129,7 @@ fun TargetCanvasEmptyState(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Gallery",
+                    text = stringResource(com.eli.testai.core.common.R.string.btn_target_gallery),
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = sharedFontSize),
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -156,7 +157,7 @@ fun TargetCanvasEmptyState(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Camera",
+                    text = stringResource(com.eli.testai.core.common.R.string.btn_target_camera),
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = sharedFontSize),
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -183,4 +184,7 @@ private fun TargetCanvasEmptyStatePreview() {
         )
     }
 }
+
+
+
 

@@ -419,4 +419,23 @@
     <string name="haptic_feedback_desc">Tactile vibration when tapping target canvas</string>
     <string name="auto_magnifier_desc">Show magnified lens loupe when positioning points</string>
     <string name="err_scanner_crop_failed">Failed to crop target image. Please try again.</string>
+    <string name="target_no_photo_selected">No Target Photo Selected</string>
+    <string name="target_add_photo_instruction">Add a target photo to calibrate scale &amp; measure shot groups:</string>
+    <string name="btn_target_add_photo">Add Target Photo</string>
+    <string name="btn_target_gallery">Gallery</string>
+    <string name="btn_target_camera">Camera</string>
+    <string name="cd_ballistics_clear_inspection">Clear Inspection</string>
+    <string name="cd_settings_move_up">Move Up</string>
+    <string name="cd_settings_move_down">Move Down</string>
+    <string name="cd_settings_long_press_reorder">Long press and drag to reorder</string>
+    <string name="cd_target_undo_back">Undo / Back</string>
+    <string name="cd_target_toggle_info">Toggle Bottom Info View</string>
+    <string name="cd_target_zoom_in">Zoom In</string>
+    <string name="cd_target_zoom_out">Zoom Out</string>
+    <string name="cd_target_rotate_90">Rotate Photo 90°</string>
+    <string name="cd_target_manual_crop">Manual Crop &amp; Perspective</string>
+    <string name="cd_target_reset_zoom">Reset Zoom</string>
+    <string name="cd_target_discard_scan">Discard Scan</string>
+    <string name="cd_target_approve_scan">Approve Scan &amp; Crop</string>
+    <string name="cd_target_add_group">Add Group</string>
 </resources>

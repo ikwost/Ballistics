@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components.canvas
+﻿package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -15,6 +15,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -50,7 +51,7 @@ fun TargetCanvasScannerControls(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Discard Scan",
+                        contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_target_discard_scan),
                         tint = MaterialTheme.colorScheme.error
                     )
                 }
@@ -61,7 +62,7 @@ fun TargetCanvasScannerControls(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = "Approve Scan & Crop",
+                        contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_target_approve_scan),
                         tint = if (isQuadValid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
                     )
                 }
@@ -69,4 +70,7 @@ fun TargetCanvasScannerControls(
         }
     }
 }
+
+
+
 

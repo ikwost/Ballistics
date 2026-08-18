@@ -3,29 +3,15 @@ package com.eli.testai.ui.target
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import com.eli.testai.data.repository.TargetRepository
-import com.eli.testai.data.repository.UserSettingsRepository
-import com.eli.testai.domain.model.AimDotStyle
-import com.eli.testai.domain.model.AppLanguage
-import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.DataError
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.DotColorPreset
-import com.eli.testai.domain.model.ImpactMarkerColor
-import com.eli.testai.domain.model.ImpactMarkerStyle
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.MeasurementUnitSystem
-import com.eli.testai.domain.model.MoaDotStyle
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.ThemeMode
-import com.eli.testai.domain.model.TopBarAction
-import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.domain.repository.TargetRepository
+import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.TargetScannerManager
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
@@ -194,28 +180,9 @@ private class FakeTargetRepository(
 private class FakeUserSettingsRepository(
     override val userSettings: StateFlow<UserSettings>
 ) : UserSettingsRepository {
-    override suspend fun updateThemeMode(themeMode: ThemeMode) {}
-    override suspend fun updateLanguage(language: AppLanguage) {}
-    override suspend fun updateUnitSystem(unitSystem: MeasurementUnitSystem) {}
-    override suspend fun updateScaleUnit(scaleUnit: MeasurementUnit) {}
-    override suspend fun updateDistanceUnit(distanceUnit: DistanceUnit) {}
-    override suspend fun updateTurretIncrement(turretIncrement: TurretIncrement) {}
-    override suspend fun updateHideInlineMetricButtons(hide: Boolean) {}
-    override suspend fun updateVisibleTopBarActions(actions: List<TopBarAction>) {}
-    override suspend fun updateCalibrationDotStyle(style: CalibrationDotStyle) {}
-    override suspend fun updateCalibrationDotColor(color: DotColorPreset) {}
-    override suspend fun updateAimDotStyle(style: AimDotStyle) {}
-    override suspend fun updateAimDotColor(color: DotColorPreset) {}
-    override suspend fun updateShotDotStyle(style: ShotDotStyle) {}
-    override suspend fun updateShotDotColor(color: DotColorPreset) {}
-    override suspend fun updateMoaDotStyle(style: MoaDotStyle) {}
-    override suspend fun updateMoaDotColor(color: DotColorPreset) {}
-    override suspend fun updateImpactMarkerStyle(style: ImpactMarkerStyle) {}
-    override suspend fun updateImpactMarkerColor(color: ImpactMarkerColor) {}
-    override suspend fun updateShowImpactNumbers(show: Boolean) {}
-    override suspend fun updateHapticFeedback(enabled: Boolean) {}
-    override suspend fun updateAutoMagnifier(enabled: Boolean) {}
+    override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {}
     override suspend fun resetToDefaults() {}
 }
+
 
 

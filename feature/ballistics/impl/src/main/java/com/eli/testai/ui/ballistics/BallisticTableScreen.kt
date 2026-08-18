@@ -44,7 +44,8 @@ fun BallisticTableRoute(
     LaunchedEffect(messages) {
         if (!messages.isNullOrEmpty()) {
             val message = messages.first()
-            snackbarHostState.showSnackbar(message.message)
+            val text = message.message ?: message.messageResId?.let { context.getString(it, *message.formatArgs.toTypedArray()) } ?: ""
+            snackbarHostState.showSnackbar(text)
             viewModel.onAction(BallisticTableUiAction.MessageConsumed(message.id))
         }
     }

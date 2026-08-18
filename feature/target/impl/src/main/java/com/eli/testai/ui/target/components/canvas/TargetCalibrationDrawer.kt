@@ -13,6 +13,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.ui.toOffset
 import com.eli.testai.domain.model.CalibrationDotStyle
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.TargetCalibration
@@ -48,8 +49,8 @@ fun DrawScope.drawCalibrationOverlay(
     val bitmapW = targetBitmap?.width?.toFloat() ?: canvasWidth
     val bitmapH = targetBitmap?.height?.toFloat() ?: canvasHeight
 
-    val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1, bitmapW, bitmapH, canvasWidth, canvasHeight)
-    val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2, bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
 
     val (lineTangent, lineNormal) = if (p1 != null && p2 != null) {
         val dx = p2.x - p1.x

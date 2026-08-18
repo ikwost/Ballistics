@@ -1,0 +1,118 @@
+package com.eli.testai.domain.usecase
+
+import com.eli.testai.domain.model.BallisticError
+import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.Result
+import com.eli.testai.domain.model.ShotGroupResult
+import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.util.BallisticMath
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
+
+/**
+ * Mandatory Domain Use Case enforcing Ballistic-X precision target analysis math.
+ * Single responsibility: Orchestrates Extreme Spread MOA/MIL/Inches, MPI, and Turret Clicks calculation via BallisticMath.
+ * Main-safe execution guaranteed via DefaultDispatcher.
+ */
+class CalculateShotGroupUseCase (
+    private val defaultDispatcher: CoroutineDispatcher
+) {
+
+    suspend operator fun invoke(
+        impacts: List<BulletImpact>,
+        calibration: TargetCalibration,
+        aimPoint: com.eli.testai.domain.model.PointF? = null
+    ): Result<ShotGroupResult, BallisticError> = withContext(defaultDispatcher) {
+        if (calibration.referenceP1 == null || calibration.referenceP2 == null) {
+            return@withContext Result.Error(BallisticError.ReferencePointsMissing)
+        }
+
+        if (impacts.isEmpty()) {
+            return@withContext Result.Error(BallisticError.ZeroImpactsProvided)
+        }
+
+        val bmpW = 1000f
+        val bmpH = 1000f
+
+        val normP1 = calibration.referenceP1 ?: return@withContext Result.Error(BallisticError.ReferencePointsMissing)
+        val normP2 = calibration.referenceP2 ?: return@withContext Result.Error(BallisticError.ReferencePointsMissing)
+
+        val p1 = com.eli.testai.domain.model.PointF(normP1.x * bmpW, normP1.y * bmpH)
+        val p2 = com.eli.testai.domain.model.PointF(normP2.x * bmpW, normP2.y * bmpH)
+
+        val bitmapImpacts = impacts.map { imp ->
+            imp.copy(offset = com.eli.testai.domain.model.PointF(imp.offset.x * bmpW, imp.offset.y * bmpH))
+        }
+
+        // 1. Calculate Pixels-per-Inch Ratio
+        val pixelsPerInch = BallisticMath.calculateRefPixelsPerInch(p1, p2, calibration.referenceLengthInches)
+        if (pixelsPerInch <= 0f) {
+            return@withContext Result.Error(BallisticError.InvalidPixelsPerInch)
+        }
+
+        // 2. Find Furthest Pair & Extreme Spread
+        val spreadResult = BallisticMath.calculateExtremeSpread(
+            impacts = bitmapImpacts,
+            pixelsPerInch = pixelsPerInch,
+            distanceYards = calibration.distanceYards
+        )
+
+        // 3. Precision Angular Unit Conversions
+        val inchesPerMOAAtDistance = BallisticMath.inchesPerMOAAtDistance(calibration.distanceYards)
+
+        // 4. Mean Point of Impact (MPI)
+        val defaultCenter = com.eli.testai.domain.model.PointF((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f)
+        val rawAimPoint = aimPoint ?: calibration.aimPoint
+        val centerPoint = if (rawAimPoint != null) {
+            com.eli.testai.domain.model.PointF(rawAimPoint.x * bmpW, rawAimPoint.y * bmpH)
+        } else {
+            defaultCenter
+        }
+        val mpiOffsetInches = BallisticMath.calculateMeanPointOfImpact(
+            impacts = bitmapImpacts,
+            centerPoint = centerPoint,
+            pixelsPerInch = pixelsPerInch
+        )
+
+        // 5. Trajectory Height Over Bore (HOB) Analysis
+        val expectedTrajectoryOffsetInches = BallisticMath.calculateExpectedTrajectoryOffset(
+            distanceYards = calibration.distanceYards,
+            zeroDistanceYards = calibration.zeroDistanceYards,
+            sightHeightInches = calibration.sightHeightInches
+        )
+
+        val netElevationOffsetInches = mpiOffsetInches.yInches - expectedTrajectoryOffsetInches
+        val windageMOA = mpiOffsetInches.xInches / inchesPerMOAAtDistance
+        val elevationMOA = netElevationOffsetInches / inchesPerMOAAtDistance
+
+        val windageClicks = BallisticMath.calculateTurretClicks(windageMOA, calibration.turretIncrement.stepMOA)
+        val elevationClicks = BallisticMath.calculateTurretClicks(elevationMOA, calibration.turretIncrement.stepMOA)
+
+        // Military Iron Sight Adjustments
+        val isArIronSights = calibration.gunType == com.eli.testai.domain.model.GunTypePreset.AR15 && calibration.isRiserAbsent
+        val frontSightElevationClicks = if (isArIronSights) {
+            (elevationMOA / 1.25f).roundToInt()
+        } else null
+
+        val result = ShotGroupResult(
+            extremeSpreadInches = spreadResult.extremeSpreadInches,
+            extremeSpreadMOA = spreadResult.extremeSpreadMOA,
+            extremeSpreadMIL = spreadResult.extremeSpreadMIL,
+            meanPointOfImpactXInches = mpiOffsetInches.xInches,
+            meanPointOfImpactYInches = mpiOffsetInches.yInches,
+            elevationOffsetMOA = elevationMOA,
+            windageOffsetMOA = windageMOA,
+            elevationClicks = elevationClicks,
+            windageClicks = windageClicks,
+            frontSightElevationClicks = frontSightElevationClicks,
+            turretIncrement = calibration.turretIncrement,
+            shotCount = impacts.size,
+            furthestShotIndexA = spreadResult.indexA,
+            furthestShotIndexB = spreadResult.indexB,
+            expectedTrajectoryOffsetInches = expectedTrajectoryOffsetInches
+        )
+
+        Result.Success(result)
+    }
+}

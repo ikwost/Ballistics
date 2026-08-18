@@ -1,6 +1,5 @@
-﻿package com.eli.testai.ui.favorites
+package com.eli.testai.ui.favorites
 
-import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DataError
@@ -9,6 +8,7 @@ import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -85,7 +85,7 @@ class AddEditProfileViewModelTest {
         repository = FakeTargetRepository()
         saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
         val validateUseCase = com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase()
-        val imageFileHelper = com.eli.testai.util.TargetImageFileHelper(
+        val imageFileHelper = com.eli.testai.data.util.TargetImageFileHelper(
             androidx.test.core.app.ApplicationProvider.getApplicationContext(),
             testDispatcher
         )
@@ -289,6 +289,8 @@ class AddEditProfileViewModelTest {
         assertNull(viewModel.uiState.value.activeSectionInfo)
     }
 }
+
+
 
 
 

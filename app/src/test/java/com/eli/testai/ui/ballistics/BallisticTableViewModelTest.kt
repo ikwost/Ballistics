@@ -1,7 +1,6 @@
 package com.eli.testai.ui.ballistics
 
 import app.cash.turbine.test
-import com.eli.testai.data.repository.TargetRepository
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.DataError
 import com.eli.testai.domain.model.Result
@@ -10,6 +9,7 @@ import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TrajectoryUnitSystem
+import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -149,5 +149,6 @@ class BallisticTableViewModelTest {
         }
     }
 }
+
 
 

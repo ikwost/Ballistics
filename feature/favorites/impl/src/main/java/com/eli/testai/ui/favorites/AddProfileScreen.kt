@@ -53,11 +53,13 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.util.UiText
 import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
+import com.eli.testai.core.ui.displayName
+import com.eli.testai.core.ui.label
+import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.RiserPreset
-import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
@@ -68,7 +70,6 @@ import com.eli.testai.ui.favorites.components.BallisticOpticsMountingSection
 import com.eli.testai.ui.favorites.components.BallisticProfilePhotoHeader
 import com.eli.testai.ui.favorites.components.BallisticSpecSectionExplanationBottomSheet
 import com.eli.testai.ui.favorites.components.BallisticSpecSectionParamInfoItem
-import com.eli.testai.util.TargetImageFileHelper
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -76,7 +77,7 @@ import org.koin.androidx.compose.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddProfileScreen(
-    editingProfile: ShootingProfile? = null,
+    profileId: String? = null,
     activeCalibration: TargetCalibration? = null,
     onNavigateBack: () -> Unit,
     onProfileSaved: () -> Unit,
@@ -87,8 +88,8 @@ fun AddProfileScreen(
     val scope = rememberCoroutineScope()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(editingProfile, activeCalibration) {
-        viewModel.initWithProfile(editingProfile, activeCalibration)
+    LaunchedEffect(profileId, activeCalibration) {
+        viewModel.initWithProfile(profileId, activeCalibration)
     }
 
     LaunchedEffect(Unit) {
@@ -505,4 +506,5 @@ fun AddProfileScreen(
         )
     }
 }
+
 

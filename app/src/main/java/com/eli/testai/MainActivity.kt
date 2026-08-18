@@ -12,34 +12,35 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.data.repository.UserSettingsRepository
 import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.ui.navigation.AppScreenNavigation
-import org.koin.android.ext.android.inject
+import org.koin.androidx.compose.koinViewModel
 
 class MainActivity : ComponentActivity() {
-
-    val settingsRepository: UserSettingsRepository by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val userSettings by settingsRepository.userSettings.collectAsStateWithLifecycle()
+            val viewModel: MainActivityViewModel = koinViewModel()
+            val userSettings by viewModel.userSettings.collectAsStateWithLifecycle()
             val isDark = when (userSettings.themeMode) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
                 ThemeMode.DARK -> true
             }
 
+            val startDestination = viewModel.resolveDeepLink(intent)
+
             TestAiTheme(darkTheme = isDark) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    AppScreenNavigation(initialIntent = intent)
+                    AppScreenNavigation(startDestination = startDestination)
                 }
             }
         }
     }
 }
+

@@ -42,6 +42,8 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedCont
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.components.BallisticUnitTextField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
+import com.eli.testai.core.ui.displayName
+import com.eli.testai.core.ui.label
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TrajectoryUnitSystem

@@ -3,11 +3,11 @@ package com.eli.testai.ui.ballistics
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-
-import com.eli.testai.data.repository.TargetRepository
+import com.eli.testai.core.ui.serializedState
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShootingProfile
+import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,8 +23,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallisticTableViewModel (
     private val calculateBallisticTrajectoryUseCase: CalculateBallisticTrajectoryUseCase,
@@ -33,27 +33,17 @@ class BallisticTableViewModel (
 ) : ViewModel() {
 
     private val TRANSIENT_STATE_KEY = "transient_state"
-    var transientState: BallisticTransientState
-        get() {
-            val jsonStr = savedStateHandle.get<String>(TRANSIENT_STATE_KEY)
-            return if (jsonStr != null) {
-                try {
-                    kotlinx.serialization.json.Json.decodeFromString(jsonStr)
-                } catch (e: Exception) { BallisticTransientState() }
-            } else BallisticTransientState()
-        }
-        private set(value) {
-            savedStateHandle[TRANSIENT_STATE_KEY] = kotlinx.serialization.json.Json.encodeToString(value)
-        }
+    
+    var transientState: BallisticTransientState by savedStateHandle.serializedState(TRANSIENT_STATE_KEY) {
+        BallisticTransientState()
+    }
+        private set
+
+    val messageManager = com.eli.testai.core.ui.UiMessageManager()
 
     private val transientStateFlow = MutableStateFlow(transientState)
-    private val userMessages = MutableStateFlow<List<UserMessage>>(emptyList())
     private val retryTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     private var isFirstLoad = true
-
-    private fun showMessage(msg: String) {
-        userMessages.update { it + UserMessage(id = System.currentTimeMillis(), message = msg) }
-    }
 
     private fun updateTransientState(block: (BallisticTransientState) -> BallisticTransientState) {
         transientState = block(transientState)
@@ -80,13 +70,13 @@ class BallisticTableViewModel (
                                     if (isFirstLoad) {
                                         throw Exception("Failed to calculate trajectory.")
                                     } else {
-                                        showMessage("Failed to calculate trajectory.")
+                                        messageManager.showMessage("Failed to calculate trajectory.")
                                     }
                                 }
                             }
                         }
                     },
-                userMessages
+                messageManager.messages
             ) { transient, trajectoryResult, messages ->
                 BallisticTableUiState.Success(
                     params = transient.params,
@@ -199,7 +189,7 @@ class BallisticTableViewModel (
                         )
                     }
                 } else {
-                    showMessage("Invalid custom distance.")
+                    messageManager.showMessage("Invalid custom distance.")
                 }
             }
             is BallisticTableUiAction.RemoveCustomDistance -> {
@@ -209,11 +199,10 @@ class BallisticTableViewModel (
                 }
             }
             is BallisticTableUiAction.MessageConsumed -> {
-                userMessages.update { messages ->
-                    messages.filterNot { it.id == action.messageId }
-                }
+                messageManager.onMessageConsumed(action.messageId)
             }
         }
     }
 }
+
 

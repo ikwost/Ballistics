@@ -53,7 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
@@ -61,6 +61,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
+import com.eli.testai.core.ui.displayName
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TurretIncrement
@@ -105,10 +106,12 @@ fun FavoritesScreen(
 
     val userMessages = (uiState as? FavoritesUiState.Loaded)?.userMessages ?: emptyList()
 
+    val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(userMessages) {
         if (userMessages.isNotEmpty()) {
             val message = userMessages.first()
-            snackbarHostState.showSnackbar(message.message)
+            val text = message.message ?: message.messageResId?.let { context.getString(it, *message.formatArgs.toTypedArray()) } ?: ""
+            snackbarHostState.showSnackbar(text)
             onAction(FavoritesUiAction.MessageConsumed(message.id))
         }
     }

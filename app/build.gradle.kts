@@ -56,6 +56,9 @@ kotlin {
 dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:common"))
+    implementation(project(":core:model"))
+    implementation(project(":core:domain"))
+    implementation(project(":core:data"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))
     implementation(project(":feature:target:impl"))
@@ -92,7 +95,7 @@ dependencies {
     testImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.junit)
-    testImplementation("io.mockk:mockk:1.13.11")
+    testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
     testImplementation(libs.robolectric)

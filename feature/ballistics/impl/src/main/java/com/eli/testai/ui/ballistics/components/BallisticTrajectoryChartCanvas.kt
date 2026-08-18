@@ -1,4 +1,4 @@
-package com.eli.testai.ui.ballistics.components
+﻿package com.eli.testai.ui.ballistics.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -494,7 +494,7 @@ fun BallisticTrajectoryChartCanvas(
                                     )
                                 }
                                 Text(
-                                    text = "$velocityStr ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ ${pt.flightTimeMs.toInt()}ms",
+                                    text = "$velocityStr ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ ${pt.flightTimeMs.toInt()}ms",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 10.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -508,7 +508,7 @@ fun BallisticTrajectoryChartCanvas(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Clear Inspection",
+                                contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_ballistics_clear_inspection),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -519,4 +519,8 @@ fun BallisticTrajectoryChartCanvas(
         }
     }
 }
+
+
+
+
 

@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
 class FavoritesViewModel (
     private val getFavoritesUseCase: GetFavoritesUseCase,
     private val selectActiveProfileUseCase: SelectActiveProfileUseCase,
@@ -22,17 +22,13 @@ class FavoritesViewModel (
 ) : ViewModel() {
 
     private val isRefreshing = MutableStateFlow(false)
-    private val userMessages = MutableStateFlow<List<UserMessage>>(emptyList())
-
-    private fun showMessage(msg: String) {
-        userMessages.update { it + UserMessage(id = System.currentTimeMillis(), message = msg) }
-    }
+    val messageManager = com.eli.testai.core.ui.UiMessageManager()
 
     val uiState: StateFlow<FavoritesUiState> = combine(
         getFavoritesUseCase.getProfiles(),
         getFavoritesUseCase.activeProfile,
         isRefreshing,
-        userMessages
+        messageManager.messages
     ) { profiles, activeProfile, refreshing, messages ->
         FavoritesUiState.Loaded(
             profiles = profiles.toImmutableList(),
@@ -42,7 +38,7 @@ class FavoritesViewModel (
         ) as FavoritesUiState
     }
     .onStart { /* Handled by UseCases */ }
-    .catch { emit(FavoritesUiState.Error(it.message ?: "Failed to load profiles") as FavoritesUiState) }
+    .catch { messageManager.showMessage(it.message ?: "Failed to load profiles") }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -58,13 +54,14 @@ class FavoritesViewModel (
             }
             is FavoritesUiAction.DeleteProfile -> {
                 viewModelScope.launch {
-                    deleteFavoriteProfileUseCase(action.id)
+                    val result = deleteFavoriteProfileUseCase(action.id)
+                    if (result is com.eli.testai.domain.model.Result.Error<*>) {
+                        messageManager.showMessage("Failed to delete profile.")
+                    }
                 }
             }
             is FavoritesUiAction.MessageConsumed -> {
-                userMessages.update { messages ->
-                    messages.filterNot { it.id == action.messageId }
-                }
+                messageManager.onMessageConsumed(action.messageId)
             }
         }
     }

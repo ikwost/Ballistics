@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
+import com.eli.testai.core.ui.displayName
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.GunTypePreset

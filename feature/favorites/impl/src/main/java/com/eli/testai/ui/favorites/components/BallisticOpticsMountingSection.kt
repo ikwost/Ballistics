@@ -9,6 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.ui.label
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TurretIncrement

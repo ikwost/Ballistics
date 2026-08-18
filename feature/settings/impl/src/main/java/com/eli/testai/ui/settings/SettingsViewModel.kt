@@ -2,11 +2,9 @@ package com.eli.testai.ui.settings
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.data.repository.UserSettingsRepository
+import com.eli.testai.domain.repository.UserSettingsRepository
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -14,14 +12,16 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
 class SettingsViewModel (
     private val settingsRepository: UserSettingsRepository,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val DIALOG_STATE_KEY = "dialog_state"
+
+    val messageManager = com.eli.testai.core.ui.UiMessageManager()
 
     private val dialogStateFlow = savedStateHandle.getStateFlow<String?>(DIALOG_STATE_KEY, null)
         .map { jsonStr ->
@@ -32,12 +32,6 @@ class SettingsViewModel (
             } else SettingsDialogState.None
         }
 
-    private val userMessages = MutableStateFlow<List<UserMessage>>(emptyList())
-
-    private fun showMessage(msg: String) {
-        userMessages.update { it + UserMessage(id = System.currentTimeMillis(), message = msg) }
-    }
-
     private fun updateDialogState(state: SettingsDialogState) {
         savedStateHandle[DIALOG_STATE_KEY] = kotlinx.serialization.json.Json.encodeToString(state)
     }
@@ -45,7 +39,7 @@ class SettingsViewModel (
     val uiState: StateFlow<SettingsUiState> = combine(
         settingsRepository.userSettings,
         dialogStateFlow,
-        userMessages
+        messageManager.messages
     ) { settings, dialog, messages ->
         SettingsUiState.Success(
             userSettings = settings,
@@ -54,7 +48,7 @@ class SettingsViewModel (
         ) as SettingsUiState
     }
     .onStart { /* Declarative stream initialization */ }
-    .catch { showMessage(it.message ?: "An error occurred loading settings") }
+    .catch { messageManager.showMessage(it.message ?: "An error occurred loading settings") }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -70,52 +64,50 @@ class SettingsViewModel (
             SettingsUiAction.ShowLanguagePicker -> updateDialogState(SettingsDialogState.LanguagePicker)
             SettingsUiAction.DismissLanguagePicker -> updateDialogState(SettingsDialogState.None)
             is SettingsUiAction.MessageConsumed -> {
-                userMessages.update { messages ->
-                    messages.filterNot { it.id == action.messageId }
-                }
+                messageManager.onMessageConsumed(action.messageId)
             }
 
             else -> viewModelScope.launch {
                 try {
                     when (action) {
-                        is SettingsUiAction.SelectThemeMode -> settingsRepository.updateThemeMode(action.themeMode)
+                        is SettingsUiAction.SelectThemeMode -> settingsRepository.updateSettings { it.copy(themeMode = action.themeMode) }
                         is SettingsUiAction.SelectLanguage -> {
-                            settingsRepository.updateLanguage(action.language)
+                            settingsRepository.updateSettings { it.copy(language = action.language) }
                             updateDialogState(SettingsDialogState.None)
                         }
-                        is SettingsUiAction.SelectUnitSystem -> settingsRepository.updateUnitSystem(action.unitSystem)
-                        is SettingsUiAction.SelectScaleUnit -> settingsRepository.updateScaleUnit(action.scaleUnit)
-                        is SettingsUiAction.SelectDistanceUnit -> settingsRepository.updateDistanceUnit(action.distanceUnit)
-                        is SettingsUiAction.SelectTurretIncrement -> settingsRepository.updateTurretIncrement(action.turretIncrement)
-                        is SettingsUiAction.ToggleHideInlineMetricButtons -> settingsRepository.updateHideInlineMetricButtons(action.hide)
+                        is SettingsUiAction.SelectUnitSystem -> settingsRepository.updateSettings { it.copy(unitSystem = action.unitSystem) }
+                        is SettingsUiAction.SelectScaleUnit -> settingsRepository.updateSettings { it.copy(scaleUnit = action.scaleUnit) }
+                        is SettingsUiAction.SelectDistanceUnit -> settingsRepository.updateSettings { it.copy(distanceUnit = action.distanceUnit) }
+                        is SettingsUiAction.SelectTurretIncrement -> settingsRepository.updateSettings { it.copy(turretIncrement = action.turretIncrement) }
+                        is SettingsUiAction.ToggleHideInlineMetricButtons -> settingsRepository.updateSettings { it.copy(hideInlineMetricButtons = action.hide) }
                         is SettingsUiAction.UpdateVisibleTopBarActions -> {
-                            settingsRepository.updateVisibleTopBarActions(action.actions)
+                            settingsRepository.updateSettings { it.copy(visibleTopBarActions = action.actions) }
                             updateDialogState(SettingsDialogState.None)
                         }
-                        is SettingsUiAction.SelectCalibrationDotStyle -> settingsRepository.updateCalibrationDotStyle(action.style)
-                        is SettingsUiAction.SelectCalibrationDotColor -> settingsRepository.updateCalibrationDotColor(action.color)
-                        is SettingsUiAction.SelectAimDotStyle -> settingsRepository.updateAimDotStyle(action.style)
-                        is SettingsUiAction.SelectAimDotColor -> settingsRepository.updateAimDotColor(action.color)
-                        is SettingsUiAction.SelectShotDotStyle -> settingsRepository.updateShotDotStyle(action.style)
-                        is SettingsUiAction.SelectShotDotColor -> settingsRepository.updateShotDotColor(action.color)
-                        is SettingsUiAction.SelectMoaDotStyle -> settingsRepository.updateMoaDotStyle(action.style)
-                        is SettingsUiAction.SelectMoaDotColor -> settingsRepository.updateMoaDotColor(action.color)
-                        is SettingsUiAction.SelectImpactMarkerStyle -> settingsRepository.updateImpactMarkerStyle(action.style)
-                        is SettingsUiAction.SelectImpactMarkerColor -> settingsRepository.updateImpactMarkerColor(action.color)
-                        is SettingsUiAction.ToggleShowImpactNumbers -> settingsRepository.updateShowImpactNumbers(action.show)
-                        is SettingsUiAction.ToggleHapticFeedback -> settingsRepository.updateHapticFeedback(action.enabled)
-                        is SettingsUiAction.ToggleAutoMagnifier -> settingsRepository.updateAutoMagnifier(action.enabled)
+                        is SettingsUiAction.SelectCalibrationDotStyle -> settingsRepository.updateSettings { it.copy(calibrationDotStyle = action.style) }
+                        is SettingsUiAction.SelectCalibrationDotColor -> settingsRepository.updateSettings { it.copy(calibrationDotColor = action.color) }
+                        is SettingsUiAction.SelectAimDotStyle -> settingsRepository.updateSettings { it.copy(aimDotStyle = action.style) }
+                        is SettingsUiAction.SelectAimDotColor -> settingsRepository.updateSettings { it.copy(aimDotColor = action.color) }
+                        is SettingsUiAction.SelectShotDotStyle -> settingsRepository.updateSettings { it.copy(shotDotStyle = action.style) }
+                        is SettingsUiAction.SelectShotDotColor -> settingsRepository.updateSettings { it.copy(shotDotColor = action.color) }
+                        is SettingsUiAction.SelectMoaDotStyle -> settingsRepository.updateSettings { it.copy(moaDotStyle = action.style) }
+                        is SettingsUiAction.SelectMoaDotColor -> settingsRepository.updateSettings { it.copy(moaDotColor = action.color) }
+                        is SettingsUiAction.SelectImpactMarkerStyle -> settingsRepository.updateSettings { it.copy(impactMarkerStyle = action.style) }
+                        is SettingsUiAction.SelectImpactMarkerColor -> settingsRepository.updateSettings { it.copy(impactMarkerColor = action.color) }
+                        is SettingsUiAction.ToggleShowImpactNumbers -> settingsRepository.updateSettings { it.copy(showImpactNumbersOnCanvas = action.show) }
+                        is SettingsUiAction.ToggleHapticFeedback -> settingsRepository.updateSettings { it.copy(hapticFeedbackEnabled = action.enabled) }
+                        is SettingsUiAction.ToggleAutoMagnifier -> settingsRepository.updateSettings { it.copy(autoMagnifierEnabled = action.enabled) }
                         SettingsUiAction.ConfirmResetToDefaults -> {
                             settingsRepository.resetToDefaults()
                             updateDialogState(SettingsDialogState.None)
                         }
-                        else -> {} // Should not be reached but compiler needs it because else branch is used above
                     }
                 } catch (e: Exception) {
-                    showMessage(e.message ?: "An error occurred while saving settings")
+                    messageManager.showMessage(e.message ?: "An error occurred while saving settings")
                 }
             }
         }
     }
 }
+
 
