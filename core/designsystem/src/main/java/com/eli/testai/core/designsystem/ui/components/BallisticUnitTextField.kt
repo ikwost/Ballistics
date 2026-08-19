@@ -83,7 +83,7 @@ fun BallisticUnitTextField(
         },
         modifier = modifier,
         label = label,
-        unitBadge = if (isMetric) metricUnitBadge else imperialUnitBadge,
+        unit = if (isMetric) metricUnitBadge else imperialUnitBadge,
         errorText = errorText,
         isNumericOnly = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),

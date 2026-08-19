@@ -1,7 +1,5 @@
 package com.eli.testai.core.designsystem.ui.components
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +23,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,18 +30,44 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.TransformedText
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
- * Tactical text field composable with interactive unit badge chip,
+ * VisualTransformation that appends the unit seamlessly to the typed value,
+ * matching the inline presentation of read-only picker fields (Type 2).
+ */
+class UnitSuffixVisualTransformation(private val unit: String) : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        if (text.isEmpty() || unit.isBlank()) {
+            return TransformedText(text, OffsetMapping.Identity)
+        }
+        val prefixSpace = if (unit.startsWith(" ") || unit.startsWith("\"") || unit.startsWith("°") || unit.startsWith("'")) "" else " "
+        val transformed = AnnotatedString(text.text + prefixSpace + unit)
+
+        val offsetMapping = object : OffsetMapping {
+            override fun originalToTransformed(offset: Int): Int {
+                return offset.coerceIn(0, text.length)
+            }
+
+            override fun transformedToOriginal(offset: Int): Int {
+                return offset.coerceIn(0, text.length)
+            }
+        }
+        return TransformedText(transformed, offsetMapping)
+    }
+}
+
+/**
+ * Tactical text field composable with inline visual unit formatting matching Type 2 pickers,
  * real-time range validation indicator, clear button, and focus outline glow.
  */
 @Composable
@@ -54,11 +77,14 @@ fun BallisticSpecTextField(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    unit: String? = null,
+    suffix: String? = null,
     unitBadge: String? = null,
     onUnitBadgeClick: (() -> Unit)? = null,
     counterText: String? = null,
     showClearButton: Boolean = true,
     leadingIcon: ImageVector? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
     isValid: Boolean? = null,
     outOfRangeText: String? = null,
     errorText: String? = null,
@@ -69,6 +95,7 @@ fun BallisticSpecTextField(
     maxLines: Int = 1,
     enabled: Boolean = true,
     readOnly: Boolean = false,
+    visualTransformation: VisualTransformation? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions(
         keyboardType = if (isNumericOnly) {
             if (allowDecimals) KeyboardType.Decimal else KeyboardType.Number
@@ -78,7 +105,6 @@ fun BallisticSpecTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
     val focusManager = LocalFocusManager.current
-    val haptic = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
 
@@ -93,10 +119,11 @@ fun BallisticSpecTextField(
 
     val handleValueChange: (String) -> Unit = { newValue ->
         if (isNumericOnly) {
+            val normalized = newValue.replace(',', '.')
             val filtered = if (allowDecimals) {
-                newValue.filter { it.isDigit() || it == '.' || it == ',' || it == '-' }
+                normalized.filter { it.isDigit() || it == '.' || it == '-' }
             } else {
-                newValue.filter { it.isDigit() || it == '-' }
+                normalized.filter { it.isDigit() || it == '-' }
             }
             onValueChange(filtered)
         } else {
@@ -104,8 +131,59 @@ fun BallisticSpecTextField(
         }
     }
 
-    val hasTrailingContent = (showClearButton && value.isNotEmpty() && enabled && !readOnly) ||
-            isValid == true || isErrorState || !unitBadge.isNullOrEmpty()
+    val effectiveUnit = unit ?: suffix ?: unitBadge
+    val effectiveVisualTransformation = visualTransformation ?: remember(effectiveUnit) {
+        if (!effectiveUnit.isNullOrBlank()) {
+            UnitSuffixVisualTransformation(effectiveUnit)
+        } else {
+            VisualTransformation.None
+        }
+    }
+
+    val defaultTrailingContent: (@Composable () -> Unit)? = if (
+        (showClearButton && value.isNotEmpty() && enabled && !readOnly) ||
+        isValid == true || isErrorState
+    ) {
+        {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // Clear 'X' button
+                if (showClearButton && value.isNotEmpty() && enabled && !readOnly) {
+                    IconButton(
+                        onClick = { handleValueChange("") },
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Clear,
+                            contentDescription = "Clear text",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
+
+                // Validation Status Badge
+                if (isValid == true && effectiveErrorText.isNullOrBlank()) {
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = "Valid Input",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                } else if (isErrorState) {
+                    Icon(
+                        imageVector = Icons.Default.Warning,
+                        contentDescription = "Out of range",
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
+            }
+        }
+    } else null
+
+    val effectiveTrailingIcon = trailingIcon ?: defaultTrailingContent
 
     Column(modifier = modifier.fillMaxWidth()) {
         OutlinedTextField(
@@ -133,75 +211,8 @@ fun BallisticSpecTextField(
                     )
                 }
             } else null,
-            trailingIcon = if (hasTrailingContent) {
-                {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        // Clear 'X' button
-                        if (showClearButton && value.isNotEmpty() && enabled && !readOnly) {
-                            IconButton(
-                                onClick = { handleValueChange("") },
-                                modifier = Modifier.size(24.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Clear,
-                                    contentDescription = "Clear text",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(4.dp))
-                        }
-
-                        // Validation Status Badge
-                        if (isValid == true && effectiveErrorText.isNullOrBlank()) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = "Valid Input",
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                        } else if (isErrorState) {
-                            Icon(
-                                imageVector = Icons.Default.Warning,
-                                contentDescription = "Out of range",
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                        }
-
-                        // Interactive Unit Badge Chip
-                        if (!unitBadge.isNullOrEmpty()) {
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                                border = BorderStroke(
-                                    1.dp,
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
-                                ),
-                                modifier = Modifier
-                                    .padding(end = 8.dp)
-                                    .then(
-                                        if (onUnitBadgeClick != null) {
-                                            Modifier.clickable {
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                onUnitBadgeClick()
-                                            }
-                                        } else Modifier
-                                    )
-                            ) {
-                                Text(
-                                    text = unitBadge,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            } else null,
+            visualTransformation = effectiveVisualTransformation,
+            trailingIcon = effectiveTrailingIcon,
             supportingText = if ((isErrorState && !effectiveErrorText.isNullOrBlank()) || !counterText.isNullOrEmpty()) {
                 {
                     Row(

@@ -1,5 +1,6 @@
 package com.eli.testai.ui.favorites.components
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -9,44 +10,82 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
+import com.eli.testai.core.ui.components.picker.ParameterExplanations
+import com.eli.testai.core.ui.displayName
 import com.eli.testai.core.ui.label
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TurretIncrement
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 @Composable
 fun BallisticOpticsMountingSection(
     selectedCaliber: CaliberPreset,
-    onCaliberPickerClick: () -> Unit,
+    onCaliberSelected: (CaliberPreset) -> Unit,
     selectedTurret: TurretIncrement,
-    onTurretPickerClick: () -> Unit,
+    onTurretSelected: (TurretIncrement) -> Unit,
     selectedRiser: RiserPreset,
-    onRiserPickerClick: () -> Unit,
+    onRiserSelected: (RiserPreset) -> Unit,
     modifier: Modifier = Modifier,
     onInfoClick: (() -> Unit)? = null
 ) {
+    val absentShort = stringResource(R.string.riser_preset_absent_short)
+    val riserLabelInches = stringResource(R.string.riser_height_inches)
+    val errRiserMin = stringResource(R.string.err_riser_min)
+    val errRiserMax = stringResource(R.string.err_riser_max)
+
     BallisticSpecSection(
         title = stringResource(R.string.section_optics_mounting),
         icon = Icons.Default.Tune,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
-        BallisticPickerFieldSelector(
+        BallisticSpecPickerField(
             label = stringResource(R.string.label_caliber),
-            selectedValue = selectedCaliber.displayName,
-            onClick = onCaliberPickerClick
+            selectedValueText = selectedCaliber.displayName,
+            options = CaliberPreset.entries,
+            selectedItem = selectedCaliber,
+            optionLabel = { it.displayName },
+            onOptionSelected = onCaliberSelected,
+            modifier = Modifier.fillMaxWidth()
         )
 
-        BallisticPickerFieldSelector(
+        BallisticSpecPickerField(
             label = stringResource(R.string.label_turret_clicks),
-            selectedValue = selectedTurret.shortLabel,
-            onClick = onTurretPickerClick
+            selectedValueText = "${selectedTurret.displayName} (${selectedTurret.shortLabel})",
+            options = TurretIncrement.entries,
+            selectedItem = selectedTurret,
+            optionLabel = { "${it.displayName} (${it.shortLabel})" },
+            onOptionSelected = onTurretSelected,
+            modifier = Modifier.fillMaxWidth()
         )
 
-        BallisticPickerFieldSelector(
+        BallisticSpecPickerField(
             label = stringResource(R.string.riser_mount_label),
-            selectedValue = selectedRiser.label,
-            onClick = onRiserPickerClick
+            selectedValueText = selectedRiser.label,
+            options = RiserPreset.PRESETS,
+            selectedItem = selectedRiser,
+            optionLabel = { it.label },
+            onOptionSelected = onRiserSelected,
+            customInputLabel = riserLabelInches,
+            customCurrentValue = selectedRiser.heightInches.toString(),
+            onApplyCustom = { rawVal ->
+                val rounded = (rawVal * 100f).roundToInt() / 100f
+                val preset = RiserPreset.PRESETS.find { abs(it.heightInches - rounded) < 0.01f }
+                    ?: RiserPreset(rounded, R.string.custom_option_default)
+                onRiserSelected(preset)
+            },
+            customValidate = { value ->
+                when {
+                    value < 0f -> errRiserMin
+                    value > 3.0f -> errRiserMax
+                    else -> null
+                }
+            },
+            explanation = ParameterExplanations.RISER_HEIGHT,
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -57,11 +96,11 @@ private fun BallisticOpticsMountingSectionLightPreview() {
     TestAiTheme(darkTheme = false) {
         BallisticOpticsMountingSection(
             selectedCaliber = CaliberPreset.CAL_223_REM,
-            onCaliberPickerClick = {},
+            onCaliberSelected = {},
             selectedTurret = TurretIncrement.MIL_TENTH,
-            onTurretPickerClick = {},
+            onTurretSelected = {},
             selectedRiser = RiserPreset.PRESETS.first(),
-            onRiserPickerClick = {}
+            onRiserSelected = {}
         )
     }
 }
@@ -72,11 +111,11 @@ private fun BallisticOpticsMountingSectionDarkPreview() {
     TestAiTheme(darkTheme = true) {
         BallisticOpticsMountingSection(
             selectedCaliber = CaliberPreset.CAL_223_REM,
-            onCaliberPickerClick = {},
+            onCaliberSelected = {},
             selectedTurret = TurretIncrement.MIL_TENTH,
-            onTurretPickerClick = {},
+            onTurretSelected = {},
             selectedRiser = RiserPreset.PRESETS.first(),
-            onRiserPickerClick = {}
+            onRiserSelected = {}
         )
     }
 }

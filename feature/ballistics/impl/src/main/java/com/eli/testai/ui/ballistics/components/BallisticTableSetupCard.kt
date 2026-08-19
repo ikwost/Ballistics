@@ -41,6 +41,7 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.components.BallisticUnitTextField
+import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.core.ui.displayName
 import com.eli.testai.core.ui.label
@@ -102,9 +103,9 @@ fun BallisticTableSetupCard(
             val errMin1 = stringResource(R.string.err_min_1)
             val errMax2000 = stringResource(R.string.err_max_2000)
 
-            BallisticParameterDropdownField(
+            BallisticSpecPickerField(
                 label = stringResource(R.string.zero_distance),
-                valueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
+                selectedValueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
                 options = zeroDistances,
                 selectedItem = zeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
                 optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
@@ -124,9 +125,9 @@ fun BallisticTableSetupCard(
             )
 
             // Ammo Preset
-            BallisticParameterDropdownField(
+            BallisticSpecPickerField(
                 label = stringResource(R.string.ammo_preset),
-                valueText = state.params.ammoPreset.displayName,
+                selectedValueText = state.params.ammoPreset.displayName,
                 options = AmmoTrajectoryPreset.entries,
                 selectedItem = state.params.ammoPreset,
                 optionLabel = { it.displayName },
@@ -141,9 +142,9 @@ fun BallisticTableSetupCard(
             val errRiserMin = stringResource(R.string.err_riser_min)
             val errRiserMax = stringResource(R.string.err_riser_max)
 
-            BallisticParameterDropdownField(
+            BallisticSpecPickerField(
                 label = stringResource(R.string.riser_height),
-                valueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
+                selectedValueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
                 options = RiserPreset.PRESETS,
                 selectedItem = RiserPreset.PRESETS.find { it.heightInches == state.params.riserHeightInches },
                 optionLabel = { it.label },
@@ -245,7 +246,7 @@ fun BallisticTableSetupCard(
                                 }
                             },
                             label = stringResource(R.string.ballistic_coefficient),
-                            unitBadge = "G1",
+                            unit = "G1",
                             errorText = bcError,
                             isNumericOnly = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),

@@ -22,6 +22,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.displayName
 import com.eli.testai.domain.model.GunTypePreset
 
@@ -30,7 +31,7 @@ fun BallisticFirearmPlatformSection(
     profileTitle: String,
     onTitleChange: (String) -> Unit,
     selectedGunType: GunTypePreset,
-    onGunTypePickerClick: () -> Unit,
+    onGunTypeSelected: (GunTypePreset) -> Unit,
     isMetric: Boolean,
     onToggleMetric: () -> Unit,
     modifier: Modifier = Modifier,
@@ -55,10 +56,14 @@ fun BallisticFirearmPlatformSection(
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
 
-        BallisticPickerFieldSelector(
+        BallisticSpecPickerField(
             label = stringResource(R.string.firearm_platform_label),
-            selectedValue = selectedGunType.displayName,
-            onClick = onGunTypePickerClick
+            selectedValueText = selectedGunType.displayName,
+            options = GunTypePreset.entries,
+            selectedItem = selectedGunType,
+            optionLabel = { it.displayName },
+            onOptionSelected = onGunTypeSelected,
+            modifier = Modifier.fillMaxWidth()
         )
 
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -93,7 +98,7 @@ private fun BallisticFirearmPlatformSectionLightPreview() {
             onTitleChange = {},
             nameErrorMessage = null,
             selectedGunType = GunTypePreset.AR15,
-            onGunTypePickerClick = {},
+            onGunTypeSelected = {},
             isMetric = false,
             onToggleMetric = {}
         )
@@ -109,7 +114,7 @@ private fun BallisticFirearmPlatformSectionDarkPreview() {
             onTitleChange = {},
             nameErrorMessage = null,
             selectedGunType = GunTypePreset.AR15,
-            onGunTypePickerClick = {},
+            onGunTypeSelected = {},
             isMetric = false,
             onToggleMetric = {}
         )

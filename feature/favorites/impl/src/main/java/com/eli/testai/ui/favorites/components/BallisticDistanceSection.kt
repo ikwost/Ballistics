@@ -1,19 +1,18 @@
 package com.eli.testai.ui.favorites.components
 
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
+import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.domain.model.DistanceUnit
 
 @Composable
@@ -28,7 +27,9 @@ fun BallisticDistanceSection(
     zeroDistanceErrorMessage: String? = null,
     onInfoClick: (() -> Unit)? = null
 ) {
-    val focusManager = LocalFocusManager.current
+    val presetDistances = listOf(25f, 50f, 75f, 100f, 150f, 200f, 250f, 300f, 400f, 500f, 600f, 800f, 1000f)
+    val errMin1 = stringResource(R.string.err_min_1)
+    val errMax2000 = stringResource(R.string.err_max_2000)
 
     BallisticSpecSection(
         title = stringResource(R.string.section_distance_settings),
@@ -36,26 +37,48 @@ fun BallisticDistanceSection(
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
-        BallisticSpecTextField(
-            value = distanceValue,
-            onValueChange = onDistanceValueChange,
+        BallisticSpecPickerField(
             label = stringResource(R.string.label_target_distance),
-            unitBadge = selectedDistanceUnit.symbol,
-            errorText = distanceErrorMessage,
-            isNumericOnly = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
+            selectedValueText = "$distanceValue ${selectedDistanceUnit.symbol}",
+            options = presetDistances,
+            selectedItem = presetDistances.find { it.toInt().toString() == distanceValue } ?: distanceValue.toFloatOrNull() ?: 100f,
+            optionLabel = { "${it.toInt()} ${selectedDistanceUnit.symbol}" },
+            onOptionSelected = { onDistanceValueChange(it.toInt().toString()) },
+            customInputLabel = stringResource(R.string.distance_label_format, selectedDistanceUnit.symbol),
+            customCurrentValue = distanceValue,
+            onApplyCustom = { onDistanceValueChange(it.toInt().toString()) },
+            customValidate = { value ->
+                when {
+                    value < 1f -> errMin1
+                    value > 2000f -> errMax2000
+                    else -> null
+                }
+            },
+            customKeyboardType = KeyboardType.Number,
+            explanation = ParameterExplanations.TARGET_DISTANCE,
+            modifier = Modifier.fillMaxWidth()
         )
 
-        BallisticSpecTextField(
-            value = zeroDistanceValue,
-            onValueChange = onZeroDistanceValueChange,
+        BallisticSpecPickerField(
             label = stringResource(R.string.optic_zero_distance),
-            unitBadge = selectedDistanceUnit.symbol,
-            errorText = zeroDistanceErrorMessage,
-            isNumericOnly = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
+            selectedValueText = "$zeroDistanceValue ${selectedDistanceUnit.symbol}",
+            options = presetDistances,
+            selectedItem = presetDistances.find { it.toInt().toString() == zeroDistanceValue } ?: zeroDistanceValue.toFloatOrNull() ?: 100f,
+            optionLabel = { "${it.toInt()} ${selectedDistanceUnit.symbol}" },
+            onOptionSelected = { onZeroDistanceValueChange(it.toInt().toString()) },
+            customInputLabel = stringResource(R.string.zero_distance_format, selectedDistanceUnit.symbol),
+            customCurrentValue = zeroDistanceValue,
+            onApplyCustom = { onZeroDistanceValueChange(it.toInt().toString()) },
+            customValidate = { value ->
+                when {
+                    value < 1f -> errMin1
+                    value > 2000f -> errMax2000
+                    else -> null
+                }
+            },
+            customKeyboardType = KeyboardType.Number,
+            explanation = ParameterExplanations.ZERO_DISTANCE,
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }

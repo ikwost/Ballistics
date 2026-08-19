@@ -45,15 +45,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.util.UiText
-import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
-import com.eli.testai.core.ui.displayName
-import com.eli.testai.core.ui.label
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
 import com.eli.testai.ui.favorites.components.BallisticDistanceSection
 import com.eli.testai.ui.favorites.components.BallisticFirearmPlatformSection
@@ -173,7 +165,7 @@ fun AddProfileScreen(
                 onTitleChange = { viewModel.onAction(AddEditProfileUiAction.TitleChanged(it)) },
                 nameErrorMessage = nameErrorMessage,
                 selectedGunType = uiState.selectedGunType,
-                onGunTypePickerClick = { viewModel.onAction(AddEditProfileUiAction.SetGunTypePickerVisible(true)) },
+                onGunTypeSelected = { viewModel.onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
                 isMetric = uiState.isMetric,
                 onToggleMetric = { viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem) },
                 onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY)) }
@@ -181,11 +173,11 @@ fun AddProfileScreen(
 
             BallisticOpticsMountingSection(
                 selectedCaliber = uiState.selectedCaliber,
-                onCaliberPickerClick = { viewModel.onAction(AddEditProfileUiAction.SetCaliberPickerVisible(true)) },
+                onCaliberSelected = { viewModel.onAction(AddEditProfileUiAction.CaliberSelected(it)) },
                 selectedTurret = uiState.selectedTurret,
-                onTurretPickerClick = { viewModel.onAction(AddEditProfileUiAction.SetTurretPickerVisible(true)) },
+                onTurretSelected = { viewModel.onAction(AddEditProfileUiAction.TurretSelected(it)) },
                 selectedRiser = uiState.selectedRiser,
-                onRiserPickerClick = { viewModel.onAction(AddEditProfileUiAction.SetRiserPickerVisible(true)) },
+                onRiserSelected = { viewModel.onAction(AddEditProfileUiAction.RiserSelected(it)) },
                 onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)) }
             )
 
@@ -202,7 +194,7 @@ fun AddProfileScreen(
 
             BallisticAmmunitionBallisticsSection(
                 selectedAmmoPreset = uiState.selectedAmmoPreset,
-                onAmmoPickerClick = { viewModel.onAction(AddEditProfileUiAction.SetAmmoPickerVisible(true)) },
+                onAmmoPresetSelected = { viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(it)) },
                 bulletGrain = uiState.bulletGrain,
                 onBulletGrainChange = { viewModel.onAction(AddEditProfileUiAction.GrainChanged(it)) },
                 grainErrorMessage = grainErrorMessage,
@@ -213,7 +205,6 @@ fun AddProfileScreen(
                 onVelocityValueChange = { viewModel.onAction(AddEditProfileUiAction.VelocityChanged(it)) },
                 velocityErrorMessage = velocityErrorMessage,
                 isVelocityMps = uiState.isVelocityMps,
-                onToggleVelocityUnit = { viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(!uiState.isVelocityMps)) },
                 onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS)) }
             )
 
@@ -322,61 +313,6 @@ fun AddProfileScreen(
             title = titleStr,
             items = infoItems,
             onDismiss = { viewModel.onAction(AddEditProfileUiAction.DismissSectionInfo) }
-        )
-    }
-
-    if (uiState.showGunTypePicker) {
-        BallisticPickerBottomSheet(
-            title = stringResource(R.string.firearm_platform_label),
-            items = GunTypePreset.entries,
-            selectedItem = uiState.selectedGunType,
-            itemLabel = { it.displayName },
-            onOptionSelected = { viewModel.onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
-            onDismiss = { viewModel.onAction(AddEditProfileUiAction.SetGunTypePickerVisible(false)) }
-        )
-    }
-
-    if (uiState.showCaliberPicker) {
-        BallisticPickerBottomSheet(
-            title = stringResource(R.string.label_caliber),
-            items = CaliberPreset.entries,
-            selectedItem = uiState.selectedCaliber,
-            itemLabel = { it.displayName },
-            onOptionSelected = { viewModel.onAction(AddEditProfileUiAction.CaliberSelected(it)) },
-            onDismiss = { viewModel.onAction(AddEditProfileUiAction.SetCaliberPickerVisible(false)) }
-        )
-    }
-
-    if (uiState.showTurretPicker) {
-        BallisticPickerBottomSheet(
-            title = stringResource(R.string.label_turret_clicks),
-            items = TurretIncrement.entries,
-            selectedItem = uiState.selectedTurret,
-            itemLabel = { "${it.displayName} (${it.shortLabel})" },
-            onOptionSelected = { viewModel.onAction(AddEditProfileUiAction.TurretSelected(it)) },
-            onDismiss = { viewModel.onAction(AddEditProfileUiAction.SetTurretPickerVisible(false)) }
-        )
-    }
-
-    if (uiState.showRiserPicker) {
-        BallisticPickerBottomSheet(
-            title = stringResource(R.string.riser_mount_label),
-            items = RiserPreset.PRESETS,
-            selectedItem = uiState.selectedRiser,
-            itemLabel = { it.label },
-            onOptionSelected = { viewModel.onAction(AddEditProfileUiAction.RiserSelected(it)) },
-            onDismiss = { viewModel.onAction(AddEditProfileUiAction.SetRiserPickerVisible(false)) }
-        )
-    }
-
-    if (uiState.showAmmoPicker) {
-        BallisticPickerBottomSheet(
-            title = stringResource(R.string.quick_ammo_preset_label),
-            items = AmmoTrajectoryPreset.entries,
-            selectedItem = uiState.selectedAmmoPreset ?: AmmoTrajectoryPreset.default(),
-            itemLabel = { it.displayName },
-            onOptionSelected = { viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(it)) },
-            onDismiss = { viewModel.onAction(AddEditProfileUiAction.SetAmmoPickerVisible(false)) }
         )
     }
 

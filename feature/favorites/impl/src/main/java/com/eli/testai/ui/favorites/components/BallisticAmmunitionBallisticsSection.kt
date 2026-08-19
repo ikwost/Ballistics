@@ -1,5 +1,6 @@
 package com.eli.testai.ui.favorites.components
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -9,18 +10,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
+import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.core.ui.displayName
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 
 @Composable
 fun BallisticAmmunitionBallisticsSection(
     selectedAmmoPreset: AmmoTrajectoryPreset?,
-    onAmmoPickerClick: () -> Unit,
+    onAmmoPresetSelected: (AmmoTrajectoryPreset) -> Unit,
     bulletGrain: String,
     onBulletGrainChange: (String) -> Unit,
     ballisticCoefficient: String,
@@ -32,7 +36,6 @@ fun BallisticAmmunitionBallisticsSection(
     grainErrorMessage: String? = null,
     bcErrorMessage: String? = null,
     velocityErrorMessage: String? = null,
-    onToggleVelocityUnit: (() -> Unit)? = null,
     onInfoClick: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
@@ -43,20 +46,25 @@ fun BallisticAmmunitionBallisticsSection(
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
-        BallisticPickerFieldSelector(
+        BallisticSpecPickerField(
             label = stringResource(R.string.quick_ammo_preset_label),
-            selectedValue = selectedAmmoPreset?.displayName ?: stringResource(R.string.custom_load_spec),
-            onClick = onAmmoPickerClick
+            selectedValueText = selectedAmmoPreset?.displayName ?: stringResource(R.string.custom_load_spec),
+            options = AmmoTrajectoryPreset.entries,
+            selectedItem = selectedAmmoPreset ?: AmmoTrajectoryPreset.default(),
+            optionLabel = { it.displayName },
+            onOptionSelected = onAmmoPresetSelected,
+            explanation = ParameterExplanations.AMMO_PRESET,
+            modifier = Modifier.fillMaxWidth()
         )
 
         BallisticSpecTextField(
             value = bulletGrain,
             onValueChange = onBulletGrainChange,
             label = stringResource(R.string.label_bullet_grain),
-            unitBadge = "gr",
+            unit = "gr",
             errorText = grainErrorMessage,
             isNumericOnly = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
 
@@ -64,10 +72,10 @@ fun BallisticAmmunitionBallisticsSection(
             value = ballisticCoefficient,
             onValueChange = onBallisticCoefficientChange,
             label = stringResource(R.string.ballistic_coefficient),
-            unitBadge = "G1",
+            unit = "G1",
             errorText = bcErrorMessage,
             isNumericOnly = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
 
@@ -75,11 +83,10 @@ fun BallisticAmmunitionBallisticsSection(
             value = velocityValue,
             onValueChange = onVelocityValueChange,
             label = stringResource(R.string.muzzle_velocity),
-            unitBadge = if (isVelocityMps) "m/s" else "fps",
-            onUnitBadgeClick = onToggleVelocityUnit,
+            unit = if (isVelocityMps) "m/s" else "fps",
             errorText = velocityErrorMessage,
             isNumericOnly = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
     }
@@ -91,7 +98,7 @@ private fun BallisticAmmunitionBallisticsSectionLightPreview() {
     TestAiTheme(darkTheme = false) {
         BallisticAmmunitionBallisticsSection(
             selectedAmmoPreset = AmmoTrajectoryPreset.NATO_556_M855,
-            onAmmoPickerClick = {},
+            onAmmoPresetSelected = {},
             bulletGrain = "62",
             onBulletGrainChange = {},
             ballisticCoefficient = "0.304",
@@ -109,7 +116,7 @@ private fun BallisticAmmunitionBallisticsSectionDarkPreview() {
     TestAiTheme(darkTheme = true) {
         BallisticAmmunitionBallisticsSection(
             selectedAmmoPreset = AmmoTrajectoryPreset.NATO_556_M855,
-            onAmmoPickerClick = {},
+            onAmmoPresetSelected = {},
             bulletGrain = "62",
             onBulletGrainChange = {},
             ballisticCoefficient = "0.304",

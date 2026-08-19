@@ -18,13 +18,12 @@ class BallisticSpecTextFieldTest {
                 value = text,
                 onValueChange = { text = it },
                 label = "Test Field",
-                unitBadge = "kg"
+                unit = "kg"
             )
         }
 
         composeTestRule.onNodeWithText("Test Field").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Init").assertIsDisplayed()
-        composeTestRule.onNodeWithText("kg").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Init kg").assertIsDisplayed()
     }
     
     @Test
@@ -38,6 +37,21 @@ class BallisticSpecTextFieldTest {
         }
         
         composeTestRule.onNodeWithText("Value is error").assertIsDisplayed()
+    }
+
+    @Test
+    fun textField_displaysInlineUnit() {
+        composeTestRule.setContent {
+            BallisticSpecTextField(
+                value = "850.5",
+                onValueChange = {},
+                label = "Muzzle Velocity",
+                unit = "m/s"
+            )
+        }
+
+        composeTestRule.onNodeWithText("Muzzle Velocity").assertIsDisplayed()
+        composeTestRule.onNodeWithText("850.5 m/s").assertIsDisplayed()
     }
 }
 

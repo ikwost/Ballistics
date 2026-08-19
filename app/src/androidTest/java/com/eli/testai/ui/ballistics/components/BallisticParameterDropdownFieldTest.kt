@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -16,11 +17,11 @@ class BallisticParameterDropdownFieldTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun parameterDropdownField_displaysLabelAndValue() {
+    fun pickerField_displaysLabelAndValue() {
         composeTestRule.setContent {
-            BallisticParameterDropdownField(
+            BallisticSpecPickerField(
                 label = "Test Label",
-                valueText = "Test Value",
+                selectedValueText = "Test Value",
                 options = listOf("Option 1", "Option 2"),
                 optionLabel = { it },
                 onOptionSelected = {}
@@ -32,12 +33,12 @@ class BallisticParameterDropdownFieldTest {
     }
 
     @Test
-    fun parameterDropdownField_clicksOpenBottomSheet() {
+    fun pickerField_clicksOpenBottomSheet() {
         var clicked = false
         composeTestRule.setContent {
-            BallisticParameterDropdownField(
+            BallisticSpecPickerField(
                 label = "Test Label",
-                valueText = "Test Value",
+                selectedValueText = "Test Value",
                 options = listOf("Option 1", "Option 2"),
                 optionLabel = { it },
                 onOptionSelected = { clicked = true },

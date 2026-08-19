@@ -24,7 +24,7 @@ class BallisticAmmunitionBallisticsSectionTest {
         composeTestRule.setContent {
             BallisticAmmunitionBallisticsSection(
                 selectedAmmoPreset = null,
-                onAmmoPickerClick = {},
+                onAmmoPresetSelected = {},
                 bulletGrain = bulletGrain,
                 onBulletGrainChange = { bulletGrainChanged = true },
                 ballisticCoefficient = ballisticCoefficient,
