@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">BallisticSpec</string>
     <string name="app_title">BallisticSpec</string>
     <string name="target_photo_cd">Target photo options</string>
@@ -439,3 +439,4 @@
     <string name="cd_target_approve_scan">Approve Scan &amp; Crop</string>
     <string name="cd_target_add_group">Add Group</string>
 </resources>
+

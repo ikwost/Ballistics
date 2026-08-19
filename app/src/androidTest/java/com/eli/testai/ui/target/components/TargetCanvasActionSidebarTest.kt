@@ -45,7 +45,7 @@ class TargetCanvasActionSidebarTest {
 
         composeTestRule.onNodeWithContentDescription("Zoom In").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Zoom Out").assertIsDisplayed()
-        composeTestRule.onNodeWithContentDescription("Rotate Photo 90Â°").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Rotate Photo 90°").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Manual Crop & Perspective").assertIsDisplayed()
     }
 
@@ -95,7 +95,7 @@ class TargetCanvasActionSidebarTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Rotate Photo 90Â°").performClick()
+        composeTestRule.onNodeWithContentDescription("Rotate Photo 90°").performClick()
         assertTrue(rotateTriggered)
     }
 
@@ -169,6 +169,8 @@ class TargetCanvasActionSidebarTest {
         composeTestRule.onNodeWithContentDescription("Toggle Bottom Info View").assertIsDisplayed()
     }
 }
+
+
 
 
 

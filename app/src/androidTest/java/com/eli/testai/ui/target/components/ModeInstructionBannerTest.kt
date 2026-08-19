@@ -1,6 +1,5 @@
-﻿package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -9,6 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.PointF
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
@@ -50,14 +50,14 @@ class ModeInstructionBannerTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Step 1: Tap 2 points on grid/ruler to calibrate scale").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Tap 2 points on reference line to set target scale").assertIsDisplayed()
     }
 
     @Test
     fun banner_calibrated_displays_Calibrated_and_Continue_button() {
         val calibratedState = uncalibratedState.copy(
-            referenceP1 = Offset(10f, 10f),
-            referenceP2 = Offset(100f, 10f)
+            referenceP1 = PointF(10f, 10f),
+            referenceP2 = PointF(100f, 10f)
         )
         var actionEmitted: TargetAnalysisUiAction? = null
 
@@ -72,8 +72,8 @@ class ModeInstructionBannerTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Calibrated (1.0 in)").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Continue").performClick()
+        composeTestRule.onNodeWithText("Scale Set: 1.0 in").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Next: Aim Point").performClick()
 
         assertEquals(TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT), actionEmitted)
     }
@@ -84,7 +84,7 @@ class ModeInstructionBannerTest {
             id = "g1",
             name = "A",
             colorHex = 0xFF000000,
-            aimPoint = Offset(100f, 100f),
+            aimPoint = PointF(100f, 100f),
             impacts = emptyList()
         )
         var actionEmitted: TargetAnalysisUiAction? = null
@@ -100,12 +100,14 @@ class ModeInstructionBannerTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Aim Point Set").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Continue").performClick()
+        composeTestRule.onNodeWithText("Aim Point (POA) Fixed").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Next: Mark Shots").performClick()
 
         assertEquals(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS), actionEmitted)
     }
 }
+
+
 
 
 

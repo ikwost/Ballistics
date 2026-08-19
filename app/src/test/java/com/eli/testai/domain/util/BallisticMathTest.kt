@@ -1,7 +1,7 @@
 package com.eli.testai.domain.util
 
-import androidx.compose.ui.geometry.Offset
 import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.PointF
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -9,16 +9,16 @@ class BallisticMathTest {
 
     @Test
     fun calculateRefPixelsPerInch_withValidPoints_returnsCorrectRatio() {
-        val p1 = Offset(0f, 0f)
-        val p2 = Offset(100f, 0f)
+        val p1 = PointF(0f, 0f)
+        val p2 = PointF(100f, 0f)
         val ratio = BallisticMath.calculateRefPixelsPerInch(p1, p2, 1.0f)
         assertEquals(100f, ratio, 0.001f)
     }
 
     @Test
     fun calculateRefPixelsPerInch_withZeroLength_returnsZero() {
-        val p1 = Offset(0f, 0f)
-        val p2 = Offset(100f, 0f)
+        val p1 = PointF(0f, 0f)
+        val p2 = PointF(100f, 0f)
         val ratio = BallisticMath.calculateRefPixelsPerInch(p1, p2, 0.0f)
         assertEquals(0f, ratio, 0.001f)
     }
@@ -45,8 +45,8 @@ class BallisticMathTest {
     fun calculateExtremeSpread_withTwoImpacts_calculatesCorrectDistanceAndAngularSpread() {
         // 100 px = 1 inch scale at 100 yards
         val impacts = listOf(
-            BulletImpact("1", Offset(0f, 0f)),
-            BulletImpact("2", Offset(104.719755f, 0f))
+            BulletImpact("1", PointF(0f, 0f)),
+            BulletImpact("2", PointF(104.719755f, 0f))
         )
         val result = BallisticMath.calculateExtremeSpread(impacts, pixelsPerInch = 100f, distanceYards = 100f)
 
@@ -59,11 +59,11 @@ class BallisticMathTest {
     @Test
     fun calculateMeanPointOfImpact_withMultipleImpacts_calculatesCenterOffset() {
         val impacts = listOf(
-            BulletImpact("1", Offset(0f, 0f)),
-            BulletImpact("2", Offset(100f, 0f)),
-            BulletImpact("3", Offset(50f, -100f))
+            BulletImpact("1", PointF(0f, 0f)),
+            BulletImpact("2", PointF(100f, 0f)),
+            BulletImpact("3", PointF(50f, -100f))
         )
-        val center = Offset(50f, 0f)
+        val center = PointF(50f, 0f)
         val mpi = BallisticMath.calculateMeanPointOfImpact(impacts, centerPoint = center, pixelsPerInch = 100f)
 
         assertEquals(0.0f, mpi.xInches, 0.001f)

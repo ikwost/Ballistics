@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Ballistic Pro</string>
     <string name="app_title">Calculadora de Precisión Ballistic Pro</string>
     <string name="target_photo_cd">Foto del Blanco</string>
@@ -320,3 +320,5 @@
     <string name="exp_ammo_influence">Impulsa las ecuaciones de vuelo aerodinámico, curvas de caída de trayectoria, velocidad restante y energía.</string>
     <string name="exp_ammo_tips">Seleccione 5.56 OTAN M193 para munición AR-15 de 55gr o 6.5 Creedmoor para competición.</string>
 </resources>
+
+

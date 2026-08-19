@@ -54,7 +54,7 @@ class OfflineFirstUserSettingsRepositoryTest {
 
     @Test
     fun `updateUnitSystem updates unit system, scale unit, distance unit, and turret increment`() = runTest {
-        repository.updateUnitSystem(MeasurementUnitSystem.METRIC)
+        repository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
 
         val updated = repository.userSettings.value
         assertEquals(MeasurementUnitSystem.METRIC, updated.unitSystem)
@@ -65,7 +65,7 @@ class OfflineFirstUserSettingsRepositoryTest {
 
     @Test
     fun `updateShotDotStyle updates shot dot style setting`() = runTest {
-        repository.updateShotDotStyle(ShotDotStyle.SOLID_BULLET_HOLE)
+        repository.updateSettings { it.copy(shotDotStyle = ShotDotStyle.SOLID_BULLET_HOLE) }
 
         val updated = repository.userSettings.value
         assertEquals(ShotDotStyle.SOLID_BULLET_HOLE, updated.shotDotStyle)
@@ -73,8 +73,8 @@ class OfflineFirstUserSettingsRepositoryTest {
 
     @Test
     fun `resetToDefaults restores default user settings`() = runTest {
-        repository.updateUnitSystem(MeasurementUnitSystem.METRIC)
-        repository.updateShotDotStyle(ShotDotStyle.SOLID_BULLET_HOLE)
+        repository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
+        repository.updateSettings { it.copy(shotDotStyle = ShotDotStyle.SOLID_BULLET_HOLE) }
 
         repository.resetToDefaults()
 

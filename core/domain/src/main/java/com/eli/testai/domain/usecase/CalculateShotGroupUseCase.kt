@@ -75,7 +75,7 @@ class CalculateShotGroupUseCase (
             pixelsPerInch = pixelsPerInch
         )
 
-        // 5. Trajectory Height Over Bore (HOB) Analysis
+        // 5. Trajectory Height Overbore (HOB) Analysis
         val expectedTrajectoryOffsetInches = BallisticMath.calculateExpectedTrajectoryOffset(
             distanceYards = calibration.distanceYards,
             zeroDistanceYards = calibration.zeroDistanceYards,

@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.designsystem.ui.components
+package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsDisplayed

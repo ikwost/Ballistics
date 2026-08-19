@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target.components.canvas
+package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,8 +25,8 @@ class TargetGridDrawerTest {
         val dummyBitmap = ImageBitmap(100, 100)
         
         val calibration = TargetCalibration(
-            referenceP1 = androidx.compose.ui.geometry.Offset(0.2f, 0.2f),
-            referenceP2 = androidx.compose.ui.geometry.Offset(0.8f, 0.8f),
+            referenceP1 = com.eli.testai.domain.model.PointF(0.2f, 0.2f),
+            referenceP2 = com.eli.testai.domain.model.PointF(0.8f, 0.8f),
             distanceValue = 100.0f,
             distanceUnit = DistanceUnit.YARDS,
             unit = MeasurementUnit.INCHES,

@@ -1,7 +1,8 @@
 package com.eli.testai.core.ui.components.picker
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -24,9 +25,9 @@ class BallisticWheelPickerTest {
             )
         }
 
-        composeTestRule.onNodeWithText("100 m").assertExists()
-        composeTestRule.onNodeWithText("200 m").assertExists()
-        composeTestRule.onNodeWithText("300 m").assertExists()
+        composeTestRule.onAllNodesWithText("100 m").onFirst().assertExists()
+        composeTestRule.onAllNodesWithText("200 m").onFirst().assertExists()
+        composeTestRule.onAllNodesWithText("300 m").onFirst().assertExists()
     }
 
     @Test
@@ -41,7 +42,11 @@ class BallisticWheelPickerTest {
             )
         }
 
-        composeTestRule.onNodeWithText("200 m").performClick()
+        composeTestRule.onAllNodesWithText("200 m").onFirst().performClick()
         assert(clickedIndex == 1)
     }
 }
+
+
+
+

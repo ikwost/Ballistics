@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -102,6 +102,8 @@ class TargetCanvasEmptyStateTest {
         assertTrue(cameraTaken)
     }
 }
+
+
 
 
 

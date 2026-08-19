@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components.canvas
+﻿package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -122,7 +122,7 @@ fun TargetCanvasActionSidebar(
                     onClick = onRotatePhoto,
                     modifier = Modifier
                         .size(48.dp)
-                        .semantics { contentDescription = "Rotate Photo 90°" }
+                        .semantics { contentDescription = rotate90Str }
                 ) {
                     Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
@@ -172,6 +172,8 @@ private fun TargetCanvasActionSidebarPreview() {
         )
     }
 }
+
+
 
 
 

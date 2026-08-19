@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -35,7 +35,7 @@ class TargetAnalysisTopBarTest {
             }
         }
 
-        composeTestRule.onNodeWithText("TestAI - Shot Group Analyzer").assertIsDisplayed()
+        composeTestRule.onNodeWithText("BallisticSpec").assertIsDisplayed()
     }
 
     @Test
@@ -54,11 +54,11 @@ class TargetAnalysisTopBarTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Target Photo").performClick()
+        composeTestRule.onNodeWithContentDescription("Target photo options").performClick()
 
         composeTestRule.onNodeWithText("Scan Target (Google ML Kit)").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Take Photo (Camera)").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Pick Photo (Gallery)").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Camera").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Gallery").assertIsDisplayed()
     }
 
     @Test
@@ -70,6 +70,7 @@ class TargetAnalysisTopBarTest {
                     targetImageUri = null,
                     showTargetGrid = false,
                     showGroupRow = false,
+                    visibleTopBarActions = listOf(com.eli.testai.domain.model.TopBarAction.GROUP_ROW_TOGGLE),
                     onOpenDrawer = {},
                     onTakeCameraPhoto = {},
                     onPickGalleryPhoto = {},
@@ -79,7 +80,7 @@ class TargetAnalysisTopBarTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Toggle Group Selection Bar").performClick()
+        composeTestRule.onNodeWithContentDescription("Toggle shot group bar").performClick()
         assertEquals(TargetAnalysisUiAction.ToggleGroupRow, actionReceived)
     }
 
@@ -101,12 +102,13 @@ class TargetAnalysisTopBarTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Toggle Grid").performClick()
+        composeTestRule.onNodeWithContentDescription("Toggle target grid overlay").performClick()
         assertEquals(TargetAnalysisUiAction.ToggleTargetGrid, actionReceived)
     }
 
     
 }
+
 
 
 

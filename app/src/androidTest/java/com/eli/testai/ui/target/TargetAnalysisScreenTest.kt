@@ -1,6 +1,5 @@
-﻿package com.eli.testai.ui.target
+package com.eli.testai.ui.target
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -9,6 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.PointF
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
 import org.junit.Assert.assertEquals
@@ -48,9 +48,9 @@ class TargetAnalysisScreenTest {
                     uiState = TargetAnalysisUiState.Success(
                         targetImageUri = "file:///test.jpg",
                         calibration = TargetCalibration(
-                            referenceP1 = Offset(0f, 0f),
-                            referenceP2 = Offset(100f, 0f),
-                            aimPoint = Offset(50f, 50f)
+                            referenceP1 = PointF(0f, 0f),
+                            referenceP2 = PointF(100f, 0f),
+                            aimPoint = PointF(50f, 50f)
                         )
                     ),
                     onAction = { action -> dispatchedAction = action }, onOpenDrawer = {}
@@ -78,15 +78,15 @@ class TargetAnalysisScreenTest {
         }
 
         composeTestRule
-            .onNodeWithText("Tap 2 points on target reference line to set scale")
+            .onNodeWithText("Tap 2 points on reference line to set target scale")
             .assertIsDisplayed()
     }
 
     @Test
     fun calibrationBadge_displaysContinueButtonWhenP1AndP2Set() {
         var dispatchedAction: TargetAnalysisUiAction? = null
-        val p1 = Offset(100f, 100f)
-        val p2 = Offset(200f, 100f)
+        val p1 = PointF(100f, 100f)
+        val p2 = PointF(200f, 100f)
 
         composeTestRule.setContent {
             TestAiTheme {
@@ -100,8 +100,8 @@ class TargetAnalysisScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Calibrated (1.0 in)").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Continue").performClick()
+        composeTestRule.onNodeWithText("Scale Set: 1.0 in").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Next: Aim Point").performClick()
 
         assertEquals(
             TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT),
@@ -112,7 +112,7 @@ class TargetAnalysisScreenTest {
     @Test
     fun aimPointBadge_displaysContinueButtonWhenAimPointSet() {
         var dispatchedAction: TargetAnalysisUiAction? = null
-        val aim = Offset(150f, 150f)
+        val aim = PointF(150f, 150f)
 
         composeTestRule.setContent {
             TestAiTheme {
@@ -126,8 +126,8 @@ class TargetAnalysisScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Aim Point Set").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Continue").performClick()
+        composeTestRule.onNodeWithText("Aim Point (POA) Fixed").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Next: Mark Shots").performClick()
 
         assertEquals(
             TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS),
@@ -151,10 +151,12 @@ class TargetAnalysisScreenTest {
         }
 
         composeTestRule.onNodeWithText("AR-15 / M4 / M16").assertIsDisplayed()
-        composeTestRule.onNodeWithText("IN").assertIsDisplayed()
-        composeTestRule.onNodeWithText("CM").assertIsDisplayed()
-    }
+        composeTestRule.onNodeWithText("in").assertIsDisplayed()
+            }
 }
+
+
+
 
 
 

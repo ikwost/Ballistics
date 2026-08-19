@@ -2,6 +2,8 @@ package com.eli.testai.ui.ballistics.components
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertTrue
@@ -47,10 +49,13 @@ class BallisticParameterDropdownFieldTest {
         composeTestRule.onNodeWithText("Test Value").performClick()
         
         // Assert bottom sheet opens by checking for the options
-        composeTestRule.onNodeWithText("Option 2").assertIsDisplayed()
+        composeTestRule.onAllNodesWithText("Option 2").onFirst().assertIsDisplayed()
         
         // Select an option
-        composeTestRule.onNodeWithText("Option 2").performClick()
+        composeTestRule.onAllNodesWithText("Option 2").onFirst().performClick()
         assertTrue(clicked)
     }
 }
+
+
+

@@ -32,7 +32,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 private class FakeTargetRepository : TargetRepository {
-    val items = mutableListOf<ShootingProfile>()
+    val items = mutableListOf<ShootingProfile>(); fun addSync(p: ShootingProfile) { items.add(p); flow.value = items.toList() }
     private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
     private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
     override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
@@ -89,7 +89,7 @@ class AddEditProfileViewModelTest {
             androidx.test.core.app.ApplicationProvider.getApplicationContext(),
             testDispatcher
         )
-        viewModel = AddEditProfileViewModel(saveFavoriteProfileUseCase, validateUseCase, imageFileHelper)
+        viewModel = AddEditProfileViewModel(saveFavoriteProfileUseCase, validateUseCase, imageFileHelper, repository)
     }
 
     @After
@@ -119,7 +119,7 @@ class AddEditProfileViewModelTest {
             timestampEpochMillis = 1000L
         )
 
-        viewModel.initWithProfile(sampleProfile, null)
+        repository.items.add(sampleProfile); repository.addSync(sampleProfile); viewModel.initWithProfile(sampleProfile.id, null)
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -269,7 +269,7 @@ class AddEditProfileViewModelTest {
             timestampEpochMillis = 1000L
         )
 
-        viewModel.initWithProfile(sampleProfile, null)
+        repository.items.add(sampleProfile); repository.addSync(sampleProfile); viewModel.initWithProfile(sampleProfile.id, null)
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value

@@ -1,6 +1,5 @@
-﻿package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -8,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.domain.model.BulletImpact
+import com.eli.testai.domain.model.PointF
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import org.junit.Assert.assertEquals
@@ -24,7 +24,7 @@ class MultiGroupTabBarTest {
     @Test
     fun multiGroupTabBar_renders_group_chips_and_add_button() {
         val groups = listOf(
-            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = listOf(BulletImpact("i1", Offset.Zero))),
+            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = listOf(BulletImpact("i1", PointF(0f, 0f)))),
             ShotGroup(id = "2", name = "B", colorHex = 0xFF00FF00, aimPoint = null, impacts = emptyList())
         )
 
@@ -40,7 +40,7 @@ class MultiGroupTabBarTest {
 
         composeTestRule.onNodeWithText("Group A (1)").assertIsDisplayed()
         composeTestRule.onNodeWithText("Group B").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Add Group").assertIsDisplayed()
+        composeTestRule.onNodeWithText("+ Add Group").assertIsDisplayed()
     }
 
     @Test
@@ -82,7 +82,7 @@ class MultiGroupTabBarTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Add Group").performClick()
+        composeTestRule.onNodeWithText("+ Add Group").performClick()
         assertEquals(TargetAnalysisUiAction.AddGroup, actionEmitted)
     }
 }

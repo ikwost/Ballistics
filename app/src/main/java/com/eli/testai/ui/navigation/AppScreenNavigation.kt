@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -101,7 +102,7 @@ fun AppScreenNavigation(
                 val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
                 if (idx != -1) {
                     while (backStack.size > idx + 1) {
-                        backStack.removeLast()
+                        backStack.removeAt(backStack.lastIndex)
                     }
                 } else {
                     backStack.clear()
@@ -205,7 +206,7 @@ fun AppScreenNavigation(
                     entry<AppDestinations.AddProfile> { navKey ->
                         AddProfileScreen(
                             profileId = navKey.profileId,
-                            activeCalibration = (targetViewModel.uiState.value as? TargetAnalysisUiState.Success)?.calibration,
+                            activeCalibration = (targetViewModel.uiState.collectAsState().value as? TargetAnalysisUiState.Success)?.calibration,
                             onNavigateBack = {
                                 backStack.removeLastOrNull()
                             },

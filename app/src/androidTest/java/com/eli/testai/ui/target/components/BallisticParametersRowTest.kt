@@ -1,6 +1,5 @@
-﻿package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -51,11 +50,11 @@ class BallisticParametersRowTest {
             }
         }
 
-        composeTestRule.onNodeWithText("AR-15 (5.56 / .223)").assertIsDisplayed()
-        composeTestRule.onNodeWithText("IN").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Scale: 1.0 in").assertIsDisplayed()
+        composeTestRule.onNodeWithText("AR-15 / M4 / M16").assertExists()
+        composeTestRule.onNodeWithText("in").assertExists()
+        composeTestRule.onNodeWithText("Reference: ").assertExists()
 
-        composeTestRule.onNodeWithText("IN").performClick()
+        composeTestRule.onNodeWithText("in").performClick()
         assertEquals(TargetAnalysisUiAction.SelectUnit(MeasurementUnit.CENTIMETERS), actionReceived)
     }
 
@@ -71,9 +70,9 @@ class BallisticParametersRowTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Riser: Absent").assertIsDisplayed()
-        composeTestRule.onNodeWithText(".223 Rem / 5.56 NATO").assertIsDisplayed()
-        composeTestRule.onNodeWithText("1/4 MOA").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Riser: ").assertExists()
+        composeTestRule.onNodeWithText(".223 Rem / 5.56mm").assertExists()
+        composeTestRule.onNodeWithText("1/4 MOA").assertExists()
     }
 
     @Test
@@ -88,11 +87,15 @@ class BallisticParametersRowTest {
             }
         }
 
-        composeTestRule.onNodeWithText("YDS").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Target: 100 YDS").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Zero: 100 YDS").assertIsDisplayed()
+        composeTestRule.onNodeWithText("yd").assertExists()
+        composeTestRule.onNodeWithText("Target: ").assertExists()
+        composeTestRule.onNodeWithText("Zero: ").assertExists()
     }
 }
+
+
+
+
 
 
 

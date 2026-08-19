@@ -1,12 +1,12 @@
 package com.eli.testai.domain.usecase
 
-import androidx.compose.ui.geometry.Offset
 import com.eli.testai.domain.model.BallisticError
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.PointF
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
@@ -43,8 +43,8 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_withInsufficientImpacts_returnsZeroImpactsProvidedError() = runTest {
         val calibration = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f
@@ -63,7 +63,7 @@ class CalculateShotGroupUseCaseTest {
             referenceP2 = null,
             referenceLength = 1.0f
         )
-        val impacts = listOf(BulletImpact("1", Offset(10f, 10f)))
+        val impacts = listOf(BulletImpact("1", PointF(10f, 10f)))
 
         val result = useCase(impacts, calibration)
         assertTrue(result is Result.Error)
@@ -73,16 +73,16 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_withSingleShot_calculatesZeroingClicksAndZeroSpread() = runTest {
         val calibration = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f,
             turretIncrement = TurretIncrement.MOA_QUARTER
         )
-        val singleImpact = listOf(BulletImpact("1", Offset(125f, 0f)))
+        val singleImpact = listOf(BulletImpact("1", PointF(125f, 0f)))
 
-        val result = useCase(singleImpact, calibration, aimPoint = Offset(100f, 0f))
+        val result = useCase(singleImpact, calibration, aimPoint = PointF(100f, 0f))
         assertTrue(result is Result.Success)
         val data = (result as Result.Success).data
         assertEquals(1, data.shotCount)
@@ -93,8 +93,8 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_withValidTwoShots_calculatesExactExtremeSpreadAndMOA() = runTest {
         val calibration = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f,
@@ -102,8 +102,8 @@ class CalculateShotGroupUseCaseTest {
         )
 
         val impacts = listOf(
-            BulletImpact("1", Offset(0f, 0f)),
-            BulletImpact("2", Offset(104.7197f, 0f))
+            BulletImpact("1", PointF(0f, 0f)),
+            BulletImpact("2", PointF(104.7197f, 0f))
         )
 
         val result = useCase(impacts, calibration)
@@ -117,8 +117,8 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_withMetricCentimetersAndMeters_calculatesCorrectBallistics() = runTest {
         val calibration = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 2.54f,
             unit = MeasurementUnit.CENTIMETERS,
             distanceUnit = DistanceUnit.METERS,
@@ -127,11 +127,11 @@ class CalculateShotGroupUseCaseTest {
         )
 
         val impacts = listOf(
-            BulletImpact("1", Offset(0f, 0f)),
-            BulletImpact("2", Offset(100f, 0f))
+            BulletImpact("1", PointF(0f, 0f)),
+            BulletImpact("2", PointF(100f, 0f))
         )
 
-        val result = useCase(impacts, calibration, aimPoint = Offset(50f, 0f))
+        val result = useCase(impacts, calibration, aimPoint = PointF(50f, 0f))
         assertTrue(result is Result.Success)
         val data = (result as Result.Success).data
         assertEquals(2, data.shotCount)
@@ -142,20 +142,20 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_calculatesMeanPointOfImpact_correctly() = runTest {
         val calibration = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f
         )
 
         val impacts = listOf(
-            BulletImpact("1", Offset(0f, 0f)),
-            BulletImpact("2", Offset(100f, 0f)),
-            BulletImpact("3", Offset(50f, 100f))
+            BulletImpact("1", PointF(0f, 0f)),
+            BulletImpact("2", PointF(100f, 0f)),
+            BulletImpact("3", PointF(50f, 100f))
         )
 
-        val result = useCase(impacts, calibration, aimPoint = Offset(50f, 50f))
+        val result = useCase(impacts, calibration, aimPoint = PointF(50f, 50f))
         assertTrue(result is Result.Success)
         val data = (result as Result.Success).data
         assertEquals(0.0f, data.meanPointOfImpactXInches, 0.001f)
@@ -164,18 +164,18 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_calculatesTurretClicksWithQuarterMOAAndTenthMIL() = runTest {
         val calibrationQuarterMOA = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f,
             turretIncrement = TurretIncrement.MOA_QUARTER,
-            aimPoint = Offset(0f, 0f)
+            aimPoint = PointF(0f, 0f)
         )
 
         val impacts = listOf(
-            BulletImpact("1", Offset(100f, -104.7197f)),
-            BulletImpact("2", Offset(100f, -104.7197f))
+            BulletImpact("1", PointF(100f, -104.7197f)),
+            BulletImpact("2", PointF(100f, -104.7197f))
         )
 
         val resultMOA = useCase(impacts, calibrationQuarterMOA)
@@ -191,8 +191,8 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_calculatesHeightOverBoreAndTrajectoryOffset_atNearDistance() = runTest {
         val calibration = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 25.0f,
@@ -201,8 +201,8 @@ class CalculateShotGroupUseCaseTest {
             riserHeightInches = 1.0f
         )
 
-        val impacts = listOf(BulletImpact("1", Offset(50f, 50f)))
-        val result = useCase(impacts, calibration, aimPoint = Offset(50f, 50f))
+        val impacts = listOf(BulletImpact("1", PointF(50f, 50f)))
+        val result = useCase(impacts, calibration, aimPoint = PointF(50f, 50f))
 
         assertTrue(result is Result.Success)
         val data = (result as Result.Success).data
@@ -212,8 +212,8 @@ class CalculateShotGroupUseCaseTest {
     @Test
     fun invoke_calculatesAR15FrontSightElevationClicks() = runTest {
         val calibration = TargetCalibration(
-            referenceP1 = Offset(0f, 0f),
-            referenceP2 = Offset(100f, 0f),
+            referenceP1 = PointF(0f, 0f),
+            referenceP2 = PointF(100f, 0f),
             referenceLength = 1.0f,
             unit = MeasurementUnit.INCHES,
             distanceValue = 100.0f,
@@ -221,8 +221,8 @@ class CalculateShotGroupUseCaseTest {
             riserHeightInches = 0.0f
         )
 
-        val impacts = listOf(BulletImpact("1", Offset(0f, -261.799f)))
-        val result = useCase(impacts, calibration, aimPoint = Offset(0f, 0f))
+        val impacts = listOf(BulletImpact("1", PointF(0f, -261.799f)))
+        val result = useCase(impacts, calibration, aimPoint = PointF(0f, 0f))
 
         assertTrue(result is Result.Success)
         val data = (result as Result.Success).data
