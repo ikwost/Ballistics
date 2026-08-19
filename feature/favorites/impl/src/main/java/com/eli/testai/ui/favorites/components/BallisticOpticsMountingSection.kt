@@ -22,8 +22,8 @@ fun BallisticOpticsMountingSection(
     onTurretPickerClick: () -> Unit,
     selectedRiser: RiserPreset,
     onRiserPickerClick: () -> Unit,
-    onInfoClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onInfoClick: (() -> Unit)? = null
 ) {
     BallisticSpecSection(
         title = stringResource(R.string.section_optics_mounting),

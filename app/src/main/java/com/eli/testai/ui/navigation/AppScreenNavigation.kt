@@ -1,5 +1,6 @@
 package com.eli.testai.ui.navigation
 
+import android.content.Intent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -8,11 +9,13 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -27,6 +30,8 @@ import com.eli.testai.ui.components.navigation.AppNavigationDrawer
 import com.eli.testai.ui.favorites.AddProfileScreen
 import com.eli.testai.ui.favorites.FavoritesRoute
 import com.eli.testai.ui.settings.SettingsRoute
+import com.eli.testai.ui.settings.SettingsUiState
+import com.eli.testai.ui.settings.SettingsViewModel
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.eli.testai.ui.target.TargetAnalysisUiState
 import com.eli.testai.ui.target.TargetAnalysisViewModel
@@ -51,7 +56,7 @@ object AppDestinations {
     @Serializable
     data object Settings : NavKey
 
-    fun fromIntent(intent: android.content.Intent?): NavKey {
+    fun fromIntent(intent: Intent?): NavKey {
         val data = intent?.dataString ?: return TargetAnalysis
         return if (data.contains("ballistics")) {
             BallisticTable
@@ -67,11 +72,12 @@ object AppDestinations {
  */
 @Composable
 fun AppScreenNavigation(
+    modifier: Modifier = Modifier,
     startDestination: NavKey = AppDestinations.TargetAnalysis,
     targetViewModel: TargetAnalysisViewModel = koinViewModel(),
     tableViewModel: BallisticTableViewModel = koinViewModel()
 ) {
-    val backStack = remember { androidx.compose.runtime.mutableStateListOf<NavKey>(startDestination) }
+    val backStack = remember { mutableStateListOf<NavKey>(startDestination) }
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -83,7 +89,7 @@ fun AppScreenNavigation(
     val tableUiState by tableViewModel.uiState.collectAsStateWithLifecycle()
     val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()
 
-    val settingsViewModel: com.eli.testai.ui.settings.SettingsViewModel = koinViewModel()
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
     val successTargetState = targetUiState as? TargetAnalysisUiState.Success
@@ -93,7 +99,7 @@ fun AppScreenNavigation(
 
     val launcherHolder = rememberTargetImageLaunchers(
         onAction = targetViewModel::onAction,
-        snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
+        snackbarHostState = remember { SnackbarHostState() }
     )
 
     AppNavigationDrawer(
@@ -152,7 +158,7 @@ fun AppScreenNavigation(
         }
     ) {
         Surface(
-            modifier = Modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
             NavDisplay(
@@ -169,8 +175,8 @@ fun AppScreenNavigation(
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
                         TargetAnalysisScreenRoute(
-                            visibleTopBarActions = (settingsState as? com.eli.testai.ui.settings.SettingsUiState.Success)?.userSettings?.visibleTopBarActions ?: emptyList(),
-                            hideInlineMetricButtons = (settingsState as? com.eli.testai.ui.settings.SettingsUiState.Success)?.userSettings?.hideInlineMetricButtons ?: false,
+                            visibleTopBarActions = (settingsState as? SettingsUiState.Success)?.userSettings?.visibleTopBarActions ?: emptyList(),
+                            hideInlineMetricButtons = (settingsState as? SettingsUiState.Success)?.userSettings?.hideInlineMetricButtons ?: false,
                             onOpenDrawer = {
                                 scope.launch { drawerState.open() }
                             },
@@ -206,7 +212,7 @@ fun AppScreenNavigation(
                                 backStack.add(AppDestinations.AddProfile(profileId = profile.id))
                             },
                             onProfileApplied = {
-                                while(backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
+                                while (backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
                                     backStack.removeLastOrNull()
                                 }
                             }
@@ -237,4 +243,5 @@ fun AppScreenNavigation(
         }
     }
 }
+
 

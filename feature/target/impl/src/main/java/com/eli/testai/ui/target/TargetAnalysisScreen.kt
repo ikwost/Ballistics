@@ -19,6 +19,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,8 +27,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.eli.testai.core.common.R
+import com.eli.testai.domain.model.TopBarAction
 import com.eli.testai.ui.target.components.BallisticAnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
 import com.eli.testai.ui.target.components.ModeInstructionBanner
@@ -42,9 +48,10 @@ import kotlin.math.hypot
 
 @Composable
 fun TargetAnalysisRoute(
-    visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction> = com.eli.testai.domain.model.TopBarAction.entries,
-    hideInlineMetricButtons: Boolean = false,
     onOpenDrawer: () -> Unit,
+    modifier: Modifier = Modifier,
+    visibleTopBarActions: List<TopBarAction> = TopBarAction.entries,
+    hideInlineMetricButtons: Boolean = false,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToAddProfile: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
@@ -53,9 +60,6 @@ fun TargetAnalysisRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val hasSavedProfiles by viewModel.hasSavedProfiles.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val context = androidx.compose.ui.platform.LocalContext.current
-
-    // No longer collecting uiEvents from ViewModel
 
     TargetAnalysisScreen(
         uiState = uiState,
@@ -71,7 +75,8 @@ fun TargetAnalysisRoute(
                 onNavigateToAddProfile?.invoke()
             }
         },
-        onNavigateToBallisticTable = onNavigateToBallisticTable
+        onNavigateToBallisticTable = onNavigateToBallisticTable,
+        modifier = modifier
     )
 }
 
@@ -81,18 +86,19 @@ fun TargetAnalysisRoute(
 @Composable
 fun TargetAnalysisScreen(
     uiState: TargetAnalysisUiState,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
-    visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction> = com.eli.testai.domain.model.TopBarAction.entries,
-    hideInlineMetricButtons: Boolean = false,
     onAction: (TargetAnalysisUiAction) -> Unit,
     onOpenDrawer: () -> Unit,
+    modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    visibleTopBarActions: List<TopBarAction> = TopBarAction.entries,
+    hideInlineMetricButtons: Boolean = false,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
     when (uiState) {
         is TargetAnalysisUiState.Loading -> {
             Box(
-                modifier = Modifier
+                modifier = modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background),
                 contentAlignment = Alignment.Center
@@ -102,14 +108,14 @@ fun TargetAnalysisScreen(
         }
         is TargetAnalysisUiState.Error -> {
             Box(
-                modifier = Modifier
+                modifier = modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
                     .padding(24.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Error: ${uiState.message}",
+                    text = uiState.message,
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyLarge
                 )
@@ -124,26 +130,29 @@ fun TargetAnalysisScreen(
                 onAction = onAction,
                 onOpenDrawer = onOpenDrawer,
                 onNavigateToFavorites = onNavigateToFavorites,
-                onNavigateToBallisticTable = onNavigateToBallisticTable
+                onNavigateToBallisticTable = onNavigateToBallisticTable,
+                modifier = modifier
             )
         }
     }
 }
 
+
 @Composable
 private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
     snackbarHostState: SnackbarHostState,
-    visibleTopBarActions: List<com.eli.testai.domain.model.TopBarAction>,
+    visibleTopBarActions: List<TopBarAction>,
     hideInlineMetricButtons: Boolean,
     onAction: (TargetAnalysisUiAction) -> Unit,
     onOpenDrawer: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
-    onNavigateToBallisticTable: (() -> Unit)? = null
+    onNavigateToBallisticTable: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
-    val msgSelectPhotoFirst = androidx.compose.ui.res.stringResource(com.eli.testai.core.common.R.string.msg_select_photo_first)
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val msgSelectPhotoFirst = stringResource(R.string.msg_select_photo_first)
+    val context = LocalContext.current
 
     val launcherHolder = rememberTargetImageLaunchers(
         onAction = onAction,
@@ -160,19 +169,20 @@ private fun TargetAnalysisSuccessContent(
         
         val text = message.message ?: message.messageResId?.let { res ->
             if (message.formatArgs.isNotEmpty()) {
-                androidx.compose.ui.res.stringResource(res, *message.formatArgs.toTypedArray())
+                context.getString(res, *message.formatArgs.toTypedArray())
             } else {
-                androidx.compose.ui.res.stringResource(res)
+                context.getString(res)
             }
         } ?: "Unknown error"
 
-        androidx.compose.runtime.LaunchedEffect(message, snackbarHostState) {
+        LaunchedEffect(message, snackbarHostState) {
             snackbarHostState.showSnackbar(text)
             onAction(TargetAnalysisUiAction.MessageConsumed(message.id))
         }
     }
 
     Scaffold(
+        modifier = modifier,
         topBar = {
             TargetAnalysisTopBar(
                 targetImageUri = successState.targetImageUri,
@@ -270,13 +280,13 @@ private fun TargetAnalysisSuccessContent(
                     onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
                     onBottomProximityChanged = { isBottomProximityActive = it },
                     calibrationDotStyle = successState.calibrationDotStyle,
-                    calibrationDotColor = androidx.compose.ui.graphics.Color(successState.calibrationDotColor.hex),
+                    calibrationDotColor = Color(successState.calibrationDotColor.hex),
                     aimDotStyle = successState.aimDotStyle,
-                    aimDotColor = androidx.compose.ui.graphics.Color(successState.aimDotColor.hex),
+                    aimDotColor = Color(successState.aimDotColor.hex),
                     shotDotStyle = successState.shotDotStyle,
-                    shotDotColor = androidx.compose.ui.graphics.Color(successState.shotDotColor.hex),
+                    shotDotColor = Color(successState.shotDotColor.hex),
                     moaDotStyle = successState.moaDotStyle,
-                    moaDotColor = androidx.compose.ui.graphics.Color(successState.moaDotColor.hex),
+                    moaDotColor = Color(successState.moaDotColor.hex),
                     showImpactNumbersOnCanvas = successState.showImpactNumbersOnCanvas,
 
                     onDragP1 = { offset ->
@@ -352,4 +362,5 @@ private fun TargetAnalysisSuccessContent(
         }
     }
 }
+
 

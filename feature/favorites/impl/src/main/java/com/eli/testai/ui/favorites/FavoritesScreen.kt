@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -63,9 +64,13 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.ui.displayName
 import com.eli.testai.domain.model.GunTypePreset
+import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TurretIncrement
 import org.koin.androidx.compose.koinViewModel
+import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.round
 
 @Composable
 fun FavoritesRoute(
@@ -73,6 +78,7 @@ fun FavoritesRoute(
     onNavigateToAddProfile: () -> Unit,
     onNavigateToEditProfile: (ShootingProfile) -> Unit,
     onProfileApplied: (ShootingProfile) -> Unit,
+    modifier: Modifier = Modifier,
     viewModel: FavoritesViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -86,7 +92,8 @@ fun FavoritesRoute(
             viewModel.onAction(FavoritesUiAction.SelectProfile(profile))
             onProfileApplied(profile)
         },
-        onAction = viewModel::onAction
+        onAction = viewModel::onAction,
+        modifier = modifier
     )
 }
 
@@ -98,7 +105,8 @@ fun FavoritesScreen(
     onNavigateToAddProfile: () -> Unit,
     onNavigateToEditProfile: (ShootingProfile) -> Unit,
     onSelectProfile: (ShootingProfile) -> Unit,
-    onAction: (FavoritesUiAction) -> Unit
+    onAction: (FavoritesUiAction) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     var profileToDelete by remember { mutableStateOf<ShootingProfile?>(null) }
     val lazyListState = rememberLazyListState()
@@ -106,7 +114,7 @@ fun FavoritesScreen(
 
     val userMessages = (uiState as? FavoritesUiState.Loaded)?.userMessages ?: emptyList()
 
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val context = LocalContext.current
     LaunchedEffect(userMessages) {
         if (userMessages.isNotEmpty()) {
             val message = userMessages.first()
@@ -117,6 +125,7 @@ fun FavoritesScreen(
     }
 
     Scaffold(
+        modifier = modifier,
         topBar = {
             BallisticSpecTopAppBar(
                 title = stringResource(R.string.favorites_title),
@@ -267,7 +276,8 @@ private fun ProfileItemCard(
     isActive: Boolean,
     onSelect: () -> Unit,
     onEdit: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val formattedTurret = TurretIncrement.fromString(profile.turretIncrementName).shortLabel
 
@@ -282,7 +292,7 @@ private fun ProfileItemCard(
             width = if (isActive) 1.5.dp else 1.dp,
             color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
         ),
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -383,9 +393,9 @@ private fun ProfileItemCard(
                     label = caliberLabel
                 )
 
-                val isMetricProfile = profile.unitSymbol == "cm" || profile.unitSymbol == "CENTIMETERS"
+                val isMetricProfile = profile.unitSymbol == "cm" || profile.unitSymbol == MeasurementUnit.CENTIMETERS.name
                 val distanceText = if (isMetricProfile) {
-                    val metersVal = (profile.distanceYards * 0.9144f).let { if (kotlin.math.abs(it - kotlin.math.round(it)) < 0.05f) it.toInt().toString() else String.format(java.util.Locale.US, "%.2f", it) }
+                    val metersVal = (profile.distanceYards * 0.9144f).let { if (abs(it - round(it)) < 0.05f) it.toInt().toString() else String.format(Locale.US, "%.2f", it) }
                     "$metersVal m"
                 } else {
                     "${profile.distanceYards.toInt()} yd"
@@ -393,7 +403,7 @@ private fun ProfileItemCard(
                 val velText = if (profile.velocityFps.isNotBlank()) {
                     val velNum = profile.velocityFps.toFloatOrNull()
                     if (isMetricProfile && velNum != null) {
-                        val mpsVal = (velNum * 0.3048f).let { if (kotlin.math.abs(it - kotlin.math.round(it)) < 0.05f) it.toInt().toString() else String.format(java.util.Locale.US, "%.2f", it) }
+                        val mpsVal = (velNum * 0.3048f).let { if (abs(it - round(it)) < 0.05f) it.toInt().toString() else String.format(Locale.US, "%.2f", it) }
                         "$mpsVal m/s"
                     } else {
                         "${profile.velocityFps} fps"
@@ -422,12 +432,14 @@ private fun ProfileItemCard(
 @Composable
 private fun ProfileSpecBadge(
     icon: ImageVector,
-    label: String
+    label: String,
+    modifier: Modifier = Modifier
 ) {
     Surface(
         shape = RoundedCornerShape(6.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+        modifier = modifier
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -451,4 +463,5 @@ private fun ProfileSpecBadge(
         }
     }
 }
+
 

@@ -1,5 +1,6 @@
 package com.eli.testai.ui.settings
 
+import androidx.compose.runtime.Immutable
 import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.AppLanguage
@@ -21,6 +22,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Immutable
 sealed interface SettingsDialogState {
     @Serializable
     data object None : SettingsDialogState
@@ -32,9 +34,11 @@ sealed interface SettingsDialogState {
     data object LanguagePicker : SettingsDialogState
 }
 
+@Immutable
 sealed interface SettingsUiState {
     data object Loading : SettingsUiState
 
+    @Immutable
     data class Success(
         val userSettings: UserSettings = UserSettings(),
         val dialogState: SettingsDialogState = SettingsDialogState.None,
@@ -50,6 +54,7 @@ sealed interface SettingsUiState {
             get() = dialogState is SettingsDialogState.LanguagePicker
     }
 
+    @Immutable
     data class Error(val message: String) : SettingsUiState
 }
 
@@ -84,4 +89,5 @@ sealed interface SettingsUiAction {
     data object DismissLanguagePicker : SettingsUiAction
     data class MessageConsumed(val messageId: Long) : SettingsUiAction
 }
+
 

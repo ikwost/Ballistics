@@ -71,6 +71,3 @@ class TargetCanvasScannerControlsTest {
         assertTrue(approveTriggered)
     }
 }
-
-
-

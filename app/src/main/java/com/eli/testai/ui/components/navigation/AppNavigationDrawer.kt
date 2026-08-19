@@ -57,6 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
@@ -78,6 +79,7 @@ import kotlinx.coroutines.launch
 fun AppNavigationDrawer(
     drawerState: DrawerState,
     currentRoute: Any?,
+    modifier: Modifier = Modifier,
     activeProfile: ShootingProfile? = null,
     targetImageUri: String? = null,
     showGroupRow: Boolean = false,
@@ -105,6 +107,7 @@ fun AppNavigationDrawer(
     ModalNavigationDrawer(
         drawerState = drawerState,
         gesturesEnabled = isGestureEnabled,
+        modifier = modifier,
         drawerContent = {
             ModalDrawerSheet(
                 drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -147,7 +150,7 @@ fun AppNavigationDrawer(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Ballistics & Group Analysis",
+                                text = stringResource(R.string.app_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -202,7 +205,7 @@ fun AppNavigationDrawer(
 
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = activeProfile?.title ?: "Default Profile",
+                                    text = activeProfile?.title ?: stringResource(R.string.menu_default_profile),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -213,9 +216,9 @@ fun AppNavigationDrawer(
                                     val gunTypePreset = GunTypePreset.entries.find { it.name == activeProfile.gunTypeName }
                                     val gunTypeName = (gunTypePreset?.displayName ?: activeProfile.gunTypeName).substringBefore(" / ")
                                     val caliberLabel = activeProfile.caliberName.substringBefore(" / ").substringBefore(" (")
-                                    "$gunTypeName Â· $caliberLabel"
+                                    "$gunTypeName · $caliberLabel"
                                 } else {
-                                    "Tap to select profile"
+                                    stringResource(R.string.menu_tap_select_profile)
                                 }
                                 Text(
                                     text = subText,
@@ -234,7 +237,7 @@ fun AppNavigationDrawer(
 
                     // --- Section 1: Main Destinations ---
                     Text(
-                        text = "Navigation",
+                        text = stringResource(R.string.menu_navigation),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -242,7 +245,7 @@ fun AppNavigationDrawer(
                     )
 
                     DrawerItem(
-                        label = "Target Analysis",
+                        label = stringResource(R.string.menu_target_analysis),
                         icon = Icons.Default.Analytics,
                         selected = currentRoute == AppDestinations.TargetAnalysis,
                         onClick = {
@@ -277,7 +280,7 @@ fun AppNavigationDrawer(
 
                     // --- Section 2: Session & Ballistic Actions ---
                     Text(
-                        text = "Session Tools",
+                        text = stringResource(R.string.menu_session_tools),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -310,7 +313,7 @@ fun AppNavigationDrawer(
 
                     // --- Expandable "Add Target Picture" Dropdown Group ---
                     DrawerExpandableGroupItem(
-                        label = "Add target picture",
+                        label = stringResource(R.string.menu_add_target_photo),
                         icon = Icons.Default.AddAPhoto,
                         isExpanded = isAddPhotoExpanded,
                         onToggleExpand = { isAddPhotoExpanded = !isAddPhotoExpanded }
@@ -392,7 +395,7 @@ fun AppNavigationDrawer(
 
                     // --- Footer: App Version Info ---
                     Text(
-                        text = "v1.0.0 Â· Test AI Ballistics",
+                        text = "v1.0.0 · Test AI Ballistics",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier.padding(start = 12.dp, bottom = 8.dp)
@@ -440,7 +443,7 @@ private fun DrawerExpandableGroupItem(
         onClick = onToggleExpand,
         shape = RoundedCornerShape(12.dp),
         colors = NavigationDrawerItemDefaults.colors(
-            unselectedContainerColor = androidx.compose.ui.graphics.Color.Transparent
+            unselectedContainerColor = Color.Transparent
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -489,11 +492,12 @@ private fun DrawerItem(
         shape = RoundedCornerShape(12.dp),
         colors = NavigationDrawerItemDefaults.colors(
             selectedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-            unselectedContainerColor = androidx.compose.ui.graphics.Color.Transparent
+            unselectedContainerColor = Color.Transparent
         ),
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
     )
 }
+
 

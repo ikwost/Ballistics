@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.settings.components
+package com.eli.testai.ui.settings.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -40,7 +40,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -245,7 +244,7 @@ fun TopBarCustomizationBottomSheet(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.KeyboardArrowUp,
-                                                contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_settings_move_up),
+                                                contentDescription = stringResource(R.string.cd_settings_move_up),
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
@@ -265,7 +264,7 @@ fun TopBarCustomizationBottomSheet(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.KeyboardArrowDown,
-                                                contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_settings_move_down),
+                                                contentDescription = stringResource(R.string.cd_settings_move_down),
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
@@ -275,40 +274,26 @@ fun TopBarCustomizationBottomSheet(
 
                                     Box(
                                         modifier = Modifier
-                                            .clip(MaterialTheme.shapes.small)
-                                            .pointerInput(Unit) {
+                                            .size(36.dp)
+                                            .pointerInput(action.id) {
                                                 detectDragGesturesAfterLongPress(
                                                     onDragStart = {
-                                                        val idx = currentListState.value.indexOfFirst { it.id == action.id }
-                                                        if (idx != -1) {
-                                                            draggedIndex = idx
-                                                            dragOffsetY = 0f
-                                                        }
+                                                        draggedIndex = index
+                                                        dragOffsetY = 0f
                                                     },
                                                     onDrag = { change, dragAmount ->
                                                         change.consume()
                                                         dragOffsetY += dragAmount.y
-                                                        val list = currentListState.value
-                                                        val idx = list.indexOfFirst { it.id == action.id }
-                                                        if (idx != -1) {
-                                                            val threshold = itemHeightPx * 0.6f
-                                                            if (dragOffsetY > threshold && idx < list.lastIndex) {
-                                                                val newList = list.toMutableList()
-                                                                val temp = newList[idx]
-                                                                newList[idx] = newList[idx + 1]
-                                                                newList[idx + 1] = temp
-                                                                currentOrderedList = newList
-                                                                draggedIndex = idx + 1
-                                                                dragOffsetY -= itemHeightPx
-                                                            } else if (dragOffsetY < -threshold && idx > 0) {
-                                                                val newList = list.toMutableList()
-                                                                val temp = newList[idx]
-                                                                newList[idx] = newList[idx - 1]
-                                                                newList[idx - 1] = temp
-                                                                currentOrderedList = newList
-                                                                draggedIndex = idx - 1
-                                                                dragOffsetY += itemHeightPx
-                                                            }
+                                                        val itemHeightPx = 52.dp.toPx()
+                                                        val deltaIndex = (dragOffsetY / itemHeightPx).toInt()
+                                                        val targetIndex = (index + deltaIndex).coerceIn(0, currentOrderedList.lastIndex)
+                                                        if (targetIndex != index) {
+                                                            val list = currentOrderedList.toMutableList()
+                                                            val item = list.removeAt(index)
+                                                            list.add(targetIndex, item)
+                                                            currentOrderedList = list
+                                                            draggedIndex = targetIndex
+                                                            dragOffsetY -= (targetIndex - index) * itemHeightPx
                                                         }
                                                     },
                                                     onDragEnd = {
@@ -325,7 +310,7 @@ fun TopBarCustomizationBottomSheet(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.DragHandle,
-                                            contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_settings_long_press_reorder),
+                                            contentDescription = stringResource(R.string.cd_settings_long_press_reorder),
                                             tint = if (isBeingDragged) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                             modifier = Modifier.size(24.dp)
                                         )
@@ -355,8 +340,3 @@ fun TopBarCustomizationBottomSheet(
         }
     }
 }
-
-
-
-
-

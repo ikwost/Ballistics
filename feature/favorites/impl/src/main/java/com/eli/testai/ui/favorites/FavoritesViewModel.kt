@@ -2,6 +2,9 @@ package com.eli.testai.ui.favorites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eli.testai.core.common.R
+import com.eli.testai.core.ui.UiMessageManager
+import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
@@ -15,14 +18,14 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class FavoritesViewModel (
+class FavoritesViewModel(
     private val getFavoritesUseCase: GetFavoritesUseCase,
     private val selectActiveProfileUseCase: SelectActiveProfileUseCase,
     private val deleteFavoriteProfileUseCase: DeleteFavoriteProfileUseCase
 ) : ViewModel() {
 
     private val isRefreshing = MutableStateFlow(false)
-    val messageManager = com.eli.testai.core.ui.UiMessageManager()
+    val messageManager = UiMessageManager()
 
     val uiState: StateFlow<FavoritesUiState> = combine(
         getFavoritesUseCase.getProfiles(),
@@ -38,7 +41,7 @@ class FavoritesViewModel (
         ) as FavoritesUiState
     }
     .onStart { /* Handled by UseCases */ }
-    .catch { messageManager.showMessage(it.message ?: "Failed to load profiles") }
+    .catch { messageManager.showMessage(R.string.err_failed_load_profiles) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -49,14 +52,22 @@ class FavoritesViewModel (
         when (action) {
             is FavoritesUiAction.SelectProfile -> {
                 viewModelScope.launch {
-                    selectActiveProfileUseCase(action.profile)
+                    try {
+                        selectActiveProfileUseCase(action.profile)
+                    } catch (_: Exception) {
+                        messageManager.showMessage(R.string.err_failed_load_profiles)
+                    }
                 }
             }
             is FavoritesUiAction.DeleteProfile -> {
                 viewModelScope.launch {
-                    val result = deleteFavoriteProfileUseCase(action.id)
-                    if (result is com.eli.testai.domain.model.Result.Error<*>) {
-                        messageManager.showMessage("Failed to delete profile.")
+                    try {
+                        val result = deleteFavoriteProfileUseCase(action.id)
+                        if (result is Result.Error) {
+                            messageManager.showMessage(R.string.err_failed_delete_profile)
+                        }
+                    } catch (_: Exception) {
+                        messageManager.showMessage(R.string.err_failed_delete_profile)
                     }
                 }
             }
@@ -66,4 +77,5 @@ class FavoritesViewModel (
         }
     }
 }
+
 

@@ -1,11 +1,13 @@
 package com.eli.testai.ui.favorites
 
+import androidx.compose.runtime.Immutable
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
 import com.eli.testai.domain.model.RiserPreset
+import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
 
 enum class ProfileSectionInfo {
@@ -19,6 +21,7 @@ enum class ProfileSectionInfo {
 /**
  * Immutable State Holder representing complete UI state for Add/Edit Profile form.
  */
+@Immutable
 data class AddEditProfileUiState(
     val id: String? = null,
     val isEditing: Boolean = false,
@@ -48,6 +51,7 @@ data class AddEditProfileUiState(
     val grainErrorResId: Int? = null,
     val notesErrorResId: Int? = null,
     val isModified: Boolean = false,
+    val saveSuccess: Boolean = false,
 
     val activeSectionInfo: ProfileSectionInfo? = null,
 
@@ -73,4 +77,45 @@ data class AddEditProfileUiState(
                 grainErrorResId == null &&
                 notesErrorResId == null
 }
+
+/**
+ * Sealed MVI User Actions for Add/Edit Profile Screen.
+ */
+sealed interface AddEditProfileUiAction {
+    data class InitWithProfile(val profileId: String?, val activeCalibration: TargetCalibration?) : AddEditProfileUiAction
+    data class TitleChanged(val title: String) : AddEditProfileUiAction
+    data class GunTypeSelected(val preset: GunTypePreset) : AddEditProfileUiAction
+    data class CaliberSelected(val caliber: CaliberPreset) : AddEditProfileUiAction
+    data class TurretSelected(val turret: TurretIncrement) : AddEditProfileUiAction
+    data class RiserSelected(val riser: RiserPreset) : AddEditProfileUiAction
+    data class AmmoPresetSelected(val preset: AmmoTrajectoryPreset) : AddEditProfileUiAction
+    data class GrainChanged(val grain: String) : AddEditProfileUiAction
+    data class BcChanged(val bc: String) : AddEditProfileUiAction
+    data class VelocityChanged(val velocity: String) : AddEditProfileUiAction
+    data class VelocityUnitToggled(val toMps: Boolean) : AddEditProfileUiAction
+    data object ToggleMetricSystem : AddEditProfileUiAction
+    data class DistanceChanged(val distance: String) : AddEditProfileUiAction
+    data class ZeroDistanceChanged(val zeroDistance: String) : AddEditProfileUiAction
+    data class DistanceUnitChanged(val unit: DistanceUnit) : AddEditProfileUiAction
+    data class UnitChanged(val unit: MeasurementUnit) : AddEditProfileUiAction
+    data class NotesChanged(val notes: String) : AddEditProfileUiAction
+
+    data class ImageUriSelected(val uri: String) : AddEditProfileUiAction
+    data object RemoveImage : AddEditProfileUiAction
+
+    data class SetGunTypePickerVisible(val visible: Boolean) : AddEditProfileUiAction
+    data class SetCaliberPickerVisible(val visible: Boolean) : AddEditProfileUiAction
+    data class SetTurretPickerVisible(val visible: Boolean) : AddEditProfileUiAction
+    data class SetRiserPickerVisible(val visible: Boolean) : AddEditProfileUiAction
+    data class SetAmmoPickerVisible(val visible: Boolean) : AddEditProfileUiAction
+    data class SetImagePickerSheetVisible(val visible: Boolean) : AddEditProfileUiAction
+    data class SetDiscardDialogVisible(val visible: Boolean) : AddEditProfileUiAction
+
+    data class ShowSectionInfo(val section: ProfileSectionInfo) : AddEditProfileUiAction
+    data object DismissSectionInfo : AddEditProfileUiAction
+
+    data object SaveProfile : AddEditProfileUiAction
+    data object SaveSuccessConsumed : AddEditProfileUiAction
+}
+
 

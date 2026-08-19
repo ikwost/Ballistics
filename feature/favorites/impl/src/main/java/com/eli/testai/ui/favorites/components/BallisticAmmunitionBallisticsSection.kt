@@ -23,17 +23,17 @@ fun BallisticAmmunitionBallisticsSection(
     onAmmoPickerClick: () -> Unit,
     bulletGrain: String,
     onBulletGrainChange: (String) -> Unit,
-    grainErrorMessage: String? = null,
     ballisticCoefficient: String,
     onBallisticCoefficientChange: (String) -> Unit,
-    bcErrorMessage: String? = null,
     velocityValue: String,
     onVelocityValueChange: (String) -> Unit,
-    velocityErrorMessage: String? = null,
     isVelocityMps: Boolean,
+    modifier: Modifier = Modifier,
+    grainErrorMessage: String? = null,
+    bcErrorMessage: String? = null,
+    velocityErrorMessage: String? = null,
     onToggleVelocityUnit: (() -> Unit)? = null,
-    onInfoClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onInfoClick: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
 

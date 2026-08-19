@@ -196,7 +196,8 @@ private fun TrajectoryRowItem(
     state: BallisticTableUiState.Success,
     activeColumns: List<BallisticColumn>,
     scrollState: androidx.compose.foundation.ScrollState,
-    onRemoveCustom: (Float) -> Unit
+    onRemoveCustom: (Float) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val devVal = if (state.isMetric) pt.deviationCm else pt.deviationInches
     val devSymbol = state.unitSystem.deviationUnitSymbol
@@ -215,7 +216,7 @@ private fun TrajectoryRowItem(
     }
 
     Surface(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp),
         shape = RoundedCornerShape(8.dp),

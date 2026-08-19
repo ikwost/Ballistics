@@ -3,6 +3,7 @@ package com.eli.testai.ui.favorites
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DataError
+import com.eli.testai.domain.model.DistanceUnit
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.ShotGroup
@@ -12,7 +13,6 @@ import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -89,7 +89,13 @@ class AddEditProfileViewModelTest {
             androidx.test.core.app.ApplicationProvider.getApplicationContext(),
             testDispatcher
         )
-        viewModel = AddEditProfileViewModel(saveFavoriteProfileUseCase, validateUseCase, imageFileHelper, repository)
+        viewModel = AddEditProfileViewModel(
+            saveFavoriteProfileUseCase = saveFavoriteProfileUseCase,
+            validateProfileInputUseCase = validateUseCase,
+            imageFileHelper = imageFileHelper,
+            repository = repository,
+            ioDispatcher = testDispatcher
+        )
     }
 
     @After
@@ -119,7 +125,9 @@ class AddEditProfileViewModelTest {
             timestampEpochMillis = 1000L
         )
 
-        repository.items.add(sampleProfile); repository.addSync(sampleProfile); viewModel.initWithProfile(sampleProfile.id, null)
+        repository.items.add(sampleProfile)
+        repository.addSync(sampleProfile)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id, null))
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -134,7 +142,7 @@ class AddEditProfileViewModelTest {
 
     @Test
     fun `onTitleChanged updates title and sets isModified to true`() {
-        viewModel.onTitleChanged("Range Rifle")
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Range Rifle"))
         val state = viewModel.uiState.value
 
         assertEquals("Range Rifle", state.profileTitle)
@@ -144,14 +152,14 @@ class AddEditProfileViewModelTest {
 
     @Test
     fun `onVelocityUnitToggled converts velocity between FPS and m-s with zero drift`() {
-        viewModel.onVelocityChanged("3000")
-        viewModel.onVelocityUnitToggled(true)
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3000"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(true))
 
         val mpsState = viewModel.uiState.value
         assertTrue(mpsState.isVelocityMps)
         assertEquals("914", mpsState.velocityValue)
 
-        viewModel.onVelocityUnitToggled(false)
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(false))
         val fpsState = viewModel.uiState.value
         assertFalse(fpsState.isVelocityMps)
         assertEquals("3000", fpsState.velocityValue)
@@ -160,7 +168,7 @@ class AddEditProfileViewModelTest {
     @Test
     fun `onAmmoPresetSelected auto fills caliber velocity BC and grain`() {
         val preset = AmmoTrajectoryPreset.NATO_556_M193
-        viewModel.onAmmoPresetSelected(preset)
+        viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(preset))
 
         val state = viewModel.uiState.value
         assertEquals(CaliberPreset.CAL_223_REM, state.selectedCaliber)
@@ -173,32 +181,32 @@ class AddEditProfileViewModelTest {
     @Test
     fun `editing velocity resets selectedAmmoPreset to custom load spec`() {
         val preset = AmmoTrajectoryPreset.NATO_556_M193
-        viewModel.onAmmoPresetSelected(preset)
+        viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(preset))
         assertEquals(preset, viewModel.uiState.value.selectedAmmoPreset)
 
-        viewModel.onVelocityChanged("3100")
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3100"))
         assertNull(viewModel.uiState.value.selectedAmmoPreset)
     }
 
     @Test
     fun `onDistanceUnitChanged converts distance between Yards and Meters with zero drift`() {
-        viewModel.onDistanceChanged("100")
-        viewModel.onDistanceUnitChanged(com.eli.testai.domain.model.DistanceUnit.METERS)
+        viewModel.onAction(AddEditProfileUiAction.DistanceChanged("100"))
+        viewModel.onAction(AddEditProfileUiAction.DistanceUnitChanged(DistanceUnit.METERS))
 
         val metersState = viewModel.uiState.value
-        assertEquals(com.eli.testai.domain.model.DistanceUnit.METERS, metersState.selectedDistanceUnit)
+        assertEquals(DistanceUnit.METERS, metersState.selectedDistanceUnit)
         assertEquals("91.4", metersState.distanceValue)
 
-        viewModel.onDistanceUnitChanged(com.eli.testai.domain.model.DistanceUnit.YARDS)
+        viewModel.onAction(AddEditProfileUiAction.DistanceUnitChanged(DistanceUnit.YARDS))
         val yardsState = viewModel.uiState.value
-        assertEquals(com.eli.testai.domain.model.DistanceUnit.YARDS, yardsState.selectedDistanceUnit)
+        assertEquals(DistanceUnit.YARDS, yardsState.selectedDistanceUnit)
         assertEquals("100", yardsState.distanceValue)
     }
 
     @Test
     fun `live textfield validation sets error res id immediately`() {
-        viewModel.onTitleChanged("My Rifle")
-        viewModel.onVelocityChanged("99999") // Out of range
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("My Rifle"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("99999")) // Out of range
 
         val state = viewModel.uiState.value
         assertEquals(com.eli.testai.core.common.R.string.err_invalid_velocity, state.velocityErrorResId)
@@ -207,8 +215,8 @@ class AddEditProfileViewModelTest {
 
     @Test
     fun `saveProfile with invalid grain sets grainErrorResId`() = runTest {
-        viewModel.onTitleChanged("Test Rifle")
-        viewModel.onGrainChanged("5000") // Out of 1..1000 range
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Test Rifle"))
+        viewModel.onAction(AddEditProfileUiAction.GrainChanged("5000")) // Out of 1..1000 range
 
         val state = viewModel.uiState.value
         assertEquals(com.eli.testai.core.common.R.string.err_invalid_grain, state.grainErrorResId)
@@ -216,30 +224,24 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
-    fun `saveProfile when successful emits saveSuccessEvent`() = runTest {
-        viewModel.onTitleChanged("My Rifle")
-
-        val eventDeferred = async {
-            var emitted = false
-            viewModel.saveSuccessEvent.collect {
-                emitted = true
-            }
-            emitted
-        }
-
-        viewModel.saveProfile()
+    fun `saveProfile when successful sets saveSuccess state and saves entity`() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("My Rifle"))
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(1, repository.items.size)
         assertEquals("My Rifle", repository.items[0].title)
         assertFalse(viewModel.uiState.value.isModified)
-        eventDeferred.cancel()
+        assertTrue(viewModel.uiState.value.saveSuccess)
+
+        viewModel.onAction(AddEditProfileUiAction.SaveSuccessConsumed)
+        assertFalse(viewModel.uiState.value.saveSuccess)
     }
 
     @Test
     fun `onNotesChanged truncates notes to 300 characters max`() {
         val longNotes = "A".repeat(350)
-        viewModel.onNotesChanged(longNotes)
+        viewModel.onAction(AddEditProfileUiAction.NotesChanged(longNotes))
 
         val state = viewModel.uiState.value
         assertEquals(300, state.notes.length)
@@ -269,7 +271,9 @@ class AddEditProfileViewModelTest {
             timestampEpochMillis = 1000L
         )
 
-        repository.items.add(sampleProfile); repository.addSync(sampleProfile); viewModel.initWithProfile(sampleProfile.id, null)
+        repository.items.add(sampleProfile)
+        repository.addSync(sampleProfile)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id, null))
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -282,13 +286,14 @@ class AddEditProfileViewModelTest {
     fun `showSectionInfo and dismissSectionInfo update activeSectionInfo state`() {
         assertNull(viewModel.uiState.value.activeSectionInfo)
 
-        viewModel.showSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)
+        viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING))
         assertEquals(ProfileSectionInfo.OPTICS_MOUNTING, viewModel.uiState.value.activeSectionInfo)
 
-        viewModel.dismissSectionInfo()
+        viewModel.onAction(AddEditProfileUiAction.DismissSectionInfo)
         assertNull(viewModel.uiState.value.activeSectionInfo)
     }
 }
+
 
 
 

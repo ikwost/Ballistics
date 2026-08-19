@@ -1,7 +1,5 @@
 package com.eli.testai.ui.settings.components
 
-
-
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -58,7 +56,10 @@ fun SettingsUnitsCard(
         )
         Spacer(modifier = Modifier.height(10.dp))
 
-        val unitSystemOptions = listOf("Imperial (yd, in, MOA)", "Metric (m, cm, MIL)")
+        val unitSystemOptions = listOf(
+            stringResource(R.string.unit_system_imperial_full),
+            stringResource(R.string.unit_system_metric_full)
+        )
         val unitSystemSelectedIndex = if (unitSystem == MeasurementUnitSystem.IMPERIAL) 0 else 1
 
         BallisticSpecSegmentedControl(
@@ -75,11 +76,13 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
+        val inchesLabel = stringResource(R.string.unit_inches_with_symbol)
+        val cmLabel = stringResource(R.string.unit_cm_with_symbol)
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.scale_unit_override_label),
-            selectedText = if (scaleUnit == MeasurementUnit.INCHES) "Inches (in)" else "Centimeters (cm)",
+            selectedText = if (scaleUnit == MeasurementUnit.INCHES) inchesLabel else cmLabel,
             options = MeasurementUnit.entries,
-            optionLabel = { if (it == MeasurementUnit.INCHES) "Inches (in)" else "Centimeters (cm)" },
+            optionLabel = { if (it == MeasurementUnit.INCHES) inchesLabel else cmLabel },
             onOptionSelected = onSelectScaleUnit
         )
 
@@ -87,11 +90,13 @@ fun SettingsUnitsCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(8.dp))
 
+        val yardsLabel = stringResource(R.string.unit_yards_with_symbol)
+        val metersLabel = stringResource(R.string.unit_meters_with_symbol)
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.distance_unit_override_label),
-            selectedText = if (distanceUnit == DistanceUnit.YARDS) "Yards (yd)" else "Meters (m)",
+            selectedText = if (distanceUnit == DistanceUnit.YARDS) yardsLabel else metersLabel,
             options = DistanceUnit.entries,
-            optionLabel = { if (it == DistanceUnit.YARDS) "Yards (yd)" else "Meters (m)" },
+            optionLabel = { if (it == DistanceUnit.YARDS) yardsLabel else metersLabel },
             onOptionSelected = onSelectDistanceUnit
         )
 
@@ -119,4 +124,5 @@ fun SettingsUnitsCard(
         )
     }
 }
+
 

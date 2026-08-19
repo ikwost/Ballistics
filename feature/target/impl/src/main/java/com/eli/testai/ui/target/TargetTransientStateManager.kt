@@ -7,9 +7,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.serialization.json.Json
 
 internal class TargetTransientStateManager(private val savedStateHandle: SavedStateHandle) {
-    private val TRANSIENT_STATE_KEY = "transient_state"
 
     private var transientState: TargetTransientState by savedStateHandle.serializedState(TRANSIENT_STATE_KEY) {
         TargetTransientState()
@@ -34,9 +34,13 @@ internal class TargetTransientStateManager(private val savedStateHandle: SavedSt
         .map { jsonStr ->
             if (jsonStr != null) {
                 try {
-                    kotlinx.serialization.json.Json.decodeFromString<TargetTransientState>(jsonStr)
-                } catch (e: Exception) { TargetTransientState() }
-            } else TargetTransientState()
+                    Json.decodeFromString<TargetTransientState>(jsonStr)
+                } catch (_: Exception) {
+                    TargetTransientState()
+                }
+            } else {
+                TargetTransientState()
+            }
         }
 
     fun setMode(mode: AnalysisMode) {
@@ -77,4 +81,9 @@ internal class TargetTransientStateManager(private val savedStateHandle: SavedSt
         transientState = transientState.copy(zoomScale = scale)
         _uiToggles.update { it.copy(zoomScale = scale) }
     }
+
+    companion object {
+        private const val TRANSIENT_STATE_KEY = "transient_state"
+    }
 }
+

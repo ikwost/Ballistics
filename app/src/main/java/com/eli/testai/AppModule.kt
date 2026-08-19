@@ -36,6 +36,7 @@ import org.koin.dsl.module
 val appModule = module {
 
     // DispatchersModule
+    single<CoroutineDispatcher> { Dispatchers.IO }
     single<CoroutineDispatcher>(named("IoDispatcher")) { Dispatchers.IO }
     single<CoroutineDispatcher>(named("DefaultDispatcher")) { Dispatchers.Default }
     single<CoroutineScope>(named("ApplicationScope")) { 
@@ -93,7 +94,3 @@ val appModule = module {
     viewModelOf(::TargetAnalysisViewModel)
     viewModelOf(::MainActivityViewModel)
 }
-
-
-
-

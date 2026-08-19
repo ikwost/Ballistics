@@ -4,6 +4,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eli.testai.core.common.R
+import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.toPointF
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
@@ -12,11 +14,9 @@ import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.domain.model.UserSettings
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.TargetScannerManager
-import com.eli.testai.domain.scanner.TargetScannerState
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-class TargetAnalysisViewModel (
+class TargetAnalysisViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
     private val rotateTargetImageUseCase: RotateTargetImageUseCase,
@@ -51,7 +51,7 @@ class TargetAnalysisViewModel (
         rotateTargetImageUseCase = rotateTargetImageUseCase
     )
 
-    val messageManager = com.eli.testai.core.ui.UiMessageManager()
+    val messageManager = UiMessageManager()
 
     val hasSavedProfiles: StateFlow<Boolean> = repository.getShootingProfiles()
         .map { it.isNotEmpty() }
@@ -97,8 +97,8 @@ class TargetAnalysisViewModel (
         val validGroupIndex = uiControls.uiToggles.activeGroupIndex.coerceIn(
             0, (calculatedGroups.size - 1).coerceAtLeast(0)
         )
-        val scannerState = external.scannerState as TargetScannerState
-        val userSettings = external.userSettings as UserSettings
+        val scannerState = external.scannerState
+        val userSettings = external.userSettings
 
         TargetAnalysisUiState.Success(
             mode = uiControls.uiToggles.mode,
@@ -363,10 +363,10 @@ class TargetAnalysisViewModel (
                         onSuccess = { newUri ->
                             transientStateManager.setTargetImageUri(newUri)
                             domainStateHolder.setTargetImageUri(newUri)
-                            messageManager.showMessage(com.eli.testai.core.common.R.string.msg_scanned_cropped)
+                            messageManager.showMessage(R.string.msg_scanned_cropped)
                         },
                         onFailure = {
-                            messageManager.showMessage(com.eli.testai.core.common.R.string.err_scanner_crop_failed)
+                            messageManager.showMessage(R.string.err_scanner_crop_failed)
                         }
                     )
                 }
@@ -382,5 +382,3 @@ class TargetAnalysisViewModel (
         return !offset.x.isNaN() && !offset.y.isNaN() && !offset.x.isInfinite() && !offset.y.isInfinite()
     }
 }
-
-

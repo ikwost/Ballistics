@@ -17,9 +17,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.designsystem.ui.util.UiText
@@ -38,14 +40,16 @@ data class BallisticSpecSectionParamInfoItem(
 fun BallisticSpecSectionExplanationBottomSheet(
     title: String,
     items: List<BallisticSpecSectionParamInfoItem>,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
 
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title,
-        maxHeightRatio = 0.50f
+        maxHeightRatio = 0.50f,
+        modifier = modifier
     ) {
         Column(
             modifier = Modifier
@@ -80,7 +84,7 @@ fun BallisticSpecSectionExplanationBottomSheet(
                         if (item.influence != null) {
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Influence: ${item.influence.asString(context)}",
+                                text = stringResource(R.string.label_influence_prefix, item.influence.asString(context)),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant

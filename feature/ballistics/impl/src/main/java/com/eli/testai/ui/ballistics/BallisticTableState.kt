@@ -1,7 +1,6 @@
 package com.eli.testai.ui.ballistics
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
 import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.AngularCorrectionUnit
@@ -14,6 +13,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Immutable
 data class BallisticTransientState(
     val params: BallisticTrajectoryParams = BallisticTrajectoryParams(),
     val customDistances: List<Float> = emptyList(),
@@ -25,7 +25,7 @@ data class BallisticTransientState(
 /**
  * Sealed UI State for Ballistic Trajectory Table Screen
  */
-@Stable
+@Immutable
 sealed interface BallisticTableUiState {
     @Immutable
     data object Loading : BallisticTableUiState
@@ -68,4 +68,5 @@ sealed interface BallisticTableUiAction {
     data class RemoveCustomDistance(val distance: Float) : BallisticTableUiAction
     data class MessageConsumed(val messageId: Long) : BallisticTableUiAction
 }
+
 

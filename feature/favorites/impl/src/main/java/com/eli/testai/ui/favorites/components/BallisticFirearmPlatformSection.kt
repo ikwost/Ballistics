@@ -29,13 +29,13 @@ import com.eli.testai.domain.model.GunTypePreset
 fun BallisticFirearmPlatformSection(
     profileTitle: String,
     onTitleChange: (String) -> Unit,
-    nameErrorMessage: String?,
     selectedGunType: GunTypePreset,
     onGunTypePickerClick: () -> Unit,
     isMetric: Boolean,
     onToggleMetric: () -> Unit,
-    onInfoClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    nameErrorMessage: String? = null,
+    onInfoClick: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
 

@@ -19,9 +19,9 @@ import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 fun BallisticNotesSection(
     notes: String,
     onNotesChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
     notesErrorMessage: String? = null,
-    onInfoClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onInfoClick: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -40,7 +40,7 @@ fun BallisticNotesSection(
             minLines = 3,
             maxLines = 5,
             showClearButton = false,
-            counterText = "${notes.length}/300",
+            counterText = stringResource(R.string.notes_counter_format, notes.length),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )

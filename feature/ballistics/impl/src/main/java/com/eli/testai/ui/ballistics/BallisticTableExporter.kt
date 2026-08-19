@@ -14,6 +14,28 @@ import com.eli.testai.domain.model.BallisticColumn
 import java.io.File
 import java.io.FileOutputStream
 
+private object ExportColorPalette {
+    val Background = Color.parseColor("#12141C")
+    val CardBackground = Color.parseColor("#1A1D28")
+    val CardBorder = Color.parseColor("#2E3446")
+    val Title = Color.WHITE
+    val SectionTitle = Color.parseColor("#4A90E2")
+    val Label = Color.parseColor("#8E99B0")
+    val Value = Color.parseColor("#E0E6ED")
+    val HeaderText = Color.parseColor("#64B5F6")
+    val CellText = Color.parseColor("#FFFFFF")
+    val BadgeText = Color.WHITE
+    val GridLine = Color.parseColor("#2A3142")
+    val HeaderBackground = Color.parseColor("#232938")
+    val AltRowBackground = Color.parseColor("#181B26")
+    val ZeroRowBackground = Color.parseColor("#1E2D4A")
+    val FooterText = Color.parseColor("#6C758A")
+    val BadgeZero = Color.parseColor("#1976D2")
+    val BadgePositive = Color.parseColor("#2E7D32")
+    val BadgeNegative = Color.parseColor("#C62828")
+    val ApexGreen = Color.parseColor("#4CAF50")
+}
+
 object BallisticTableExporter {
 
     fun shareTableAsImage(context: Context, state: BallisticTableUiState.Success) {
@@ -33,90 +55,98 @@ object BallisticTableExporter {
         val activeColumns = BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
         val points = state.result.points
 
-        // Paints
+        // Pre-allocated Paints
         val bgPaint = Paint().apply {
-            color = Color.parseColor("#12141C")
+            color = ExportColorPalette.Background
             style = Paint.Style.FILL
         }
 
         val cardBgPaint = Paint().apply {
-            color = Color.parseColor("#1A1D28")
+            color = ExportColorPalette.CardBackground
             style = Paint.Style.FILL
         }
 
         val cardBorderPaint = Paint().apply {
-            color = Color.parseColor("#2E3446")
+            color = ExportColorPalette.CardBorder
             style = Paint.Style.STROKE
             strokeWidth = 2f
         }
 
         val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.WHITE
+            color = ExportColorPalette.Title
             textSize = 38f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
 
         val sectionTitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#4A90E2")
+            color = ExportColorPalette.SectionTitle
             textSize = 28f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
 
         val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#8E99B0")
+            color = ExportColorPalette.Label
             textSize = 22f
             typeface = Typeface.DEFAULT
         }
 
         val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#E0E6ED")
+            color = ExportColorPalette.Value
             textSize = 26f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
 
         val headerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#64B5F6")
+            color = ExportColorPalette.HeaderText
             textSize = 24f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
 
         val cellTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FFFFFF")
+            color = ExportColorPalette.CellText
             textSize = 24f
             typeface = Typeface.DEFAULT
         }
 
         val badgeTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.WHITE
+            color = ExportColorPalette.BadgeText
             textSize = 22f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
 
         val gridLinePaint = Paint().apply {
-            color = Color.parseColor("#2A3142")
+            color = ExportColorPalette.GridLine
             style = Paint.Style.STROKE
             strokeWidth = 2f
         }
 
         val headerBgPaint = Paint().apply {
-            color = Color.parseColor("#232938")
+            color = ExportColorPalette.HeaderBackground
             style = Paint.Style.FILL
         }
 
         val altRowPaint = Paint().apply {
-            color = Color.parseColor("#181B26")
+            color = ExportColorPalette.AltRowBackground
             style = Paint.Style.FILL
         }
 
         val zeroRowBgPaint = Paint().apply {
-            color = Color.parseColor("#1E2D4A")
+            color = ExportColorPalette.ZeroRowBackground
             style = Paint.Style.FILL
         }
 
         val footerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#6C758A")
+            color = ExportColorPalette.FooterText
             textSize = 22f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
+        }
+
+        val badgeBgPaint = Paint().apply {
+            style = Paint.Style.FILL
+        }
+
+        val greenTextPaint = Paint(valuePaint).apply {
+            color = ExportColorPalette.ApexGreen
         }
 
         // Heights calculation
@@ -164,10 +194,10 @@ object BallisticTableExporter {
         // Row 2 Left & Right
         val zeroStr = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}"
         val velStr = "${state.params.muzzleVelocityMps.toInt()} m/s | BC: ${"%.3f".format(state.params.ballisticCoefficientG1)}"
-        canvas.drawText("Zero: $zeroStr  ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢  V0: $velStr", col1X, row2Y, valuePaint)
+        canvas.drawText("Zero: $zeroStr  ·  V0: $velStr", col1X, row2Y, valuePaint)
 
         val riserStr = if (state.params.riserHeightInches == 0f) "0.0\"" else "+${state.params.riserHeightInches}\""
-        canvas.drawText("Sight Ht: ${"%.2f".format(state.params.sightHeightInches)}\"  ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢  Riser: $riserStr", col2X, row2Y, valuePaint)
+        canvas.drawText("Sight Ht: ${"%.2f".format(state.params.sightHeightInches)}\"  ·  Riser: $riserStr", col2X, row2Y, valuePaint)
 
         currentY += headerCardHeight + 32f
 
@@ -240,9 +270,9 @@ object BallisticTableExporter {
                     }
                     BallisticColumn.ELEVATION -> {
                         val badgeColor = when {
-                            pt.isZeroDistance -> Color.parseColor("#1976D2") // Blue
-                            devVal >= 0f -> Color.parseColor("#2E7D32") // Green
-                            else -> Color.parseColor("#C62828") // Muted Coral Red
+                            pt.isZeroDistance -> ExportColorPalette.BadgeZero
+                            devVal >= 0f -> ExportColorPalette.BadgePositive
+                            else -> ExportColorPalette.BadgeNegative
                         }
                         val badgeText = when {
                             pt.isZeroDistance -> zeroBadgeText
@@ -252,11 +282,8 @@ object BallisticTableExporter {
                         val badgeWidth = badgeTextPaint.measureText(badgeText) + 24f
                         val badgeRect = RectF(cellX + 16f, rowY + 12f, cellX + 16f + badgeWidth, rowY + 48f)
 
-                        val badgeBg = Paint().apply {
-                            color = badgeColor
-                            style = Paint.Style.FILL
-                        }
-                        canvas.drawRoundRect(badgeRect, 10f, 10f, badgeBg)
+                        badgeBgPaint.color = badgeColor
+                        canvas.drawRoundRect(badgeRect, 10f, 10f, badgeBgPaint)
                         canvas.drawText(badgeText, cellX + 28f, rowY + 36f, badgeTextPaint)
                     }
                     BallisticColumn.SCOPE_CORRECTION -> {
@@ -315,7 +342,6 @@ object BallisticTableExporter {
         val sum3X = padding + (sumColWidth * 2f) + 24f
         canvas.drawText(context.getString(R.string.peak_apex), sum3X, currentY + 42f, labelPaint)
         val apexStr = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol} @ ${res.apexDistance.toInt()}${state.unitSystem.distanceUnitSymbol}"
-        val greenTextPaint = Paint(valuePaint).apply { color = Color.parseColor("#4CAF50") }
         canvas.drawText(apexStr, sum3X, currentY + 88f, greenTextPaint)
 
         currentY += summaryCardHeight + 28f
@@ -370,4 +396,5 @@ object BallisticTableExporter {
         context.startActivity(chooser)
     }
 }
+
 

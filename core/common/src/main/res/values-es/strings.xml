@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="app_name">Ballistic Pro</string>
     <string name="app_title">Calculadora de Precisión Ballistic Pro</string>
     <string name="target_photo_cd">Foto del Blanco</string>
@@ -319,6 +319,34 @@
     <string name="exp_ammo_what">Un perfil de munición preconfigurado que contiene masa, velocidad de salida y coeficiente balístico G1.</string>
     <string name="exp_ammo_influence">Impulsa las ecuaciones de vuelo aerodinámico, curvas de caída de trayectoria, velocidad restante y energía.</string>
     <string name="exp_ammo_tips">Seleccione 5.56 OTAN M193 para munición AR-15 de 55gr o 6.5 Creedmoor para competición.</string>
+    <string name="exp_profile_identity_desc">Un identificador de nombre único para esta configuración de arma y munición en su lista de favoritos guardados.</string>
+    <string name="exp_bullet_grain_desc">La masa total del proyectil de bala medida en granos (1 grano = 1/7000 lb).</string>
+    <string name="exp_bullet_grain_influence">Determina el retroceso, la cantidad de movimiento del proyectil, la energía cinética y la estabilidad del vuelo.</string>
+    <string name="exp_bc_desc">Calificación de eficiencia aerodinámica (modelo de arrastre G1) del proyectil contra el arrastre atmosférico.</string>
+    <string name="exp_bc_influence">Los proyectiles con mayor BC mantienen mejor la velocidad y experimentan menor caída y deriva por viento.</string>
+    <string name="exp_muzzle_velocity_desc">Velocidad inicial del proyectil al salir del cañón del arma (FPS o m/s).</string>
+    <string name="exp_muzzle_velocity_influence">Afecta directamente el tiempo de vuelo, la curvatura de caída de la trayectoria y la energía de impacto.</string>
+    <string name="exp_notes_desc">Notas personalizadas (hasta 300 caracteres) para registrar clima, detalles de recarga, configuración óptica o notas de cero.</string>
+    <string name="label_influence_prefix">Influencia: %1$s</string>
+    <string name="err_failed_load_profiles">Error al cargar perfiles</string>
+    <string name="err_failed_delete_profile">Error al eliminar perfil</string>
+    <string name="notes_counter_format">%1$d/300</string>
+    <string name="err_settings_load_failed">Ocurrió un error al cargar la configuración</string>
+    <string name="err_settings_save_failed">Ocurrió un error al guardar la configuración</string>
+    <string name="unit_system_imperial_full">Imperial (yd, in, MOA)</string>
+    <string name="unit_system_metric_full">Métrico (m, cm, MIL)</string>
+    <string name="unit_inches_with_symbol">Pulgadas (in)</string>
+    <string name="unit_cm_with_symbol">Centímetros (cm)</string>
+    <string name="unit_yards_with_symbol">Yardas (yd)</string>
+    <string name="unit_meters_with_symbol">Metros (m)</string>
+    <string name="err_invalid_custom_distance">Distancia personalizada no válida.</string>
+    <string name="menu_navigation">Navegación</string>
+    <string name="menu_session_tools">Herramientas de sesión</string>
+    <string name="menu_target_analysis">Análisis de diana</string>
+    <string name="menu_add_target_photo">Añadir foto de diana</string>
+    <string name="menu_default_profile">Perfil predeterminado</string>
+    <string name="menu_tap_select_profile">Toca para seleccionar perfil</string>
+    <string name="app_subtitle">Balística y análisis de impactos</string>
 </resources>
 
 

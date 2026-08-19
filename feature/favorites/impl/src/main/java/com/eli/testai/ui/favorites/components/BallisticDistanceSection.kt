@@ -20,13 +20,13 @@ import com.eli.testai.domain.model.DistanceUnit
 fun BallisticDistanceSection(
     distanceValue: String,
     onDistanceValueChange: (String) -> Unit,
-    distanceErrorMessage: String? = null,
     selectedDistanceUnit: DistanceUnit,
     zeroDistanceValue: String,
     onZeroDistanceValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    distanceErrorMessage: String? = null,
     zeroDistanceErrorMessage: String? = null,
-    onInfoClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onInfoClick: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
 

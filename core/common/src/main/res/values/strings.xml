@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="app_name">BallisticSpec</string>
     <string name="app_title">BallisticSpec</string>
     <string name="target_photo_cd">Target photo options</string>
@@ -373,6 +373,12 @@
     <string name="unit_system_global_desc">Set default unit presets across all target analysis functions</string>
     <string name="unit_system_imperial_desc">Inches, Yards, MOA</string>
     <string name="unit_system_metric_desc">Centimeters, Meters, MIL</string>
+    <string name="unit_system_imperial_full">Imperial (yd, in, MOA)</string>
+    <string name="unit_system_metric_full">Metric (m, cm, MIL)</string>
+    <string name="unit_inches_with_symbol">Inches (in)</string>
+    <string name="unit_cm_with_symbol">Centimeters (cm)</string>
+    <string name="unit_yards_with_symbol">Yards (yd)</string>
+    <string name="unit_meters_with_symbol">Meters (m)</string>
 
     <string name="scale_unit_override_label">Target Scale Unit</string>
     <string name="distance_unit_override_label">Target Range Unit</string>
@@ -438,5 +444,27 @@
     <string name="cd_target_discard_scan">Discard Scan</string>
     <string name="cd_target_approve_scan">Approve Scan &amp; Crop</string>
     <string name="cd_target_add_group">Add Group</string>
+    <string name="exp_profile_identity_desc">A unique name identifier for this firearm and ammunition setup in your saved favorites list.</string>
+    <string name="exp_bullet_grain_desc">The total mass of the bullet projectile measured in grains (1 grain = 1/7000 lb).</string>
+    <string name="exp_bullet_grain_influence">Determines recoil, projectile momentum, kinetic energy, and flight stability.</string>
+    <string name="exp_bc_desc">Aerodynamic efficiency rating (G1 drag model) of the projectile against atmospheric drag.</string>
+    <string name="exp_bc_influence">Higher BC projectiles maintain speed better and experience less trajectory drop and wind drift.</string>
+    <string name="exp_muzzle_velocity_desc">Initial velocity of the projectile upon exiting the gun barrel (FPS or m/s).</string>
+    <string name="exp_muzzle_velocity_influence">Directly affects bullet flight time, drop trajectory curvature, and impact energy.</string>
+    <string name="exp_notes_desc">Custom notes (up to 300 characters) for recording weather conditions, handload details, optic settings, or zero observations.</string>
+    <string name="label_influence_prefix">Influence: %1$s</string>
+    <string name="err_failed_load_profiles">Failed to load profiles</string>
+    <string name="err_failed_delete_profile">Failed to delete profile</string>
+    <string name="notes_counter_format">%1$d/300</string>
+    <string name="err_settings_load_failed">An error occurred loading settings</string>
+    <string name="err_settings_save_failed">An error occurred while saving settings</string>
+    <string name="err_invalid_custom_distance">Invalid custom distance.</string>
+    <string name="menu_navigation">Navigation</string>
+    <string name="menu_session_tools">Session Tools</string>
+    <string name="menu_target_analysis">Target Analysis</string>
+    <string name="menu_add_target_photo">Add target picture</string>
+    <string name="menu_default_profile">Default Profile</string>
+    <string name="menu_tap_select_profile">Tap to select profile</string>
+    <string name="app_subtitle">Ballistics &amp; Group Analysis</string>
 </resources>
 

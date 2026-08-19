@@ -1,9 +1,12 @@
 package com.eli.testai
 
+import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation3.runtime.NavKey
 import com.eli.testai.domain.model.UserSettings
 import com.eli.testai.domain.repository.UserSettingsRepository
+import com.eli.testai.ui.navigation.AppDestinations
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -19,8 +22,9 @@ class MainActivityViewModel(
             initialValue = UserSettings()
         )
 
-    fun resolveDeepLink(intent: android.content.Intent?): androidx.navigation3.runtime.NavKey {
-        return com.eli.testai.ui.navigation.AppDestinations.fromIntent(intent)
+    fun resolveDeepLink(intent: Intent?): NavKey {
+        return AppDestinations.fromIntent(intent)
     }
 }
+
 

@@ -3,6 +3,8 @@ package com.eli.testai.ui.ballistics
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eli.testai.core.common.R
+import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.serializedState
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.Result
@@ -24,26 +26,35 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class BallisticTableViewModel (
+class BallisticTableViewModel(
     private val calculateBallisticTrajectoryUseCase: CalculateBallisticTrajectoryUseCase,
     private val targetRepository: TargetRepository,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val TRANSIENT_STATE_KEY = "transient_state"
-    
     var transientState: BallisticTransientState by savedStateHandle.serializedState(TRANSIENT_STATE_KEY) {
         BallisticTransientState()
     }
         private set
 
-    val messageManager = com.eli.testai.core.ui.UiMessageManager()
+    val messageManager = UiMessageManager()
 
     private val transientStateFlow = MutableStateFlow(transientState)
     private val retryTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    private var isFirstLoad = true
+    private val isFirstLoad = AtomicBoolean(true)
+
+    init {
+        viewModelScope.launch {
+            targetRepository.activeProfile.collect { profile ->
+                if (profile != null) {
+                    applyProfileToTrajectory(profile)
+                }
+            }
+        }
+    }
 
     private fun updateTransientState(block: (BallisticTransientState) -> BallisticTransientState) {
         transientState = block(transientState)
@@ -63,14 +74,14 @@ class BallisticTableViewModel (
                             val result = calculateBallisticTrajectoryUseCase(params)
                             when (result) {
                                 is Result.Success -> {
-                                    isFirstLoad = false
+                                    isFirstLoad.set(false)
                                     emit(result.data)
                                 }
                                 is Result.Error -> {
-                                    if (isFirstLoad) {
+                                    if (isFirstLoad.get()) {
                                         throw Exception("Failed to calculate trajectory.")
                                     } else {
-                                        messageManager.showMessage("Failed to calculate trajectory.")
+                                        messageManager.showMessage(R.string.err_failed_calculate_trajectory)
                                     }
                                 }
                             }
@@ -86,15 +97,6 @@ class BallisticTableViewModel (
                     customDistanceInputText = transient.customDistanceInputText,
                     userMessages = messages.toImmutableList()
                 ) as BallisticTableUiState
-            }
-            .onStart {
-                viewModelScope.launch {
-                    targetRepository.activeProfile.collect { profile ->
-                        if (profile != null) {
-                            applyProfileToTrajectory(profile)
-                        }
-                    }
-                }
             }
         }
         .catch { emit(BallisticTableUiState.Error(it.message ?: "Failed to calculate trajectory.")) }
@@ -189,7 +191,7 @@ class BallisticTableViewModel (
                         )
                     }
                 } else {
-                    messageManager.showMessage("Invalid custom distance.")
+                    messageManager.showMessage(R.string.err_invalid_custom_distance)
                 }
             }
             is BallisticTableUiAction.RemoveCustomDistance -> {
@@ -203,6 +205,11 @@ class BallisticTableViewModel (
             }
         }
     }
+
+    companion object {
+        private const val TRANSIENT_STATE_KEY = "transient_state"
+    }
 }
+
 
 

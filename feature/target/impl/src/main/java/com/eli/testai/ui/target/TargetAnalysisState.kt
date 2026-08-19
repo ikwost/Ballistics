@@ -1,16 +1,27 @@
 package com.eli.testai.ui.target
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Offset
 import com.eli.testai.core.ui.UserMessage
+import com.eli.testai.domain.model.AimDotStyle
 import com.eli.testai.domain.model.BulletImpact
 import com.eli.testai.domain.model.CaliberPreset
+import com.eli.testai.domain.model.CalibrationDotStyle
+import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.domain.model.DotColorPreset
+import com.eli.testai.domain.model.GunTypePreset
 import com.eli.testai.domain.model.MeasurementUnit
+import com.eli.testai.domain.model.MoaDotStyle
+import com.eli.testai.domain.model.ShotDotStyle
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.domain.scanner.TargetScannerState
 import com.eli.testai.domain.util.PerspectiveQuad
+import com.eli.testai.domain.util.PerspectiveWarpUtil
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
@@ -39,6 +50,7 @@ val GROUP_COLORS = listOf(
  * Serializable transient state to persist lightweight UI states across process death
  */
 @Serializable
+@Immutable
 data class TargetTransientState(
     val targetImageUri: String? = null,
     val modeName: String = AnalysisMode.CALIBRATE_SCALE.name,
@@ -52,26 +64,30 @@ data class TargetTransientState(
 /**
  * Sub-tuple state wrappers for ViewModel combine streams
  */
+@Immutable
 internal data class TargetUiControlsState(
     val transientState: TargetTransientState,
     val uiToggles: TargetUiToggles,
     val userMessages: ImmutableList<UserMessage>
 )
 
+@Immutable
 internal data class TargetDomainMathState(
     val baseCalibration: TargetCalibration?,
     val groups: List<ShotGroup>,
     val imageRotationDegrees: Float
 )
 
+@Immutable
 internal data class TargetExternalState(
-    val scannerState: Any?, // Adjust type based on actual scanner manager
-    val userSettings: Any?  // Adjust type based on actual user settings
+    val scannerState: TargetScannerState,
+    val userSettings: UserSettings
 )
 
 /**
  * Tier 1 Domain Input State (Triggers heavy math calculations)
  */
+@Immutable
 internal data class TargetDomainState(
     val targetImageUri: String? = null,
     val imageRotationDegrees: Float = 0f,
@@ -99,6 +115,7 @@ internal data class TargetDomainState(
 /**
  * Tier 2 Lightweight UI Toggles (Does NOT trigger math recalculation)
  */
+@Immutable
 internal data class TargetUiToggles(
     val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
     val activeGroupIndex: Int = 0,
@@ -111,9 +128,12 @@ internal data class TargetUiToggles(
 /**
  * Sealed MVI UiState hierarchy following Now in Android (NiA) architecture
  */
+@Immutable
 sealed interface TargetAnalysisUiState {
+    @Immutable
     data object Loading : TargetAnalysisUiState
 
+    @Immutable
     data class Success(
         val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
         val targetImageUri: String? = null,
@@ -147,14 +167,14 @@ sealed interface TargetAnalysisUiState {
         val isMagicColorEnabled: Boolean = false,
         val originalTargetImageUri: String? = null,
         val isScannerProcessing: Boolean = false,
-        val calibrationDotStyle: com.eli.testai.domain.model.CalibrationDotStyle = com.eli.testai.domain.model.CalibrationDotStyle.PRECISION_RETICLE,
-        val calibrationDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.ELECTRIC_BLUE,
-        val aimDotStyle: com.eli.testai.domain.model.AimDotStyle = com.eli.testai.domain.model.AimDotStyle.SCOPE_DIAMOND,
-        val aimDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.AMBER_GOLD,
-        val shotDotStyle: com.eli.testai.domain.model.ShotDotStyle = com.eli.testai.domain.model.ShotDotStyle.RING_WITH_DOT,
-        val shotDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.NEON_GREEN,
-        val moaDotStyle: com.eli.testai.domain.model.MoaDotStyle = com.eli.testai.domain.model.MoaDotStyle.MPI_CROSSHAIR_RING,
-        val moaDotColor: com.eli.testai.domain.model.DotColorPreset = com.eli.testai.domain.model.DotColorPreset.CRIMSON_RED,
+        val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+        val calibrationDotColor: DotColorPreset = DotColorPreset.ELECTRIC_BLUE,
+        val aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
+        val aimDotColor: DotColorPreset = DotColorPreset.AMBER_GOLD,
+        val shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
+        val shotDotColor: DotColorPreset = DotColorPreset.NEON_GREEN,
+        val moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
+        val moaDotColor: DotColorPreset = DotColorPreset.CRIMSON_RED,
         val showImpactNumbersOnCanvas: Boolean = true,
         val userMessages: ImmutableList<UserMessage> = persistentListOf()
     ) : TargetAnalysisUiState {
@@ -170,10 +190,11 @@ sealed interface TargetAnalysisUiState {
         val isQuadValid: Boolean
             get() {
                 val q = scannerQuad ?: return false
-                return com.eli.testai.domain.util.PerspectiveWarpUtil.isConvexQuad(q)
+                return PerspectiveWarpUtil.isConvexQuad(q)
             }
     }
 
+    @Immutable
     data class Error(val message: String) : TargetAnalysisUiState
 }
 
@@ -187,14 +208,14 @@ sealed interface TargetAnalysisUiAction {
     data class SetReferenceP1(val offset: Offset) : TargetAnalysisUiAction
     data class SetReferenceP2(val offset: Offset) : TargetAnalysisUiAction
     data class UpdateReferenceLength(val length: Float) : TargetAnalysisUiAction
-    data class SelectGunType(val gunType: com.eli.testai.domain.model.GunTypePreset) : TargetAnalysisUiAction
+    data class SelectGunType(val gunType: GunTypePreset) : TargetAnalysisUiAction
     data class UpdateRiserHeight(val heightInches: Float) : TargetAnalysisUiAction
     data class SelectUnit(val unit: MeasurementUnit) : TargetAnalysisUiAction
     data class SelectTurretIncrement(val increment: TurretIncrement) : TargetAnalysisUiAction
     data class UpdateDistance(val yards: Float) : TargetAnalysisUiAction
     data class UpdateZeroDistance(val yards: Float) : TargetAnalysisUiAction
     data class UpdateSightHeight(val heightInches: Float) : TargetAnalysisUiAction
-    data class SelectDistanceUnit(val unit: com.eli.testai.domain.model.DistanceUnit) : TargetAnalysisUiAction
+    data class SelectDistanceUnit(val unit: DistanceUnit) : TargetAnalysisUiAction
     data class SelectCaliber(val caliber: CaliberPreset) : TargetAnalysisUiAction
     data class SetAimPoint(val offset: Offset?) : TargetAnalysisUiAction
     data class AddImpact(val offset: Offset) : TargetAnalysisUiAction
@@ -216,5 +237,6 @@ sealed interface TargetAnalysisUiAction {
     data object DiscardScanner : TargetAnalysisUiAction
     data class MessageConsumed(val messageId: Long) : TargetAnalysisUiAction
 }
+
 
 
