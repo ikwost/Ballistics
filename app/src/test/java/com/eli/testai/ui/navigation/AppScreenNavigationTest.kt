@@ -14,28 +14,28 @@ class AppScreenNavigationTest {
 
     @Test
     fun `fromIntent with null intent returns TARGET_ANALYSIS route`() {
-        val route = AppDestinations.TargetAnalysis
+        val route = AppDestinations.fromIntent(null)
         assertEquals(AppDestinations.TargetAnalysis, route)
     }
 
     @Test
     fun `fromIntent with empty intent returns TargetAnalysis route`() {
         val intent = Intent()
-        val route = AppDestinations.TargetAnalysis
+        val route = AppDestinations.fromIntent(intent)
         assertEquals(AppDestinations.TargetAnalysis, route)
     }
 
     @Test
     fun `fromIntent with ballistics deep link returns BallisticTable route`() {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("testai://ballistics"))
-        val route = AppDestinations.TargetAnalysis
+        val route = AppDestinations.fromIntent(intent)
         assertEquals(AppDestinations.BallisticTable, route)
     }
 
     @Test
     fun `fromIntent with unknown deep link defaults to TargetAnalysis route`() {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("testai://home"))
-        val route = AppDestinations.TargetAnalysis
+        val route = AppDestinations.fromIntent(intent)
         assertEquals(AppDestinations.TargetAnalysis, route)
     }
 }

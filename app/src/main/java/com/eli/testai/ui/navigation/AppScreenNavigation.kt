@@ -50,6 +50,15 @@ object AppDestinations {
     data class AddProfile(val profileId: String? = null) : NavKey
     @Serializable
     data object Settings : NavKey
+
+    fun fromIntent(intent: android.content.Intent?): NavKey {
+        val data = intent?.dataString ?: return TargetAnalysis
+        return if (data.contains("ballistics")) {
+            BallisticTable
+        } else {
+            TargetAnalysis
+        }
+    }
 }
 
 /**

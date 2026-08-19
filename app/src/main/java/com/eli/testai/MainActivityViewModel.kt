@@ -20,12 +20,7 @@ class MainActivityViewModel(
         )
 
     fun resolveDeepLink(intent: android.content.Intent?): androidx.navigation3.runtime.NavKey {
-        val data = intent?.dataString ?: return com.eli.testai.ui.navigation.AppDestinations.TargetAnalysis
-        return if (data.contains("ballistics")) {
-            com.eli.testai.ui.navigation.AppDestinations.BallisticTable
-        } else {
-            com.eli.testai.ui.navigation.AppDestinations.TargetAnalysis
-        }
+        return com.eli.testai.ui.navigation.AppDestinations.fromIntent(intent)
     }
 }
 

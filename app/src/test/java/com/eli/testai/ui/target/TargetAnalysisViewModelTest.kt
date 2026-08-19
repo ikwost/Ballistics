@@ -134,11 +134,11 @@ class TargetAnalysisViewModelTest {
 
             viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
             val stateP1 = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(p1, stateP1.calibration.referenceP1)
+            assertEquals(com.eli.testai.domain.model.PointF(p1.x, p1.y), stateP1.calibration.referenceP1)
 
             viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
             val stateP2 = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(p2, stateP2.calibration.referenceP2)
+            assertEquals(com.eli.testai.domain.model.PointF(p2.x, p2.y), stateP2.calibration.referenceP2)
         }
     }
 

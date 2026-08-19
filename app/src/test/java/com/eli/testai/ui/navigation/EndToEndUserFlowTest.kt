@@ -16,11 +16,11 @@ class EndToEndUserFlowTest {
     fun `deep link navigation resolves destination routes correctly`() {
         // Deep link to Ballistic Table
         val ballisticIntent = Intent(Intent.ACTION_VIEW, Uri.parse("testai://ballistics"))
-        assertEquals(AppDestinations.BallisticTable, AppDestinations.TargetAnalysis)
+        assertEquals(AppDestinations.BallisticTable, AppDestinations.fromIntent(ballisticIntent))
 
         // Default intent falls back to TARGET_ANALYSIS
         val defaultIntent = Intent()
-        assertEquals(AppDestinations.TargetAnalysis, AppDestinations.TargetAnalysis)
+        assertEquals(AppDestinations.TargetAnalysis, AppDestinations.fromIntent(defaultIntent))
     }
 }
 
