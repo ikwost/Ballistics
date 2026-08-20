@@ -33,7 +33,7 @@ class OfflineFirstTargetRepository(
         .flowOn(ioDispatcher)
         .stateIn(
             scope = repositoryScope,
-            started = SharingStarted.Eagerly,
+            started = SharingStarted.WhileSubscribed(5_000),
             initialValue = null
         )
 

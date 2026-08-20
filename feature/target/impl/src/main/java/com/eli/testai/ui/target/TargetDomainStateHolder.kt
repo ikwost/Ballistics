@@ -139,7 +139,7 @@ internal class TargetDomainStateHolder(
                     name = generateGroupLabel(newIndex),
                     colorHex = GROUP_COLORS[newIndex % GROUP_COLORS.size],
                     aimPoint = null,
-                    impacts = emptyList()
+                    impacts = kotlinx.collections.immutable.persistentListOf()
                 )
                 current.copy(groups = current.groups + newGroup)
             } else current
@@ -178,7 +178,7 @@ internal class TargetDomainStateHolder(
             name = "A",
             colorHex = GROUP_COLORS[0],
             aimPoint = null,
-            impacts = emptyList()
+            impacts = kotlinx.collections.immutable.persistentListOf()
         )
         return TargetDomainState(
             calibration = resetCal,

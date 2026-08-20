@@ -3,6 +3,7 @@ package com.eli.testai.domain.util
 import com.eli.testai.domain.model.PointF
 import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.TargetCalibration
+import kotlinx.collections.immutable.toImmutableList
 
 object ImageTransformUtil {
 
@@ -41,7 +42,7 @@ object ImageTransformUtil {
                 aimPoint = rotatePoint(g.aimPoint),
                 impacts = g.impacts.map { imp ->
                     imp.copy(offset = rotatePoint(imp.offset) ?: imp.offset)
-                }
+                }.toImmutableList()
             )
         }
     }

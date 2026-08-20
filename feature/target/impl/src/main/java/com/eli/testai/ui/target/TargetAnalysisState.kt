@@ -107,7 +107,7 @@ internal data class TargetDomainState(
             name = "A",
             colorHex = GROUP_COLORS[0],
             aimPoint = null,
-            impacts = emptyList()
+            impacts = persistentListOf()
         )
     )
 )
@@ -148,13 +148,13 @@ sealed interface TargetAnalysisUiState {
             turretIncrement = TurretIncrement.MOA_QUARTER,
             metadata = TargetMetadata()
         ),
-        val groups: List<ShotGroup> = listOf(
+        val groups: ImmutableList<ShotGroup> = persistentListOf(
             ShotGroup(
                 id = "group_a",
                 name = "A",
                 colorHex = GROUP_COLORS[0],
                 aimPoint = null,
-                impacts = emptyList()
+                impacts = persistentListOf()
             )
         ),
         val activeGroupIndex: Int = 0,
@@ -181,8 +181,8 @@ sealed interface TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)
 
-        val impacts: List<BulletImpact>
-            get() = activeGroup?.impacts ?: emptyList()
+        val impacts: ImmutableList<BulletImpact>
+            get() = activeGroup?.impacts ?: persistentListOf()
 
         val result: ShotGroupResult?
             get() = activeGroup?.result

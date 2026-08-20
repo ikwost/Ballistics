@@ -2,11 +2,14 @@ package com.eli.testai.domain.model
 
 import androidx.annotation.StringRes
 import com.eli.testai.core.common.R
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
 
 /**
  * Supported measurement units for scale reference length
  */
+@Serializable
 enum class MeasurementUnit(@StringRes val nameRes: Int, val symbol: String) {
     INCHES(R.string.unit_inches_label, "in"),
     CENTIMETERS(R.string.unit_cm_label, "cm")
@@ -15,6 +18,7 @@ enum class MeasurementUnit(@StringRes val nameRes: Int, val symbol: String) {
 /**
  * Optic Turret Increment for Alteration To Zero (ATZ) calculations
  */
+@Serializable
 enum class TurretIncrement(@StringRes val nameRes: Int, val stepMOA: Float, val isMil: Boolean = false) {
     MOA_QUARTER(R.string.turret_quarter_moa, 0.25f),
     MOA_HALF(R.string.turret_half_moa, 0.5f),
@@ -114,10 +118,11 @@ data class ShotGroup(
     val name: String,
     val colorHex: Long,
     val aimPoint: PointF? = null,
-    val impacts: List<BulletImpact> = emptyList(),
+    val impacts: ImmutableList<BulletImpact> = persistentListOf(),
     val result: ShotGroupResult? = null
 )
 
+@Serializable
 enum class DistanceUnit(@StringRes val nameRes: Int, val symbol: String) {
     YARDS(R.string.unit_yards_label, "yd"),
     METERS(R.string.unit_meters_label, "m")

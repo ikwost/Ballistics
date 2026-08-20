@@ -279,15 +279,9 @@ class AddEditProfileViewModel(
     fun onVelocityUnitToggled(toMps: Boolean) {
         updateFormState { state ->
             if (state.isVelocityMps == toMps) return@updateFormState state
-            val convertedVel = if (toMps) {
-                UnitConverterUtil.fpsToMpsString(state.velocityValue)
-            } else {
-                UnitConverterUtil.mpsToFpsString(state.velocityValue)
-            }
             state.copy(
                 isVelocityMps = toMps,
-                velocityValue = convertedVel.ifEmpty { state.velocityValue },
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(convertedVel, toMps)
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, toMps)
             )
         }
     }
@@ -298,24 +292,14 @@ class AddEditProfileViewModel(
             val newDistanceUnit = if (targetMetric) DistanceUnit.METERS else DistanceUnit.YARDS
             val newUnit = if (targetMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
 
-            val distNum = state.distanceValue.toFloatOrNull()
-            val zeroDistNum = state.zeroDistanceValue.toFloatOrNull()
-
-            val newDist = if (distNum != null) UnitConverterUtil.formatDistanceValue(distNum, newDistanceUnit) else state.distanceValue
-            val newZeroDist = if (zeroDistNum != null) UnitConverterUtil.formatDistanceValue(zeroDistNum, newDistanceUnit) else state.zeroDistanceValue
-            val newVel = if (targetMetric) UnitConverterUtil.fpsToMpsString(state.velocityValue) else UnitConverterUtil.mpsToFpsString(state.velocityValue)
-
             state.copy(
                 isMetric = targetMetric,
                 selectedDistanceUnit = newDistanceUnit,
                 selectedUnit = newUnit,
                 isVelocityMps = targetMetric,
-                distanceValue = newDist.ifEmpty { state.distanceValue },
-                zeroDistanceValue = newZeroDist.ifEmpty { state.zeroDistanceValue },
-                velocityValue = newVel.ifEmpty { state.velocityValue },
-                distanceErrorResId = useCases.validateProfileInput.validateDistance(newDist, newDistanceUnit),
-                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(newZeroDist, newDistanceUnit),
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVel, targetMetric)
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(state.distanceValue, newDistanceUnit),
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(state.zeroDistanceValue, newDistanceUnit),
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, targetMetric)
             )
         }
     }
@@ -343,25 +327,11 @@ class AddEditProfileViewModel(
     fun onDistanceUnitChanged(unit: DistanceUnit) {
         updateFormState { state ->
             if (state.selectedDistanceUnit == unit) return@updateFormState state
-            val distNum = state.distanceValue.toFloatOrNull()
-            val zeroDistNum = state.zeroDistanceValue.toFloatOrNull()
-
-            val newDist = if (distNum != null) {
-                if (unit == DistanceUnit.METERS) UnitConverterUtil.convertYardsToMetersString(distNum)
-                else UnitConverterUtil.convertMetersToYardsString(distNum)
-            } else state.distanceValue
-
-            val newZeroDist = if (zeroDistNum != null) {
-                if (unit == DistanceUnit.METERS) UnitConverterUtil.convertYardsToMetersString(zeroDistNum)
-                else UnitConverterUtil.convertMetersToYardsString(zeroDistNum)
-            } else state.zeroDistanceValue
-
+            
             state.copy(
                 selectedDistanceUnit = unit,
-                distanceValue = newDist,
-                zeroDistanceValue = newZeroDist,
-                distanceErrorResId = useCases.validateProfileInput.validateDistance(newDist, unit),
-                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(newZeroDist, unit)
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(state.distanceValue, unit),
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(state.zeroDistanceValue, unit)
             )
         }
     }

@@ -15,7 +15,6 @@ import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -23,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
@@ -77,7 +77,7 @@ fun AppScreenNavigation(
     targetViewModel: TargetAnalysisViewModel = koinViewModel(),
     tableViewModel: BallisticTableViewModel = koinViewModel()
 ) {
-    val backStack = remember { mutableStateListOf<NavKey>(startDestination) }
+    val backStack = rememberNavBackStack(startDestination)
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()

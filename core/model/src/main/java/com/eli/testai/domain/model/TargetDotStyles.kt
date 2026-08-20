@@ -1,5 +1,8 @@
 package com.eli.testai.domain.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 enum class CalibrationDotStyle(val displayName: String) {
     PRECISION_RETICLE("Precision Reticle"),
     MINIMALIST_PIN("Minimalist Pin"),
@@ -10,6 +13,7 @@ enum class CalibrationDotStyle(val displayName: String) {
     CROSS_HAIR_BOX("Crosshair Box")
 }
 
+@Serializable
 enum class AimDotStyle(val displayName: String) {
     SCOPE_DIAMOND("Scope Diamond"),
     MIL_DOT_CROSSHAIR("Mil-Dot Crosshair"),
@@ -20,6 +24,7 @@ enum class AimDotStyle(val displayName: String) {
     DUAL_CHEVRON("Dual Chevron")
 }
 
+@Serializable
 enum class ShotDotStyle(val displayName: String) {
     RING_WITH_DOT("Ring with Dot"),
     TACTICAL_CROSSHAIR("Tactical Crosshair"),
@@ -30,6 +35,7 @@ enum class ShotDotStyle(val displayName: String) {
     HEXAGON_MARKER("Hexagon Marker")
 }
 
+@Serializable
 enum class MoaDotStyle(val displayName: String) {
     MPI_CROSSHAIR_RING("MPI Crosshair Ring"),
     TARGET_BULLSEYE("Target Bullseye"),
@@ -40,6 +46,7 @@ enum class MoaDotStyle(val displayName: String) {
     DELTA_CENTER("Delta Center")
 }
 
+@Serializable
 enum class DotColorPreset(val displayName: String, val hex: Long) {
     NEON_GREEN("Neon Green", 0xFF00FF66),
     ELECTRIC_BLUE("Electric Blue", 0xFF00E5FF),

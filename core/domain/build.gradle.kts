@@ -23,6 +23,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.exifinterface)
+    implementation(libs.kotlinx.collections.immutable)
 }
 
 

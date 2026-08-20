@@ -1,9 +1,13 @@
 package com.eli.testai.domain.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 enum class ThemeMode {
     SYSTEM, LIGHT, DARK
 }
 
+@Serializable
 enum class AppLanguage(
     val code: String,
     val displayName: String,
@@ -22,11 +26,13 @@ enum class AppLanguage(
     TURKISH("tr", "Turkish", "Türkçe", "🇹🇷")
 }
 
+@Serializable
 enum class MeasurementUnitSystem(val displayName: String) {
     IMPERIAL("Imperial (Inches, Yards, MOA)"),
     METRIC("Metric (Centimeters, Meters, MIL)")
 }
 
+@Serializable
 enum class TopBarAction(val id: String, val title: String) {
     PHOTO_DROPDOWN("photo", "Target Photo Actions"),
     BALLISTIC_TABLE("ballistic_table", "Ballistic Trajectory Table"),
@@ -35,12 +41,14 @@ enum class TopBarAction(val id: String, val title: String) {
     FAVORITES("favorites", "Favorites Profiles")
 }
 
+@Serializable
 enum class ImpactMarkerStyle(val displayName: String) {
     RING_WITH_DOT("Ring with Center Dot"),
     CROSSHAIR("Tactical Crosshair"),
     SOLID_BULLET_HOLE("Solid Bullet Hole")
 }
 
+@Serializable
 enum class ImpactMarkerColor(val displayName: String, val hex: Long) {
     NEON_GREEN("Neon Green", 0xFF00FF66),
     ELECTRIC_BLUE("Electric Blue", 0xFF00E5FF),
@@ -51,6 +59,7 @@ enum class ImpactMarkerColor(val displayName: String, val hex: Long) {
     SIGNAL_YELLOW("Signal Yellow", 0xFFFFEA00)
 }
 
+@Serializable
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val language: AppLanguage = AppLanguage.SYSTEM,

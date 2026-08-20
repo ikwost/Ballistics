@@ -10,6 +10,7 @@ import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShootingProfile
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -87,7 +88,7 @@ class BallisticTableViewModel(
                 BallisticTableUiState.Success(
                     params = transient.params,
                     result = trajectoryResult,
-                    selectedColumns = transient.selectedColumns,
+                    selectedColumns = transient.selectedColumns.toImmutableSet(),
                     selectedCorrectionUnit = transient.selectedCorrectionUnit,
                     customDistanceInputText = transient.customDistanceInputText,
                     userMessages = messages.toImmutableList()
@@ -156,7 +157,29 @@ class BallisticTableViewModel(
                 updateTransientState { it.copy(params = it.params.copy(riserHeightInches = action.riserHeightInches)) }
             }
             is BallisticTableUiAction.ToggleUnitSystem -> {
-                updateTransientState { it.copy(params = it.params.copy(unitSystem = action.unitSystem)) }
+                updateTransientState { current ->
+                    val oldUnit = current.params.unitSystem
+                    if (oldUnit == action.unitSystem) return@updateTransientState current
+
+                    val oldVelocityValue = if (oldUnit.isMetric) {
+                        current.params.muzzleVelocityMps
+                    } else {
+                        current.params.muzzleVelocityFps
+                    }
+
+                    val newVelocityMps = if (action.unitSystem.isMetric) {
+                        oldVelocityValue
+                    } else {
+                        oldVelocityValue * 0.3048f
+                    }
+
+                    current.copy(
+                        params = current.params.copy(
+                            unitSystem = action.unitSystem,
+                            muzzleVelocityMps = newVelocityMps
+                        )
+                    )
+                }
             }
             is BallisticTableUiAction.ToggleColumn -> {
                 updateTransientState { current ->

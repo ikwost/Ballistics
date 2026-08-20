@@ -14,6 +14,7 @@ import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -105,7 +106,7 @@ class TargetAnalysisViewModel(
                 turretIncrement = TurretIncrement.MOA_QUARTER,
                 metadata = TargetMetadata()
             ),
-            groups = calculatedGroups,
+            groups = calculatedGroups.toImmutableList(),
             activeGroupIndex = validGroupIndex,
             showStatsCard = uiControls.uiToggles.showStatsCard,
             showTargetGrid = uiControls.uiToggles.showTargetGrid,
@@ -255,7 +256,7 @@ class TargetAnalysisViewModel(
                             id = UUID.randomUUID().toString(),
                             offset = action.offset.toPointF()
                         )
-                        group.copy(impacts = group.impacts + newImpact)
+                        group.copy(impacts = (group.impacts + newImpact).toImmutableList())
                     }
                 }
             }
@@ -267,7 +268,7 @@ class TargetAnalysisViewModel(
                             val updatedImpacts = group.impacts.toMutableList().apply {
                                 this[action.index] = this[action.index].copy(offset = action.offset.toPointF())
                             }
-                            group.copy(impacts = updatedImpacts)
+                            group.copy(impacts = updatedImpacts.toImmutableList())
                         } else group
                     }
                 }
@@ -282,7 +283,7 @@ class TargetAnalysisViewModel(
                     AnalysisMode.MARK_IMPACTS -> {
                         domainStateHolder.updateActiveGroup(activeIdx) { group ->
                             if (group.impacts.isNotEmpty()) {
-                                group.copy(impacts = group.impacts.dropLast(1))
+                                group.copy(impacts = group.impacts.dropLast(1).toImmutableList())
                             } else group
                         }
                     }
@@ -292,7 +293,7 @@ class TargetAnalysisViewModel(
 
             is TargetAnalysisUiAction.ClearAllImpacts -> {
                 val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                domainStateHolder.updateActiveGroup(activeIdx) { it.copy(impacts = emptyList()) }
+                domainStateHolder.updateActiveGroup(activeIdx) { it.copy(impacts = kotlinx.collections.immutable.persistentListOf()) }
             }
             is TargetAnalysisUiAction.ResetCalibration -> {
                 domainStateHolder.resetCalibration()

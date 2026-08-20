@@ -66,7 +66,8 @@ val appModule = module {
     single<UserSettingsRepository> { 
         OfflineFirstUserSettingsRepository(
             context = androidContext(),
-            ioDispatcher = get(named("IoDispatcher"))
+            ioDispatcher = get(named("IoDispatcher")),
+            repositoryScope = get(named("ApplicationScope"))
         ) 
     }
 

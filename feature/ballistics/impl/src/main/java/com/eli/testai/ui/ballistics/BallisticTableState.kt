@@ -37,7 +37,7 @@ sealed interface BallisticTableUiState {
     data class Success(
         val params: BallisticTrajectoryParams,
         val result: BallisticTrajectoryResult,
-        val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
+        val selectedColumns: kotlinx.collections.immutable.ImmutableSet<BallisticColumn> = kotlinx.collections.immutable.persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
         val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
         val customDistanceInputText: String = "",
         val userMessages: ImmutableList<UserMessage> = persistentListOf()
