@@ -14,11 +14,6 @@ import com.eli.testai.domain.model.ShootingProfile
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TargetMetadata
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.domain.repository.TargetRepository
-import com.eli.testai.domain.repository.UserSettingsRepository
-import com.eli.testai.domain.scanner.TargetScannerManager
-import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
-import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,11 +29,7 @@ import java.util.UUID
 
 class TargetAnalysisViewModel(
     private val savedStateHandle: SavedStateHandle,
-    private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
-    private val rotateTargetImageUseCase: RotateTargetImageUseCase,
-    private val repository: TargetRepository,
-    private val scannerManager: TargetScannerManager,
-    private val userSettingsRepository: UserSettingsRepository
+    private val useCases: TargetUseCases
 ) : ViewModel() {
 
     private val transientStateManager = TargetTransientStateManager(savedStateHandle)
@@ -47,13 +38,13 @@ class TargetAnalysisViewModel(
 
     private val domainStateHolder = TargetDomainStateHolder(
         initialTargetImageUri = transientStateManager.currentState.targetImageUri,
-        calculateShotGroupUseCase = calculateShotGroupUseCase,
-        rotateTargetImageUseCase = rotateTargetImageUseCase
+        calculateShotGroupUseCase = useCases.calculateShotGroup,
+        rotateTargetImageUseCase = useCases.rotateTargetImage
     )
 
     val messageManager = UiMessageManager()
 
-    val hasSavedProfiles: StateFlow<Boolean> = repository.getShootingProfiles()
+    val hasSavedProfiles: StateFlow<Boolean> = useCases.getShootingProfiles()
         .map { it.isNotEmpty() }
         .stateIn(
             scope = viewModelScope,
@@ -61,17 +52,17 @@ class TargetAnalysisViewModel(
             initialValue = false
         )
 
-    val activeProfile: StateFlow<ShootingProfile?> = repository.activeProfile
+    val activeProfile: StateFlow<ShootingProfile?> = useCases.observeActiveProfile()
 
-    private val activeProfileFlow = repository.activeProfile
+    private val activeProfileFlow = useCases.observeActiveProfile()
         .onEach { profile ->
             if (profile != null) {
                 domainStateHolder.applyProfile(profile)
             } else {
-                val profiles = repository.getShootingProfiles().firstOrNull()
+                val profiles = useCases.getShootingProfiles().firstOrNull()
                 val firstProfile = profiles?.firstOrNull()
                 if (firstProfile != null) {
-                    repository.setActiveShootingProfile(firstProfile)
+                    useCases.selectActiveProfile(firstProfile)
                 }
             }
         }
@@ -84,7 +75,7 @@ class TargetAnalysisViewModel(
         TargetDomainMathState(domain.calibration, groups, domain.imageRotationDegrees)
     }
 
-    private val externalStateFlow = combine(scannerManager.scannerState, userSettingsRepository.userSettings) { scanner, settings ->
+    private val externalStateFlow = combine(useCases.observeScannerState(), useCases.observeUserSettings()) { scanner, settings ->
         TargetExternalState(scanner, settings)
     }
 
@@ -145,13 +136,9 @@ class TargetAnalysisViewModel(
         initialValue = TargetAnalysisUiState.Loading
     )
 
-
-
-
-
     suspend fun saveCurrentSession() {
         val currentState = uiState.value as? TargetAnalysisUiState.Success ?: return
-        repository.saveTargetSession(
+        useCases.saveTargetSession(
             calibration = currentState.calibration,
             activeResult = currentState.result,
             groups = currentState.groups
@@ -187,24 +174,24 @@ class TargetAnalysisViewModel(
 
             is TargetAnalysisUiAction.SetTargetImageUri -> {
                 transientStateManager.setTargetImageUri(action.uriString)
-                scannerManager.discardScannerState()
+                useCases.manageScanner.discardScannerState()
                 domainStateHolder.setTargetImageUri(action.uriString)
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
                 transientStateManager.clearTargetImageUri()
-                scannerManager.discardScannerState()
+                useCases.manageScanner.discardScannerState()
                 domainStateHolder.clearTargetImageUri()
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
                 domainStateHolder.rotateTargetImage(action.canvasWidth, action.canvasHeight)
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
+                if (isValidOffset(action.offset) && !useCases.observeScannerState().value.isScannerMode) {
                     domainStateHolder.updateCalibration { it.copy(referenceP1 = action.offset.toPointF()) }
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
+                if (isValidOffset(action.offset) && !useCases.observeScannerState().value.isScannerMode) {
                     domainStateHolder.updateCalibration { it.copy(referenceP2 = action.offset.toPointF()) }
                 }
             }
@@ -255,13 +242,13 @@ class TargetAnalysisViewModel(
                 domainStateHolder.updateCalibration { it.copy(caliber = action.caliber) }
             }
             is TargetAnalysisUiAction.SetAimPoint -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
+                if (isValidOffset(action.offset) && !useCases.observeScannerState().value.isScannerMode) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
                     domainStateHolder.updateActiveGroup(activeIdx) { it.copy(aimPoint = action.offset?.toPointF()) }
                 }
             }
             is TargetAnalysisUiAction.AddImpact -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
+                if (isValidOffset(action.offset) && !useCases.observeScannerState().value.isScannerMode) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
                     domainStateHolder.updateActiveGroup(activeIdx) { group ->
                         val newImpact = BulletImpact(
@@ -336,7 +323,7 @@ class TargetAnalysisViewModel(
                 transientStateManager.setZoomScale(action.scale.coerceIn(0.5f, 5.0f))
             }
             is TargetAnalysisUiAction.StartScannerEdit -> {
-                scannerManager.startScannerEdit(
+                useCases.manageScanner.startScannerEdit(
                     action.canvasWidth,
                     action.canvasHeight,
                     action.bitmapWidth,
@@ -347,14 +334,14 @@ class TargetAnalysisViewModel(
                 transientStateManager.setZoomScale(1.0f)
             }
             is TargetAnalysisUiAction.UpdateScannerCorner -> {
-                scannerManager.updateCorner(action.cornerIndex, action.offset)
+                useCases.manageScanner.updateCorner(action.cornerIndex, action.offset)
             }
             is TargetAnalysisUiAction.ToggleMagicColor -> {
-                scannerManager.toggleMagicColor()
+                useCases.manageScanner.toggleMagicColor()
             }
             is TargetAnalysisUiAction.ApproveScanner -> {
                 viewModelScope.launch(Dispatchers.IO) {
-                    val result = scannerManager.applyScannerCrop(
+                    val result = useCases.manageScanner.applyScannerCrop(
                         action.canvasWidth,
                         action.canvasHeight,
                         domainStateHolder.domainState.value.targetImageUri
@@ -372,7 +359,7 @@ class TargetAnalysisViewModel(
                 }
             }
             is TargetAnalysisUiAction.DiscardScanner -> {
-                scannerManager.discardScannerState()
+                useCases.manageScanner.discardScannerState()
             }
         }
     }

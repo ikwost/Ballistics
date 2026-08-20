@@ -12,6 +12,9 @@ import com.eli.testai.domain.model.ThemeMode
 import com.eli.testai.domain.model.TurretIncrement
 import com.eli.testai.domain.model.UserSettings
 import com.eli.testai.domain.repository.UserSettingsRepository
+import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
+import com.eli.testai.domain.usecase.ResetUserSettingsUseCase
+import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +42,14 @@ class SettingsViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeUserSettingsRepository()
-        viewModel = SettingsViewModel(fakeRepository, androidx.lifecycle.SavedStateHandle())
+        viewModel = SettingsViewModel(
+            useCases = SettingsUseCases(
+                observeUserSettings = ObserveUserSettingsUseCase(fakeRepository),
+                updateUserSettings = UpdateUserSettingsUseCase(fakeRepository),
+                resetUserSettings = ResetUserSettingsUseCase(fakeRepository)
+            ),
+            savedStateHandle = androidx.lifecycle.SavedStateHandle()
+        )
     }
 
     @After
@@ -221,4 +231,3 @@ private class FakeUserSettingsRepository : UserSettingsRepository {
         _settings.value = UserSettings()
     }
 }
-

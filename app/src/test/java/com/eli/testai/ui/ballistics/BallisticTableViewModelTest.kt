@@ -11,6 +11,7 @@ import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TrajectoryUnitSystem
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
+import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -68,7 +69,13 @@ class BallisticTableViewModelTest {
         Dispatchers.setMain(testDispatcher)
         useCase = CalculateBallisticTrajectoryUseCase(testDispatcher)
         repository = FakeTargetRepository()
-        viewModel = BallisticTableViewModel(useCase, repository, androidx.lifecycle.SavedStateHandle())
+        viewModel = BallisticTableViewModel(
+            useCases = BallisticUseCases(
+                calculateBallisticTrajectory = useCase,
+                observeActiveProfile = ObserveActiveProfileUseCase(repository)
+            ),
+            savedStateHandle = androidx.lifecycle.SavedStateHandle()
+        )
     }
 
     @After
@@ -143,12 +150,7 @@ class BallisticTableViewModelTest {
 
             val state = awaitItem() as BallisticTableUiState.Success
             assertTrue("User message should be added", state.userMessages.isNotEmpty())
-            // Wait, message ResId is not in the message itself as it is a string!
-            // BallisticTableViewModel parses the resource id or not? Let's check userMessages type.
             cancelAndIgnoreRemainingEvents()
         }
     }
 }
-
-
-

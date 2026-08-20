@@ -9,8 +9,6 @@ import com.eli.testai.core.ui.serializedState
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.repository.TargetRepository
-import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -30,8 +28,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallisticTableViewModel(
-    private val calculateBallisticTrajectoryUseCase: CalculateBallisticTrajectoryUseCase,
-    private val targetRepository: TargetRepository,
+    private val useCases: BallisticUseCases,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -48,7 +45,7 @@ class BallisticTableViewModel(
 
     init {
         viewModelScope.launch {
-            targetRepository.activeProfile.collect { profile ->
+            useCases.observeActiveProfile().collect { profile ->
                 if (profile != null) {
                     applyProfileToTrajectory(profile)
                 }
@@ -71,7 +68,7 @@ class BallisticTableViewModel(
                     .distinctUntilChanged()
                     .flatMapLatest { params ->
                         flow {
-                            val result = calculateBallisticTrajectoryUseCase(params)
+                            val result = useCases.calculateBallisticTrajectory(params)
                             when (result) {
                                 is Result.Success -> {
                                     isFirstLoad.set(false)

@@ -1,9 +1,7 @@
 package com.eli.testai.ui.favorites
 
-import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
 import com.eli.testai.domain.model.CaliberPreset
 import com.eli.testai.domain.model.DistanceUnit
@@ -13,32 +11,21 @@ import com.eli.testai.domain.model.Result
 import com.eli.testai.domain.model.RiserPreset
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.domain.repository.TargetRepository
-import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
-import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
 import com.eli.testai.domain.util.UnitConverterUtil
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshot
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshotMapper
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.File
 import java.util.Collections
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 class AddEditProfileViewModel(
-    private val saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase,
-    private val validateProfileInputUseCase: ValidateProfileInputUseCase,
-    private val imageFileHelper: TargetImageFileHelper,
-    private val repository: TargetRepository,
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val useCases: AddEditProfileUseCases
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddEditProfileUiState())
@@ -95,7 +82,7 @@ class AddEditProfileViewModel(
         viewModelScope.launch {
             try {
                 val editingProfile = profileId?.let { id ->
-                    repository.getShootingProfiles().first().find { it.id == id }
+                    useCases.getProfileById(id)
                 }
 
                 val isEditing = editingProfile != null
@@ -154,13 +141,13 @@ class AddEditProfileViewModel(
                     selectedUnit = selectedUnit,
                     notes = notes,
                     selectedImageUri = selectedImageUri,
-                    nameErrorResId = validateProfileInputUseCase.validateTitle(profileTitle),
-                    grainErrorResId = if (bulletGrain.isBlank()) null else validateProfileInputUseCase.validateGrain(bulletGrain),
-                    bcErrorResId = validateProfileInputUseCase.validateBc(ballisticCoefficient),
-                    velocityErrorResId = validateProfileInputUseCase.validateVelocity(velocityValue, isMetric),
-                    distanceErrorResId = validateProfileInputUseCase.validateDistance(distanceValue, selectedDistanceUnit),
-                    zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(zeroDistanceValue, selectedDistanceUnit),
-                    notesErrorResId = validateProfileInputUseCase.validateNotes(notes),
+                    nameErrorResId = useCases.validateProfileInput.validateTitle(profileTitle),
+                    grainErrorResId = if (bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(bulletGrain),
+                    bcErrorResId = useCases.validateProfileInput.validateBc(ballisticCoefficient),
+                    velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocityValue, isMetric),
+                    distanceErrorResId = useCases.validateProfileInput.validateDistance(distanceValue, selectedDistanceUnit),
+                    zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDistanceValue, selectedDistanceUnit),
+                    notesErrorResId = useCases.validateProfileInput.validateNotes(notes),
                     isModified = false
                 )
 
@@ -187,7 +174,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 profileTitle = filtered,
-                nameErrorResId = validateProfileInputUseCase.validateTitle(filtered)
+                nameErrorResId = useCases.validateProfileInput.validateTitle(filtered)
             )
         }
     }
@@ -212,9 +199,9 @@ class AddEditProfileViewModel(
                 ballisticCoefficient = newBc,
                 bulletGrain = newGrain,
                 showGunTypePicker = false,
-                velocityErrorResId = validateProfileInputUseCase.validateVelocity(newVelocity, state.isVelocityMps),
-                bcErrorResId = validateProfileInputUseCase.validateBc(newBc),
-                grainErrorResId = validateProfileInputUseCase.validateGrain(newGrain)
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps),
+                bcErrorResId = useCases.validateProfileInput.validateBc(newBc),
+                grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain)
             )
         }
     }
@@ -248,9 +235,9 @@ class AddEditProfileViewModel(
                 velocityValue = newVelocity,
                 ballisticCoefficient = newBc,
                 showAmmoPicker = false,
-                grainErrorResId = validateProfileInputUseCase.validateGrain(newGrain),
-                velocityErrorResId = validateProfileInputUseCase.validateVelocity(newVelocity, state.isVelocityMps),
-                bcErrorResId = validateProfileInputUseCase.validateBc(newBc)
+                grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain),
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps),
+                bcErrorResId = useCases.validateProfileInput.validateBc(newBc)
             )
         }
     }
@@ -261,7 +248,7 @@ class AddEditProfileViewModel(
             state.copy(
                 bulletGrain = filtered,
                 selectedAmmoPreset = null,
-                grainErrorResId = validateProfileInputUseCase.validateGrain(filtered)
+                grainErrorResId = useCases.validateProfileInput.validateGrain(filtered)
             )
         }
     }
@@ -272,7 +259,7 @@ class AddEditProfileViewModel(
             state.copy(
                 ballisticCoefficient = filtered,
                 selectedAmmoPreset = null,
-                bcErrorResId = validateProfileInputUseCase.validateBc(filtered)
+                bcErrorResId = useCases.validateProfileInput.validateBc(filtered)
             )
         }
     }
@@ -283,7 +270,7 @@ class AddEditProfileViewModel(
             state.copy(
                 velocityValue = filtered,
                 selectedAmmoPreset = null,
-                velocityErrorResId = validateProfileInputUseCase.validateVelocity(filtered, state.isVelocityMps)
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(filtered, state.isVelocityMps)
             )
         }
     }
@@ -299,7 +286,7 @@ class AddEditProfileViewModel(
             state.copy(
                 isVelocityMps = toMps,
                 velocityValue = convertedVel.ifEmpty { state.velocityValue },
-                velocityErrorResId = validateProfileInputUseCase.validateVelocity(convertedVel, toMps)
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(convertedVel, toMps)
             )
         }
     }
@@ -325,9 +312,9 @@ class AddEditProfileViewModel(
                 distanceValue = newDist.ifEmpty { state.distanceValue },
                 zeroDistanceValue = newZeroDist.ifEmpty { state.zeroDistanceValue },
                 velocityValue = newVel.ifEmpty { state.velocityValue },
-                distanceErrorResId = validateProfileInputUseCase.validateDistance(newDist, newDistanceUnit),
-                zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(newZeroDist, newDistanceUnit),
-                velocityErrorResId = validateProfileInputUseCase.validateVelocity(newVel, targetMetric)
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(newDist, newDistanceUnit),
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(newZeroDist, newDistanceUnit),
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVel, targetMetric)
             )
         }
     }
@@ -337,7 +324,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 distanceValue = filtered,
-                distanceErrorResId = validateProfileInputUseCase.validateDistance(filtered, state.selectedDistanceUnit)
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(filtered, state.selectedDistanceUnit)
             )
         }
     }
@@ -347,7 +334,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 zeroDistanceValue = filtered,
-                zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(filtered, state.selectedDistanceUnit)
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(filtered, state.selectedDistanceUnit)
             )
         }
     }
@@ -372,8 +359,8 @@ class AddEditProfileViewModel(
                 selectedDistanceUnit = unit,
                 distanceValue = newDist,
                 zeroDistanceValue = newZeroDist,
-                distanceErrorResId = validateProfileInputUseCase.validateDistance(newDist, unit),
-                zeroDistanceErrorResId = validateProfileInputUseCase.validateZeroDistance(newZeroDist, unit)
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(newDist, unit),
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(newZeroDist, unit)
             )
         }
     }
@@ -387,7 +374,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 notes = filtered,
-                notesErrorResId = validateProfileInputUseCase.validateNotes(filtered)
+                notesErrorResId = useCases.validateProfileInput.validateNotes(filtered)
             )
         }
     }
@@ -481,7 +468,7 @@ class AddEditProfileViewModel(
                     imageUri = currentState.selectedImageUri
                 )
 
-                val saveResult = saveFavoriteProfileUseCase(input)
+                val saveResult = useCases.saveFavoriteProfile(input)
 
                 when (saveResult) {
                     is Result.Success -> {
@@ -490,7 +477,9 @@ class AddEditProfileViewModel(
                             pendingImageDeletions.clear()
                             list
                         }
-                        toDelete.forEach { cleanUpTempFile(it) }
+                        toDelete.forEach { uri ->
+                            viewModelScope.launch { useCases.cleanUpTempImage(uri) }
+                        }
                         _uiState.update {
                             it.copy(
                                 nameErrorResId = null,
@@ -524,21 +513,6 @@ class AddEditProfileViewModel(
                     state.copy(nameErrorResId = com.eli.testai.core.common.R.string.err_profile_save_failed)
                 }
             }
-        }
-    }
-
-    private fun cleanUpTempFile(uriString: String?) {
-        if (uriString == null) return
-        viewModelScope.launch(ioDispatcher) {
-            try {
-                val uri = Uri.parse(uriString)
-                if (uri.scheme == "file") {
-                    val file = uri.path?.let { File(it) }
-                    if (file != null && file.exists() && file.name.startsWith("profile_photo_")) {
-                        file.delete()
-                    }
-                }
-            } catch (_: Exception) {}
         }
     }
 }

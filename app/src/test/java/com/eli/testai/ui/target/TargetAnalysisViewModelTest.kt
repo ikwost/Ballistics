@@ -14,7 +14,14 @@ import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.TargetScannerManager
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
+import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
+import com.eli.testai.domain.usecase.ManageScannerUseCase
+import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.ObserveScannerStateUseCase
+import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
+import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
+import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -73,11 +80,17 @@ class TargetAnalysisViewModelTest {
 
         viewModel = TargetAnalysisViewModel(
             savedStateHandle = savedStateHandle,
-            calculateShotGroupUseCase = fakeCalculateShotGroupUseCase,
-            rotateTargetImageUseCase = rotateTargetImageUseCase,
-            repository = fakeRepository,
-            scannerManager = scannerManager,
-            userSettingsRepository = fakeUserSettingsRepository
+            useCases = TargetUseCases(
+                calculateShotGroup = fakeCalculateShotGroupUseCase,
+                rotateTargetImage = rotateTargetImageUseCase,
+                observeActiveProfile = ObserveActiveProfileUseCase(fakeRepository),
+                getShootingProfiles = GetShootingProfilesUseCase(fakeRepository),
+                selectActiveProfile = SelectActiveProfileUseCase(fakeRepository),
+                saveTargetSession = SaveTargetSessionUseCase(fakeRepository),
+                observeUserSettings = ObserveUserSettingsUseCase(fakeUserSettingsRepository),
+                observeScannerState = ObserveScannerStateUseCase(scannerManager),
+                manageScanner = ManageScannerUseCase(scannerManager)
+            )
         )
     }
 
@@ -183,6 +196,3 @@ private class FakeUserSettingsRepository(
     override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {}
     override suspend fun resetToDefaults() {}
 }
-
-
-

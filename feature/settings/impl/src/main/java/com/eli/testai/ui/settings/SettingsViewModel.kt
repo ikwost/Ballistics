@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.domain.model.UserSettings
-import com.eli.testai.domain.repository.UserSettingsRepository
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
 class SettingsViewModel(
-    private val settingsRepository: UserSettingsRepository,
+    private val useCases: SettingsUseCases,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -43,7 +42,7 @@ class SettingsViewModel(
     }
 
     val uiState: StateFlow<SettingsUiState> = combine(
-        settingsRepository.userSettings,
+        useCases.observeUserSettings(),
         dialogStateFlow,
         messageManager.messages
     ) { settings, dialog, messages ->
@@ -100,7 +99,7 @@ class SettingsViewModel(
             SettingsUiAction.ConfirmResetToDefaults -> {
                 viewModelScope.launch {
                     try {
-                        settingsRepository.resetToDefaults()
+                        useCases.resetUserSettings()
                         updateDialogState(SettingsDialogState.None)
                     } catch (_: Exception) {
                         messageManager.showMessage(R.string.err_settings_save_failed)
@@ -113,7 +112,7 @@ class SettingsViewModel(
     private fun updateSettings(transform: (UserSettings) -> UserSettings) {
         viewModelScope.launch {
             try {
-                settingsRepository.updateSettings(transform)
+                useCases.updateUserSettings(transform)
             } catch (_: Exception) {
                 messageManager.showMessage(R.string.err_settings_save_failed)
             }
@@ -124,6 +123,3 @@ class SettingsViewModel(
         private const val DIALOG_STATE_KEY = "dialog_state"
     }
 }
-
-
-

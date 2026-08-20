@@ -5,17 +5,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import com.eli.testai.domain.model.UserSettings
-import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.ui.navigation.AppDestinations
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 
 class MainActivityViewModel(
-    settingsRepository: UserSettingsRepository
+    useCases: MainActivityUseCases
 ) : ViewModel() {
 
-    val userSettings: StateFlow<UserSettings> = settingsRepository.userSettings
+    val userSettings: StateFlow<UserSettings> = useCases.observeUserSettings()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -26,5 +25,3 @@ class MainActivityViewModel(
         return AppDestinations.fromIntent(intent)
     }
 }
-
-

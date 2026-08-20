@@ -5,9 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
-import com.eli.testai.domain.usecase.GetFavoritesUseCase
-import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -19,17 +16,15 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class FavoritesViewModel(
-    private val getFavoritesUseCase: GetFavoritesUseCase,
-    private val selectActiveProfileUseCase: SelectActiveProfileUseCase,
-    private val deleteFavoriteProfileUseCase: DeleteFavoriteProfileUseCase
+    private val useCases: FavoritesUseCases
 ) : ViewModel() {
 
     private val isRefreshing = MutableStateFlow(false)
     val messageManager = UiMessageManager()
 
     val uiState: StateFlow<FavoritesUiState> = combine(
-        getFavoritesUseCase.getProfiles(),
-        getFavoritesUseCase.activeProfile,
+        useCases.getFavorites.getProfiles(),
+        useCases.getFavorites.activeProfile,
         isRefreshing,
         messageManager.messages
     ) { profiles, activeProfile, refreshing, messages ->
@@ -53,7 +48,7 @@ class FavoritesViewModel(
             is FavoritesUiAction.SelectProfile -> {
                 viewModelScope.launch {
                     try {
-                        selectActiveProfileUseCase(action.profile)
+                        useCases.selectActiveProfile(action.profile)
                     } catch (_: Exception) {
                         messageManager.showMessage(R.string.err_failed_load_profiles)
                     }
@@ -62,7 +57,7 @@ class FavoritesViewModel(
             is FavoritesUiAction.DeleteProfile -> {
                 viewModelScope.launch {
                     try {
-                        val result = deleteFavoriteProfileUseCase(action.id)
+                        val result = useCases.deleteFavoriteProfile(action.id)
                         if (result is Result.Error) {
                             messageManager.showMessage(R.string.err_failed_delete_profile)
                         }
@@ -77,5 +72,3 @@ class FavoritesViewModel(
         }
     }
 }
-
-

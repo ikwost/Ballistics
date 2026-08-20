@@ -78,9 +78,11 @@ class FavoritesViewModelTest {
         val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository)
 
         viewModel = FavoritesViewModel(
-            getFavoritesUseCase = getFavoritesUseCase,
-            selectActiveProfileUseCase = selectActiveProfileUseCase,
-            deleteFavoriteProfileUseCase = deleteFavoriteProfileUseCase
+            useCases = FavoritesUseCases(
+                getFavorites = getFavoritesUseCase,
+                selectActiveProfile = selectActiveProfileUseCase,
+                deleteFavoriteProfile = deleteFavoriteProfileUseCase
+            )
         )
     }
 
@@ -111,9 +113,3 @@ class FavoritesViewModelTest {
         assertTrue(repository.items.isEmpty())
     }
 }
-
-
-
-
-
-

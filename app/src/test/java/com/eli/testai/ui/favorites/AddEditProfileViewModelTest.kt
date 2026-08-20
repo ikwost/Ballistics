@@ -10,6 +10,8 @@ import com.eli.testai.domain.model.ShotGroup
 import com.eli.testai.domain.model.ShotGroupResult
 import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.repository.TargetRepository
+import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
+import com.eli.testai.domain.usecase.GetProfileByIdUseCase
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -85,16 +87,13 @@ class AddEditProfileViewModelTest {
         repository = FakeTargetRepository()
         saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
         val validateUseCase = com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase()
-        val imageFileHelper = com.eli.testai.data.util.TargetImageFileHelper(
-            androidx.test.core.app.ApplicationProvider.getApplicationContext(),
-            testDispatcher
-        )
         viewModel = AddEditProfileViewModel(
-            saveFavoriteProfileUseCase = saveFavoriteProfileUseCase,
-            validateProfileInputUseCase = validateUseCase,
-            imageFileHelper = imageFileHelper,
-            repository = repository,
-            ioDispatcher = testDispatcher
+            useCases = AddEditProfileUseCases(
+                saveFavoriteProfile = saveFavoriteProfileUseCase,
+                validateProfileInput = validateUseCase,
+                getProfileById = GetProfileByIdUseCase(repository),
+                cleanUpTempImage = CleanUpTempImageUseCase(testDispatcher)
+            )
         )
     }
 
@@ -293,9 +292,3 @@ class AddEditProfileViewModelTest {
         assertNull(viewModel.uiState.value.activeSectionInfo)
     }
 }
-
-
-
-
-
-
