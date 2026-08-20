@@ -6,7 +6,6 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 data class UserMessage(
@@ -17,12 +16,12 @@ data class UserMessage(
 )
 
 class UiMessageManager {
-    private val _messages = MutableStateFlow<ImmutableList<UserMessage>>(persistentListOf())
-    val messages: StateFlow<ImmutableList<UserMessage>> = _messages.asStateFlow()
+    val messages: StateFlow<ImmutableList<UserMessage>>
+        field = MutableStateFlow<ImmutableList<UserMessage>>(persistentListOf())
 
     fun showMessage(msg: String) {
         val newMsg = UserMessage(id = System.currentTimeMillis(), message = msg)
-        _messages.update { (it + newMsg).toImmutableList() }
+        messages.update { (it + newMsg).toImmutableList() }
     }
 
     fun showMessage(@StringRes resId: Int, vararg args: Any) {
@@ -31,11 +30,11 @@ class UiMessageManager {
             messageResId = resId,
             formatArgs = args.toList()
         )
-        _messages.update { (it + newMsg).toImmutableList() }
+        messages.update { (it + newMsg).toImmutableList() }
     }
 
     fun onMessageConsumed(id: Long) {
-        _messages.update { msgs ->
+        messages.update { msgs ->
             msgs.filterNot { it.id == id }.toImmutableList()
         }
     }

@@ -12,7 +12,6 @@ import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
@@ -23,10 +22,10 @@ internal class TargetDomainStateHolder(
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
     private val rotateTargetImageUseCase: RotateTargetImageUseCase
 ) {
-    private val _domainState = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
-    val domainState: StateFlow<TargetDomainState> = _domainState.asStateFlow()
+    val domainState: StateFlow<TargetDomainState>
+        field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
-    val calculatedGroupsFlow: Flow<List<ShotGroup>> = _domainState
+    val calculatedGroupsFlow: Flow<List<ShotGroup>> = domainState
         .map { domain ->
             domain.groups.map { group ->
                 val res = calculateShotGroupUseCase(
@@ -47,7 +46,7 @@ internal class TargetDomainStateHolder(
         val matchedUnit = MeasurementUnit.entries.find { it.name == profile.unitSymbol }
             ?: MeasurementUnit.INCHES
 
-        _domainState.update { current ->
+        domainState.update { current ->
             val updatedCalibration = current.calibration.copy(
                 distanceValue = profile.distanceYards,
                 caliber = matchedCaliber,
@@ -65,7 +64,7 @@ internal class TargetDomainStateHolder(
     }
 
     fun setTargetImageUri(uriString: String?) {
-        _domainState.update { current ->
+        domainState.update { current ->
             val isNewImage = current.targetImageUri != uriString
             if (isNewImage) {
                 createResetDomainState(current.calibration).copy(
@@ -82,7 +81,7 @@ internal class TargetDomainStateHolder(
     }
 
     fun clearTargetImageUri() {
-        _domainState.update { current ->
+        domainState.update { current ->
             createResetDomainState(current.calibration).copy(
                 targetImageUri = null,
                 imageRotationDegrees = 0f
@@ -91,7 +90,7 @@ internal class TargetDomainStateHolder(
     }
 
     fun rotateTargetImage(canvasWidth: Float, canvasHeight: Float) {
-        _domainState.update { current ->
+        domainState.update { current ->
             val rotatedResult = rotateTargetImageUseCase(
                 currentRotationDegrees = current.imageRotationDegrees,
                 calibration = current.calibration,
@@ -108,13 +107,13 @@ internal class TargetDomainStateHolder(
     }
 
     fun updateCalibration(updater: (TargetCalibration) -> TargetCalibration) {
-        _domainState.update { current ->
+        domainState.update { current ->
             current.copy(calibration = updater(current.calibration))
         }
     }
 
     fun updateActiveGroup(activeIdx: Int, updater: (ShotGroup) -> ShotGroup) {
-        _domainState.update { current ->
+        domainState.update { current ->
             val updatedGroups = current.groups.mapIndexed { idx, group ->
                 if (idx == activeIdx) updater(group) else group
             }
@@ -123,7 +122,7 @@ internal class TargetDomainStateHolder(
     }
 
     fun updateAllGroups(updater: (Int, ShotGroup) -> ShotGroup) {
-        _domainState.update { current ->
+        domainState.update { current ->
             val updatedGroups = current.groups.mapIndexed(updater)
             current.copy(groups = updatedGroups)
         }
@@ -131,7 +130,7 @@ internal class TargetDomainStateHolder(
 
     fun addGroup(activeGroupIndex: Int): Int {
         var newIdx = activeGroupIndex
-        _domainState.update { current ->
+        domainState.update { current ->
             if (current.groups.size < 5) {
                 val newIndex = current.groups.size
                 newIdx = newIndex
@@ -149,7 +148,7 @@ internal class TargetDomainStateHolder(
     }
 
     fun resetCalibration() {
-        _domainState.update { current ->
+        domainState.update { current ->
             createResetDomainState(current.calibration).copy(
                 targetImageUri = current.targetImageUri,
                 imageRotationDegrees = current.imageRotationDegrees

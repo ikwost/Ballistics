@@ -21,9 +21,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -43,15 +43,12 @@ class BallisticTableViewModel(
     private val retryTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     private val isFirstLoad = AtomicBoolean(true)
 
-    init {
-        viewModelScope.launch {
-            useCases.observeActiveProfile().collect { profile ->
-                if (profile != null) {
-                    applyProfileToTrajectory(profile)
-                }
+    private val activeProfileFlow = useCases.observeActiveProfile()
+        .onEach { profile ->
+            if (profile != null) {
+                applyProfileToTrajectory(profile)
             }
         }
-    }
 
     private fun updateTransientState(block: (BallisticTransientState) -> BallisticTransientState) {
         transientState = block(transientState)
@@ -62,6 +59,7 @@ class BallisticTableViewModel(
         .onStart { emit(Unit) }
         .flatMapLatest {
             combine(
+                activeProfileFlow,
                 transientStateFlow,
                 transientStateFlow
                     .map { it.params }
@@ -85,7 +83,7 @@ class BallisticTableViewModel(
                         }
                     },
                 messageManager.messages
-            ) { transient, trajectoryResult, messages ->
+            ) { _, transient, trajectoryResult, messages ->
                 BallisticTableUiState.Success(
                     params = transient.params,
                     result = trajectoryResult,
@@ -207,6 +205,3 @@ class BallisticTableViewModel(
         private const val TRANSIENT_STATE_KEY = "transient_state"
     }
 }
-
-
-

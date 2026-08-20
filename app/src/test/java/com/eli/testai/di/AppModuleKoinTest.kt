@@ -42,7 +42,7 @@ class AppModuleKoinTest {
     fun verify_all_viewmodels_can_be_successfully_created_by_Koin() {
         val koin = GlobalContext.get()
 
-        val addEditProfileViewModel: AddEditProfileViewModel = koin.get()
+        val addEditProfileViewModel: AddEditProfileViewModel = koin.get { parametersOf(SavedStateHandle()) }
         assertNotNull(addEditProfileViewModel)
 
         val favoritesViewModel: FavoritesViewModel = koin.get()

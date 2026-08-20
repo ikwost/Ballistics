@@ -1,5 +1,6 @@
 package com.eli.testai.ui.favorites
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.domain.model.AmmoTrajectoryPreset
@@ -16,7 +17,6 @@ import com.eli.testai.ui.favorites.util.ProfileFormSnapshot
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshotMapper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Collections
@@ -25,11 +25,12 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 class AddEditProfileViewModel(
-    private val useCases: AddEditProfileUseCases
+    private val useCases: AddEditProfileUseCases,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle()
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(AddEditProfileUiState())
-    val uiState: StateFlow<AddEditProfileUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<AddEditProfileUiState>
+        field = MutableStateFlow(AddEditProfileUiState())
 
     private var initialSnapshot: ProfileFormSnapshot? = null
     private var isInitialized = false
@@ -67,7 +68,7 @@ class AddEditProfileViewModel(
             is AddEditProfileUiAction.DismissSectionInfo -> dismissSectionInfo()
             is AddEditProfileUiAction.SaveProfile -> saveProfile()
             is AddEditProfileUiAction.SaveSuccessConsumed -> {
-                _uiState.update { it.copy(saveSuccess = false) }
+                uiState.update { it.copy(saveSuccess = false) }
             }
         }
     }
@@ -152,18 +153,18 @@ class AddEditProfileViewModel(
                 )
 
                 initialSnapshot = ProfileFormSnapshotMapper.fromState(initialState)
-                _uiState.update { initialState }
+                uiState.update { initialState }
             } catch (e: Exception) {
                 // Fallback state on error
                 val fallbackState = AddEditProfileUiState()
                 initialSnapshot = ProfileFormSnapshotMapper.fromState(fallbackState)
-                _uiState.update { fallbackState }
+                uiState.update { fallbackState }
             }
         }
     }
 
     private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {
-        _uiState.update { currentState ->
+        uiState.update { currentState ->
             val updated = block(currentState)
             updated.copy(isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated))
         }
@@ -380,15 +381,15 @@ class AddEditProfileViewModel(
     }
 
     fun showSectionInfo(section: ProfileSectionInfo) {
-        _uiState.update { it.copy(activeSectionInfo = section) }
+        uiState.update { it.copy(activeSectionInfo = section) }
     }
 
     fun dismissSectionInfo() {
-        _uiState.update { it.copy(activeSectionInfo = null) }
+        uiState.update { it.copy(activeSectionInfo = null) }
     }
 
     fun onImageUriSelected(uri: String) {
-        val oldUri = _uiState.value.selectedImageUri
+        val oldUri = uiState.value.selectedImageUri
         if (oldUri != null && oldUri != uri) {
             pendingImageDeletions.add(oldUri)
         }
@@ -398,7 +399,7 @@ class AddEditProfileViewModel(
     }
 
     fun onRemoveImage() {
-        val oldUri = _uiState.value.selectedImageUri
+        val oldUri = uiState.value.selectedImageUri
         if (oldUri != null) {
             pendingImageDeletions.add(oldUri)
         }
@@ -408,37 +409,37 @@ class AddEditProfileViewModel(
     }
 
     fun setGunTypePickerVisible(visible: Boolean) {
-        _uiState.update { it.copy(showGunTypePicker = visible) }
+        uiState.update { it.copy(showGunTypePicker = visible) }
     }
 
     fun setCaliberPickerVisible(visible: Boolean) {
-        _uiState.update { it.copy(showCaliberPicker = visible) }
+        uiState.update { it.copy(showCaliberPicker = visible) }
     }
 
     fun setTurretPickerVisible(visible: Boolean) {
-        _uiState.update { it.copy(showTurretPicker = visible) }
+        uiState.update { it.copy(showTurretPicker = visible) }
     }
 
     fun setRiserPickerVisible(visible: Boolean) {
-        _uiState.update { it.copy(showRiserPicker = visible) }
+        uiState.update { it.copy(showRiserPicker = visible) }
     }
 
     fun setAmmoPickerVisible(visible: Boolean) {
-        _uiState.update { it.copy(showAmmoPicker = visible) }
+        uiState.update { it.copy(showAmmoPicker = visible) }
     }
 
     fun setImagePickerSheetVisible(visible: Boolean) {
-        _uiState.update { it.copy(showImagePickerSheet = visible) }
+        uiState.update { it.copy(showImagePickerSheet = visible) }
     }
 
     fun setDiscardDialogVisible(visible: Boolean) {
-        _uiState.update { it.copy(showDiscardDialog = visible) }
+        uiState.update { it.copy(showDiscardDialog = visible) }
     }
 
     fun saveProfile() {
         viewModelScope.launch {
             try {
-                val currentState = _uiState.value
+                val currentState = uiState.value
                 val finalDistanceYards = UnitConverterUtil.parseDistanceToYards(currentState.distanceValue, currentState.selectedDistanceUnit) ?: 100f
                 val finalZeroDistanceYards = UnitConverterUtil.parseDistanceToYards(currentState.zeroDistanceValue, currentState.selectedDistanceUnit) ?: finalDistanceYards
                 val bc = currentState.ballisticCoefficient.toFloatOrNull() ?: 0.243f
@@ -480,7 +481,7 @@ class AddEditProfileViewModel(
                         toDelete.forEach { uri ->
                             viewModelScope.launch { useCases.cleanUpTempImage(uri) }
                         }
-                        _uiState.update {
+                        uiState.update {
                             it.copy(
                                 nameErrorResId = null,
                                 velocityErrorResId = null,
@@ -495,7 +496,7 @@ class AddEditProfileViewModel(
                     }
                     is Result.Error -> {
                         val err = saveResult.error
-                        _uiState.update { state ->
+                        uiState.update { state ->
                             when (err) {
                                 is ProfileSaveError.EmptyTitle, is ProfileSaveError.DuplicateTitle -> state.copy(nameErrorResId = err.messageResId)
                                 is ProfileSaveError.InvalidVelocity -> state.copy(velocityErrorResId = err.messageResId)
@@ -509,7 +510,7 @@ class AddEditProfileViewModel(
                     }
                 }
             } catch (_: Exception) {
-                _uiState.update { state ->
+                uiState.update { state ->
                     state.copy(nameErrorResId = com.eli.testai.core.common.R.string.err_profile_save_failed)
                 }
             }
