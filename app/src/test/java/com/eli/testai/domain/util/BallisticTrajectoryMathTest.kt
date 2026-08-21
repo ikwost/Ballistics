@@ -1,7 +1,7 @@
 package com.eli.testai.domain.util
 
-import com.eli.testai.domain.model.BallisticTrajectoryParams
-import com.eli.testai.domain.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.TrajectoryUnitSystem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

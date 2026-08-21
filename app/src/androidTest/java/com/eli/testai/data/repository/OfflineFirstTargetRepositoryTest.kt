@@ -1,8 +1,8 @@
 package com.eli.testai.data.repository
 
+import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.entity.TargetAnalysisEntity
-import com.eli.testai.domain.model.ShootingProfile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow

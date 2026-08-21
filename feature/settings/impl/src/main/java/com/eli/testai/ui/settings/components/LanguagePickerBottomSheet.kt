@@ -6,7 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
-import com.eli.testai.domain.model.AppLanguage
+import com.eli.testai.core.model.AppLanguage
+import com.eli.testai.core.ui.mapper.displayName
+import com.eli.testai.core.ui.mapper.flagEmoji
+import com.eli.testai.core.ui.mapper.nativeName
 
 @Composable
 fun LanguagePickerBottomSheet(

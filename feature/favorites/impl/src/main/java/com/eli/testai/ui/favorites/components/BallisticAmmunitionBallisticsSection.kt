@@ -16,10 +16,10 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
-import com.eli.testai.core.ui.displayName
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
+import com.eli.testai.core.ui.mapper.displayName
 
 @Composable
 fun BallisticAmmunitionBallisticsSection(

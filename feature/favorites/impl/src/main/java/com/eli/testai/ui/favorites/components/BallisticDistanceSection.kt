@@ -11,9 +11,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
-import com.eli.testai.domain.model.DistanceUnit
 
 @Composable
 fun BallisticDistanceSection(

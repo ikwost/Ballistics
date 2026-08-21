@@ -1,10 +1,10 @@
 ﻿package com.eli.testai.ui.favorites.util
 
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.ui.favorites.AddEditProfileUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -21,7 +21,7 @@ class ProfileFormSnapshotMapperTest {
         selectedGunType = GunTypePreset.BOLT_ACTION,
         selectedCaliber = CaliberPreset.CAL_22LR,
         selectedTurret = TurretIncrement.MIL_TENTH,
-        selectedRiser = com.eli.testai.domain.model.RiserPreset.PRESETS.first(),
+        selectedRiser = com.eli.testai.core.model.RiserPreset.PRESETS.first(),
         selectedAmmoPreset = null,
         bulletGrain = "40",
         ballisticCoefficient = "0.12",

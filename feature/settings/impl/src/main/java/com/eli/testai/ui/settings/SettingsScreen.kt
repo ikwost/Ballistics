@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.core.model.UserSettings
 import com.eli.testai.ui.settings.components.LanguagePickerBottomSheet
 import com.eli.testai.ui.settings.components.SettingsAppearanceCard
 import com.eli.testai.ui.settings.components.SettingsCanvasCard

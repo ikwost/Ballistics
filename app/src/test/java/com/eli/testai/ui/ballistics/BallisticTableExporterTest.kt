@@ -2,11 +2,11 @@ package com.eli.testai.ui.ballistics
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.AngularCorrectionUnit
-import com.eli.testai.domain.model.BallisticColumn
-import com.eli.testai.domain.model.BallisticTrajectoryParams
-import com.eli.testai.domain.model.BallisticTrajectoryResult
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.AngularCorrectionUnit
+import com.eli.testai.core.model.BallisticColumn
+import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.BallisticTrajectoryResult
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test

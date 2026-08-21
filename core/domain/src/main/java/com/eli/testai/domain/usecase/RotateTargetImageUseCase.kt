@@ -1,7 +1,7 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.domain.util.ImageTransformUtil
 data class RotatedTargetResult(
     val newRotationDegrees: Float,

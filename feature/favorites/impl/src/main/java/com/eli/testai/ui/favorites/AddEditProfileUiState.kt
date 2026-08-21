@@ -1,14 +1,14 @@
 package com.eli.testai.ui.favorites
 
 import androidx.compose.runtime.Immutable
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.RiserPreset
-import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.RiserPreset
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
 
 enum class ProfileSectionInfo {
     PROFILE_IDENTITY,

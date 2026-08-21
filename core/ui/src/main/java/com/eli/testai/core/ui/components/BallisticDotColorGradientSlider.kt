@@ -38,7 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.domain.model.DotColorPreset
+import com.eli.testai.core.model.DotColorPreset
 import kotlin.math.roundToInt
 
 /**

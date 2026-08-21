@@ -2,12 +2,12 @@ package com.eli.testai.ui.target.components
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.ShotGroupResult
-import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

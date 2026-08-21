@@ -32,7 +32,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.domain.model.TopBarAction
+import com.eli.testai.core.model.TopBarAction
+import com.eli.testai.core.ui.mapper.title
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 
 /**

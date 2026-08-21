@@ -1,15 +1,15 @@
 package com.eli.testai.data.repository
 
+import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.mapper.toEntity
 import com.eli.testai.data.mapper.toShootingProfile
-import com.eli.testai.domain.model.DataError
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.ShotGroupResult
-import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.repository.TargetRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -75,7 +75,7 @@ class OfflineFirstTargetRepository(
                     id = UUID.randomUUID().toString(),
                     title = calibration.metadata.rifleName.ifBlank { "Session Analysis" },
                     distanceYards = calibration.distanceValue,
-                    caliberName = calibration.caliber.displayName,
+                    caliberName = calibration.caliber.name,
                     unitSymbol = calibration.unit.name,
                     turretIncrementName = calibration.turretIncrement.name,
                     rifleName = calibration.metadata.rifleName,

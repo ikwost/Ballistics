@@ -3,13 +3,13 @@ package com.eli.testai.ui.target
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import com.eli.testai.domain.model.DataError
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.ShotGroupResult
-import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.UserSettings
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.TargetScannerManager
@@ -147,11 +147,11 @@ class TargetAnalysisViewModelTest {
 
             viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
             val stateP1 = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(com.eli.testai.domain.model.PointF(p1.x, p1.y), stateP1.calibration.referenceP1)
+            assertEquals(com.eli.testai.core.model.PointF(p1.x, p1.y), stateP1.calibration.referenceP1)
 
             viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
             val stateP2 = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(com.eli.testai.domain.model.PointF(p2.x, p2.y), stateP2.calibration.referenceP2)
+            assertEquals(com.eli.testai.core.model.PointF(p2.x, p2.y), stateP2.calibration.referenceP2)
         }
     }
 

@@ -1,14 +1,14 @@
 package com.eli.testai.ui.favorites
 
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.DataError
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.ShotGroupResult
-import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
 import com.eli.testai.domain.usecase.GetProfileByIdUseCase

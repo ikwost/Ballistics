@@ -1,6 +1,6 @@
 package com.eli.testai.domain.usecase.validation
 
-import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.core.model.DistanceUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

@@ -1,9 +1,9 @@
 package com.eli.testai.domain.mapper
 
+import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.data.entity.TargetAnalysisEntity
 import com.eli.testai.data.mapper.toEntity
 import com.eli.testai.data.mapper.toShootingProfile
-import com.eli.testai.domain.model.ShootingProfile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

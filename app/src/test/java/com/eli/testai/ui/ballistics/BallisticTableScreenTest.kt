@@ -4,9 +4,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import com.eli.testai.domain.model.AngularCorrectionUnit
-import com.eli.testai.domain.model.BallisticTrajectoryParams
-import com.eli.testai.domain.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.AngularCorrectionUnit
+import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.TrajectoryUnitSystem
 import com.eli.testai.domain.util.BallisticTrajectoryMath
 import org.junit.Rule
 import org.junit.Test

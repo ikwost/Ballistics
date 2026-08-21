@@ -13,10 +13,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.model.CalibrationDotStyle
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.model.CalibrationDotStyle
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.TargetImageCoordinateUtil
 import com.eli.testai.ui.target.AnalysisMode
 import java.util.Locale

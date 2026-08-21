@@ -1,4 +1,4 @@
-package com.eli.testai.domain.model
+package com.eli.testai.core.model
 
 sealed interface Result<out D, out E> {
     data class Success<out D>(val data: D) : Result<D, Nothing>

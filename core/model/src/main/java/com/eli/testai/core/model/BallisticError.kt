@@ -1,4 +1,4 @@
-package com.eli.testai.domain.model
+package com.eli.testai.core.model
 
 sealed interface BallisticError {
     data object ReferencePointsMissing : BallisticError

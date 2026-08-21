@@ -3,8 +3,8 @@ package com.eli.testai.ui.favorites
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
+import com.eli.testai.core.model.Result
 import com.eli.testai.core.ui.UiMessageManager
-import com.eli.testai.domain.model.Result
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

@@ -4,8 +4,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.TargetImageCoordinateUtil
 import kotlin.math.hypot
 

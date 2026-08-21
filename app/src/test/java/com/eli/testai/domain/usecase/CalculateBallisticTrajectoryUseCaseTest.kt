@@ -1,9 +1,9 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.BallisticTrajectoryParams
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.TrajectoryUnitSystem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

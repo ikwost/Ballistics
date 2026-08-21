@@ -1,8 +1,8 @@
 package com.eli.testai.domain.usecase
 
 import androidx.core.net.toUri
-import com.eli.testai.domain.model.DataError
-import com.eli.testai.domain.model.Result
+import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.Result
 import com.eli.testai.domain.repository.TargetRepository
 import kotlinx.coroutines.flow.first
 import java.io.File

@@ -1,14 +1,14 @@
 package com.eli.testai.ui.ballistics
 
 import app.cash.turbine.test
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.DataError
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.ShotGroupResult
-import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TrajectoryUnitSystem
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase

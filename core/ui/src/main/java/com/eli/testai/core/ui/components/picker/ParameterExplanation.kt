@@ -2,12 +2,12 @@ package com.eli.testai.core.ui.components.picker
 
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.util.UiText
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.RiserPreset
-import com.eli.testai.domain.model.TrajectoryUnitSystem
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.RiserPreset
+import com.eli.testai.core.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.TurretIncrement
 import kotlin.math.roundToInt
 
 data class ParameterExplanation(

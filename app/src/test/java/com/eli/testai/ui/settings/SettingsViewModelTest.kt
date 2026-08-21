@@ -1,16 +1,16 @@
 package com.eli.testai.ui.settings
 
 import app.cash.turbine.test
-import com.eli.testai.domain.model.AimDotStyle
-import com.eli.testai.domain.model.CalibrationDotStyle
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.DotColorPreset
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.MeasurementUnitSystem
-import com.eli.testai.domain.model.ShotDotStyle
-import com.eli.testai.domain.model.ThemeMode
-import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.core.model.AimDotStyle
+import com.eli.testai.core.model.CalibrationDotStyle
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.DotColorPreset
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.ShotDotStyle
+import com.eli.testai.core.model.ThemeMode
+import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.UserSettings
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.ResetUserSettingsUseCase

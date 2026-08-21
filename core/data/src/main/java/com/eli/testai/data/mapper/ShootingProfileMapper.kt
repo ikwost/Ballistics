@@ -1,7 +1,7 @@
 package com.eli.testai.data.mapper
 
+import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.data.entity.TargetAnalysisEntity
-import com.eli.testai.domain.model.ShootingProfile
 
 fun TargetAnalysisEntity.toShootingProfile(): ShootingProfile = ShootingProfile(
     id = id,

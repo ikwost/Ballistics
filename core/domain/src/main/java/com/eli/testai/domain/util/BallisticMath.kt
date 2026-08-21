@@ -1,7 +1,7 @@
 package com.eli.testai.domain.util
 
-import com.eli.testai.domain.model.BulletImpact
-import com.eli.testai.domain.model.PointF
+import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.PointF
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 

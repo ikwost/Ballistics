@@ -6,10 +6,10 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerInputScope
+import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.model.BulletImpact
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.PerspectiveQuad
 import com.eli.testai.ui.target.AnalysisMode
 import kotlin.math.hypot

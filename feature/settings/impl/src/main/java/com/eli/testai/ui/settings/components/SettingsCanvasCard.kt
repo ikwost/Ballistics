@@ -3,7 +3,6 @@ package com.eli.testai.ui.settings.components
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-
 import androidx.compose.material.icons.filled.Style
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -17,17 +16,18 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionRow
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSwitchRow
+import com.eli.testai.core.model.AimDotStyle
+import com.eli.testai.core.model.CalibrationDotStyle
+import com.eli.testai.core.model.DotColorPreset
+import com.eli.testai.core.model.MoaDotStyle
+import com.eli.testai.core.model.ShotDotStyle
+import com.eli.testai.core.model.UserSettings
 import com.eli.testai.core.ui.components.BallisticAimDotStyleIcon
 import com.eli.testai.core.ui.components.BallisticCalibrationDotStyleIcon
 import com.eli.testai.core.ui.components.BallisticDotColorGradientSlider
 import com.eli.testai.core.ui.components.BallisticMoaDotStyleIcon
 import com.eli.testai.core.ui.components.BallisticShotDotStyleIcon
-import com.eli.testai.domain.model.AimDotStyle
-import com.eli.testai.domain.model.CalibrationDotStyle
-import com.eli.testai.domain.model.DotColorPreset
-import com.eli.testai.domain.model.MoaDotStyle
-import com.eli.testai.domain.model.ShotDotStyle
-import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.core.ui.mapper.displayName
 
 @Composable
 fun SettingsCanvasCard(

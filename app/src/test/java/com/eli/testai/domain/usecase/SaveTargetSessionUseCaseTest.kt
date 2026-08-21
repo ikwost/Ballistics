@@ -1,15 +1,15 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.BulletImpact
-import com.eli.testai.domain.model.DataError
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.PointF
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.ShotGroupResult
-import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.PointF
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.domain.repository.TargetRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

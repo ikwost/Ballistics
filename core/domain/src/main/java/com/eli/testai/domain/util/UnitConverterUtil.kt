@@ -1,6 +1,6 @@
 package com.eli.testai.domain.util
 
-import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.core.model.DistanceUnit
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.round

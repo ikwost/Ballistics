@@ -13,12 +13,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.model.AimDotStyle
+import com.eli.testai.core.model.MoaDotStyle
+import com.eli.testai.core.model.ShotDotStyle
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.model.AimDotStyle
-import com.eli.testai.domain.model.MoaDotStyle
-import com.eli.testai.domain.model.ShotDotStyle
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.TargetCalibration
 import com.eli.testai.domain.util.TargetImageCoordinateUtil
 import kotlin.math.hypot
 import kotlin.math.roundToInt

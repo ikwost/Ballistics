@@ -12,7 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.domain.model.ThemeMode
+import com.eli.testai.core.model.ThemeMode
 import com.eli.testai.ui.navigation.AppScreenNavigation
 import org.koin.androidx.compose.koinViewModel
 

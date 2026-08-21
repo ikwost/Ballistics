@@ -1,9 +1,9 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.BallisticError
-import com.eli.testai.domain.model.BallisticTrajectoryParams
-import com.eli.testai.domain.model.BallisticTrajectoryResult
-import com.eli.testai.domain.model.Result
+import com.eli.testai.core.model.BallisticError
+import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.BallisticTrajectoryResult
+import com.eli.testai.core.model.Result
 import com.eli.testai.domain.util.BallisticTrajectoryMath
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext

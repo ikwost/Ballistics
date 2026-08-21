@@ -1,12 +1,12 @@
 package com.eli.testai.ui.target
 
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.TurretIncrement
-import com.eli.testai.domain.model.getOrNull
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.getOrNull
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import kotlinx.coroutines.flow.Flow
@@ -39,7 +39,7 @@ internal class TargetDomainStateHolder(
         .distinctUntilChanged()
 
     fun applyProfile(profile: ShootingProfile) {
-        val matchedCaliber = CaliberPreset.entries.find { it.displayName == profile.caliberName }
+        val matchedCaliber = CaliberPreset.entries.find { it.name == profile.caliberName }
             ?: CaliberPreset.default()
         val matchedTurret = TurretIncrement.entries.find { it.name == profile.turretIncrementName }
             ?: TurretIncrement.MOA_QUARTER

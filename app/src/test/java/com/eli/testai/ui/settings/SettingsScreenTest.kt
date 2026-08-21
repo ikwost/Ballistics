@@ -5,9 +5,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import com.eli.testai.domain.model.MeasurementUnitSystem
-import com.eli.testai.domain.model.ThemeMode
-import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.ThemeMode
+import com.eli.testai.core.model.UserSettings
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test

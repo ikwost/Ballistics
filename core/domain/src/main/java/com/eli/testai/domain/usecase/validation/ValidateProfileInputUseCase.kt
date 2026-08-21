@@ -1,7 +1,7 @@
 package com.eli.testai.domain.usecase.validation
 
 import com.eli.testai.core.common.R
-import com.eli.testai.domain.model.DistanceUnit
+import com.eli.testai.core.model.DistanceUnit
 data class ProfileValidationResult(
     val titleErrorResId: Int? = null,
     val grainErrorResId: Int? = null,

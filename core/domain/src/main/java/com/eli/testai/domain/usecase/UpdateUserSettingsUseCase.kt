@@ -1,6 +1,6 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.core.model.UserSettings
 import com.eli.testai.domain.repository.UserSettingsRepository
 
 /**

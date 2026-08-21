@@ -70,7 +70,7 @@ class TargetAnalysisTopBarTest {
                     targetImageUri = null,
                     showTargetGrid = false,
                     showGroupRow = false,
-                    visibleTopBarActions = listOf(com.eli.testai.domain.model.TopBarAction.GROUP_ROW_TOGGLE),
+                    visibleTopBarActions = listOf(com.eli.testai.core.model.TopBarAction.GROUP_ROW_TOGGLE),
                     onOpenDrawer = {},
                     onTakeCameraPhoto = {},
                     onPickGalleryPhoto = {},

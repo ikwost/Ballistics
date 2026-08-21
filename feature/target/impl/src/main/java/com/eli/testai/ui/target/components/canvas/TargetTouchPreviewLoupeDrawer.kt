@@ -15,11 +15,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
-import com.eli.testai.domain.model.AimDotStyle
-import com.eli.testai.domain.model.CalibrationDotStyle
-import com.eli.testai.domain.model.ShotDotStyle
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.core.model.AimDotStyle
+import com.eli.testai.core.model.CalibrationDotStyle
+import com.eli.testai.core.model.ShotDotStyle
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.ui.target.AnalysisMode
 import kotlin.math.hypot
 

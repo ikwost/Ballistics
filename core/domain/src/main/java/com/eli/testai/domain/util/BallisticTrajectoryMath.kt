@@ -1,9 +1,9 @@
 package com.eli.testai.domain.util
 
-import com.eli.testai.domain.model.BallisticTrajectoryParams
-import com.eli.testai.domain.model.BallisticTrajectoryResult
-import com.eli.testai.domain.model.DenseTrajectoryPoint
-import com.eli.testai.domain.model.TrajectoryPoint
+import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.BallisticTrajectoryResult
+import com.eli.testai.core.model.DenseTrajectoryPoint
+import com.eli.testai.core.model.TrajectoryPoint
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.roundToInt

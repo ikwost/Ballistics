@@ -1,13 +1,13 @@
 package com.eli.testai.ui.ballistics
 
 import androidx.compose.runtime.Immutable
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.AngularCorrectionUnit
+import com.eli.testai.core.model.BallisticColumn
+import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.BallisticTrajectoryResult
+import com.eli.testai.core.model.TrajectoryUnitSystem
 import com.eli.testai.core.ui.UserMessage
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.AngularCorrectionUnit
-import com.eli.testai.domain.model.BallisticColumn
-import com.eli.testai.domain.model.BallisticTrajectoryParams
-import com.eli.testai.domain.model.BallisticTrajectoryResult
-import com.eli.testai.domain.model.TrajectoryUnitSystem
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable

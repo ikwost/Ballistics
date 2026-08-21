@@ -1,10 +1,10 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.BallisticError
-import com.eli.testai.domain.model.BulletImpact
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.ShotGroupResult
-import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.core.model.BallisticError
+import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.domain.util.BallisticMath
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -22,7 +22,7 @@ class CalculateShotGroupUseCase (
     suspend operator fun invoke(
         impacts: List<BulletImpact>,
         calibration: TargetCalibration,
-        aimPoint: com.eli.testai.domain.model.PointF? = null
+        aimPoint: com.eli.testai.core.model.PointF? = null
     ): Result<ShotGroupResult, BallisticError> = withContext(defaultDispatcher) {
         if (calibration.referenceP1 == null || calibration.referenceP2 == null) {
             return@withContext Result.Error(BallisticError.ReferencePointsMissing)
@@ -38,11 +38,11 @@ class CalculateShotGroupUseCase (
         val normP1 = calibration.referenceP1 ?: return@withContext Result.Error(BallisticError.ReferencePointsMissing)
         val normP2 = calibration.referenceP2 ?: return@withContext Result.Error(BallisticError.ReferencePointsMissing)
 
-        val p1 = com.eli.testai.domain.model.PointF(normP1.x * bmpW, normP1.y * bmpH)
-        val p2 = com.eli.testai.domain.model.PointF(normP2.x * bmpW, normP2.y * bmpH)
+        val p1 = com.eli.testai.core.model.PointF(normP1.x * bmpW, normP1.y * bmpH)
+        val p2 = com.eli.testai.core.model.PointF(normP2.x * bmpW, normP2.y * bmpH)
 
         val bitmapImpacts = impacts.map { imp ->
-            imp.copy(offset = com.eli.testai.domain.model.PointF(imp.offset.x * bmpW, imp.offset.y * bmpH))
+            imp.copy(offset = com.eli.testai.core.model.PointF(imp.offset.x * bmpW, imp.offset.y * bmpH))
         }
 
         // 1. Calculate Pixels-per-Inch Ratio
@@ -62,10 +62,10 @@ class CalculateShotGroupUseCase (
         val inchesPerMOAAtDistance = BallisticMath.inchesPerMOAAtDistance(calibration.distanceYards)
 
         // 4. Mean Point of Impact (MPI)
-        val defaultCenter = com.eli.testai.domain.model.PointF((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f)
+        val defaultCenter = com.eli.testai.core.model.PointF((p1.x + p2.x) / 2f, (p1.y + p2.y) / 2f)
         val rawAimPoint = aimPoint ?: calibration.aimPoint
         val centerPoint = if (rawAimPoint != null) {
-            com.eli.testai.domain.model.PointF(rawAimPoint.x * bmpW, rawAimPoint.y * bmpH)
+            com.eli.testai.core.model.PointF(rawAimPoint.x * bmpW, rawAimPoint.y * bmpH)
         } else {
             defaultCenter
         }
@@ -90,7 +90,7 @@ class CalculateShotGroupUseCase (
         val elevationClicks = BallisticMath.calculateTurretClicks(elevationMOA, calibration.turretIncrement.stepMOA)
 
         // Military Iron Sight Adjustments
-        val isArIronSights = calibration.gunType == com.eli.testai.domain.model.GunTypePreset.AR15 && calibration.isRiserAbsent
+        val isArIronSights = calibration.gunType == com.eli.testai.core.model.GunTypePreset.AR15 && calibration.isRiserAbsent
         val frontSightElevationClicks = if (isArIronSights) {
             (elevationMOA / 1.25f).roundToInt()
         } else null

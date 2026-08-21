@@ -1,4 +1,4 @@
-package com.eli.testai.domain.model
+package com.eli.testai.core.model
 
 /**
  * Domain model representing a saved shooting profile (firearm, optic mounting, ammunition, and target distance setup).

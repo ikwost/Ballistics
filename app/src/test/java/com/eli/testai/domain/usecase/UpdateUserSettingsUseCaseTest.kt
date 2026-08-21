@@ -1,8 +1,8 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.MeasurementUnitSystem
-import com.eli.testai.domain.model.ShotDotStyle
-import com.eli.testai.domain.model.UserSettings
+import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.ShotDotStyle
+import com.eli.testai.core.model.UserSettings
 import com.eli.testai.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

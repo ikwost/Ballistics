@@ -49,7 +49,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
-import com.eli.testai.domain.model.TopBarAction
+import com.eli.testai.core.model.TopBarAction
+import com.eli.testai.core.ui.mapper.title
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

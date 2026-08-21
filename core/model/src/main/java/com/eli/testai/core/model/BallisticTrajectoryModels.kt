@@ -1,7 +1,5 @@
-package com.eli.testai.domain.model
+package com.eli.testai.core.model
 
-import androidx.annotation.StringRes
-import com.eli.testai.core.common.R
 import kotlinx.serialization.Serializable
 
 /**
@@ -9,40 +7,36 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 enum class TrajectoryUnitSystem(
-    @StringRes val nameRes: Int,
     val distanceUnitSymbol: String,
     val deviationUnitSymbol: String,
     val isMetric: Boolean
 ) {
-    METRIC(R.string.unit_system_metric, "m", "cm", true),
-    IMPERIAL(R.string.unit_system_imperial, "yd", "in", false)
+    METRIC("m", "cm", true),
+    IMPERIAL("yd", "in", false)
 }
 
 /**
  * Angular correction units
  */
 @Serializable
-enum class AngularCorrectionUnit(@StringRes val nameRes: Int, val symbol: String) {
-    MOA(R.string.unit_moa, "MOA"),
-    MIL(R.string.unit_mil, "MIL"),
-    CLICKS_MOA(R.string.unit_clicks_moa, "clk"),
-    CLICKS_MIL(R.string.unit_clicks_mil, "clk")
+enum class AngularCorrectionUnit(val symbol: String) {
+    MOA("MOA"),
+    MIL("MIL"),
+    CLICKS_MOA("clk"),
+    CLICKS_MIL("clk")
 }
 
 /**
  * Displayable columns in Ballistic Trajectory Table
  */
 @Serializable
-enum class BallisticColumn(
-    @StringRes val titleRes: Int,
-    val isRemovable: Boolean = true
-) {
-    DISTANCE(R.string.col_distance, isRemovable = false),
-    ELEVATION(R.string.col_elevation, isRemovable = true),
-    SCOPE_CORRECTION(R.string.col_scope, isRemovable = true),
-    VELOCITY(R.string.col_velocity, isRemovable = true),
-    ENERGY(R.string.col_energy, isRemovable = true),
-    FLIGHT_TIME(R.string.col_flight_time, isRemovable = true)
+enum class BallisticColumn(val isRemovable: Boolean = true) {
+    DISTANCE(isRemovable = false),
+    ELEVATION(isRemovable = true),
+    SCOPE_CORRECTION(isRemovable = true),
+    VELOCITY(isRemovable = true),
+    ENERGY(isRemovable = true),
+    FLIGHT_TIME(isRemovable = true)
 }
 
 /**
@@ -50,22 +44,21 @@ enum class BallisticColumn(
  */
 @Serializable
 enum class AmmoTrajectoryPreset(
-    @StringRes val nameRes: Int,
     val defaultCaliber: CaliberPreset,
     val defaultMuzzleVelocityMps: Float, // m/s
     val defaultBCG1: Float,             // G1 Ballistic Coefficient
     val defaultSightHeightInches: Float,
     val defaultGrain: Int
 ) {
-    NATO_556_M855(R.string.ammo_preset_nato_556_m855, CaliberPreset.CAL_223_REM, 930f, 0.304f, 2.60f, 62),
-    NATO_556_M193(R.string.ammo_preset_nato_556_m193, CaliberPreset.CAL_223_REM, 975f, 0.243f, 2.60f, 55),
-    WIN_308_M118LR(R.string.ammo_preset_win_308_m118lr, CaliberPreset.CAL_308_WIN, 790f, 0.496f, 1.50f, 175),
-    AK_762_39(R.string.ammo_preset_ak_762_39, CaliberPreset.CAL_762_39, 710f, 0.294f, 1.90f, 123),
-    BLK_300_SUPER(R.string.ammo_preset_blk_300_super, CaliberPreset.CAL_300_BLK, 675f, 0.320f, 2.60f, 125),
-    BLK_300_SUB(R.string.ammo_preset_blk_300_sub, CaliberPreset.CAL_300_BLK, 315f, 0.450f, 2.60f, 220),
-    CREEDMOOR_65(R.string.ammo_preset_creedmoor_65, CaliberPreset.CAL_65_CREEDMOOR, 825f, 0.625f, 1.50f, 140),
-    LUGER_9MM(R.string.ammo_preset_luger_9mm, CaliberPreset.CAL_9MM, 360f, 0.145f, 1.10f, 115),
-    RIMFIRE_22LR(R.string.ammo_preset_rimfire_22lr, CaliberPreset.CAL_22LR, 330f, 0.125f, 1.50f, 40);
+    NATO_556_M855(CaliberPreset.CAL_223_REM, 930f, 0.304f, 2.60f, 62),
+    NATO_556_M193(CaliberPreset.CAL_223_REM, 975f, 0.243f, 2.60f, 55),
+    WIN_308_M118LR(CaliberPreset.CAL_308_WIN, 790f, 0.496f, 1.50f, 175),
+    AK_762_39(CaliberPreset.CAL_762_39, 710f, 0.294f, 1.90f, 123),
+    BLK_300_SUPER(CaliberPreset.CAL_300_BLK, 675f, 0.320f, 2.60f, 125),
+    BLK_300_SUB(CaliberPreset.CAL_300_BLK, 315f, 0.450f, 2.60f, 220),
+    CREEDMOOR_65(CaliberPreset.CAL_65_CREEDMOOR, 825f, 0.625f, 1.50f, 140),
+    LUGER_9MM(CaliberPreset.CAL_9MM, 360f, 0.145f, 1.10f, 115),
+    RIMFIRE_22LR(CaliberPreset.CAL_22LR, 330f, 0.125f, 1.50f, 40);
 
     val defaultMuzzleVelocityFps: Float
         get() = defaultMuzzleVelocityMps * 3.28084f
@@ -79,17 +72,16 @@ enum class AmmoTrajectoryPreset(
  * Riser Mount Height Presets matching target calibration
  */
 data class RiserPreset(
-    val heightInches: Float,
-    @StringRes val labelRes: Int
+    val heightInches: Float
 ) {
     companion object {
         val PRESETS = listOf(
-            RiserPreset(0.00f, R.string.riser_preset_absent),
-            RiserPreset(0.20f, R.string.riser_preset_absolute_cowitness),
-            RiserPreset(0.36f, R.string.riser_preset_lower_third),
-            RiserPreset(0.49f, R.string.riser_preset_badger_c1),
-            RiserPreset(0.72f, R.string.riser_preset_tall_193),
-            RiserPreset(1.05f, R.string.riser_preset_unity_fast)
+            RiserPreset(0.00f),
+            RiserPreset(0.20f),
+            RiserPreset(0.36f),
+            RiserPreset(0.49f),
+            RiserPreset(0.72f),
+            RiserPreset(1.05f)
         )
     }
 }
@@ -138,41 +130,7 @@ data class TrajectoryPoint(
     val flightTimeMs: Float,         // milliseconds
     val isZeroDistance: Boolean = false,
     val isCustomDistance: Boolean = false
-) {
-    fun displayDeviation(unitSystem: TrajectoryUnitSystem): String {
-        val value = if (unitSystem.isMetric) deviationCm else deviationInches
-        val symbol = unitSystem.deviationUnitSymbol
-        return when {
-            kotlin.math.abs(value) < 0.05f -> "0.0 $symbol"
-            value > 0f -> "+${"%.1f".format(value)} $symbol"
-            else -> "${"%.1f".format(value)} $symbol"
-        }
-    }
-
-    fun displayCorrection(unit: AngularCorrectionUnit): String = when (unit) {
-        AngularCorrectionUnit.MOA -> "${"%.1f".format(elevationMOA)} MOA"
-        AngularCorrectionUnit.MIL -> "${"%.1f".format(elevationMIL)} MIL"
-        AngularCorrectionUnit.CLICKS_MOA -> "${if (turretClicksQuarterMOA > 0) "+$turretClicksQuarterMOA" else "$turretClicksQuarterMOA"} clk"
-        AngularCorrectionUnit.CLICKS_MIL -> "${if (turretClicksTenthMIL > 0) "+$turretClicksTenthMIL" else "$turretClicksTenthMIL"} clk"
-    }
-
-    fun displayVelocity(isMetric: Boolean): String {
-        return if (isMetric) {
-            "${remainingVelocityMps.toInt()} m/s"
-        } else {
-            "${remainingVelocityFps.toInt()} fps"
-        }
-    }
-
-    fun displayEnergy(isMetric: Boolean): String {
-        return if (isMetric) {
-            "${energyJoules.toInt()} J"
-        } else {
-            val ftLbs = energyJoules * 0.737562f
-            "${ftLbs.toInt()} ft-lbs"
-        }
-    }
-}
+)
 
 /**
  * High-resolution point for continuous visual trajectory curve rendering
@@ -200,4 +158,3 @@ data class BallisticTrajectoryResult(
     val apexDistance: Float,        // max ordinate apex distance in unit system
     val apexHeightDeviation: Float  // max height above line of sight in unit system
 )
-

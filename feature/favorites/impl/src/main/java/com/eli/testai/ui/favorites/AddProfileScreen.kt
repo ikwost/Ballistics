@@ -45,7 +45,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.util.UiText
-import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
 import com.eli.testai.ui.favorites.components.BallisticDistanceSection
 import com.eli.testai.ui.favorites.components.BallisticFirearmPlatformSection
@@ -387,6 +387,3 @@ fun AddProfileScreen(
         )
     }
 }
-
-
-

@@ -1,6 +1,6 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.core.model.TargetCalibration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Before

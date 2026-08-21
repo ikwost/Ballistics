@@ -1,10 +1,10 @@
-﻿package com.eli.testai.ui.favorites
+package com.eli.testai.ui.favorites
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import com.eli.testai.domain.model.ShootingProfile
+import com.eli.testai.core.model.ShootingProfile
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

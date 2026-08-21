@@ -66,9 +66,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.eli.testai.core.common.R
-import com.eli.testai.core.ui.displayName
-import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.ShootingProfile
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.ui.navigation.AppDestinations
 import kotlinx.coroutines.launch
 

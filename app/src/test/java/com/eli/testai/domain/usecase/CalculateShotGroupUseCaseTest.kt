@@ -1,15 +1,15 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.domain.model.BallisticError
-import com.eli.testai.domain.model.BulletImpact
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.PointF
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.TargetCalibration
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.BallisticError
+import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.PointF
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

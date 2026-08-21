@@ -12,10 +12,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.eli.testai.domain.model.AimDotStyle
-import com.eli.testai.domain.model.CalibrationDotStyle
-import com.eli.testai.domain.model.MoaDotStyle
-import com.eli.testai.domain.model.ShotDotStyle
+import com.eli.testai.core.model.AimDotStyle
+import com.eli.testai.core.model.CalibrationDotStyle
+import com.eli.testai.core.model.MoaDotStyle
+import com.eli.testai.core.model.ShotDotStyle
 
 private val LABEL_TEXT_STYLE = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
 private val BADGE_TEXT_STYLE = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)

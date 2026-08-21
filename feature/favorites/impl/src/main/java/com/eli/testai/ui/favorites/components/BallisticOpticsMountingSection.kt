@@ -10,13 +10,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.RiserPreset
+import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
-import com.eli.testai.core.ui.displayName
-import com.eli.testai.core.ui.label
-import com.eli.testai.domain.model.CaliberPreset
-import com.eli.testai.domain.model.RiserPreset
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.ui.mapper.displayName
+import com.eli.testai.core.ui.mapper.label
+import com.eli.testai.core.ui.mapper.shortLabel
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -74,7 +75,7 @@ fun BallisticOpticsMountingSection(
             onApplyCustom = { rawVal ->
                 val rounded = (rawVal * 100f).roundToInt() / 100f
                 val preset = RiserPreset.PRESETS.find { abs(it.heightInches - rounded) < 0.01f }
-                    ?: RiserPreset(rounded, R.string.custom_option_default)
+                    ?: RiserPreset(rounded)
                 onRiserSelected(preset)
             },
             customValidate = { value ->
@@ -119,4 +120,3 @@ private fun BallisticOpticsMountingSectionDarkPreview() {
         )
     }
 }
-

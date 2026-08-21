@@ -62,11 +62,12 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
-import com.eli.testai.core.ui.displayName
-import com.eli.testai.domain.model.GunTypePreset
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.ShootingProfile
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.ui.mapper.displayName
+import com.eli.testai.core.ui.mapper.shortLabel
 import org.koin.androidx.compose.koinViewModel
 import java.util.Locale
 import kotlin.math.abs

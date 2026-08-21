@@ -2,11 +2,11 @@ package com.eli.testai.data.repository
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.MeasurementUnitSystem
-import com.eli.testai.domain.model.ShotDotStyle
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.ShotDotStyle
+import com.eli.testai.core.model.TurretIncrement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher

@@ -4,11 +4,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
+import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.ui.UiMessageManager
+import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.serializedState
-import com.eli.testai.domain.model.AmmoTrajectoryPreset
-import com.eli.testai.domain.model.Result
-import com.eli.testai.domain.model.ShootingProfile
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.ExperimentalCoroutinesApi

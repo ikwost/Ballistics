@@ -18,10 +18,11 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControlRow
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSwitchRow
-import com.eli.testai.domain.model.DistanceUnit
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.MeasurementUnitSystem
-import com.eli.testai.domain.model.TurretIncrement
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.ui.mapper.shortLabel
 
 @Composable
 fun SettingsUnitsCard(

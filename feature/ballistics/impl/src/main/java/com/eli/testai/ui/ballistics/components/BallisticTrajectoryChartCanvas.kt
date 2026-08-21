@@ -56,9 +56,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.testai.core.common.R
-import com.eli.testai.domain.model.AngularCorrectionUnit
-import com.eli.testai.domain.model.BallisticTrajectoryResult
-import com.eli.testai.domain.model.DenseTrajectoryPoint
+import com.eli.testai.core.model.AngularCorrectionUnit
+import com.eli.testai.core.model.BallisticTrajectoryResult
+import com.eli.testai.core.model.DenseTrajectoryPoint
 import kotlin.math.abs
 import kotlin.math.roundToInt
 

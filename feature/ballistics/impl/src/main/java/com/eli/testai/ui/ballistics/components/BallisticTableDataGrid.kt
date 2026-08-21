@@ -40,11 +40,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.testai.core.common.R
-import com.eli.testai.core.ui.displayName
-import com.eli.testai.core.ui.title
-import com.eli.testai.domain.model.AngularCorrectionUnit
-import com.eli.testai.domain.model.BallisticColumn
-import com.eli.testai.domain.model.TrajectoryPoint
+import com.eli.testai.core.model.AngularCorrectionUnit
+import com.eli.testai.core.model.BallisticColumn
+import com.eli.testai.core.model.TrajectoryPoint
+import com.eli.testai.core.ui.mapper.displayCorrection
+import com.eli.testai.core.ui.mapper.displayEnergy
+import com.eli.testai.core.ui.mapper.displayName
+import com.eli.testai.core.ui.mapper.displayVelocity
+import com.eli.testai.core.ui.mapper.title
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
 

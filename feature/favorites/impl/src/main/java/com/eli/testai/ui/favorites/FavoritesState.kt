@@ -1,8 +1,8 @@
 package com.eli.testai.ui.favorites
 
 import androidx.compose.runtime.Immutable
+import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.ui.UserMessage
-import com.eli.testai.domain.model.ShootingProfile
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 

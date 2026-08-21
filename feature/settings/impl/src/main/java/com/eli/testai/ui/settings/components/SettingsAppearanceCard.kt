@@ -27,8 +27,10 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
-import com.eli.testai.domain.model.AppLanguage
-import com.eli.testai.domain.model.ThemeMode
+import com.eli.testai.core.model.AppLanguage
+import com.eli.testai.core.model.ThemeMode
+import com.eli.testai.core.ui.mapper.flagEmoji
+import com.eli.testai.core.ui.mapper.nativeName
 
 @Composable
 fun SettingsAppearanceCard(

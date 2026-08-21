@@ -1,10 +1,10 @@
 package com.eli.testai.domain.util
 
-import com.eli.testai.domain.model.BulletImpact
-import com.eli.testai.domain.model.MeasurementUnit
-import com.eli.testai.domain.model.PointF
-import com.eli.testai.domain.model.ShotGroup
-import com.eli.testai.domain.model.TargetCalibration
+import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.PointF
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.TargetCalibration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
