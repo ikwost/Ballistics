@@ -6,39 +6,34 @@ import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.UserSettings
 import com.eli.testai.core.ui.UiMessageManager
+import com.eli.testai.core.ui.serializedState
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 
 class SettingsViewModel(
     private val useCases: SettingsUseCases,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
+    var dialogState: SettingsDialogState by savedStateHandle.serializedState(DIALOG_STATE_KEY) {
+        SettingsDialogState.None
+    }
+        private set
+
     val messageManager = UiMessageManager()
 
-    private val dialogStateFlow = savedStateHandle.getStateFlow<String?>(DIALOG_STATE_KEY, null)
-        .map { jsonStr ->
-            if (jsonStr != null) {
-                try {
-                    Json.decodeFromString<SettingsDialogState>(jsonStr)
-                } catch (_: Exception) {
-                    SettingsDialogState.None
-                }
-            } else {
-                SettingsDialogState.None
-            }
-        }
+    private val dialogStateFlow = MutableStateFlow(dialogState)
 
     private fun updateDialogState(state: SettingsDialogState) {
-        savedStateHandle[DIALOG_STATE_KEY] = Json.encodeToString(state)
+        dialogState = state
+        dialogStateFlow.value = state
     }
 
     val uiState: StateFlow<SettingsUiState> = combine(

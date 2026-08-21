@@ -24,9 +24,9 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 class TargetAnalysisViewModel(
-    private val savedStateHandle: SavedStateHandle,
     private val useCases: TargetUseCases,
-    private val scannerManager: TargetScannerManager
+    private val scannerManager: TargetScannerManager,
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val transientStateManager = TargetTransientStateManager(savedStateHandle)

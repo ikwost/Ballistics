@@ -29,7 +29,7 @@ import kotlin.math.roundToInt
 
 class AddEditProfileViewModel(
     private val useCases: AddEditProfileUseCases,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle()
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     val uiState: StateFlow<AddEditProfileUiState>

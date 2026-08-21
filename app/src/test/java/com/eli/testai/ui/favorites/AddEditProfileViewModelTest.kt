@@ -92,7 +92,8 @@ class AddEditProfileViewModelTest {
                 validateProfileInput = validateUseCase,
                 getProfileById = GetProfileByIdUseCase(repository),
                 cleanUpTempImage = CleanUpTempImageUseCase(com.eli.testai.data.repository.AndroidImageFileRepository(testDispatcher))
-            )
+            ),
+            savedStateHandle = androidx.lifecycle.SavedStateHandle()
         )
     }
 

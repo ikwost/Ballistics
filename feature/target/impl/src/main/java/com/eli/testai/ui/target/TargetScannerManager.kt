@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target
+package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import com.eli.testai.core.model.PointF
@@ -8,7 +8,6 @@ import com.eli.testai.ui.target.util.TargetScannerQuadUtil
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 data class TargetScannerState(
@@ -23,8 +22,8 @@ class TargetScannerManager(
     private val scannerEngine: DocumentScannerEngine
 ) {
 
-    private val _scannerState = MutableStateFlow(TargetScannerState())
-    val scannerState: StateFlow<TargetScannerState> = _scannerState.asStateFlow()
+    val scannerState: StateFlow<TargetScannerState>
+        field = MutableStateFlow(TargetScannerState())
 
     fun startScannerEdit(
         canvasWidth: Float,
@@ -39,7 +38,7 @@ class TargetScannerManager(
             bitmapWidth,
             bitmapHeight
         )
-        _scannerState.update { current ->
+        scannerState.update { current ->
             current.copy(
                 isScannerMode = true,
                 scannerQuad = quad,
@@ -49,7 +48,7 @@ class TargetScannerManager(
     }
 
     fun updateCorner(cornerIndex: Int, offset: Offset) {
-        _scannerState.update { current ->
+        scannerState.update { current ->
             val currentQuad = current.scannerQuad ?: return@update current
             val newQuad = when (cornerIndex) {
                 0 -> currentQuad.copy(topLeft = offset)
@@ -67,7 +66,7 @@ class TargetScannerManager(
     }
 
     fun toggleMagicColor() {
-        _scannerState.update { it.copy(isMagicColorEnabled = !it.isMagicColorEnabled) }
+        scannerState.update { it.copy(isMagicColorEnabled = !it.isMagicColorEnabled) }
     }
 
     suspend fun applyScannerCrop(
@@ -75,13 +74,13 @@ class TargetScannerManager(
         canvasHeight: Float,
         activeImageUri: String?
     ): kotlin.Result<String> {
-        val currentState = _scannerState.value
+        val currentState = scannerState.value
         val quad = currentState.scannerQuad
             ?: return kotlin.Result.failure(IllegalStateException("No valid scanner quad defined"))
         val sourceUri = currentState.originalTargetImageUri ?: activeImageUri
             ?: return kotlin.Result.failure(IllegalStateException("No image URI available for document scanning"))
 
-        _scannerState.update { it.copy(isScannerProcessing = true) }
+        scannerState.update { it.copy(isScannerProcessing = true) }
         return try {
             val domainQuad = PerspectiveQuad(
                 topLeft = PointF(quad.topLeft.x, quad.topLeft.y),
@@ -96,7 +95,7 @@ class TargetScannerManager(
                 canvasHeight = canvasHeight,
                 applyMagicColor = currentState.isMagicColorEnabled
             )
-            _scannerState.update {
+            scannerState.update {
                 TargetScannerState(
                     originalTargetImageUri = newUriString,
                     isScannerMode = false,
@@ -106,12 +105,12 @@ class TargetScannerManager(
             }
             kotlin.Result.success(newUriString)
         } catch (e: Exception) {
-            _scannerState.update { it.copy(isScannerProcessing = false) }
+            scannerState.update { it.copy(isScannerProcessing = false) }
             kotlin.Result.failure(e)
         }
     }
 
     fun discardScannerState() {
-        _scannerState.value = TargetScannerState()
+        scannerState.value = TargetScannerState()
     }
 }
