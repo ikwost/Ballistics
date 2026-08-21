@@ -1,4 +1,4 @@
-package com.eli.testai.domain.usecase
+﻿package com.eli.testai.domain.usecase
 
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.Result
@@ -9,7 +9,8 @@ import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.domain.repository.TargetRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -21,7 +22,7 @@ private class TestDeleteTargetRepository : TargetRepository {
     val items = mutableListOf<ShootingProfile>()
     private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
     private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
-    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
+    override val activeProfile: Flow<ShootingProfile?> = _activeProfile.asStateFlow()
 
     override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         _activeProfile.value = profile
@@ -96,14 +97,14 @@ class DeleteFavoriteProfileUseCaseTest {
         repository.saveShootingProfile(profile1)
         repository.saveShootingProfile(profile2) // profile2 becomes active
 
-        assertEquals("id-2", repository.activeProfile.value?.id)
+        assertEquals("id-2", repository.activeProfile.first()?.id)
 
         // Delete active profile2
         val result = useCase("id-2")
         assertTrue(result is Result.Success)
 
         // Active profile should automatically switch to profile1
-        assertEquals("id-1", repository.activeProfile.value?.id)
+        assertEquals("id-1", repository.activeProfile.first()?.id)
         assertEquals(1, repository.items.size)
     }
 
@@ -122,11 +123,10 @@ class DeleteFavoriteProfileUseCaseTest {
         )
 
         repository.saveShootingProfile(profile)
-        assertEquals("id-1", repository.activeProfile.value?.id)
+        assertEquals("id-1", repository.activeProfile.first()?.id)
 
         useCase("id-1")
-        assertNull(repository.activeProfile.value)
+        assertNull(repository.activeProfile.first())
         assertTrue(repository.items.isEmpty())
     }
 }
-

@@ -19,9 +19,8 @@ import com.eli.testai.core.model.TargetMetadata
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
 import com.eli.testai.core.ui.UserMessage
-import com.eli.testai.domain.scanner.TargetScannerState
-import com.eli.testai.domain.util.PerspectiveQuad
-import com.eli.testai.domain.util.PerspectiveWarpUtil
+import com.eli.testai.ui.target.util.TargetScannerQuadUtil
+import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
@@ -163,7 +162,7 @@ sealed interface TargetAnalysisUiState {
         val zoomScale: Float = 1.0f,
         val showGroupRow: Boolean = false,
         val isScannerMode: Boolean = false,
-        val scannerQuad: PerspectiveQuad? = null,
+        val scannerQuad: UiPerspectiveQuad? = null,
         val isMagicColorEnabled: Boolean = false,
         val originalTargetImageUri: String? = null,
         val isScannerProcessing: Boolean = false,
@@ -190,7 +189,7 @@ sealed interface TargetAnalysisUiState {
         val isQuadValid: Boolean
             get() {
                 val q = scannerQuad ?: return false
-                return PerspectiveWarpUtil.isConvexQuad(q)
+                return TargetScannerQuadUtil.isConvexQuad(q)
             }
     }
 

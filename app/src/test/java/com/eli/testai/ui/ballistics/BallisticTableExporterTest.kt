@@ -36,7 +36,7 @@ class BallisticTableExporterTest {
         )
         val state = BallisticTableUiState.Success(
             params = params,
-            selectedColumns = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION),
+            selectedColumns = kotlinx.collections.immutable.persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION),
             selectedCorrectionUnit = AngularCorrectionUnit.MOA,
             result = BallisticTrajectoryResult(
                 params = params,

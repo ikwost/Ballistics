@@ -1,21 +1,25 @@
-package com.eli.testai.domain.scanner
+﻿package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
-import com.eli.testai.domain.util.PerspectiveQuad
-import com.eli.testai.domain.util.PerspectiveWarpUtil
+import com.eli.testai.core.model.PointF
+import com.eli.testai.domain.scanner.DocumentScannerEngine
+import com.eli.testai.domain.scanner.PerspectiveQuad
+import com.eli.testai.ui.target.util.TargetScannerQuadUtil
+import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+
 data class TargetScannerState(
     val isScannerMode: Boolean = false,
-    val scannerQuad: PerspectiveQuad? = null,
+    val scannerQuad: UiPerspectiveQuad? = null,
     val isMagicColorEnabled: Boolean = false,
     val originalTargetImageUri: String? = null,
     val isScannerProcessing: Boolean = false
 )
 
-class TargetScannerManager (
+class TargetScannerManager(
     private val scannerEngine: DocumentScannerEngine
 ) {
 
@@ -29,7 +33,7 @@ class TargetScannerManager (
         bitmapHeight: Int,
         currentImageUri: String?
     ) {
-        val quad = PerspectiveWarpUtil.createDefaultQuad(
+        val quad = TargetScannerQuadUtil.createDefaultQuad(
             canvasWidth,
             canvasHeight,
             bitmapWidth,
@@ -54,7 +58,7 @@ class TargetScannerManager (
                 3 -> currentQuad.copy(bottomLeft = offset)
                 else -> currentQuad
             }
-            if (PerspectiveWarpUtil.isConvexQuad(newQuad)) {
+            if (TargetScannerQuadUtil.isConvexQuad(newQuad)) {
                 current.copy(scannerQuad = newQuad)
             } else {
                 current
@@ -79,9 +83,15 @@ class TargetScannerManager (
 
         _scannerState.update { it.copy(isScannerProcessing = true) }
         return try {
+            val domainQuad = PerspectiveQuad(
+                topLeft = PointF(quad.topLeft.x, quad.topLeft.y),
+                topRight = PointF(quad.topRight.x, quad.topRight.y),
+                bottomRight = PointF(quad.bottomRight.x, quad.bottomRight.y),
+                bottomLeft = PointF(quad.bottomLeft.x, quad.bottomLeft.y)
+            )
             val newUriString = scannerEngine.applyDocumentScan(
                 sourceImageUri = sourceUri,
-                quad = quad,
+                quad = domainQuad,
                 canvasWidth = canvasWidth,
                 canvasHeight = canvasHeight,
                 applyMagicColor = currentState.isMagicColorEnabled

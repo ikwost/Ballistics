@@ -1,4 +1,4 @@
-package com.eli.testai.ui.favorites
+﻿package com.eli.testai.core.model
 
 /**
  * Data holder encapsulating all input parameters for creating or updating a Target Analysis Profile.

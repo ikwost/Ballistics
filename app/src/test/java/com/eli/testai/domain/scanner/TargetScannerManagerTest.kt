@@ -1,6 +1,7 @@
-package com.eli.testai.domain.scanner
+﻿package com.eli.testai.domain.scanner
 
 import androidx.compose.ui.geometry.Offset
+import com.eli.testai.ui.target.TargetScannerManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -15,7 +16,7 @@ import org.robolectric.annotation.Config
 private class FakeDocumentScannerEngine : DocumentScannerEngine {
     override suspend fun applyDocumentScan(
         sourceImageUri: String,
-        quad: com.eli.testai.domain.util.PerspectiveQuad,
+        quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
         applyMagicColor: Boolean

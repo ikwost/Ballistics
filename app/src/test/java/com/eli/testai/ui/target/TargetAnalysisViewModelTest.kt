@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target
+﻿package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
@@ -12,12 +12,11 @@ import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.UserSettings
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
-import com.eli.testai.domain.scanner.TargetScannerManager
+import com.eli.testai.domain.scanner.DocumentScannerEngine
+import com.eli.testai.domain.scanner.PerspectiveQuad
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
-import com.eli.testai.domain.usecase.ManageScannerUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
-import com.eli.testai.domain.usecase.ObserveScannerStateUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
@@ -26,7 +25,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -41,10 +39,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-private class FakeDocumentScannerEngine : com.eli.testai.domain.scanner.DocumentScannerEngine {
+private class FakeDocumentScannerEngine : DocumentScannerEngine {
     override suspend fun applyDocumentScan(
         sourceImageUri: String,
-        quad: com.eli.testai.domain.util.PerspectiveQuad,
+        quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
         applyMagicColor: Boolean
@@ -87,10 +85,9 @@ class TargetAnalysisViewModelTest {
                 getShootingProfiles = GetShootingProfilesUseCase(fakeRepository),
                 selectActiveProfile = SelectActiveProfileUseCase(fakeRepository),
                 saveTargetSession = SaveTargetSessionUseCase(fakeRepository),
-                observeUserSettings = ObserveUserSettingsUseCase(fakeUserSettingsRepository),
-                observeScannerState = ObserveScannerStateUseCase(scannerManager),
-                manageScanner = ManageScannerUseCase(scannerManager)
-            )
+                observeUserSettings = ObserveUserSettingsUseCase(fakeUserSettingsRepository)
+            ),
+            scannerManager = scannerManager
         )
     }
 
@@ -171,7 +168,7 @@ class TargetAnalysisViewModelTest {
 }
 
 private class FakeTargetRepository(
-    override val activeProfile: StateFlow<ShootingProfile?>
+    override val activeProfile: Flow<ShootingProfile?>
 ) : TargetRepository {
     override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {}
     override fun getShootingProfiles(): Flow<List<ShootingProfile>> = flowOf(emptyList())
@@ -191,7 +188,7 @@ private class FakeTargetRepository(
 }
 
 private class FakeUserSettingsRepository(
-    override val userSettings: StateFlow<UserSettings>
+    override val userSettings: Flow<UserSettings>
 ) : UserSettingsRepository {
     override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {}
     override suspend fun resetToDefaults() {}

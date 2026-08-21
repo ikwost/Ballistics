@@ -1,6 +1,7 @@
-package com.eli.testai.domain.util
+﻿package com.eli.testai.domain.util
 
 import androidx.compose.ui.geometry.Offset
+import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

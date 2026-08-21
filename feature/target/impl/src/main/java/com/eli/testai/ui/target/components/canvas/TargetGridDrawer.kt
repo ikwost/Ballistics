@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.util.TargetImageCoordinateUtil
+import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
 import kotlin.math.hypot
 
 private val SHADOW_COLOR = Color(0x44000000)

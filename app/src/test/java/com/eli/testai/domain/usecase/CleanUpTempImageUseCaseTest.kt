@@ -1,6 +1,7 @@
-package com.eli.testai.domain.usecase
+﻿package com.eli.testai.domain.usecase
 
 import android.net.Uri
+import com.eli.testai.data.repository.AndroidImageFileRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -26,7 +27,8 @@ class CleanUpTempImageUseCaseTest {
 
     @Before
     fun setUp() {
-        useCase = CleanUpTempImageUseCase(testDispatcher)
+        val fileRepository = AndroidImageFileRepository(testDispatcher)
+        useCase = CleanUpTempImageUseCase(fileRepository)
     }
 
     @Test

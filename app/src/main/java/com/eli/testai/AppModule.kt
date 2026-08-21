@@ -1,15 +1,16 @@
-package com.eli.testai
+﻿package com.eli.testai
 
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.database.TargetDatabase
+import com.eli.testai.data.repository.AndroidImageFileRepository
 import com.eli.testai.data.repository.OfflineFirstTargetRepository
 import com.eli.testai.data.repository.OfflineFirstUserSettingsRepository
 import com.eli.testai.data.scanner.AndroidDocumentScannerEngine
 import com.eli.testai.data.util.TargetImageFileHelper
+import com.eli.testai.domain.repository.ImageFileRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.DocumentScannerEngine
-import com.eli.testai.domain.scanner.TargetScannerManager
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
@@ -17,9 +18,7 @@ import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.GetProfileByIdUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
-import com.eli.testai.domain.usecase.ManageScannerUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
-import com.eli.testai.domain.usecase.ObserveScannerStateUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.ResetUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
@@ -37,6 +36,7 @@ import com.eli.testai.ui.favorites.FavoritesViewModel
 import com.eli.testai.ui.settings.SettingsUseCases
 import com.eli.testai.ui.settings.SettingsViewModel
 import com.eli.testai.ui.target.TargetAnalysisViewModel
+import com.eli.testai.ui.target.TargetScannerManager
 import com.eli.testai.ui.target.TargetUseCases
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -66,12 +66,16 @@ val appModule = module {
     single<UserSettingsRepository> { 
         OfflineFirstUserSettingsRepository(
             context = androidContext(),
-            ioDispatcher = get(named("IoDispatcher")),
-            repositoryScope = get(named("ApplicationScope"))
+            ioDispatcher = get(named("IoDispatcher"))
         ) 
     }
 
-    // ScannerModule
+    // File / Scanner Module
+    single<ImageFileRepository> {
+        AndroidImageFileRepository(
+            ioDispatcher = get(named("IoDispatcher"))
+        )
+    }
     single<DocumentScannerEngine> { 
         AndroidDocumentScannerEngine(
             context = androidContext(),
@@ -83,12 +87,11 @@ val appModule = module {
     single<TargetRepository> { 
         OfflineFirstTargetRepository(
             targetDao = get(),
-            ioDispatcher = get(named("IoDispatcher")),
-            repositoryScope = get(named("ApplicationScope"))
+            ioDispatcher = get(named("IoDispatcher"))
         ) 
     }
 
-    // Utilities / Managers
+    // Utilities / UI Stateholders
     factory { TargetImageFileHelper(context = androidContext(), ioDispatcher = get(named("IoDispatcher"))) }
     factory { TargetScannerManager(scannerEngine = get()) }
 
@@ -103,14 +106,12 @@ val appModule = module {
     factoryOf(::ValidateProfileInputUseCase)
     factoryOf(::ObserveActiveProfileUseCase)
     factoryOf(::GetProfileByIdUseCase)
-    factory { CleanUpTempImageUseCase(ioDispatcher = get(named("IoDispatcher"))) }
+    factoryOf(::CleanUpTempImageUseCase)
     factoryOf(::ObserveUserSettingsUseCase)
     factoryOf(::UpdateUserSettingsUseCase)
     factoryOf(::ResetUserSettingsUseCase)
     factoryOf(::GetShootingProfilesUseCase)
     factoryOf(::SaveTargetSessionUseCase)
-    factoryOf(::ObserveScannerStateUseCase)
-    factoryOf(::ManageScannerUseCase)
 
     // Aggregated UseCases
     factory {
@@ -149,9 +150,7 @@ val appModule = module {
             getShootingProfiles = get(),
             selectActiveProfile = get(),
             saveTargetSession = get(),
-            observeUserSettings = get(),
-            observeScannerState = get(),
-            manageScanner = get()
+            observeUserSettings = get()
         )
     }
     factory {

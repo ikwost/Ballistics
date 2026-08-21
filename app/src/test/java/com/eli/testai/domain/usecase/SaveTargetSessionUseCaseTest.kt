@@ -92,7 +92,7 @@ class SaveTargetSessionUseCaseTest {
                 id = "group-1",
                 name = "Group 1",
                 colorHex = 0xFF00FF66,
-                impacts = listOf(BulletImpact("1", PointF(150f, 150f)))
+                impacts = kotlinx.collections.immutable.persistentListOf(BulletImpact("1", PointF(150f, 150f)))
             )
         )
 

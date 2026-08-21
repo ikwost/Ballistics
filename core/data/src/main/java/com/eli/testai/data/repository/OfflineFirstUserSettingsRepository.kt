@@ -23,10 +23,6 @@ import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
 import com.eli.testai.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.io.InputStream
@@ -188,16 +184,10 @@ private inline fun <reified T : Enum<T>> SharedPreferencesView.getEnum(key: Stri
 
 class OfflineFirstUserSettingsRepository(
     private val context: Context,
-    private val ioDispatcher: CoroutineDispatcher,
-    private val repositoryScope: CoroutineScope
+    private val ioDispatcher: CoroutineDispatcher
 ) : UserSettingsRepository {
 
-    override val userSettings: StateFlow<UserSettings> = context.settingsDataStore.data
-        .stateIn(
-            scope = repositoryScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = UserSettingsSerializer.defaultValue
-        )
+    override val userSettings: kotlinx.coroutines.flow.Flow<UserSettings> = context.settingsDataStore.data
 
     override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {
         withContext(ioDispatcher) {

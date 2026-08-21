@@ -23,14 +23,14 @@ class FavoritesViewModel(
     val messageManager = UiMessageManager()
 
     val uiState: StateFlow<FavoritesUiState> = combine(
-        useCases.getFavorites.getProfiles(),
-        useCases.getFavorites.activeProfile,
+        useCases.getFavorites(),
         isRefreshing,
         messageManager.messages
-    ) { profiles, activeProfile, refreshing, messages ->
+    ) { profiles, refreshing, messages ->
+        val activeProfileId = profiles.firstOrNull { it.isActive }?.id
         FavoritesUiState.Loaded(
             profiles = profiles.toImmutableList(),
-            activeProfileId = activeProfile?.id,
+            activeProfileId = activeProfileId,
             isRefreshing = refreshing,
             userMessages = messages.toImmutableList()
         ) as FavoritesUiState

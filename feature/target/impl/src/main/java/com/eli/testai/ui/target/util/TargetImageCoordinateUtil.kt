@@ -1,4 +1,4 @@
-package com.eli.testai.domain.util
+﻿package com.eli.testai.ui.target.util
 
 import androidx.compose.ui.geometry.Offset
 
@@ -11,7 +11,7 @@ data class TargetImageDrawBounds(
 )
 
 /**
- * Utility for converting target calibration and impact dot positions between 
+ * UI/Canvas utility for converting target calibration and impact dot positions between 
  * Canvas screen space and Normalized Image Space [0.0, 1.0].
  */
 object TargetImageCoordinateUtil {

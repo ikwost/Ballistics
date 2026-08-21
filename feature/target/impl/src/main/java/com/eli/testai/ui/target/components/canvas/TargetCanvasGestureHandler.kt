@@ -10,8 +10,8 @@ import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.util.PerspectiveQuad
 import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlin.math.hypot
 
 suspend fun PointerInputScope.detectTargetCanvasGestures(
@@ -23,7 +23,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
     getImpacts: () -> List<BulletImpact>,
     getGroups: () -> List<ShotGroup>,
     getActiveGroupIndex: () -> Int,
-    getScannerQuad: () -> PerspectiveQuad?,
+    getScannerQuad: () -> UiPerspectiveQuad?,
     getZoomScale: () -> Float,
     getPanOffset: () -> Offset,
     onZoomChange: (Float) -> Unit,
@@ -50,13 +50,13 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         )
 
         fun toNorm(canvasOffset: Offset): Offset {
-            return com.eli.testai.domain.util.TargetImageCoordinateUtil.canvasToNormalized(
+            return com.eli.testai.ui.target.util.TargetImageCoordinateUtil.canvasToNormalized(
                 canvasOffset, bmpW, bmpH, canvasWidth, canvasHeight
             )
         }
 
         fun toScreen(normOffset: Offset?): Offset? {
-            return com.eli.testai.domain.util.TargetImageCoordinateUtil.normalizedToCanvasOrNull(
+            return com.eli.testai.ui.target.util.TargetImageCoordinateUtil.normalizedToCanvasOrNull(
                 normOffset, bmpW, bmpH, canvasWidth, canvasHeight
             )
         }

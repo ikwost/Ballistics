@@ -1,4 +1,4 @@
-package com.eli.testai.domain.usecase
+﻿package com.eli.testai.domain.usecase
 
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.Result
@@ -9,7 +9,7 @@ import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.domain.repository.TargetRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -20,7 +20,7 @@ private class TestGetTargetRepository : TargetRepository {
     val items = mutableListOf<ShootingProfile>()
     private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
     private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
-    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
+    override val activeProfile: Flow<ShootingProfile?> = _activeProfile.asStateFlow()
 
     override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         _activeProfile.value = profile
@@ -107,7 +107,7 @@ class GetFavoritesUseCaseTest {
         // Set p1 as active
         repository.setActiveShootingProfile(p1)
 
-        val resultList = useCase.getProfiles().first()
+        val resultList = useCase().first()
 
         assertEquals(3, resultList.size)
         // Active p1 should be first
@@ -117,4 +117,3 @@ class GetFavoritesUseCaseTest {
         assertEquals("id-3", resultList[2].id)
     }
 }
-

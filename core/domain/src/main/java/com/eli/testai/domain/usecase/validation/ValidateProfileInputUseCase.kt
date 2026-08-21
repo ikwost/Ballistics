@@ -1,24 +1,25 @@
-package com.eli.testai.domain.usecase.validation
+﻿package com.eli.testai.domain.usecase.validation
 
-import com.eli.testai.core.common.R
 import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.ProfileValidationError
+
 data class ProfileValidationResult(
-    val titleErrorResId: Int? = null,
-    val grainErrorResId: Int? = null,
-    val bcErrorResId: Int? = null,
-    val velocityErrorResId: Int? = null,
-    val distanceErrorResId: Int? = null,
-    val zeroDistanceErrorResId: Int? = null,
-    val notesErrorResId: Int? = null
+    val titleError: ProfileValidationError? = null,
+    val grainError: ProfileValidationError? = null,
+    val bcError: ProfileValidationError? = null,
+    val velocityError: ProfileValidationError? = null,
+    val distanceError: ProfileValidationError? = null,
+    val zeroDistanceError: ProfileValidationError? = null,
+    val notesError: ProfileValidationError? = null
 ) {
     val isValid: Boolean
-        get() = titleErrorResId == null &&
-                grainErrorResId == null &&
-                bcErrorResId == null &&
-                velocityErrorResId == null &&
-                distanceErrorResId == null &&
-                zeroDistanceErrorResId == null &&
-                notesErrorResId == null
+        get() = titleError == null &&
+                grainError == null &&
+                bcError == null &&
+                velocityError == null &&
+                distanceError == null &&
+                zeroDistanceError == null &&
+                notesError == null
 }
 
 /**
@@ -26,54 +27,54 @@ data class ProfileValidationResult(
  */
 class ValidateProfileInputUseCase () {
 
-    fun validateTitle(title: String): Int? {
+    fun validateTitle(title: String): ProfileValidationError? {
         val trimmed = title.trim()
         return when {
-            trimmed.isEmpty() -> R.string.err_profile_name_empty
+            trimmed.isEmpty() -> ProfileValidationError.EMPTY_TITLE
             else -> null
         }
     }
 
-    fun validateGrain(grainStr: String): Int? {
+    fun validateGrain(grainStr: String): ProfileValidationError? {
         if (grainStr.isBlank()) return null
-        val value = grainStr.toFloatOrNull() ?: return R.string.err_invalid_grain
-        return if (value in 1f..1000f) null else R.string.err_invalid_grain
+        val value = grainStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_GRAIN
+        return if (value in 1f..1000f) null else ProfileValidationError.INVALID_GRAIN
     }
 
-    fun validateBc(bcStr: String): Int? {
-        val value = bcStr.toFloatOrNull() ?: return R.string.err_invalid_bc
-        return if (value in 0.001f..1.500f) null else R.string.err_invalid_bc
+    fun validateBc(bcStr: String): ProfileValidationError? {
+        val value = bcStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_BC
+        return if (value in 0.001f..1.500f) null else ProfileValidationError.INVALID_BC
     }
 
-    fun validateVelocity(velocityStr: String, isMps: Boolean): Int? {
-        val value = velocityStr.toFloatOrNull() ?: return if (isMps) R.string.err_invalid_velocity_mps else R.string.err_invalid_velocity
+    fun validateVelocity(velocityStr: String, isMps: Boolean): ProfileValidationError? {
+        val value = velocityStr.toFloatOrNull() ?: return if (isMps) ProfileValidationError.INVALID_VELOCITY_MPS else ProfileValidationError.INVALID_VELOCITY_FPS
         return if (isMps) {
-            if (value in 30f..1524f) null else R.string.err_invalid_velocity_mps
+            if (value in 30f..1524f) null else ProfileValidationError.INVALID_VELOCITY_MPS
         } else {
-            if (value in 100f..5000f) null else R.string.err_invalid_velocity
+            if (value in 100f..5000f) null else ProfileValidationError.INVALID_VELOCITY_FPS
         }
     }
 
-    fun validateDistance(distStr: String, unit: DistanceUnit): Int? {
-        val value = distStr.toFloatOrNull() ?: return if (unit == DistanceUnit.METERS) R.string.err_invalid_distance_meters else R.string.err_invalid_distance
+    fun validateDistance(distStr: String, unit: DistanceUnit): ProfileValidationError? {
+        val value = distStr.toFloatOrNull() ?: return if (unit == DistanceUnit.METERS) ProfileValidationError.INVALID_DISTANCE_METERS else ProfileValidationError.INVALID_DISTANCE_YARDS
         return if (unit == DistanceUnit.METERS) {
-            if (value in 1f..2743f) null else R.string.err_invalid_distance_meters
+            if (value in 1f..2743f) null else ProfileValidationError.INVALID_DISTANCE_METERS
         } else {
-            if (value in 1f..3000f) null else R.string.err_invalid_distance
+            if (value in 1f..3000f) null else ProfileValidationError.INVALID_DISTANCE_YARDS
         }
     }
 
-    fun validateZeroDistance(zeroDistStr: String, unit: DistanceUnit): Int? {
-        val value = zeroDistStr.toFloatOrNull() ?: return if (unit == DistanceUnit.METERS) R.string.err_invalid_zero_distance_meters else R.string.err_invalid_zero_distance_yards
+    fun validateZeroDistance(zeroDistStr: String, unit: DistanceUnit): ProfileValidationError? {
+        val value = zeroDistStr.toFloatOrNull() ?: return if (unit == DistanceUnit.METERS) ProfileValidationError.INVALID_ZERO_DISTANCE_METERS else ProfileValidationError.INVALID_ZERO_DISTANCE_YARDS
         return if (unit == DistanceUnit.METERS) {
-            if (value in 1f..2743f) null else R.string.err_invalid_zero_distance_meters
+            if (value in 1f..2743f) null else ProfileValidationError.INVALID_ZERO_DISTANCE_METERS
         } else {
-            if (value in 1f..3000f) null else R.string.err_invalid_zero_distance_yards
+            if (value in 1f..3000f) null else ProfileValidationError.INVALID_ZERO_DISTANCE_YARDS
         }
     }
 
-    fun validateNotes(notes: String): Int? {
-        return if (notes.length > 300) R.string.err_notes_too_long else null
+    fun validateNotes(notes: String): ProfileValidationError? {
+        return if (notes.length > 300) ProfileValidationError.NOTES_TOO_LONG else null
     }
 
     operator fun invoke(
@@ -88,13 +89,13 @@ class ValidateProfileInputUseCase () {
         notes: String
     ): ProfileValidationResult {
         return ProfileValidationResult(
-            titleErrorResId = validateTitle(title),
-            grainErrorResId = validateGrain(grain),
-            bcErrorResId = validateBc(bc),
-            velocityErrorResId = validateVelocity(velocity, isMps),
-            distanceErrorResId = validateDistance(distance, distanceUnit),
-            zeroDistanceErrorResId = validateZeroDistance(zeroDistance, distanceUnit),
-            notesErrorResId = validateNotes(notes)
+            titleError = validateTitle(title),
+            grainError = validateGrain(grain),
+            bcError = validateBc(bc),
+            velocityError = validateVelocity(velocity, isMps),
+            distanceError = validateDistance(distance, distanceUnit),
+            zeroDistanceError = validateZeroDistance(zeroDistance, distanceUnit),
+            notesError = validateNotes(notes)
         )
     }
 }

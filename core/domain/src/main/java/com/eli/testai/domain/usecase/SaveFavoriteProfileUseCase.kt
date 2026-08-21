@@ -1,10 +1,10 @@
 package com.eli.testai.domain.usecase
 
+import com.eli.testai.core.model.ProfileInput
+import com.eli.testai.core.model.ProfileSaveError
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.domain.repository.TargetRepository
-import com.eli.testai.ui.favorites.ProfileInput
-import com.eli.testai.ui.favorites.ProfileSaveError
 import kotlinx.coroutines.flow.first
 import java.util.UUID
 

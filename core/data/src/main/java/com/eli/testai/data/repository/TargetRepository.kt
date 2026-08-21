@@ -1,4 +1,4 @@
-package com.eli.testai.data.repository
+﻿package com.eli.testai.data.repository
 
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.Result
@@ -12,30 +12,21 @@ import com.eli.testai.data.mapper.toEntity
 import com.eli.testai.data.mapper.toShootingProfile
 import com.eli.testai.domain.repository.TargetRepository
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
 class OfflineFirstTargetRepository(
     private val targetDao: TargetDao,
-    private val ioDispatcher: CoroutineDispatcher,
-    private val repositoryScope: CoroutineScope
+    private val ioDispatcher: CoroutineDispatcher
 ) : TargetRepository {
 
-    override val activeProfile: StateFlow<ShootingProfile?> = targetDao.getActiveProfileStream()
+    override val activeProfile: Flow<ShootingProfile?> = targetDao.getActiveProfileStream()
         .map { entity -> entity?.toShootingProfile() }
         .flowOn(ioDispatcher)
-        .stateIn(
-            scope = repositoryScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = null
-        )
 
     override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         withContext(ioDispatcher) {
@@ -105,7 +96,8 @@ class OfflineFirstTargetRepository(
     override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> {
         return withContext(ioDispatcher) {
             try {
-                val isCurrentlyActive = activeProfile.value?.id == id
+                val currentActive = targetDao.getActiveProfileStream().firstOrNull()
+                val isCurrentlyActive = currentActive?.id == id
                 targetDao.deleteTargetAnalysis(id)
                 if (isCurrentlyActive) {
                     targetDao.clearActiveProfile()
@@ -117,5 +109,3 @@ class OfflineFirstTargetRepository(
         }
     }
 }
-
-

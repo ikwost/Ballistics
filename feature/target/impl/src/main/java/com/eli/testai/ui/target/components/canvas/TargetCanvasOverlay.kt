@@ -35,8 +35,8 @@ import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.domain.util.PerspectiveQuad
 import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
 
@@ -52,7 +52,7 @@ fun TargetCanvasOverlay(
     imageRotationDegrees: Float = 0f,
     showTargetGrid: Boolean = true,
     isScannerMode: Boolean = false,
-    scannerQuad: PerspectiveQuad? = null,
+    scannerQuad: UiPerspectiveQuad? = null,
     isMagicColorEnabled: Boolean = false,
     isQuadValid: Boolean = true,
     isScannerProcessing: Boolean = false,

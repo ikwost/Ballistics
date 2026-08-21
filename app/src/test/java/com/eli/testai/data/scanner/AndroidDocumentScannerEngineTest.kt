@@ -2,8 +2,8 @@
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import com.eli.testai.domain.util.PerspectiveQuad
-import com.eli.testai.domain.util.PerspectiveWarpUtil
+import com.eli.testai.core.model.PointF
+import com.eli.testai.domain.scanner.PerspectiveQuad
 import io.mockk.coEvery
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
@@ -37,13 +37,11 @@ class AndroidDocumentScannerEngineTest {
 
     @Test
     fun `applyDocumentScan calls PerspectiveWarpUtil and returns uri string`() = runTest(testDispatcher) {
-        val quad = PerspectiveQuad(androidx.compose.ui.geometry.Offset.Unspecified, androidx.compose.ui.geometry.Offset.Unspecified, androidx.compose.ui.geometry.Offset.Unspecified, androidx.compose.ui.geometry.Offset.Unspecified)
+        val quad = PerspectiveQuad(PointF(0f, 0f), PointF(100f, 0f), PointF(100f, 100f), PointF(0f, 100f))
         val expectedUri = android.net.Uri.parse("file://test.jpg")
         
         coEvery {
-            with(context) {
-                PerspectiveWarpUtil.applyDocumentScan("test_uri", quad, 100f, 100f, true)
-            }
+            PerspectiveWarpUtil.applyDocumentScan(context, "test_uri", quad, 100f, 100f, true)
         } returns expectedUri
 
         val result = engine.applyDocumentScan("test_uri", quad, 100f, 100f, true)

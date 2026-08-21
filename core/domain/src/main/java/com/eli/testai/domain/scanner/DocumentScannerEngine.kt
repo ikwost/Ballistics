@@ -1,6 +1,4 @@
-package com.eli.testai.domain.scanner
-
-import com.eli.testai.domain.util.PerspectiveQuad
+﻿package com.eli.testai.domain.scanner
 
 /**
  * Clean domain abstraction for document paper scanning, perspective warping, and image filtering.

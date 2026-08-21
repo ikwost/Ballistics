@@ -17,7 +17,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -37,7 +36,7 @@ private class FakeTargetRepository : TargetRepository {
     val items = mutableListOf<ShootingProfile>(); fun addSync(p: ShootingProfile) { items.add(p); flow.value = items.toList() }
     private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
     private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
-    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile
+    override val activeProfile: Flow<ShootingProfile?> = _activeProfile
 
     override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
         _activeProfile.value = profile
@@ -92,7 +91,7 @@ class AddEditProfileViewModelTest {
                 saveFavoriteProfile = saveFavoriteProfileUseCase,
                 validateProfileInput = validateUseCase,
                 getProfileById = GetProfileByIdUseCase(repository),
-                cleanUpTempImage = CleanUpTempImageUseCase(testDispatcher)
+                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.testai.data.repository.AndroidImageFileRepository(testDispatcher))
             )
         )
     }

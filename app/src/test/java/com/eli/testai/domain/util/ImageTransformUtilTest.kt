@@ -53,7 +53,7 @@ class ImageTransformUtilTest {
                 name = "A",
                 colorHex = 0xFF0000FF,
                 aimPoint = PointF(0.5f, 0.4f),
-                impacts = listOf(
+                impacts = kotlinx.collections.immutable.persistentListOf(
                     BulletImpact(id = "imp1", offset = PointF(0.4f, 0.5f))
                 )
             )

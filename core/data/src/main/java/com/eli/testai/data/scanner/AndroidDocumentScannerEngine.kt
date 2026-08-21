@@ -1,11 +1,11 @@
-package com.eli.testai.data.scanner
+﻿package com.eli.testai.data.scanner
 
 import android.content.Context
 import com.eli.testai.domain.scanner.DocumentScannerEngine
-import com.eli.testai.domain.util.PerspectiveQuad
-import com.eli.testai.domain.util.PerspectiveWarpUtil
+import com.eli.testai.domain.scanner.PerspectiveQuad
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+
 class AndroidDocumentScannerEngine (
     private val context: Context,
     private val ioDispatcher: CoroutineDispatcher
@@ -18,15 +18,14 @@ class AndroidDocumentScannerEngine (
         canvasHeight: Float,
         applyMagicColor: Boolean
     ): String = withContext(ioDispatcher) {
-        val resultUri = with(context) { 
-            PerspectiveWarpUtil.applyDocumentScan(
-                sourceImageUri = sourceImageUri,
-                quad = quad,
-                canvasWidth = canvasWidth,
-                canvasHeight = canvasHeight,
-                applyMagicColor = applyMagicColor
-            )
-        }
+        val resultUri = PerspectiveWarpUtil.applyDocumentScan(
+            context = context,
+            sourceImageUri = sourceImageUri,
+            quad = quad,
+            canvasWidth = canvasWidth,
+            canvasHeight = canvasHeight,
+            applyMagicColor = applyMagicColor
+        )
         resultUri.toString()
     }
 }

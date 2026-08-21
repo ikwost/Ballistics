@@ -17,8 +17,8 @@ import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.util.TargetImageCoordinateUtil
 import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
 import java.util.Locale
 import kotlin.math.hypot
 

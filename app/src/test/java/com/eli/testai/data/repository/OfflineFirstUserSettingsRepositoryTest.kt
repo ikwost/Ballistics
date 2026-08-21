@@ -1,4 +1,4 @@
-package com.eli.testai.data.repository
+﻿package com.eli.testai.data.repository
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
@@ -9,6 +9,7 @@ import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.TurretIncrement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -46,7 +47,7 @@ class OfflineFirstUserSettingsRepositoryTest {
 
     @Test
     fun `userSettings flow emits default settings on initial load`() = runTest {
-        val settings = repository.userSettings.value
+        val settings = repository.userSettings.first()
         assertNotNull(settings)
         assertTrue(settings.showImpactNumbersOnCanvas)
         assertTrue(settings.hapticFeedbackEnabled)
@@ -56,7 +57,7 @@ class OfflineFirstUserSettingsRepositoryTest {
     fun `updateUnitSystem updates unit system, scale unit, distance unit, and turret increment`() = runTest {
         repository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
 
-        val updated = repository.userSettings.value
+        val updated = repository.userSettings.first()
         assertEquals(MeasurementUnitSystem.METRIC, updated.unitSystem)
         assertEquals(MeasurementUnit.CENTIMETERS, updated.scaleUnit)
         assertEquals(DistanceUnit.METERS, updated.distanceUnit)
@@ -67,7 +68,7 @@ class OfflineFirstUserSettingsRepositoryTest {
     fun `updateShotDotStyle updates shot dot style setting`() = runTest {
         repository.updateSettings { it.copy(shotDotStyle = ShotDotStyle.SOLID_BULLET_HOLE) }
 
-        val updated = repository.userSettings.value
+        val updated = repository.userSettings.first()
         assertEquals(ShotDotStyle.SOLID_BULLET_HOLE, updated.shotDotStyle)
     }
 
@@ -78,7 +79,7 @@ class OfflineFirstUserSettingsRepositoryTest {
 
         repository.resetToDefaults()
 
-        val reset = repository.userSettings.value
+        val reset = repository.userSettings.first()
         assertNotNull(reset)
     }
 }

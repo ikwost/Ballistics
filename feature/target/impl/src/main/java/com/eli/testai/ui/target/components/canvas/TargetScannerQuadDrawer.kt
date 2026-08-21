@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import com.eli.testai.domain.util.PerspectiveQuad
+import com.eli.testai.ui.target.util.UiPerspectiveQuad
 
 private val MASK_COLOR = Color(0x99000000)
 private val SHADOW_BORDER_COLOR = Color(0x66000000)
@@ -15,7 +15,7 @@ private val SHADOW_BORDER_COLOR = Color(0x66000000)
  */
 fun DrawScope.drawScannerQuadOverlay(
     isScannerMode: Boolean,
-    scannerQuad: PerspectiveQuad?,
+    scannerQuad: UiPerspectiveQuad?,
     isQuadValid: Boolean,
     gridTertiaryColor: Color,
     errorColor: Color

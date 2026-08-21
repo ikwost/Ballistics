@@ -1,4 +1,4 @@
-package com.eli.testai.domain.util
+﻿package com.eli.testai.data.scanner
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -9,64 +9,18 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.net.Uri
-import androidx.compose.ui.geometry.Offset
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
+import com.eli.testai.core.model.PointF
+import com.eli.testai.domain.scanner.PerspectiveQuad
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.hypot
 
-data class PerspectiveQuad(
-    val topLeft: Offset,
-    val topRight: Offset,
-    val bottomRight: Offset,
-    val bottomLeft: Offset
-)
-
 object PerspectiveWarpUtil {
-
-    fun createDefaultQuad(
-        canvasWidth: Float,
-        canvasHeight: Float,
-        bitmapWidth: Int = 1000,
-        bitmapHeight: Int = 1000
-    ): PerspectiveQuad {
-        val scale = minOf(canvasWidth / bitmapWidth.toFloat(), canvasHeight / bitmapHeight.toFloat())
-        val drawWidth = bitmapWidth * scale
-        val drawHeight = bitmapHeight * scale
-        val left = (canvasWidth - drawWidth) / 2f
-        val top = 0f
-
-        val insetX = drawWidth * 0.1f
-        val insetY = drawHeight * 0.1f
-
-        return PerspectiveQuad(
-            topLeft = Offset(left + insetX, top + insetY),
-            topRight = Offset(left + drawWidth - insetX, top + insetY),
-            bottomRight = Offset(left + drawWidth - insetX, top + drawHeight - insetY),
-            bottomLeft = Offset(left + insetX, top + drawHeight - insetY)
-        )
-    }
-
-    fun isConvexQuad(quad: PerspectiveQuad): Boolean {
-        val p0 = quad.topLeft
-        val p1 = quad.topRight
-        val p2 = quad.bottomRight
-        val p3 = quad.bottomLeft
-
-        val cp0 = (p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x)
-        val cp1 = (p2.x - p1.x) * (p3.y - p2.y) - (p2.y - p1.y) * (p3.x - p2.x)
-        val cp2 = (p3.x - p2.x) * (p0.y - p3.y) - (p3.y - p2.y) * (p0.x - p3.x)
-        val cp3 = (p0.x - p3.x) * (p1.y - p0.y) - (p0.y - p3.y) * (p1.x - p0.x)
-
-        val allPositive = cp0 > 0 && cp1 > 0 && cp2 > 0 && cp3 > 0
-        val allNegative = cp0 < 0 && cp1 < 0 && cp2 < 0 && cp3 < 0
-
-        return allPositive || allNegative
-    }
 
     fun canvasToBitmapQuad(
         quad: PerspectiveQuad,
@@ -80,10 +34,10 @@ object PerspectiveWarpUtil {
         val left = (canvasWidth - drawWidth) / 2f
         val top = 0f
 
-        fun mapPoint(p: Offset): Offset {
+        fun mapPoint(p: PointF): PointF {
             val bx = ((p.x - left) / scale).coerceIn(0f, bitmapWidth.toFloat())
             val by = ((p.y - top) / scale).coerceIn(0f, bitmapHeight.toFloat())
-            return Offset(bx, by)
+            return PointF(bx, by)
         }
 
         return PerspectiveQuad(
@@ -97,8 +51,8 @@ object PerspectiveWarpUtil {
     /**
      * Unified CamScanner-style single pass perspective rectifying warp, crop, and optional Magic Color filter enhancement.
      */
-    context(context: Context)
     suspend fun applyDocumentScan(
+        context: Context,
         sourceImageUri: String,
         quad: PerspectiveQuad,
         canvasWidth: Float,
@@ -166,10 +120,10 @@ object PerspectiveWarpUtil {
             val pBR = bitmapQuad.bottomRight
             val pBL = bitmapQuad.bottomLeft
 
-            val topEdge = hypot(pTR.x - pTL.x, pTR.y - pTL.y)
-            val bottomEdge = hypot(pBR.x - pBL.x, pBR.y - pBL.y)
-            val leftEdge = hypot(pBL.x - pTL.x, pBL.y - pTL.y)
-            val rightEdge = hypot(pBR.x - pTR.x, pBR.y - pTR.y)
+            val topEdge = hypot((pTR.x - pTL.x).toDouble(), (pTR.y - pTL.y).toDouble()).toFloat()
+            val bottomEdge = hypot((pBR.x - pBL.x).toDouble(), (pBR.y - pBL.y).toDouble()).toFloat()
+            val leftEdge = hypot((pBL.x - pTL.x).toDouble(), (pBL.y - pTL.y).toDouble()).toFloat()
+            val rightEdge = hypot((pBR.x - pTR.x).toDouble(), (pBR.y - pTR.y).toDouble()).toFloat()
 
             // Dynamic output size based on maximum edge length
             val targetW = maxOf(topEdge, bottomEdge).toInt().coerceIn(100, 4096)
@@ -232,5 +186,3 @@ object PerspectiveWarpUtil {
         Uri.fromFile(outputFile)
     }
 }
-
-

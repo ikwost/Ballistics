@@ -8,6 +8,8 @@ import com.eli.testai.core.model.CaliberPreset
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.ProfileInput
+import com.eli.testai.core.model.ProfileSaveError
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.RiserPreset
 import com.eli.testai.core.model.TargetCalibration
@@ -143,13 +145,13 @@ class AddEditProfileViewModel(
                     selectedUnit = selectedUnit,
                     notes = notes,
                     selectedImageUri = selectedImageUri,
-                    nameErrorResId = useCases.validateProfileInput.validateTitle(profileTitle),
-                    grainErrorResId = if (bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(bulletGrain),
-                    bcErrorResId = useCases.validateProfileInput.validateBc(ballisticCoefficient),
-                    velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocityValue, isMetric),
-                    distanceErrorResId = useCases.validateProfileInput.validateDistance(distanceValue, selectedDistanceUnit),
-                    zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDistanceValue, selectedDistanceUnit),
-                    notesErrorResId = useCases.validateProfileInput.validateNotes(notes),
+                    nameErrorResId = useCases.validateProfileInput.validateTitle(profileTitle).asStringRes(),
+                    grainErrorResId = if (bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(bulletGrain).asStringRes(),
+                    bcErrorResId = useCases.validateProfileInput.validateBc(ballisticCoefficient).asStringRes(),
+                    velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocityValue, isMetric).asStringRes(),
+                    distanceErrorResId = useCases.validateProfileInput.validateDistance(distanceValue, selectedDistanceUnit).asStringRes(),
+                    zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDistanceValue, selectedDistanceUnit).asStringRes(),
+                    notesErrorResId = useCases.validateProfileInput.validateNotes(notes).asStringRes(),
                     isModified = false
                 )
 
@@ -176,7 +178,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 profileTitle = filtered,
-                nameErrorResId = useCases.validateProfileInput.validateTitle(filtered)
+                nameErrorResId = useCases.validateProfileInput.validateTitle(filtered).asStringRes()
             )
         }
     }
@@ -201,9 +203,9 @@ class AddEditProfileViewModel(
                 ballisticCoefficient = newBc,
                 bulletGrain = newGrain,
                 showGunTypePicker = false,
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps),
-                bcErrorResId = useCases.validateProfileInput.validateBc(newBc),
-                grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain)
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
+                bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes(),
+                grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes()
             )
         }
     }
@@ -237,9 +239,9 @@ class AddEditProfileViewModel(
                 velocityValue = newVelocity,
                 ballisticCoefficient = newBc,
                 showAmmoPicker = false,
-                grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain),
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps),
-                bcErrorResId = useCases.validateProfileInput.validateBc(newBc)
+                grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes(),
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
+                bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes()
             )
         }
     }
@@ -250,7 +252,7 @@ class AddEditProfileViewModel(
             state.copy(
                 bulletGrain = filtered,
                 selectedAmmoPreset = null,
-                grainErrorResId = useCases.validateProfileInput.validateGrain(filtered)
+                grainErrorResId = useCases.validateProfileInput.validateGrain(filtered).asStringRes()
             )
         }
     }
@@ -261,7 +263,7 @@ class AddEditProfileViewModel(
             state.copy(
                 ballisticCoefficient = filtered,
                 selectedAmmoPreset = null,
-                bcErrorResId = useCases.validateProfileInput.validateBc(filtered)
+                bcErrorResId = useCases.validateProfileInput.validateBc(filtered).asStringRes()
             )
         }
     }
@@ -272,7 +274,7 @@ class AddEditProfileViewModel(
             state.copy(
                 velocityValue = filtered,
                 selectedAmmoPreset = null,
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(filtered, state.isVelocityMps)
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(filtered, state.isVelocityMps).asStringRes()
             )
         }
     }
@@ -280,9 +282,15 @@ class AddEditProfileViewModel(
     fun onVelocityUnitToggled(toMps: Boolean) {
         updateFormState { state ->
             if (state.isVelocityMps == toMps) return@updateFormState state
+            val converted = if (toMps) {
+                UnitConverterUtil.fpsToMpsString(state.velocityValue)
+            } else {
+                UnitConverterUtil.mpsToFpsString(state.velocityValue)
+            }
             state.copy(
+                velocityValue = converted,
                 isVelocityMps = toMps,
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, toMps)
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(converted, toMps).asStringRes()
             )
         }
     }
@@ -298,9 +306,9 @@ class AddEditProfileViewModel(
                 selectedDistanceUnit = newDistanceUnit,
                 selectedUnit = newUnit,
                 isVelocityMps = targetMetric,
-                distanceErrorResId = useCases.validateProfileInput.validateDistance(state.distanceValue, newDistanceUnit),
-                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(state.zeroDistanceValue, newDistanceUnit),
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, targetMetric)
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(state.distanceValue, newDistanceUnit).asStringRes(),
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(state.zeroDistanceValue, newDistanceUnit).asStringRes(),
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, targetMetric).asStringRes()
             )
         }
     }
@@ -310,7 +318,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 distanceValue = filtered,
-                distanceErrorResId = useCases.validateProfileInput.validateDistance(filtered, state.selectedDistanceUnit)
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(filtered, state.selectedDistanceUnit).asStringRes()
             )
         }
     }
@@ -320,7 +328,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 zeroDistanceValue = filtered,
-                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(filtered, state.selectedDistanceUnit)
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(filtered, state.selectedDistanceUnit).asStringRes()
             )
         }
     }
@@ -328,11 +336,24 @@ class AddEditProfileViewModel(
     fun onDistanceUnitChanged(unit: DistanceUnit) {
         updateFormState { state ->
             if (state.selectedDistanceUnit == unit) return@updateFormState state
+            val rawDist = state.distanceValue.toFloatOrNull()
+            val newDist = if (rawDist != null) {
+                if (unit == DistanceUnit.METERS) UnitConverterUtil.convertYardsToMetersString(rawDist)
+                else UnitConverterUtil.convertMetersToYardsString(rawDist)
+            } else state.distanceValue
+
+            val rawZero = state.zeroDistanceValue.toFloatOrNull()
+            val newZero = if (rawZero != null) {
+                if (unit == DistanceUnit.METERS) UnitConverterUtil.convertYardsToMetersString(rawZero)
+                else UnitConverterUtil.convertMetersToYardsString(rawZero)
+            } else state.zeroDistanceValue
             
             state.copy(
                 selectedDistanceUnit = unit,
-                distanceErrorResId = useCases.validateProfileInput.validateDistance(state.distanceValue, unit),
-                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(state.zeroDistanceValue, unit)
+                distanceValue = newDist,
+                zeroDistanceValue = newZero,
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(newDist, unit).asStringRes(),
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(newZero, unit).asStringRes()
             )
         }
     }
@@ -346,7 +367,7 @@ class AddEditProfileViewModel(
         updateFormState { state ->
             state.copy(
                 notes = filtered,
-                notesErrorResId = useCases.validateProfileInput.validateNotes(filtered)
+                notesErrorResId = useCases.validateProfileInput.validateNotes(filtered).asStringRes()
             )
         }
     }

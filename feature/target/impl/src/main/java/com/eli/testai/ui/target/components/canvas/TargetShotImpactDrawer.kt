@@ -19,7 +19,7 @@ import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.domain.util.TargetImageCoordinateUtil
+import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
