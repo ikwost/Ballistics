@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -65,7 +66,7 @@ fun AddProfileScreen(
     onNavigateBack: () -> Unit,
     onProfileSaved: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: AddEditProfileViewModel = koinViewModel()
+    viewModel: AddEditProfileViewModel = koinViewModel(key = profileId ?: "new_profile")
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -73,6 +74,12 @@ fun AddProfileScreen(
 
     LaunchedEffect(profileId, activeCalibration) {
         viewModel.onAction(AddEditProfileUiAction.InitWithProfile(profileId, activeCalibration))
+    }
+
+    DisposableEffect(profileId) {
+        onDispose {
+            viewModel.onAction(AddEditProfileUiAction.ResetForm)
+        }
     }
 
     LaunchedEffect(uiState.saveSuccess) {

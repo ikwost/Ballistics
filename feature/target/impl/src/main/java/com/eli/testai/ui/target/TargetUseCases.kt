@@ -3,7 +3,6 @@ package com.eli.testai.ui.target
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
-import com.eli.testai.domain.usecase.ObserveTargetAnalysisDomainDataUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
@@ -19,6 +18,6 @@ data class TargetUseCases(
     val getShootingProfiles: GetShootingProfilesUseCase,
     val selectActiveProfile: SelectActiveProfileUseCase,
     val saveTargetSession: SaveTargetSessionUseCase,
-    val observeUserSettings: ObserveUserSettingsUseCase,
-    val observeTargetAnalysisDomainData: ObserveTargetAnalysisDomainDataUseCase
+    val observeUserSettings: ObserveUserSettingsUseCase
 )
+

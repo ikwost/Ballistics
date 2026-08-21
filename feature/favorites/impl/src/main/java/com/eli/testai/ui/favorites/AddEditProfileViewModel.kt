@@ -37,6 +37,7 @@ class AddEditProfileViewModel(
 
     private var initialSnapshot: ProfileFormSnapshot? = null
     private var isInitialized = false
+    private var currentLoadedProfileId: String? = null
     private val pendingImageDeletions = Collections.synchronizedList(mutableListOf<String>())
 
     fun onAction(action: AddEditProfileUiAction) {
@@ -72,16 +73,26 @@ class AddEditProfileViewModel(
             is AddEditProfileUiAction.SaveProfile -> saveProfile()
             is AddEditProfileUiAction.SaveSuccessConsumed -> {
                 uiState.update { it.copy(saveSuccess = false) }
+                resetForm()
             }
+            is AddEditProfileUiAction.ResetForm -> resetForm()
         }
+    }
+
+    fun resetForm() {
+        isInitialized = false
+        currentLoadedProfileId = null
+        initialSnapshot = null
+        uiState.update { AddEditProfileUiState() }
     }
 
     fun initWithProfile(
         profileId: String?,
         activeCalibration: TargetCalibration?
     ) {
-        if (isInitialized) return
+        if (isInitialized && currentLoadedProfileId == profileId) return
         isInitialized = true
+        currentLoadedProfileId = profileId
 
         viewModelScope.launch {
             try {
@@ -90,18 +101,17 @@ class AddEditProfileViewModel(
                 }
 
                 val isEditing = editingProfile != null
-                val profileTitle = editingProfile?.title ?: activeCalibration?.metadata?.rifleName ?: ""
+                val profileTitle = editingProfile?.title ?: ""
 
                 val selectedGunType = editingProfile?.let { entity ->
                     GunTypePreset.entries.find { it.name == entity.gunTypeName }
-                } ?: activeCalibration?.gunType ?: GunTypePreset.default()
+                } ?: GunTypePreset.default()
 
-                val selectedCaliber = CaliberPreset.entries.find { it.displayName == editingProfile?.caliberName }
-                    ?: activeCalibration?.caliber
-                    ?: selectedGunType.defaultCaliber
+                val selectedCaliber = editingProfile?.let { entity ->
+                    CaliberPreset.entries.find { it.displayName == entity.caliberName }
+                } ?: selectedGunType.defaultCaliber
 
                 val selectedTurret = editingProfile?.let { TurretIncrement.fromString(it.turretIncrementName) }
-                    ?: activeCalibration?.turretIncrement
                     ?: selectedGunType.defaultTurret
 
                 val selectedRiser = editingProfile?.let { entity ->
@@ -113,18 +123,42 @@ class AddEditProfileViewModel(
                     ?: activeCalibration?.let { it.unit == MeasurementUnit.CENTIMETERS }
                     ?: isDefaultMetric
 
-                val bulletGrain = editingProfile?.bulletGrain ?: activeCalibration?.metadata?.bulletGrain ?: ""
-                val velocityValue = editingProfile?.velocityFps ?: activeCalibration?.metadata?.velocityFps ?: "3000"
-                val ballisticCoefficient = editingProfile?.ballisticCoefficient?.toString() ?: "0.243"
+                val matchingAmmoPreset = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == selectedCaliber }
+                    ?: AmmoTrajectoryPreset.default()
+
+                val rawVelocityFps = editingProfile?.velocityFps?.takeIf { it.isNotBlank() }
+                val rawGrain = editingProfile?.bulletGrain?.takeIf { it.isNotBlank() }
+
+                val bulletGrain = rawGrain ?: matchingAmmoPreset.defaultGrain.toString()
+                val ballisticCoefficient = editingProfile?.ballisticCoefficient?.toString()?.takeIf { it.isNotBlank() }
+                    ?: matchingAmmoPreset.defaultBCG1.toString()
+
+                val velocityValue = if (rawVelocityFps != null) {
+                    if (isMetric) UnitConverterUtil.fpsToMpsString(rawVelocityFps) else rawVelocityFps
+                } else {
+                    if (isMetric) matchingAmmoPreset.defaultMuzzleVelocityMps.roundToInt().toString()
+                    else matchingAmmoPreset.defaultMuzzleVelocityFps.roundToInt().toString()
+                }
+
                 val selectedDistanceUnit = if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
-                val rawDistanceYards = editingProfile?.distanceYards ?: activeCalibration?.distanceValue ?: 100f
-                val rawZeroDistanceYards = editingProfile?.zeroDistanceYards ?: activeCalibration?.zeroDistanceValue ?: 100f
+                val rawDistanceYards = editingProfile?.distanceYards ?: 100f
+                val rawZeroDistanceYards = editingProfile?.zeroDistanceYards ?: 100f
 
                 val distanceValue = UnitConverterUtil.formatDistanceValue(rawDistanceYards, selectedDistanceUnit)
                 val zeroDistanceValue = UnitConverterUtil.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit)
                 val selectedUnit = if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
-                val notes = editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: ""
+                val notes = editingProfile?.notes ?: ""
                 val selectedImageUri = editingProfile?.imageUri
+
+                val selectedAmmoPreset = if (isEditing) {
+                    AmmoTrajectoryPreset.entries.find {
+                        it.defaultCaliber == selectedCaliber &&
+                        it.defaultGrain.toString() == bulletGrain &&
+                        abs(it.defaultBCG1 - (ballisticCoefficient.toFloatOrNull() ?: 0f)) < 0.001f
+                    }
+                } else {
+                    matchingAmmoPreset
+                }
 
                 val initialState = AddEditProfileUiState(
                     id = editingProfile?.id,
@@ -134,6 +168,7 @@ class AddEditProfileViewModel(
                     selectedCaliber = selectedCaliber,
                     selectedTurret = selectedTurret,
                     selectedRiser = selectedRiser,
+                    selectedAmmoPreset = selectedAmmoPreset,
                     bulletGrain = bulletGrain,
                     velocityValue = velocityValue,
                     isVelocityMps = isMetric,
@@ -145,7 +180,7 @@ class AddEditProfileViewModel(
                     selectedUnit = selectedUnit,
                     notes = notes,
                     selectedImageUri = selectedImageUri,
-                    nameErrorResId = useCases.validateProfileInput.validateTitle(profileTitle).asStringRes(),
+                    nameErrorResId = if (profileTitle.isBlank()) null else useCases.validateProfileInput.validateTitle(profileTitle).asStringRes(),
                     grainErrorResId = if (bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(bulletGrain).asStringRes(),
                     bcErrorResId = useCases.validateProfileInput.validateBc(ballisticCoefficient).asStringRes(),
                     velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocityValue, isMetric).asStringRes(),
@@ -211,7 +246,28 @@ class AddEditProfileViewModel(
     }
 
     fun onCaliberSelected(caliber: CaliberPreset) {
-        updateFormState { it.copy(selectedCaliber = caliber, showCaliberPicker = false) }
+        updateFormState { state ->
+            val matchingAmmo = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == caliber }
+            val newVelocity = matchingAmmo?.let {
+                if (state.isVelocityMps) it.defaultMuzzleVelocityMps.roundToInt().toString()
+                else it.defaultMuzzleVelocityFps.roundToInt().toString()
+            } ?: state.velocityValue
+
+            val newBc = matchingAmmo?.defaultBCG1?.toString() ?: state.ballisticCoefficient
+            val newGrain = matchingAmmo?.defaultGrain?.toString() ?: state.bulletGrain
+
+            state.copy(
+                selectedCaliber = caliber,
+                selectedAmmoPreset = matchingAmmo,
+                velocityValue = newVelocity,
+                ballisticCoefficient = newBc,
+                bulletGrain = newGrain,
+                showCaliberPicker = false,
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
+                bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes(),
+                grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes()
+            )
+        }
     }
 
     fun onTurretSelected(turret: TurretIncrement) {
@@ -301,14 +357,35 @@ class AddEditProfileViewModel(
             val newDistanceUnit = if (targetMetric) DistanceUnit.METERS else DistanceUnit.YARDS
             val newUnit = if (targetMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
 
+            val rawDist = state.distanceValue.toFloatOrNull()
+            val newDist = if (rawDist != null) {
+                if (targetMetric) UnitConverterUtil.convertYardsToMetersString(rawDist)
+                else UnitConverterUtil.convertMetersToYardsString(rawDist)
+            } else state.distanceValue
+
+            val rawZero = state.zeroDistanceValue.toFloatOrNull()
+            val newZero = if (rawZero != null) {
+                if (targetMetric) UnitConverterUtil.convertYardsToMetersString(rawZero)
+                else UnitConverterUtil.convertMetersToYardsString(rawZero)
+            } else state.zeroDistanceValue
+
+            val convertedVelocity = if (targetMetric) {
+                UnitConverterUtil.fpsToMpsString(state.velocityValue)
+            } else {
+                UnitConverterUtil.mpsToFpsString(state.velocityValue)
+            }
+
             state.copy(
                 isMetric = targetMetric,
                 selectedDistanceUnit = newDistanceUnit,
+                distanceValue = newDist,
+                zeroDistanceValue = newZero,
                 selectedUnit = newUnit,
                 isVelocityMps = targetMetric,
-                distanceErrorResId = useCases.validateProfileInput.validateDistance(state.distanceValue, newDistanceUnit).asStringRes(),
-                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(state.zeroDistanceValue, newDistanceUnit).asStringRes(),
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, targetMetric).asStringRes()
+                velocityValue = convertedVelocity,
+                distanceErrorResId = useCases.validateProfileInput.validateDistance(newDist, newDistanceUnit).asStringRes(),
+                zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(newZero, newDistanceUnit).asStringRes(),
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(convertedVelocity, targetMetric).asStringRes()
             )
         }
     }

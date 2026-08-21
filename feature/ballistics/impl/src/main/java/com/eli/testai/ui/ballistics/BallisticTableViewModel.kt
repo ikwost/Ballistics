@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.mapper.displayName
@@ -46,27 +47,23 @@ class BallisticTableViewModel(
         transientStateFlow.value = transientState
     }
 
-    private val paramsFlow = transientStateFlow
+    private val trajectoryFlow = transientStateFlow
         .map { it.params }
         .distinctUntilChanged()
-
-    private val domainDataFlow = useCases.observeBallisticTrajectoryData(paramsFlow)
-        .onEach { domainData ->
-            val profile = domainData.activeProfile
-            if (profile != null) {
-                applyProfileToTrajectory(profile)
-            }
+        .map { params ->
+            val result = useCases.calculateBallisticTrajectory(params)
+            (result as? Result.Success)?.data
         }
 
     val uiState: StateFlow<BallisticTableUiState> = retryTrigger
         .onStart { emit(Unit) }
         .flatMapLatest {
             combine(
-                domainDataFlow,
+                useCases.observeActiveProfile().onEach { if (it != null) applyProfileToTrajectory(it) },
+                trajectoryFlow,
                 transientStateFlow,
                 messageManager.messages
-            ) { domainData, transient, messages ->
-                val trajectoryResult = domainData.trajectoryResult
+            ) { _, trajectoryResult, transient, messages ->
                 if (trajectoryResult != null) {
                     BallisticTableUiState.Success(
                         params = transient.params,

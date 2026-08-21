@@ -290,4 +290,123 @@ class AddEditProfileViewModelTest {
         viewModel.onAction(AddEditProfileUiAction.DismissSectionInfo)
         assertNull(viewModel.uiState.value.activeSectionInfo)
     }
+
+    @Test
+    fun `initWithProfile pre-fills velocity and ammo preset when adding new profile from target calibration with empty metadata`() {
+        val calibration = TargetCalibration(
+            referenceP1 = null,
+            referenceP2 = null,
+            gunType = com.eli.testai.core.model.GunTypePreset.AR15,
+            caliber = CaliberPreset.CAL_223_REM,
+            metadata = com.eli.testai.core.model.TargetMetadata(
+                rifleName = "",
+                bulletGrain = "",
+                velocityFps = ""
+            )
+        )
+
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null, calibration))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertFalse(state.isEditing)
+        assertEquals(AmmoTrajectoryPreset.NATO_556_M855, state.selectedAmmoPreset)
+        assertEquals("62", state.bulletGrain)
+        assertEquals("0.304", state.ballisticCoefficient)
+        assertEquals(kotlin.math.round(AmmoTrajectoryPreset.NATO_556_M855.defaultMuzzleVelocityFps).toInt().toString(), state.velocityValue)
+        assertNull(state.velocityErrorResId)
+    }
+
+    @Test
+    fun `onCaliberSelected updates ammo preset velocity BC and grain to match selected caliber`() {
+        viewModel.onAction(AddEditProfileUiAction.CaliberSelected(CaliberPreset.CAL_308_WIN))
+        val state = viewModel.uiState.value
+
+        assertEquals(CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.selectedAmmoPreset)
+        assertEquals("175", state.bulletGrain)
+        assertEquals("0.496", state.ballisticCoefficient)
+        assertEquals(kotlin.math.round(AmmoTrajectoryPreset.WIN_308_M118LR.defaultMuzzleVelocityFps).toInt().toString(), state.velocityValue)
+        assertNull(state.velocityErrorResId)
+    }
+
+    @Test
+    fun `toggleMetricSystem converts velocity between FPS and MPS`() {
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3000"))
+        viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
+
+        val metricState = viewModel.uiState.value
+        assertTrue(metricState.isMetric)
+        assertTrue(metricState.isVelocityMps)
+        assertEquals("914", metricState.velocityValue)
+        assertNull(metricState.velocityErrorResId)
+
+        viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
+        val imperialState = viewModel.uiState.value
+        assertFalse(imperialState.isMetric)
+        assertFalse(imperialState.isVelocityMps)
+        assertEquals("3000", imperialState.velocityValue)
+        assertNull(imperialState.velocityErrorResId)
+    }
+
+    @Test
+    fun `switching from editing profile to adding profile opens fresh empty form`() {
+        val sampleProfile = ShootingProfile(
+            id = "profile_existing",
+            title = "Existing Hunting Rifle",
+            distanceYards = 300f,
+            caliberName = ".308 Winchester",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Existing Hunting Rifle",
+            bulletGrain = "175",
+            velocityFps = "2600",
+            gunTypeName = "BOLT_ACTION",
+            riserHeightInches = 0.0f,
+            zeroDistanceYards = 200f,
+            ballisticCoefficient = 0.496f,
+            notes = "Hunting load",
+            imageUri = null,
+            isActive = true,
+            timestampEpochMillis = 1000L
+        )
+        repository.items.add(sampleProfile)
+        repository.addSync(sampleProfile)
+
+        // 1. First open in Edit mode
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile("profile_existing", null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        var state = viewModel.uiState.value
+        assertTrue(state.isEditing)
+        assertEquals("profile_existing", state.id)
+        assertEquals("Existing Hunting Rifle", state.profileTitle)
+
+        // 2. Now open in Add mode (profileId = null)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null, null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value
+        assertFalse(state.isEditing)
+        assertNull(state.id)
+        assertEquals("", state.profileTitle)
+        assertEquals(AmmoTrajectoryPreset.NATO_556_M855, state.selectedAmmoPreset)
+        assertEquals("62", state.bulletGrain)
+        assertEquals("0.304", state.ballisticCoefficient)
+        assertFalse(state.isModified)
+    }
+
+    @Test
+    fun `ResetForm resets all state to default empty form`() {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Dirty Title"))
+        assertTrue(viewModel.uiState.value.isModified)
+
+        viewModel.onAction(AddEditProfileUiAction.ResetForm)
+        val state = viewModel.uiState.value
+
+        assertEquals("", state.profileTitle)
+        assertFalse(state.isModified)
+        assertFalse(state.isEditing)
+        assertNull(state.id)
+    }
 }

@@ -12,7 +12,6 @@ import com.eli.testai.core.model.TrajectoryUnitSystem
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
-import com.eli.testai.domain.usecase.ObserveBallisticTrajectoryDataUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -74,12 +73,7 @@ class BallisticTableViewModelTest {
         viewModel = BallisticTableViewModel(
             useCases = BallisticUseCases(
                 calculateBallisticTrajectory = useCase,
-                observeActiveProfile = observeActiveProfile,
-                observeBallisticTrajectoryData = ObserveBallisticTrajectoryDataUseCase(
-                    observeActiveProfileUseCase = observeActiveProfile,
-                    calculateBallisticTrajectoryUseCase = useCase,
-                    defaultDispatcher = testDispatcher
-                )
+                observeActiveProfile = observeActiveProfile
             ),
             savedStateHandle = androidx.lifecycle.SavedStateHandle()
         )

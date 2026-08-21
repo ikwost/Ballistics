@@ -41,12 +41,26 @@ class TargetAnalysisViewModel(
 
     val messageManager = UiMessageManager()
 
-    private val domainDataFlow = useCases.observeTargetAnalysisDomainData()
-        .onEach { domainData ->
-            val profile = domainData.activeProfile
+    val hasSavedProfiles: StateFlow<Boolean> = useCases.getShootingProfiles()
+        .map { it.isNotEmpty() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = false
+        )
+
+    val activeProfile: StateFlow<ShootingProfile?> = useCases.observeActiveProfile()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = null
+        )
+
+    private val activeProfileFlow = useCases.observeActiveProfile()
+        .onEach { profile ->
             if (profile != null) {
                 domainStateHolder.applyProfile(profile)
-            } else if (domainData.hasSavedProfiles) {
+            } else {
                 val profiles = useCases.getShootingProfiles().firstOrNull()
                 val firstProfile = profiles?.firstOrNull()
                 if (firstProfile != null) {
@@ -55,33 +69,16 @@ class TargetAnalysisViewModel(
             }
         }
 
-    val hasSavedProfiles: StateFlow<Boolean> = domainDataFlow
-        .map { it.hasSavedProfiles }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = false
-        )
-
-    val activeProfile: StateFlow<ShootingProfile?> = domainDataFlow
-        .map { it.activeProfile }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = null
-        )
-
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        domainDataFlow,
-        domainStateHolder.domainCalculationsFlow,
+        combine(activeProfileFlow, domainStateHolder.domainCalculationsFlow) { _, calc -> calc },
+        useCases.observeUserSettings(),
         transientStateManager.uiToggles,
-        combine(scannerManager.scannerState, messageManager.messages) { scanner, msgs -> scanner to msgs }
-    ) { domainData, domainMath, toggles, (scannerState, messages) ->
+        combine(scannerManager.scannerState, messageManager.messages) { s, m -> s to m }
+    ) { domainMath, userSettings, toggles, (scannerState, messages) ->
         val calculatedGroups = domainMath.groups
         val validGroupIndex = toggles.activeGroupIndex.coerceIn(
             0, (calculatedGroups.size - 1).coerceAtLeast(0)
         )
-        val userSettings = domainData.userSettings
 
         TargetAnalysisUiState.Success(
             mode = toggles.mode,

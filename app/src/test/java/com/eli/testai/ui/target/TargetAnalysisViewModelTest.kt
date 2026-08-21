@@ -17,7 +17,6 @@ import com.eli.testai.domain.scanner.PerspectiveQuad
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
-import com.eli.testai.domain.usecase.ObserveTargetAnalysisDomainDataUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
@@ -90,13 +89,7 @@ class TargetAnalysisViewModelTest {
                 getShootingProfiles = getShootingProfiles,
                 selectActiveProfile = SelectActiveProfileUseCase(fakeRepository),
                 saveTargetSession = SaveTargetSessionUseCase(fakeRepository),
-                observeUserSettings = observeUserSettings,
-                observeTargetAnalysisDomainData = ObserveTargetAnalysisDomainDataUseCase(
-                    observeActiveProfileUseCase = observeActiveProfile,
-                    observeUserSettingsUseCase = observeUserSettings,
-                    getShootingProfilesUseCase = getShootingProfiles,
-                    defaultDispatcher = testDispatcher
-                )
+                observeUserSettings = observeUserSettings
             ),
             scannerManager = scannerManager
         )

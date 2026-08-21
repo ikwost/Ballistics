@@ -9,6 +9,7 @@ import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.RiserPreset
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TurretIncrement
+import kotlin.math.roundToInt
 
 enum class ProfileSectionInfo {
     PROFILE_IDENTITY,
@@ -30,10 +31,10 @@ data class AddEditProfileUiState(
     val selectedCaliber: CaliberPreset = CaliberPreset.default(),
     val selectedTurret: TurretIncrement = TurretIncrement.MOA_QUARTER,
     val selectedRiser: RiserPreset = RiserPreset.PRESETS.first(),
-    val selectedAmmoPreset: AmmoTrajectoryPreset? = null,
-    val bulletGrain: String = "",
-    val ballisticCoefficient: String = "0.243",
-    val velocityValue: String = "3000",
+    val selectedAmmoPreset: AmmoTrajectoryPreset? = AmmoTrajectoryPreset.default(),
+    val bulletGrain: String = AmmoTrajectoryPreset.default().defaultGrain.toString(),
+    val ballisticCoefficient: String = AmmoTrajectoryPreset.default().defaultBCG1.toString(),
+    val velocityValue: String = AmmoTrajectoryPreset.default().defaultMuzzleVelocityFps.roundToInt().toString(),
     val isVelocityMps: Boolean = false,
     val isMetric: Boolean = false,
     val distanceValue: String = "100",
@@ -116,6 +117,7 @@ sealed interface AddEditProfileUiAction {
 
     data object SaveProfile : AddEditProfileUiAction
     data object SaveSuccessConsumed : AddEditProfileUiAction
+    data object ResetForm : AddEditProfileUiAction
 }
 
 
