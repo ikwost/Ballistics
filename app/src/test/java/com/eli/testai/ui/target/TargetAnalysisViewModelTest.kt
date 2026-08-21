@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target
+package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
@@ -17,6 +17,7 @@ import com.eli.testai.domain.scanner.PerspectiveQuad
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.ObserveTargetAnalysisDomainDataUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
@@ -76,16 +77,26 @@ class TargetAnalysisViewModelTest {
         scannerManager = TargetScannerManager(FakeDocumentScannerEngine())
         fakeUserSettingsRepository = FakeUserSettingsRepository(fakeUserSettings)
 
+        val observeActiveProfile = ObserveActiveProfileUseCase(fakeRepository)
+        val observeUserSettings = ObserveUserSettingsUseCase(fakeUserSettingsRepository)
+        val getShootingProfiles = GetShootingProfilesUseCase(fakeRepository)
+
         viewModel = TargetAnalysisViewModel(
             savedStateHandle = savedStateHandle,
             useCases = TargetUseCases(
                 calculateShotGroup = fakeCalculateShotGroupUseCase,
                 rotateTargetImage = rotateTargetImageUseCase,
-                observeActiveProfile = ObserveActiveProfileUseCase(fakeRepository),
-                getShootingProfiles = GetShootingProfilesUseCase(fakeRepository),
+                observeActiveProfile = observeActiveProfile,
+                getShootingProfiles = getShootingProfiles,
                 selectActiveProfile = SelectActiveProfileUseCase(fakeRepository),
                 saveTargetSession = SaveTargetSessionUseCase(fakeRepository),
-                observeUserSettings = ObserveUserSettingsUseCase(fakeUserSettingsRepository)
+                observeUserSettings = observeUserSettings,
+                observeTargetAnalysisDomainData = ObserveTargetAnalysisDomainDataUseCase(
+                    observeActiveProfileUseCase = observeActiveProfile,
+                    observeUserSettingsUseCase = observeUserSettings,
+                    getShootingProfilesUseCase = getShootingProfiles,
+                    defaultDispatcher = testDispatcher
+                )
             ),
             scannerManager = scannerManager
         )

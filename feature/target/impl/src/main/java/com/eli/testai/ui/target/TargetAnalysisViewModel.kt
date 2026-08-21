@@ -6,12 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.BulletImpact
-import com.eli.testai.core.model.CaliberPreset
-import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShootingProfile
-import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.core.model.TargetMetadata
-import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.toPointF
 import kotlinx.collections.immutable.toImmutableList
@@ -46,26 +41,12 @@ class TargetAnalysisViewModel(
 
     val messageManager = UiMessageManager()
 
-    val hasSavedProfiles: StateFlow<Boolean> = useCases.getShootingProfiles()
-        .map { it.isNotEmpty() }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = false
-        )
-
-    val activeProfile: StateFlow<ShootingProfile?> = useCases.observeActiveProfile()
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = null
-        )
-
-    private val activeProfileFlow = useCases.observeActiveProfile()
-        .onEach { profile ->
+    private val domainDataFlow = useCases.observeTargetAnalysisDomainData()
+        .onEach { domainData ->
+            val profile = domainData.activeProfile
             if (profile != null) {
                 domainStateHolder.applyProfile(profile)
-            } else {
+            } else if (domainData.hasSavedProfiles) {
                 val profiles = useCases.getShootingProfiles().firstOrNull()
                 val firstProfile = profiles?.firstOrNull()
                 if (firstProfile != null) {
@@ -74,50 +55,45 @@ class TargetAnalysisViewModel(
             }
         }
 
-    private val uiControlsFlow = combine(transientStateManager.transientStateFlow, transientStateManager.uiToggles, messageManager.messages) { trans, toggles, msgs ->
-        TargetUiControlsState(trans, toggles, msgs)
-    }
+    val hasSavedProfiles: StateFlow<Boolean> = domainDataFlow
+        .map { it.hasSavedProfiles }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = false
+        )
 
-    private val domainMathFlow = combine(activeProfileFlow, domainStateHolder.domainState, domainStateHolder.calculatedGroupsFlow) { _, domain, groups ->
-        TargetDomainMathState(domain.calibration, groups, domain.imageRotationDegrees)
-    }
-
-    private val externalStateFlow = combine(scannerManager.scannerState, useCases.observeUserSettings()) { scanner, settings ->
-        TargetExternalState(scanner, settings)
-    }
+    val activeProfile: StateFlow<ShootingProfile?> = domainDataFlow
+        .map { it.activeProfile }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = null
+        )
 
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        uiControlsFlow,
-        domainMathFlow,
-        externalStateFlow
-    ) { uiControls, domainMath, external ->
+        domainDataFlow,
+        domainStateHolder.domainCalculationsFlow,
+        transientStateManager.uiToggles,
+        combine(scannerManager.scannerState, messageManager.messages) { scanner, msgs -> scanner to msgs }
+    ) { domainData, domainMath, toggles, (scannerState, messages) ->
         val calculatedGroups = domainMath.groups
-        val validGroupIndex = uiControls.uiToggles.activeGroupIndex.coerceIn(
+        val validGroupIndex = toggles.activeGroupIndex.coerceIn(
             0, (calculatedGroups.size - 1).coerceAtLeast(0)
         )
-        val scannerState = external.scannerState
-        val userSettings = external.userSettings
+        val userSettings = domainData.userSettings
 
         TargetAnalysisUiState.Success(
-            mode = uiControls.uiToggles.mode,
-            targetImageUri = uiControls.transientState.targetImageUri,
+            mode = toggles.mode,
+            targetImageUri = transientStateManager.currentState.targetImageUri,
             imageRotationDegrees = domainMath.imageRotationDegrees,
-            calibration = domainMath.baseCalibration ?: TargetCalibration(
-                referenceP1 = null,
-                referenceP2 = null,
-                referenceLength = 1.0f,
-                unit = MeasurementUnit.INCHES,
-                distanceValue = 100.0f,
-                caliber = CaliberPreset.CAL_223_REM,
-                turretIncrement = TurretIncrement.MOA_QUARTER,
-                metadata = TargetMetadata()
-            ),
+            calibration = domainMath.calibration,
             groups = calculatedGroups.toImmutableList(),
             activeGroupIndex = validGroupIndex,
-            showStatsCard = uiControls.uiToggles.showStatsCard,
-            showTargetGrid = uiControls.uiToggles.showTargetGrid,
-            zoomScale = uiControls.uiToggles.zoomScale,
-            showGroupRow = uiControls.uiToggles.showGroupRow,
+            showStatsCard = toggles.showStatsCard,
+            showTargetGrid = toggles.showTargetGrid,
+            zoomScale = toggles.zoomScale,
+            showGroupRow = toggles.showGroupRow,
             isScannerMode = scannerState.isScannerMode,
             scannerQuad = scannerState.scannerQuad,
             isMagicColorEnabled = scannerState.isMagicColorEnabled,
@@ -132,7 +108,7 @@ class TargetAnalysisViewModel(
             moaDotStyle = userSettings.moaDotStyle,
             moaDotColor = userSettings.moaDotColor,
             showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas,
-            userMessages = uiControls.userMessages
+            userMessages = messages
         ) as TargetAnalysisUiState
     }
     .onStart { emit(TargetAnalysisUiState.Loading) }

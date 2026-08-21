@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.AmmoTrajectoryPreset
-import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.mapper.displayName
@@ -21,12 +20,10 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import java.util.concurrent.atomic.AtomicBoolean
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallisticTableViewModel(
@@ -43,57 +40,45 @@ class BallisticTableViewModel(
 
     private val transientStateFlow = MutableStateFlow(transientState)
     private val retryTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    private val isFirstLoad = AtomicBoolean(true)
-
-    private val activeProfileFlow = useCases.observeActiveProfile()
-        .onEach { profile ->
-            if (profile != null) {
-                applyProfileToTrajectory(profile)
-            }
-        }
 
     private fun updateTransientState(block: (BallisticTransientState) -> BallisticTransientState) {
         transientState = block(transientState)
         transientStateFlow.value = transientState
     }
 
+    private val paramsFlow = transientStateFlow
+        .map { it.params }
+        .distinctUntilChanged()
+
+    private val domainDataFlow = useCases.observeBallisticTrajectoryData(paramsFlow)
+        .onEach { domainData ->
+            val profile = domainData.activeProfile
+            if (profile != null) {
+                applyProfileToTrajectory(profile)
+            }
+        }
+
     val uiState: StateFlow<BallisticTableUiState> = retryTrigger
         .onStart { emit(Unit) }
         .flatMapLatest {
             combine(
-                activeProfileFlow,
+                domainDataFlow,
                 transientStateFlow,
-                transientStateFlow
-                    .map { it.params }
-                    .distinctUntilChanged()
-                    .flatMapLatest { params ->
-                        flow {
-                            val result = useCases.calculateBallisticTrajectory(params)
-                            when (result) {
-                                is Result.Success -> {
-                                    isFirstLoad.set(false)
-                                    emit(result.data)
-                                }
-                                is Result.Error -> {
-                                    if (isFirstLoad.get()) {
-                                        throw Exception("Failed to calculate trajectory.")
-                                    } else {
-                                        messageManager.showMessage(R.string.err_failed_calculate_trajectory)
-                                    }
-                                }
-                            }
-                        }
-                    },
                 messageManager.messages
-            ) { _, transient, trajectoryResult, messages ->
-                BallisticTableUiState.Success(
-                    params = transient.params,
-                    result = trajectoryResult,
-                    selectedColumns = transient.selectedColumns.toImmutableSet(),
-                    selectedCorrectionUnit = transient.selectedCorrectionUnit,
-                    customDistanceInputText = transient.customDistanceInputText,
-                    userMessages = messages.toImmutableList()
-                ) as BallisticTableUiState
+            ) { domainData, transient, messages ->
+                val trajectoryResult = domainData.trajectoryResult
+                if (trajectoryResult != null) {
+                    BallisticTableUiState.Success(
+                        params = transient.params,
+                        result = trajectoryResult,
+                        selectedColumns = transient.selectedColumns.toImmutableSet(),
+                        selectedCorrectionUnit = transient.selectedCorrectionUnit,
+                        customDistanceInputText = transient.customDistanceInputText,
+                        userMessages = messages.toImmutableList()
+                    ) as BallisticTableUiState
+                } else {
+                    BallisticTableUiState.Loading
+                }
             }
         }
         .catch { emit(BallisticTableUiState.Error(it.message ?: "Failed to calculate trajectory.")) }

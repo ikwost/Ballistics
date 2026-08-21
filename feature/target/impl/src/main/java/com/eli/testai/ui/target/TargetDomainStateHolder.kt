@@ -12,10 +12,17 @@ import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.util.UUID
+
+internal data class TargetDomainCalculationResult(
+    val calibration: TargetCalibration,
+    val groups: List<ShotGroup>,
+    val imageRotationDegrees: Float
+)
 
 internal class TargetDomainStateHolder(
     initialTargetImageUri: String?,
@@ -37,6 +44,17 @@ internal class TargetDomainStateHolder(
             }
         }
         .distinctUntilChanged()
+
+    val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = combine(
+        domainState,
+        calculatedGroupsFlow
+    ) { domain, calculatedGroups ->
+        TargetDomainCalculationResult(
+            calibration = domain.calibration,
+            groups = calculatedGroups,
+            imageRotationDegrees = domain.imageRotationDegrees
+        )
+    }.distinctUntilChanged()
 
     fun applyProfile(profile: ShootingProfile) {
         val matchedCaliber = CaliberPreset.entries.find { it.name == profile.caliberName }

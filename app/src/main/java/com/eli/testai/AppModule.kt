@@ -1,4 +1,4 @@
-﻿package com.eli.testai
+package com.eli.testai
 
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.database.TargetDatabase
@@ -19,6 +19,8 @@ import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.GetProfileByIdUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.ObserveBallisticTrajectoryDataUseCase
+import com.eli.testai.domain.usecase.ObserveTargetAnalysisDomainDataUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.ResetUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
@@ -112,12 +114,28 @@ val appModule = module {
     factoryOf(::ResetUserSettingsUseCase)
     factoryOf(::GetShootingProfilesUseCase)
     factoryOf(::SaveTargetSessionUseCase)
+    factory { 
+        ObserveTargetAnalysisDomainDataUseCase(
+            observeActiveProfileUseCase = get(),
+            observeUserSettingsUseCase = get(),
+            getShootingProfilesUseCase = get(),
+            defaultDispatcher = get(named("DefaultDispatcher"))
+        )
+    }
+    factory {
+        ObserveBallisticTrajectoryDataUseCase(
+            observeActiveProfileUseCase = get(),
+            calculateBallisticTrajectoryUseCase = get(),
+            defaultDispatcher = get(named("DefaultDispatcher"))
+        )
+    }
 
     // Aggregated UseCases
     factory {
         BallisticUseCases(
             calculateBallisticTrajectory = get(),
-            observeActiveProfile = get()
+            observeActiveProfile = get(),
+            observeBallisticTrajectoryData = get()
         )
     }
     factory {
@@ -150,7 +168,8 @@ val appModule = module {
             getShootingProfiles = get(),
             selectActiveProfile = get(),
             saveTargetSession = get(),
-            observeUserSettings = get()
+            observeUserSettings = get(),
+            observeTargetAnalysisDomainData = get()
         )
     }
     factory {

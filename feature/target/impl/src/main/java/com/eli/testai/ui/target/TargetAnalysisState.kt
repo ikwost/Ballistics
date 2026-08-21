@@ -17,7 +17,6 @@ import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TargetMetadata
 import com.eli.testai.core.model.TurretIncrement
-import com.eli.testai.core.model.UserSettings
 import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.ui.target.util.TargetScannerQuadUtil
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
@@ -60,28 +59,6 @@ data class TargetTransientState(
     val showGroupRow: Boolean = false
 )
 
-/**
- * Sub-tuple state wrappers for ViewModel combine streams
- */
-@Immutable
-internal data class TargetUiControlsState(
-    val transientState: TargetTransientState,
-    val uiToggles: TargetUiToggles,
-    val userMessages: ImmutableList<UserMessage>
-)
-
-@Immutable
-internal data class TargetDomainMathState(
-    val baseCalibration: TargetCalibration?,
-    val groups: List<ShotGroup>,
-    val imageRotationDegrees: Float
-)
-
-@Immutable
-internal data class TargetExternalState(
-    val scannerState: TargetScannerState,
-    val userSettings: UserSettings
-)
 
 /**
  * Tier 1 Domain Input State (Triggers heavy math calculations)
