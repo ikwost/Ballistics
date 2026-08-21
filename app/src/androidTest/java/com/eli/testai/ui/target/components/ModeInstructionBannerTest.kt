@@ -15,6 +15,7 @@ import com.eli.testai.core.model.TargetMetadata
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.TargetAnalysisUiAction
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -85,7 +86,7 @@ class ModeInstructionBannerTest {
             name = "A",
             colorHex = 0xFF000000,
             aimPoint = PointF(100f, 100f),
-            impacts = emptyList()
+            impacts = persistentListOf()
         )
         var actionEmitted: TargetAnalysisUiAction? = null
 

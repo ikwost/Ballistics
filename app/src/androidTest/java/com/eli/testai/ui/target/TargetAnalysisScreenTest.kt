@@ -11,6 +11,7 @@ import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -119,7 +120,7 @@ class TargetAnalysisScreenTest {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(
                         mode = AnalysisMode.SET_AIM_POINT,
-                        groups = listOf(ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000L, aimPoint = aim, impacts = emptyList()))
+                        groups = persistentListOf(ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000L, aimPoint = aim, impacts = persistentListOf()))
                     ),
                     onAction = { dispatchedAction = it }, onOpenDrawer = {}
                 )

@@ -10,6 +10,7 @@ import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.ui.target.TargetAnalysisUiAction
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -24,8 +25,8 @@ class MultiGroupTabBarTest {
     @Test
     fun multiGroupTabBar_renders_group_chips_and_add_button() {
         val groups = listOf(
-            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = listOf(BulletImpact("i1", PointF(0f, 0f)))),
-            ShotGroup(id = "2", name = "B", colorHex = 0xFF00FF00, aimPoint = null, impacts = emptyList())
+            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = persistentListOf(BulletImpact("i1", PointF(0f, 0f)))),
+            ShotGroup(id = "2", name = "B", colorHex = 0xFF00FF00, aimPoint = null, impacts = persistentListOf())
         )
 
         composeTestRule.setContent {
@@ -46,8 +47,8 @@ class MultiGroupTabBarTest {
     @Test
     fun multiGroupTabBar_click_group_chip_emits_SelectGroup_action() {
         val groups = listOf(
-            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = emptyList()),
-            ShotGroup(id = "2", name = "B", colorHex = 0xFF00FF00, aimPoint = null, impacts = emptyList())
+            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = persistentListOf()),
+            ShotGroup(id = "2", name = "B", colorHex = 0xFF00FF00, aimPoint = null, impacts = persistentListOf())
         )
         var actionEmitted: TargetAnalysisUiAction? = null
 
@@ -68,7 +69,7 @@ class MultiGroupTabBarTest {
     @Test
     fun multiGroupTabBar_click_AddGroup_emits_AddGroup_action() {
         val groups = listOf(
-            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = emptyList())
+            ShotGroup(id = "1", name = "A", colorHex = 0xFFFF0000, aimPoint = null, impacts = persistentListOf())
         )
         var actionEmitted: TargetAnalysisUiAction? = null
 
