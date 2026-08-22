@@ -1,4 +1,4 @@
-﻿package com.eli.testai.data.repository
+package com.eli.testai.data.repository
 
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.Result
@@ -47,7 +47,7 @@ class OfflineFirstTargetRepository(
     override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
         return withContext(ioDispatcher) {
             try {
-                targetDao.replaceActiveProfile(profile.toEntity().copy(isActive = true))
+                targetDao.replaceActiveProfile(profile.toEntity().copy(isActive = true, isSession = false))
                 Result.Success(Unit)
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)
@@ -65,7 +65,7 @@ class OfflineFirstTargetRepository(
                 val entity = TargetAnalysisEntity(
                     id = UUID.randomUUID().toString(),
                     title = calibration.metadata.rifleName.ifBlank { "Session Analysis" },
-                    distanceYards = calibration.distanceValue,
+                    distanceYards = calibration.distanceYards,
                     caliberName = calibration.caliber.name,
                     unitSymbol = calibration.unit.name,
                     turretIncrementName = calibration.turretIncrement.name,
@@ -80,12 +80,14 @@ class OfflineFirstTargetRepository(
                     timestampEpochMillis = System.currentTimeMillis(),
                     gunTypeName = calibration.gunType.name,
                     riserHeightInches = calibration.riserHeightInches,
-                    zeroDistanceYards = calibration.zeroDistanceValue,
+                    zeroDistanceYards = calibration.zeroDistanceYards,
                     ballisticCoefficient = calibration.metadata.ballisticCoefficient,
+                    distanceUnitName = calibration.distanceUnit.name,
                     notes = calibration.metadata.weatherNotes,
-                    isActive = true
+                    isActive = false,
+                    isSession = true
                 )
-                targetDao.replaceActiveProfile(entity)
+                targetDao.upsertTargetAnalysis(entity)
                 Result.Success(Unit)
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)
@@ -100,7 +102,12 @@ class OfflineFirstTargetRepository(
                 val isCurrentlyActive = currentActive?.id == id
                 targetDao.deleteTargetAnalysis(id)
                 if (isCurrentlyActive) {
-                    targetDao.clearActiveProfile()
+                    val remaining = targetDao.getTargetAnalysesStream().firstOrNull()?.firstOrNull()
+                    if (remaining != null) {
+                        targetDao.setActiveProfile(remaining.id)
+                    } else {
+                        targetDao.clearActiveProfile()
+                    }
                 }
                 Result.Success(Unit)
             } catch (e: Exception) {

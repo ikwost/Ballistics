@@ -6,7 +6,8 @@ import com.eli.testai.core.model.AngularCorrectionUnit
 import com.eli.testai.core.model.BallisticColumn
 import com.eli.testai.core.model.BallisticTrajectoryParams
 import com.eli.testai.core.model.BallisticTrajectoryResult
-import com.eli.testai.core.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.isMetric
 import com.eli.testai.core.ui.UserMessage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -42,7 +43,7 @@ sealed interface BallisticTableUiState {
         val customDistanceInputText: String = "",
         val userMessages: ImmutableList<UserMessage> = persistentListOf()
     ) : BallisticTableUiState {
-        val unitSystem: TrajectoryUnitSystem
+        val unitSystem: MeasurementUnitSystem
             get() = params.unitSystem
 
         val isMetric: Boolean
@@ -60,7 +61,7 @@ sealed interface BallisticTableUiAction {
     data class UpdateBallisticCoefficient(val bcG1: Float) : BallisticTableUiAction
     data class UpdateSightHeight(val sightHeightInches: Float) : BallisticTableUiAction
     data class UpdateRiserHeight(val riserHeightInches: Float) : BallisticTableUiAction
-    data class ToggleUnitSystem(val unitSystem: TrajectoryUnitSystem) : BallisticTableUiAction
+    data class ToggleUnitSystem(val unitSystem: MeasurementUnitSystem) : BallisticTableUiAction
     data class ToggleColumn(val column: BallisticColumn) : BallisticTableUiAction
     data class SelectCorrectionUnit(val unit: AngularCorrectionUnit) : BallisticTableUiAction
     data class UpdateCustomDistanceInput(val text: String) : BallisticTableUiAction

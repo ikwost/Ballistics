@@ -2,16 +2,22 @@ package com.eli.testai.ui.ballistics
 
 import app.cash.turbine.test
 import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.CaliberPreset
 import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.core.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -24,6 +30,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -56,12 +63,25 @@ private class FakeTargetRepository : TargetRepository {
     }
 }
 
+private class FakeUserSettingsRepository : com.eli.testai.domain.repository.UserSettingsRepository {
+    private val _settings = MutableStateFlow(com.eli.testai.core.model.UserSettings())
+    override val userSettings: Flow<com.eli.testai.core.model.UserSettings> = _settings
+    override suspend fun updateSettings(transform: (com.eli.testai.core.model.UserSettings) -> com.eli.testai.core.model.UserSettings) {
+        _settings.value = transform(_settings.value)
+    }
+    override suspend fun resetToDefaults() {
+        _settings.value = com.eli.testai.core.model.UserSettings()
+    }
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallisticTableViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var useCase: CalculateBallisticTrajectoryUseCase
     private lateinit var repository: TargetRepository
+    private lateinit var settingsRepository: com.eli.testai.domain.repository.UserSettingsRepository
+    private lateinit var activeSessionRepository: com.eli.testai.domain.repository.ActiveSessionRepository
     private lateinit var viewModel: BallisticTableViewModel
 
     @Before
@@ -69,11 +89,19 @@ class BallisticTableViewModelTest {
         Dispatchers.setMain(testDispatcher)
         useCase = CalculateBallisticTrajectoryUseCase(testDispatcher)
         repository = FakeTargetRepository()
+        settingsRepository = FakeUserSettingsRepository()
+        activeSessionRepository = com.eli.testai.data.repository.DefaultActiveSessionRepository()
         val observeActiveProfile = ObserveActiveProfileUseCase(repository)
+        val observeUserSettings = com.eli.testai.domain.usecase.ObserveUserSettingsUseCase(settingsRepository)
+        val updateUserSettings = com.eli.testai.domain.usecase.UpdateUserSettingsUseCase(settingsRepository)
+        val observeActiveCalibration = com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
         viewModel = BallisticTableViewModel(
             useCases = BallisticUseCases(
                 calculateBallisticTrajectory = useCase,
-                observeActiveProfile = observeActiveProfile
+                observeActiveProfile = observeActiveProfile,
+                observeUserSettings = observeUserSettings,
+                updateUserSettings = updateUserSettings,
+                observeActiveCalibration = observeActiveCalibration
             ),
             savedStateHandle = androidx.lifecycle.SavedStateHandle()
         )
@@ -111,15 +139,25 @@ class BallisticTableViewModelTest {
     }
 
     @Test
-    fun `ToggleUnitSystem switches between Metric and Imperial`() = runTest {
+    fun `ToggleUnitSystem switches between Metric and Imperial without corrupting velocity`() = runTest {
         backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         testDispatcher.scheduler.advanceUntilIdle()
 
-        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(TrajectoryUnitSystem.IMPERIAL))
+        val initialVelocity = (viewModel.uiState.value as BallisticTableUiState.Success).params.muzzleVelocityMps
+
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.METRIC))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        val state = viewModel.uiState.value as BallisticTableUiState.Success
-        assertEquals(TrajectoryUnitSystem.IMPERIAL, state.params.unitSystem)
+        val metricState = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.METRIC, metricState.params.unitSystem)
+        assertEquals(initialVelocity, metricState.params.muzzleVelocityMps, 0.01f)
+
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.IMPERIAL))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val imperialState = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.IMPERIAL, imperialState.params.unitSystem)
+        assertEquals(initialVelocity, imperialState.params.muzzleVelocityMps, 0.01f)
     }
 
     @Test
@@ -153,5 +191,249 @@ class BallisticTableViewModelTest {
             assertTrue("User message should be added", state.userMessages.isNotEmpty())
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun `observing active profile updates transient state and recalculates trajectory`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val newProfile = ShootingProfile(
+            id = "test-profile-1",
+            title = "Test Profile",
+            distanceYards = 200f,
+            caliberName = ".308 Win / 7.62 NATO",
+            unitSymbol = "yd",
+            turretIncrementName = "0.25 MOA",
+            rifleName = "Remington 700",
+            bulletGrain = "168",
+            velocityFps = "2600",
+            zeroDistanceYards = 200f
+        )
+        repository.setActiveShootingProfile(newProfile)
+        activeSessionRepository.updateCalibration { current ->
+            current.copy(
+                gunType = com.eli.testai.core.model.GunTypePreset.fromValue(newProfile.gunTypeName),
+                caliber = com.eli.testai.core.model.CaliberPreset.fromValue(newProfile.caliberName),
+                zeroDistanceValue = newProfile.zeroDistanceYards,
+                metadata = current.metadata.copy(
+                    rifleName = newProfile.title,
+                    bulletGrain = newProfile.bulletGrain,
+                    velocityFps = newProfile.velocityFps
+                )
+            )
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(200f, state.params.zeroDistance, 0.1f)
+        assertEquals(2600f * 0.3048f, state.params.muzzleVelocityMps, 0.1f)
+    }
+
+    @Test
+    fun `ActiveSessionRepository updates table parameters from active session`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val calibration = TargetCalibration(
+            referenceP1 = null,
+            referenceP2 = null,
+            gunType = com.eli.testai.core.model.GunTypePreset.AR10,
+            caliber = com.eli.testai.core.model.CaliberPreset.CAL_308_WIN,
+            turretIncrement = com.eli.testai.core.model.TurretIncrement.MOA_QUARTER,
+            riserHeightInches = 0.49f,
+            zeroDistanceValue = 50f,
+            distanceValue = 150f,
+            distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS,
+            metadata = com.eli.testai.core.model.TargetMetadata(
+                velocityFps = "2650",
+                ballisticCoefficient = 0.480f
+            )
+        )
+
+        activeSessionRepository.updateCalibration(calibration)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.params.ammoPreset)
+        assertEquals(50f, state.params.zeroDistance, 0.1f)
+        assertEquals(0.49f, state.params.riserHeightInches, 0.01f)
+        assertEquals(com.eli.testai.core.model.GunTypePreset.AR10.baseSightHeightInches, state.params.sightHeightInches, 0.01f)
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+        assertEquals(2650f * 0.3048f, state.params.muzzleVelocityMps, 0.5f)
+        assertEquals(0.480f, state.params.ballisticCoefficientG1, 0.001f)
+        assertTrue("Target distance 150m should be in custom distances", state.params.customDistances.contains(150f))
+    }
+
+    @Test
+    fun `changing gun type on target screen updates ballistic table ammo preset to match gun type`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 1. Initially default AR-15 -> NATO_556_M855
+        var state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(AmmoTrajectoryPreset.NATO_556_M855, state.params.ammoPreset)
+
+        // 2. Change gun type to AK-47 on target screen
+        activeSessionRepository.updateCalibration { current ->
+            current.copy(
+                gunType = com.eli.testai.core.model.GunTypePreset.AK47,
+                caliber = com.eli.testai.core.model.GunTypePreset.AK47.defaultCaliber
+            )
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(AmmoTrajectoryPreset.AK_762_39, state.params.ammoPreset)
+        assertEquals(AmmoTrajectoryPreset.AK_762_39.defaultMuzzleVelocityMps, state.params.muzzleVelocityMps, 0.1f)
+        assertEquals(AmmoTrajectoryPreset.AK_762_39.defaultBCG1, state.params.ballisticCoefficientG1, 0.001f)
+
+        // 3. Change gun type to Handgun on target screen
+        activeSessionRepository.updateCalibration { current ->
+            current.copy(
+                gunType = com.eli.testai.core.model.GunTypePreset.HANDGUN,
+                caliber = com.eli.testai.core.model.GunTypePreset.HANDGUN.defaultCaliber
+            )
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(AmmoTrajectoryPreset.LUGER_9MM, state.params.ammoPreset)
+        assertEquals(AmmoTrajectoryPreset.LUGER_9MM.defaultMuzzleVelocityMps, state.params.muzzleVelocityMps, 0.1f)
+    }
+
+    @Test
+    fun `changing unit system in user settings updates ballistic table unit system immediately`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 1. Initial state defaults to userSettingsRepository (IMPERIAL)
+        var state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.unitSystem)
+        assertFalse(state.isMetric)
+
+        // 2. Change setting to METRIC in settingsRepository
+        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.METRIC, state.params.unitSystem)
+        assertEquals(MeasurementUnitSystem.METRIC, state.unitSystem)
+        assertTrue(state.isMetric)
+
+        // 3. Change setting back to IMPERIAL in settingsRepository
+        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.IMPERIAL) }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.unitSystem)
+        assertFalse(state.isMetric)
+    }
+
+    @Test
+    fun `ToggleUnitSystem in ballistic table is local and does not mutate user settings`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 1. Initial state is IMPERIAL from settings
+        var state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+
+        // 2. User toggles to METRIC on Ballistic Table screen
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.METRIC))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.METRIC, state.params.unitSystem)
+
+        // 3. UserSettingsRepository is UNCHANGED (still IMPERIAL)
+        var currentGlobalSettings = com.eli.testai.core.model.UserSettings()
+        settingsRepository.userSettings.test {
+            currentGlobalSettings = awaitItem()
+            cancelAndConsumeRemainingEvents()
+        }
+        assertEquals(MeasurementUnitSystem.IMPERIAL, currentGlobalSettings.unitSystem)
+
+        // 4. When a new profile is selected / session resets, ballistic table resets back to settings (IMPERIAL)
+        repository.setActiveShootingProfile(
+            ShootingProfile(
+                id = "p-reset",
+                title = "Reset Profile",
+                distanceYards = 100f,
+                caliberName = CaliberPreset.CAL_223_REM.name,
+                unitSymbol = MeasurementUnit.INCHES.name,
+                turretIncrementName = TurretIncrement.MOA_QUARTER.name,
+                rifleName = "AR15",
+                bulletGrain = "55",
+                velocityFps = "3200",
+                gunTypeName = GunTypePreset.AR15.name,
+                zeroDistanceYards = 100f
+            )
+        )
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+    }
+
+    @Test
+    fun `changing user settings updates unit system in ballistic table`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 1. Settings is IMPERIAL
+        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.IMPERIAL) }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        var state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+        assertFalse(state.isMetric)
+
+        // 2. User goes to Settings and switches to METRIC
+        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.METRIC, state.params.unitSystem)
+        assertTrue(state.isMetric)
+    }
+
+    @Test
+    fun `active profile selection synchronizes unit system in ballistic table`() = runTest {
+        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepository)
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 1. Settings is IMPERIAL
+        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.IMPERIAL) }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 2. Activate a METRIC shooting profile via use case
+        selectActiveProfileUseCase(
+            ShootingProfile(
+                id = "p-metric",
+                title = "European 308",
+                distanceYards = 300f,
+                caliberName = CaliberPreset.CAL_308_WIN.name,
+                unitSymbol = MeasurementUnit.CENTIMETERS.name,
+                turretIncrementName = TurretIncrement.MIL_TENTH.name,
+                rifleName = "Sako TRG",
+                bulletGrain = "175",
+                velocityFps = "2600",
+                gunTypeName = GunTypePreset.BOLT_ACTION.name,
+                zeroDistanceYards = 100f,
+                distanceUnitName = DistanceUnit.METERS.name
+            )
+        )
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 3. Ballistic table should now be METRIC from the profile
+        val state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.METRIC, state.params.unitSystem)
+        assertEquals(MeasurementUnitSystem.METRIC, state.unitSystem)
+        assertTrue(state.isMetric)
+        assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.params.ammoPreset)
     }
 }

@@ -6,7 +6,6 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.eli.testai.core.model.AngularCorrectionUnit
 import com.eli.testai.core.model.BallisticTrajectoryParams
-import com.eli.testai.core.model.TrajectoryUnitSystem
 import com.eli.testai.domain.util.BallisticTrajectoryMath
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +40,7 @@ class BallisticTableScreenTest {
         val params = BallisticTrajectoryParams(
             muzzleVelocityMps = 900f,
             ballisticCoefficientG1 = 0.245f,
-            unitSystem = TrajectoryUnitSystem.METRIC
+            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.METRIC
         )
         val result = BallisticTrajectoryMath.calculateTrajectory(params)
 

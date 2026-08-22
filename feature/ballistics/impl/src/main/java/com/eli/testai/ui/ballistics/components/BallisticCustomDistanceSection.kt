@@ -20,6 +20,7 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.model.BallisticColumn
+import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.ui.components.picker.BallisticMultiSelectBottomSheet
 import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
 import com.eli.testai.core.ui.components.picker.CustomValueInputContent

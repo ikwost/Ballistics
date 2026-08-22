@@ -4,6 +4,7 @@ import com.eli.testai.core.model.BallisticTrajectoryParams
 import com.eli.testai.core.model.BallisticTrajectoryResult
 import com.eli.testai.core.model.DenseTrajectoryPoint
 import com.eli.testai.core.model.TrajectoryPoint
+import com.eli.testai.core.model.isMetric
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -26,23 +27,23 @@ object BallisticTrajectoryMath {
         val v0Mps = params.muzzleVelocityMps.coerceIn(50f, 2000f)
         val bcG1 = params.ballisticCoefficientG1.coerceIn(0.01f, 1.5f)
         val sightHeightInches = params.totalSightHeightInches.coerceIn(0.1f, 10f)
-        val sightHeightMeters = sightHeightInches * 0.0254f
+        val sightHeightMeters = UnitConverterUtil.inchesToCm(sightHeightInches) / 100f
 
         val zeroDistanceMeters = params.zeroDistanceMeters.coerceAtLeast(1.0f)
-        val unitSystem = params.unitSystem
+        val isMetric = params.unitSystem.isMetric
 
         // 1. Solve initial bore angle theta_bore so bullet hits LOS (y=0) at zeroDistanceMeters
         val thetaBore = solveBoreAngle(v0Mps, bcG1, sightHeightMeters, zeroDistanceMeters)
 
         // 2. Determine distance points to calculate
-        val defaultDistancesMeters = if (unitSystem.isMetric) {
+        val defaultDistancesMeters = if (isMetric) {
             listOf(25f, 50f, 100f, 200f, 300f)
         } else {
-            listOf(25f, 50f, 100f, 200f, 300f).map { it / 1.09361f } // convert yd to m
+            listOf(25f, 50f, 100f, 200f, 300f).map { UnitConverterUtil.convertYardsToMeters(it) }
         }
 
         val customDistancesMeters = params.customDistances.map { dist ->
-            if (unitSystem.isMetric) dist else dist / 1.09361f
+            if (isMetric) dist else UnitConverterUtil.convertYardsToMeters(dist)
         }
 
         val allDistancesMeters = (defaultDistancesMeters + customDistancesMeters + zeroDistanceMeters)
@@ -71,7 +72,7 @@ object BallisticTrajectoryMath {
         while (dM <= maxDistM + 0.1f) {
             val (yMeters, vMps, flightTimeSec) = integrateTrajectoryToDistance(dM, v0Mps, bcG1, sightHeightMeters, thetaBore)
             val devCm = yMeters * 100f
-            val devIn = devCm / 2.54f
+            val devIn = UnitConverterUtil.cmToInches(devCm)
 
             val evalDistM = dM.coerceAtLeast(0.1f)
             val angleRad = atan2(-yMeters.toDouble(), evalDistM.toDouble()).toFloat()
@@ -80,11 +81,11 @@ object BallisticTrajectoryMath {
 
             denseCurvePoints.add(
                 DenseTrajectoryPoint(
-                    distance = if (unitSystem.isMetric) dM else dM * 1.09361f,
+                    distance = if (isMetric) dM else UnitConverterUtil.convertMetersToYards(dM),
                     deviationCm = devCm,
                     deviationInches = devIn,
                     remainingVelocityMps = vMps,
-                    remainingVelocityFps = vMps * 3.28084f,
+                    remainingVelocityFps = UnitConverterUtil.mpsToFps(vMps),
                     flightTimeMs = flightTimeSec * 1000f,
                     elevationMOA = moa,
                     elevationMIL = mil
@@ -98,11 +99,11 @@ object BallisticTrajectoryMath {
         val nearZeroMeters = findNearZero(v0Mps, bcG1, sightHeightMeters, thetaBore, zeroDistanceMeters)
 
         val toDisplayDistance = { distM: Float ->
-            if (unitSystem.isMetric) distM else distM * 1.09361f
+            if (isMetric) distM else UnitConverterUtil.convertMetersToYards(distM)
         }
 
         val toDisplayDeviation = { devCm: Float ->
-            if (unitSystem.isMetric) devCm else devCm / 2.54f
+            if (isMetric) devCm else UnitConverterUtil.cmToInches(devCm)
         }
 
         return BallisticTrajectoryResult(
@@ -131,7 +132,7 @@ object BallisticTrajectoryMath {
         val (yMeters, vMps, flightTimeSec) = integrateTrajectoryToDistance(distM, v0Mps, bcG1, sightHeightMeters, thetaBore)
 
         val deviationCm = yMeters * 100f
-        val deviationInches = deviationCm / 2.54f
+        val deviationInches = UnitConverterUtil.cmToInches(deviationCm)
 
         // Angular correction in MOA and MIL to compensate for deviation
         // Angle in radians = atan2(-y, distance)
@@ -146,12 +147,12 @@ object BallisticTrajectoryMath {
         val bulletMassKg = 0.0040f // ~62 grain baseline
         val energyJoules = 0.5f * bulletMassKg * vMps * vMps
 
-        val unitSystem = params.unitSystem
-        val displayDistance = if (unitSystem.isMetric) distM else distM * 1.09361f
+        val isMetric = params.unitSystem.isMetric
+        val displayDistance = if (isMetric) distM else UnitConverterUtil.convertMetersToYards(distM)
 
         val isZero = kotlin.math.abs(distM - zeroDistanceMeters) < 0.5f
         val isCustom = params.customDistances.any { customDist ->
-            val customM = if (unitSystem.isMetric) customDist else customDist / 1.09361f
+            val customM = if (isMetric) customDist else UnitConverterUtil.convertYardsToMeters(customDist)
             kotlin.math.abs(customM - distM) < 0.5f
         }
 
@@ -164,7 +165,7 @@ object BallisticTrajectoryMath {
             turretClicksQuarterMOA = clicksQuarterMOA,
             turretClicksTenthMIL = clicksTenthMIL,
             remainingVelocityMps = vMps,
-            remainingVelocityFps = vMps * 3.28084f,
+            remainingVelocityFps = UnitConverterUtil.mpsToFps(vMps),
             energyJoules = energyJoules,
             flightTimeMs = flightTimeSec * 1000f,
             isZeroDistance = isZero,

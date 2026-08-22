@@ -10,7 +10,17 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class MeasurementUnit(val symbol: String) {
     INCHES("in"),
-    CENTIMETERS("cm")
+    CENTIMETERS("cm");
+
+    companion object {
+        fun fromValue(value: String): MeasurementUnit {
+            val normalized = value.trim().uppercase()
+            return when {
+                normalized == "CM" || normalized == "CENTIMETERS" || normalized.contains("CENTI") -> CENTIMETERS
+                else -> INCHES
+            }
+        }
+    }
 }
 
 /**
@@ -26,6 +36,8 @@ enum class TurretIncrement(val stepMOA: Float, val isMil: Boolean = false) {
 
     companion object {
         fun fromString(value: String): TurretIncrement {
+            val normalized = value.trim().uppercase()
+            entries.find { it.name.equals(normalized, ignoreCase = true) }?.let { return it }
             val legacyShortLabels = mapOf(
                 "1/4 MOA" to MOA_QUARTER,
                 "1/2 MOA" to MOA_HALF,
@@ -33,7 +45,14 @@ enum class TurretIncrement(val stepMOA: Float, val isMil: Boolean = false) {
                 "0.1 MIL" to MIL_TENTH,
                 "0.05 MIL" to MIL_HALF_TENTH
             )
-            return entries.find { it.name == value } ?: legacyShortLabels[value] ?: MOA_QUARTER
+            legacyShortLabels[value]?.let { return it }
+            return when {
+                normalized.contains("0.05") || normalized.contains("HALF_TENTH") -> MIL_HALF_TENTH
+                normalized.contains("0.1") || normalized.contains("MIL") || normalized.contains("TENTH") -> MIL_TENTH
+                normalized.contains("1/8") || normalized.contains("EIGHTH") -> MOA_EIGHTH
+                normalized.contains("1/2") || normalized.contains("HALF") -> MOA_HALF
+                else -> MOA_QUARTER
+            }
         }
     }
 }
@@ -60,6 +79,29 @@ enum class CaliberPreset(val diameterInches: Float) {
 
     companion object {
         fun default() = CAL_223_REM
+
+        fun fromValue(value: String): CaliberPreset {
+            val normalized = value.trim().uppercase()
+            entries.find { it.name.equals(normalized, ignoreCase = true) }?.let { return it }
+
+            return when {
+                normalized.contains("223") || normalized.contains("5.56") -> CAL_223_REM
+                normalized.contains("308") || normalized.contains("7.62X51") || normalized.contains("7.62MM NATO") -> CAL_308_WIN
+                normalized.contains("300_BLK") || normalized.contains("300 AAC") || normalized.contains("BLACKOUT") -> CAL_300_BLK
+                normalized.contains("GRENDEL") -> CAL_65_GRENDEL
+                normalized.contains("CREEDMOOR") || normalized.contains("6.5_CREEDMOOR") || (normalized.contains("6.5") && !normalized.contains("GRENDEL") && !normalized.contains("6.8")) -> CAL_65_CREEDMOOR
+                normalized.contains("68_SPC") || normalized.contains("6.8") -> CAL_68_SPC
+                normalized.contains("762_39") || normalized.contains("7.62X39") -> CAL_762_39
+                normalized.contains("WINMAG") || normalized.contains("WIN MAG") -> CAL_300_WINMAG
+                normalized.contains("LAPUA") -> CAL_338_LAPUA
+                normalized.contains("9MM") || normalized.contains("LUGER") -> CAL_9MM
+                normalized.contains("40_SW") || normalized.contains("40 S&W") -> CAL_40_SW
+                normalized.contains("45ACP") || normalized.contains("45 ACP") -> CAL_45ACP
+                normalized.contains("12GA") || normalized.contains("SLUG") || normalized.contains("12 GAUGE") -> CAL_12GA_SLUG
+                normalized.contains("22LR") || normalized.contains(".22 LR") -> CAL_22LR
+                else -> default()
+            }
+        }
     }
 }
 
@@ -83,6 +125,23 @@ enum class GunTypePreset(
 
     companion object {
         fun default() = AR15
+
+        fun fromValue(value: String): GunTypePreset {
+            val normalized = value.trim().uppercase()
+            entries.find { it.name.equals(normalized, ignoreCase = true) }?.let { return it }
+            return when {
+                normalized.contains("AR10") || normalized.contains("AR-10") -> AR10
+                normalized.contains("BOLT") || normalized.contains("RIFLE") -> BOLT_ACTION
+                normalized.contains("AK47") || normalized.contains("AK-47") || normalized.contains("AK") -> AK47
+                normalized.contains("RMR") -> HANDGUN_RMR
+                normalized.contains("HANDGUN") || normalized.contains("PISTOL") -> HANDGUN
+                normalized.contains("PCC") -> PCC
+                normalized.contains("RIMFIRE") -> RIMFIRE
+                normalized.contains("SHOTGUN") -> SHOTGUN_SLUG
+                normalized.contains("AR15") || normalized.contains("AR-15") -> AR15
+                else -> default()
+            }
+        }
     }
 }
 
@@ -120,7 +179,17 @@ data class ShotGroup(
 @Serializable
 enum class DistanceUnit(val symbol: String) {
     YARDS("yd"),
-    METERS("m")
+    METERS("m");
+
+    companion object {
+        fun fromValue(value: String): DistanceUnit {
+            val normalized = value.trim().uppercase()
+            return when {
+                normalized == "M" || normalized == "METERS" || normalized.contains("METER") -> METERS
+                else -> YARDS
+            }
+        }
+    }
 }
 
 /**
@@ -148,10 +217,10 @@ data class TargetCalibration(
         get() = riserHeightInches == 0.0f
 
     val distanceYards: Float
-        get() = if (distanceUnit == DistanceUnit.YARDS) distanceValue else distanceValue * 1.09361f
+        get() = distanceValue
 
     val zeroDistanceYards: Float
-        get() = if (distanceUnit == DistanceUnit.YARDS) zeroDistanceValue else zeroDistanceValue * 1.09361f
+        get() = zeroDistanceValue
 
     val referenceLengthInches: Float
         get() = if (unit == MeasurementUnit.INCHES) referenceLength else referenceLength / 2.54f

@@ -77,6 +77,7 @@ class AddEditProfileViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var repository: FakeTargetRepository
+    private lateinit var activeSessionRepository: com.eli.testai.domain.repository.ActiveSessionRepository
     private lateinit var saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase
     private lateinit var viewModel: AddEditProfileViewModel
 
@@ -84,14 +85,29 @@ class AddEditProfileViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         repository = FakeTargetRepository()
+        activeSessionRepository = com.eli.testai.data.repository.DefaultActiveSessionRepository()
         saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
         val validateUseCase = com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase()
+        val observeActiveCalibration = com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
+        val fakeUserSettingsRepo = object : com.eli.testai.domain.repository.UserSettingsRepository {
+            private val flow = MutableStateFlow(com.eli.testai.core.model.UserSettings())
+            override val userSettings: Flow<com.eli.testai.core.model.UserSettings> = flow
+            override suspend fun updateSettings(transform: (com.eli.testai.core.model.UserSettings) -> com.eli.testai.core.model.UserSettings) {
+                flow.value = transform(flow.value)
+            }
+            override suspend fun resetToDefaults() {
+                flow.value = com.eli.testai.core.model.UserSettings()
+            }
+        }
+        val observeUserSettings = com.eli.testai.domain.usecase.ObserveUserSettingsUseCase(fakeUserSettingsRepo)
         viewModel = AddEditProfileViewModel(
             useCases = AddEditProfileUseCases(
                 saveFavoriteProfile = saveFavoriteProfileUseCase,
                 validateProfileInput = validateUseCase,
                 getProfileById = GetProfileByIdUseCase(repository),
-                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.testai.data.repository.AndroidImageFileRepository(testDispatcher))
+                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.testai.data.repository.AndroidImageFileRepository(testDispatcher)),
+                observeActiveCalibration = observeActiveCalibration,
+                observeUserSettings = observeUserSettings
             ),
             savedStateHandle = androidx.lifecycle.SavedStateHandle()
         )
@@ -126,7 +142,7 @@ class AddEditProfileViewModelTest {
 
         repository.items.add(sampleProfile)
         repository.addSync(sampleProfile)
-        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id, null))
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id))
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -188,13 +204,13 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
-    fun `onDistanceUnitChanged converts distance between Yards and Meters with zero drift`() {
+    fun `onDistanceUnitChanged changes distance unit while preserving nominal distance value`() {
         viewModel.onAction(AddEditProfileUiAction.DistanceChanged("100"))
         viewModel.onAction(AddEditProfileUiAction.DistanceUnitChanged(DistanceUnit.METERS))
 
         val metersState = viewModel.uiState.value
         assertEquals(DistanceUnit.METERS, metersState.selectedDistanceUnit)
-        assertEquals("91.4", metersState.distanceValue)
+        assertEquals("100", metersState.distanceValue)
 
         viewModel.onAction(AddEditProfileUiAction.DistanceUnitChanged(DistanceUnit.YARDS))
         val yardsState = viewModel.uiState.value
@@ -272,7 +288,7 @@ class AddEditProfileViewModelTest {
 
         repository.items.add(sampleProfile)
         repository.addSync(sampleProfile)
-        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id, null))
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id))
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -305,8 +321,9 @@ class AddEditProfileViewModelTest {
                 velocityFps = ""
             )
         )
+        activeSessionRepository.updateCalibration(calibration)
 
-        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null, calibration))
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -316,6 +333,30 @@ class AddEditProfileViewModelTest {
         assertEquals("0.304", state.ballisticCoefficient)
         assertEquals(kotlin.math.round(AmmoTrajectoryPreset.NATO_556_M855.defaultMuzzleVelocityFps).toInt().toString(), state.velocityValue)
         assertNull(state.velocityErrorResId)
+    }
+
+    @Test
+    fun `initWithProfile pre-fills AR10 gun type when changed on target screen`() {
+        val calibrationAR10 = TargetCalibration(
+            referenceP1 = null,
+            referenceP2 = null,
+            gunType = com.eli.testai.core.model.GunTypePreset.AR10,
+            caliber = CaliberPreset.CAL_308_WIN,
+            turretIncrement = com.eli.testai.core.model.TurretIncrement.MOA_QUARTER,
+            metadata = com.eli.testai.core.model.TargetMetadata()
+        )
+        activeSessionRepository.updateCalibration(calibrationAR10)
+
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(com.eli.testai.core.model.GunTypePreset.AR10, state.selectedGunType)
+        assertEquals(CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(com.eli.testai.core.model.TurretIncrement.MOA_QUARTER, state.selectedTurret)
+        assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.selectedAmmoPreset)
+        assertEquals("175", state.bulletGrain)
+        assertEquals("0.496", state.ballisticCoefficient)
     }
 
     @Test
@@ -375,7 +416,7 @@ class AddEditProfileViewModelTest {
         repository.addSync(sampleProfile)
 
         // 1. First open in Edit mode
-        viewModel.onAction(AddEditProfileUiAction.InitWithProfile("profile_existing", null))
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile("profile_existing"))
         testDispatcher.scheduler.advanceUntilIdle()
 
         var state = viewModel.uiState.value
@@ -384,7 +425,7 @@ class AddEditProfileViewModelTest {
         assertEquals("Existing Hunting Rifle", state.profileTitle)
 
         // 2. Now open in Add mode (profileId = null)
-        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null, null))
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
         testDispatcher.scheduler.advanceUntilIdle()
 
         state = viewModel.uiState.value
@@ -395,6 +436,46 @@ class AddEditProfileViewModelTest {
         assertEquals("62", state.bulletGrain)
         assertEquals("0.304", state.ballisticCoefficient)
         assertFalse(state.isModified)
+    }
+
+    @Test
+    fun `initWithProfile with null profileId pre-fills form from ActiveSessionRepository`() {
+        val customCalibration = TargetCalibration(
+            referenceP1 = null,
+            referenceP2 = null,
+            gunType = com.eli.testai.core.model.GunTypePreset.AR10,
+            caliber = com.eli.testai.core.model.CaliberPreset.CAL_308_WIN,
+            turretIncrement = com.eli.testai.core.model.TurretIncrement.MOA_QUARTER,
+            riserHeightInches = 0.5f,
+            distanceValue = 250f,
+            zeroDistanceValue = 200f,
+            distanceUnit = DistanceUnit.YARDS,
+            metadata = com.eli.testai.core.model.TargetMetadata(
+                rifleName = "Range AR-10",
+                bulletGrain = "175",
+                velocityFps = "2600",
+                ballisticCoefficient = 0.496f,
+                weatherNotes = "Sunny range session"
+            )
+        )
+        activeSessionRepository.updateCalibration(customCalibration)
+
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertFalse(state.isEditing)
+        assertNull(state.id)
+        assertEquals(com.eli.testai.core.model.GunTypePreset.AR10, state.selectedGunType)
+        assertEquals(com.eli.testai.core.model.CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(com.eli.testai.core.model.TurretIncrement.MOA_QUARTER, state.selectedTurret)
+        assertEquals(0.5f, state.selectedRiser.heightInches, 0.01f)
+        assertEquals("250", state.distanceValue)
+        assertEquals("200", state.zeroDistanceValue)
+        assertEquals("175", state.bulletGrain)
+        assertEquals("2600", state.velocityValue)
+        assertEquals("0.496", state.ballisticCoefficient)
+        assertEquals("Sunny range session", state.notes)
     }
 
     @Test

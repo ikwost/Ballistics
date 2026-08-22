@@ -69,12 +69,24 @@ class FavoritesViewModelTest {
     private lateinit var repository: TestTargetRepository
     private lateinit var viewModel: FavoritesViewModel
 
+    private class FakeUserSettingsRepository : com.eli.testai.domain.repository.UserSettingsRepository {
+        private val _settings = MutableStateFlow(com.eli.testai.core.model.UserSettings())
+        override val userSettings: Flow<com.eli.testai.core.model.UserSettings> = _settings
+        override suspend fun updateSettings(transform: (com.eli.testai.core.model.UserSettings) -> com.eli.testai.core.model.UserSettings) {
+            _settings.value = transform(_settings.value)
+        }
+        override suspend fun resetToDefaults() {
+            _settings.value = com.eli.testai.core.model.UserSettings()
+        }
+    }
+
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         repository = TestTargetRepository()
+        val settingsRepo = FakeUserSettingsRepository()
         val getFavoritesUseCase = GetFavoritesUseCase(repository)
-        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository)
+        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepo)
         val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository)
 
         viewModel = FavoritesViewModel(

@@ -2,8 +2,8 @@ package com.eli.testai.domain.usecase
 
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.BallisticTrajectoryParams
+import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.Result
-import com.eli.testai.core.model.TrajectoryUnitSystem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -39,7 +39,7 @@ class CalculateBallisticTrajectoryUseCaseTest {
         val params = BallisticTrajectoryParams(
             ammoPreset = AmmoTrajectoryPreset.NATO_556_M855,
             zeroDistance = 100f,
-            unitSystem = TrajectoryUnitSystem.METRIC
+            unitSystem = MeasurementUnitSystem.METRIC
         )
 
         val result = useCase(params)
@@ -58,7 +58,7 @@ class CalculateBallisticTrajectoryUseCaseTest {
         val params = BallisticTrajectoryParams(
             ammoPreset = AmmoTrajectoryPreset.NATO_556_M855,
             zeroDistance = 100f,
-            unitSystem = TrajectoryUnitSystem.METRIC
+            unitSystem = MeasurementUnitSystem.METRIC
         )
 
         val result = useCase(params)
@@ -76,7 +76,7 @@ class CalculateBallisticTrajectoryUseCaseTest {
         val params = BallisticTrajectoryParams(
             ammoPreset = AmmoTrajectoryPreset.NATO_556_M855,
             zeroDistance = 100f,
-            unitSystem = TrajectoryUnitSystem.METRIC,
+            unitSystem = MeasurementUnitSystem.METRIC,
             customDistances = listOf(175f)
         )
 

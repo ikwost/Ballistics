@@ -59,6 +59,9 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.model.AngularCorrectionUnit
 import com.eli.testai.core.model.BallisticTrajectoryResult
 import com.eli.testai.core.model.DenseTrajectoryPoint
+import com.eli.testai.core.model.deviationUnitSymbol
+import com.eli.testai.core.model.distanceUnitSymbol
+import com.eli.testai.core.model.isMetric
 import kotlin.math.abs
 import kotlin.math.roundToInt
 

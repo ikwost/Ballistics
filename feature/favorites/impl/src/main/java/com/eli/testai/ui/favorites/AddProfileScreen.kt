@@ -46,7 +46,6 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.util.UiText
-import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
 import com.eli.testai.ui.favorites.components.BallisticDistanceSection
 import com.eli.testai.ui.favorites.components.BallisticFirearmPlatformSection
@@ -62,7 +61,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun AddProfileScreen(
     profileId: String? = null,
-    activeCalibration: TargetCalibration? = null,
     onNavigateBack: () -> Unit,
     onProfileSaved: () -> Unit,
     modifier: Modifier = Modifier,
@@ -72,8 +70,8 @@ fun AddProfileScreen(
     val focusManager = LocalFocusManager.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(profileId, activeCalibration) {
-        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(profileId, activeCalibration))
+    LaunchedEffect(profileId) {
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(profileId))
     }
 
     DisposableEffect(profileId) {

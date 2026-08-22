@@ -11,6 +11,8 @@ import android.graphics.Typeface
 import androidx.core.content.FileProvider
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.BallisticColumn
+import com.eli.testai.core.model.deviationUnitSymbol
+import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.ui.mapper.displayCorrection
 import com.eli.testai.core.ui.mapper.displayEnergy
 import com.eli.testai.core.ui.mapper.displayVelocity

@@ -23,8 +23,9 @@ import com.eli.testai.core.model.RiserPreset
 import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.core.model.TrajectoryPoint
-import com.eli.testai.core.model.TrajectoryUnitSystem
 import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.deviationUnitSymbol
+import com.eli.testai.core.model.isMetric
 
 val AppLanguage.displayNameResId: Int
     @StringRes get() = when (this) {
@@ -224,10 +225,10 @@ val DistanceUnit.nameRes: Int
         DistanceUnit.METERS -> R.string.unit_meters_label
     }
 
-val TrajectoryUnitSystem.nameRes: Int
+val MeasurementUnitSystem.nameRes: Int
     @StringRes get() = when (this) {
-        TrajectoryUnitSystem.METRIC -> R.string.unit_system_metric
-        TrajectoryUnitSystem.IMPERIAL -> R.string.unit_system_imperial
+        MeasurementUnitSystem.METRIC -> R.string.unit_system_metric
+        MeasurementUnitSystem.IMPERIAL -> R.string.unit_system_imperial
     }
 
 val AngularCorrectionUnit.nameRes: Int
@@ -272,7 +273,7 @@ val RiserPreset.labelRes: Int
         else -> R.string.riser_preset_absent
     }
 
-fun TrajectoryPoint.displayDeviation(unitSystem: TrajectoryUnitSystem): String {
+fun TrajectoryPoint.displayDeviation(unitSystem: MeasurementUnitSystem): String {
     val value = if (unitSystem.isMetric) deviationCm else deviationInches
     val symbol = unitSystem.deviationUnitSymbol
     return when {
@@ -318,7 +319,7 @@ val GunTypePreset.displayName: String
 val DistanceUnit.displayName: String
     @Composable get() = stringResource(nameRes)
 
-val TrajectoryUnitSystem.displayName: String
+val MeasurementUnitSystem.label: String
     @Composable get() = stringResource(nameRes)
 
 val AngularCorrectionUnit.displayName: String

@@ -27,6 +27,34 @@ enum class MeasurementUnitSystem {
     METRIC
 }
 
+val MeasurementUnitSystem.isMetric: Boolean
+    get() = this == MeasurementUnitSystem.METRIC
+
+val MeasurementUnitSystem.distanceUnitSymbol: String
+    get() = if (isMetric) "m" else "yd"
+
+val MeasurementUnitSystem.deviationUnitSymbol: String
+    get() = if (isMetric) "cm" else "in"
+
+val MeasurementUnitSystem.velocityUnitSymbol: String
+    get() = if (isMetric) "m/s" else "fps"
+
+val MeasurementUnitSystem.defaultScaleUnit: MeasurementUnit
+    get() = if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
+
+val MeasurementUnitSystem.defaultDistanceUnit: DistanceUnit
+    get() = if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
+
+val MeasurementUnitSystem.defaultTurretIncrement: TurretIncrement
+    get() = if (isMetric) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
+
+val MeasurementUnit.unitSystem: MeasurementUnitSystem
+    get() = if (this == MeasurementUnit.CENTIMETERS) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
+
+val DistanceUnit.unitSystem: MeasurementUnitSystem
+    get() = if (this == DistanceUnit.METERS) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
+
+
 @Serializable
 enum class TopBarAction(val id: String) {
     PHOTO_DROPDOWN("photo"),

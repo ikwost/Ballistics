@@ -5,8 +5,8 @@ import com.eli.testai.core.designsystem.ui.util.UiText
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.CaliberPreset
 import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.RiserPreset
-import com.eli.testai.core.model.TrajectoryUnitSystem
 import com.eli.testai.core.model.TurretIncrement
 import kotlin.math.roundToInt
 
@@ -157,8 +157,8 @@ object ParameterExplanations {
         recommendations = UiText.StringResource(R.string.exp_unit_sys_tips),
         getItemSpecs = { item ->
             when (item) {
-                TrajectoryUnitSystem.IMPERIAL -> UiText.DynamicString("Active Pick: Imperial System\n• Range Unit: Yards (yd)\n• Measurement Unit: Inches (in)\n• Angular Unit: Minutes of Angle (MOA)")
-                TrajectoryUnitSystem.METRIC -> UiText.DynamicString("Active Pick: Metric System\n• Range Unit: Meters (m)\n• Measurement Unit: Centimeters (cm)\n• Angular Unit: Milliradian (MRAD)")
+                MeasurementUnitSystem.IMPERIAL -> UiText.DynamicString("Active Pick: Imperial System\n• Range Unit: Yards (yd)\n• Measurement Unit: Inches (in)\n• Angular Unit: Minutes of Angle (MOA)")
+                MeasurementUnitSystem.METRIC -> UiText.DynamicString("Active Pick: Metric System\n• Range Unit: Meters (m)\n• Measurement Unit: Centimeters (cm)\n• Angular Unit: Milliradian (MRAD)")
                 else -> null
             }
         }

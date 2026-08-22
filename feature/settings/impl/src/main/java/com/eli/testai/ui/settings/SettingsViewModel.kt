@@ -5,6 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.core.model.defaultDistanceUnit
+import com.eli.testai.core.model.defaultScaleUnit
+import com.eli.testai.core.model.defaultTurretIncrement
+import com.eli.testai.core.model.unitSystem
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.serializedState
 import kotlinx.collections.immutable.toImmutableList
@@ -69,9 +73,32 @@ class SettingsViewModel(
                 updateSettings { it.copy(language = action.language) }
                 updateDialogState(SettingsDialogState.None)
             }
-            is SettingsUiAction.SelectUnitSystem -> updateSettings { it.copy(unitSystem = action.unitSystem) }
-            is SettingsUiAction.SelectScaleUnit -> updateSettings { it.copy(scaleUnit = action.scaleUnit) }
-            is SettingsUiAction.SelectDistanceUnit -> updateSettings { it.copy(distanceUnit = action.distanceUnit) }
+            is SettingsUiAction.SelectUnitSystem -> updateSettings { 
+                it.copy(
+                    unitSystem = action.unitSystem,
+                    scaleUnit = action.unitSystem.defaultScaleUnit,
+                    distanceUnit = action.unitSystem.defaultDistanceUnit,
+                    turretIncrement = action.unitSystem.defaultTurretIncrement
+                ) 
+            }
+            is SettingsUiAction.SelectScaleUnit -> updateSettings { 
+                val sys = action.scaleUnit.unitSystem
+                it.copy(
+                    scaleUnit = action.scaleUnit,
+                    unitSystem = sys,
+                    distanceUnit = sys.defaultDistanceUnit,
+                    turretIncrement = sys.defaultTurretIncrement
+                ) 
+            }
+            is SettingsUiAction.SelectDistanceUnit -> updateSettings { 
+                val sys = action.distanceUnit.unitSystem
+                it.copy(
+                    distanceUnit = action.distanceUnit,
+                    unitSystem = sys,
+                    scaleUnit = sys.defaultScaleUnit,
+                    turretIncrement = sys.defaultTurretIncrement
+                ) 
+            }
             is SettingsUiAction.SelectTurretIncrement -> updateSettings { it.copy(turretIncrement = action.turretIncrement) }
             is SettingsUiAction.ToggleHideInlineMetricButtons -> updateSettings { it.copy(hideInlineMetricButtons = action.hide) }
             is SettingsUiAction.UpdateVisibleTopBarActions -> {

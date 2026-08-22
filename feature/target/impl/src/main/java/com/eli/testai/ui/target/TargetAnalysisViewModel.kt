@@ -6,7 +6,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.defaultDistanceUnit
+import com.eli.testai.core.model.defaultScaleUnit
+import com.eli.testai.core.model.unitSystem
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.toPointF
 import kotlinx.collections.immutable.toImmutableList
@@ -56,10 +65,44 @@ class TargetAnalysisViewModel(
             initialValue = null
         )
 
+    private fun updateCalibration(transform: (TargetCalibration) -> TargetCalibration) {
+        domainStateHolder.updateCalibration(transform)
+        useCases.updateActiveCalibration(transform)
+    }
+
+    private fun resetCalibration() {
+        domainStateHolder.resetCalibration()
+        useCases.resetActiveCalibration()
+    }
+
     private val activeProfileFlow = useCases.observeActiveProfile()
         .onEach { profile ->
             if (profile != null) {
                 domainStateHolder.applyProfile(profile)
+                useCases.updateActiveCalibration { current ->
+                    val matchedGunType = GunTypePreset.fromValue(profile.gunTypeName)
+                    val matchedCaliber = CaliberPreset.fromValue(profile.caliberName)
+                    val matchedTurret = TurretIncrement.fromString(profile.turretIncrementName)
+                    val matchedUnit = MeasurementUnit.fromValue(profile.unitSymbol)
+                    val matchedDistanceUnit = DistanceUnit.fromValue(profile.distanceUnitName)
+                    current.copy(
+                        gunType = matchedGunType,
+                        caliber = matchedCaliber,
+                        turretIncrement = matchedTurret,
+                        unit = matchedUnit,
+                        distanceUnit = matchedDistanceUnit,
+                        distanceValue = profile.distanceYards,
+                        zeroDistanceValue = profile.zeroDistanceYards,
+                        riserHeightInches = profile.riserHeightInches,
+                        metadata = current.metadata.copy(
+                            rifleName = profile.title,
+                            bulletGrain = profile.bulletGrain,
+                            velocityFps = profile.velocityFps,
+                            ballisticCoefficient = profile.ballisticCoefficient,
+                            weatherNotes = profile.notes
+                        )
+                    )
+                }
             } else {
                 val profiles = useCases.getShootingProfiles().firstOrNull()
                 val firstProfile = profiles?.firstOrNull()
@@ -69,8 +112,20 @@ class TargetAnalysisViewModel(
             }
         }
 
+    private val userSettingsFlow = useCases.observeUserSettings()
+        .onEach { settings ->
+            domainStateHolder.applyUserSettings(settings)
+            useCases.updateActiveCalibration { current ->
+                current.copy(
+                    unit = settings.scaleUnit,
+                    distanceUnit = settings.distanceUnit,
+                    turretIncrement = settings.turretIncrement
+                )
+            }
+        }
+
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        combine(activeProfileFlow, domainStateHolder.domainCalculationsFlow) { _, calc -> calc },
+        combine(activeProfileFlow, userSettingsFlow, domainStateHolder.domainCalculationsFlow) { _, _, calc -> calc },
         useCases.observeUserSettings(),
         transientStateManager.uiToggles,
         combine(scannerManager.scannerState, messageManager.messages) { s, m -> s to m }
@@ -164,23 +219,24 @@ class TargetAnalysisViewModel(
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
                 domainStateHolder.rotateTargetImage(action.canvasWidth, action.canvasHeight)
+                useCases.updateActiveCalibration(domainStateHolder.domainState.value.calibration)
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
                 if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
-                    domainStateHolder.updateCalibration { it.copy(referenceP1 = action.offset.toPointF()) }
+                    updateCalibration { it.copy(referenceP1 = action.offset.toPointF()) }
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
                 if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
-                    domainStateHolder.updateCalibration { it.copy(referenceP2 = action.offset.toPointF()) }
+                    updateCalibration { it.copy(referenceP2 = action.offset.toPointF()) }
                 }
             }
             is TargetAnalysisUiAction.UpdateReferenceLength -> {
                 val newLength = action.length.coerceIn(0.01f, 500f)
-                domainStateHolder.updateCalibration { it.copy(referenceLength = newLength) }
+                updateCalibration { it.copy(referenceLength = newLength) }
             }
             is TargetAnalysisUiAction.SelectGunType -> {
-                domainStateHolder.updateCalibration { 
+                updateCalibration { 
                     it.copy(
                         gunType = action.gunType,
                         caliber = action.gunType.defaultCaliber,
@@ -191,35 +247,80 @@ class TargetAnalysisViewModel(
             }
             is TargetAnalysisUiAction.UpdateRiserHeight -> {
                 val validHeight = action.heightInches.coerceAtLeast(0.0f)
-                domainStateHolder.updateCalibration { it.copy(riserHeightInches = validHeight) }
+                updateCalibration { it.copy(riserHeightInches = validHeight) }
             }
             is TargetAnalysisUiAction.SelectUnit -> {
-                domainStateHolder.updateCalibration { it.copy(unit = action.unit) }
+                val nextSystem = action.unit.unitSystem
+                val nextDistanceUnit = nextSystem.defaultDistanceUnit
+                updateCalibration { current ->
+                    current.copy(unit = action.unit, distanceUnit = nextDistanceUnit)
+                }
+                viewModelScope.launch {
+                    val activeProfile = useCases.observeActiveProfile().firstOrNull()
+                    if (activeProfile != null) {
+                        val updatedProfile = activeProfile.copy(
+                            unitSymbol = action.unit.symbol,
+                            distanceUnitName = nextDistanceUnit.name
+                        )
+                        useCases.selectActiveProfile(updatedProfile)
+                    }
+                    useCases.updateUserSettings { current ->
+                        current.copy(
+                            unitSystem = nextSystem,
+                            scaleUnit = action.unit,
+                            distanceUnit = nextDistanceUnit
+                        )
+                    }
+                }
             }
             is TargetAnalysisUiAction.SelectTurretIncrement -> {
-                domainStateHolder.updateCalibration { it.copy(turretIncrement = action.increment) }
+                updateCalibration { it.copy(turretIncrement = action.increment) }
+                viewModelScope.launch {
+                    useCases.updateUserSettings { it.copy(turretIncrement = action.increment) }
+                }
             }
             is TargetAnalysisUiAction.UpdateDistance -> {
                 val newDist = action.yards.coerceAtLeast(1.0f)
-                domainStateHolder.updateCalibration { it.copy(distanceValue = newDist) }
+                updateCalibration { it.copy(distanceValue = newDist) }
             }
             is TargetAnalysisUiAction.UpdateZeroDistance -> {
                 val newZeroDist = action.yards.coerceAtLeast(1.0f)
-                domainStateHolder.updateCalibration { it.copy(zeroDistanceValue = newZeroDist) }
+                updateCalibration { it.copy(zeroDistanceValue = newZeroDist) }
             }
             is TargetAnalysisUiAction.UpdateSightHeight -> {
                 val newHeight = action.heightInches.coerceAtLeast(0.1f)
-                domainStateHolder.updateCalibration { current ->
+                updateCalibration { current ->
                     current.copy(
                         riserHeightInches = (newHeight - current.gunType.baseSightHeightInches).coerceAtLeast(0.0f)
                     )
                 }
             }
             is TargetAnalysisUiAction.SelectDistanceUnit -> {
-                domainStateHolder.updateCalibration { it.copy(distanceUnit = action.unit) }
+                val nextSystem = action.unit.unitSystem
+                val nextScaleUnit = nextSystem.defaultScaleUnit
+                updateCalibration { current ->
+                    current.copy(distanceUnit = action.unit, unit = nextScaleUnit)
+                }
+                viewModelScope.launch {
+                    val activeProfile = useCases.observeActiveProfile().firstOrNull()
+                    if (activeProfile != null) {
+                        val updatedProfile = activeProfile.copy(
+                            unitSymbol = nextScaleUnit.symbol,
+                            distanceUnitName = action.unit.name
+                        )
+                        useCases.selectActiveProfile(updatedProfile)
+                    }
+                    useCases.updateUserSettings { current ->
+                        current.copy(
+                            unitSystem = nextSystem,
+                            distanceUnit = action.unit,
+                            scaleUnit = nextScaleUnit
+                        )
+                    }
+                }
             }
             is TargetAnalysisUiAction.SelectCaliber -> {
-                domainStateHolder.updateCalibration { it.copy(caliber = action.caliber) }
+                updateCalibration { it.copy(caliber = action.caliber) }
             }
             is TargetAnalysisUiAction.SetAimPoint -> {
                 if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
@@ -257,7 +358,7 @@ class TargetAnalysisViewModel(
                 when (transientStateManager.uiToggles.value.mode) {
                     AnalysisMode.SET_AIM_POINT -> {
                         domainStateHolder.updateActiveGroup(activeIdx) { it.copy(aimPoint = null) }
-                        domainStateHolder.updateCalibration { it.copy(aimPoint = null) }
+                        updateCalibration { it.copy(aimPoint = null) }
                     }
                     AnalysisMode.MARK_IMPACTS -> {
                         domainStateHolder.updateActiveGroup(activeIdx) { group ->
@@ -275,7 +376,7 @@ class TargetAnalysisViewModel(
                 domainStateHolder.updateActiveGroup(activeIdx) { it.copy(impacts = kotlinx.collections.immutable.persistentListOf()) }
             }
             is TargetAnalysisUiAction.ResetCalibration -> {
-                domainStateHolder.resetCalibration()
+                resetCalibration()
             }
             is TargetAnalysisUiAction.ToggleStatsCard -> {
                 transientStateManager.toggleStatsCard()
@@ -310,7 +411,7 @@ class TargetAnalysisViewModel(
                     action.bitmapHeight,
                     domainStateHolder.domainState.value.targetImageUri
                 )
-                domainStateHolder.resetCalibration()
+                resetCalibration()
                 transientStateManager.setZoomScale(1.0f)
             }
             is TargetAnalysisUiAction.UpdateScannerCorner -> {

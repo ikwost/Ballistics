@@ -7,7 +7,6 @@ import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.RiserPreset
-import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TurretIncrement
 import kotlin.math.roundToInt
 
@@ -83,7 +82,7 @@ data class AddEditProfileUiState(
  * Sealed MVI User Actions for Add/Edit Profile Screen.
  */
 sealed interface AddEditProfileUiAction {
-    data class InitWithProfile(val profileId: String?, val activeCalibration: TargetCalibration?) : AddEditProfileUiAction
+    data class InitWithProfile(val profileId: String?) : AddEditProfileUiAction
     data class TitleChanged(val title: String) : AddEditProfileUiAction
     data class GunTypeSelected(val preset: GunTypePreset) : AddEditProfileUiAction
     data class CaliberSelected(val caliber: CaliberPreset) : AddEditProfileUiAction

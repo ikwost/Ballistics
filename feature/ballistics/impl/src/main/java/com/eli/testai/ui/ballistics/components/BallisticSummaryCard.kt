@@ -11,6 +11,8 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecStatCard
+import com.eli.testai.core.model.deviationUnitSymbol
+import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.ui.ballistics.BallisticTableUiState
 
 @Composable

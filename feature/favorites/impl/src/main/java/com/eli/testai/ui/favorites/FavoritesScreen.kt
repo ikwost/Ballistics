@@ -381,30 +381,32 @@ private fun ProfileItemCard(
                     }
                 }
 
-                val gunTypePreset = GunTypePreset.entries.find { it.name == profile.gunTypeName }
-                val gunTypeName = (gunTypePreset?.displayName ?: profile.gunTypeName).substringBefore(" / ")
+                val gunTypePreset = GunTypePreset.fromValue(profile.gunTypeName)
+                val gunTypeName = gunTypePreset.displayName.substringBefore(" / ")
                 ProfileSpecBadge(
                     icon = Icons.Default.Adjust,
                     label = gunTypeName
                 )
 
-                val caliberLabel = profile.caliberName.substringBefore(" / ").substringBefore(" (")
+                val caliberPreset = com.eli.testai.core.model.CaliberPreset.fromValue(profile.caliberName)
+                val caliberLabel = caliberPreset.displayName.substringBefore(" / ").substringBefore(" (")
                 ProfileSpecBadge(
                     icon = Icons.Default.Adjust,
                     label = caliberLabel
                 )
 
-                val isMetricProfile = profile.unitSymbol == "cm" || profile.unitSymbol == MeasurementUnit.CENTIMETERS.name
+                val isMetricProfile = profile.distanceUnitName == com.eli.testai.core.model.DistanceUnit.METERS.name ||
+                        profile.unitSymbol == "cm" ||
+                        profile.unitSymbol == MeasurementUnit.CENTIMETERS.name
                 val distanceText = if (isMetricProfile) {
-                    val metersVal = (profile.distanceYards * 0.9144f).let { if (abs(it - round(it)) < 0.05f) it.toInt().toString() else String.format(Locale.US, "%.2f", it) }
-                    "$metersVal m"
+                    "${profile.distanceYards.toInt()} m"
                 } else {
                     "${profile.distanceYards.toInt()} yd"
                 }
                 val velText = if (profile.velocityFps.isNotBlank()) {
                     val velNum = profile.velocityFps.toFloatOrNull()
                     if (isMetricProfile && velNum != null) {
-                        val mpsVal = (velNum * 0.3048f).let { if (abs(it - round(it)) < 0.05f) it.toInt().toString() else String.format(Locale.US, "%.2f", it) }
+                        val mpsVal = (velNum * 0.3048f).let { if (abs(it - round(it)) < 0.05f) it.toInt().toString() else String.format(Locale.US, "%.1f", it) }
                         "$mpsVal m/s"
                     } else {
                         "${profile.velocityFps} fps"

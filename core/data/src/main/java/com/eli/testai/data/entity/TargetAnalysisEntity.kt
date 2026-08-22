@@ -24,7 +24,9 @@ data class TargetAnalysisEntity(
     val riserHeightInches: Float = 0.0f,
     val zeroDistanceYards: Float = 100.0f,
     val ballisticCoefficient: Float = 0.243f,
+    val distanceUnitName: String = "YARDS",
     val notes: String = "",
     val imageUri: String? = null,
-    val isActive: Boolean = false
+    val isActive: Boolean = false,
+    val isSession: Boolean = false
 )

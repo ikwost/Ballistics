@@ -3,10 +3,12 @@ package com.eli.testai
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.database.TargetDatabase
 import com.eli.testai.data.repository.AndroidImageFileRepository
+import com.eli.testai.data.repository.DefaultActiveSessionRepository
 import com.eli.testai.data.repository.OfflineFirstTargetRepository
 import com.eli.testai.data.repository.OfflineFirstUserSettingsRepository
 import com.eli.testai.data.scanner.AndroidDocumentScannerEngine
 import com.eli.testai.data.util.TargetImageFileHelper
+import com.eli.testai.domain.repository.ActiveSessionRepository
 import com.eli.testai.domain.repository.ImageFileRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
@@ -18,13 +20,16 @@ import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.GetProfileByIdUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
+import com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
+import com.eli.testai.domain.usecase.ResetActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ResetUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
+import com.eli.testai.domain.usecase.UpdateActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
 import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
@@ -83,13 +88,14 @@ val appModule = module {
         ) 
     }
 
-    // RepositoryModule (TargetRepository)
+    // RepositoryModule (TargetRepository & ActiveSessionRepository)
     single<TargetRepository> { 
         OfflineFirstTargetRepository(
             targetDao = get(),
             ioDispatcher = get(named("IoDispatcher"))
         ) 
     }
+    single<ActiveSessionRepository> { DefaultActiveSessionRepository() }
 
     // Utilities / UI Stateholders
     factory { TargetImageFileHelper(context = androidContext(), ioDispatcher = get(named("IoDispatcher"))) }
@@ -112,11 +118,18 @@ val appModule = module {
     factoryOf(::ResetUserSettingsUseCase)
     factoryOf(::GetShootingProfilesUseCase)
     factoryOf(::SaveTargetSessionUseCase)
+    factoryOf(::ObserveActiveCalibrationUseCase)
+    factoryOf(::UpdateActiveCalibrationUseCase)
+    factoryOf(::ResetActiveCalibrationUseCase)
+
     // Aggregated UseCases
     factory {
         BallisticUseCases(
             calculateBallisticTrajectory = get(),
-            observeActiveProfile = get()
+            observeActiveProfile = get(),
+            observeUserSettings = get(),
+            updateUserSettings = get(),
+            observeActiveCalibration = get()
         )
     }
     factory {
@@ -124,7 +137,9 @@ val appModule = module {
             saveFavoriteProfile = get(),
             validateProfileInput = get(),
             getProfileById = get(),
-            cleanUpTempImage = get()
+            cleanUpTempImage = get(),
+            observeActiveCalibration = get(),
+            observeUserSettings = get()
         )
     }
     factory {
@@ -149,7 +164,11 @@ val appModule = module {
             getShootingProfiles = get(),
             selectActiveProfile = get(),
             saveTargetSession = get(),
-            observeUserSettings = get()
+            observeUserSettings = get(),
+            updateUserSettings = get(),
+            observeActiveCalibration = get(),
+            updateActiveCalibration = get(),
+            resetActiveCalibration = get()
         )
     }
     factory {

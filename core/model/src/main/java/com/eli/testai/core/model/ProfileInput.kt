@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.model
+package com.eli.testai.core.model
 
 /**
  * Data holder encapsulating all input parameters for creating or updating a Target Analysis Profile.
@@ -17,6 +17,7 @@ data class ProfileInput(
     val riserHeightInches: Float = 0.0f,
     val zeroDistanceYards: Float = 100.0f,
     val ballisticCoefficient: Float = 0.243f,
+    val distanceUnitName: String = DistanceUnit.YARDS.name,
     val notes: String = "",
     val imageUri: String? = null
 )

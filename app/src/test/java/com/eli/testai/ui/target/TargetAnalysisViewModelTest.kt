@@ -66,6 +66,8 @@ class TargetAnalysisViewModelTest {
     private lateinit var fakeRepository: FakeTargetRepository
     private lateinit var scannerManager: TargetScannerManager
     private lateinit var fakeUserSettingsRepository: FakeUserSettingsRepository
+    private lateinit var activeSessionRepository: com.eli.testai.domain.repository.ActiveSessionRepository
+    private lateinit var selectActiveProfileUseCase: SelectActiveProfileUseCase
     private lateinit var viewModel: TargetAnalysisViewModel
 
     @Before
@@ -75,11 +77,17 @@ class TargetAnalysisViewModelTest {
         fakeRepository = FakeTargetRepository(fakeActiveProfile)
         scannerManager = TargetScannerManager(FakeDocumentScannerEngine())
         fakeUserSettingsRepository = FakeUserSettingsRepository(fakeUserSettings)
+        activeSessionRepository = com.eli.testai.data.repository.DefaultActiveSessionRepository()
 
         val observeActiveProfile = ObserveActiveProfileUseCase(fakeRepository)
         val observeUserSettings = ObserveUserSettingsUseCase(fakeUserSettingsRepository)
+        val updateUserSettings = com.eli.testai.domain.usecase.UpdateUserSettingsUseCase(fakeUserSettingsRepository)
         val getShootingProfiles = GetShootingProfilesUseCase(fakeRepository)
+        val observeActiveCalibration = com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
+        val updateActiveCalibration = com.eli.testai.domain.usecase.UpdateActiveCalibrationUseCase(activeSessionRepository)
+        val resetActiveCalibration = com.eli.testai.domain.usecase.ResetActiveCalibrationUseCase(activeSessionRepository)
 
+        selectActiveProfileUseCase = SelectActiveProfileUseCase(fakeRepository, fakeUserSettingsRepository)
         viewModel = TargetAnalysisViewModel(
             savedStateHandle = savedStateHandle,
             useCases = TargetUseCases(
@@ -87,9 +95,13 @@ class TargetAnalysisViewModelTest {
                 rotateTargetImage = rotateTargetImageUseCase,
                 observeActiveProfile = observeActiveProfile,
                 getShootingProfiles = getShootingProfiles,
-                selectActiveProfile = SelectActiveProfileUseCase(fakeRepository),
+                selectActiveProfile = selectActiveProfileUseCase,
                 saveTargetSession = SaveTargetSessionUseCase(fakeRepository),
-                observeUserSettings = observeUserSettings
+                observeUserSettings = observeUserSettings,
+                updateUserSettings = updateUserSettings,
+                observeActiveCalibration = observeActiveCalibration,
+                updateActiveCalibration = updateActiveCalibration,
+                resetActiveCalibration = resetActiveCalibration
             ),
             scannerManager = scannerManager
         )
@@ -169,14 +181,176 @@ class TargetAnalysisViewModelTest {
             assertEquals(com.eli.testai.core.common.R.string.msg_calibrate_scale_first, updatedState.userMessages[0].messageResId)
         }
     }
+
+    @Test
+    fun `changing userSettings unitSystem updates calibration scale unit, distance unit, and turret increment`() = runTest {
+        viewModel.uiState.test {
+            awaitItem() // Loading
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, initial.calibration.unit)
+            assertEquals(com.eli.testai.core.model.DistanceUnit.YARDS, initial.calibration.distanceUnit)
+
+            // Switch to Metric in UserSettings
+            fakeUserSettings.value = UserSettings(
+                unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.METRIC,
+                scaleUnit = com.eli.testai.core.model.MeasurementUnit.CENTIMETERS,
+                distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS,
+                turretIncrement = com.eli.testai.core.model.TurretIncrement.MIL_TENTH
+            )
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
+            assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
+            assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, updated.calibration.turretIncrement)
+        }
+    }
+
+    @Test
+    fun `SelectUnit preserves referenceLength nominally and persists to user settings`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, initial.calibration.unit)
+            assertEquals(1.0f, initial.calibration.referenceLength, 0.001f)
+
+            viewModel.onAction(TargetAnalysisUiAction.SelectUnit(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS))
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
+            assertEquals(1.0f, updated.calibration.referenceLength, 0.001f)
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, fakeUserSettings.value.scaleUnit)
+        }
+    }
+
+    @Test
+    fun `canvas parameter updates propagate to ActiveSessionRepository`() = runTest {
+        viewModel.onAction(TargetAnalysisUiAction.SelectGunType(com.eli.testai.core.model.GunTypePreset.AR10))
+        viewModel.onAction(TargetAnalysisUiAction.UpdateZeroDistance(50f))
+        viewModel.onAction(TargetAnalysisUiAction.UpdateRiserHeight(0.5f))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val active = activeSessionRepository.activeCalibration.value
+        assertEquals(com.eli.testai.core.model.GunTypePreset.AR10, active.gunType)
+        assertEquals(com.eli.testai.core.model.CaliberPreset.CAL_308_WIN, active.caliber)
+        assertEquals(50f, active.zeroDistanceValue, 0.01f)
+        assertEquals(0.5f, active.riserHeightInches, 0.01f)
+    }
+
+    @Test
+    fun `active profile units take precedence and override user settings`() = runTest {
+        // Global UserSettings is Imperial (Inches / Yards)
+        fakeUserSettings.value = UserSettings(
+            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.IMPERIAL,
+            scaleUnit = com.eli.testai.core.model.MeasurementUnit.INCHES,
+            distanceUnit = com.eli.testai.core.model.DistanceUnit.YARDS
+        )
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Active profile is Metric (Centimeters / Meters)
+        val metricProfile = ShootingProfile(
+            id = "profile-metric",
+            title = "Metric Sniper",
+            distanceYards = 300f,
+            caliberName = com.eli.testai.core.model.CaliberPreset.CAL_308_WIN.name,
+            unitSymbol = com.eli.testai.core.model.MeasurementUnit.CENTIMETERS.name,
+            turretIncrementName = com.eli.testai.core.model.TurretIncrement.MIL_TENTH.name,
+            rifleName = "Tikka T3x",
+            bulletGrain = "175",
+            velocityFps = "2600",
+            gunTypeName = com.eli.testai.core.model.GunTypePreset.BOLT_ACTION.name,
+            zeroDistanceYards = 100f,
+            distanceUnitName = com.eli.testai.core.model.DistanceUnit.METERS.name
+        )
+        selectActiveProfileUseCase(metricProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val state = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, state.calibration.unit)
+            assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, state.calibration.distanceUnit)
+            assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, state.calibration.turretIncrement)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `changing unit system in target screen overrides settings unit system`() = runTest {
+        // Initial settings is IMPERIAL
+        fakeUserSettings.value = UserSettings(
+            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.IMPERIAL,
+            scaleUnit = com.eli.testai.core.model.MeasurementUnit.INCHES,
+            distanceUnit = com.eli.testai.core.model.DistanceUnit.YARDS
+        )
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // User changes unit to CENTIMETERS on target screen
+        viewModel.onAction(TargetAnalysisUiAction.SelectUnit(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(com.eli.testai.core.model.MeasurementUnitSystem.METRIC, fakeUserSettings.value.unitSystem)
+        assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, fakeUserSettings.value.scaleUnit)
+        assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, fakeUserSettings.value.distanceUnit)
+
+        // User changes distance unit to YARDS on target screen
+        viewModel.onAction(TargetAnalysisUiAction.SelectDistanceUnit(com.eli.testai.core.model.DistanceUnit.YARDS))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(com.eli.testai.core.model.MeasurementUnitSystem.IMPERIAL, fakeUserSettings.value.unitSystem)
+        assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, fakeUserSettings.value.scaleUnit)
+        assertEquals(com.eli.testai.core.model.DistanceUnit.YARDS, fakeUserSettings.value.distanceUnit)
+    }
+
+    @Test
+    fun `changing unit system in settings immediately updates target screen unit`() = runTest {
+        // Initial setup with an active profile in IMPERIAL
+        val profile = ShootingProfile(
+            id = "profile-1",
+            title = "Test Profile",
+            distanceYards = 100f,
+            caliberName = com.eli.testai.core.model.CaliberPreset.CAL_223_REM.name,
+            unitSymbol = com.eli.testai.core.model.MeasurementUnit.INCHES.name,
+            turretIncrementName = com.eli.testai.core.model.TurretIncrement.MOA_QUARTER.name,
+            rifleName = "AR-15",
+            bulletGrain = "55",
+            velocityFps = "3200",
+            gunTypeName = com.eli.testai.core.model.GunTypePreset.AR15.name,
+            zeroDistanceYards = 100f,
+            distanceUnitName = com.eli.testai.core.model.DistanceUnit.YARDS.name
+        )
+        selectActiveProfileUseCase(profile)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // User goes to Settings and switches to METRIC
+        fakeUserSettings.value = UserSettings(
+            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.METRIC,
+            scaleUnit = com.eli.testai.core.model.MeasurementUnit.CENTIMETERS,
+            distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS,
+            turretIncrement = com.eli.testai.core.model.TurretIncrement.MIL_TENTH
+        )
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val state = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, state.calibration.unit)
+            assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, state.calibration.distanceUnit)
+            assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, state.calibration.turretIncrement)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
 }
 
 private class FakeTargetRepository(
-    override val activeProfile: Flow<ShootingProfile?>
+    private val activeProfileFlow: MutableStateFlow<ShootingProfile?>
 ) : TargetRepository {
-    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {}
+    override val activeProfile: Flow<ShootingProfile?> = activeProfileFlow
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
+        activeProfileFlow.value = profile
+    }
     override fun getShootingProfiles(): Flow<List<ShootingProfile>> = flowOf(emptyList())
     override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        activeProfileFlow.value = profile
         return Result.Success(Unit)
     }
     override suspend fun saveTargetSession(
@@ -192,8 +366,13 @@ private class FakeTargetRepository(
 }
 
 private class FakeUserSettingsRepository(
-    override val userSettings: Flow<UserSettings>
+    private val settingsFlow: MutableStateFlow<UserSettings>
 ) : UserSettingsRepository {
-    override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {}
-    override suspend fun resetToDefaults() {}
+    override val userSettings: Flow<UserSettings> = settingsFlow
+    override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {
+        settingsFlow.value = transform(settingsFlow.value)
+    }
+    override suspend fun resetToDefaults() {
+        settingsFlow.value = UserSettings()
+    }
 }

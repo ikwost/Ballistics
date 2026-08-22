@@ -59,6 +59,18 @@ class AppModuleKoinTest {
 
         val targetAnalysisViewModel: TargetAnalysisViewModel = koin.get { parametersOf(SavedStateHandle()) }
         assertNotNull(targetAnalysisViewModel)
+
+        val activeSessionRepository: com.eli.testai.domain.repository.ActiveSessionRepository = koin.get()
+        assertNotNull(activeSessionRepository)
+
+        val observeActiveCalibration: com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase = koin.get()
+        assertNotNull(observeActiveCalibration)
+
+        val updateActiveCalibration: com.eli.testai.domain.usecase.UpdateActiveCalibrationUseCase = koin.get()
+        assertNotNull(updateActiveCalibration)
+
+        val resetActiveCalibration: com.eli.testai.domain.usecase.ResetActiveCalibrationUseCase = koin.get()
+        assertNotNull(resetActiveCalibration)
     }
 }
 

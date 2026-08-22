@@ -2,18 +2,11 @@ package com.eli.testai.core.model
 
 import kotlinx.serialization.Serializable
 
-/**
- * Supported trajectory table display units
- */
-@Serializable
-enum class TrajectoryUnitSystem(
-    val distanceUnitSymbol: String,
-    val deviationUnitSymbol: String,
-    val isMetric: Boolean
-) {
-    METRIC("m", "cm", true),
-    IMPERIAL("yd", "in", false)
-}
+@Deprecated(
+    message = "Use MeasurementUnitSystem instead",
+    replaceWith = ReplaceWith("MeasurementUnitSystem")
+)
+typealias TrajectoryUnitSystem = MeasurementUnitSystem
 
 /**
  * Angular correction units
@@ -97,17 +90,17 @@ data class BallisticTrajectoryParams(
     val ballisticCoefficientG1: Float = AmmoTrajectoryPreset.default().defaultBCG1,
     val sightHeightInches: Float = AmmoTrajectoryPreset.default().defaultSightHeightInches,
     val riserHeightInches: Float = 0.0f,
-    val unitSystem: TrajectoryUnitSystem = TrajectoryUnitSystem.METRIC,
+    val unitSystem: MeasurementUnitSystem = MeasurementUnitSystem.IMPERIAL,
     val customDistances: List<Float> = emptyList() // extra distances added by user
 ) {
     val totalSightHeightInches: Float
         get() = sightHeightInches + riserHeightInches
 
     val muzzleVelocityFps: Float
-        get() = muzzleVelocityMps * 3.28084f
+        get() = muzzleVelocityMps * 3.2808399f
 
     val zeroDistanceMeters: Float
-        get() = if (unitSystem.isMetric) zeroDistance else zeroDistance / 1.09361f
+        get() = if (unitSystem.isMetric) zeroDistance else zeroDistance * 0.9144f
 
     val sightHeightCm: Float
         get() = totalSightHeightInches * 2.54f

@@ -42,8 +42,9 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedCont
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.components.BallisticUnitTextField
 import com.eli.testai.core.model.AmmoTrajectoryPreset
+import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.RiserPreset
-import com.eli.testai.core.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.core.ui.mapper.displayName
@@ -91,7 +92,7 @@ fun BallisticTableSetupCard(
                     ),
                     selectedIndex = if (state.isMetric) 1 else 0,
                     onItemSelected = { index ->
-                        val newSystem = if (index == 1) TrajectoryUnitSystem.METRIC else TrajectoryUnitSystem.IMPERIAL
+                        val newSystem = if (index == 1) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
                         if (newSystem != state.params.unitSystem) {
                             onAction(BallisticTableUiAction.ToggleUnitSystem(newSystem))
                         }

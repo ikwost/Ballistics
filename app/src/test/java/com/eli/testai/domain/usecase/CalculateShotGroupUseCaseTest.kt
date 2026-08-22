@@ -206,7 +206,7 @@ class CalculateShotGroupUseCaseTest {
 
         assertTrue(result is Result.Success)
         val data = (result as Result.Success).data
-        assertEquals(-2.7f, data.expectedTrajectoryOffsetInches, 0.01f)
+        assertEquals(-2.26f, data.expectedTrajectoryOffsetInches, 0.05f)
     }
 
     @Test

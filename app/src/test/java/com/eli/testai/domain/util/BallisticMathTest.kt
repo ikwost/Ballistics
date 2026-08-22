@@ -78,7 +78,7 @@ class BallisticMathTest {
             zeroDistanceYards = 100f,
             sightHeightInches = 3.6f
         )
-        assertEquals(-2.7f, offset, 0.01f)
+        assertEquals(-2.26f, offset, 0.05f)
     }
 
     @Test

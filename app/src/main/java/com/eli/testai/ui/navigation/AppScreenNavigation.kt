@@ -13,7 +13,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -221,7 +220,6 @@ fun AppScreenNavigation(
                     entry<AppDestinations.AddProfile> { navKey ->
                         AddProfileScreen(
                             profileId = navKey.profileId,
-                            activeCalibration = (targetViewModel.uiState.collectAsState().value as? TargetAnalysisUiState.Success)?.calibration,
                             onNavigateBack = {
                                 backStack.removeLastOrNull()
                             },

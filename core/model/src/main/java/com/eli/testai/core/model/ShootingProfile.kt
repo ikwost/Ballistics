@@ -18,8 +18,20 @@ data class ShootingProfile(
     val riserHeightInches: Float = 0.0f,
     val zeroDistanceYards: Float = 100.0f,
     val ballisticCoefficient: Float = 0.243f,
+    val distanceUnitName: String = DistanceUnit.YARDS.name,
     val notes: String = "",
     val imageUri: String? = null,
     val isActive: Boolean = false,
     val timestampEpochMillis: Long = System.currentTimeMillis()
 )
+
+val ShootingProfile.unitSystem: MeasurementUnitSystem
+    get() {
+        val distUnit = DistanceUnit.fromValue(distanceUnitName)
+        val scaleUnit = MeasurementUnit.fromValue(unitSymbol)
+        return if (distUnit == DistanceUnit.METERS || scaleUnit == MeasurementUnit.CENTIMETERS) {
+            MeasurementUnitSystem.METRIC
+        } else {
+            MeasurementUnitSystem.IMPERIAL
+        }
+    }

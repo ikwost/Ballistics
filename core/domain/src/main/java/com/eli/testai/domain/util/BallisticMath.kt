@@ -110,15 +110,29 @@ object BallisticMath {
     fun calculateExpectedTrajectoryOffset(
         distanceYards: Float,
         zeroDistanceYards: Float,
-        sightHeightInches: Float
+        sightHeightInches: Float,
+        velocityFps: Float? = null,
+        ballisticCoefficient: Float? = null
     ): Float {
-        val dt = distanceYards
-        val dz = zeroDistanceYards.coerceAtLeast(1.0f)
-        return if (dt < dz) {
-            -sightHeightInches * (1.0f - (dt / dz))
-        } else {
-            0.0f
+        if (kotlin.math.abs(distanceYards - zeroDistanceYards) < 0.5f) {
+            return 0f
         }
+        val effectiveVelocityFps = if (velocityFps != null && velocityFps > 100f) velocityFps else 2750f
+        val effectiveMps = UnitConverterUtil.fpsToMps(effectiveVelocityFps)
+        val effectiveBc = if (ballisticCoefficient != null && ballisticCoefficient > 0.01f) ballisticCoefficient else 0.243f
+
+        val params = com.eli.testai.core.model.BallisticTrajectoryParams(
+            zeroDistance = zeroDistanceYards,
+            muzzleVelocityMps = effectiveMps,
+            ballisticCoefficientG1 = effectiveBc,
+            sightHeightInches = sightHeightInches,
+            riserHeightInches = 0f,
+            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.IMPERIAL,
+            customDistances = listOf(distanceYards)
+        )
+        val trajectory = BallisticTrajectoryMath.calculateTrajectory(params)
+        val matchingPoint = trajectory.points.find { kotlin.math.abs(it.distance - distanceYards) < 1f }
+        return matchingPoint?.deviationInches ?: 0f
     }
 
     fun calculateTurretClicks(
@@ -131,10 +145,10 @@ object BallisticMath {
 }
 
 // Unit Conversion & Precision Rounding Extension Functions
-fun Float.yardsToMeters(): Float = this * 0.9144f
-fun Float.metersToYards(): Float = this / 0.9144f
-fun Float.fpsToMps(): Float = this * 0.3048f
-fun Float.mpsToFps(): Float = this / 0.3048f
+fun Float.yardsToMeters(): Float = UnitConverterUtil.convertYardsToMeters(this)
+fun Float.metersToYards(): Float = UnitConverterUtil.convertMetersToYards(this)
+fun Float.fpsToMps(): Float = UnitConverterUtil.fpsToMps(this)
+fun Float.mpsToFps(): Float = UnitConverterUtil.mpsToFps(this)
 
 fun Float.roundToDecimals(decimals: Int): String {
     val pattern = "%.${decimals.coerceAtLeast(0)}f"

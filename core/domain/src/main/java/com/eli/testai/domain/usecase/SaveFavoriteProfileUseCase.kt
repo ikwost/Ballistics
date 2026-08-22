@@ -69,6 +69,7 @@ class SaveFavoriteProfileUseCase (
             riserHeightInches = input.riserHeightInches,
             zeroDistanceYards = input.zeroDistanceYards,
             ballisticCoefficient = input.ballisticCoefficient,
+            distanceUnitName = input.distanceUnitName,
             notes = input.notes,
             imageUri = input.imageUri,
             isActive = true,

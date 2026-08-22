@@ -17,6 +17,7 @@ fun TargetAnalysisEntity.toShootingProfile(): ShootingProfile = ShootingProfile(
     riserHeightInches = riserHeightInches,
     zeroDistanceYards = zeroDistanceYards,
     ballisticCoefficient = ballisticCoefficient,
+    distanceUnitName = distanceUnitName,
     notes = notes,
     imageUri = imageUri,
     isActive = isActive,
@@ -43,8 +44,10 @@ fun ShootingProfile.toEntity(): TargetAnalysisEntity = TargetAnalysisEntity(
     riserHeightInches = riserHeightInches,
     zeroDistanceYards = zeroDistanceYards,
     ballisticCoefficient = ballisticCoefficient,
+    distanceUnitName = distanceUnitName,
     notes = notes,
     imageUri = imageUri,
-    isActive = isActive
+    isActive = isActive,
+    isSession = false
 )
 

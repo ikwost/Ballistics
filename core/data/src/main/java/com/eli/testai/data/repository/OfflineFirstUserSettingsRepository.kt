@@ -21,6 +21,9 @@ import com.eli.testai.core.model.ThemeMode
 import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.core.model.defaultDistanceUnit
+import com.eli.testai.core.model.defaultScaleUnit
+import com.eli.testai.core.model.defaultTurretIncrement
 import com.eli.testai.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -193,16 +196,12 @@ class OfflineFirstUserSettingsRepository(
         withContext(ioDispatcher) {
             context.settingsDataStore.updateData { current ->
                 val updated = transform(current)
-                // if unit system changes, apply automatic metric/imperial scale conversions
+                // if unit system changes, cascade defaults
                 if (current.unitSystem != updated.unitSystem) {
-                    val scaleUnit = if (updated.unitSystem == MeasurementUnitSystem.METRIC) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
-                    val distanceUnit = if (updated.unitSystem == MeasurementUnitSystem.METRIC) DistanceUnit.METERS else DistanceUnit.YARDS
-                    val turretIncrement = if (updated.unitSystem == MeasurementUnitSystem.METRIC) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
                     updated.copy(
-                        scaleUnit = scaleUnit,
-                        distanceUnit = distanceUnit,
-                        turretIncrement = turretIncrement,
-                        hideInlineMetricButtons = true
+                        scaleUnit = updated.unitSystem.defaultScaleUnit,
+                        distanceUnit = updated.unitSystem.defaultDistanceUnit,
+                        turretIncrement = updated.unitSystem.defaultTurretIncrement
                     )
                 } else {
                     updated

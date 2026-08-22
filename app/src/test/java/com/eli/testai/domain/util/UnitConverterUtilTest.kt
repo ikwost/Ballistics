@@ -40,14 +40,14 @@ class UnitConverterUtilTest {
     }
 
     @Test
-    fun `formatDistanceValue formats according to unit system`() {
-        assertEquals("91.4", UnitConverterUtil.formatDistanceValue(100f, DistanceUnit.METERS))
+    fun `formatDistanceValue formats without altering numerical value`() {
+        assertEquals("100", UnitConverterUtil.formatDistanceValue(100f, DistanceUnit.METERS))
         assertEquals("100", UnitConverterUtil.formatDistanceValue(100f, DistanceUnit.YARDS))
     }
 
     @Test
-    fun `parseDistanceToYards parses metric and imperial strings`() {
-        assertEquals(109.361f, UnitConverterUtil.parseDistanceToYards("100", DistanceUnit.METERS)!!, 0.1f)
+    fun `parseDistanceToYards parses numeric strings cleanly`() {
+        assertEquals(100f, UnitConverterUtil.parseDistanceToYards("100", DistanceUnit.METERS)!!, 0.01f)
         assertEquals(100f, UnitConverterUtil.parseDistanceToYards("100", DistanceUnit.YARDS)!!, 0.01f)
         assertNull(UnitConverterUtil.parseDistanceToYards("invalid", DistanceUnit.METERS))
     }
@@ -57,6 +57,20 @@ class UnitConverterUtilTest {
         assertEquals("123.45", UnitConverterUtil.filterDecimal("123.4567", 2))
         assertEquals("100", UnitConverterUtil.filterDecimal("100abc", 2))
         assertEquals("50.5", UnitConverterUtil.filterDecimal("50.5", 2))
+    }
+
+    @Test
+    fun `inchesToCm and cmToInches conversion accuracy`() {
+        assertEquals(2.54f, UnitConverterUtil.inchesToCm(1f), 0.001f)
+        assertEquals(1f, UnitConverterUtil.cmToInches(2.54f), 0.001f)
+    }
+
+    @Test
+    fun `moaToMil and milToMoa conversion accuracy`() {
+        val moa = 3.43775f
+        val mil = UnitConverterUtil.moaToMil(moa)
+        assertEquals(1.0f, mil, 0.01f)
+        assertEquals(moa, UnitConverterUtil.milToMoa(mil), 0.01f)
     }
 
     @Test

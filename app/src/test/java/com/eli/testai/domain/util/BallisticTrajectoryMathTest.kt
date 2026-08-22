@@ -1,7 +1,7 @@
 package com.eli.testai.domain.util
 
 import com.eli.testai.core.model.BallisticTrajectoryParams
-import com.eli.testai.core.model.TrajectoryUnitSystem
+import com.eli.testai.core.model.MeasurementUnitSystem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -16,7 +16,7 @@ class BallisticTrajectoryMathTest {
             ballisticCoefficientG1 = 0.245f,
             sightHeightInches = 1.5f,
             zeroDistance = 100f,
-            unitSystem = TrajectoryUnitSystem.METRIC,
+            unitSystem = MeasurementUnitSystem.METRIC,
             customDistances = listOf(150f)
         )
 
@@ -43,8 +43,8 @@ class BallisticTrajectoryMathTest {
             muzzleVelocityMps = 850f,
             ballisticCoefficientG1 = 0.450f,
             sightHeightInches = 1.5f,
-            zeroDistance = 91.44f, // 100 yards in meters
-            unitSystem = TrajectoryUnitSystem.IMPERIAL
+            zeroDistance = 100f, // 100 yards
+            unitSystem = MeasurementUnitSystem.IMPERIAL
         )
 
         val result = BallisticTrajectoryMath.calculateTrajectory(params)
@@ -62,7 +62,7 @@ class BallisticTrajectoryMathTest {
             ballisticCoefficientG1 = 0.300f,
             sightHeightInches = 1.5f,
             zeroDistance = 200f,
-            unitSystem = TrajectoryUnitSystem.METRIC
+            unitSystem = MeasurementUnitSystem.METRIC
         )
 
         val result = BallisticTrajectoryMath.calculateTrajectory(params)

@@ -32,9 +32,11 @@ class ShootingProfileMapperTest {
             riserHeightInches = 1.5f,
             zeroDistanceYards = 100f,
             ballisticCoefficient = 0.462f,
+            distanceUnitName = "METERS",
             notes = "Cold bore shot included",
             imageUri = "file:///test/image.jpg",
-            isActive = true
+            isActive = true,
+            isSession = false
         )
 
         val profile = entity.toShootingProfile()
@@ -47,6 +49,7 @@ class ShootingProfileMapperTest {
         assertEquals("168", profile.bulletGrain)
         assertEquals("2650", profile.velocityFps)
         assertEquals(0.462f, profile.ballisticCoefficient)
+        assertEquals("METERS", profile.distanceUnitName)
         assertEquals("Cold bore shot included", profile.notes)
         assertTrue(profile.isActive)
     }
@@ -67,6 +70,7 @@ class ShootingProfileMapperTest {
             riserHeightInches = 1.5f,
             zeroDistanceYards = 100f,
             ballisticCoefficient = 0.625f,
+            distanceUnitName = "METERS",
             notes = "Match load test",
             imageUri = null,
             isActive = false,
@@ -82,6 +86,8 @@ class ShootingProfileMapperTest {
         assertEquals("140", entity.bulletGrain)
         assertEquals("2710", entity.velocityFps)
         assertEquals(0.625f, entity.ballisticCoefficient)
+        assertEquals("METERS", entity.distanceUnitName)
         assertEquals("Match load test", entity.notes)
+        assertEquals(false, entity.isSession)
     }
 }

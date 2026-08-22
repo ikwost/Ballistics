@@ -11,13 +11,32 @@ import kotlin.math.roundToInt
  */
 object UnitConverterUtil {
 
-    fun convertYardsToMeters(yards: Float): Float = yards * 0.9144f
+    const val METERS_PER_YARD = 0.9144f
+    const val YARDS_PER_METER = 1.0936133f
+    const val CM_PER_INCH = 2.54f
+    const val INCHES_PER_CM = 0.393700787f
+    const val MPS_PER_FPS = 0.3048f
+    const val FPS_PER_MPS = 3.2808399f
+    const val MOA_FACTOR_AT_100_YARDS = 1.04719755f
+    const val MIL_FACTOR_AT_100_YARDS = 3.6f
+    const val MOA_PER_MIL = 3.4377468f
+    const val MIL_PER_MOA = 0.2908882f
 
-    fun convertMetersToYards(meters: Float): Float = meters / 0.9144f
+    fun convertYardsToMeters(yards: Float): Float = yards * METERS_PER_YARD
 
-    fun fpsToMps(fps: Float): Float = fps * 0.3048f
+    fun convertMetersToYards(meters: Float): Float = meters * YARDS_PER_METER
 
-    fun mpsToFps(mps: Float): Float = mps / 0.3048f
+    fun inchesToCm(inches: Float): Float = inches * CM_PER_INCH
+
+    fun cmToInches(cm: Float): Float = cm * INCHES_PER_CM
+
+    fun fpsToMps(fps: Float): Float = fps * MPS_PER_FPS
+
+    fun mpsToFps(mps: Float): Float = mps * FPS_PER_MPS
+
+    fun moaToMil(moa: Float): Float = moa * MIL_PER_MOA
+
+    fun milToMoa(mil: Float): Float = mil * MOA_PER_MIL
 
     fun convertYardsToMetersString(yards: Float): String {
         val meters = convertYardsToMeters(yards)
@@ -55,21 +74,12 @@ object UnitConverterUtil {
         }
     }
 
-    fun formatDistanceValue(rawYards: Float, unit: DistanceUnit): String {
-        return if (unit == DistanceUnit.METERS) {
-            convertYardsToMetersString(rawYards)
-        } else {
-            formatWholeOrDecimal(rawYards)
-        }
+    fun formatDistanceValue(rawDistance: Float, unit: DistanceUnit = DistanceUnit.YARDS): String {
+        return formatWholeOrDecimal(rawDistance)
     }
 
-    fun parseDistanceToYards(distanceStr: String, unit: DistanceUnit): Float? {
-        val raw = distanceStr.toFloatOrNull() ?: return null
-        return if (unit == DistanceUnit.METERS) {
-            raw * 1.09361f
-        } else {
-            raw
-        }
+    fun parseDistanceToYards(distanceStr: String, unit: DistanceUnit = DistanceUnit.YARDS): Float? {
+        return distanceStr.toFloatOrNull()
     }
 
     fun filterDecimal(input: String, maxDecimals: Int): String {

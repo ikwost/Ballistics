@@ -79,7 +79,9 @@ class CalculateShotGroupUseCase (
         val expectedTrajectoryOffsetInches = BallisticMath.calculateExpectedTrajectoryOffset(
             distanceYards = calibration.distanceYards,
             zeroDistanceYards = calibration.zeroDistanceYards,
-            sightHeightInches = calibration.sightHeightInches
+            sightHeightInches = calibration.sightHeightInches,
+            velocityFps = calibration.metadata.velocityFps.toFloatOrNull(),
+            ballisticCoefficient = calibration.metadata.ballisticCoefficient
         )
 
         val netElevationOffsetInches = mpiOffsetInches.yInches - expectedTrajectoryOffsetInches

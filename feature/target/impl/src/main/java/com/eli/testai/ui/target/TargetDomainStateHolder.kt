@@ -1,6 +1,8 @@
 package com.eli.testai.ui.target
 
 import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
@@ -57,27 +59,42 @@ internal class TargetDomainStateHolder(
     }.distinctUntilChanged()
 
     fun applyProfile(profile: ShootingProfile) {
-        val matchedCaliber = CaliberPreset.entries.find { it.name == profile.caliberName }
-            ?: CaliberPreset.default()
-        val matchedTurret = TurretIncrement.entries.find { it.name == profile.turretIncrementName }
-            ?: TurretIncrement.MOA_QUARTER
-        val matchedUnit = MeasurementUnit.entries.find { it.name == profile.unitSymbol }
-            ?: MeasurementUnit.INCHES
+        val matchedGunType = GunTypePreset.fromValue(profile.gunTypeName)
+        val matchedCaliber = CaliberPreset.fromValue(profile.caliberName)
+        val matchedTurret = TurretIncrement.fromString(profile.turretIncrementName)
+        val matchedUnit = MeasurementUnit.fromValue(profile.unitSymbol)
+        val matchedDistanceUnit = DistanceUnit.fromValue(profile.distanceUnitName)
 
         domainState.update { current ->
             val updatedCalibration = current.calibration.copy(
-                distanceValue = profile.distanceYards,
+                gunType = matchedGunType,
                 caliber = matchedCaliber,
                 turretIncrement = matchedTurret,
                 unit = matchedUnit,
+                distanceUnit = matchedDistanceUnit,
+                distanceValue = profile.distanceYards,
+                zeroDistanceValue = profile.zeroDistanceYards,
+                riserHeightInches = profile.riserHeightInches,
                 metadata = current.calibration.metadata.copy(
                     rifleName = profile.title,
                     bulletGrain = profile.bulletGrain,
                     velocityFps = profile.velocityFps,
-                    ballisticCoefficient = profile.ballisticCoefficient
+                    ballisticCoefficient = profile.ballisticCoefficient,
+                    weatherNotes = profile.notes
                 )
             )
             current.copy(calibration = updatedCalibration)
+        }
+    }
+
+    fun applyUserSettings(settings: com.eli.testai.core.model.UserSettings) {
+        domainState.update { current ->
+            val updated = current.calibration.copy(
+                unit = settings.scaleUnit,
+                distanceUnit = settings.distanceUnit,
+                turretIncrement = settings.turretIncrement
+            )
+            current.copy(calibration = updated)
         }
     }
 
