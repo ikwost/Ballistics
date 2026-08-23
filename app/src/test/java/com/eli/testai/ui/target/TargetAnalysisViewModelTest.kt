@@ -124,6 +124,35 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
+    fun `SetTargetImageUri updates uiState with new targetImageUri`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(null, initial.targetImageUri)
+
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test/scanned_target_123.jpg"))
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals("file:///test/scanned_target_123.jpg", updated.targetImageUri)
+        }
+    }
+
+    @Test
+    fun `ClearTargetImage resets targetImageUri to null in uiState`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem() // initial
+
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test/image.jpg"))
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals("file:///test/image.jpg", updated.targetImageUri)
+
+            viewModel.onAction(TargetAnalysisUiAction.ClearTargetImage)
+            val cleared = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(null, cleared.targetImageUri)
+        }
+    }
+
+    @Test
     fun `SetZoomScale updates zoomScale without resetting calibration`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())

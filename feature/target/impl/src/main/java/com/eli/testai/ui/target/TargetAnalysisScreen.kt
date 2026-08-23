@@ -264,6 +264,12 @@ private fun TargetAnalysisSuccessContent(
                     isMagicColorEnabled = successState.isMagicColorEnabled,
                     isQuadValid = successState.isQuadValid,
                     isScannerProcessing = successState.isScannerProcessing,
+                    isImportingPhoto = launcherHolder.isImportingPhoto,
+                    onImageLoadError = { errorMsg ->
+                        scope.launch {
+                            snackbarHostState.showSnackbar(errorMsg)
+                        }
+                    },
                     onStartScannerEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartScannerEdit(w, h, bw, bh)) },
                     onUpdateScannerCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateScannerCorner(idx, offset)) },
                     onToggleMagicColor = { onAction(TargetAnalysisUiAction.ToggleMagicColor) },

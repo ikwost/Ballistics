@@ -23,12 +23,34 @@ class TargetImageFileHelper (
     ): Uri = withContext(ioDispatcher) {
         try {
             val file = File(context.cacheDir, "${prefix}${System.currentTimeMillis()}.jpg")
-            context.contentResolver.openInputStream(sourceUri)?.use { input ->
+            var bytesCopied = 0L
+            val inputStream = try {
+                context.contentResolver.openInputStream(sourceUri)
+            } catch (_: Exception) {
+                null
+            } ?: if (sourceUri.scheme == "file" && sourceUri.path != null) {
+                try {
+                    val srcFile = File(sourceUri.path!!)
+                    if (srcFile.exists()) java.io.FileInputStream(srcFile) else null
+                } catch (_: Exception) {
+                    null
+                }
+            } else null
+
+            inputStream?.use { input ->
                 FileOutputStream(file).use { output ->
-                    input.copyTo(output)
+                    bytesCopied = input.copyTo(output)
                 }
             }
-            Uri.fromFile(file)
+
+            if (bytesCopied > 0L && file.exists() && file.length() > 0L) {
+                Uri.fromFile(file)
+            } else {
+                if (file.exists()) {
+                    file.delete()
+                }
+                sourceUri
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             sourceUri

@@ -1,5 +1,6 @@
 package com.eli.testai.ui.target.components.canvas
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -56,6 +57,8 @@ fun TargetCanvasOverlay(
     isMagicColorEnabled: Boolean = false,
     isQuadValid: Boolean = true,
     isScannerProcessing: Boolean = false,
+    isImportingPhoto: Boolean = false,
+    onImageLoadError: (String) -> Unit = {},
     onTap: (Offset) -> Unit,
     onDragP1: ((Offset) -> Unit)? = null,
     onDragP2: ((Offset) -> Unit)? = null,
@@ -157,10 +160,18 @@ fun TargetCanvasOverlay(
     val currentZoomScale by rememberUpdatedState(zoomScale)
     val currentPanOffset by rememberUpdatedState(panOffset)
 
-    val targetBitmap = rememberTargetBitmap(
+    val bitmapState = rememberTargetBitmapState(
         targetImageUri = targetImageUri,
-        imageRotationDegrees = imageRotationDegrees
+        imageRotationDegrees = imageRotationDegrees,
+        isExternalProcessing = isScannerProcessing || isImportingPhoto
     )
+
+    val currentOnImageLoadError by rememberUpdatedState(onImageLoadError)
+    LaunchedEffect(bitmapState) {
+        if (bitmapState is TargetBitmapState.Error) {
+            currentOnImageLoadError(bitmapState.message)
+        }
+    }
 
     val bulletRadiusPixels = remember(currentCalibration) {
         val cal = currentCalibration
@@ -222,163 +233,182 @@ fun TargetCanvasOverlay(
             .clipToBounds(),
         contentAlignment = Alignment.Center
     ) {
-        val gridTertiaryColor = MaterialTheme.colorScheme.tertiary
-        val calibrationAccentColor = MaterialTheme.colorScheme.primary
-        val secondaryAccentColor = MaterialTheme.colorScheme.secondary
-        val errorColor = MaterialTheme.colorScheme.error
-        val dot1Label = androidx.compose.ui.res.stringResource(com.eli.testai.core.common.R.string.cd_dot_1)
-        val dot2Label = androidx.compose.ui.res.stringResource(com.eli.testai.core.common.R.string.cd_dot_2)
-
-        Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-                .onSizeChanged { canvasSize = it.toSize() }
-                .graphicsLayer(
-                    scaleX = zoomScale,
-                    scaleY = zoomScale,
-                    translationX = panOffset.x,
-                    translationY = panOffset.y
-                )
-                .pointerInput(isScannerMode, mode, targetBitmap) {
-                    detectTargetCanvasGestures(
-                        isScannerMode = isScannerMode,
-                        mode = mode,
-                        bitmapWidth = targetBitmap?.width ?: 1000,
-                        bitmapHeight = targetBitmap?.height ?: 1000,
-                        getCalibration = { currentCalibration },
-                        getImpacts = { currentImpacts },
-                        getGroups = { currentGroups },
-                        getActiveGroupIndex = { currentActiveGroupIndex },
-                        getScannerQuad = { currentScannerQuad },
-                        getZoomScale = { currentZoomScale },
-                        getPanOffset = { currentPanOffset },
-                        onZoomChange = { zoomScale = it },
-                        onPanChange = { panOffset = it },
-                        onActiveTouchPosChange = { activeTouchPos = it },
-                        onTap = { currentOnTap(it) },
-                        onDragP1 = currentOnDragP1,
-                        onDragP2 = currentOnDragP2,
-                        onDragImpact = currentOnDragImpact,
-                        onUpdateScannerCorner = { idx, offset -> currentOnUpdateScannerCorner(idx, offset) }
-                    )
+        Crossfade(
+            targetState = bitmapState,
+            animationSpec = tween(durationMillis = 180),
+            label = "targetBitmapCrossfade",
+            modifier = Modifier.fillMaxSize()
+        ) { state ->
+            when (state) {
+                is TargetBitmapState.Loading -> {
+                    TargetCanvasLoadingOverlay()
                 }
-        ) {
-            if (targetBitmap != null) {
-                drawTargetImage(targetBitmap)
+                is TargetBitmapState.Empty, is TargetBitmapState.Error -> {
+                    if (!isScannerMode) {
+                        TargetCanvasEmptyState(
+                            onLaunchMlKitScanner = onLaunchMlKitScanner,
+                            onPickGalleryPhoto = onPickGalleryPhoto,
+                            onTakeCameraPhoto = onTakeCameraPhoto
+                        )
+                    }
+                }
+                is TargetBitmapState.Success -> {
+                    val targetBitmap = state.bitmap
+                    val gridTertiaryColor = MaterialTheme.colorScheme.tertiary
+                    val calibrationAccentColor = MaterialTheme.colorScheme.primary
+                    val secondaryAccentColor = MaterialTheme.colorScheme.secondary
+                    val errorColor = MaterialTheme.colorScheme.error
+                    val dot1Label = androidx.compose.ui.res.stringResource(com.eli.testai.core.common.R.string.cd_dot_1)
+                    val dot2Label = androidx.compose.ui.res.stringResource(com.eli.testai.core.common.R.string.cd_dot_2)
+
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Canvas(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .onSizeChanged { canvasSize = it.toSize() }
+                                .graphicsLayer(
+                                    scaleX = zoomScale,
+                                    scaleY = zoomScale,
+                                    translationX = panOffset.x,
+                                    translationY = panOffset.y
+                                )
+                                .pointerInput(isScannerMode, mode, targetBitmap) {
+                                    detectTargetCanvasGestures(
+                                        isScannerMode = isScannerMode,
+                                        mode = mode,
+                                        bitmapWidth = targetBitmap.width,
+                                        bitmapHeight = targetBitmap.height,
+                                        getCalibration = { currentCalibration },
+                                        getImpacts = { currentImpacts },
+                                        getGroups = { currentGroups },
+                                        getActiveGroupIndex = { currentActiveGroupIndex },
+                                        getScannerQuad = { currentScannerQuad },
+                                        getZoomScale = { currentZoomScale },
+                                        getPanOffset = { currentPanOffset },
+                                        onZoomChange = { zoomScale = it },
+                                        onPanChange = { panOffset = it },
+                                        onActiveTouchPosChange = { activeTouchPos = it },
+                                        onTap = { currentOnTap(it) },
+                                        onDragP1 = currentOnDragP1,
+                                        onDragP2 = currentOnDragP2,
+                                        onDragImpact = currentOnDragImpact,
+                                        onUpdateScannerCorner = { idx, offset -> currentOnUpdateScannerCorner(idx, offset) }
+                                    )
+                                }
+                        ) {
+                            drawTargetImage(targetBitmap)
+
+                            drawPhysicalTargetGrid(
+                                targetBitmap = targetBitmap,
+                                calibration = calibration,
+                                showTargetGrid = showTargetGrid,
+                                gridTertiaryColor = gridTertiaryColor
+                            )
+
+                            drawCalibrationOverlay(
+                                mode = mode,
+                                targetBitmap = targetBitmap,
+                                calibration = calibration,
+                                calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
+                                textMeasurer = textMeasurer,
+                                dot1Label = dot1Label,
+                                dot2Label = dot2Label,
+                                calibrationDotStyle = calibrationDotStyle,
+                                showImpactNumbers = showImpactNumbersOnCanvas
+                            )
+
+                            drawShotGroupsOverlay(
+                                targetBitmap = targetBitmap,
+                                isScannerMode = isScannerMode,
+                                groups = groups,
+                                activeGroupIndex = activeGroupIndex,
+                                calibration = calibration,
+                                secondaryAccentColor = secondaryAccentColor,
+                                textMeasurer = textMeasurer,
+                                aimDotStyle = aimDotStyle,
+                                shotDotStyle = shotDotStyle,
+                                aimDotColorOverride = aimDotColor,
+                                shotDotColorOverride = shotDotColor,
+                                moaDotStyle = moaDotStyle,
+                                moaDotColorOverride = moaDotColor,
+                                showImpactNumbers = showImpactNumbersOnCanvas
+                            )
+
+                            drawScannerQuadOverlay(
+                                isScannerMode = isScannerMode,
+                                scannerQuad = scannerQuad,
+                                isQuadValid = isQuadValid,
+                                gridTertiaryColor = gridTertiaryColor,
+                                errorColor = errorColor
+                            )
+                        }
+
+                        if (activeTouchPos != null) {
+                            Canvas(
+                                modifier = Modifier.fillMaxSize()
+                            ) {
+                                drawTouchPreviewIndicator(
+                                    activeTouchPos = activeTouchPos,
+                                    targetBitmap = targetBitmap,
+                                    isScannerMode = isScannerMode,
+                                    mode = mode,
+                                    calibration = calibration,
+                                    groups = groups,
+                                    activeGroupIndex = activeGroupIndex,
+                                    calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
+                                    gridTertiaryColor = gridTertiaryColor,
+                                    textMeasurer = textMeasurer,
+                                    loupeCenterXOverride = animatedLoupeX,
+                                    zoomScale = currentZoomScale,
+                                    calibrationDotStyle = calibrationDotStyle,
+                                    aimDotStyle = aimDotStyle,
+                                    shotDotStyle = shotDotStyle,
+                                    aimDotColorOverride = aimDotColor,
+                                    shotDotColorOverride = shotDotColor,
+                                    showImpactNumbers = showImpactNumbersOnCanvas
+                                )
+                            }
+                        }
+
+                        if (isScannerMode && bottomOverlayAlpha > 0.01f) {
+                            TargetCanvasScannerControls(
+                                isScannerProcessing = isScannerProcessing,
+                                isQuadValid = isQuadValid,
+                                onDiscardScanner = onDiscardScanner,
+                                onApproveScanner = { onApproveScanner(canvasSize.width, canvasSize.height) },
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .graphicsLayer { alpha = bottomOverlayAlpha }
+                            )
+                        }
+
+                        if (!isScannerMode && sidebarAlpha > 0.01f) {
+                            TargetCanvasActionSidebar(
+                                mode = mode,
+                                targetBitmap = targetBitmap,
+                                zoomScale = zoomScale,
+                                panOffset = panOffset,
+                                onZoomIn = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+                                onZoomOut = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                                onRotatePhoto = { onRotatePhoto(canvasSize.width, canvasSize.height) },
+                                onStartScannerEdit = { onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                                onResetZoom = {
+                                    zoomScale = 1.0f
+                                    panOffset = Offset.Zero
+                                },
+                                onBack = onBack,
+                                onToggleStatsCard = onToggleStatsCard,
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .graphicsLayer { alpha = sidebarAlpha }
+                            )
+                        }
+                    }
+                }
             }
-
-            drawPhysicalTargetGrid(
-                targetBitmap = targetBitmap,
-                calibration = calibration,
-                showTargetGrid = showTargetGrid,
-                gridTertiaryColor = gridTertiaryColor
-            )
-
-            drawCalibrationOverlay(
-                mode = mode,
-                targetBitmap = targetBitmap,
-                calibration = calibration,
-                calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
-                textMeasurer = textMeasurer,
-                dot1Label = dot1Label,
-                dot2Label = dot2Label,
-                calibrationDotStyle = calibrationDotStyle,
-                showImpactNumbers = showImpactNumbersOnCanvas
-            )
-
-            drawShotGroupsOverlay(
-                targetBitmap = targetBitmap,
-                isScannerMode = isScannerMode,
-                groups = groups,
-                activeGroupIndex = activeGroupIndex,
-                calibration = calibration,
-                secondaryAccentColor = secondaryAccentColor,
-                textMeasurer = textMeasurer,
-                aimDotStyle = aimDotStyle,
-                shotDotStyle = shotDotStyle,
-                aimDotColorOverride = aimDotColor,
-                shotDotColorOverride = shotDotColor,
-                moaDotStyle = moaDotStyle,
-                moaDotColorOverride = moaDotColor,
-                showImpactNumbers = showImpactNumbersOnCanvas
-            )
-
-            drawScannerQuadOverlay(
-                isScannerMode = isScannerMode,
-                scannerQuad = scannerQuad,
-                isQuadValid = isQuadValid,
-                gridTertiaryColor = gridTertiaryColor,
-                errorColor = errorColor
-            )
-        }
-
-        if (activeTouchPos != null && targetBitmap != null) {
-            Canvas(
-                modifier = Modifier.fillMaxSize()
-            ) {
-                drawTouchPreviewIndicator(
-                    activeTouchPos = activeTouchPos,
-                    targetBitmap = targetBitmap,
-                    isScannerMode = isScannerMode,
-                    mode = mode,
-                    calibration = calibration,
-                    groups = groups,
-                    activeGroupIndex = activeGroupIndex,
-                    calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
-                    gridTertiaryColor = gridTertiaryColor,
-                    textMeasurer = textMeasurer,
-                    loupeCenterXOverride = animatedLoupeX,
-                    zoomScale = currentZoomScale,
-                    calibrationDotStyle = calibrationDotStyle,
-                    aimDotStyle = aimDotStyle,
-                    shotDotStyle = shotDotStyle,
-                    aimDotColorOverride = aimDotColor,
-                    shotDotColorOverride = shotDotColor,
-                    showImpactNumbers = showImpactNumbersOnCanvas
-                )
-            }
-        }
-
-        if (targetBitmap != null && isScannerMode && bottomOverlayAlpha > 0.01f) {
-            TargetCanvasScannerControls(
-                isScannerProcessing = isScannerProcessing,
-                isQuadValid = isQuadValid,
-                onDiscardScanner = onDiscardScanner,
-                onApproveScanner = { onApproveScanner(canvasSize.width, canvasSize.height) },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .graphicsLayer { alpha = bottomOverlayAlpha }
-            )
-        }
-
-        if (targetBitmap != null && !isScannerMode && sidebarAlpha > 0.01f) {
-            TargetCanvasActionSidebar(
-                mode = mode,
-                targetBitmap = targetBitmap,
-                zoomScale = zoomScale,
-                panOffset = panOffset,
-                onZoomIn = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
-                onZoomOut = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
-                onRotatePhoto = { onRotatePhoto(canvasSize.width, canvasSize.height) },
-                onStartScannerEdit = { onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
-                onResetZoom = {
-                    zoomScale = 1.0f
-                    panOffset = Offset.Zero
-                },
-                onBack = onBack,
-                onToggleStatsCard = onToggleStatsCard,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .graphicsLayer { alpha = sidebarAlpha }
-            )
-        }
-
-        if (targetBitmap == null && !isScannerMode) {
-            TargetCanvasEmptyState(
-                onLaunchMlKitScanner = onLaunchMlKitScanner,
-                onPickGalleryPhoto = onPickGalleryPhoto,
-                onTakeCameraPhoto = onTakeCameraPhoto
-            )
         }
     }
 }

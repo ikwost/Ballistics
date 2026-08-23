@@ -14,13 +14,13 @@ import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.util.UUID
 
 internal data class TargetDomainCalculationResult(
+    val targetImageUri: String?,
     val calibration: TargetCalibration,
     val groups: List<ShotGroup>,
     val imageRotationDegrees: Float
@@ -34,9 +34,9 @@ internal class TargetDomainStateHolder(
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
-    val calculatedGroupsFlow: Flow<List<ShotGroup>> = domainState
+    val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = domainState
         .map { domain ->
-            domain.groups.map { group ->
+            val calculatedGroups = domain.groups.map { group ->
                 val res = calculateShotGroupUseCase(
                     impacts = group.impacts,
                     calibration = domain.calibration,
@@ -44,19 +44,14 @@ internal class TargetDomainStateHolder(
                 )
                 group.copy(result = res.getOrNull())
             }
+            TargetDomainCalculationResult(
+                targetImageUri = domain.targetImageUri,
+                calibration = domain.calibration,
+                groups = calculatedGroups,
+                imageRotationDegrees = domain.imageRotationDegrees
+            )
         }
         .distinctUntilChanged()
-
-    val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = combine(
-        domainState,
-        calculatedGroupsFlow
-    ) { domain, calculatedGroups ->
-        TargetDomainCalculationResult(
-            calibration = domain.calibration,
-            groups = calculatedGroups,
-            imageRotationDegrees = domain.imageRotationDegrees
-        )
-    }.distinctUntilChanged()
 
     fun applyProfile(profile: ShootingProfile) {
         val matchedGunType = GunTypePreset.fromValue(profile.gunTypeName)

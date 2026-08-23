@@ -25,7 +25,8 @@ import java.io.File
 class TargetImageLaunchersHolder(
     val onPickGalleryPhoto: () -> Unit,
     val onTakeCameraPhoto: () -> Unit,
-    val onLaunchMlKitScanner: () -> Unit
+    val onLaunchMlKitScanner: () -> Unit,
+    val isImportingPhoto: Boolean = false
 )
 
 @Composable
@@ -35,14 +36,20 @@ fun rememberTargetImageLaunchers(
 ): TargetImageLaunchersHolder {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var isImportingPhoto by remember { mutableStateOf(false) }
 
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
-        uri?.let { sourceUri ->
+        if (uri != null) {
+            isImportingPhoto = true
             scope.launch {
-                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(sourceUri, "target_photo_") }
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                try {
+                    val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(uri, "target_photo_") }
+                    onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                } finally {
+                    isImportingPhoto = false
+                }
             }
         }
     }
@@ -52,12 +59,22 @@ fun rememberTargetImageLaunchers(
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             val scanResult = GmsDocumentScanningResult.fromActivityResultIntent(result.data)
-            scanResult?.pages?.firstOrNull()?.imageUri?.let { scannedUri ->
+            val scannedUri = scanResult?.pages?.firstOrNull()?.imageUri ?: result.data?.data
+            if (scannedUri != null) {
+                isImportingPhoto = true
                 scope.launch {
-                    val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(scannedUri, "scanned_target_") }
-                    onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
-                    onAction(TargetAnalysisUiAction.ResetCalibration)
-                    snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
+                    try {
+                        val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(scannedUri, "scanned_target_") }
+                        onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                        onAction(TargetAnalysisUiAction.ResetCalibration)
+                        snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
+                    } finally {
+                        isImportingPhoto = false
+                    }
+                }
+            } else {
+                scope.launch {
+                    snackbarHostState.showSnackbar("No scanned image received from Document Scanner")
                 }
             }
         }
@@ -121,9 +138,14 @@ fun rememberTargetImageLaunchers(
         contract = ActivityResultContracts.GetContent()
     ) { sourceUri: Uri? ->
         if (sourceUri != null) {
+            isImportingPhoto = true
             scope.launch {
-                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(sourceUri, "target_photo_") }
-                onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                try {
+                    val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(sourceUri, "target_photo_") }
+                    onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                } finally {
+                    isImportingPhoto = false
+                }
             }
         }
     }
@@ -143,11 +165,12 @@ fun rememberTargetImageLaunchers(
         }
     }
 
-    return remember(onPickGalleryPhoto, onTakeCameraPhoto, onLaunchMlKitScanner) {
+    return remember(onPickGalleryPhoto, onTakeCameraPhoto, onLaunchMlKitScanner, isImportingPhoto) {
         TargetImageLaunchersHolder(
             onPickGalleryPhoto = onPickGalleryPhoto,
             onTakeCameraPhoto = onTakeCameraPhoto,
-            onLaunchMlKitScanner = onLaunchMlKitScanner
+            onLaunchMlKitScanner = onLaunchMlKitScanner,
+            isImportingPhoto = isImportingPhoto
         )
     }
 }

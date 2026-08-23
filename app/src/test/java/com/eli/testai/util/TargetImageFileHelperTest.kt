@@ -75,4 +75,12 @@ class TargetImageFileHelperTest {
         assertTrue(resultFile.name.startsWith("test_prefix_"))
         assertEquals("test data", resultFile.readText())
     }
+
+    @Test
+    fun `copyUriToCacheFile handles invalid uri gracefully`() = runTest(testDispatcher) {
+        val nonExistentUri = Uri.parse("file:///non_existent_folder/fake_image.jpg")
+        val resultUri = helper.copyUriToCacheFile(nonExistentUri, "test_prefix_")
+
+        assertEquals(nonExistentUri, resultUri)
+    }
 }

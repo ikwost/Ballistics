@@ -425,6 +425,7 @@
     <string name="haptic_feedback_desc">Tactile vibration when tapping target canvas</string>
     <string name="auto_magnifier_desc">Show magnified lens loupe when positioning points</string>
     <string name="err_scanner_crop_failed">Failed to crop target image. Please try again.</string>
+    <string name="err_target_image_load_failed">Unable to load target photo. Please choose another image.</string>
     <string name="target_no_photo_selected">No Target Photo Selected</string>
     <string name="target_add_photo_instruction">Add a target photo to calibrate scale &amp; measure shot groups:</string>
     <string name="btn_target_add_photo">Add Target Photo</string>

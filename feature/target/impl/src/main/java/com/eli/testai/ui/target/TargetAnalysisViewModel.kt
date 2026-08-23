@@ -137,7 +137,7 @@ class TargetAnalysisViewModel(
 
         TargetAnalysisUiState.Success(
             mode = toggles.mode,
-            targetImageUri = transientStateManager.currentState.targetImageUri,
+            targetImageUri = domainMath.targetImageUri,
             imageRotationDegrees = domainMath.imageRotationDegrees,
             calibration = domainMath.calibration,
             groups = calculatedGroups.toImmutableList(),
@@ -208,14 +208,14 @@ class TargetAnalysisViewModel(
             }
 
             is TargetAnalysisUiAction.SetTargetImageUri -> {
+                domainStateHolder.setTargetImageUri(action.uriString)
                 transientStateManager.setTargetImageUri(action.uriString)
                 scannerManager.discardScannerState()
-                domainStateHolder.setTargetImageUri(action.uriString)
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
+                domainStateHolder.clearTargetImageUri()
                 transientStateManager.clearTargetImageUri()
                 scannerManager.discardScannerState()
-                domainStateHolder.clearTargetImageUri()
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
                 domainStateHolder.rotateTargetImage(action.canvasWidth, action.canvasHeight)
