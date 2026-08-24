@@ -305,8 +305,11 @@ fun TargetCanvasOverlay(
                                 targetBitmap = targetBitmap,
                                 calibration = calibration,
                                 showTargetGrid = showTargetGrid,
-                                gridTertiaryColor = gridTertiaryColor
+                                gridTertiaryColor = gridTertiaryColor,
+                                zoomScale = zoomScale
                             )
+
+                            val isDraggingCanvas = isTouching || isDebouncedTouching
 
                             drawCalibrationOverlay(
                                 mode = mode,
@@ -317,7 +320,9 @@ fun TargetCanvasOverlay(
                                 dot1Label = dot1Label,
                                 dot2Label = dot2Label,
                                 calibrationDotStyle = calibrationDotStyle,
-                                showImpactNumbers = showImpactNumbersOnCanvas
+                                showImpactNumbers = showImpactNumbersOnCanvas,
+                                isDragging = isDraggingCanvas,
+                                zoomScale = zoomScale
                             )
 
                             drawShotGroupsOverlay(
@@ -334,7 +339,9 @@ fun TargetCanvasOverlay(
                                 shotDotColorOverride = shotDotColor,
                                 moaDotStyle = moaDotStyle,
                                 moaDotColorOverride = moaDotColor,
-                                showImpactNumbers = showImpactNumbersOnCanvas
+                                showImpactNumbers = showImpactNumbersOnCanvas,
+                                isDragging = isDraggingCanvas,
+                                zoomScale = zoomScale
                             )
 
                             drawScannerQuadOverlay(

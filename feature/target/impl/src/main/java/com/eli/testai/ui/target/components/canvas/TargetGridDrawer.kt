@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
 import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
+import com.eli.testai.ui.target.util.TargetZoomMetrics
 import kotlin.math.hypot
 
 private val SHADOW_COLOR = Color(0x44000000)
@@ -18,7 +19,8 @@ fun DrawScope.drawPhysicalTargetGrid(
     targetBitmap: ImageBitmap?,
     calibration: TargetCalibration,
     showTargetGrid: Boolean,
-    gridTertiaryColor: Color
+    gridTertiaryColor: Color,
+    zoomScale: Float = 1.0f
 ) {
     if (!showTargetGrid) return
     val canvasWidth = size.width
@@ -44,18 +46,21 @@ fun DrawScope.drawPhysicalTargetGrid(
         Triple(100f, 0f, 0f)
     }
 
+    val metrics = TargetZoomMetrics.of(zoomScale)
     val minorGridColor = gridTertiaryColor.copy(alpha = 0.47f)
     val majorGridColor = gridTertiaryColor.copy(alpha = 0.80f)
+    val majorStroke = (1.8f * metrics.strokeScale).coerceAtLeast(0.6f)
+    val minorStroke = (1.0f * metrics.strokeScale).coerceAtLeast(0.4f)
 
     var stepX = 0
     var x = startX
     while (x <= canvasWidth) {
         val isMajor = stepX % 5 == 0
-        val strokeW = if (isMajor) 1.8f else 1.0f
+        val strokeW = if (isMajor) majorStroke else minorStroke
         val lineColor = if (isMajor) majorGridColor else minorGridColor
 
-        val startShadow = Offset(x + 1f, 0f)
-        val endShadow = Offset(x + 1f, canvasHeight)
+        val startShadow = Offset(x + 1f * metrics.strokeScale, 0f)
+        val endShadow = Offset(x + 1f * metrics.strokeScale, canvasHeight)
         val startLine = Offset(x, 0f)
         val endLine = Offset(x, canvasHeight)
 
@@ -70,11 +75,11 @@ fun DrawScope.drawPhysicalTargetGrid(
     var y = startY
     while (y <= canvasHeight) {
         val isMajor = stepY % 5 == 0
-        val strokeW = if (isMajor) 1.8f else 1.0f
+        val strokeW = if (isMajor) majorStroke else minorStroke
         val lineColor = if (isMajor) majorGridColor else minorGridColor
 
-        val startShadow = Offset(0f, y + 1f)
-        val endShadow = Offset(canvasWidth, y + 1f)
+        val startShadow = Offset(0f, y + 1f * metrics.strokeScale)
+        val endShadow = Offset(canvasWidth, y + 1f * metrics.strokeScale)
         val startLine = Offset(0f, y)
         val endLine = Offset(canvasWidth, y)
 
@@ -85,4 +90,3 @@ fun DrawScope.drawPhysicalTargetGrid(
         stepY++
     }
 }
-

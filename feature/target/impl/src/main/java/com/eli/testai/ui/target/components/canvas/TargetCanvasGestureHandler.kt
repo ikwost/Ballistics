@@ -11,6 +11,7 @@ import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
 import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.ui.target.util.TargetZoomMetrics
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlin.math.hypot
 
@@ -62,7 +63,10 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         }
 
         var currentPos = clampPos(down.position)
-        val handleRadius = 96f
+        var currentZoom = getZoomScale()
+        var currentPan = getPanOffset()
+        val metrics = TargetZoomMetrics.of(currentZoom)
+        val handleRadius = metrics.handleHitRadius
 
         var isPinching = false
         var totalDragDistance = 0f
@@ -134,9 +138,6 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         } else {
             onActiveTouchPosChange(null)
         }
-
-        var currentZoom = getZoomScale()
-        var currentPan = getPanOffset()
 
         do {
             val event = awaitPointerEvent()
