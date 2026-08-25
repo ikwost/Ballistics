@@ -3,12 +3,12 @@ package com.eli.testai.ui.target
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.core.common.R
 import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.usecase.ModeTransitionValidationResult
@@ -169,7 +169,7 @@ class TargetAnalysisViewModel(
 
         val currentDomain = domainStateHolder.domainState.value
         if (currentDomain.targetImageUri == null) {
-            messageManager.showMessage(R.string.msg_select_photo_first)
+            messageManager.showMessage(AppSnackbar.Target.SelectPhotoFirst)
             return
         }
 
@@ -207,7 +207,7 @@ class TargetAnalysisViewModel(
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
             is TargetAnalysisUiAction.CanvasTap -> handleCanvasTap(action.point)
-            is TargetAnalysisUiAction.ImageLoadFailed -> messageManager.showMessage(action.message)
+            is TargetAnalysisUiAction.ImageLoadFailed -> messageManager.showMessage(AppSnackbar.Target.DynamicImageLoadFailed(action.message))
             is TargetAnalysisUiAction.MessageConsumed -> {
                 messageManager.onMessageConsumed(action.messageId)
             }
@@ -226,10 +226,10 @@ class TargetAnalysisViewModel(
                         transientStateManager.setMode(action.mode)
                     }
                     is ModeTransitionValidationResult.RequiresScaleCalibration -> {
-                        messageManager.showMessage(R.string.msg_calibrate_scale_first)
+                        messageManager.showMessage(AppSnackbar.Target.CalibrateScaleFirst)
                     }
                     is ModeTransitionValidationResult.RequiresAimPoint -> {
-                        messageManager.showMessage(R.string.msg_set_aim_point_first)
+                        messageManager.showMessage(AppSnackbar.Target.SetAimPointFirst)
                     }
                 }
             }
@@ -252,7 +252,7 @@ class TargetAnalysisViewModel(
                             scannerManager.discardScannerState()
                         }
                         is Result.Error -> {
-                            messageManager.showMessage(R.string.err_target_image_load_failed)
+                            messageManager.showMessage(AppSnackbar.Target.ImageLoadFailed)
                         }
                     }
                 }
@@ -421,11 +421,11 @@ class TargetAnalysisViewModel(
                                 transientStateManager.setTargetImageUri(result.data)
                                 domainStateHolder.setTargetImageUri(result.data)
                                 scannerManager.onScanSuccess(result.data)
-                                messageManager.showMessage(R.string.msg_scanned_cropped)
+                                messageManager.showMessage(AppSnackbar.Target.ScannedSuccessfully)
                             }
                             is Result.Error -> {
                                 scannerManager.setProcessing(false)
-                                messageManager.showMessage(R.string.err_scanner_crop_failed)
+                                messageManager.showMessage(AppSnackbar.Target.ScannerCropFailed)
                             }
                         }
                     }
@@ -444,10 +444,10 @@ class TargetAnalysisViewModel(
                     )
                     when (result) {
                         is Result.Success -> {
-                            messageManager.showMessage(R.string.msg_session_saved)
+                            messageManager.showMessage(AppSnackbar.Target.SessionSaved)
                         }
                         is Result.Error -> {
-                            messageManager.showMessage(R.string.err_saving_session)
+                            messageManager.showMessage(AppSnackbar.Target.SessionSaveFailed)
                         }
                     }
                 }

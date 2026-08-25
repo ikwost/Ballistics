@@ -2,8 +2,8 @@ package com.eli.testai.ui.favorites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.core.common.R
 import com.eli.testai.core.model.Result
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.UiMessageManager
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,7 +36,7 @@ class FavoritesViewModel(
         ) as FavoritesUiState
     }
     .onStart { /* Handled by UseCases */ }
-    .catch { messageManager.showMessage(R.string.err_failed_load_profiles) }
+    .catch { messageManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -50,7 +50,7 @@ class FavoritesViewModel(
                     try {
                         useCases.selectActiveProfile(action.profile)
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_failed_load_profiles)
+                        messageManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles)
                     }
                 }
             }
@@ -59,10 +59,10 @@ class FavoritesViewModel(
                     try {
                         val result = useCases.deleteFavoriteProfile(action.id)
                         if (result is Result.Error) {
-                            messageManager.showMessage(R.string.err_failed_delete_profile)
+                            messageManager.showMessage(AppSnackbar.Favorites.FailedToDeleteProfile)
                         }
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_failed_delete_profile)
+                        messageManager.showMessage(AppSnackbar.Favorites.FailedToDeleteProfile)
                     }
                 }
             }

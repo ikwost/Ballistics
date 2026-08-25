@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
@@ -26,6 +25,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.ballistics.BallisticTableRoute
@@ -256,7 +256,7 @@ fun AppScreenNavigation(
                 }
             )
         }
-        SnackbarHost(
+        BallisticSnackbarHost(
             hostState = globalSnackbarHostState,
             modifier = Modifier.align(Alignment.BottomCenter)
         )

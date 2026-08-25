@@ -3,7 +3,6 @@ package com.eli.testai.ui.ballistics
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.core.common.R
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.BallisticTrajectoryParams
 import com.eli.testai.core.model.CaliberPreset
@@ -11,6 +10,7 @@ import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.unitSystem
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.serializedState
 import kotlinx.collections.immutable.toImmutableList
@@ -345,7 +345,7 @@ class BallisticTableViewModel(
                         )
                     }
                 } else {
-                    messageManager.showMessage(R.string.err_invalid_custom_distance)
+                    messageManager.showMessage(AppSnackbar.Ballistics.InvalidCustomDistance)
                 }
             }
             is BallisticTableUiAction.RemoveCustomDistance -> {

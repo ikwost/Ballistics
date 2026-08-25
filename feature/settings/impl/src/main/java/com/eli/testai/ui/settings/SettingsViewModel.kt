@@ -3,8 +3,8 @@ package com.eli.testai.ui.settings
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.testai.core.common.R
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.serializedState
 import kotlinx.collections.immutable.toImmutableList
@@ -48,7 +48,7 @@ class SettingsViewModel(
         ) as SettingsUiState
     }
     .onStart { /* Declarative stream initialization */ }
-    .catch { messageManager.showMessage(R.string.err_settings_load_failed) }
+    .catch { messageManager.showMessage(AppSnackbar.Settings.LoadFailed) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -74,7 +74,7 @@ class SettingsViewModel(
                     try {
                         useCases.applyUnitSystemPreset(action.unitSystem)
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_settings_save_failed)
+                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
                     }
                 }
             }
@@ -83,7 +83,7 @@ class SettingsViewModel(
                     try {
                         useCases.changeTargetMeasurementUnit(action.scaleUnit)
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_settings_save_failed)
+                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
                     }
                 }
             }
@@ -92,7 +92,7 @@ class SettingsViewModel(
                     try {
                         useCases.changeTargetDistanceUnit(action.distanceUnit)
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_settings_save_failed)
+                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
                     }
                 }
             }
@@ -101,7 +101,7 @@ class SettingsViewModel(
                     try {
                         useCases.changeTargetTurretIncrement(action.turretIncrement)
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_settings_save_failed)
+                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
                     }
                 }
             }
@@ -110,7 +110,7 @@ class SettingsViewModel(
                     try {
                         useCases.changeTargetVelocityUnit(action.velocityUnit)
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_settings_save_failed)
+                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
                     }
                 }
             }
@@ -138,7 +138,7 @@ class SettingsViewModel(
                         useCases.resetUserSettings()
                         updateDialogState(SettingsDialogState.None)
                     } catch (_: Exception) {
-                        messageManager.showMessage(R.string.err_settings_save_failed)
+                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
                     }
                 }
             }
@@ -150,7 +150,7 @@ class SettingsViewModel(
             try {
                 useCases.updateUserSettings(transform)
             } catch (_: Exception) {
-                messageManager.showMessage(R.string.err_settings_save_failed)
+                messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
             }
         }
     }

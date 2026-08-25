@@ -14,8 +14,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import com.eli.testai.core.common.R
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.AppSnackbarManager
+import com.eli.testai.core.ui.UiSnackbar
 import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
@@ -41,12 +42,12 @@ fun rememberTargetImageLaunchers(
     val scope = rememberCoroutineScope()
     var isImportingPhoto by remember { mutableStateOf(false) }
 
-    fun notifyUser(text: String) {
+    fun notifyUser(snackbar: UiSnackbar) {
         if (appSnackbarManager != null) {
-            appSnackbarManager.showMessage(text)
+            appSnackbarManager.showMessage(snackbar)
         } else if (snackbarHostState != null) {
             scope.launch {
-                snackbarHostState.showSnackbar(text)
+                snackbarHostState.showSnackbar(snackbar.text.asString(context))
             }
         }
     }
@@ -70,10 +71,6 @@ fun rememberTargetImageLaunchers(
         }
     }
 
-    val msgScannedMlkit = androidx.compose.ui.res.stringResource(R.string.msg_scanned_mlkit)
-    val errTargetImageLoadFailed = androidx.compose.ui.res.stringResource(R.string.err_target_image_load_failed)
-    val msgErrDocumentScannerTemplate = androidx.compose.ui.res.stringResource(R.string.msg_err_document_scanner)
-
     val mlKitScannerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
@@ -89,7 +86,7 @@ fun rememberTargetImageLaunchers(
                 // Immediate display on canvas without blocking on disk copy
                 onAction(TargetAnalysisUiAction.SetTargetImageUri(scannedUri.toString()))
                 onAction(TargetAnalysisUiAction.ResetCalibration)
-                notifyUser(msgScannedMlkit)
+                notifyUser(AppSnackbar.Target.ScannedSuccessfully)
 
                 // Asynchronous background cache persist
                 scope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -104,7 +101,7 @@ fun rememberTargetImageLaunchers(
                     }
                 }
             } else {
-                notifyUser(errTargetImageLoadFailed)
+                notifyUser(AppSnackbar.Target.ImageLoadFailed)
             }
         }
     }
@@ -129,12 +126,8 @@ fun rememberTargetImageLaunchers(
                     }
                     .addOnFailureListener { e ->
                         e.printStackTrace()
-                        val msg = try {
-                            String.format(msgErrDocumentScannerTemplate, e.localizedMessage ?: "")
-                        } catch (_: Exception) {
-                            e.localizedMessage ?: "Scanner Error"
-                        }
-                        notifyUser(msg)
+                        val errorDetail = e.localizedMessage ?: "Scanner launch failed"
+                        notifyUser(AppSnackbar.Target.DocumentScannerError(errorDetail))
                     }
             }
         } catch (e: Exception) {

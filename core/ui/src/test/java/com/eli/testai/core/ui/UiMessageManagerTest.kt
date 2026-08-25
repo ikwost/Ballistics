@@ -173,4 +173,84 @@ class UiMessageManagerTest {
         assertNull(legacyMsg.messageResId)
         assertTrue(legacyMsg.formatArgs.isEmpty())
     }
+
+    @Test
+    fun `showMessage with UiSnackbar generic subtypes queues correct visual types`() = runTest {
+        val manager = UiMessageManager()
+
+        manager.messages.test {
+            assertEquals(0, awaitItem().size)
+
+            val successMsg = UiSnackbar.Success("Saved")
+            manager.showMessage(successMsg)
+            val list1 = awaitItem()
+            assertEquals(1, list1.size)
+            assertEquals(com.eli.testai.core.designsystem.ui.components.SnackbarVisualType.SUCCESS, list1[0].visualType)
+
+            val errorMsg = UiSnackbar.Error("Failed")
+            manager.showMessage(errorMsg)
+            val list2 = awaitItem()
+            assertEquals(2, list2.size)
+            assertEquals(com.eli.testai.core.designsystem.ui.components.SnackbarVisualType.ERROR, list2[1].visualType)
+        }
+    }
+
+    @Test
+    fun `showMessage with custom UiSnackbar subclass preserves equality and generates unique envelope ids`() = runTest {
+        val manager = UiMessageManager()
+
+        class TestDomainSnackbar : UiSnackbar(
+            resId = 999,
+            visualType = com.eli.testai.core.designsystem.ui.components.SnackbarVisualType.WARNING
+        )
+
+        val domainMsg = TestDomainSnackbar()
+
+        manager.messages.test {
+            assertEquals(0, awaitItem().size)
+
+            manager.showMessage(domainMsg)
+            val list1 = awaitItem()
+            assertEquals(1, list1.size)
+            assertEquals(domainMsg, list1[0].snackbar)
+            assertEquals(com.eli.testai.core.designsystem.ui.components.SnackbarVisualType.WARNING, list1[0].visualType)
+
+            // Re-emitting identical message while queued is deduplicated
+            manager.showMessage(domainMsg)
+            expectNoEvents()
+
+            // Consuming message and re-emitting produces fresh envelope id
+            val id1 = list1[0].id
+            manager.onMessageConsumed(id1)
+            assertEquals(0, awaitItem().size)
+
+            manager.showMessage(domainMsg)
+            val list2 = awaitItem()
+            assertEquals(1, list2.size)
+            assertTrue("Re-emitted envelope must have a new unique ID", list2[0].id != id1)
+        }
+    }
+
+    @Test
+    fun `AppSnackbar catalog instances queue with exact feature-scoped types`() = runTest {
+        val manager = UiMessageManager()
+
+        manager.messages.test {
+            assertEquals(0, awaitItem().size)
+
+            manager.showMessage(AppSnackbar.Target.CalibrateScaleFirst)
+            val list1 = awaitItem()
+            assertEquals(1, list1.size)
+            assertEquals(AppSnackbar.Target.CalibrateScaleFirst, list1[0].snackbar)
+            assertTrue(list1[0].snackbar is AppSnackbar.Target)
+            assertEquals(com.eli.testai.core.designsystem.ui.components.SnackbarVisualType.WARNING, list1[0].visualType)
+
+            manager.showMessage(AppSnackbar.Ballistics.InvalidCustomDistance)
+            val list2 = awaitItem()
+            assertEquals(2, list2.size)
+            assertEquals(AppSnackbar.Ballistics.InvalidCustomDistance, list2[1].snackbar)
+            assertTrue(list2[1].snackbar is AppSnackbar.Ballistics)
+            assertEquals(com.eli.testai.core.designsystem.ui.components.SnackbarVisualType.ERROR, list2[1].visualType)
+        }
+    }
 }
