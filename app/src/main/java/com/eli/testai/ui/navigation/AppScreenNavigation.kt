@@ -26,6 +26,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
+import com.eli.testai.core.model.UserSettings
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.ballistics.BallisticTableRoute
@@ -191,7 +192,7 @@ fun AppScreenNavigation(
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
                         TargetAnalysisScreenRoute(
-                            visibleTopBarActions = (settingsState as? SettingsUiState.Success)?.userSettings?.visibleTopBarActions ?: emptyList(),
+                            visibleTopBarActions = (settingsState as? SettingsUiState.Success)?.userSettings?.visibleTopBarActions ?: UserSettings().visibleTopBarActions,
                             hideInlineMetricButtons = (settingsState as? SettingsUiState.Success)?.userSettings?.hideInlineMetricButtons ?: false,
                             onOpenDrawer = {
                                 scope.launch { drawerState.open() }

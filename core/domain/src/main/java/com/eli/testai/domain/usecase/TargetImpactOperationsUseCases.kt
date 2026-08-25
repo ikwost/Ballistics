@@ -1,5 +1,6 @@
 package com.eli.testai.domain.usecase
 
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShotGroup
@@ -58,13 +59,13 @@ class UpdateTargetImpactUseCase {
  */
 class UndoTargetImpactUseCase {
     operator fun invoke(
-        modeName: String,
+        mode: AnalysisMode,
         calibration: TargetCalibration,
         groups: List<ShotGroup>,
         activeGroupIndex: Int
     ): Pair<TargetCalibration, ImmutableList<ShotGroup>> {
-        return when (modeName) {
-            "CALIBRATE_SCALE" -> {
+        return when (mode) {
+            AnalysisMode.CALIBRATE_SCALE -> {
                 val updatedCal = if (calibration.referenceP2 != null) {
                     calibration.copy(referenceP2 = null)
                 } else if (calibration.referenceP1 != null) {
@@ -74,14 +75,14 @@ class UndoTargetImpactUseCase {
                 }
                 Pair(updatedCal, groups.toImmutableList())
             }
-            "SET_AIM_POINT" -> {
+            AnalysisMode.SET_AIM_POINT -> {
                 val updatedGroups = groups.mapIndexed { idx, group ->
                     if (idx == activeGroupIndex) group.copy(aimPoint = null) else group
                 }
                 val updatedCal = calibration.copy(aimPoint = null)
                 Pair(updatedCal, updatedGroups.toImmutableList())
             }
-            "MARK_IMPACTS" -> {
+            AnalysisMode.MARK_IMPACTS -> {
                 val updatedGroups = groups.mapIndexed { idx, group ->
                     if (idx == activeGroupIndex && group.impacts.isNotEmpty()) {
                         group.copy(impacts = group.impacts.dropLast(1).toImmutableList())
@@ -89,7 +90,6 @@ class UndoTargetImpactUseCase {
                 }
                 Pair(calibration, updatedGroups.toImmutableList())
             }
-            else -> Pair(calibration, groups.toImmutableList())
         }
     }
 }

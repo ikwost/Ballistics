@@ -188,7 +188,7 @@ class AddEditProfileViewModel(
                 val ballisticCoefficient = rawBc ?: matchingAmmoPreset.defaultBCG1.toString()
 
                 val velocityValue = if (rawVelocityFps != null) {
-                    if (isVelocityMps) UnitConverterUtil.fpsToMpsString(rawVelocityFps) else rawVelocityFps
+                    rawVelocityFps
                 } else {
                     if (isVelocityMps) matchingAmmoPreset.defaultMuzzleVelocityMps.roundToInt().toString()
                     else matchingAmmoPreset.defaultMuzzleVelocityFps.roundToInt().toString()
@@ -398,15 +398,9 @@ class AddEditProfileViewModel(
     fun onVelocityUnitToggled(toMps: Boolean) {
         updateFormState { state ->
             if (state.isVelocityMps == toMps) return@updateFormState state
-            val converted = if (toMps) {
-                UnitConverterUtil.fpsToMpsString(state.velocityValue)
-            } else {
-                UnitConverterUtil.mpsToFpsString(state.velocityValue)
-            }
             state.copy(
-                velocityValue = converted,
                 isVelocityMps = toMps,
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(converted, toMps).asStringRes()
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, toMps).asStringRes()
             )
         }
     }
@@ -420,12 +414,7 @@ class AddEditProfileViewModel(
 
             val dist = state.distanceValue
             val zeroDist = state.zeroDistanceValue
-
-            val convertedVelocity = if (targetMetric) {
-                UnitConverterUtil.fpsToMpsString(state.velocityValue)
-            } else {
-                UnitConverterUtil.mpsToFpsString(state.velocityValue)
-            }
+            val velocity = state.velocityValue
 
             state.copy(
                 isMetric = targetMetric,
@@ -434,10 +423,10 @@ class AddEditProfileViewModel(
                 zeroDistanceValue = zeroDist,
                 selectedUnit = newUnit,
                 isVelocityMps = targetMetric,
-                velocityValue = convertedVelocity,
+                velocityValue = velocity,
                 distanceErrorResId = useCases.validateProfileInput.validateDistance(dist, newDistanceUnit).asStringRes(),
                 zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDist, newDistanceUnit).asStringRes(),
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(convertedVelocity, targetMetric).asStringRes()
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocity, targetMetric).asStringRes()
             )
         }
     }
@@ -551,12 +540,7 @@ class AddEditProfileViewModel(
                 val finalZeroDistanceYards = UnitConverterUtil.parseDistanceToYards(currentState.zeroDistanceValue, currentState.selectedDistanceUnit) ?: finalDistanceYards
                 val bc = currentState.ballisticCoefficient.toFloatOrNull() ?: 0.243f
 
-                val rawVel = currentState.velocityValue.toFloatOrNull() ?: 0f
-                val finalVelocityFps = if (currentState.isVelocityMps && rawVel > 0f) {
-                    UnitConverterUtil.mpsToFpsString(currentState.velocityValue)
-                } else {
-                    currentState.velocityValue
-                }
+                val finalVelocityFps = currentState.velocityValue
 
                 val input = ProfileInput(
                     id = currentState.id,

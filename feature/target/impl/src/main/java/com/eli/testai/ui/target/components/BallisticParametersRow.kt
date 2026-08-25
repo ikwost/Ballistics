@@ -45,12 +45,12 @@ fun BallisticParametersRow(
     val presetScaleLengthsCm = listOf(1.0f, 2.0f, 2.5f, 5.0f, 10.0f)
 
     val riserPresets = listOf(
-        0.00f to "Riser: Absent (0.0\")",
-        0.20f to "Absolute Cowitness (+0.20\")",
-        0.36f to "Lower 1/3 Cowitness (+0.36\")",
-        0.49f to "1.70\" Badger C1 (+0.49\")",
-        0.72f to "1.93\" Tall Mount (+0.72\")",
-        1.05f to "2.26\" Unity FAST (+1.05\")"
+        0.00f to stringResource(R.string.riser_preset_absent),
+        0.20f to stringResource(R.string.riser_preset_absolute_cowitness),
+        0.36f to stringResource(R.string.riser_preset_lower_third),
+        0.49f to stringResource(R.string.riser_preset_badger_c1),
+        0.72f to stringResource(R.string.riser_preset_tall_193),
+        1.05f to stringResource(R.string.riser_preset_unity_fast)
     )
 
     Row(

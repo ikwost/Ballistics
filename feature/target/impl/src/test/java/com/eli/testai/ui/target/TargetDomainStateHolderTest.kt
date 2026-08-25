@@ -1,0 +1,155 @@
+package com.eli.testai.ui.target
+
+import app.cash.turbine.test
+import com.eli.testai.core.model.AnalysisMode
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.PointF
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.UserSettings
+import com.eli.testai.domain.usecase.AddTargetGroupUseCase
+import com.eli.testai.domain.usecase.AddTargetImpactUseCase
+import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
+import com.eli.testai.domain.usecase.ClearTargetImpactsUseCase
+import com.eli.testai.domain.usecase.RotateTargetImageUseCase
+import com.eli.testai.domain.usecase.SetTargetAimPointUseCase
+import com.eli.testai.domain.usecase.UndoTargetImpactUseCase
+import com.eli.testai.domain.usecase.UpdateTargetImpactUseCase
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class TargetDomainStateHolderTest {
+
+    private val testDispatcher = StandardTestDispatcher()
+    private val testScope = TestScope(testDispatcher)
+
+    private val activeProfileFlow = MutableStateFlow<ShootingProfile?>(null)
+    private val userSettingsFlow = MutableStateFlow(UserSettings())
+
+    private lateinit var stateHolder: TargetDomainStateHolder
+
+    @Before
+    fun setUp() {
+        stateHolder = TargetDomainStateHolder(
+            initialTargetImageUri = "file:///test_image.jpg",
+            activeProfileFlow = activeProfileFlow,
+            userSettingsFlow = userSettingsFlow,
+            calculateShotGroupUseCase = CalculateShotGroupUseCase(testDispatcher),
+            rotateTargetImageUseCase = RotateTargetImageUseCase(),
+            addTargetImpactUseCase = AddTargetImpactUseCase(),
+            updateTargetImpactUseCase = UpdateTargetImpactUseCase(),
+            undoTargetImpactUseCase = UndoTargetImpactUseCase(),
+            clearTargetImpactsUseCase = ClearTargetImpactsUseCase(),
+            setTargetAimPointUseCase = SetTargetAimPointUseCase(),
+            addTargetGroupUseCase = AddTargetGroupUseCase(),
+            defaultDispatcher = testDispatcher
+        )
+    }
+
+    @Test
+    fun `Session Unit Isolation preserves manual calibration changes when active profile emits`() = testScope.runTest {
+        val testProfile = ShootingProfile(
+            id = "profile_1",
+            title = "AR-15 Precision",
+            distanceYards = 100f,
+            caliberName = "CAL_223_REM",
+            unitSymbol = "in",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "AR-15 Precision",
+            bulletGrain = "55",
+            gunTypeName = "AR15",
+            distanceUnitName = "YARDS",
+            velocityUnitName = "FEET_PER_SECOND",
+            velocityFps = "2750",
+            riserHeightInches = 0.0f,
+            zeroDistanceYards = 100f
+        )
+
+        stateHolder.domainCalculationsFlow.test {
+            testDispatcher.scheduler.advanceUntilIdle()
+            val initial = awaitItem()
+            assertEquals(DistanceUnit.YARDS, initial.calibration.distanceUnit)
+
+            // 1. Select profile
+            activeProfileFlow.value = testProfile
+            testDispatcher.scheduler.advanceUntilIdle()
+            val withProfile = awaitItem()
+            assertEquals(DistanceUnit.YARDS, withProfile.calibration.distanceUnit)
+            assertEquals("profile_1", withProfile.activeProfile?.id)
+
+            // 2. User manually changes distance unit to METERS on active session
+            stateHolder.updateCalibration { it.copy(distanceUnit = DistanceUnit.METERS, distanceValue = 200f) }
+            testDispatcher.scheduler.advanceUntilIdle()
+            val afterManualChange = awaitItem()
+            assertEquals(DistanceUnit.METERS, afterManualChange.calibration.distanceUnit)
+            assertEquals(200f, afterManualChange.calibration.distanceValue)
+
+            // 3. User adds a bullet impact -> domain state updates, but distance unit stays METERS
+            stateHolder.addImpact(0, PointF(0.5f, 0.5f))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val afterImpact = awaitItem()
+            assertEquals(DistanceUnit.METERS, afterImpact.calibration.distanceUnit)
+            assertEquals(200f, afterImpact.calibration.distanceValue)
+            assertEquals(1, afterImpact.groups[0].impacts.size)
+
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `rotateTargetImage inverts aspect ratio synchronously`() {
+        stateHolder.setImageAspectRatio(1.5f)
+        assertEquals(1.5f, stateHolder.domainState.value.aspectRatio, 0.001f)
+
+        stateHolder.rotateTargetImage(1000f, 1000f)
+        assertEquals(90f, stateHolder.domainState.value.imageRotationDegrees, 0.001f)
+        assertEquals(1.0f / 1.5f, stateHolder.domainState.value.aspectRatio, 0.001f)
+
+        stateHolder.rotateTargetImage(1000f, 1000f)
+        assertEquals(180f, stateHolder.domainState.value.imageRotationDegrees, 0.001f)
+        assertEquals(1.5f, stateHolder.domainState.value.aspectRatio, 0.001f)
+    }
+
+    @Test
+    fun `resetCalibration preserves current aspectRatio and imageUri`() {
+        stateHolder.setImageAspectRatio(1.777f)
+        stateHolder.updateCalibration { it.copy(referenceP1 = PointF(0.2f, 0.2f), referenceP2 = PointF(0.8f, 0.8f)) }
+
+        stateHolder.resetCalibration()
+
+        val state = stateHolder.domainState.value
+        assertEquals(1.777f, state.aspectRatio, 0.001f)
+        assertEquals("file:///test_image.jpg", state.targetImageUri)
+        assertNull(state.calibration.referenceP1)
+        assertNull(state.calibration.referenceP2)
+    }
+
+    @Test
+    fun `undoLastImpact correctly undoes points per AnalysisMode`() {
+        stateHolder.updateCalibration { it.copy(referenceP1 = PointF(0.1f, 0.1f), referenceP2 = PointF(0.9f, 0.9f)) }
+
+        // Undo in CALIBRATE_SCALE
+        stateHolder.undoLastImpact(0, AnalysisMode.CALIBRATE_SCALE)
+        assertNotNull(stateHolder.domainState.value.calibration.referenceP1)
+        assertNull(stateHolder.domainState.value.calibration.referenceP2)
+
+        stateHolder.undoLastImpact(0, AnalysisMode.CALIBRATE_SCALE)
+        assertNull(stateHolder.domainState.value.calibration.referenceP1)
+        assertNull(stateHolder.domainState.value.calibration.referenceP2)
+
+        // Add impact and undo in MARK_IMPACTS
+        stateHolder.addImpact(0, PointF(0.3f, 0.3f))
+        assertEquals(1, stateHolder.domainState.value.groups[0].impacts.size)
+
+        stateHolder.undoLastImpact(0, AnalysisMode.MARK_IMPACTS)
+        assertEquals(0, stateHolder.domainState.value.groups[0].impacts.size)
+    }
+}

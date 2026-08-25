@@ -45,8 +45,6 @@
     <string name="label_metadata">Notas de sesión e información del rifle</string>
     <string name="label_rifle_name">Modelo de rifle / arma de fuego</string>
     <string name="label_bullet_grain">Peso de bala (Granos / Carga)</string>
-    <string name="label_velocity_fps">Velocidad de salida (FPS / MPS)</string>
-    <string name="label_weather_notes">Notas de clima y temperatura</string>
     <string name="label_add_group">+ Añadir Grupo</string>
     <string name="label_group_name_format">Grupo %1$s</string>
     <string name="btn_save">Guardar</string>
@@ -179,7 +177,7 @@
     <string name="section_profile_identity">Perfil y Plataforma de Arma</string>
     <string name="section_optics_mounting">Óptica y Montaje de Mira</string>
     <string name="section_ammunition_ballistics">Munición y Balística</string>
-    <string name="section_distance_environment">Notas de Distancia y Entorno</string>
+    <string name="section_distance_settings">Distancia y Rango</string>
     <string name="add_picture">Añadir Imagen</string>
     <string name="attach_photo_desc">Adjunte una foto de su arma, blanco o equipo</string>
     <string name="btn_change">Cambiar</string>
@@ -189,8 +187,6 @@
     <string name="total_sight_height_label">Altura Total de Mira (Sobre Cañón):</string>
     <string name="quick_ammo_preset_label">Ajuste Rápido de Munición</string>
     <string name="custom_load_spec">Especificación de Carga Personalizada</string>
-    <string name="muzzle_velocity_fps">Velocidad de Salida (FPS)</string>
-    <string name="muzzle_velocity_mps">Velocidad de Salida (m/s)</string>
     <string name="unit_label">Unidad</string>
     <string name="optic_zero_distance_format">Distancia de Cero de Óptica (%1$s)</string>
     <string name="target_scale_unit_label">Unidad de Escala de Medición</string>

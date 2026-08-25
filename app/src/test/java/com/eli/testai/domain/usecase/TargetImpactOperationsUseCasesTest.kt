@@ -1,5 +1,6 @@
 package com.eli.testai.domain.usecase
 
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.CaliberPreset
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.PointF
@@ -70,7 +71,7 @@ class TargetImpactOperationsUseCasesTest {
         groups = addUseCase(groups, 0, PointF(0.1f, 0.1f))
         groups = addUseCase(groups, 0, PointF(0.2f, 0.2f))
 
-        val (cal, updated) = undoUseCase("MARK_IMPACTS", TargetCalibration(referenceP1 = null, referenceP2 = null), groups, activeGroupIndex = 0)
+        val (cal, updated) = undoUseCase(AnalysisMode.MARK_IMPACTS, TargetCalibration(referenceP1 = null, referenceP2 = null), groups, activeGroupIndex = 0)
 
         assertEquals(1, updated[0].impacts.size)
         assertEquals(PointF(0.1f, 0.1f), updated[0].impacts[0].offset)
@@ -82,11 +83,11 @@ class TargetImpactOperationsUseCasesTest {
         val calWithP2 = TargetCalibration(referenceP1 = PointF(0.1f, 0.1f), referenceP2 = PointF(0.5f, 0.5f))
         val groups = persistentListOf(ShotGroupDomainFactory.createInitialGroup())
 
-        val (calAfterUndoP2, _) = undoUseCase("CALIBRATE_SCALE", calWithP2, groups, activeGroupIndex = 0)
+        val (calAfterUndoP2, _) = undoUseCase(AnalysisMode.CALIBRATE_SCALE, calWithP2, groups, activeGroupIndex = 0)
         assertNotNull(calAfterUndoP2.referenceP1)
         assertNull(calAfterUndoP2.referenceP2)
 
-        val (calAfterUndoP1, _) = undoUseCase("CALIBRATE_SCALE", calAfterUndoP2, groups, activeGroupIndex = 0)
+        val (calAfterUndoP1, _) = undoUseCase(AnalysisMode.CALIBRATE_SCALE, calAfterUndoP2, groups, activeGroupIndex = 0)
         assertNull(calAfterUndoP1.referenceP1)
         assertNull(calAfterUndoP1.referenceP2)
     }

@@ -1,5 +1,6 @@
 package com.eli.testai.ui.target
 
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.PointF
@@ -31,7 +32,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+
+private data class TargetUnitPreferencesSnapshot(
+    val scaleUnit: MeasurementUnit,
+    val distanceUnit: DistanceUnit,
+    val velocityUnit: VelocityUnit,
+    val turretIncrement: TurretIncrement
+)
 
 internal data class TargetDomainCalculationResult(
     val targetImageUri: String?,
@@ -61,30 +70,36 @@ internal class TargetDomainStateHolder(
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
+    private val unitSettingsFlow: Flow<TargetUnitPreferencesSnapshot> = userSettingsFlow
+        .map { settings ->
+            TargetUnitPreferencesSnapshot(
+                scaleUnit = settings.scaleUnit,
+                distanceUnit = settings.distanceUnit,
+                velocityUnit = settings.velocityUnit,
+                turretIncrement = settings.turretIncrement
+            )
+        }
+        .distinctUntilChanged()
+
     val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = combine(
         domainState,
         activeProfileFlow,
-        userSettingsFlow
-    ) { domain, activeProfile, userSettings ->
+        unitSettingsFlow
+    ) { domain, activeProfile, unitSettings ->
         val baseCalibration = if (activeProfile != null) {
             if (activeProfile.id != lastAppliedProfileId) {
                 lastAppliedProfileId = activeProfile.id
                 activeProfile.applyToCalibration(domain.calibration)
             } else {
-                domain.calibration.copy(
-                    unit = MeasurementUnit.fromValue(activeProfile.unitSymbol),
-                    distanceUnit = DistanceUnit.fromValue(activeProfile.distanceUnitName),
-                    velocityUnit = VelocityUnit.fromValue(activeProfile.velocityUnitName),
-                    turretIncrement = TurretIncrement.fromString(activeProfile.turretIncrementName)
-                )
+                domain.calibration
             }
         } else {
             lastAppliedProfileId = null
             domain.calibration.copy(
-                unit = userSettings.scaleUnit,
-                distanceUnit = userSettings.distanceUnit,
-                velocityUnit = userSettings.velocityUnit,
-                turretIncrement = userSettings.turretIncrement
+                unit = unitSettings.scaleUnit,
+                distanceUnit = unitSettings.distanceUnit,
+                velocityUnit = unitSettings.velocityUnit,
+                turretIncrement = unitSettings.turretIncrement
             )
         }
 
@@ -158,8 +173,10 @@ internal class TargetDomainStateHolder(
                 canvasHeight = canvasHeight
             )
             updatedCalibration = rotatedResult.calibration
+            val safeAspect = if (current.aspectRatio > 0.01f) current.aspectRatio else 1.0f
             current.copy(
                 imageRotationDegrees = rotatedResult.newRotationDegrees,
+                aspectRatio = 1.0f / safeAspect,
                 calibration = rotatedResult.calibration,
                 groups = rotatedResult.groups.toImmutableList()
             )
@@ -187,9 +204,9 @@ internal class TargetDomainStateHolder(
         }
     }
 
-    fun undoLastImpact(activeIdx: Int, modeName: String = "MARK_IMPACTS") {
+    fun undoLastImpact(activeIdx: Int, mode: AnalysisMode = AnalysisMode.MARK_IMPACTS) {
         domainState.update { current ->
-            val (newCal, newGroups) = undoTargetImpactUseCase(modeName, current.calibration, current.groups, activeIdx)
+            val (newCal, newGroups) = undoTargetImpactUseCase(mode, current.calibration, current.groups, activeIdx)
             current.copy(calibration = newCal, groups = newGroups)
         }
     }
@@ -235,7 +252,8 @@ internal class TargetDomainStateHolder(
         domainState.update { current ->
             createResetDomainState(current.calibration).copy(
                 targetImageUri = current.targetImageUri,
-                imageRotationDegrees = current.imageRotationDegrees
+                imageRotationDegrees = current.imageRotationDegrees,
+                aspectRatio = current.aspectRatio
             )
         }
     }

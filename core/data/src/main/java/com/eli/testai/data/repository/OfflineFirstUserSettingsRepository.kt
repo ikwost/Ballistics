@@ -24,6 +24,7 @@ import com.eli.testai.core.model.UserSettings
 import com.eli.testai.core.model.defaultDistanceUnit
 import com.eli.testai.core.model.defaultScaleUnit
 import com.eli.testai.core.model.defaultTurretIncrement
+import com.eli.testai.core.model.defaultVelocityUnit
 import com.eli.testai.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -201,7 +202,8 @@ class OfflineFirstUserSettingsRepository(
                     updated.copy(
                         scaleUnit = updated.unitSystem.defaultScaleUnit,
                         distanceUnit = updated.unitSystem.defaultDistanceUnit,
-                        turretIncrement = updated.unitSystem.defaultTurretIncrement
+                        turretIncrement = updated.unitSystem.defaultTurretIncrement,
+                        velocityUnit = updated.unitSystem.defaultVelocityUnit
                     )
                 } else {
                     updated

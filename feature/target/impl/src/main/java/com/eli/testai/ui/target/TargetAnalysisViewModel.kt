@@ -298,6 +298,9 @@ class TargetAnalysisViewModel(
                 }
             }
             is TargetAnalysisUiAction.SelectTurretIncrement -> {
+                updateCalibration { current ->
+                    current.copy(turretIncrement = action.increment)
+                }
                 viewModelScope.launch {
                     useCases.changeTargetTurretIncrement(action.increment)
                 }
@@ -349,8 +352,8 @@ class TargetAnalysisViewModel(
             }
             is TargetAnalysisUiAction.UndoImpact -> {
                 val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                val modeName = transientStateManager.uiToggles.value.mode.name
-                domainStateHolder.undoLastImpact(activeIdx, modeName)
+                val mode = transientStateManager.uiToggles.value.mode
+                domainStateHolder.undoLastImpact(activeIdx, mode)
             }
 
             is TargetAnalysisUiAction.ClearAllImpacts -> {

@@ -24,6 +24,10 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.exifinterface)
     implementation(libs.kotlinx.collections.immutable)
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(libs.mockk)
 }
 
 

@@ -166,13 +166,13 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
-    fun `onVelocityUnitToggled converts velocity between FPS and m-s with zero drift`() {
+    fun `onVelocityUnitToggled preserves velocity string without conversion`() {
         viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3000"))
         viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(true))
 
         val mpsState = viewModel.uiState.value
         assertTrue(mpsState.isVelocityMps)
-        assertEquals("914", mpsState.velocityValue)
+        assertEquals("3000", mpsState.velocityValue)
 
         viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(false))
         val fpsState = viewModel.uiState.value
@@ -373,21 +373,21 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
-    fun `toggleMetricSystem converts velocity between FPS and MPS`() {
-        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3000"))
+    fun `toggleMetricSystem toggles system and preserves velocity value`() {
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("1000"))
         viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
 
         val metricState = viewModel.uiState.value
         assertTrue(metricState.isMetric)
         assertTrue(metricState.isVelocityMps)
-        assertEquals("914", metricState.velocityValue)
+        assertEquals("1000", metricState.velocityValue)
         assertNull(metricState.velocityErrorResId)
 
         viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
         val imperialState = viewModel.uiState.value
         assertFalse(imperialState.isMetric)
         assertFalse(imperialState.isVelocityMps)
-        assertEquals("3000", imperialState.velocityValue)
+        assertEquals("1000", imperialState.velocityValue)
         assertNull(imperialState.velocityErrorResId)
     }
 
