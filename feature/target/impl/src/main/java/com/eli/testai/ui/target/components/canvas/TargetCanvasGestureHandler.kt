@@ -6,11 +6,11 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerInputScope
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.util.TargetZoomMetrics
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlin.math.hypot
@@ -34,6 +34,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
     onDragP1: ((Offset) -> Unit)?,
     onDragP2: ((Offset) -> Unit)?,
     onDragImpact: ((index: Int, offset: Offset) -> Unit)?,
+    onDragAimPoint: ((Offset) -> Unit)? = null,
     onUpdateScannerCorner: (cornerIndex: Int, offset: Offset) -> Unit
 ) {
     val panSpeedMultiplier = 2.0f
@@ -90,7 +91,7 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
         if (isScannerMode) {
             val quad = currentScannerQuad
             if (quad != null) {
-                val corners = listOf(quad.topLeft, quad.topRight, quad.bottomRight, quad.bottomLeft)
+                val corners = listOf(quad.topLeft.toOffset(), quad.topRight.toOffset(), quad.bottomRight.toOffset(), quad.bottomLeft.toOffset())
                 val hitIdx = corners.indexOfFirst { corner ->
                     hypot((currentPos.x - corner.x).toDouble(), (currentPos.y - corner.y).toDouble()) <= handleRadius
                 }
@@ -113,7 +114,8 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                 AnalysisMode.SET_AIM_POINT -> {
                     if (activeAimPoint != null && hypot((currentPos.x - activeAimPoint.x).toDouble(), (currentPos.y - activeAimPoint.y).toDouble()) <= handleRadius) {
                         isDraggingAimPoint = true
-                        onTap(toNorm(currentPos))
+                        val dragFn = onDragAimPoint ?: onTap
+                        dragFn(toNorm(currentPos))
                     }
                 }
                 AnalysisMode.MARK_IMPACTS -> {
@@ -188,7 +190,8 @@ suspend fun PointerInputScope.detectTargetCanvasGestures(
                     } else if (dragImpactIndex != null) {
                         onDragImpact?.invoke(dragImpactIndex, toNorm(currentPos))
                     } else if (isDraggingAimPoint) {
-                        onTap(toNorm(currentPos))
+                        val dragFn = onDragAimPoint ?: onTap
+                        dragFn(toNorm(currentPos))
                     }
                 } else {
                     onActiveTouchPosChange(null)

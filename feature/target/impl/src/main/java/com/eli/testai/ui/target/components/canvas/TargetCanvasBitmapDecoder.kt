@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
-import android.net.Uri
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -13,6 +12,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import com.eli.testai.core.common.R
 import kotlinx.coroutines.Dispatchers
@@ -61,6 +62,7 @@ fun rememberTargetBitmapState(
     isExternalProcessing: Boolean = false
 ): TargetBitmapState {
     val context = LocalContext.current
+    val errorMessage = stringResource(R.string.err_target_image_load_failed)
 
     return produceState<TargetBitmapState>(
         initialValue = when {
@@ -90,7 +92,7 @@ fun rememberTargetBitmapState(
         value = if (decoded != null) {
             TargetBitmapState.Success(decoded)
         } else {
-            TargetBitmapState.Error(context.getString(R.string.err_target_image_load_failed))
+            TargetBitmapState.Error(errorMessage)
         }
     }.value
 }
@@ -128,7 +130,7 @@ fun decodeTargetImageSafely(
     imageRotationDegrees: Float
 ): ImageBitmap? {
     return try {
-        val uri = Uri.parse(targetImageUri)
+        val uri = targetImageUri.toUri()
 
         // Modern ImageDecoder pipeline (API 28+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

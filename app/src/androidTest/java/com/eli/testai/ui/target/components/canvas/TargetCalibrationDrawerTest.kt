@@ -8,11 +8,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.ui.target.AnalysisMode
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

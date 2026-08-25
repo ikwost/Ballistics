@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.CaliberPreset
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.GunTypePreset
@@ -25,7 +26,6 @@ import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.core.ui.mapper.displayName
-import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import kotlin.math.roundToInt
 

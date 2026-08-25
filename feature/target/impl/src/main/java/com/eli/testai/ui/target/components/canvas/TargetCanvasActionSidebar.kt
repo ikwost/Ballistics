@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target.components.canvas
+package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -26,7 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.core.model.AnalysisMode
 
 @Composable
 fun TargetCanvasActionSidebar(

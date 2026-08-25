@@ -4,12 +4,16 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.UiMessageManager
+import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.usecase.ModeTransitionValidationResult
+import com.eli.testai.ui.target.components.canvas.TargetCanvasStyling
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +26,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlin.math.hypot
+
+private data class ScannerMessagesSnapshot(
+    val scannerState: TargetScannerState,
+    val messages: ImmutableList<UserMessage>,
+    val hasSavedProfiles: Boolean
+)
 
 class TargetAnalysisViewModel(
     private val useCases: TargetUseCases,
@@ -69,12 +80,16 @@ class TargetAnalysisViewModel(
     private val hasSavedProfilesFlow: Flow<Boolean> = useCases.getShootingProfiles()
         .map { it.isNotEmpty() }
 
-    private val scannerMessagesAndProfilesFlow = combine(
+    private val scannerMessagesAndProfilesFlow: Flow<ScannerMessagesSnapshot> = combine(
         scannerManager.scannerState,
         messageManager.messages,
         hasSavedProfilesFlow
     ) { scanner, messages, hasProfiles ->
-        Triple(scanner, messages, hasProfiles)
+        ScannerMessagesSnapshot(
+            scannerState = scanner,
+            messages = messages,
+            hasSavedProfiles = hasProfiles
+        )
     }
 
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
@@ -82,10 +97,22 @@ class TargetAnalysisViewModel(
         useCases.observeUserSettings(),
         transientStateManager.uiToggles,
         scannerMessagesAndProfilesFlow
-    ) { domainMath, userSettings, toggles, (scannerState, messages, hasSavedProfiles) ->
+    ) { domainMath, userSettings, toggles, snapshot ->
         val calculatedGroups = domainMath.groups
         val validGroupIndex = toggles.activeGroupIndex.coerceIn(
             0, (calculatedGroups.size - 1).coerceAtLeast(0)
+        )
+
+        val styling = TargetCanvasStyling(
+            calibrationDotStyle = userSettings.calibrationDotStyle,
+            calibrationDotColorHex = userSettings.calibrationDotColor.hex,
+            aimDotStyle = userSettings.aimDotStyle,
+            aimDotColorHex = userSettings.aimDotColor.hex,
+            shotDotStyle = userSettings.shotDotStyle,
+            shotDotColorHex = userSettings.shotDotColor.hex,
+            moaDotStyle = userSettings.moaDotStyle,
+            moaDotColorHex = userSettings.moaDotColor.hex,
+            showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas
         )
 
         TargetAnalysisUiState.Success(
@@ -97,25 +124,16 @@ class TargetAnalysisViewModel(
             activeGroupIndex = validGroupIndex,
             showStatsCard = toggles.showStatsCard,
             showTargetGrid = toggles.showTargetGrid,
-            zoomScale = toggles.zoomScale,
             showGroupRow = toggles.showGroupRow,
-            isScannerMode = scannerState.isScannerMode,
-            scannerQuad = scannerState.scannerQuad,
-            isMagicColorEnabled = scannerState.isMagicColorEnabled,
-            originalTargetImageUri = scannerState.originalTargetImageUri,
-            isScannerProcessing = scannerState.isScannerProcessing,
-            calibrationDotStyle = userSettings.calibrationDotStyle,
-            calibrationDotColor = userSettings.calibrationDotColor,
-            aimDotStyle = userSettings.aimDotStyle,
-            aimDotColor = userSettings.aimDotColor,
-            shotDotStyle = userSettings.shotDotStyle,
-            shotDotColor = userSettings.shotDotColor,
-            moaDotStyle = userSettings.moaDotStyle,
-            moaDotColor = userSettings.moaDotColor,
-            showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas,
-            hasSavedProfiles = hasSavedProfiles,
+            isScannerMode = snapshot.scannerState.isScannerMode,
+            scannerQuad = snapshot.scannerState.scannerQuad,
+            isMagicColorEnabled = snapshot.scannerState.isMagicColorEnabled,
+            originalTargetImageUri = snapshot.scannerState.originalTargetImageUri,
+            isScannerProcessing = snapshot.scannerState.isScannerProcessing,
+            styling = styling,
+            hasSavedProfiles = snapshot.hasSavedProfiles,
             activeProfile = domainMath.activeProfile,
-            userMessages = messages
+            userMessages = snapshot.messages
         ) as TargetAnalysisUiState
     }
     .onStart {
@@ -131,18 +149,63 @@ class TargetAnalysisViewModel(
 
     private fun ensureInitialActiveProfile() {
         viewModelScope.launch {
-            val active = useCases.observeActiveProfile().firstOrNull()
-            if (active == null) {
-                val firstProfile = useCases.getShootingProfiles().firstOrNull()?.firstOrNull()
-                if (firstProfile != null) {
-                    useCases.selectActiveProfile(firstProfile)
+            try {
+                val active = useCases.observeActiveProfile().firstOrNull()
+                if (active == null) {
+                    val firstProfile = useCases.getShootingProfiles().firstOrNull()?.firstOrNull()
+                    if (firstProfile != null) {
+                        useCases.selectActiveProfile(firstProfile)
+                    }
                 }
+            } catch (_: Exception) {
+                // Non-fatal profile initialization fallback
+            }
+        }
+    }
+
+    private fun handleCanvasTap(point: PointF) {
+        if (scannerManager.scannerState.value.isScannerMode) return
+
+        val currentDomain = domainStateHolder.domainState.value
+        if (currentDomain.targetImageUri == null) {
+            messageManager.showMessage(R.string.msg_select_photo_first)
+            return
+        }
+
+        val currentToggles = transientStateManager.uiToggles.value
+        val activeIdx = currentToggles.activeGroupIndex
+
+        when (currentToggles.mode) {
+            AnalysisMode.CALIBRATE_SCALE -> {
+                val p1 = currentDomain.calibration.referenceP1
+                val p2 = currentDomain.calibration.referenceP2
+                if (p1 == null) {
+                    updateCalibration { it.copy(referenceP1 = point) }
+                } else if (p2 == null) {
+                    updateCalibration { it.copy(referenceP2 = point) }
+                } else {
+                    val distP1 = hypot((point.x - p1.x).toDouble(), (point.y - p1.y).toDouble())
+                    val distP2 = hypot((point.x - p2.x).toDouble(), (point.y - p2.y).toDouble())
+                    if (distP1 <= distP2) {
+                        updateCalibration { it.copy(referenceP1 = point) }
+                    } else {
+                        updateCalibration { it.copy(referenceP2 = point) }
+                    }
+                }
+            }
+            AnalysisMode.SET_AIM_POINT -> {
+                domainStateHolder.setAimPoint(activeIdx, point)
+            }
+            AnalysisMode.MARK_IMPACTS -> {
+                domainStateHolder.addImpact(activeIdx, point)
             }
         }
     }
 
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
+            is TargetAnalysisUiAction.CanvasTap -> handleCanvasTap(action.point)
+            is TargetAnalysisUiAction.ImageLoadFailed -> messageManager.showMessage(action.message)
             is TargetAnalysisUiAction.MessageConsumed -> {
                 messageManager.onMessageConsumed(action.messageId)
             }
@@ -151,7 +214,7 @@ class TargetAnalysisViewModel(
                 val currentToggles = transientStateManager.uiToggles.value
                 val activeGroup = currentDomain.groups.getOrNull(currentToggles.activeGroupIndex)
                 val validation = useCases.validateAnalysisModeTransition(
-                    targetMode = action.mode.name,
+                    targetMode = action.mode,
                     targetImageUri = currentDomain.targetImageUri,
                     calibration = currentDomain.calibration,
                     activeGroup = activeGroup
@@ -195,8 +258,8 @@ class TargetAnalysisViewModel(
                 scannerManager.discardScannerState()
             }
             is TargetAnalysisUiAction.RotateTargetImage -> {
-                domainStateHolder.rotateTargetImage(action.canvasWidth, action.canvasHeight)
-                useCases.updateActiveCalibration(domainStateHolder.domainState.value.calibration)
+                val updatedCal = domainStateHolder.rotateTargetImage(action.canvasWidth, action.canvasHeight)
+                useCases.updateActiveCalibration(updatedCal)
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
                 if (isValidPoint(action.point) && !scannerManager.scannerState.value.isScannerMode) {
@@ -313,9 +376,6 @@ class TargetAnalysisViewModel(
                     transientStateManager.setActiveGroupIndex(action.index)
                 }
             }
-            is TargetAnalysisUiAction.SetZoomScale -> {
-                transientStateManager.setZoomScale(action.scale.coerceIn(0.5f, 5.0f))
-            }
             is TargetAnalysisUiAction.StartScannerEdit -> {
                 scannerManager.startScannerEdit(
                     action.canvasWidth,
@@ -325,7 +385,6 @@ class TargetAnalysisViewModel(
                     domainStateHolder.domainState.value.targetImageUri
                 )
                 resetCalibration()
-                transientStateManager.setZoomScale(1.0f)
             }
             is TargetAnalysisUiAction.UpdateScannerCorner -> {
                 scannerManager.updateCorner(action.cornerIndex, action.point)

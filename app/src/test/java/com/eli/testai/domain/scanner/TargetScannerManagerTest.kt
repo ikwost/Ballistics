@@ -1,6 +1,6 @@
 package com.eli.testai.domain.scanner
 
-import androidx.compose.ui.geometry.Offset
+import com.eli.testai.core.model.PointF
 import com.eli.testai.ui.target.TargetScannerManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -54,7 +54,7 @@ class TargetScannerManagerTest {
     @Test
     fun updateCorner_updates_specified_quad_corner() {
         scannerManager.startScannerEdit(1000f, 800f, 1000, 800, "file:///test.jpg")
-        val newTopLeft = Offset(50f, 50f)
+        val newTopLeft = PointF(50f, 50f)
 
         scannerManager.updateCorner(0, newTopLeft)
 

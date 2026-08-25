@@ -1,6 +1,5 @@
 package com.eli.testai.ui.target
 
-import androidx.compose.ui.geometry.Offset
 import com.eli.testai.core.model.PointF
 import com.eli.testai.domain.scanner.PerspectiveQuad
 import com.eli.testai.ui.target.util.TargetScannerQuadUtil
@@ -19,7 +18,7 @@ data class TargetScannerState(
 
 /**
  * Pure Tier 1 UI StateHolder managing target document scanning touch handles,
- * perspective quad coordinates, and interactive crop state.
+ * perspective quad coordinates, and interactive crop state (100% pure Kotlin, zero Compose dependencies).
  */
 class TargetScannerManager {
 
@@ -48,19 +47,14 @@ class TargetScannerManager {
         }
     }
 
-    fun updateCorner(cornerIndex: Int, offset: Offset) {
-        updateCorner(cornerIndex, PointF(offset.x, offset.y))
-    }
-
     fun updateCorner(cornerIndex: Int, point: PointF) {
-        val offset = Offset(point.x, point.y)
         scannerState.update { current ->
             val currentQuad = current.scannerQuad ?: return@update current
             val newQuad = when (cornerIndex) {
-                0 -> currentQuad.copy(topLeft = offset)
-                1 -> currentQuad.copy(topRight = offset)
-                2 -> currentQuad.copy(bottomRight = offset)
-                3 -> currentQuad.copy(bottomLeft = offset)
+                0 -> currentQuad.copy(topLeft = point)
+                1 -> currentQuad.copy(topRight = point)
+                2 -> currentQuad.copy(bottomRight = point)
+                3 -> currentQuad.copy(bottomLeft = point)
                 else -> currentQuad
             }
             if (TargetScannerQuadUtil.isConvexQuad(newQuad)) {
@@ -82,10 +76,10 @@ class TargetScannerManager {
     fun toDomainPerspectiveQuad(): PerspectiveQuad? {
         val quad = scannerState.value.scannerQuad ?: return null
         return PerspectiveQuad(
-            topLeft = PointF(quad.topLeft.x, quad.topLeft.y),
-            topRight = PointF(quad.topRight.x, quad.topRight.y),
-            bottomRight = PointF(quad.bottomRight.x, quad.bottomRight.y),
-            bottomLeft = PointF(quad.bottomLeft.x, quad.bottomLeft.y)
+            topLeft = quad.topLeft,
+            topRight = quad.topRight,
+            bottomRight = quad.bottomRight,
+            bottomLeft = quad.bottomLeft
         )
     }
 

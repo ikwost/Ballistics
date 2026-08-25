@@ -2,7 +2,7 @@ package com.eli.testai.ui.target.components
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.core.model.AnalysisMode
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

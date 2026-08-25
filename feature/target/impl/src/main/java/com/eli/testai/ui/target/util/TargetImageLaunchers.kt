@@ -58,6 +58,10 @@ fun rememberTargetImageLaunchers(
         }
     }
 
+    val msgScannedMlkit = androidx.compose.ui.res.stringResource(R.string.msg_scanned_mlkit)
+    val errTargetImageLoadFailed = androidx.compose.ui.res.stringResource(R.string.err_target_image_load_failed)
+    val msgErrDocumentScannerTemplate = androidx.compose.ui.res.stringResource(R.string.msg_err_document_scanner)
+
     val mlKitScannerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
@@ -74,7 +78,7 @@ fun rememberTargetImageLaunchers(
                 onAction(TargetAnalysisUiAction.SetTargetImageUri(scannedUri.toString()))
                 onAction(TargetAnalysisUiAction.ResetCalibration)
                 scope.launch {
-                    snackbarHostState.showSnackbar(context.getString(R.string.msg_scanned_mlkit))
+                    snackbarHostState.showSnackbar(msgScannedMlkit)
                 }
 
                 // Asynchronous background cache persist
@@ -91,7 +95,7 @@ fun rememberTargetImageLaunchers(
                 }
             } else {
                 scope.launch {
-                    snackbarHostState.showSnackbar(context.getString(R.string.err_target_image_load_failed))
+                    snackbarHostState.showSnackbar(errTargetImageLoadFailed)
                 }
             }
         }
@@ -118,9 +122,12 @@ fun rememberTargetImageLaunchers(
                     .addOnFailureListener { e ->
                         e.printStackTrace()
                         scope.launch {
-                            snackbarHostState.showSnackbar(
-                                context.getString(R.string.msg_err_document_scanner, e.localizedMessage ?: "")
-                            )
+                            val msg = try {
+                                String.format(msgErrDocumentScannerTemplate, e.localizedMessage ?: "")
+                            } catch (_: Exception) {
+                                e.localizedMessage ?: "Scanner Error"
+                            }
+                            snackbarHostState.showSnackbar(msg)
                         }
                     }
             }

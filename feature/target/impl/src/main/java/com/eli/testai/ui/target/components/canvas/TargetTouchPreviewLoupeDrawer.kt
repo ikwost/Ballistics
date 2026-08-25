@@ -16,11 +16,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
 import com.eli.testai.core.model.AimDotStyle
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
 import kotlin.math.hypot
 

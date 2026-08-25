@@ -136,7 +136,8 @@ internal class TargetDomainStateHolder(
         }
     }
 
-    fun rotateTargetImage(canvasWidth: Float, canvasHeight: Float) {
+    fun rotateTargetImage(canvasWidth: Float, canvasHeight: Float): TargetCalibration {
+        var updatedCalibration: TargetCalibration = domainState.value.calibration
         domainState.update { current ->
             val rotatedResult = rotateTargetImageUseCase(
                 currentRotationDegrees = current.imageRotationDegrees,
@@ -145,12 +146,14 @@ internal class TargetDomainStateHolder(
                 canvasWidth = canvasWidth,
                 canvasHeight = canvasHeight
             )
+            updatedCalibration = rotatedResult.calibration
             current.copy(
                 imageRotationDegrees = rotatedResult.newRotationDegrees,
                 calibration = rotatedResult.calibration,
                 groups = rotatedResult.groups.toImmutableList()
             )
         }
+        return updatedCalibration
     }
 
     fun updateCalibration(updater: (TargetCalibration) -> TargetCalibration) {

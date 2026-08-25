@@ -1,5 +1,6 @@
 package com.eli.testai.domain.usecase
 
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
 
@@ -17,12 +18,12 @@ sealed interface ModeTransitionValidationResult {
  */
 class ValidateAnalysisModeTransitionUseCase {
     operator fun invoke(
-        targetMode: String,
+        targetMode: AnalysisMode,
         targetImageUri: String?,
         calibration: TargetCalibration,
         activeGroup: ShotGroup?
     ): ModeTransitionValidationResult {
-        if (targetMode == "CALIBRATE_SCALE") {
+        if (targetMode == AnalysisMode.CALIBRATE_SCALE) {
             return ModeTransitionValidationResult.Valid
         }
 
@@ -34,7 +35,7 @@ class ValidateAnalysisModeTransitionUseCase {
             return ModeTransitionValidationResult.RequiresScaleCalibration
         }
 
-        if (targetMode == "MARK_IMPACTS") {
+        if (targetMode == AnalysisMode.MARK_IMPACTS) {
             val hasAimPoint = activeGroup?.aimPoint != null || calibration.aimPoint != null
             if (!hasAimPoint) {
                 return ModeTransitionValidationResult.RequiresAimPoint

@@ -6,11 +6,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.text.TextMeasurer
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.toOffset
-import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
 import com.eli.testai.ui.target.util.TargetZoomMetrics
 import java.util.Locale

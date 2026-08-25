@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.CaliberPreset
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.PointF
@@ -13,7 +14,6 @@ import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TargetMetadata
 import com.eli.testai.core.model.TurretIncrement
-import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals

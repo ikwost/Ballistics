@@ -1,12 +1,12 @@
-﻿package com.eli.testai.ui.target.util
+package com.eli.testai.ui.target.util
 
-import androidx.compose.ui.geometry.Offset
+import com.eli.testai.core.model.PointF
 
 data class UiPerspectiveQuad(
-    val topLeft: Offset,
-    val topRight: Offset,
-    val bottomRight: Offset,
-    val bottomLeft: Offset
+    val topLeft: PointF,
+    val topRight: PointF,
+    val bottomRight: PointF,
+    val bottomLeft: PointF
 )
 
 object TargetScannerQuadUtil {
@@ -27,10 +27,10 @@ object TargetScannerQuadUtil {
         val insetY = drawHeight * 0.1f
 
         return UiPerspectiveQuad(
-            topLeft = Offset(left + insetX, top + insetY),
-            topRight = Offset(left + drawWidth - insetX, top + insetY),
-            bottomRight = Offset(left + drawWidth - insetX, top + drawHeight - insetY),
-            bottomLeft = Offset(left + insetX, top + drawHeight - insetY)
+            topLeft = PointF(left + insetX, top + insetY),
+            topRight = PointF(left + drawWidth - insetX, top + insetY),
+            bottomRight = PointF(left + drawWidth - insetX, top + drawHeight - insetY),
+            bottomLeft = PointF(left + insetX, top + drawHeight - insetY)
         )
     }
 
@@ -40,7 +40,7 @@ object TargetScannerQuadUtil {
         val p2 = quad.bottomRight
         val p3 = quad.bottomLeft
 
-        val cp0 = (p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x)
+        val cp0 = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x)
         val cp1 = (p2.x - p1.x) * (p3.y - p2.y) - (p2.y - p1.y) * (p3.x - p2.x)
         val cp2 = (p3.x - p2.x) * (p0.y - p3.y) - (p3.y - p2.y) * (p0.x - p3.x)
         val cp3 = (p0.x - p3.x) * (p1.y - p0.y) - (p0.y - p3.y) * (p1.x - p0.x)

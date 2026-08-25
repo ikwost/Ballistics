@@ -1,5 +1,6 @@
 package com.eli.testai.domain.usecase
 
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
@@ -20,7 +21,7 @@ class ValidateAnalysisModeTransitionUseCaseTest {
     fun `CALIBRATE_SCALE mode transition is always Valid`() {
         val calibration = TargetCalibration(referenceP1 = null, referenceP2 = null)
         val result = useCase(
-            targetMode = "CALIBRATE_SCALE",
+            targetMode = AnalysisMode.CALIBRATE_SCALE,
             targetImageUri = null,
             calibration = calibration,
             activeGroup = null
@@ -35,7 +36,7 @@ class ValidateAnalysisModeTransitionUseCaseTest {
             referenceP2 = PointF(200f, 100f)
         )
         val result = useCase(
-            targetMode = "SET_AIM_POINT",
+            targetMode = AnalysisMode.SET_AIM_POINT,
             targetImageUri = null,
             calibration = calibration,
             activeGroup = null
@@ -50,7 +51,7 @@ class ValidateAnalysisModeTransitionUseCaseTest {
             referenceP2 = null
         )
         val result = useCase(
-            targetMode = "SET_AIM_POINT",
+            targetMode = AnalysisMode.SET_AIM_POINT,
             targetImageUri = "file:///test/target.jpg",
             calibration = calibration,
             activeGroup = null
@@ -65,7 +66,7 @@ class ValidateAnalysisModeTransitionUseCaseTest {
             referenceP2 = PointF(200f, 100f)
         )
         val result = useCase(
-            targetMode = "SET_AIM_POINT",
+            targetMode = AnalysisMode.SET_AIM_POINT,
             targetImageUri = "file:///test/target.jpg",
             calibration = calibration,
             activeGroup = null
@@ -87,7 +88,7 @@ class ValidateAnalysisModeTransitionUseCaseTest {
             aimPoint = null
         )
         val result = useCase(
-            targetMode = "MARK_IMPACTS",
+            targetMode = AnalysisMode.MARK_IMPACTS,
             targetImageUri = "file:///test/target.jpg",
             calibration = calibration,
             activeGroup = group
@@ -109,7 +110,7 @@ class ValidateAnalysisModeTransitionUseCaseTest {
             aimPoint = PointF(150f, 150f)
         )
         val result = useCase(
-            targetMode = "MARK_IMPACTS",
+            targetMode = AnalysisMode.MARK_IMPACTS,
             targetImageUri = "file:///test/target.jpg",
             calibration = calibration,
             activeGroup = group

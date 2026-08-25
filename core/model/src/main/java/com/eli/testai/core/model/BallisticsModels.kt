@@ -5,6 +5,16 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
 
 /**
+ * Mode Step for Ballistic-X precision target analysis workflow.
+ */
+@Serializable
+enum class AnalysisMode {
+    CALIBRATE_SCALE,
+    SET_AIM_POINT,
+    MARK_IMPACTS
+}
+
+/**
  * Supported measurement units for scale reference length
  */
 @Serializable

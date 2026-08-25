@@ -1,18 +1,14 @@
 package com.eli.testai.ui.target
 
 import androidx.compose.runtime.Immutable
-import com.eli.testai.core.model.AimDotStyle
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.CaliberPreset
-import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.DistanceUnit
-import com.eli.testai.core.model.DotColorPreset
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnit
-import com.eli.testai.core.model.MoaDotStyle
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShootingProfile
-import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
@@ -20,20 +16,12 @@ import com.eli.testai.core.model.TargetMetadata
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.util.ShotGroupDomainFactory
+import com.eli.testai.ui.target.components.canvas.TargetCanvasStyling
 import com.eli.testai.ui.target.util.TargetScannerQuadUtil
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
-
-/**
- * Mode Step for Ballistic-X workflow
- */
-enum class AnalysisMode {
-    CALIBRATE_SCALE,
-    SET_AIM_POINT,
-    MARK_IMPACTS
-}
 
 /**
  * Serializable transient state to persist lightweight UI states across process death
@@ -46,7 +34,6 @@ data class TargetTransientState(
     val activeGroupIndex: Int = 0,
     val showStatsCard: Boolean = true,
     val showTargetGrid: Boolean = false,
-    val zoomScale: Float = 1.0f,
     val showGroupRow: Boolean = false
 )
 
@@ -81,7 +68,6 @@ internal data class TargetUiToggles(
     val activeGroupIndex: Int = 0,
     val showStatsCard: Boolean = true,
     val showTargetGrid: Boolean = false,
-    val zoomScale: Float = 1.0f,
     val showGroupRow: Boolean = false
 )
 
@@ -114,22 +100,13 @@ sealed interface TargetAnalysisUiState {
         val activeGroupIndex: Int = 0,
         val showStatsCard: Boolean = true,
         val showTargetGrid: Boolean = false,
-        val zoomScale: Float = 1.0f,
         val showGroupRow: Boolean = false,
         val isScannerMode: Boolean = false,
         val scannerQuad: UiPerspectiveQuad? = null,
         val isMagicColorEnabled: Boolean = false,
         val originalTargetImageUri: String? = null,
         val isScannerProcessing: Boolean = false,
-        val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
-        val calibrationDotColor: DotColorPreset = DotColorPreset.ELECTRIC_BLUE,
-        val aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
-        val aimDotColor: DotColorPreset = DotColorPreset.AMBER_GOLD,
-        val shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
-        val shotDotColor: DotColorPreset = DotColorPreset.NEON_GREEN,
-        val moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
-        val moaDotColor: DotColorPreset = DotColorPreset.CRIMSON_RED,
-        val showImpactNumbersOnCanvas: Boolean = true,
+        val styling: TargetCanvasStyling = TargetCanvasStyling(),
         val hasSavedProfiles: Boolean = false,
         val activeProfile: ShootingProfile? = null,
         val userMessages: ImmutableList<UserMessage> = persistentListOf()
@@ -158,6 +135,8 @@ sealed interface TargetAnalysisUiState {
  * Sealed MVI UiAction for user intents (Pure Domain Contracts with zero Compose UI dependencies)
  */
 sealed interface TargetAnalysisUiAction {
+    data class CanvasTap(val point: PointF) : TargetAnalysisUiAction
+    data class ImageLoadFailed(val message: String) : TargetAnalysisUiAction
     data class SetTargetImageUri(val uriString: String?) : TargetAnalysisUiAction
     data class ImportImage(val uriString: String?) : TargetAnalysisUiAction
     data object ClearTargetImage : TargetAnalysisUiAction
@@ -186,7 +165,6 @@ sealed interface TargetAnalysisUiAction {
     data object ToggleGroupRow : TargetAnalysisUiAction
     data object AddGroup : TargetAnalysisUiAction
     data class SelectGroup(val index: Int) : TargetAnalysisUiAction
-    data class SetZoomScale(val scale: Float) : TargetAnalysisUiAction
     data class StartScannerEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
     data class UpdateScannerCorner(val cornerIndex: Int, val point: PointF) : TargetAnalysisUiAction
     data object ToggleMagicColor : TargetAnalysisUiAction

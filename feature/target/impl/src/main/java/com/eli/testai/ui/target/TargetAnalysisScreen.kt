@@ -1,5 +1,6 @@
 package com.eli.testai.ui.target
 
+import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -23,16 +24,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.eli.testai.core.common.R
+import com.eli.testai.core.model.AnalysisMode
+import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.ui.target.components.BallisticAnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
@@ -40,12 +39,12 @@ import com.eli.testai.ui.target.components.ModeInstructionBanner
 import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
 import com.eli.testai.ui.target.components.TargetGroupStatsCard
+import com.eli.testai.ui.target.components.canvas.TargetCanvasCallbacks
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
-import com.eli.testai.ui.target.components.canvas.TargetCanvasStyling
+import com.eli.testai.ui.target.components.canvas.TargetCanvasScannerState
+import com.eli.testai.ui.target.components.canvas.TargetCanvasState
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
-import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import kotlin.math.hypot
 
 @Composable
 fun TargetAnalysisRoute(
@@ -138,7 +137,6 @@ fun TargetAnalysisScreen(
     }
 }
 
-
 @Composable
 private fun TargetAnalysisSuccessContent(
     successState: TargetAnalysisUiState.Success,
@@ -147,14 +145,10 @@ private fun TargetAnalysisSuccessContent(
     hideInlineMetricButtons: Boolean,
     onAction: (TargetAnalysisUiAction) -> Unit,
     onOpenDrawer: () -> Unit,
+    modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
-    onNavigateToBallisticTable: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
-    val scope = rememberCoroutineScope()
-    val msgSelectPhotoFirst = stringResource(R.string.msg_select_photo_first)
-    val context = LocalContext.current
-
     val launcherHolder = rememberTargetImageLaunchers(
         onAction = onAction,
         snackbarHostState = snackbarHostState
@@ -170,9 +164,9 @@ private fun TargetAnalysisSuccessContent(
         
         val text = message.message ?: message.messageResId?.let { res ->
             if (message.formatArgs.isNotEmpty()) {
-                context.getString(res, *message.formatArgs.toTypedArray())
+                androidx.compose.ui.res.stringResource(res, *message.formatArgs.toTypedArray())
             } else {
-                context.getString(res)
+                androidx.compose.ui.res.stringResource(res)
             }
         } ?: "Unknown error"
 
@@ -250,113 +244,64 @@ private fun TargetAnalysisSuccessContent(
             ) {
                 var isBottomProximityActive by remember { mutableStateOf(false) }
 
-                TargetCanvasOverlay(
-                    mode = successState.mode,
-                    calibration = successState.calibration,
-                    groups = successState.groups,
-                    activeGroupIndex = successState.activeGroupIndex,
-                    impacts = successState.impacts,
-                    result = successState.result,
-                    targetImageUri = successState.targetImageUri,
-                    imageRotationDegrees = successState.imageRotationDegrees,
-                    showTargetGrid = successState.showTargetGrid,
-                    isScannerMode = successState.isScannerMode,
-                    scannerQuad = successState.scannerQuad,
-                    isMagicColorEnabled = successState.isMagicColorEnabled,
-                    isQuadValid = successState.isQuadValid,
-                    isScannerProcessing = successState.isScannerProcessing,
-                    isImportingPhoto = launcherHolder.isImportingPhoto,
-                    onImageLoadError = { errorMsg ->
-                        scope.launch {
-                            snackbarHostState.showSnackbar(errorMsg)
-                        }
-                    },
-                    onStartScannerEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartScannerEdit(w, h, bw, bh)) },
-                    onUpdateScannerCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateScannerCorner(idx, com.eli.testai.core.model.PointF(offset.x, offset.y))) },
-                    onToggleMagicColor = { onAction(TargetAnalysisUiAction.ToggleMagicColor) },
-                    onApproveScanner = { w, h ->
-                        onAction(TargetAnalysisUiAction.ApproveScanner(w, h))
-                    },
-                    onDiscardScanner = { onAction(TargetAnalysisUiAction.DiscardScanner) },
-                    onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
-                    onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
-                    onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
-                    onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
-                    onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
-                    onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
-                    onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
-                    onBottomProximityChanged = { isBottomProximityActive = it },
-                    styling = TargetCanvasStyling(
-                        calibrationDotStyle = successState.calibrationDotStyle,
-                        calibrationDotColor = Color(successState.calibrationDotColor.hex),
-                        aimDotStyle = successState.aimDotStyle,
-                        aimDotColor = Color(successState.aimDotColor.hex),
-                        shotDotStyle = successState.shotDotStyle,
-                        shotDotColor = Color(successState.shotDotColor.hex),
-                        moaDotStyle = successState.moaDotStyle,
-                        moaDotColor = Color(successState.moaDotColor.hex),
-                        showImpactNumbersOnCanvas = successState.showImpactNumbersOnCanvas
-                    ),
+                val canvasState = remember(successState) {
+                    TargetCanvasState(
+                        mode = successState.mode,
+                        calibration = successState.calibration,
+                        groups = successState.groups,
+                        activeGroupIndex = successState.activeGroupIndex,
+                        impacts = successState.impacts,
+                        result = successState.result,
+                        targetImageUri = successState.targetImageUri,
+                        imageRotationDegrees = successState.imageRotationDegrees,
+                        showTargetGrid = successState.showTargetGrid,
+                        styling = successState.styling
+                    )
+                }
 
-                    onDragP1 = { offset ->
-                        if (successState.targetImageUri != null) {
-                            onAction(TargetAnalysisUiAction.SetReferenceP1(com.eli.testai.core.model.PointF(offset.x, offset.y)))
-                        }
-                    },
-                    onDragP2 = { offset ->
-                        if (successState.targetImageUri != null) {
-                            onAction(TargetAnalysisUiAction.SetReferenceP2(com.eli.testai.core.model.PointF(offset.x, offset.y)))
-                        }
-                    },
-                    onDragImpact = { idx, offset ->
-                        if (successState.targetImageUri != null) {
-                            onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, com.eli.testai.core.model.PointF(offset.x, offset.y)))
-                        }
-                    },
-                    onTap = { offset ->
-                        if (!successState.isScannerMode) {
-                            if (successState.targetImageUri == null) {
-                                if (snackbarHostState.currentSnackbarData == null) {
-                                    scope.launch {
-                                        snackbarHostState.showSnackbar(msgSelectPhotoFirst)
-                                    }
-                                }
-                            } else {
-                                val point = com.eli.testai.core.model.PointF(offset.x, offset.y)
-                                when (successState.mode) {
-                                    AnalysisMode.CALIBRATE_SCALE -> {
-                                        val p1 = successState.calibration.referenceP1
-                                        val p2 = successState.calibration.referenceP2
-                                        if (p1 == null) {
-                                            onAction(TargetAnalysisUiAction.SetReferenceP1(point))
-                                        } else if (p2 == null) {
-                                            onAction(TargetAnalysisUiAction.SetReferenceP2(point))
-                                        } else if (successState.zoomScale <= 1.05f) {
-                                            val distP1 = hypot((offset.x - p1.x).toDouble(), (offset.y - p1.y).toDouble())
-                                            val distP2 = hypot((offset.x - p2.x).toDouble(), (offset.y - p2.y).toDouble())
-                                            if (distP1 <= distP2) {
-                                                onAction(TargetAnalysisUiAction.SetReferenceP1(point))
-                                            } else {
-                                                onAction(TargetAnalysisUiAction.SetReferenceP2(point))
-                                            }
-                                        }
-                                    }
-                                    AnalysisMode.MARK_IMPACTS -> {
-                                        onAction(TargetAnalysisUiAction.AddImpact(point))
-                                    }
-                                    AnalysisMode.SET_AIM_POINT -> {
-                                        if (successState.activeGroup?.aimPoint == null || successState.zoomScale <= 1.05f) {
-                                            onAction(TargetAnalysisUiAction.SetAimPoint(point))
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                val scannerState = remember(successState, launcherHolder.isImportingPhoto) {
+                    TargetCanvasScannerState(
+                        isScannerMode = successState.isScannerMode,
+                        scannerQuad = successState.scannerQuad,
+                        isMagicColorEnabled = successState.isMagicColorEnabled,
+                        isQuadValid = successState.isQuadValid,
+                        isScannerProcessing = successState.isScannerProcessing,
+                        isImportingPhoto = launcherHolder.isImportingPhoto
+                    )
+                }
+
+                val callbacks = remember(launcherHolder) {
+                    TargetCanvasCallbacks(
+                        onImageLoadError = { onAction(TargetAnalysisUiAction.ImageLoadFailed(it)) },
+                        onTap = { offset -> onAction(TargetAnalysisUiAction.CanvasTap(PointF(offset.x, offset.y))) },
+                        onDragP1 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP1(PointF(offset.x, offset.y))) },
+                        onDragP2 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP2(PointF(offset.x, offset.y))) },
+                        onDragImpact = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, PointF(offset.x, offset.y))) },
+                        onDragAimPoint = { offset -> onAction(TargetAnalysisUiAction.SetAimPoint(PointF(offset.x, offset.y))) },
+                        onStartScannerEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartScannerEdit(w, h, bw, bh)) },
+                        onUpdateScannerCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateScannerCorner(idx, PointF(offset.x, offset.y))) },
+                        onToggleMagicColor = { onAction(TargetAnalysisUiAction.ToggleMagicColor) },
+                        onApproveScanner = { w, h -> onAction(TargetAnalysisUiAction.ApproveScanner(w, h)) },
+                        onDiscardScanner = { onAction(TargetAnalysisUiAction.DiscardScanner) },
+                        onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
+                        onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
+                        onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
+                        onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
+                        onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
+                        onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
+                        onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
+                        onBottomProximityChanged = { isBottomProximityActive = it }
+                    )
+                }
+
+                TargetCanvasOverlay(
+                    state = canvasState,
+                    scannerState = scannerState,
+                    callbacks = callbacks
                 )
 
-                val hasShots = (successState.impacts.isNotEmpty())
-                androidx.compose.animation.AnimatedVisibility(
+                val hasShots = successState.impacts.isNotEmpty()
+                this@Column.AnimatedVisibility(
                     visible = successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots && !isBottomProximityActive,
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
@@ -370,6 +315,19 @@ private fun TargetAnalysisSuccessContent(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Target Analysis Screen - Light", showBackground = true)
+@Preview(name = "Target Analysis Screen - Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun TargetAnalysisScreenPreview() {
+    MaterialTheme {
+        TargetAnalysisScreen(
+            uiState = TargetAnalysisUiState.Success(),
+            onAction = {},
+            onOpenDrawer = {}
+        )
     }
 }
 

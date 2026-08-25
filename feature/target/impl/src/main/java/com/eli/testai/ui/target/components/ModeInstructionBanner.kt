@@ -39,10 +39,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 
 private sealed interface BannerState {

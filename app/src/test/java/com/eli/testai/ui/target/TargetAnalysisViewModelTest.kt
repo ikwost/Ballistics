@@ -2,6 +2,7 @@ package com.eli.testai.ui.target
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.Result
@@ -175,7 +176,6 @@ class TargetAnalysisViewModelTest {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
             val success = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(AnalysisMode.CALIBRATE_SCALE, success.mode)
-            assertEquals(1.0f, success.zoomScale)
             assertTrue(success.showStatsCard)
             cancelAndConsumeRemainingEvents()
         }
@@ -245,6 +245,28 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
+    fun `CanvasTap in CALIBRATE_SCALE mode sets P1 then P2`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem() // Initial Success
+
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test.jpg"))
+            viewModel.onAction(TargetAnalysisUiAction.CanvasTap(PointF(50f, 50f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterP1 = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(PointF(50f, 50f), afterP1.calibration.referenceP1)
+
+            viewModel.onAction(TargetAnalysisUiAction.CanvasTap(PointF(150f, 50f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterP2 = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(PointF(150f, 50f), afterP2.calibration.referenceP2)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
     fun `AddImpact adds bullet impact to active group and triggers calculation`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
@@ -291,27 +313,6 @@ class TargetAnalysisViewModelTest {
 
             val afterToggle = awaitItem() as TargetAnalysisUiState.Success
             assertFalse(afterToggle.showStatsCard)
-        }
-    }
-
-    @Test
-    fun `SetZoomScale coerces scale between 0_5 and 5_0`() = runTest {
-        viewModel.uiState.test {
-            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
-            val initial = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(1.0f, initial.zoomScale)
-
-            viewModel.onAction(TargetAnalysisUiAction.SetZoomScale(10.0f))
-            testDispatcher.scheduler.advanceUntilIdle()
-
-            val afterMax = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(5.0f, afterMax.zoomScale)
-
-            viewModel.onAction(TargetAnalysisUiAction.SetZoomScale(0.1f))
-            testDispatcher.scheduler.advanceUntilIdle()
-
-            val afterMin = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(0.5f, afterMin.zoomScale)
         }
     }
 

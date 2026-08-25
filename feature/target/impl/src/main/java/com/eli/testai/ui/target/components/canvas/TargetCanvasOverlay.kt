@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -20,58 +21,76 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.toSize
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.ui.target.AnalysisMode
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
 
+@Immutable
+data class TargetCanvasState(
+    val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
+    val calibration: TargetCalibration,
+    val groups: ImmutableList<ShotGroup>,
+    val activeGroupIndex: Int,
+    val impacts: ImmutableList<BulletImpact>,
+    val result: ShotGroupResult?,
+    val targetImageUri: String? = null,
+    val imageRotationDegrees: Float = 0f,
+    val showTargetGrid: Boolean = true,
+    val styling: TargetCanvasStyling = TargetCanvasStyling()
+)
+
+@Immutable
+data class TargetCanvasScannerState(
+    val isScannerMode: Boolean = false,
+    val scannerQuad: UiPerspectiveQuad? = null,
+    val isMagicColorEnabled: Boolean = false,
+    val isQuadValid: Boolean = true,
+    val isScannerProcessing: Boolean = false,
+    val isImportingPhoto: Boolean = false
+)
+
+@Immutable
+data class TargetCanvasCallbacks(
+    val onImageLoadError: (String) -> Unit = {},
+    val onTap: (Offset) -> Unit = {},
+    val onDragP1: ((Offset) -> Unit)? = null,
+    val onDragP2: ((Offset) -> Unit)? = null,
+    val onDragImpact: ((index: Int, offset: Offset) -> Unit)? = null,
+    val onDragAimPoint: ((Offset) -> Unit)? = null,
+    val onStartScannerEdit: (canvasWidth: Float, canvasHeight: Float, bitmapWidth: Int, bitmapHeight: Int) -> Unit = { _, _, _, _ -> },
+    val onUpdateScannerCorner: (cornerIndex: Int, offset: Offset) -> Unit = { _, _ -> },
+    val onToggleMagicColor: () -> Unit = {},
+    val onApproveScanner: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
+    val onDiscardScanner: () -> Unit = {},
+    val onToggleGrid: () -> Unit = {},
+    val onTakeCameraPhoto: () -> Unit = {},
+    val onPickGalleryPhoto: () -> Unit = {},
+    val onLaunchMlKitScanner: () -> Unit = {},
+    val onRotatePhoto: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
+    val onBack: () -> Unit = {},
+    val onToggleStatsCard: () -> Unit = {},
+    val onBottomProximityChanged: (Boolean) -> Unit = {}
+)
+
 @Composable
 fun TargetCanvasOverlay(
-    mode: AnalysisMode,
-    calibration: TargetCalibration,
-    groups: List<ShotGroup>,
-    activeGroupIndex: Int,
-    impacts: List<BulletImpact>,
-    result: ShotGroupResult?,
-    targetImageUri: String? = null,
-    imageRotationDegrees: Float = 0f,
-    showTargetGrid: Boolean = true,
-    isScannerMode: Boolean = false,
-    scannerQuad: UiPerspectiveQuad? = null,
-    isMagicColorEnabled: Boolean = false,
-    isQuadValid: Boolean = true,
-    isScannerProcessing: Boolean = false,
-    isImportingPhoto: Boolean = false,
-    onImageLoadError: (String) -> Unit = {},
-    onTap: (Offset) -> Unit,
-    onDragP1: ((Offset) -> Unit)? = null,
-    onDragP2: ((Offset) -> Unit)? = null,
-    onDragImpact: ((index: Int, offset: Offset) -> Unit)? = null,
-    onStartScannerEdit: (canvasWidth: Float, canvasHeight: Float, bitmapWidth: Int, bitmapHeight: Int) -> Unit = { _, _, _, _ -> },
-    onUpdateScannerCorner: (cornerIndex: Int, offset: Offset) -> Unit = { _, _ -> },
-    onToggleMagicColor: () -> Unit = {},
-    onApproveScanner: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
-    onDiscardScanner: () -> Unit = {},
-    onToggleGrid: () -> Unit = {},
-    onTakeCameraPhoto: () -> Unit = {},
-    onPickGalleryPhoto: () -> Unit = {},
-    onLaunchMlKitScanner: () -> Unit = {},
-    onRotatePhoto: (canvasWidth: Float, canvasHeight: Float) -> Unit = { _, _ -> },
-    onBack: () -> Unit = {},
-    onToggleStatsCard: () -> Unit = {},
-    onBottomProximityChanged: (Boolean) -> Unit = {},
-    styling: TargetCanvasStyling = TargetCanvasStyling(),
+    state: TargetCanvasState,
+    scannerState: TargetCanvasScannerState,
+    callbacks: TargetCanvasCallbacks,
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
@@ -81,7 +100,7 @@ fun TargetCanvasOverlay(
     var canvasSize by remember { mutableStateOf(Size.Zero) }
     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
 
-    LaunchedEffect(targetImageUri, isScannerMode) {
+    LaunchedEffect(state.targetImageUri, scannerState.isScannerMode) {
         zoomScale = 1.0f
         panOffset = Offset.Zero
     }
@@ -129,31 +148,32 @@ fun TargetCanvasOverlay(
         label = "bottomOverlayAlpha"
     )
 
-    val currentOnBottomProximityChanged by rememberUpdatedState(onBottomProximityChanged)
+    val currentOnBottomProximityChanged by rememberUpdatedState(callbacks.onBottomProximityChanged)
     LaunchedEffect(shouldHideBottomOverlays) {
         currentOnBottomProximityChanged(shouldHideBottomOverlays)
     }
 
-    val currentCalibration by rememberUpdatedState(calibration)
-    val currentImpacts by rememberUpdatedState(impacts)
-    val currentGroups by rememberUpdatedState(groups)
-    val currentActiveGroupIndex by rememberUpdatedState(activeGroupIndex)
-    val currentOnDragP1 by rememberUpdatedState(onDragP1)
-    val currentOnDragP2 by rememberUpdatedState(onDragP2)
-    val currentOnDragImpact by rememberUpdatedState(onDragImpact)
-    val currentOnTap by rememberUpdatedState(onTap)
-    val currentScannerQuad by rememberUpdatedState(scannerQuad)
-    val currentOnUpdateScannerCorner by rememberUpdatedState(onUpdateScannerCorner)
+    val currentCalibration by rememberUpdatedState(state.calibration)
+    val currentImpacts by rememberUpdatedState(state.impacts)
+    val currentGroups by rememberUpdatedState(state.groups)
+    val currentActiveGroupIndex by rememberUpdatedState(state.activeGroupIndex)
+    val currentOnDragP1 by rememberUpdatedState(callbacks.onDragP1)
+    val currentOnDragP2 by rememberUpdatedState(callbacks.onDragP2)
+    val currentOnDragImpact by rememberUpdatedState(callbacks.onDragImpact)
+    val currentOnDragAimPoint by rememberUpdatedState(callbacks.onDragAimPoint)
+    val currentOnTap by rememberUpdatedState(callbacks.onTap)
+    val currentScannerQuad by rememberUpdatedState(scannerState.scannerQuad)
+    val currentOnUpdateScannerCorner by rememberUpdatedState(callbacks.onUpdateScannerCorner)
     val currentZoomScale by rememberUpdatedState(zoomScale)
     val currentPanOffset by rememberUpdatedState(panOffset)
 
     val bitmapState = rememberTargetBitmapState(
-        targetImageUri = targetImageUri,
-        imageRotationDegrees = imageRotationDegrees,
-        isExternalProcessing = isScannerProcessing || isImportingPhoto
+        targetImageUri = state.targetImageUri,
+        imageRotationDegrees = state.imageRotationDegrees,
+        isExternalProcessing = scannerState.isScannerProcessing || scannerState.isImportingPhoto
     )
 
-    val currentOnImageLoadError by rememberUpdatedState(onImageLoadError)
+    val currentOnImageLoadError by rememberUpdatedState(callbacks.onImageLoadError)
     LaunchedEffect(bitmapState) {
         if (bitmapState is TargetBitmapState.Error) {
             currentOnImageLoadError(bitmapState.message)
@@ -225,22 +245,22 @@ fun TargetCanvasOverlay(
             animationSpec = tween(durationMillis = 180),
             label = "targetBitmapCrossfade",
             modifier = Modifier.fillMaxSize()
-        ) { state ->
-            when (state) {
+        ) { bState ->
+            when (bState) {
                 is TargetBitmapState.Loading -> {
                     TargetCanvasLoadingOverlay()
                 }
                 is TargetBitmapState.Empty, is TargetBitmapState.Error -> {
-                    if (!isScannerMode) {
+                    if (!scannerState.isScannerMode) {
                         TargetCanvasEmptyState(
-                            onLaunchMlKitScanner = onLaunchMlKitScanner,
-                            onPickGalleryPhoto = onPickGalleryPhoto,
-                            onTakeCameraPhoto = onTakeCameraPhoto
+                            onLaunchMlKitScanner = callbacks.onLaunchMlKitScanner,
+                            onPickGalleryPhoto = callbacks.onPickGalleryPhoto,
+                            onTakeCameraPhoto = callbacks.onTakeCameraPhoto
                         )
                     }
                 }
                 is TargetBitmapState.Success -> {
-                    val targetBitmap = state.bitmap
+                    val targetBitmap = bState.bitmap
                     val gridTertiaryColor = MaterialTheme.colorScheme.tertiary
                     val calibrationAccentColor = MaterialTheme.colorScheme.primary
                     val secondaryAccentColor = MaterialTheme.colorScheme.secondary
@@ -262,10 +282,10 @@ fun TargetCanvasOverlay(
                                     translationX = panOffset.x
                                     translationY = panOffset.y
                                 }
-                                .pointerInput(isScannerMode, mode, targetBitmap) {
+                                .pointerInput(scannerState.isScannerMode, state.mode, targetBitmap) {
                                     detectTargetCanvasGestures(
-                                        isScannerMode = isScannerMode,
-                                        mode = mode,
+                                        isScannerMode = scannerState.isScannerMode,
+                                        mode = state.mode,
                                         bitmapWidth = targetBitmap.width,
                                         bitmapHeight = targetBitmap.height,
                                         getCalibration = { currentCalibration },
@@ -282,6 +302,7 @@ fun TargetCanvasOverlay(
                                         onDragP1 = currentOnDragP1,
                                         onDragP2 = currentOnDragP2,
                                         onDragImpact = currentOnDragImpact,
+                                        onDragAimPoint = currentOnDragAimPoint,
                                         onUpdateScannerCorner = { idx, offset -> currentOnUpdateScannerCorner(idx, offset) }
                                     )
                                 }
@@ -290,51 +311,56 @@ fun TargetCanvasOverlay(
 
                             drawPhysicalTargetGrid(
                                 targetBitmap = targetBitmap,
-                                calibration = calibration,
-                                showTargetGrid = showTargetGrid,
+                                calibration = state.calibration,
+                                showTargetGrid = state.showTargetGrid,
                                 gridTertiaryColor = gridTertiaryColor,
                                 zoomScale = zoomScale
                             )
 
                             val isDraggingCanvas = isTouching || isDebouncedTouching
 
+                            val customCalColor = state.styling.calibrationDotColorHex?.let { Color(it) }
+                            val customAimColor = state.styling.aimDotColorHex?.let { Color(it) }
+                            val customShotColor = state.styling.shotDotColorHex?.let { Color(it) }
+                            val customMoaColor = state.styling.moaDotColorHex?.let { Color(it) }
+
                             drawCalibrationOverlay(
-                                mode = mode,
+                                mode = state.mode,
                                 targetBitmap = targetBitmap,
-                                calibration = calibration,
-                                calibrationAccentColor = styling.calibrationDotColor ?: calibrationAccentColor,
+                                calibration = state.calibration,
+                                calibrationAccentColor = customCalColor ?: calibrationAccentColor,
                                 textMeasurer = textMeasurer,
                                 dot1Label = dot1Label,
                                 dot2Label = dot2Label,
-                                calibrationDotStyle = styling.calibrationDotStyle,
-                                showImpactNumbers = styling.showImpactNumbersOnCanvas,
+                                calibrationDotStyle = state.styling.calibrationDotStyle,
+                                showImpactNumbers = state.styling.showImpactNumbersOnCanvas,
                                 isDragging = isDraggingCanvas,
                                 zoomScale = zoomScale
                             )
 
                             drawShotGroupsOverlay(
                                 targetBitmap = targetBitmap,
-                                isScannerMode = isScannerMode,
-                                groups = groups,
-                                activeGroupIndex = activeGroupIndex,
-                                calibration = calibration,
+                                isScannerMode = scannerState.isScannerMode,
+                                groups = state.groups,
+                                activeGroupIndex = state.activeGroupIndex,
+                                calibration = state.calibration,
                                 secondaryAccentColor = secondaryAccentColor,
                                 textMeasurer = textMeasurer,
-                                aimDotStyle = styling.aimDotStyle,
-                                shotDotStyle = styling.shotDotStyle,
-                                aimDotColorOverride = styling.aimDotColor,
-                                shotDotColorOverride = styling.shotDotColor,
-                                moaDotStyle = styling.moaDotStyle,
-                                moaDotColorOverride = styling.moaDotColor,
-                                showImpactNumbers = styling.showImpactNumbersOnCanvas,
+                                aimDotStyle = state.styling.aimDotStyle,
+                                shotDotStyle = state.styling.shotDotStyle,
+                                aimDotColorOverride = customAimColor,
+                                shotDotColorOverride = customShotColor,
+                                moaDotStyle = state.styling.moaDotStyle,
+                                moaDotColorOverride = customMoaColor,
+                                showImpactNumbers = state.styling.showImpactNumbersOnCanvas,
                                 isDragging = isDraggingCanvas,
                                 zoomScale = zoomScale
                             )
 
                             drawScannerQuadOverlay(
-                                isScannerMode = isScannerMode,
-                                scannerQuad = scannerQuad,
-                                isQuadValid = isQuadValid,
+                                isScannerMode = scannerState.isScannerMode,
+                                scannerQuad = scannerState.scannerQuad,
+                                isQuadValid = scannerState.isQuadValid,
                                 gridTertiaryColor = gridTertiaryColor,
                                 errorColor = errorColor
                             )
@@ -344,57 +370,61 @@ fun TargetCanvasOverlay(
                             Canvas(
                                 modifier = Modifier.fillMaxSize()
                             ) {
+                                val customCalColor = state.styling.calibrationDotColorHex?.let { Color(it) }
+                                val customAimColor = state.styling.aimDotColorHex?.let { Color(it) }
+                                val customShotColor = state.styling.shotDotColorHex?.let { Color(it) }
+
                                 drawTouchPreviewIndicator(
                                     activeTouchPos = activeTouchPos,
                                     targetBitmap = targetBitmap,
-                                    isScannerMode = isScannerMode,
-                                    mode = mode,
-                                    calibration = calibration,
-                                    groups = groups,
-                                    activeGroupIndex = activeGroupIndex,
-                                    calibrationAccentColor = styling.calibrationDotColor ?: calibrationAccentColor,
+                                    isScannerMode = scannerState.isScannerMode,
+                                    mode = state.mode,
+                                    calibration = state.calibration,
+                                    groups = state.groups,
+                                    activeGroupIndex = state.activeGroupIndex,
+                                    calibrationAccentColor = customCalColor ?: calibrationAccentColor,
                                     gridTertiaryColor = gridTertiaryColor,
                                     textMeasurer = textMeasurer,
                                     loupeCenterXOverride = animatedLoupeX,
                                     zoomScale = currentZoomScale,
-                                    calibrationDotStyle = styling.calibrationDotStyle,
-                                    aimDotStyle = styling.aimDotStyle,
-                                    shotDotStyle = styling.shotDotStyle,
-                                    aimDotColorOverride = styling.aimDotColor,
-                                    shotDotColorOverride = styling.shotDotColor,
-                                    showImpactNumbers = styling.showImpactNumbersOnCanvas
+                                    calibrationDotStyle = state.styling.calibrationDotStyle,
+                                    aimDotStyle = state.styling.aimDotStyle,
+                                    shotDotStyle = state.styling.shotDotStyle,
+                                    aimDotColorOverride = customAimColor,
+                                    shotDotColorOverride = customShotColor,
+                                    showImpactNumbers = state.styling.showImpactNumbersOnCanvas
                                 )
                             }
                         }
 
-                        if (isScannerMode && bottomOverlayAlpha > 0.01f) {
+                        if (scannerState.isScannerMode && bottomOverlayAlpha > 0.01f) {
                             TargetCanvasScannerControls(
-                                isScannerProcessing = isScannerProcessing,
-                                isQuadValid = isQuadValid,
-                                onDiscardScanner = onDiscardScanner,
-                                onApproveScanner = { onApproveScanner(canvasSize.width, canvasSize.height) },
+                                isScannerProcessing = scannerState.isScannerProcessing,
+                                isQuadValid = scannerState.isQuadValid,
+                                onDiscardScanner = callbacks.onDiscardScanner,
+                                onApproveScanner = { callbacks.onApproveScanner(canvasSize.width, canvasSize.height) },
                                 modifier = Modifier
                                     .align(Alignment.BottomCenter)
                                     .graphicsLayer { alpha = bottomOverlayAlpha }
                             )
                         }
 
-                        if (!isScannerMode && sidebarAlpha > 0.01f) {
+                        if (!scannerState.isScannerMode && sidebarAlpha > 0.01f) {
                             TargetCanvasActionSidebar(
-                                mode = mode,
+                                mode = state.mode,
                                 targetBitmap = targetBitmap,
                                 zoomScale = zoomScale,
                                 panOffset = panOffset,
                                 onZoomIn = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
                                 onZoomOut = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
-                                onRotatePhoto = { onRotatePhoto(canvasSize.width, canvasSize.height) },
-                                onStartScannerEdit = { onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                                onRotatePhoto = { callbacks.onRotatePhoto(canvasSize.width, canvasSize.height) },
+                                onStartScannerEdit = { callbacks.onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
                                 onResetZoom = {
                                     zoomScale = 1.0f
                                     panOffset = Offset.Zero
                                 },
-                                onBack = onBack,
-                                onToggleStatsCard = onToggleStatsCard,
+                                onBack = callbacks.onBack,
+                                onToggleStatsCard = callbacks.onToggleStatsCard,
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
                                     .graphicsLayer { alpha = sidebarAlpha }

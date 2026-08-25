@@ -1,6 +1,7 @@
 package com.eli.testai.ui.target
 
 import androidx.lifecycle.SavedStateHandle
+import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.ui.serializedState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,6 @@ internal class TargetTransientStateManager(private val savedStateHandle: SavedSt
                 activeGroupIndex = transientState.activeGroupIndex,
                 showStatsCard = transientState.showStatsCard,
                 showTargetGrid = transientState.showTargetGrid,
-                zoomScale = transientState.zoomScale,
                 showGroupRow = transientState.showGroupRow
             )
         )
@@ -59,11 +59,6 @@ internal class TargetTransientStateManager(private val savedStateHandle: SavedSt
     fun setActiveGroupIndex(index: Int) {
         transientState = transientState.copy(activeGroupIndex = index)
         uiToggles.update { it.copy(activeGroupIndex = index) }
-    }
-
-    fun setZoomScale(scale: Float) {
-        transientState = transientState.copy(zoomScale = scale)
-        uiToggles.update { it.copy(zoomScale = scale) }
     }
 
     companion object {

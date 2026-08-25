@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.core.model.AnalysisMode
 
 @Composable
 fun BallisticAnalysisModeSegmentedRow(
