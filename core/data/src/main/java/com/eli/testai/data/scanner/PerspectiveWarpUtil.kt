@@ -1,4 +1,4 @@
-﻿package com.eli.testai.data.scanner
+package com.eli.testai.data.scanner
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -61,29 +61,51 @@ object PerspectiveWarpUtil {
     ): Uri = withContext(Dispatchers.IO) {
         val uri = sourceImageUri.toUri()
 
-        // 1. Load source bitmap safely
-        val options = BitmapFactory.Options()
-        options.inJustDecodeBounds = true
-        context.contentResolver.openInputStream(uri)?.use { 
-            BitmapFactory.decodeStream(it, null, options)
+        // 1. Inspect bounds safely
+        val boundsOptions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        if (uri.scheme == "file" && uri.path != null) {
+            val file = File(uri.path!!)
+            if (!file.exists() || file.length() == 0L) {
+                throw IllegalArgumentException("Source image file does not exist or is empty")
+            }
+            BitmapFactory.decodeFile(file.absolutePath, boundsOptions)
+        } else {
+            context.contentResolver.openInputStream(uri)?.use { 
+                BitmapFactory.decodeStream(it, null, boundsOptions)
+            }
         }
         
         var inSampleSize = 1
-        while (options.outWidth / inSampleSize > 4096 || options.outHeight / inSampleSize > 4096) {
+        val maxDim = maxOf(boundsOptions.outWidth, boundsOptions.outHeight)
+        while ((maxDim / inSampleSize) > 2048) {
             inSampleSize *= 2
         }
 
-        options.inJustDecodeBounds = false
-        options.inSampleSize = inSampleSize
-        var sourceBitmap = context.contentResolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, options)
+        val decodeOptions = BitmapFactory.Options().apply {
+            this.inSampleSize = inSampleSize.coerceAtLeast(1)
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+
+        // 2. Decode source bitmap
+        var sourceBitmap: Bitmap = if (uri.scheme == "file" && uri.path != null) {
+            BitmapFactory.decodeFile(uri.path!!, decodeOptions)
+        } else {
+            context.contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it, null, decodeOptions)
+            }
         } ?: throw IllegalArgumentException("Failed to decode bitmap from URI")
 
-        // 2. Handle EXIF rotation
-        var orientation = ExifInterface.ORIENTATION_NORMAL
-        context.contentResolver.openInputStream(uri)?.use { inputStream ->
-            val exif = ExifInterface(inputStream)
-            orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+        // 3. Handle EXIF rotation safely
+        val orientation = try {
+            if (uri.scheme == "file" && uri.path != null) {
+                ExifInterface(uri.path!!).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+            } else {
+                context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                    ExifInterface(inputStream).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+                } ?: ExifInterface.ORIENTATION_NORMAL
+            }
+        } catch (_: Exception) {
+            ExifInterface.ORIENTATION_NORMAL
         }
         
         val rotationDegrees = when (orientation) {
@@ -104,7 +126,7 @@ object PerspectiveWarpUtil {
             }
         }
 
-        // 3. Map canvas quad to bitmap pixel quad
+        // 4. Map canvas quad to bitmap pixel quad
         val bitmapQuad = canvasToBitmapQuad(
             quad,
             canvasWidth,
@@ -113,7 +135,7 @@ object PerspectiveWarpUtil {
             sourceBitmap.height
         )
 
-        // 4. Perform single-pass homography warp & crop to output rectangle dimensions
+        // 5. Perform single-pass homography warp & crop to output rectangle dimensions
         val outputBitmap = withContext(Dispatchers.Default) {
             val pTL = bitmapQuad.topLeft
             val pTR = bitmapQuad.topRight
@@ -125,9 +147,10 @@ object PerspectiveWarpUtil {
             val leftEdge = hypot((pBL.x - pTL.x).toDouble(), (pBL.y - pTL.y).toDouble()).toFloat()
             val rightEdge = hypot((pBR.x - pTR.x).toDouble(), (pBR.y - pTR.y).toDouble()).toFloat()
 
-            // Dynamic output size based on maximum edge length
-            val targetW = maxOf(topEdge, bottomEdge).toInt().coerceIn(100, 4096)
-            val targetH = maxOf(leftEdge, rightEdge).toInt().coerceIn(100, 4096)
+            // Dynamic output size bounded to 2048px maximum for fast, crisp canvas rendering
+            val maxOutputDim = 2048
+            val targetW = maxOf(topEdge, bottomEdge).toInt().coerceIn(100, maxOutputDim)
+            val targetH = maxOf(leftEdge, rightEdge).toInt().coerceIn(100, maxOutputDim)
 
             val srcQuad = floatArrayOf(
                 pTL.x, pTL.y,
@@ -170,11 +193,11 @@ object PerspectiveWarpUtil {
 
         sourceBitmap.recycle()
 
-        // 5. Save output image
+        // 6. Save output image with optimized JPEG quality
         val timestamp = System.currentTimeMillis()
         val outputFile = File(context.cacheDir, "camscanner_$timestamp.jpg")
         FileOutputStream(outputFile).use { out ->
-            outputBitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
+            outputBitmap.compress(Bitmap.CompressFormat.JPEG, 85, out)
         }
 
         val outExif = ExifInterface(outputFile.absolutePath)
@@ -186,3 +209,4 @@ object PerspectiveWarpUtil {
         Uri.fromFile(outputFile)
     }
 }
+

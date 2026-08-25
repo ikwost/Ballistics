@@ -43,13 +43,16 @@ fun rememberTargetImageLaunchers(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
         if (uri != null) {
-            isImportingPhoto = true
-            scope.launch {
+            onAction(TargetAnalysisUiAction.SetTargetImageUri(uri.toString()))
+            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
                 try {
-                    val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(uri, "target_photo_") }
-                    onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
-                } finally {
-                    isImportingPhoto = false
+                    val cachedUri = TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO)
+                        .copyUriToCacheFile(uri, "target_photo_")
+                    if (cachedUri != uri) {
+                        onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
                 }
             }
         }
@@ -67,18 +70,23 @@ fun rememberTargetImageLaunchers(
                 }
 
             if (scannedUri != null) {
-                isImportingPhoto = true
+                // Immediate display on canvas without blocking on disk copy
+                onAction(TargetAnalysisUiAction.SetTargetImageUri(scannedUri.toString()))
+                onAction(TargetAnalysisUiAction.ResetCalibration)
                 scope.launch {
+                    snackbarHostState.showSnackbar(context.getString(R.string.msg_scanned_mlkit))
+                }
+
+                // Asynchronous background cache persist
+                scope.launch(kotlinx.coroutines.Dispatchers.IO) {
                     try {
-                        val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(scannedUri, "scanned_target_") }
-                        onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
-                        onAction(TargetAnalysisUiAction.ResetCalibration)
-                        snackbarHostState.showSnackbar(context.getString(R.string.msg_scanned_mlkit))
+                        val cachedUri = TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO)
+                            .copyUriToCacheFile(scannedUri, "scanned_target_")
+                        if (cachedUri != scannedUri) {
+                            onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                        }
                     } catch (e: Exception) {
                         e.printStackTrace()
-                        snackbarHostState.showSnackbar(context.getString(R.string.err_target_image_load_failed))
-                    } finally {
-                        isImportingPhoto = false
                     }
                 }
             } else {
@@ -92,7 +100,7 @@ fun rememberTargetImageLaunchers(
     val onLaunchMlKitScanner: () -> Unit = {
         try {
             val options = GmsDocumentScannerOptions.Builder()
-                .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
+                .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_BASE_WITH_FILTER)
                 .setGalleryImportAllowed(true)
                 .setPageLimit(1)
                 .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
@@ -152,13 +160,16 @@ fun rememberTargetImageLaunchers(
         contract = ActivityResultContracts.GetContent()
     ) { sourceUri: Uri? ->
         if (sourceUri != null) {
-            isImportingPhoto = true
-            scope.launch {
+            onAction(TargetAnalysisUiAction.SetTargetImageUri(sourceUri.toString()))
+            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
                 try {
-                    val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(sourceUri, "target_photo_") }
-                    onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
-                } finally {
-                    isImportingPhoto = false
+                    val cachedUri = TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO)
+                        .copyUriToCacheFile(sourceUri, "target_photo_")
+                    if (cachedUri != sourceUri) {
+                        onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
                 }
             }
         }

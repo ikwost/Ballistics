@@ -3,8 +3,10 @@ package com.eli.testai.ui.target.components.canvas
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.net.Uri
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.produceState
@@ -104,6 +106,22 @@ fun rememberTargetBitmap(
     }
 }
 
+/**
+ * Calculates optimal power-of-two inSampleSize ensuring maximum image dimension is bounded to maxDimension.
+ */
+fun calculateInSampleSize(
+    rawWidth: Int,
+    rawHeight: Int,
+    maxDimension: Int = 2048
+): Int {
+    var inSampleSize = 1
+    val maxDim = maxOf(rawWidth, rawHeight)
+    while ((maxDim / inSampleSize) > maxDimension) {
+        inSampleSize *= 2
+    }
+    return inSampleSize.coerceAtLeast(1)
+}
+
 fun decodeTargetImageSafely(
     context: Context,
     targetImageUri: String,
@@ -111,6 +129,50 @@ fun decodeTargetImageSafely(
 ): ImageBitmap? {
     return try {
         val uri = Uri.parse(targetImageUri)
+
+        // Modern ImageDecoder pipeline (API 28+)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            try {
+                val source = if (uri.scheme == "file" && uri.path != null) {
+                    val file = File(uri.path!!)
+                    if (!file.exists() || file.length() == 0L) return null
+                    ImageDecoder.createSource(file)
+                } else {
+                    ImageDecoder.createSource(context.contentResolver, uri)
+                }
+
+                val bitmap = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                    val rawW = info.size.width
+                    val rawH = info.size.height
+                    val maxDim = 2048
+                    if (rawW > maxDim || rawH > maxDim) {
+                        val scale = minOf(maxDim.toFloat() / rawW, maxDim.toFloat() / rawH)
+                        val targetW = (rawW * scale).toInt().coerceAtLeast(1)
+                        val targetH = (rawH * scale).toInt().coerceAtLeast(1)
+                        decoder.setTargetSize(targetW, targetH)
+                    }
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                }
+
+                val extraRotation = imageRotationDegrees % 360f
+                if (extraRotation != 0f) {
+                    val matrix = Matrix().apply { postRotate(extraRotation) }
+                    val rotatedBitmap = Bitmap.createBitmap(
+                        bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true
+                    )
+                    if (rotatedBitmap != bitmap) {
+                        bitmap.recycle()
+                    }
+                    return rotatedBitmap.asImageBitmap()
+                } else {
+                    return bitmap.asImageBitmap()
+                }
+            } catch (_: Throwable) {
+                // Fallback to BitmapFactory if ImageDecoder encounters platform/format issue
+            }
+        }
+
+        // Legacy / Robust BitmapFactory pipeline
         val boundsOptions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
 
         if (uri.scheme == "file" && uri.path != null) {
@@ -125,16 +187,7 @@ fun decodeTargetImageSafely(
 
         if (boundsOptions.outWidth <= 0 || boundsOptions.outHeight <= 0) return null
 
-        var sampleSize = 1
-        val reqWidth = 2048
-        val reqHeight = 2048
-        if (boundsOptions.outHeight > reqHeight || boundsOptions.outWidth > reqWidth) {
-            val halfHeight = boundsOptions.outHeight / 2
-            val halfWidth = boundsOptions.outWidth / 2
-            while (halfHeight / sampleSize >= reqHeight && halfWidth / sampleSize >= reqWidth) {
-                sampleSize *= 2
-            }
-        }
+        val sampleSize = calculateInSampleSize(boundsOptions.outWidth, boundsOptions.outHeight, 2048)
 
         val decodeOptions = BitmapFactory.Options().apply {
             inSampleSize = sampleSize
@@ -167,8 +220,8 @@ fun decodeTargetImageSafely(
                 val exif = if (uri.scheme == "file" && uri.path != null) {
                     ExifInterface(uri.path!!)
                 } else {
-                    context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
-                        ExifInterface(pfd.fileDescriptor)
+                    context.contentResolver.openInputStream(uri)?.use { stream ->
+                        ExifInterface(stream)
                     }
                 }
                 exif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
@@ -206,5 +259,6 @@ fun decodeTargetImageSafely(
         null
     }
 }
+
 
 

@@ -47,9 +47,9 @@ class TargetImageFileHelper (
                 }
             } else null
 
-            inputStream?.use { input ->
-                FileOutputStream(file).use { output ->
-                    bytesCopied = input.copyTo(output)
+            inputStream?.buffered()?.use { input ->
+                FileOutputStream(file).buffered().use { output ->
+                    bytesCopied = input.copyTo(output, bufferSize = 8192)
                 }
             }
 
