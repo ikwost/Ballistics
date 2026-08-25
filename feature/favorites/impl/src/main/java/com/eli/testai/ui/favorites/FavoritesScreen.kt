@@ -38,7 +38,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -66,6 +64,7 @@ import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.velocityUnit
+import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.mapper.shortLabel
 import org.koin.androidx.compose.koinViewModel
@@ -114,16 +113,11 @@ fun FavoritesScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     val userMessages = (uiState as? FavoritesUiState.Loaded)?.userMessages ?: emptyList()
-
-    val context = LocalContext.current
-    LaunchedEffect(userMessages) {
-        if (userMessages.isNotEmpty()) {
-            val message = userMessages.first()
-            val text = message.message ?: message.messageResId?.let { context.getString(it, *message.formatArgs.toTypedArray()) } ?: ""
-            snackbarHostState.showSnackbar(text)
-            onAction(FavoritesUiAction.MessageConsumed(message.id))
-        }
-    }
+    ObserveUserMessages(
+        messages = userMessages,
+        snackbarHostState = snackbarHostState,
+        onMessageConsumed = { onAction(FavoritesUiAction.MessageConsumed(it)) }
+    )
 
     Scaffold(
         modifier = modifier,

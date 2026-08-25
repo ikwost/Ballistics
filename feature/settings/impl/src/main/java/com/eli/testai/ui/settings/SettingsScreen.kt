@@ -27,12 +27,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -41,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.settings.components.LanguagePickerBottomSheet
 import com.eli.testai.ui.settings.components.SettingsAppearanceCard
 import com.eli.testai.ui.settings.components.SettingsCanvasCard
@@ -97,15 +96,11 @@ fun SettingsScreen(
     val settings = uiState.userSettings
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val context = LocalContext.current
-    LaunchedEffect(uiState.userMessages) {
-        if (uiState.userMessages.isNotEmpty()) {
-            val message = uiState.userMessages.first()
-            val text = message.message ?: message.messageResId?.let { context.getString(it, *message.formatArgs.toTypedArray()) } ?: ""
-            snackbarHostState.showSnackbar(text)
-            onAction(SettingsUiAction.MessageConsumed(message.id))
-        }
-    }
+    ObserveUserMessages(
+        messages = uiState.userMessages,
+        snackbarHostState = snackbarHostState,
+        onMessageConsumed = { onAction(SettingsUiAction.MessageConsumed(it)) }
+    )
 
     Scaffold(
         modifier = modifier,

@@ -6,9 +6,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
@@ -16,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,6 +26,8 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.eli.testai.core.ui.AppSnackbarManager
+import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
 import com.eli.testai.ui.components.navigation.AppNavigationDrawer
@@ -38,6 +43,7 @@ import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import com.eli.testai.ui.target.TargetAnalysisRoute as TargetAnalysisScreenRoute
 
 /**
@@ -74,7 +80,8 @@ fun AppScreenNavigation(
     modifier: Modifier = Modifier,
     startDestination: NavKey = AppDestinations.TargetAnalysis,
     targetViewModel: TargetAnalysisViewModel = koinViewModel(),
-    tableViewModel: BallisticTableViewModel = koinViewModel()
+    tableViewModel: BallisticTableViewModel = koinViewModel(),
+    appSnackbarManager: AppSnackbarManager = koinInject()
 ) {
     val backStack = rememberNavBackStack(startDestination)
 
@@ -91,6 +98,15 @@ fun AppScreenNavigation(
     val settingsViewModel: SettingsViewModel = koinViewModel()
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
+    val globalMessages by appSnackbarManager.messages.collectAsStateWithLifecycle()
+    val globalSnackbarHostState = remember { SnackbarHostState() }
+
+    ObserveUserMessages(
+        messages = globalMessages,
+        snackbarHostState = globalSnackbarHostState,
+        onMessageConsumed = appSnackbarManager::onMessageConsumed
+    )
+
     val successTargetState = targetUiState as? TargetAnalysisUiState.Success
     val targetImageUri = successTargetState?.targetImageUri
     val showGroupRow = successTargetState?.showGroupRow ?: false
@@ -98,7 +114,7 @@ fun AppScreenNavigation(
 
     val launcherHolder = rememberTargetImageLaunchers(
         onAction = targetViewModel::onAction,
-        snackbarHostState = remember { SnackbarHostState() }
+        appSnackbarManager = appSnackbarManager
     )
 
     AppNavigationDrawer(
@@ -156,10 +172,11 @@ fun AppScreenNavigation(
             }
         }
     ) {
-        Surface(
-            modifier = modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
-        ) {
+        Box(modifier = modifier.fillMaxSize()) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
             NavDisplay(
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
@@ -239,7 +256,12 @@ fun AppScreenNavigation(
                 }
             )
         }
+        SnackbarHost(
+            hostState = globalSnackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
+}
 }
 
 

@@ -15,7 +15,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -23,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.ballistics.components.BallisticCustomDistanceSection
 import com.eli.testai.ui.ballistics.components.BallisticSummaryCard
 import com.eli.testai.ui.ballistics.components.BallisticTableDataGrid
@@ -41,15 +41,12 @@ fun BallisticTableRoute(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val messages = (uiState as? BallisticTableUiState.Success)?.userMessages
-    LaunchedEffect(messages) {
-        if (!messages.isNullOrEmpty()) {
-            val message = messages.first()
-            val text = message.message ?: message.messageResId?.let { context.getString(it, *message.formatArgs.toTypedArray()) } ?: ""
-            snackbarHostState.showSnackbar(text)
-            viewModel.onAction(BallisticTableUiAction.MessageConsumed(message.id))
-        }
-    }
+    val messages = (uiState as? BallisticTableUiState.Success)?.userMessages ?: emptyList()
+    ObserveUserMessages(
+        messages = messages,
+        snackbarHostState = snackbarHostState,
+        onMessageConsumed = { viewModel.onAction(BallisticTableUiAction.MessageConsumed(it)) }
+    )
 
     BallisticTableScreen(
         uiState = uiState,

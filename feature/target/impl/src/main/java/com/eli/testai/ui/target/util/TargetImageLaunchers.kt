@@ -15,6 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.eli.testai.core.common.R
+import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
@@ -33,11 +34,22 @@ class TargetImageLaunchersHolder(
 @Composable
 fun rememberTargetImageLaunchers(
     onAction: (TargetAnalysisUiAction) -> Unit,
-    snackbarHostState: SnackbarHostState
+    snackbarHostState: SnackbarHostState? = null,
+    appSnackbarManager: AppSnackbarManager? = null
 ): TargetImageLaunchersHolder {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var isImportingPhoto by remember { mutableStateOf(false) }
+
+    fun notifyUser(text: String) {
+        if (appSnackbarManager != null) {
+            appSnackbarManager.showMessage(text)
+        } else if (snackbarHostState != null) {
+            scope.launch {
+                snackbarHostState.showSnackbar(text)
+            }
+        }
+    }
 
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
@@ -77,9 +89,7 @@ fun rememberTargetImageLaunchers(
                 // Immediate display on canvas without blocking on disk copy
                 onAction(TargetAnalysisUiAction.SetTargetImageUri(scannedUri.toString()))
                 onAction(TargetAnalysisUiAction.ResetCalibration)
-                scope.launch {
-                    snackbarHostState.showSnackbar(msgScannedMlkit)
-                }
+                notifyUser(msgScannedMlkit)
 
                 // Asynchronous background cache persist
                 scope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -94,9 +104,7 @@ fun rememberTargetImageLaunchers(
                     }
                 }
             } else {
-                scope.launch {
-                    snackbarHostState.showSnackbar(errTargetImageLoadFailed)
-                }
+                notifyUser(errTargetImageLoadFailed)
             }
         }
     }
@@ -121,14 +129,12 @@ fun rememberTargetImageLaunchers(
                     }
                     .addOnFailureListener { e ->
                         e.printStackTrace()
-                        scope.launch {
-                            val msg = try {
-                                String.format(msgErrDocumentScannerTemplate, e.localizedMessage ?: "")
-                            } catch (_: Exception) {
-                                e.localizedMessage ?: "Scanner Error"
-                            }
-                            snackbarHostState.showSnackbar(msg)
+                        val msg = try {
+                            String.format(msgErrDocumentScannerTemplate, e.localizedMessage ?: "")
+                        } catch (_: Exception) {
+                            e.localizedMessage ?: "Scanner Error"
                         }
+                        notifyUser(msg)
                     }
             }
         } catch (e: Exception) {
@@ -206,5 +212,3 @@ fun rememberTargetImageLaunchers(
         )
     }
 }
-
-

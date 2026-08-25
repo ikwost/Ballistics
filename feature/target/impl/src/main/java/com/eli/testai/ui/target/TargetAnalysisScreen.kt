@@ -20,7 +20,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.TopBarAction
+import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.target.components.BallisticAnalysisModeSegmentedRow
 import com.eli.testai.ui.target.components.BallisticParametersRow
 import com.eli.testai.ui.target.components.ModeInstructionBanner
@@ -159,22 +159,11 @@ private fun TargetAnalysisSuccessContent(
         onAction(TargetAnalysisUiAction.DiscardScanner)
     }
 
-    if (successState.userMessages.isNotEmpty()) {
-        val message = successState.userMessages.first()
-        
-        val text = message.message ?: message.messageResId?.let { res ->
-            if (message.formatArgs.isNotEmpty()) {
-                androidx.compose.ui.res.stringResource(res, *message.formatArgs.toTypedArray())
-            } else {
-                androidx.compose.ui.res.stringResource(res)
-            }
-        } ?: "Unknown error"
-
-        LaunchedEffect(message, snackbarHostState) {
-            snackbarHostState.showSnackbar(text)
-            onAction(TargetAnalysisUiAction.MessageConsumed(message.id))
-        }
-    }
+    ObserveUserMessages(
+        messages = successState.userMessages,
+        snackbarHostState = snackbarHostState,
+        onMessageConsumed = { onAction(TargetAnalysisUiAction.MessageConsumed(it)) }
+    )
 
     Scaffold(
         modifier = modifier,

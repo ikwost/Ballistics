@@ -1,5 +1,6 @@
 package com.eli.testai
 
+import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.database.TargetDatabase
 import com.eli.testai.data.repository.AndroidImageFileRepository
@@ -66,11 +67,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val appModule = module {
+
+    // Global App Message Manager
+    singleOf(::AppSnackbarManager)
 
     // DispatchersModule
     single<CoroutineDispatcher> { Dispatchers.IO }
