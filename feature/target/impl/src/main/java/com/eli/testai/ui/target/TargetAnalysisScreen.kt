@@ -273,6 +273,7 @@ private fun TargetAnalysisSuccessContent(
                 val callbacks = remember(launcherHolder) {
                     TargetCanvasCallbacks(
                         onImageLoadError = { onAction(TargetAnalysisUiAction.ImageLoadFailed(it)) },
+                        onAspectRatioMeasured = { onAction(TargetAnalysisUiAction.SetImageAspectRatio(it)) },
                         onTap = { offset -> onAction(TargetAnalysisUiAction.CanvasTap(PointF(offset.x, offset.y))) },
                         onDragP1 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP1(PointF(offset.x, offset.y))) },
                         onDragP2 = { offset -> onAction(TargetAnalysisUiAction.SetReferenceP2(PointF(offset.x, offset.y))) },

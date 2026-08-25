@@ -1,4 +1,4 @@
-﻿package com.eli.testai.data.scanner
+package com.eli.testai.data.scanner
 
 import android.content.Context
 import com.eli.testai.domain.scanner.DocumentScannerEngine
@@ -16,6 +16,7 @@ class AndroidDocumentScannerEngine (
         quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
+        imageRotationDegrees: Float,
         applyMagicColor: Boolean
     ): String = withContext(ioDispatcher) {
         val resultUri = PerspectiveWarpUtil.applyDocumentScan(
@@ -24,6 +25,7 @@ class AndroidDocumentScannerEngine (
             quad = quad,
             canvasWidth = canvasWidth,
             canvasHeight = canvasHeight,
+            imageRotationDegrees = imageRotationDegrees,
             applyMagicColor = applyMagicColor
         )
         resultUri.toString()

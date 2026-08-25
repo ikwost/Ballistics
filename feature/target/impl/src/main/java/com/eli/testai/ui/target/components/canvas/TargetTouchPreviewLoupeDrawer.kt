@@ -83,8 +83,8 @@ fun DrawScope.drawTouchPreviewIndicator(
     val cropH = ((loupeRadius * 2f) / displayScale) / effectiveZoom
     val srcX = (bmX - cropW / 2f).coerceIn(0f, (imgW - cropW).coerceAtLeast(0f)).toInt()
     val srcY = (bmY - cropH / 2f).coerceIn(0f, (imgH - cropH).coerceAtLeast(0f)).toInt()
-    val srcWidth = cropW.toInt().coerceAtLeast(1)
-    val srcHeight = cropH.toInt().coerceAtLeast(1)
+    val srcWidth = minOf(cropW.toInt().coerceAtLeast(1), (imgW.toInt() - srcX).coerceAtLeast(1))
+    val srcHeight = minOf(cropH.toInt().coerceAtLeast(1), (imgH.toInt() - srcY).coerceAtLeast(1))
 
     val activeGroup = groups.getOrNull(activeGroupIndex)
     val reticleColor = if (isScannerMode) {

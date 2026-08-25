@@ -53,6 +53,7 @@ private class FakeDocumentScannerEngine : DocumentScannerEngine {
         quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
+        imageRotationDegrees: Float,
         applyMagicColor: Boolean
     ): String = "file:///scanned/test.jpg"
 }
@@ -485,6 +486,39 @@ class TargetAnalysisViewModelTest {
             assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, state.calibration.unit)
             assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, state.calibration.distanceUnit)
             assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, state.calibration.turretIncrement)
+            assertEquals(com.eli.testai.core.model.CaliberPreset.CAL_65_CREEDMOOR, state.calibration.caliber)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `SetAimPoint action synchronizes aim point with ActiveSessionRepository`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem() // Initial Success
+
+            viewModel.onAction(TargetAnalysisUiAction.SetAimPoint(PointF(50f, 60f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val updatedState = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(PointF(50f, 60f), updatedState.groups[0].aimPoint)
+            assertEquals(PointF(50f, 60f), activeSessionRepository.activeCalibration.value.aimPoint)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `SetImageAspectRatio action updates aspect ratio in UI state`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(1.0f, initial.aspectRatio, 0.001f)
+
+            viewModel.onAction(TargetAnalysisUiAction.SetImageAspectRatio(4f / 3f))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val updatedState = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(4f / 3f, updatedState.aspectRatio, 0.001f)
             cancelAndConsumeRemainingEvents()
         }
     }

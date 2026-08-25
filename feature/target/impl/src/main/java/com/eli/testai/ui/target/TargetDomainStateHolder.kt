@@ -38,6 +38,7 @@ internal data class TargetDomainCalculationResult(
     val calibration: TargetCalibration,
     val groups: ImmutableList<ShotGroup>,
     val imageRotationDegrees: Float,
+    val aspectRatio: Float = 1.0f,
     val activeProfile: ShootingProfile? = null
 )
 
@@ -55,6 +56,8 @@ internal class TargetDomainStateHolder(
     private val addTargetGroupUseCase: AddTargetGroupUseCase = AddTargetGroupUseCase(),
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
+    private var lastAppliedProfileId: String? = null
+
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
@@ -63,14 +66,20 @@ internal class TargetDomainStateHolder(
         activeProfileFlow,
         userSettingsFlow
     ) { domain, activeProfile, userSettings ->
-        val resolvedCalibration = if (activeProfile != null) {
-            domain.calibration.copy(
-                unit = MeasurementUnit.fromValue(activeProfile.unitSymbol),
-                distanceUnit = DistanceUnit.fromValue(activeProfile.distanceUnitName),
-                velocityUnit = VelocityUnit.fromValue(activeProfile.velocityUnitName),
-                turretIncrement = TurretIncrement.fromString(activeProfile.turretIncrementName)
-            )
+        val baseCalibration = if (activeProfile != null) {
+            if (activeProfile.id != lastAppliedProfileId) {
+                lastAppliedProfileId = activeProfile.id
+                activeProfile.applyToCalibration(domain.calibration)
+            } else {
+                domain.calibration.copy(
+                    unit = MeasurementUnit.fromValue(activeProfile.unitSymbol),
+                    distanceUnit = DistanceUnit.fromValue(activeProfile.distanceUnitName),
+                    velocityUnit = VelocityUnit.fromValue(activeProfile.velocityUnitName),
+                    turretIncrement = TurretIncrement.fromString(activeProfile.turretIncrementName)
+                )
+            }
         } else {
+            lastAppliedProfileId = null
             domain.calibration.copy(
                 unit = userSettings.scaleUnit,
                 distanceUnit = userSettings.distanceUnit,
@@ -82,31 +91,31 @@ internal class TargetDomainStateHolder(
         val calculatedGroups = domain.groups.map { group ->
             val res = calculateShotGroupUseCase(
                 impacts = group.impacts,
-                calibration = resolvedCalibration,
-                aimPoint = group.aimPoint
+                calibration = baseCalibration,
+                aimPoint = group.aimPoint,
+                aspectRatio = domain.aspectRatio
             )
             group.copy(result = res.getOrNull())
         }
         TargetDomainCalculationResult(
             targetImageUri = domain.targetImageUri,
-            calibration = resolvedCalibration,
+            calibration = baseCalibration,
             groups = calculatedGroups.toImmutableList(),
             imageRotationDegrees = domain.imageRotationDegrees,
+            aspectRatio = domain.aspectRatio,
             activeProfile = activeProfile
         )
     }
     .distinctUntilChanged()
     .flowOn(defaultDispatcher)
 
-    fun applyProfile(profile: ShootingProfile) {
-        domainState.update { current ->
-            current.copy(calibration = profile.applyToCalibration(current.calibration))
-        }
-    }
-
-    fun applyUserSettings(settings: UserSettings, hasActiveProfile: Boolean = false) {
-        domainState.update { current ->
-            current.copy(calibration = settings.applyToCalibration(current.calibration, hasActiveProfile))
+    fun setImageAspectRatio(aspectRatio: Float) {
+        if (aspectRatio > 0.01f && !aspectRatio.isNaN() && !aspectRatio.isInfinite()) {
+            domainState.update { current ->
+                if (current.aspectRatio != aspectRatio) {
+                    current.copy(aspectRatio = aspectRatio)
+                } else current
+            }
         }
     }
 
@@ -116,7 +125,8 @@ internal class TargetDomainStateHolder(
             if (isNewImage) {
                 createResetDomainState(current.calibration).copy(
                     targetImageUri = uriString,
-                    imageRotationDegrees = 0f
+                    imageRotationDegrees = 0f,
+                    aspectRatio = 1.0f
                 )
             } else {
                 current.copy(
@@ -131,7 +141,8 @@ internal class TargetDomainStateHolder(
         domainState.update { current ->
             createResetDomainState(current.calibration).copy(
                 targetImageUri = null,
-                imageRotationDegrees = 0f
+                imageRotationDegrees = 0f,
+                aspectRatio = 1.0f
             )
         }
     }

@@ -1,4 +1,4 @@
-﻿package com.eli.testai.domain.scanner
+package com.eli.testai.domain.scanner
 
 /**
  * Clean domain abstraction for document paper scanning, perspective warping, and image filtering.
@@ -10,6 +10,7 @@ interface DocumentScannerEngine {
         quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
+        imageRotationDegrees: Float = 0f,
         applyMagicColor: Boolean
     ): String
 }

@@ -44,6 +44,7 @@ data class TargetTransientState(
 internal data class TargetDomainState(
     val targetImageUri: String? = null,
     val imageRotationDegrees: Float = 0f,
+    val aspectRatio: Float = 1.0f,
     val calibration: TargetCalibration = TargetCalibration(
         referenceP1 = null,
         referenceP2 = null,
@@ -84,6 +85,7 @@ sealed interface TargetAnalysisUiState {
         val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
         val targetImageUri: String? = null,
         val imageRotationDegrees: Float = 0f,
+        val aspectRatio: Float = 1.0f,
         val calibration: TargetCalibration = TargetCalibration(
             referenceP1 = null,
             referenceP2 = null,
@@ -138,6 +140,7 @@ sealed interface TargetAnalysisUiAction {
     data class CanvasTap(val point: PointF) : TargetAnalysisUiAction
     data class ImageLoadFailed(val message: String) : TargetAnalysisUiAction
     data class SetTargetImageUri(val uriString: String?) : TargetAnalysisUiAction
+    data class SetImageAspectRatio(val aspectRatio: Float) : TargetAnalysisUiAction
     data class ImportImage(val uriString: String?) : TargetAnalysisUiAction
     data object ClearTargetImage : TargetAnalysisUiAction
     data class RotateTargetImage(val canvasWidth: Float = 0f, val canvasHeight: Float = 0f) : TargetAnalysisUiAction

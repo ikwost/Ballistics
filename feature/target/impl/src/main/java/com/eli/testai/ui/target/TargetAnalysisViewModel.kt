@@ -58,7 +58,7 @@ class TargetAnalysisViewModel(
         defaultDispatcher = defaultDispatcher
     )
 
-    val messageManager = UiMessageManager()
+    private val messageManager = UiMessageManager()
 
     val activeProfile: StateFlow<ShootingProfile?> = useCases.observeActiveProfile()
         .stateIn(
@@ -119,6 +119,7 @@ class TargetAnalysisViewModel(
             mode = toggles.mode,
             targetImageUri = domainMath.targetImageUri,
             imageRotationDegrees = domainMath.imageRotationDegrees,
+            aspectRatio = domainMath.aspectRatio,
             calibration = domainMath.calibration,
             groups = calculatedGroups,
             activeGroupIndex = validGroupIndex,
@@ -195,6 +196,7 @@ class TargetAnalysisViewModel(
             }
             AnalysisMode.SET_AIM_POINT -> {
                 domainStateHolder.setAimPoint(activeIdx, point)
+                useCases.updateActiveCalibration { it.copy(aimPoint = point) }
             }
             AnalysisMode.MARK_IMPACTS -> {
                 domainStateHolder.addImpact(activeIdx, point)
@@ -236,6 +238,9 @@ class TargetAnalysisViewModel(
                 domainStateHolder.setTargetImageUri(action.uriString)
                 transientStateManager.setTargetImageUri(action.uriString)
                 scannerManager.discardScannerState()
+            }
+            is TargetAnalysisUiAction.SetImageAspectRatio -> {
+                domainStateHolder.setImageAspectRatio(action.aspectRatio)
             }
             is TargetAnalysisUiAction.ImportImage -> {
                 viewModelScope.launch {
@@ -327,6 +332,7 @@ class TargetAnalysisViewModel(
                 if (isValidPoint(action.point) && !scannerManager.scannerState.value.isScannerMode) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
                     domainStateHolder.setAimPoint(activeIdx, action.point)
+                    useCases.updateActiveCalibration { it.copy(aimPoint = action.point) }
                 }
             }
             is TargetAnalysisUiAction.AddImpact -> {
@@ -397,6 +403,7 @@ class TargetAnalysisViewModel(
                 val sourceUri = scannerManager.scannerState.value.originalTargetImageUri
                     ?: domainStateHolder.domainState.value.targetImageUri
                 val magicColor = scannerManager.scannerState.value.isMagicColorEnabled
+                val currentRotation = domainStateHolder.domainState.value.imageRotationDegrees
 
                 if (quad != null && sourceUri != null) {
                     scannerManager.setProcessing(true)
@@ -406,6 +413,7 @@ class TargetAnalysisViewModel(
                             quad = quad,
                             canvasWidth = action.canvasWidth,
                             canvasHeight = action.canvasHeight,
+                            imageRotationDegrees = currentRotation,
                             applyMagicColor = magicColor
                         )
                         when (result) {

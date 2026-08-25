@@ -19,6 +19,7 @@ private class FakeDocumentScannerEngine(
 ) : DocumentScannerEngine {
     var lastSourceUri: String? = null
     var lastQuad: PerspectiveQuad? = null
+    var lastImageRotationDegrees: Float = 0f
     var lastApplyMagicColor: Boolean = false
 
     override suspend fun applyDocumentScan(
@@ -26,6 +27,7 @@ private class FakeDocumentScannerEngine(
         quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
+        imageRotationDegrees: Float,
         applyMagicColor: Boolean
     ): String {
         if (shouldFail) {
@@ -33,6 +35,7 @@ private class FakeDocumentScannerEngine(
         }
         lastSourceUri = sourceImageUri
         lastQuad = quad
+        lastImageRotationDegrees = imageRotationDegrees
         lastApplyMagicColor = applyMagicColor
         return returnedUri
     }

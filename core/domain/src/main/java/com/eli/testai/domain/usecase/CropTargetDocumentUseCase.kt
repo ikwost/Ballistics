@@ -20,6 +20,7 @@ class CropTargetDocumentUseCase(
         quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
+        imageRotationDegrees: Float = 0f,
         applyMagicColor: Boolean
     ): Result<String, DataError.LocalDatabase> = withContext(ioDispatcher) {
         try {
@@ -28,6 +29,7 @@ class CropTargetDocumentUseCase(
                 quad = quad,
                 canvasWidth = canvasWidth,
                 canvasHeight = canvasHeight,
+                imageRotationDegrees = imageRotationDegrees,
                 applyMagicColor = applyMagicColor
             )
             Result.Success(croppedUri)

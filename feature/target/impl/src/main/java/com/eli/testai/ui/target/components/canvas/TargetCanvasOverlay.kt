@@ -66,6 +66,7 @@ data class TargetCanvasScannerState(
 @Immutable
 data class TargetCanvasCallbacks(
     val onImageLoadError: (String) -> Unit = {},
+    val onAspectRatioMeasured: (Float) -> Unit = {},
     val onTap: (Offset) -> Unit = {},
     val onDragP1: ((Offset) -> Unit)? = null,
     val onDragP2: ((Offset) -> Unit)? = null,
@@ -118,15 +119,15 @@ fun TargetCanvasOverlay(
     }
 
     val density = LocalDensity.current.density
-    val isTouchNearSidebar = remember(activeTouchPos, canvasSize, density) {
+    val sidebarMarginPx = 64f * density
+
+    val isTouchNearSidebar = remember(activeTouchPos, canvasSize) {
         activeTouchPos?.let { pos ->
-            val rightEdge = canvasSize.width
-            val thresholdPx = 160f * density
-            (pos.x >= rightEdge - thresholdPx) && (pos.y <= thresholdPx)
+            pos.x <= sidebarMarginPx || pos.x >= (canvasSize.width - sidebarMarginPx)
         } ?: false
     }
 
-    val isTouchNearBottom = remember(activeTouchPos, canvasSize, density) {
+    val isTouchNearBottom = remember(activeTouchPos, canvasSize) {
         activeTouchPos?.let { pos ->
             val bottomEdge = canvasSize.height
             val thresholdPx = 120f * density
@@ -174,9 +175,19 @@ fun TargetCanvasOverlay(
     )
 
     val currentOnImageLoadError by rememberUpdatedState(callbacks.onImageLoadError)
+    val currentOnAspectRatioMeasured by rememberUpdatedState(callbacks.onAspectRatioMeasured)
     LaunchedEffect(bitmapState) {
-        if (bitmapState is TargetBitmapState.Error) {
-            currentOnImageLoadError(bitmapState.message)
+        when (bitmapState) {
+            is TargetBitmapState.Success -> {
+                val bm = bitmapState.bitmap
+                if (bm.height > 0) {
+                    currentOnAspectRatioMeasured(bm.width.toFloat() / bm.height.toFloat())
+                }
+            }
+            is TargetBitmapState.Error -> {
+                currentOnImageLoadError(bitmapState.message)
+            }
+            else -> {}
         }
     }
 
@@ -186,12 +197,16 @@ fun TargetCanvasOverlay(
         val calP2 = cal.referenceP2
         if (calP1 != null && calP2 != null && cal.referenceLength > 0f) {
             val distPixels = hypot((calP2.x - calP1.x).toDouble(), (calP2.y - calP1.y).toDouble()).toFloat()
-            val pixelsPerInch = if (cal.unit == MeasurementUnit.CENTIMETERS) {
-                (distPixels / cal.referenceLength) * 2.54f
+            if (distPixels > 0.001f && !distPixels.isNaN() && !distPixels.isInfinite()) {
+                val pixelsPerInch = if (cal.unit == MeasurementUnit.CENTIMETERS) {
+                    (distPixels / cal.referenceLength) * 2.54f
+                } else {
+                    distPixels / cal.referenceLength
+                }
+                (cal.caliber.diameterInches * pixelsPerInch / 2f).coerceIn(4f, 60f)
             } else {
-                distPixels / cal.referenceLength
+                14f
             }
-            (cal.caliber.diameterInches * pixelsPerInch / 2f).coerceIn(4f, 60f)
         } else {
             14f
         }

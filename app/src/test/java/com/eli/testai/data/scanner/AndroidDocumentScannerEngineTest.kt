@@ -1,4 +1,4 @@
-﻿package com.eli.testai.data.scanner
+package com.eli.testai.data.scanner
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
@@ -41,10 +41,10 @@ class AndroidDocumentScannerEngineTest {
         val expectedUri = android.net.Uri.parse("file://test.jpg")
         
         coEvery {
-            PerspectiveWarpUtil.applyDocumentScan(context, "test_uri", quad, 100f, 100f, true)
+            PerspectiveWarpUtil.applyDocumentScan(context, "test_uri", quad, 100f, 100f, 90f, true)
         } returns expectedUri
 
-        val result = engine.applyDocumentScan("test_uri", quad, 100f, 100f, true)
+        val result = engine.applyDocumentScan("test_uri", quad, 100f, 100f, 90f, true)
         
         assertEquals("file://test.jpg", result)
     }

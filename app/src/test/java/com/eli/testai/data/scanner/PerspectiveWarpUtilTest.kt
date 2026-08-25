@@ -87,4 +87,40 @@ class PerspectiveWarpUtilTest {
         testFile.delete()
         outputFile.delete()
     }
+
+    @Test
+    fun applyDocumentScan_withRotationDegrees_warpsRotatedImageSuccessfully() = runTest {
+        val testFile = File(context.cacheDir, "test_input_rotated.jpg")
+        val sampleBitmap = Bitmap.createBitmap(400, 300, Bitmap.Config.ARGB_8888)
+        FileOutputStream(testFile).use { out ->
+            sampleBitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
+        }
+        sampleBitmap.recycle()
+
+        val quad = PerspectiveQuad(
+            topLeft = PointF(10f, 10f),
+            topRight = PointF(290f, 10f),
+            bottomRight = PointF(290f, 390f),
+            bottomLeft = PointF(10f, 390f)
+        )
+
+        val outputUri = PerspectiveWarpUtil.applyDocumentScan(
+            context = context,
+            sourceImageUri = testFile.toURI().toString(),
+            quad = quad,
+            canvasWidth = 300f,
+            canvasHeight = 400f,
+            imageRotationDegrees = 90f,
+            applyMagicColor = false
+        )
+
+        assertNotNull(outputUri)
+        val outputFile = File(outputUri.path!!)
+        assertTrue(outputFile.exists())
+        assertTrue(outputFile.length() > 0L)
+
+        // Cleanup
+        testFile.delete()
+        outputFile.delete()
+    }
 }

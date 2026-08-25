@@ -57,6 +57,7 @@ object PerspectiveWarpUtil {
         quad: PerspectiveQuad,
         canvasWidth: Float,
         canvasHeight: Float,
+        imageRotationDegrees: Float = 0f,
         applyMagicColor: Boolean = false
     ): Uri = withContext(Dispatchers.IO) {
         val uri = sourceImageUri.toUri()
@@ -95,7 +96,7 @@ object PerspectiveWarpUtil {
             }
         } ?: throw IllegalArgumentException("Failed to decode bitmap from URI")
 
-        // 3. Handle EXIF rotation safely
+        // 3. Handle EXIF and user manual rotation safely
         val orientation = try {
             if (uri.scheme == "file" && uri.path != null) {
                 ExifInterface(uri.path!!).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
@@ -108,15 +109,17 @@ object PerspectiveWarpUtil {
             ExifInterface.ORIENTATION_NORMAL
         }
         
-        val rotationDegrees = when (orientation) {
+        val exifRotation = when (orientation) {
             ExifInterface.ORIENTATION_ROTATE_90 -> 90f
             ExifInterface.ORIENTATION_ROTATE_180 -> 180f
             ExifInterface.ORIENTATION_ROTATE_270 -> 270f
             else -> 0f
         }
         
-        if (rotationDegrees != 0f) {
-            val matrix = Matrix().apply { postRotate(rotationDegrees) }
+        val totalRotation = (exifRotation + imageRotationDegrees) % 360f
+
+        if (totalRotation != 0f) {
+            val matrix = Matrix().apply { postRotate(totalRotation) }
             val rotatedBitmap = Bitmap.createBitmap(
                 sourceBitmap, 0, 0, sourceBitmap.width, sourceBitmap.height, matrix, true
             )
