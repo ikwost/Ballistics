@@ -41,6 +41,7 @@ import com.eli.testai.ui.target.components.MultiGroupTabBar
 import com.eli.testai.ui.target.components.TargetAnalysisTopBar
 import com.eli.testai.ui.target.components.TargetGroupStatsCard
 import com.eli.testai.ui.target.components.canvas.TargetCanvasOverlay
+import com.eli.testai.ui.target.components.canvas.TargetCanvasStyling
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -285,15 +286,17 @@ private fun TargetAnalysisSuccessContent(
                     onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
                     onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
                     onBottomProximityChanged = { isBottomProximityActive = it },
-                    calibrationDotStyle = successState.calibrationDotStyle,
-                    calibrationDotColor = Color(successState.calibrationDotColor.hex),
-                    aimDotStyle = successState.aimDotStyle,
-                    aimDotColor = Color(successState.aimDotColor.hex),
-                    shotDotStyle = successState.shotDotStyle,
-                    shotDotColor = Color(successState.shotDotColor.hex),
-                    moaDotStyle = successState.moaDotStyle,
-                    moaDotColor = Color(successState.moaDotColor.hex),
-                    showImpactNumbersOnCanvas = successState.showImpactNumbersOnCanvas,
+                    styling = TargetCanvasStyling(
+                        calibrationDotStyle = successState.calibrationDotStyle,
+                        calibrationDotColor = Color(successState.calibrationDotColor.hex),
+                        aimDotStyle = successState.aimDotStyle,
+                        aimDotColor = Color(successState.aimDotColor.hex),
+                        shotDotStyle = successState.shotDotStyle,
+                        shotDotColor = Color(successState.shotDotColor.hex),
+                        moaDotStyle = successState.moaDotStyle,
+                        moaDotColor = Color(successState.moaDotColor.hex),
+                        showImpactNumbersOnCanvas = successState.showImpactNumbersOnCanvas
+                    ),
 
                     onDragP1 = { offset ->
                         if (successState.targetImageUri != null) {

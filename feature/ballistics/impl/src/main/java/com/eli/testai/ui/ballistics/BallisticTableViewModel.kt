@@ -138,6 +138,8 @@ class BallisticTableViewModel(
     ) { params, activeProfile, calibration, userSettings, overrides ->
         val effectiveUnit = if (ProfileOverride.UNIT_SYSTEM in overrides) {
             params.unitSystem
+        } else if (activeProfile != null) {
+            activeProfile.unitSystem
         } else {
             userSettings.unitSystem
         }

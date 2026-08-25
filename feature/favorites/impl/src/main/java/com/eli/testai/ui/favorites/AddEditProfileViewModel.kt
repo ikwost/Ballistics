@@ -16,6 +16,9 @@ import com.eli.testai.core.model.RiserPreset
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.defaultDistanceUnit
 import com.eli.testai.core.model.defaultScaleUnit
+import com.eli.testai.core.model.isMetric
+import com.eli.testai.core.model.unitSystem
+import com.eli.testai.core.model.velocityUnit
 import com.eli.testai.domain.util.UnitConverterUtil
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshot
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshotMapper
@@ -138,15 +141,9 @@ class AddEditProfileViewModel(
 
                 val userSettings = useCases.observeUserSettings().firstOrNull()
                 val isMetric = when {
-                    editingProfile != null -> {
-                        editingProfile.distanceUnitName == DistanceUnit.METERS.name ||
-                        editingProfile.unitSymbol == "cm" ||
-                        editingProfile.unitSymbol == MeasurementUnit.CENTIMETERS.name
-                    }
-                    activeCalibration != null -> {
-                        activeCalibration.distanceUnit == DistanceUnit.METERS ||
+                    editingProfile != null -> editingProfile.unitSystem.isMetric
+                    activeCalibration != null -> activeCalibration.distanceUnit == DistanceUnit.METERS ||
                         activeCalibration.unit == MeasurementUnit.CENTIMETERS
-                    }
                     else -> userSettings?.unitSystem == MeasurementUnitSystem.METRIC
                 }
 
@@ -160,6 +157,12 @@ class AddEditProfileViewModel(
                     editingProfile != null -> MeasurementUnit.fromValue(editingProfile.unitSymbol)
                     activeCalibration != null -> activeCalibration.unit
                     else -> userSettings?.scaleUnit ?: if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
+                }
+
+                val isVelocityMps = when {
+                    editingProfile != null -> editingProfile.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND
+                    activeCalibration != null -> activeCalibration.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND
+                    else -> userSettings?.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND || isMetric
                 }
 
                 val matchingAmmoPreset = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == selectedCaliber }
@@ -185,9 +188,9 @@ class AddEditProfileViewModel(
                 val ballisticCoefficient = rawBc ?: matchingAmmoPreset.defaultBCG1.toString()
 
                 val velocityValue = if (rawVelocityFps != null) {
-                    if (isMetric) UnitConverterUtil.fpsToMpsString(rawVelocityFps) else rawVelocityFps
+                    if (isVelocityMps) UnitConverterUtil.fpsToMpsString(rawVelocityFps) else rawVelocityFps
                 } else {
-                    if (isMetric) matchingAmmoPreset.defaultMuzzleVelocityMps.roundToInt().toString()
+                    if (isVelocityMps) matchingAmmoPreset.defaultMuzzleVelocityMps.roundToInt().toString()
                     else matchingAmmoPreset.defaultMuzzleVelocityFps.roundToInt().toString()
                 }
 
@@ -570,6 +573,7 @@ class AddEditProfileViewModel(
                     zeroDistanceYards = finalZeroDistanceYards,
                     ballisticCoefficient = bc,
                     distanceUnitName = currentState.selectedDistanceUnit.name,
+                    velocityUnitName = if (currentState.isVelocityMps) com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND.name else com.eli.testai.core.model.VelocityUnit.FEET_PER_SECOND.name,
                     notes = currentState.notes,
                     imageUri = currentState.selectedImageUri
                 )

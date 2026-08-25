@@ -85,8 +85,9 @@ class FavoritesViewModelTest {
         Dispatchers.setMain(testDispatcher)
         repository = TestTargetRepository()
         val settingsRepo = FakeUserSettingsRepository()
+        val activeSessionRepo = com.eli.testai.data.repository.DefaultActiveSessionRepository()
         val getFavoritesUseCase = GetFavoritesUseCase(repository)
-        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepo)
+        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepo, activeSessionRepo)
         val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository)
 
         viewModel = FavoritesViewModel(

@@ -5,10 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.UserSettings
-import com.eli.testai.core.model.defaultDistanceUnit
-import com.eli.testai.core.model.defaultScaleUnit
-import com.eli.testai.core.model.defaultTurretIncrement
-import com.eli.testai.core.model.unitSystem
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.serializedState
 import kotlinx.collections.immutable.toImmutableList
@@ -73,33 +69,51 @@ class SettingsViewModel(
                 updateSettings { it.copy(language = action.language) }
                 updateDialogState(SettingsDialogState.None)
             }
-            is SettingsUiAction.SelectUnitSystem -> updateSettings { 
-                it.copy(
-                    unitSystem = action.unitSystem,
-                    scaleUnit = action.unitSystem.defaultScaleUnit,
-                    distanceUnit = action.unitSystem.defaultDistanceUnit,
-                    turretIncrement = action.unitSystem.defaultTurretIncrement
-                ) 
+            is SettingsUiAction.SelectUnitSystem -> {
+                viewModelScope.launch {
+                    try {
+                        useCases.applyUnitSystemPreset(action.unitSystem)
+                    } catch (_: Exception) {
+                        messageManager.showMessage(R.string.err_settings_save_failed)
+                    }
+                }
             }
-            is SettingsUiAction.SelectScaleUnit -> updateSettings { 
-                val sys = action.scaleUnit.unitSystem
-                it.copy(
-                    scaleUnit = action.scaleUnit,
-                    unitSystem = sys,
-                    distanceUnit = sys.defaultDistanceUnit,
-                    turretIncrement = sys.defaultTurretIncrement
-                ) 
+            is SettingsUiAction.SelectScaleUnit -> {
+                viewModelScope.launch {
+                    try {
+                        useCases.changeTargetMeasurementUnit(action.scaleUnit)
+                    } catch (_: Exception) {
+                        messageManager.showMessage(R.string.err_settings_save_failed)
+                    }
+                }
             }
-            is SettingsUiAction.SelectDistanceUnit -> updateSettings { 
-                val sys = action.distanceUnit.unitSystem
-                it.copy(
-                    distanceUnit = action.distanceUnit,
-                    unitSystem = sys,
-                    scaleUnit = sys.defaultScaleUnit,
-                    turretIncrement = sys.defaultTurretIncrement
-                ) 
+            is SettingsUiAction.SelectDistanceUnit -> {
+                viewModelScope.launch {
+                    try {
+                        useCases.changeTargetDistanceUnit(action.distanceUnit)
+                    } catch (_: Exception) {
+                        messageManager.showMessage(R.string.err_settings_save_failed)
+                    }
+                }
             }
-            is SettingsUiAction.SelectTurretIncrement -> updateSettings { it.copy(turretIncrement = action.turretIncrement) }
+            is SettingsUiAction.SelectTurretIncrement -> {
+                viewModelScope.launch {
+                    try {
+                        useCases.changeTargetTurretIncrement(action.turretIncrement)
+                    } catch (_: Exception) {
+                        messageManager.showMessage(R.string.err_settings_save_failed)
+                    }
+                }
+            }
+            is SettingsUiAction.SelectVelocityUnit -> {
+                viewModelScope.launch {
+                    try {
+                        useCases.changeTargetVelocityUnit(action.velocityUnit)
+                    } catch (_: Exception) {
+                        messageManager.showMessage(R.string.err_settings_save_failed)
+                    }
+                }
+            }
             is SettingsUiAction.ToggleHideInlineMetricButtons -> updateSettings { it.copy(hideInlineMetricButtons = action.hide) }
             is SettingsUiAction.UpdateVisibleTopBarActions -> {
                 updateSettings { it.copy(visibleTopBarActions = action.actions) }

@@ -65,6 +65,7 @@ sealed interface SettingsUiAction {
     data class SelectScaleUnit(val scaleUnit: MeasurementUnit) : SettingsUiAction
     data class SelectDistanceUnit(val distanceUnit: DistanceUnit) : SettingsUiAction
     data class SelectTurretIncrement(val turretIncrement: TurretIncrement) : SettingsUiAction
+    data class SelectVelocityUnit(val velocityUnit: com.eli.testai.core.model.VelocityUnit) : SettingsUiAction
     data class ToggleHideInlineMetricButtons(val hide: Boolean) : SettingsUiAction
     data class UpdateVisibleTopBarActions(val actions: List<TopBarAction>) : SettingsUiAction
     data class SelectCalibrationDotStyle(val style: CalibrationDotStyle) : SettingsUiAction

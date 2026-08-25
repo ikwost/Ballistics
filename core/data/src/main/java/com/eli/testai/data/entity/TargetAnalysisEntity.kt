@@ -25,6 +25,7 @@ data class TargetAnalysisEntity(
     val zeroDistanceYards: Float = 100.0f,
     val ballisticCoefficient: Float = 0.243f,
     val distanceUnitName: String = "YARDS",
+    val velocityUnitName: String = "FEET_PER_SECOND",
     val notes: String = "",
     val imageUri: String? = null,
     val isActive: Boolean = false,

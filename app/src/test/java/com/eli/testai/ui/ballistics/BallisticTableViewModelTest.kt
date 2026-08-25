@@ -23,6 +23,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -158,6 +159,25 @@ class BallisticTableViewModelTest {
         val imperialState = viewModel.uiState.value as BallisticTableUiState.Success
         assertEquals(MeasurementUnitSystem.IMPERIAL, imperialState.params.unitSystem)
         assertEquals(initialVelocity, imperialState.params.muzzleVelocityMps, 0.01f)
+    }
+
+    @Test
+    fun `ToggleUnitSystem operates purely locally and does not mutate UserSettings`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Global settings is IMPERIAL
+        assertEquals(MeasurementUnitSystem.IMPERIAL, settingsRepository.userSettings.first().unitSystem)
+
+        // Toggle table locally to METRIC
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.METRIC))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val tableState = viewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(MeasurementUnitSystem.METRIC, tableState.params.unitSystem)
+
+        // Global settings remains IMPERIAL (isolated)
+        assertEquals(MeasurementUnitSystem.IMPERIAL, settingsRepository.userSettings.first().unitSystem)
     }
 
     @Test
@@ -402,7 +422,7 @@ class BallisticTableViewModelTest {
 
     @Test
     fun `active profile selection synchronizes unit system in ballistic table`() = runTest {
-        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepository)
+        val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepository, activeSessionRepository)
         backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         testDispatcher.scheduler.advanceUntilIdle()
 

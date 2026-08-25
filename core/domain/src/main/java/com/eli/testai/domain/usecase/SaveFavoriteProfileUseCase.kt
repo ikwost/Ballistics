@@ -70,6 +70,7 @@ class SaveFavoriteProfileUseCase (
             zeroDistanceYards = input.zeroDistanceYards,
             ballisticCoefficient = input.ballisticCoefficient,
             distanceUnitName = input.distanceUnitName,
+            velocityUnitName = input.velocityUnitName,
             notes = input.notes,
             imageUri = input.imageUri,
             isActive = true,

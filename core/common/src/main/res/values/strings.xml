@@ -219,6 +219,7 @@
     <string name="err_riser_range">Enter height between 0 and 5 inches</string>
     <string name="err_distance_range">Enter distance between 1 and 3000</string>
     <string name="msg_session_saved">Target session analysis saved to database</string>
+    <string name="err_saving_session">Failed to save target session analysis</string>
     <string name="msg_calibrate_scale_first">Please calibrate scale first by tapping 2 points on reference line</string>
     <string name="msg_set_aim_point_first">Please set aim point first by tapping the target center</string>
     <string name="msg_scanned_cropped">Document scanned &amp; cropped. Calibration reset for processed image.</string>
@@ -379,10 +380,13 @@
     <string name="unit_cm_with_symbol">Centimeters (cm)</string>
     <string name="unit_yards_with_symbol">Yards (yd)</string>
     <string name="unit_meters_with_symbol">Meters (m)</string>
+    <string name="unit_fps_with_symbol">Feet/sec (fps)</string>
+    <string name="unit_mps_with_symbol">Meters/sec (m/s)</string>
 
     <string name="scale_unit_override_label">Target Scale Unit</string>
     <string name="distance_unit_override_label">Target Range Unit</string>
     <string name="turret_unit_override_label">Scope Click Unit</string>
+    <string name="velocity_unit_override_label">Velocity / Speed Unit</string>
     
     <string name="hide_inline_metric_buttons_label">Hide Main Screen Metric Buttons</string>
     <string name="hide_inline_metric_buttons_desc">Hide inline unit toggle buttons on parameter bar to keep main screen uncluttered</string>

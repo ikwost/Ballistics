@@ -158,11 +158,13 @@ fun SettingsScreen(
                 scaleUnit = settings.scaleUnit,
                 distanceUnit = settings.distanceUnit,
                 turretIncrement = settings.turretIncrement,
+                velocityUnit = settings.velocityUnit,
                 hideInlineMetricButtons = settings.hideInlineMetricButtons,
                 onSelectUnitSystem = { onAction(SettingsUiAction.SelectUnitSystem(it)) },
                 onSelectScaleUnit = { onAction(SettingsUiAction.SelectScaleUnit(it)) },
                 onSelectDistanceUnit = { onAction(SettingsUiAction.SelectDistanceUnit(it)) },
                 onSelectTurretIncrement = { onAction(SettingsUiAction.SelectTurretIncrement(it)) },
+                onSelectVelocityUnit = { onAction(SettingsUiAction.SelectVelocityUnit(it)) },
                 onToggleHideInlineMetric = { onAction(SettingsUiAction.ToggleHideInlineMetricButtons(it)) }
             )
 

@@ -2,7 +2,6 @@ package com.eli.testai.ui.target
 
 import androidx.compose.ui.geometry.Offset
 import com.eli.testai.core.model.PointF
-import com.eli.testai.domain.scanner.DocumentScannerEngine
 import com.eli.testai.domain.scanner.PerspectiveQuad
 import com.eli.testai.ui.target.util.TargetScannerQuadUtil
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
@@ -18,9 +17,11 @@ data class TargetScannerState(
     val isScannerProcessing: Boolean = false
 )
 
-class TargetScannerManager(
-    private val scannerEngine: DocumentScannerEngine
-) {
+/**
+ * Pure Tier 1 UI StateHolder managing target document scanning touch handles,
+ * perspective quad coordinates, and interactive crop state.
+ */
+class TargetScannerManager {
 
     val scannerState: StateFlow<TargetScannerState>
         field = MutableStateFlow(TargetScannerState())
@@ -69,44 +70,28 @@ class TargetScannerManager(
         scannerState.update { it.copy(isMagicColorEnabled = !it.isMagicColorEnabled) }
     }
 
-    suspend fun applyScannerCrop(
-        canvasWidth: Float,
-        canvasHeight: Float,
-        activeImageUri: String?
-    ): kotlin.Result<String> {
-        val currentState = scannerState.value
-        val quad = currentState.scannerQuad
-            ?: return kotlin.Result.failure(IllegalStateException("No valid scanner quad defined"))
-        val sourceUri = currentState.originalTargetImageUri ?: activeImageUri
-            ?: return kotlin.Result.failure(IllegalStateException("No image URI available for document scanning"))
+    fun setProcessing(isProcessing: Boolean) {
+        scannerState.update { it.copy(isScannerProcessing = isProcessing) }
+    }
 
-        scannerState.update { it.copy(isScannerProcessing = true) }
-        return try {
-            val domainQuad = PerspectiveQuad(
-                topLeft = PointF(quad.topLeft.x, quad.topLeft.y),
-                topRight = PointF(quad.topRight.x, quad.topRight.y),
-                bottomRight = PointF(quad.bottomRight.x, quad.bottomRight.y),
-                bottomLeft = PointF(quad.bottomLeft.x, quad.bottomLeft.y)
+    fun toDomainPerspectiveQuad(): PerspectiveQuad? {
+        val quad = scannerState.value.scannerQuad ?: return null
+        return PerspectiveQuad(
+            topLeft = PointF(quad.topLeft.x, quad.topLeft.y),
+            topRight = PointF(quad.topRight.x, quad.topRight.y),
+            bottomRight = PointF(quad.bottomRight.x, quad.bottomRight.y),
+            bottomLeft = PointF(quad.bottomLeft.x, quad.bottomLeft.y)
+        )
+    }
+
+    fun onScanSuccess(newUri: String) {
+        scannerState.update {
+            TargetScannerState(
+                originalTargetImageUri = newUri,
+                isScannerMode = false,
+                scannerQuad = null,
+                isScannerProcessing = false
             )
-            val newUriString = scannerEngine.applyDocumentScan(
-                sourceImageUri = sourceUri,
-                quad = domainQuad,
-                canvasWidth = canvasWidth,
-                canvasHeight = canvasHeight,
-                applyMagicColor = currentState.isMagicColorEnabled
-            )
-            scannerState.update {
-                TargetScannerState(
-                    originalTargetImageUri = newUriString,
-                    isScannerMode = false,
-                    scannerQuad = null,
-                    isScannerProcessing = false
-                )
-            }
-            kotlin.Result.success(newUriString)
-        } catch (e: Exception) {
-            scannerState.update { it.copy(isScannerProcessing = false) }
-            kotlin.Result.failure(e)
         }
     }
 

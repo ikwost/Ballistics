@@ -20,19 +20,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.toSize
-import com.eli.testai.core.model.AimDotStyle
 import com.eli.testai.core.model.BulletImpact
-import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.MeasurementUnit
-import com.eli.testai.core.model.MoaDotStyle
-import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
@@ -76,15 +71,7 @@ fun TargetCanvasOverlay(
     onBack: () -> Unit = {},
     onToggleStatsCard: () -> Unit = {},
     onBottomProximityChanged: (Boolean) -> Unit = {},
-    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
-    calibrationDotColor: Color? = null,
-    aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
-    aimDotColor: Color? = null,
-    shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
-    shotDotColor: Color? = null,
-    moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
-    moaDotColor: Color? = null,
-    showImpactNumbersOnCanvas: Boolean = true,
+    styling: TargetCanvasStyling = TargetCanvasStyling(),
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
@@ -315,12 +302,12 @@ fun TargetCanvasOverlay(
                                 mode = mode,
                                 targetBitmap = targetBitmap,
                                 calibration = calibration,
-                                calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
+                                calibrationAccentColor = styling.calibrationDotColor ?: calibrationAccentColor,
                                 textMeasurer = textMeasurer,
                                 dot1Label = dot1Label,
                                 dot2Label = dot2Label,
-                                calibrationDotStyle = calibrationDotStyle,
-                                showImpactNumbers = showImpactNumbersOnCanvas,
+                                calibrationDotStyle = styling.calibrationDotStyle,
+                                showImpactNumbers = styling.showImpactNumbersOnCanvas,
                                 isDragging = isDraggingCanvas,
                                 zoomScale = zoomScale
                             )
@@ -333,13 +320,13 @@ fun TargetCanvasOverlay(
                                 calibration = calibration,
                                 secondaryAccentColor = secondaryAccentColor,
                                 textMeasurer = textMeasurer,
-                                aimDotStyle = aimDotStyle,
-                                shotDotStyle = shotDotStyle,
-                                aimDotColorOverride = aimDotColor,
-                                shotDotColorOverride = shotDotColor,
-                                moaDotStyle = moaDotStyle,
-                                moaDotColorOverride = moaDotColor,
-                                showImpactNumbers = showImpactNumbersOnCanvas,
+                                aimDotStyle = styling.aimDotStyle,
+                                shotDotStyle = styling.shotDotStyle,
+                                aimDotColorOverride = styling.aimDotColor,
+                                shotDotColorOverride = styling.shotDotColor,
+                                moaDotStyle = styling.moaDotStyle,
+                                moaDotColorOverride = styling.moaDotColor,
+                                showImpactNumbers = styling.showImpactNumbersOnCanvas,
                                 isDragging = isDraggingCanvas,
                                 zoomScale = zoomScale
                             )
@@ -365,17 +352,17 @@ fun TargetCanvasOverlay(
                                     calibration = calibration,
                                     groups = groups,
                                     activeGroupIndex = activeGroupIndex,
-                                    calibrationAccentColor = calibrationDotColor ?: calibrationAccentColor,
+                                    calibrationAccentColor = styling.calibrationDotColor ?: calibrationAccentColor,
                                     gridTertiaryColor = gridTertiaryColor,
                                     textMeasurer = textMeasurer,
                                     loupeCenterXOverride = animatedLoupeX,
                                     zoomScale = currentZoomScale,
-                                    calibrationDotStyle = calibrationDotStyle,
-                                    aimDotStyle = aimDotStyle,
-                                    shotDotStyle = shotDotStyle,
-                                    aimDotColorOverride = aimDotColor,
-                                    shotDotColorOverride = shotDotColor,
-                                    showImpactNumbers = showImpactNumbersOnCanvas
+                                    calibrationDotStyle = styling.calibrationDotStyle,
+                                    aimDotStyle = styling.aimDotStyle,
+                                    shotDotStyle = styling.shotDotStyle,
+                                    aimDotColorOverride = styling.aimDotColor,
+                                    shotDotColorOverride = styling.shotDotColor,
+                                    showImpactNumbers = styling.showImpactNumbersOnCanvas
                                 )
                             }
                         }

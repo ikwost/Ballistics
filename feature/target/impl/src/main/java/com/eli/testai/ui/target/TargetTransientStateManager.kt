@@ -4,9 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.eli.testai.core.ui.serializedState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import kotlinx.serialization.json.Json
 
 internal class TargetTransientStateManager(private val savedStateHandle: SavedStateHandle) {
 
@@ -28,19 +26,6 @@ internal class TargetTransientStateManager(private val savedStateHandle: SavedSt
 
     val currentState: TargetTransientState
         get() = transientState
-
-    val transientStateFlow = savedStateHandle.getStateFlow<String?>(TRANSIENT_STATE_KEY, null)
-        .map { jsonStr ->
-            if (jsonStr != null) {
-                try {
-                    Json.decodeFromString<TargetTransientState>(jsonStr)
-                } catch (_: Exception) {
-                    TargetTransientState()
-                }
-            } else {
-                TargetTransientState()
-            }
-        }
 
     fun setMode(mode: AnalysisMode) {
         transientState = transientState.copy(modeName = mode.name)

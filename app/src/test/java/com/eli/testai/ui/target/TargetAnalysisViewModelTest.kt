@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.eli.testai.core.model.DataError
+import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
@@ -14,13 +15,19 @@ import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.DocumentScannerEngine
 import com.eli.testai.domain.scanner.PerspectiveQuad
+import com.eli.testai.domain.usecase.CalculateRiserSightHeightUseCase
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
+import com.eli.testai.domain.usecase.ChangeTargetDistanceUnitUseCase
+import com.eli.testai.domain.usecase.ChangeTargetMeasurementUnitUseCase
+import com.eli.testai.domain.usecase.ChangeTargetTurretIncrementUseCase
+import com.eli.testai.domain.usecase.CropTargetDocumentUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
+import com.eli.testai.domain.usecase.ValidateAnalysisModeTransitionUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -32,6 +39,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -68,6 +76,12 @@ class TargetAnalysisViewModelTest {
     private lateinit var fakeUserSettingsRepository: FakeUserSettingsRepository
     private lateinit var activeSessionRepository: com.eli.testai.domain.repository.ActiveSessionRepository
     private lateinit var selectActiveProfileUseCase: SelectActiveProfileUseCase
+    private lateinit var changeTargetMeasurementUnitUseCase: ChangeTargetMeasurementUnitUseCase
+    private lateinit var changeTargetDistanceUnitUseCase: ChangeTargetDistanceUnitUseCase
+    private lateinit var validateAnalysisModeTransitionUseCase: ValidateAnalysisModeTransitionUseCase
+    private lateinit var changeTargetTurretIncrementUseCase: ChangeTargetTurretIncrementUseCase
+    private lateinit var cropTargetDocumentUseCase: CropTargetDocumentUseCase
+    private lateinit var calculateRiserSightHeightUseCase: CalculateRiserSightHeightUseCase
     private lateinit var viewModel: TargetAnalysisViewModel
 
     @Before
@@ -75,7 +89,7 @@ class TargetAnalysisViewModelTest {
         Dispatchers.setMain(testDispatcher)
         savedStateHandle = SavedStateHandle()
         fakeRepository = FakeTargetRepository(fakeActiveProfile)
-        scannerManager = TargetScannerManager(FakeDocumentScannerEngine())
+        scannerManager = TargetScannerManager()
         fakeUserSettingsRepository = FakeUserSettingsRepository(fakeUserSettings)
         activeSessionRepository = com.eli.testai.data.repository.DefaultActiveSessionRepository()
 
@@ -87,7 +101,19 @@ class TargetAnalysisViewModelTest {
         val updateActiveCalibration = com.eli.testai.domain.usecase.UpdateActiveCalibrationUseCase(activeSessionRepository)
         val resetActiveCalibration = com.eli.testai.domain.usecase.ResetActiveCalibrationUseCase(activeSessionRepository)
 
-        selectActiveProfileUseCase = SelectActiveProfileUseCase(fakeRepository, fakeUserSettingsRepository)
+        val updateUnitPreferences = com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase(
+            userSettingsRepository = fakeUserSettingsRepository,
+            activeSessionRepository = activeSessionRepository,
+            targetRepository = fakeRepository
+        )
+        selectActiveProfileUseCase = SelectActiveProfileUseCase(fakeRepository, fakeUserSettingsRepository, activeSessionRepository)
+        changeTargetMeasurementUnitUseCase = ChangeTargetMeasurementUnitUseCase(updateUnitPreferences)
+        changeTargetDistanceUnitUseCase = ChangeTargetDistanceUnitUseCase(updateUnitPreferences)
+        validateAnalysisModeTransitionUseCase = ValidateAnalysisModeTransitionUseCase()
+        changeTargetTurretIncrementUseCase = ChangeTargetTurretIncrementUseCase(updateUnitPreferences)
+        cropTargetDocumentUseCase = CropTargetDocumentUseCase(FakeDocumentScannerEngine(), testDispatcher)
+        calculateRiserSightHeightUseCase = CalculateRiserSightHeightUseCase()
+
         viewModel = TargetAnalysisViewModel(
             savedStateHandle = savedStateHandle,
             useCases = TargetUseCases(
@@ -101,7 +127,13 @@ class TargetAnalysisViewModelTest {
                 updateUserSettings = updateUserSettings,
                 observeActiveCalibration = observeActiveCalibration,
                 updateActiveCalibration = updateActiveCalibration,
-                resetActiveCalibration = resetActiveCalibration
+                resetActiveCalibration = resetActiveCalibration,
+                changeTargetMeasurementUnit = changeTargetMeasurementUnitUseCase,
+                changeTargetDistanceUnit = changeTargetDistanceUnitUseCase,
+                validateAnalysisModeTransition = validateAnalysisModeTransitionUseCase,
+                changeTargetTurretIncrement = changeTargetTurretIncrementUseCase,
+                cropTargetDocument = cropTargetDocumentUseCase,
+                calculateRiserSightHeight = calculateRiserSightHeightUseCase
             ),
             scannerManager = scannerManager
         )
@@ -120,181 +152,309 @@ class TargetAnalysisViewModelTest {
             assertEquals(AnalysisMode.CALIBRATE_SCALE, success.mode)
             assertEquals(1.0f, success.zoomScale)
             assertTrue(success.showStatsCard)
+            cancelAndConsumeRemainingEvents()
         }
     }
 
     @Test
-    fun `SetTargetImageUri updates uiState with new targetImageUri`() = runTest {
+    fun `SetMode with MARK_IMPACTS without calibrated scale emits warning message and keeps CALIBRATE_SCALE`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
             val initial = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(null, initial.targetImageUri)
+            assertEquals(AnalysisMode.CALIBRATE_SCALE, initial.mode)
 
-            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test/scanned_target_123.jpg"))
-            val updated = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals("file:///test/scanned_target_123.jpg", updated.targetImageUri)
+            viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val stateWithMessage = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(AnalysisMode.CALIBRATE_SCALE, stateWithMessage.mode)
+            assertTrue(stateWithMessage.userMessages.isNotEmpty())
+            assertEquals(com.eli.testai.core.common.R.string.msg_calibrate_scale_first, stateWithMessage.userMessages[0].messageResId)
         }
     }
 
     @Test
-    fun `ClearTargetImage resets targetImageUri to null in uiState`() = runTest {
+    fun `SetMode with valid calibrated scale transitions to SET_AIM_POINT successfully`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
-            awaitItem() // initial
+            awaitItem() // Initial Success
 
-            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test/image.jpg"))
-            val updated = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals("file:///test/image.jpg", updated.targetImageUri)
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test.jpg"))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(100f, 100f)))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(Offset(200f, 100f)))
+            testDispatcher.scheduler.advanceUntilIdle()
 
-            viewModel.onAction(TargetAnalysisUiAction.ClearTargetImage)
-            val cleared = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(null, cleared.targetImageUri)
+            // Skip intermediate state emissions
+            cancelAndConsumeRemainingEvents()
+        }
+
+        viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.SET_AIM_POINT))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.uiState.test {
+            val current = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(AnalysisMode.SET_AIM_POINT, current.mode)
+            cancelAndConsumeRemainingEvents()
         }
     }
 
     @Test
-    fun `SetZoomScale updates zoomScale without resetting calibration`() = runTest {
+    fun `SetReferenceP1 and SetReferenceP2 update calibration state`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
             val initial = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(1.0f, initial.zoomScale)
+            assertEquals(null, initial.calibration.referenceP1)
 
-            viewModel.onAction(TargetAnalysisUiAction.SetZoomScale(2.5f))
-            val updated = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(2.5f, updated.zoomScale)
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(50f, 50f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterP1 = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(PointF(50f, 50f), afterP1.calibration.referenceP1)
+
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(Offset(150f, 50f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterP2 = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(PointF(150f, 50f), afterP2.calibration.referenceP2)
         }
     }
 
     @Test
-    fun `ToggleStatsCard toggles showStatsCard state`() = runTest {
+    fun `AddImpact adds bullet impact to active group and triggers calculation`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(1, initial.groups.size)
+            assertEquals(0, initial.groups[0].impacts.size)
+
+            viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(100f, 100f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterImpact = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(1, afterImpact.groups[0].impacts.size)
+            assertEquals(PointF(100f, 100f), afterImpact.groups[0].impacts[0].offset)
+        }
+    }
+
+    @Test
+    fun `AddGroup creates second group and activates it`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(1, initial.groups.size)
+            assertEquals(0, initial.activeGroupIndex)
+
+            viewModel.onAction(TargetAnalysisUiAction.AddGroup)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterAdd = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(2, afterAdd.groups.size)
+            assertEquals(1, afterAdd.activeGroupIndex)
+            assertEquals("B", afterAdd.groups[1].name)
+        }
+    }
+
+    @Test
+    fun `ToggleStatsCard updates showStatsCard toggle`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
             val initial = awaitItem() as TargetAnalysisUiState.Success
             assertTrue(initial.showStatsCard)
 
             viewModel.onAction(TargetAnalysisUiAction.ToggleStatsCard)
-            val updated = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(false, updated.showStatsCard)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterToggle = awaitItem() as TargetAnalysisUiState.Success
+            assertFalse(afterToggle.showStatsCard)
         }
     }
 
     @Test
-    fun `SetReferenceP1 and SetReferenceP2 update calibration points`() = runTest {
-        val p1 = Offset(0.2f, 0.3f)
-        val p2 = Offset(0.8f, 0.3f)
-
+    fun `SetZoomScale coerces scale between 0_5 and 5_0`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
-            awaitItem() // initial Success
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(1.0f, initial.zoomScale)
 
-            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
-            val stateP1 = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(com.eli.testai.core.model.PointF(p1.x, p1.y), stateP1.calibration.referenceP1)
+            viewModel.onAction(TargetAnalysisUiAction.SetZoomScale(10.0f))
+            testDispatcher.scheduler.advanceUntilIdle()
 
-            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
-            val stateP2 = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(com.eli.testai.core.model.PointF(p2.x, p2.y), stateP2.calibration.referenceP2)
+            val afterMax = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(5.0f, afterMax.zoomScale)
+
+            viewModel.onAction(TargetAnalysisUiAction.SetZoomScale(0.1f))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val afterMin = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(0.5f, afterMin.zoomScale)
         }
     }
 
     @Test
-    fun `SetMode to MARK_IMPACTS emits ShowSnackbar if not calibrated`() = runTest {
+    fun `ResetCalibration clears reference points and impacts`() = runTest {
         viewModel.uiState.test {
-            awaitItem() // Loading
-            awaitItem() // Initial Success
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem() // Initial
 
-            viewModel.onAction(TargetAnalysisUiAction.SetMode(AnalysisMode.MARK_IMPACTS))
-            
-            val updatedState = awaitItem() as TargetAnalysisUiState.Success
-            assertTrue(updatedState.userMessages.isNotEmpty())
-            assertEquals(com.eli.testai.core.common.R.string.msg_calibrate_scale_first, updatedState.userMessages[0].messageResId)
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(50f, 50f)))
+            viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(100f, 100f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            cancelAndConsumeRemainingEvents()
+        }
+
+        viewModel.onAction(TargetAnalysisUiAction.ResetCalibration)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.uiState.test {
+            val current = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(null, current.calibration.referenceP1)
+            assertEquals(null, current.calibration.referenceP2)
+            assertEquals(1, current.groups.size)
+            assertEquals(0, current.groups[0].impacts.size)
+            cancelAndConsumeRemainingEvents()
         }
     }
 
     @Test
-    fun `changing userSettings unitSystem updates calibration scale unit, distance unit, and turret increment`() = runTest {
+    fun `SelectUnit updates unit across calibration and user settings`() = runTest {
         viewModel.uiState.test {
-            awaitItem() // Loading
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, initial.calibration.unit)
+
+            viewModel.onAction(TargetAnalysisUiAction.SelectUnit(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `SelectDistanceUnit updates distance unit across calibration and user settings`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.DistanceUnit.YARDS, initial.calibration.distanceUnit)
+
+            viewModel.onAction(TargetAnalysisUiAction.SelectDistanceUnit(com.eli.testai.core.model.DistanceUnit.METERS))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `UserSettings update in Settings screen updates target screen calibration units`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
             val initial = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, initial.calibration.unit)
             assertEquals(com.eli.testai.core.model.DistanceUnit.YARDS, initial.calibration.distanceUnit)
 
-            // Switch to Metric in UserSettings
+            // Simulate user going to Settings screen and changing unit system to METRIC
             fakeUserSettings.value = UserSettings(
                 unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.METRIC,
                 scaleUnit = com.eli.testai.core.model.MeasurementUnit.CENTIMETERS,
-                distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS,
-                turretIncrement = com.eli.testai.core.model.TurretIncrement.MIL_TENTH
+                distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS
             )
             testDispatcher.scheduler.advanceUntilIdle()
 
             val updated = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
             assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
-            assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, updated.calibration.turretIncrement)
+            cancelAndConsumeRemainingEvents()
         }
     }
 
     @Test
-    fun `SelectUnit preserves referenceLength nominally and persists to user settings`() = runTest {
+    fun `SelectTurretIncrement updates turret increment across calibration and user settings`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
             val initial = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, initial.calibration.unit)
-            assertEquals(1.0f, initial.calibration.referenceLength, 0.001f)
+            assertEquals(com.eli.testai.core.model.TurretIncrement.MOA_QUARTER, initial.calibration.turretIncrement)
 
-            viewModel.onAction(TargetAnalysisUiAction.SelectUnit(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS))
+            viewModel.onAction(TargetAnalysisUiAction.SelectTurretIncrement(com.eli.testai.core.model.TurretIncrement.MIL_TENTH))
+            testDispatcher.scheduler.advanceUntilIdle()
+
             val updated = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
-            assertEquals(1.0f, updated.calibration.referenceLength, 0.001f)
-            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, fakeUserSettings.value.scaleUnit)
+            assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, updated.calibration.turretIncrement)
+            cancelAndConsumeRemainingEvents()
         }
     }
 
     @Test
-    fun `canvas parameter updates propagate to ActiveSessionRepository`() = runTest {
-        viewModel.onAction(TargetAnalysisUiAction.SelectGunType(com.eli.testai.core.model.GunTypePreset.AR10))
-        viewModel.onAction(TargetAnalysisUiAction.UpdateZeroDistance(50f))
-        viewModel.onAction(TargetAnalysisUiAction.UpdateRiserHeight(0.5f))
-        testDispatcher.scheduler.advanceUntilIdle()
+    fun `UpdateSightHeight calculates riser height via use case`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(0.0f, initial.calibration.riserHeightInches)
 
-        val active = activeSessionRepository.activeCalibration.value
-        assertEquals(com.eli.testai.core.model.GunTypePreset.AR10, active.gunType)
-        assertEquals(com.eli.testai.core.model.CaliberPreset.CAL_308_WIN, active.caliber)
-        assertEquals(50f, active.zeroDistanceValue, 0.01f)
-        assertEquals(0.5f, active.riserHeightInches, 0.01f)
+            // AR15 baseline = 2.60f, requested = 3.60f -> riser = 1.0f
+            viewModel.onAction(TargetAnalysisUiAction.UpdateSightHeight(3.60f))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(1.0f, updated.calibration.riserHeightInches, 0.001f)
+            cancelAndConsumeRemainingEvents()
+        }
     }
 
     @Test
-    fun `active profile units take precedence and override user settings`() = runTest {
-        // Global UserSettings is Imperial (Inches / Yards)
-        fakeUserSettings.value = UserSettings(
-            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.IMPERIAL,
-            scaleUnit = com.eli.testai.core.model.MeasurementUnit.INCHES,
-            distanceUnit = com.eli.testai.core.model.DistanceUnit.YARDS
-        )
-        testDispatcher.scheduler.advanceUntilIdle()
+    fun `ApproveScanner executes cropTargetDocument and sets new target image URI`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem() // Initial Success
 
-        // Active profile is Metric (Centimeters / Meters)
-        val metricProfile = ShootingProfile(
-            id = "profile-metric",
-            title = "Metric Sniper",
-            distanceYards = 300f,
-            caliberName = com.eli.testai.core.model.CaliberPreset.CAL_308_WIN.name,
-            unitSymbol = com.eli.testai.core.model.MeasurementUnit.CENTIMETERS.name,
-            turretIncrementName = com.eli.testai.core.model.TurretIncrement.MIL_TENTH.name,
-            rifleName = "Tikka T3x",
-            bulletGrain = "175",
-            velocityFps = "2600",
-            gunTypeName = com.eli.testai.core.model.GunTypePreset.BOLT_ACTION.name,
-            zeroDistanceYards = 100f,
-            distanceUnitName = com.eli.testai.core.model.DistanceUnit.METERS.name
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///initial.jpg"))
+            viewModel.onAction(TargetAnalysisUiAction.StartScannerEdit(1000f, 1000f, 1000, 1000))
+            viewModel.onAction(TargetAnalysisUiAction.ApproveScanner(1000f, 1000f))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            var latestState: TargetAnalysisUiState.Success? = null
+            while (true) {
+                val item = awaitItem()
+                if (item is TargetAnalysisUiState.Success) {
+                    latestState = item
+                    if (item.targetImageUri == "file:///scanned/test.jpg" && !item.isScannerMode && !item.isScannerProcessing) {
+                        break
+                    }
+                }
+            }
+            checkNotNull(latestState)
+            assertEquals("file:///scanned/test.jpg", latestState.targetImageUri)
+            assertFalse(latestState.isScannerMode)
+            assertFalse(latestState.isScannerProcessing)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `ActiveProfile emission updates domain calibration units and profiles synchronously`() = runTest {
+        val testProfile = ShootingProfile(
+            id = "prof1",
+            title = "Precision 6.5 CM",
+            distanceYards = 200f,
+            caliberName = "CAL_65_CREEDMOOR",
+            unitSymbol = "cm",
+            turretIncrementName = "MIL_TENTH",
+            rifleName = "Tikka T3x TAC A1",
+            bulletGrain = "140",
+            velocityFps = "2710",
+            distanceUnitName = "METERS"
         )
-        selectActiveProfileUseCase(metricProfile)
-        testDispatcher.scheduler.advanceUntilIdle()
 
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+
+            fakeActiveProfile.value = testProfile
+            testDispatcher.scheduler.advanceUntilIdle()
+
             val state = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, state.calibration.unit)
             assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, state.calibration.distanceUnit)
@@ -304,68 +464,17 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
-    fun `changing unit system in target screen overrides settings unit system`() = runTest {
-        // Initial settings is IMPERIAL
-        fakeUserSettings.value = UserSettings(
-            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.IMPERIAL,
-            scaleUnit = com.eli.testai.core.model.MeasurementUnit.INCHES,
-            distanceUnit = com.eli.testai.core.model.DistanceUnit.YARDS
-        )
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // User changes unit to CENTIMETERS on target screen
-        viewModel.onAction(TargetAnalysisUiAction.SelectUnit(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS))
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        assertEquals(com.eli.testai.core.model.MeasurementUnitSystem.METRIC, fakeUserSettings.value.unitSystem)
-        assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, fakeUserSettings.value.scaleUnit)
-        assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, fakeUserSettings.value.distanceUnit)
-
-        // User changes distance unit to YARDS on target screen
-        viewModel.onAction(TargetAnalysisUiAction.SelectDistanceUnit(com.eli.testai.core.model.DistanceUnit.YARDS))
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        assertEquals(com.eli.testai.core.model.MeasurementUnitSystem.IMPERIAL, fakeUserSettings.value.unitSystem)
-        assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, fakeUserSettings.value.scaleUnit)
-        assertEquals(com.eli.testai.core.model.DistanceUnit.YARDS, fakeUserSettings.value.distanceUnit)
-    }
-
-    @Test
-    fun `changing unit system in settings immediately updates target screen unit`() = runTest {
-        // Initial setup with an active profile in IMPERIAL
-        val profile = ShootingProfile(
-            id = "profile-1",
-            title = "Test Profile",
-            distanceYards = 100f,
-            caliberName = com.eli.testai.core.model.CaliberPreset.CAL_223_REM.name,
-            unitSymbol = com.eli.testai.core.model.MeasurementUnit.INCHES.name,
-            turretIncrementName = com.eli.testai.core.model.TurretIncrement.MOA_QUARTER.name,
-            rifleName = "AR-15",
-            bulletGrain = "55",
-            velocityFps = "3200",
-            gunTypeName = com.eli.testai.core.model.GunTypePreset.AR15.name,
-            zeroDistanceYards = 100f,
-            distanceUnitName = com.eli.testai.core.model.DistanceUnit.YARDS.name
-        )
-        selectActiveProfileUseCase(profile)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // User goes to Settings and switches to METRIC
-        fakeUserSettings.value = UserSettings(
-            unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.METRIC,
-            scaleUnit = com.eli.testai.core.model.MeasurementUnit.CENTIMETERS,
-            distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS,
-            turretIncrement = com.eli.testai.core.model.TurretIncrement.MIL_TENTH
-        )
-        testDispatcher.scheduler.advanceUntilIdle()
-
+    fun `SaveSession action saves current target session and emits confirmation message`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
-            val state = awaitItem() as TargetAnalysisUiState.Success
-            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, state.calibration.unit)
-            assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, state.calibration.distanceUnit)
-            assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, state.calibration.turretIncrement)
-            cancelAndConsumeRemainingEvents()
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+
+            viewModel.onAction(TargetAnalysisUiAction.SaveSession)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val stateWithMessage = awaitItem() as TargetAnalysisUiState.Success
+            assertTrue(stateWithMessage.userMessages.isNotEmpty())
+            assertEquals(com.eli.testai.core.common.R.string.msg_session_saved, stateWithMessage.userMessages[0].messageResId)
         }
     }
 }

@@ -63,9 +63,9 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.model.GunTypePreset
-import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.velocityUnit
 import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.mapper.shortLabel
 import org.koin.androidx.compose.koinViewModel
@@ -395,17 +395,16 @@ private fun ProfileItemCard(
                     label = caliberLabel
                 )
 
-                val isMetricProfile = profile.distanceUnitName == com.eli.testai.core.model.DistanceUnit.METERS.name ||
-                        profile.unitSymbol == "cm" ||
-                        profile.unitSymbol == MeasurementUnit.CENTIMETERS.name
-                val distanceText = if (isMetricProfile) {
+                val isDistanceMetric = profile.distanceUnitName == com.eli.testai.core.model.DistanceUnit.METERS.name
+                val distanceText = if (isDistanceMetric) {
                     "${profile.distanceYards.toInt()} m"
                 } else {
                     "${profile.distanceYards.toInt()} yd"
                 }
+                val isVelocityMps = profile.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND
                 val velText = if (profile.velocityFps.isNotBlank()) {
                     val velNum = profile.velocityFps.toFloatOrNull()
-                    if (isMetricProfile && velNum != null) {
+                    if (isVelocityMps && velNum != null) {
                         val mpsVal = (velNum * 0.3048f).let { if (abs(it - round(it)) < 0.05f) it.toInt().toString() else String.format(Locale.US, "%.1f", it) }
                         "$mpsVal m/s"
                     } else {

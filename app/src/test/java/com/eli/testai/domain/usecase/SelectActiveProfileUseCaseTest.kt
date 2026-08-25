@@ -56,10 +56,11 @@ class SelectActiveProfileUseCaseTest {
     }
 
     @Test
-    fun `invoke delegates setting active profile to repository and synchronizes user settings`() = runTest {
+    fun `invoke delegates setting active profile to repository, synchronizes user settings, and updates active calibration`() = runTest {
         val fakeRepo = FakeTargetRepository()
         val fakeSettingsRepo = FakeUserSettingsRepository()
-        val useCase = SelectActiveProfileUseCase(fakeRepo, fakeSettingsRepo)
+        val fakeActiveSession = com.eli.testai.data.repository.DefaultActiveSessionRepository()
+        val useCase = SelectActiveProfileUseCase(fakeRepo, fakeSettingsRepo, fakeActiveSession)
 
         val profile = ShootingProfile(
             id = "profile-1",
@@ -71,7 +72,8 @@ class SelectActiveProfileUseCaseTest {
             rifleName = "AR-15",
             bulletGrain = "55",
             velocityFps = "3200",
-            distanceUnitName = "METERS"
+            distanceUnitName = "METERS",
+            velocityUnitName = "METERS_PER_SECOND"
         )
 
         useCase(profile)
@@ -81,6 +83,14 @@ class SelectActiveProfileUseCaseTest {
         assertEquals(com.eli.testai.core.model.MeasurementUnitSystem.METRIC, fakeSettingsRepo.currentSettings().unitSystem)
         assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, fakeSettingsRepo.currentSettings().scaleUnit)
         assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, fakeSettingsRepo.currentSettings().distanceUnit)
+        assertEquals(com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND, fakeSettingsRepo.currentSettings().velocityUnit)
+
+        // Verify active calibration is updated directly
+        val cal = fakeActiveSession.activeCalibration.value
+        assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, cal.unit)
+        assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, cal.distanceUnit)
+        assertEquals(com.eli.testai.core.model.TurretIncrement.MIL_TENTH, cal.turretIncrement)
+        assertEquals(com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND, cal.velocityUnit)
     }
 }
 

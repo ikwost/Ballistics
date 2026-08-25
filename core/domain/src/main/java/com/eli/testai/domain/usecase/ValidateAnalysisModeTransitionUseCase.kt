@@ -1,0 +1,46 @@
+package com.eli.testai.domain.usecase
+
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.TargetCalibration
+
+sealed interface ModeTransitionValidationResult {
+    data object Valid : ModeTransitionValidationResult
+    data object RequiresScaleCalibration : ModeTransitionValidationResult
+    data object RequiresAimPoint : ModeTransitionValidationResult
+}
+
+/**
+ * Validates whether the target analysis workflow can transition into the requested target mode.
+ * - CALIBRATE_SCALE: Always permitted.
+ * - SET_AIM_POINT / MARK_IMPACTS: Requires target image and reference scale points (P1 & P2).
+ * - MARK_IMPACTS: Additionally requires a defined Aim Point (POA).
+ */
+class ValidateAnalysisModeTransitionUseCase {
+    operator fun invoke(
+        targetMode: String,
+        targetImageUri: String?,
+        calibration: TargetCalibration,
+        activeGroup: ShotGroup?
+    ): ModeTransitionValidationResult {
+        if (targetMode == "CALIBRATE_SCALE") {
+            return ModeTransitionValidationResult.Valid
+        }
+
+        val isCalibrated = targetImageUri != null &&
+                calibration.referenceP1 != null &&
+                calibration.referenceP2 != null
+
+        if (!isCalibrated) {
+            return ModeTransitionValidationResult.RequiresScaleCalibration
+        }
+
+        if (targetMode == "MARK_IMPACTS") {
+            val hasAimPoint = activeGroup?.aimPoint != null || calibration.aimPoint != null
+            if (!hasAimPoint) {
+                return ModeTransitionValidationResult.RequiresAimPoint
+            }
+        }
+
+        return ModeTransitionValidationResult.Valid
+    }
+}

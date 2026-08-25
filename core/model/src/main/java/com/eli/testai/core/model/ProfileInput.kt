@@ -18,6 +18,7 @@ data class ProfileInput(
     val zeroDistanceYards: Float = 100.0f,
     val ballisticCoefficient: Float = 0.243f,
     val distanceUnitName: String = DistanceUnit.YARDS.name,
+    val velocityUnitName: String = VelocityUnit.FEET_PER_SECOND.name,
     val notes: String = "",
     val imageUri: String? = null
 )

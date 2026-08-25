@@ -1,33 +1,37 @@
 package com.eli.testai.domain.usecase
 
-import com.eli.testai.core.model.DistanceUnit
-import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShootingProfile
-import com.eli.testai.core.model.TurretIncrement
-import com.eli.testai.core.model.unitSystem
+import com.eli.testai.core.model.unitPreferences
+import com.eli.testai.domain.mapper.applyToCalibration
+import com.eli.testai.domain.repository.ActiveSessionRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 
 /**
- * Domain Use Case to set a shooting profile as the active selection for target analysis sessions.
+ * Domain Use Case to set a shooting profile as the active selection for target analysis sessions,
+ * synchronizing its configuration to [TargetRepository], [ActiveSessionRepository], and [UserSettingsRepository].
  */
-class SelectActiveProfileUseCase (
+class SelectActiveProfileUseCase(
     private val repository: TargetRepository,
-    private val userSettingsRepository: UserSettingsRepository
+    private val userSettingsRepository: UserSettingsRepository,
+    private val activeSessionRepository: ActiveSessionRepository
 ) {
     suspend operator fun invoke(profile: ShootingProfile) {
         repository.saveShootingProfile(profile)
         repository.setActiveShootingProfile(profile)
-        val unitSys = profile.unitSystem
-        val scaleUnit = MeasurementUnit.fromValue(profile.unitSymbol)
-        val distUnit = DistanceUnit.fromValue(profile.distanceUnitName)
-        val turret = TurretIncrement.fromString(profile.turretIncrementName)
+
+        activeSessionRepository.updateCalibration { current ->
+            profile.applyToCalibration(current)
+        }
+
+        val units = profile.unitPreferences
         userSettingsRepository.updateSettings { current ->
             current.copy(
-                unitSystem = unitSys,
-                scaleUnit = scaleUnit,
-                distanceUnit = distUnit,
-                turretIncrement = turret
+                unitSystem = units.systemPreset,
+                scaleUnit = units.scaleUnit,
+                distanceUnit = units.distanceUnit,
+                turretIncrement = units.turretIncrement,
+                velocityUnit = units.velocityUnit
             )
         }
     }

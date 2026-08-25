@@ -13,9 +13,16 @@ import com.eli.testai.domain.repository.ImageFileRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.DocumentScannerEngine
+import com.eli.testai.domain.usecase.ApplyUnitSystemPresetUseCase
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
+import com.eli.testai.domain.usecase.CalculateRiserSightHeightUseCase
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
+import com.eli.testai.domain.usecase.ChangeTargetDistanceUnitUseCase
+import com.eli.testai.domain.usecase.ChangeTargetMeasurementUnitUseCase
+import com.eli.testai.domain.usecase.ChangeTargetTurretIncrementUseCase
+import com.eli.testai.domain.usecase.ChangeTargetVelocityUnitUseCase
 import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
+import com.eli.testai.domain.usecase.CropTargetDocumentUseCase
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.GetProfileByIdUseCase
@@ -30,7 +37,9 @@ import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import com.eli.testai.domain.usecase.UpdateActiveCalibrationUseCase
+import com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase
 import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
+import com.eli.testai.domain.usecase.ValidateAnalysisModeTransitionUseCase
 import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
 import com.eli.testai.ui.ballistics.BallisticUseCases
@@ -99,7 +108,7 @@ val appModule = module {
 
     // Utilities / UI Stateholders
     factory { TargetImageFileHelper(context = androidContext(), ioDispatcher = get(named("IoDispatcher"))) }
-    factory { TargetScannerManager(scannerEngine = get()) }
+    factoryOf(::TargetScannerManager)
 
     // UseCases
     factory { CalculateBallisticTrajectoryUseCase(defaultDispatcher = get(named("DefaultDispatcher"))) }
@@ -121,6 +130,15 @@ val appModule = module {
     factoryOf(::ObserveActiveCalibrationUseCase)
     factoryOf(::UpdateActiveCalibrationUseCase)
     factoryOf(::ResetActiveCalibrationUseCase)
+    factoryOf(::UpdateUnitPreferencesUseCase)
+    factoryOf(::ApplyUnitSystemPresetUseCase)
+    factoryOf(::ChangeTargetVelocityUnitUseCase)
+    factoryOf(::ChangeTargetMeasurementUnitUseCase)
+    factoryOf(::ChangeTargetDistanceUnitUseCase)
+    factoryOf(::ValidateAnalysisModeTransitionUseCase)
+    factoryOf(::ChangeTargetTurretIncrementUseCase)
+    factory { CropTargetDocumentUseCase(scannerEngine = get(), ioDispatcher = get(named("IoDispatcher"))) }
+    factoryOf(::CalculateRiserSightHeightUseCase)
 
     // Aggregated UseCases
     factory {
@@ -153,7 +171,12 @@ val appModule = module {
         SettingsUseCases(
             observeUserSettings = get(),
             updateUserSettings = get(),
-            resetUserSettings = get()
+            resetUserSettings = get(),
+            changeTargetMeasurementUnit = get(),
+            changeTargetDistanceUnit = get(),
+            changeTargetTurretIncrement = get(),
+            changeTargetVelocityUnit = get(),
+            applyUnitSystemPreset = get()
         )
     }
     factory {
@@ -168,7 +191,13 @@ val appModule = module {
             updateUserSettings = get(),
             observeActiveCalibration = get(),
             updateActiveCalibration = get(),
-            resetActiveCalibration = get()
+            resetActiveCalibration = get(),
+            changeTargetMeasurementUnit = get(),
+            changeTargetDistanceUnit = get(),
+            validateAnalysisModeTransition = get(),
+            changeTargetTurretIncrement = get(),
+            cropTargetDocument = get(),
+            calculateRiserSightHeight = get()
         )
     }
     factory {

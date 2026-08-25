@@ -207,9 +207,18 @@ data class TargetCalibration(
     val riserHeightInches: Float = 0.0f,
     val caliber: CaliberPreset = GunTypePreset.default().defaultCaliber,
     val turretIncrement: TurretIncrement = GunTypePreset.default().defaultTurret,
+    val velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND,
     val aimPoint: PointF? = null,
     val metadata: TargetMetadata = TargetMetadata()
 ) {
+    val unitPreferences: UnitPreferences
+        get() = UnitPreferences(
+            scaleUnit = unit,
+            distanceUnit = distanceUnit,
+            turretIncrement = turretIncrement,
+            velocityUnit = velocityUnit
+        )
+
     val sightHeightInches: Float
         get() = gunType.baseSightHeightInches + riserHeightInches
 

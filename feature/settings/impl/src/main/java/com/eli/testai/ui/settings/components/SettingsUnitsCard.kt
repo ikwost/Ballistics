@@ -22,6 +22,7 @@ import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.ui.mapper.shortLabel
 
 @Composable
@@ -30,11 +31,13 @@ fun SettingsUnitsCard(
     scaleUnit: MeasurementUnit,
     distanceUnit: DistanceUnit,
     turretIncrement: TurretIncrement,
+    velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND,
     hideInlineMetricButtons: Boolean,
     onSelectUnitSystem: (MeasurementUnitSystem) -> Unit,
     onSelectScaleUnit: (MeasurementUnit) -> Unit,
     onSelectDistanceUnit: (DistanceUnit) -> Unit,
     onSelectTurretIncrement: (TurretIncrement) -> Unit,
+    onSelectVelocityUnit: (VelocityUnit) -> Unit = {},
     onToggleHideInlineMetric: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -111,6 +114,20 @@ fun SettingsUnitsCard(
             options = TurretIncrement.entries,
             optionLabel = { it.shortLabel },
             onOptionSelected = onSelectTurretIncrement
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        val fpsLabel = stringResource(R.string.unit_fps_with_symbol)
+        val mpsLabel = stringResource(R.string.unit_mps_with_symbol)
+        BallisticSpecSegmentedControlRow(
+            label = stringResource(R.string.velocity_unit_override_label),
+            selectedText = if (velocityUnit == VelocityUnit.FEET_PER_SECOND) fpsLabel else mpsLabel,
+            options = VelocityUnit.entries,
+            optionLabel = { if (it == VelocityUnit.FEET_PER_SECOND) fpsLabel else mpsLabel },
+            onOptionSelected = onSelectVelocityUnit
         )
 
         Spacer(modifier = Modifier.height(8.dp))

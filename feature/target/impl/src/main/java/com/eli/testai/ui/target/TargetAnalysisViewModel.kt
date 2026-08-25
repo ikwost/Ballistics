@@ -6,27 +6,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.BulletImpact
-import com.eli.testai.core.model.CaliberPreset
-import com.eli.testai.core.model.DistanceUnit
-import com.eli.testai.core.model.GunTypePreset
-import com.eli.testai.core.model.MeasurementUnit
+import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TargetCalibration
-import com.eli.testai.core.model.TurretIncrement
-import com.eli.testai.core.model.defaultDistanceUnit
-import com.eli.testai.core.model.defaultScaleUnit
-import com.eli.testai.core.model.unitSystem
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.toPointF
+import com.eli.testai.domain.mapper.applyToCalibration
+import com.eli.testai.domain.usecase.ModeTransitionValidationResult
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -40,8 +33,6 @@ class TargetAnalysisViewModel(
 
     private val transientStateManager = TargetTransientStateManager(savedStateHandle)
 
-    private val initialMode = transientStateManager.uiToggles.value.mode
-
     private val domainStateHolder = TargetDomainStateHolder(
         initialTargetImageUri = transientStateManager.currentState.targetImageUri,
         calculateShotGroupUseCase = useCases.calculateShotGroup,
@@ -49,6 +40,18 @@ class TargetAnalysisViewModel(
     )
 
     val messageManager = UiMessageManager()
+
+    init {
+        viewModelScope.launch {
+            val active = useCases.observeActiveProfile().firstOrNull()
+            if (active == null) {
+                val firstProfile = useCases.getShootingProfiles().firstOrNull()?.firstOrNull()
+                if (firstProfile != null) {
+                    useCases.selectActiveProfile(firstProfile)
+                }
+            }
+        }
+    }
 
     val hasSavedProfiles: StateFlow<Boolean> = useCases.getShootingProfiles()
         .map { it.isNotEmpty() }
@@ -75,57 +78,31 @@ class TargetAnalysisViewModel(
         useCases.resetActiveCalibration()
     }
 
-    private val activeProfileFlow = useCases.observeActiveProfile()
-        .onEach { profile ->
-            if (profile != null) {
-                domainStateHolder.applyProfile(profile)
-                useCases.updateActiveCalibration { current ->
-                    val matchedGunType = GunTypePreset.fromValue(profile.gunTypeName)
-                    val matchedCaliber = CaliberPreset.fromValue(profile.caliberName)
-                    val matchedTurret = TurretIncrement.fromString(profile.turretIncrementName)
-                    val matchedUnit = MeasurementUnit.fromValue(profile.unitSymbol)
-                    val matchedDistanceUnit = DistanceUnit.fromValue(profile.distanceUnitName)
-                    current.copy(
-                        gunType = matchedGunType,
-                        caliber = matchedCaliber,
-                        turretIncrement = matchedTurret,
-                        unit = matchedUnit,
-                        distanceUnit = matchedDistanceUnit,
-                        distanceValue = profile.distanceYards,
-                        zeroDistanceValue = profile.zeroDistanceYards,
-                        riserHeightInches = profile.riserHeightInches,
-                        metadata = current.metadata.copy(
-                            rifleName = profile.title,
-                            bulletGrain = profile.bulletGrain,
-                            velocityFps = profile.velocityFps,
-                            ballisticCoefficient = profile.ballisticCoefficient,
-                            weatherNotes = profile.notes
-                        )
-                    )
-                }
-            } else {
-                val profiles = useCases.getShootingProfiles().firstOrNull()
-                val firstProfile = profiles?.firstOrNull()
-                if (firstProfile != null) {
-                    useCases.selectActiveProfile(firstProfile)
-                }
+    private val profileAndSettingsFlow = combine(
+        useCases.observeActiveProfile(),
+        useCases.observeUserSettings()
+    ) { profile, settings ->
+        if (profile != null) {
+            domainStateHolder.applyProfile(profile)
+            useCases.updateActiveCalibration { current ->
+                profile.applyToCalibration(current)
             }
-        }
-
-    private val userSettingsFlow = useCases.observeUserSettings()
-        .onEach { settings ->
+        } else {
             domainStateHolder.applyUserSettings(settings)
             useCases.updateActiveCalibration { current ->
-                current.copy(
-                    unit = settings.scaleUnit,
-                    distanceUnit = settings.distanceUnit,
-                    turretIncrement = settings.turretIncrement
-                )
+                settings.applyToCalibration(current)
             }
         }
+        profile to settings
+    }
+
+    private val domainCalculationStream = combine(
+        profileAndSettingsFlow,
+        domainStateHolder.domainCalculationsFlow
+    ) { _, calc -> calc }
 
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        combine(activeProfileFlow, userSettingsFlow, domainStateHolder.domainCalculationsFlow) { _, _, calc -> calc },
+        domainCalculationStream,
         useCases.observeUserSettings(),
         transientStateManager.uiToggles,
         combine(scannerManager.scannerState, messageManager.messages) { s, m -> s to m }
@@ -171,16 +148,6 @@ class TargetAnalysisViewModel(
         initialValue = TargetAnalysisUiState.Loading
     )
 
-    suspend fun saveCurrentSession() {
-        val currentState = uiState.value as? TargetAnalysisUiState.Success ?: return
-        useCases.saveTargetSession(
-            calibration = currentState.calibration,
-            activeResult = currentState.result,
-            groups = currentState.groups
-        )
-        messageManager.showMessage(com.eli.testai.core.common.R.string.msg_session_saved)
-    }
-
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
             is TargetAnalysisUiAction.MessageConsumed -> {
@@ -189,22 +156,24 @@ class TargetAnalysisViewModel(
             is TargetAnalysisUiAction.SetMode -> {
                 val currentDomain = domainStateHolder.domainState.value
                 val currentToggles = transientStateManager.uiToggles.value
-                val isCalibrated = currentDomain.targetImageUri != null &&
-                        currentDomain.calibration.referenceP1 != null &&
-                        currentDomain.calibration.referenceP2 != null
-
                 val activeGroup = currentDomain.groups.getOrNull(currentToggles.activeGroupIndex)
-                val hasAimPoint = activeGroup?.aimPoint != null || currentDomain.calibration.aimPoint != null
-
-                if (action.mode != AnalysisMode.CALIBRATE_SCALE && !isCalibrated) {
-                    messageManager.showMessage(com.eli.testai.core.common.R.string.msg_calibrate_scale_first)
-                    return
+                val validation = useCases.validateAnalysisModeTransition(
+                    targetMode = action.mode.name,
+                    targetImageUri = currentDomain.targetImageUri,
+                    calibration = currentDomain.calibration,
+                    activeGroup = activeGroup
+                )
+                when (validation) {
+                    is ModeTransitionValidationResult.Valid -> {
+                        transientStateManager.setMode(action.mode)
+                    }
+                    is ModeTransitionValidationResult.RequiresScaleCalibration -> {
+                        messageManager.showMessage(R.string.msg_calibrate_scale_first)
+                    }
+                    is ModeTransitionValidationResult.RequiresAimPoint -> {
+                        messageManager.showMessage(R.string.msg_set_aim_point_first)
+                    }
                 }
-                if (action.mode == AnalysisMode.MARK_IMPACTS && !hasAimPoint) {
-                    messageManager.showMessage(com.eli.testai.core.common.R.string.msg_set_aim_point_first)
-                    return
-                }
-                transientStateManager.setMode(action.mode)
             }
 
             is TargetAnalysisUiAction.SetTargetImageUri -> {
@@ -250,33 +219,16 @@ class TargetAnalysisViewModel(
                 updateCalibration { it.copy(riserHeightInches = validHeight) }
             }
             is TargetAnalysisUiAction.SelectUnit -> {
-                val nextSystem = action.unit.unitSystem
-                val nextDistanceUnit = nextSystem.defaultDistanceUnit
                 updateCalibration { current ->
-                    current.copy(unit = action.unit, distanceUnit = nextDistanceUnit)
+                    current.copy(unit = action.unit)
                 }
                 viewModelScope.launch {
-                    val activeProfile = useCases.observeActiveProfile().firstOrNull()
-                    if (activeProfile != null) {
-                        val updatedProfile = activeProfile.copy(
-                            unitSymbol = action.unit.symbol,
-                            distanceUnitName = nextDistanceUnit.name
-                        )
-                        useCases.selectActiveProfile(updatedProfile)
-                    }
-                    useCases.updateUserSettings { current ->
-                        current.copy(
-                            unitSystem = nextSystem,
-                            scaleUnit = action.unit,
-                            distanceUnit = nextDistanceUnit
-                        )
-                    }
+                    useCases.changeTargetMeasurementUnit(action.unit)
                 }
             }
             is TargetAnalysisUiAction.SelectTurretIncrement -> {
-                updateCalibration { it.copy(turretIncrement = action.increment) }
                 viewModelScope.launch {
-                    useCases.updateUserSettings { it.copy(turretIncrement = action.increment) }
+                    useCases.changeTargetTurretIncrement(action.increment)
                 }
             }
             is TargetAnalysisUiAction.UpdateDistance -> {
@@ -288,35 +240,18 @@ class TargetAnalysisViewModel(
                 updateCalibration { it.copy(zeroDistanceValue = newZeroDist) }
             }
             is TargetAnalysisUiAction.UpdateSightHeight -> {
-                val newHeight = action.heightInches.coerceAtLeast(0.1f)
+                val currentCal = domainStateHolder.domainState.value.calibration
+                val newRiserHeight = useCases.calculateRiserSightHeight(currentCal.gunType, action.heightInches)
                 updateCalibration { current ->
-                    current.copy(
-                        riserHeightInches = (newHeight - current.gunType.baseSightHeightInches).coerceAtLeast(0.0f)
-                    )
+                    current.copy(riserHeightInches = newRiserHeight)
                 }
             }
             is TargetAnalysisUiAction.SelectDistanceUnit -> {
-                val nextSystem = action.unit.unitSystem
-                val nextScaleUnit = nextSystem.defaultScaleUnit
                 updateCalibration { current ->
-                    current.copy(distanceUnit = action.unit, unit = nextScaleUnit)
+                    current.copy(distanceUnit = action.unit)
                 }
                 viewModelScope.launch {
-                    val activeProfile = useCases.observeActiveProfile().firstOrNull()
-                    if (activeProfile != null) {
-                        val updatedProfile = activeProfile.copy(
-                            unitSymbol = nextScaleUnit.symbol,
-                            distanceUnitName = action.unit.name
-                        )
-                        useCases.selectActiveProfile(updatedProfile)
-                    }
-                    useCases.updateUserSettings { current ->
-                        current.copy(
-                            unitSystem = nextSystem,
-                            distanceUnit = action.unit,
-                            scaleUnit = nextScaleUnit
-                        )
-                    }
+                    useCases.changeTargetDistanceUnit(action.unit)
                 }
             }
             is TargetAnalysisUiAction.SelectCaliber -> {
@@ -421,26 +356,56 @@ class TargetAnalysisViewModel(
                 scannerManager.toggleMagicColor()
             }
             is TargetAnalysisUiAction.ApproveScanner -> {
-                viewModelScope.launch(Dispatchers.IO) {
-                    val result = scannerManager.applyScannerCrop(
-                        action.canvasWidth,
-                        action.canvasHeight,
-                        domainStateHolder.domainState.value.targetImageUri
-                    )
-                    result.fold(
-                        onSuccess = { newUri ->
-                            transientStateManager.setTargetImageUri(newUri)
-                            domainStateHolder.setTargetImageUri(newUri)
-                            messageManager.showMessage(R.string.msg_scanned_cropped)
-                        },
-                        onFailure = {
-                            messageManager.showMessage(R.string.err_scanner_crop_failed)
+                val quad = scannerManager.toDomainPerspectiveQuad()
+                val sourceUri = scannerManager.scannerState.value.originalTargetImageUri
+                    ?: domainStateHolder.domainState.value.targetImageUri
+                val magicColor = scannerManager.scannerState.value.isMagicColorEnabled
+
+                if (quad != null && sourceUri != null) {
+                    scannerManager.setProcessing(true)
+                    viewModelScope.launch {
+                        val result = useCases.cropTargetDocument(
+                            sourceImageUri = sourceUri,
+                            quad = quad,
+                            canvasWidth = action.canvasWidth,
+                            canvasHeight = action.canvasHeight,
+                            applyMagicColor = magicColor
+                        )
+                        when (result) {
+                            is Result.Success -> {
+                                transientStateManager.setTargetImageUri(result.data)
+                                domainStateHolder.setTargetImageUri(result.data)
+                                scannerManager.onScanSuccess(result.data)
+                                messageManager.showMessage(R.string.msg_scanned_cropped)
+                            }
+                            is Result.Error -> {
+                                scannerManager.setProcessing(false)
+                                messageManager.showMessage(R.string.err_scanner_crop_failed)
+                            }
                         }
-                    )
+                    }
                 }
             }
             is TargetAnalysisUiAction.DiscardScanner -> {
                 scannerManager.discardScannerState()
+            }
+            is TargetAnalysisUiAction.SaveSession -> {
+                viewModelScope.launch {
+                    val currentState = uiState.value as? TargetAnalysisUiState.Success ?: return@launch
+                    val result = useCases.saveTargetSession(
+                        calibration = currentState.calibration,
+                        activeResult = currentState.result,
+                        groups = currentState.groups
+                    )
+                    when (result) {
+                        is Result.Success -> {
+                            messageManager.showMessage(R.string.msg_session_saved)
+                        }
+                        is Result.Error -> {
+                            messageManager.showMessage(R.string.err_saving_session)
+                        }
+                    }
+                }
             }
         }
     }

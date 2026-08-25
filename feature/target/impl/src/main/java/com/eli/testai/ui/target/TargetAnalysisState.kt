@@ -212,6 +212,7 @@ sealed interface TargetAnalysisUiAction {
     data class ApproveScanner(val canvasWidth: Float, val canvasHeight: Float) : TargetAnalysisUiAction
     data object DiscardScanner : TargetAnalysisUiAction
     data class MessageConsumed(val messageId: Long) : TargetAnalysisUiAction
+    data object SaveSession : TargetAnalysisUiAction
 }
 
 

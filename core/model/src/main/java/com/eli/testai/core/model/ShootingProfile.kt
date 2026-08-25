@@ -19,19 +19,24 @@ data class ShootingProfile(
     val zeroDistanceYards: Float = 100.0f,
     val ballisticCoefficient: Float = 0.243f,
     val distanceUnitName: String = DistanceUnit.YARDS.name,
+    val velocityUnitName: String = VelocityUnit.FEET_PER_SECOND.name,
     val notes: String = "",
     val imageUri: String? = null,
     val isActive: Boolean = false,
     val timestampEpochMillis: Long = System.currentTimeMillis()
 )
 
+val ShootingProfile.velocityUnit: VelocityUnit
+    get() = VelocityUnit.fromValue(velocityUnitName)
+
+val ShootingProfile.unitPreferences: UnitPreferences
+    get() = UnitPreferences(
+        scaleUnit = MeasurementUnit.fromValue(unitSymbol),
+        distanceUnit = DistanceUnit.fromValue(distanceUnitName),
+        turretIncrement = TurretIncrement.fromString(turretIncrementName),
+        velocityUnit = velocityUnit
+    )
+
 val ShootingProfile.unitSystem: MeasurementUnitSystem
-    get() {
-        val distUnit = DistanceUnit.fromValue(distanceUnitName)
-        val scaleUnit = MeasurementUnit.fromValue(unitSymbol)
-        return if (distUnit == DistanceUnit.METERS || scaleUnit == MeasurementUnit.CENTIMETERS) {
-            MeasurementUnitSystem.METRIC
-        } else {
-            MeasurementUnitSystem.IMPERIAL
-        }
-    }
+    get() = unitPreferences.systemPreset
+

@@ -204,6 +204,7 @@
     <string name="err_riser_range">Ingrese una altura entre 0 y 5 pulgadas</string>
     <string name="err_distance_range">Ingrese una distancia entre 1 y 3000</string>
     <string name="msg_session_saved">Análisis de sesión guardado en la base de datos</string>
+    <string name="err_saving_session">Error al guardar el análisis de sesión</string>
     <string name="msg_calibrate_scale_first">Primero calibre la escala tocando 2 puntos en la línea de referencia</string>
     <string name="msg_set_aim_point_first">Primero establezca el punto de mira tocando el centro del blanco</string>
     <string name="msg_scanned_cropped">Documento escaneado y recortado. Calibración restablecida.</string>
@@ -347,6 +348,9 @@
     <string name="menu_default_profile">Perfil predeterminado</string>
     <string name="menu_tap_select_profile">Toca para seleccionar perfil</string>
     <string name="app_subtitle">Balística y análisis de impactos</string>
+    <string name="unit_fps_with_symbol">Pies/seg (fps)</string>
+    <string name="unit_mps_with_symbol">Metros/seg (m/s)</string>
+    <string name="velocity_unit_override_label">Unidad de velocidad / rapidez</string>
 </resources>
 
 

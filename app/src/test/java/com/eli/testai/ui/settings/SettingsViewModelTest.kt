@@ -3,20 +3,32 @@ package com.eli.testai.ui.settings
 import app.cash.turbine.test
 import com.eli.testai.core.model.AimDotStyle
 import com.eli.testai.core.model.CalibrationDotStyle
+import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.DotColorPreset
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotDotStyle
+import com.eli.testai.core.model.ShotGroup
+import com.eli.testai.core.model.ShotGroupResult
+import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.ThemeMode
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.domain.repository.ActiveSessionRepository
+import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
+import com.eli.testai.domain.usecase.ChangeTargetDistanceUnitUseCase
+import com.eli.testai.domain.usecase.ChangeTargetMeasurementUnitUseCase
+import com.eli.testai.domain.usecase.ChangeTargetTurretIncrementUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.ResetUserSettingsUseCase
 import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,17 +48,33 @@ class SettingsViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var fakeRepository: FakeUserSettingsRepository
+    private lateinit var fakeActiveSessionRepository: FakeActiveSessionRepository
+    private lateinit var fakeTargetRepository: FakeTargetRepository
+    private lateinit var updateUnitPreferencesUseCase: com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase
     private lateinit var viewModel: SettingsViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeUserSettingsRepository()
+        fakeActiveSessionRepository = FakeActiveSessionRepository()
+        fakeTargetRepository = FakeTargetRepository()
+        updateUnitPreferencesUseCase = com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase(
+            userSettingsRepository = fakeRepository,
+            activeSessionRepository = fakeActiveSessionRepository,
+            targetRepository = fakeTargetRepository
+        )
+
         viewModel = SettingsViewModel(
             useCases = SettingsUseCases(
                 observeUserSettings = ObserveUserSettingsUseCase(fakeRepository),
                 updateUserSettings = UpdateUserSettingsUseCase(fakeRepository),
-                resetUserSettings = ResetUserSettingsUseCase(fakeRepository)
+                resetUserSettings = ResetUserSettingsUseCase(fakeRepository),
+                changeTargetMeasurementUnit = ChangeTargetMeasurementUnitUseCase(updateUnitPreferencesUseCase),
+                changeTargetDistanceUnit = ChangeTargetDistanceUnitUseCase(updateUnitPreferencesUseCase),
+                changeTargetTurretIncrement = ChangeTargetTurretIncrementUseCase(updateUnitPreferencesUseCase),
+                changeTargetVelocityUnit = com.eli.testai.domain.usecase.ChangeTargetVelocityUnitUseCase(updateUnitPreferencesUseCase),
+                applyUnitSystemPreset = com.eli.testai.domain.usecase.ApplyUnitSystemPresetUseCase(updateUnitPreferencesUseCase)
             ),
             savedStateHandle = androidx.lifecycle.SavedStateHandle()
         )
@@ -79,7 +107,7 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `SelectUnitSystem updates metric system and scale distance units`() = runTest {
+    fun `SelectUnitSystem updates metric system and all unit presets`() = runTest {
         viewModel.onAction(SettingsUiAction.SelectUnitSystem(MeasurementUnitSystem.METRIC))
         testDispatcher.scheduler.advanceUntilIdle()
 
@@ -88,7 +116,24 @@ class SettingsViewModelTest {
         assertEquals(MeasurementUnit.CENTIMETERS, settings.scaleUnit)
         assertEquals(DistanceUnit.METERS, settings.distanceUnit)
         assertEquals(TurretIncrement.MIL_TENTH, settings.turretIncrement)
-        assertTrue(settings.hideInlineMetricButtons)
+        assertEquals(com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND, settings.velocityUnit)
+    }
+
+    @Test
+    fun `SelectVelocityUnit allows hybrid configuration like all Metric with Imperial FPS speed`() = runTest {
+        // Set all to Metric first
+        viewModel.onAction(SettingsUiAction.SelectUnitSystem(MeasurementUnitSystem.METRIC))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Override velocity to FPS
+        viewModel.onAction(SettingsUiAction.SelectVelocityUnit(com.eli.testai.core.model.VelocityUnit.FEET_PER_SECOND))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val settings = fakeRepository.userSettings.value
+        assertEquals(MeasurementUnit.CENTIMETERS, settings.scaleUnit)
+        assertEquals(DistanceUnit.METERS, settings.distanceUnit)
+        assertEquals(TurretIncrement.MIL_TENTH, settings.turretIncrement)
+        assertEquals(com.eli.testai.core.model.VelocityUnit.FEET_PER_SECOND, settings.velocityUnit)
     }
 
     @Test
@@ -212,22 +257,51 @@ private class FakeUserSettingsRepository : UserSettingsRepository {
     override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {
         val current = _settings.value
         val updated = transform(current)
-        if (current.unitSystem != updated.unitSystem) {
-            val scaleUnit = if (updated.unitSystem == MeasurementUnitSystem.METRIC) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
-            val distanceUnit = if (updated.unitSystem == MeasurementUnitSystem.METRIC) DistanceUnit.METERS else DistanceUnit.YARDS
-            val turretIncrement = if (updated.unitSystem == MeasurementUnitSystem.METRIC) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
-            _settings.value = updated.copy(
-                scaleUnit = scaleUnit,
-                distanceUnit = distanceUnit,
-                turretIncrement = turretIncrement,
-                hideInlineMetricButtons = true
-            )
-        } else {
-            _settings.value = updated
-        }
+        _settings.value = updated
     }
 
     override suspend fun resetToDefaults() {
         _settings.value = UserSettings()
     }
+}
+
+private class FakeActiveSessionRepository : ActiveSessionRepository {
+    private val _calibration = MutableStateFlow(TargetCalibration(referenceP1 = null, referenceP2 = null))
+    override val activeCalibration: StateFlow<TargetCalibration> = _calibration.asStateFlow()
+
+    override fun updateCalibration(calibration: TargetCalibration) {
+        _calibration.value = calibration
+    }
+
+    override fun updateCalibration(transform: (TargetCalibration) -> TargetCalibration) {
+        _calibration.value = transform(_calibration.value)
+    }
+
+    override fun resetCalibration() {
+        _calibration.value = TargetCalibration(referenceP1 = null, referenceP2 = null)
+    }
+}
+
+private class FakeTargetRepository : TargetRepository {
+    private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
+    override val activeProfile: StateFlow<ShootingProfile?> = _activeProfile.asStateFlow()
+
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
+        _activeProfile.value = profile
+    }
+
+    override fun getShootingProfiles(): Flow<List<ShootingProfile>> = MutableStateFlow(emptyList())
+
+    override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        _activeProfile.value = profile
+        return Result.Success(Unit)
+    }
+
+    override suspend fun saveTargetSession(
+        calibration: TargetCalibration,
+        activeResult: ShotGroupResult?,
+        groups: List<ShotGroup>
+    ): Result<Unit, DataError.LocalDatabase> = Result.Success(Unit)
+
+    override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> = Result.Success(Unit)
 }

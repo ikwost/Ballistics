@@ -22,6 +22,58 @@ enum class AppLanguage(val code: String) {
 }
 
 @Serializable
+enum class VelocityUnit(val symbol: String) {
+    FEET_PER_SECOND("fps"),
+    METERS_PER_SECOND("m/s");
+
+    companion object {
+        fun fromValue(value: String): VelocityUnit {
+            val normalized = value.trim().uppercase()
+            return when {
+                normalized.contains("M/S") || normalized.contains("MPS") || normalized.contains("MET") -> METERS_PER_SECOND
+                else -> FEET_PER_SECOND
+            }
+        }
+    }
+}
+
+@Serializable
+data class UnitPreferences(
+    val scaleUnit: MeasurementUnit = MeasurementUnit.INCHES,
+    val distanceUnit: DistanceUnit = DistanceUnit.YARDS,
+    val turretIncrement: TurretIncrement = TurretIncrement.MOA_QUARTER,
+    val velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND
+) {
+    val isMetricDistance: Boolean get() = distanceUnit == DistanceUnit.METERS
+    val isMetricScale: Boolean get() = scaleUnit == MeasurementUnit.CENTIMETERS
+    val isMilTurret: Boolean get() = turretIncrement.isMil
+    val isMetricVelocity: Boolean get() = velocityUnit == VelocityUnit.METERS_PER_SECOND
+
+    val systemPreset: MeasurementUnitSystem
+        get() = if (isMetricDistance || isMetricScale) {
+            MeasurementUnitSystem.METRIC
+        } else {
+            MeasurementUnitSystem.IMPERIAL
+        }
+
+    companion object {
+        val IMPERIAL = UnitPreferences(
+            scaleUnit = MeasurementUnit.INCHES,
+            distanceUnit = DistanceUnit.YARDS,
+            turretIncrement = TurretIncrement.MOA_QUARTER,
+            velocityUnit = VelocityUnit.FEET_PER_SECOND
+        )
+
+        val METRIC = UnitPreferences(
+            scaleUnit = MeasurementUnit.CENTIMETERS,
+            distanceUnit = DistanceUnit.METERS,
+            turretIncrement = TurretIncrement.MIL_TENTH,
+            velocityUnit = VelocityUnit.METERS_PER_SECOND
+        )
+    }
+}
+
+@Serializable
 enum class MeasurementUnitSystem {
     IMPERIAL,
     METRIC
@@ -48,11 +100,17 @@ val MeasurementUnitSystem.defaultDistanceUnit: DistanceUnit
 val MeasurementUnitSystem.defaultTurretIncrement: TurretIncrement
     get() = if (isMetric) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
 
+val MeasurementUnitSystem.defaultVelocityUnit: VelocityUnit
+    get() = if (isMetric) VelocityUnit.METERS_PER_SECOND else VelocityUnit.FEET_PER_SECOND
+
 val MeasurementUnit.unitSystem: MeasurementUnitSystem
     get() = if (this == MeasurementUnit.CENTIMETERS) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
 
 val DistanceUnit.unitSystem: MeasurementUnitSystem
     get() = if (this == DistanceUnit.METERS) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
+
+val VelocityUnit.unitSystem: MeasurementUnitSystem
+    get() = if (this == VelocityUnit.METERS_PER_SECOND) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
 
 
 @Serializable
@@ -90,6 +148,7 @@ data class UserSettings(
     val scaleUnit: MeasurementUnit = MeasurementUnit.INCHES,
     val distanceUnit: DistanceUnit = DistanceUnit.YARDS,
     val turretIncrement: TurretIncrement = TurretIncrement.MOA_QUARTER,
+    val velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND,
     val hideInlineMetricButtons: Boolean = true,
     val visibleTopBarActions: List<TopBarAction> = listOf(
         TopBarAction.PHOTO_DROPDOWN,
@@ -109,4 +168,12 @@ data class UserSettings(
     val showImpactNumbersOnCanvas: Boolean = true,
     val hapticFeedbackEnabled: Boolean = true,
     val autoMagnifierEnabled: Boolean = true
-)
+) {
+    val unitPreferences: UnitPreferences
+        get() = UnitPreferences(
+            scaleUnit = scaleUnit,
+            distanceUnit = distanceUnit,
+            turretIncrement = turretIncrement,
+            velocityUnit = velocityUnit
+        )
+}
