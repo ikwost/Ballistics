@@ -59,8 +59,8 @@ fun TargetAnalysisRoute(
     viewModel: TargetAnalysisViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val hasSavedProfiles by viewModel.hasSavedProfiles.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val hasSavedProfiles = (uiState as? TargetAnalysisUiState.Success)?.hasSavedProfiles ?: false
 
     TargetAnalysisScreen(
         uiState = uiState,

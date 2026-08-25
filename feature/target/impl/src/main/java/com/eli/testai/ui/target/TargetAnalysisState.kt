@@ -11,6 +11,7 @@ import com.eli.testai.core.model.DotColorPreset
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MoaDotStyle
+import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
@@ -18,6 +19,7 @@ import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TargetMetadata
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.ui.UserMessage
+import com.eli.testai.domain.util.ShotGroupDomainFactory
 import com.eli.testai.ui.target.util.TargetScannerQuadUtil
 import com.eli.testai.ui.target.util.UiPerspectiveQuad
 import kotlinx.collections.immutable.ImmutableList
@@ -34,17 +36,6 @@ enum class AnalysisMode {
 }
 
 /**
- * Palette of colors for multi-group tracking
- */
-val GROUP_COLORS = listOf(
-    0xFFFF3D00, // Red
-    0xFF00E676, // Green
-    0xFF29B6F6, // Blue
-    0xFFFFD600, // Yellow
-    0xFFE040FB  // Purple
-)
-
-/**
  * Serializable transient state to persist lightweight UI states across process death
  */
 @Serializable
@@ -58,7 +49,6 @@ data class TargetTransientState(
     val zoomScale: Float = 1.0f,
     val showGroupRow: Boolean = false
 )
-
 
 /**
  * Tier 1 Domain Input State (Triggers heavy math calculations)
@@ -77,14 +67,8 @@ internal data class TargetDomainState(
         turretIncrement = TurretIncrement.MOA_QUARTER,
         metadata = TargetMetadata()
     ),
-    val groups: List<ShotGroup> = listOf(
-        ShotGroup(
-            id = "group_a",
-            name = "A",
-            colorHex = GROUP_COLORS[0],
-            aimPoint = null,
-            impacts = persistentListOf()
-        )
+    val groups: ImmutableList<ShotGroup> = persistentListOf(
+        ShotGroupDomainFactory.createInitialGroup()
     )
 )
 
@@ -125,13 +109,7 @@ sealed interface TargetAnalysisUiState {
             metadata = TargetMetadata()
         ),
         val groups: ImmutableList<ShotGroup> = persistentListOf(
-            ShotGroup(
-                id = "group_a",
-                name = "A",
-                colorHex = GROUP_COLORS[0],
-                aimPoint = null,
-                impacts = persistentListOf()
-            )
+            ShotGroupDomainFactory.createInitialGroup()
         ),
         val activeGroupIndex: Int = 0,
         val showStatsCard: Boolean = true,
@@ -152,6 +130,8 @@ sealed interface TargetAnalysisUiState {
         val moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
         val moaDotColor: DotColorPreset = DotColorPreset.CRIMSON_RED,
         val showImpactNumbersOnCanvas: Boolean = true,
+        val hasSavedProfiles: Boolean = false,
+        val activeProfile: ShootingProfile? = null,
         val userMessages: ImmutableList<UserMessage> = persistentListOf()
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?

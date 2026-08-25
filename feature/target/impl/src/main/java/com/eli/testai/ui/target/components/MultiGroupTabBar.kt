@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target.components
+package com.eli.testai.ui.target.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +41,10 @@ fun MultiGroupTabBar(
             .padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        itemsIndexed(groups) { index, group ->
+        itemsIndexed(
+            items = groups,
+            key = { _, group -> group.id }
+        ) { index, group ->
             val isActive = index == activeGroupIndex
             FilterChip(
                 selected = isActive,

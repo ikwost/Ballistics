@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.eli.testai.core.common.R
 import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
@@ -67,14 +68,14 @@ fun rememberTargetImageLaunchers(
                         val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(scannedUri, "scanned_target_") }
                         onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
                         onAction(TargetAnalysisUiAction.ResetCalibration)
-                        snackbarHostState.showSnackbar("Target scanned & cropped with Google ML Kit Document Scanner")
+                        snackbarHostState.showSnackbar(context.getString(R.string.msg_scanned_mlkit))
                     } finally {
                         isImportingPhoto = false
                     }
                 }
             } else {
                 scope.launch {
-                    snackbarHostState.showSnackbar("No scanned image received from Document Scanner")
+                    snackbarHostState.showSnackbar(context.getString(R.string.err_target_image_load_failed))
                 }
             }
         }
@@ -99,7 +100,9 @@ fun rememberTargetImageLaunchers(
                 .addOnFailureListener { e ->
                     e.printStackTrace()
                     scope.launch {
-                        snackbarHostState.showSnackbar("Unable to launch Document Scanner: ${e.localizedMessage}")
+                        snackbarHostState.showSnackbar(
+                            context.getString(R.string.msg_err_document_scanner, e.localizedMessage ?: "")
+                        )
                     }
                 }
         } catch (e: Exception) {

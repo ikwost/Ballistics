@@ -1,5 +1,7 @@
 package com.eli.testai.ui.target
 
+import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
@@ -9,46 +11,64 @@ import com.eli.testai.domain.mapper.applyToCalibration
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.util.ShotGroupDomainFactory
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
+import java.util.UUID
 
 internal data class TargetDomainCalculationResult(
     val targetImageUri: String?,
     val calibration: TargetCalibration,
-    val groups: List<ShotGroup>,
-    val imageRotationDegrees: Float
+    val groups: ImmutableList<ShotGroup>,
+    val imageRotationDegrees: Float,
+    val activeProfile: ShootingProfile? = null
 )
 
 internal class TargetDomainStateHolder(
     initialTargetImageUri: String?,
+    activeProfileFlow: Flow<ShootingProfile?>,
+    userSettingsFlow: Flow<UserSettings>,
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
-    private val rotateTargetImageUseCase: RotateTargetImageUseCase
+    private val rotateTargetImageUseCase: RotateTargetImageUseCase,
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
-    val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = domainState
-        .map { domain ->
-            val calculatedGroups = domain.groups.map { group ->
-                val res = calculateShotGroupUseCase(
-                    impacts = group.impacts,
-                    calibration = domain.calibration,
-                    aimPoint = group.aimPoint
-                )
-                group.copy(result = res.getOrNull())
-            }
-            TargetDomainCalculationResult(
-                targetImageUri = domain.targetImageUri,
-                calibration = domain.calibration,
-                groups = calculatedGroups,
-                imageRotationDegrees = domain.imageRotationDegrees
+    val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = combine(
+        domainState,
+        activeProfileFlow,
+        userSettingsFlow
+    ) { domain, activeProfile, userSettings ->
+        val resolvedCalibration = activeProfile?.applyToCalibration(domain.calibration)
+            ?: userSettings.applyToCalibration(domain.calibration, hasActiveProfile = false)
+        val calculatedGroups = domain.groups.map { group ->
+            val res = calculateShotGroupUseCase(
+                impacts = group.impacts,
+                calibration = resolvedCalibration,
+                aimPoint = group.aimPoint
             )
+            group.copy(result = res.getOrNull())
         }
-        .distinctUntilChanged()
+        TargetDomainCalculationResult(
+            targetImageUri = domain.targetImageUri,
+            calibration = resolvedCalibration,
+            groups = calculatedGroups.toImmutableList(),
+            imageRotationDegrees = domain.imageRotationDegrees,
+            activeProfile = activeProfile
+        )
+    }
+    .distinctUntilChanged()
+    .flowOn(defaultDispatcher)
 
     fun applyProfile(profile: ShootingProfile) {
         domainState.update { current ->
@@ -100,7 +120,7 @@ internal class TargetDomainStateHolder(
             current.copy(
                 imageRotationDegrees = rotatedResult.newRotationDegrees,
                 calibration = rotatedResult.calibration,
-                groups = rotatedResult.groups
+                groups = rotatedResult.groups.toImmutableList()
             )
         }
     }
@@ -111,19 +131,76 @@ internal class TargetDomainStateHolder(
         }
     }
 
+    fun addImpact(activeIdx: Int, offset: PointF) {
+        domainState.update { current ->
+            val updatedGroups = current.groups.mapIndexed { idx, group ->
+                if (idx == activeIdx) {
+                    val newImpact = BulletImpact(
+                        id = UUID.randomUUID().toString(),
+                        offset = offset
+                    )
+                    group.copy(impacts = (group.impacts + newImpact).toImmutableList())
+                } else group
+            }
+            current.copy(groups = updatedGroups.toImmutableList())
+        }
+    }
+
+    fun updateImpactOffset(activeIdx: Int, impactIdx: Int, offset: PointF) {
+        domainState.update { current ->
+            val updatedGroups = current.groups.mapIndexed { idx, group ->
+                if (idx == activeIdx && impactIdx in group.impacts.indices) {
+                    val updatedImpacts = group.impacts.toMutableList().apply {
+                        this[impactIdx] = this[impactIdx].copy(offset = offset)
+                    }
+                    group.copy(impacts = updatedImpacts.toImmutableList())
+                } else group
+            }
+            current.copy(groups = updatedGroups.toImmutableList())
+        }
+    }
+
+    fun undoLastImpact(activeIdx: Int) {
+        domainState.update { current ->
+            val updatedGroups = current.groups.mapIndexed { idx, group ->
+                if (idx == activeIdx && group.impacts.isNotEmpty()) {
+                    group.copy(impacts = group.impacts.dropLast(1).toImmutableList())
+                } else group
+            }
+            current.copy(groups = updatedGroups.toImmutableList())
+        }
+    }
+
+    fun clearAllImpacts(activeIdx: Int) {
+        domainState.update { current ->
+            val updatedGroups = current.groups.mapIndexed { idx, group ->
+                if (idx == activeIdx) {
+                    group.copy(impacts = persistentListOf())
+                } else group
+            }
+            current.copy(groups = updatedGroups.toImmutableList())
+        }
+    }
+
+    fun setAimPoint(activeIdx: Int, point: PointF?) {
+        domainState.update { current ->
+            val updatedGroups = current.groups.mapIndexed { idx, group ->
+                if (idx == activeIdx) group.copy(aimPoint = point) else group
+            }
+            current.copy(groups = updatedGroups.toImmutableList())
+        }
+    }
+
+    fun clearAimPoint(activeIdx: Int) {
+        setAimPoint(activeIdx, null)
+    }
+
     fun updateActiveGroup(activeIdx: Int, updater: (ShotGroup) -> ShotGroup) {
         domainState.update { current ->
             val updatedGroups = current.groups.mapIndexed { idx, group ->
                 if (idx == activeIdx) updater(group) else group
             }
-            current.copy(groups = updatedGroups)
-        }
-    }
-
-    fun updateAllGroups(updater: (Int, ShotGroup) -> ShotGroup) {
-        domainState.update { current ->
-            val updatedGroups = current.groups.mapIndexed(updater)
-            current.copy(groups = updatedGroups)
+            current.copy(groups = updatedGroups.toImmutableList())
         }
     }
 
@@ -133,7 +210,7 @@ internal class TargetDomainStateHolder(
             val newGroup = ShotGroupDomainFactory.createNextGroup(current.groups.size)
             if (newGroup != null) {
                 newIdx = current.groups.size
-                current.copy(groups = current.groups + newGroup)
+                current.copy(groups = (current.groups + newGroup).toImmutableList())
             } else current
         }
         return newIdx
@@ -156,7 +233,7 @@ internal class TargetDomainStateHolder(
         )
         return TargetDomainState(
             calibration = resetCal,
-            groups = listOf(ShotGroupDomainFactory.createInitialGroup())
+            groups = persistentListOf(ShotGroupDomainFactory.createInitialGroup())
         )
     }
 }

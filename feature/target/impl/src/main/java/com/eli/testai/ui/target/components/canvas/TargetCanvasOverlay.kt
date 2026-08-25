@@ -256,12 +256,12 @@ fun TargetCanvasOverlay(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .onSizeChanged { canvasSize = it.toSize() }
-                                .graphicsLayer(
-                                    scaleX = zoomScale,
-                                    scaleY = zoomScale,
-                                    translationX = panOffset.x,
+                                .graphicsLayer {
+                                    scaleX = zoomScale
+                                    scaleY = zoomScale
+                                    translationX = panOffset.x
                                     translationY = panOffset.y
-                                )
+                                }
                                 .pointerInput(isScannerMode, mode, targetBitmap) {
                                     detectTargetCanvasGestures(
                                         isScannerMode = isScannerMode,

@@ -5,15 +5,15 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
-import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.toPointF
-import com.eli.testai.domain.mapper.applyToCalibration
 import com.eli.testai.domain.usecase.ModeTransitionValidationResult
-import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -23,43 +23,26 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.UUID
 
 class TargetAnalysisViewModel(
     private val useCases: TargetUseCases,
     private val scannerManager: TargetScannerManager,
-    private val savedStateHandle: SavedStateHandle
+    private val savedStateHandle: SavedStateHandle,
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : ViewModel() {
 
     private val transientStateManager = TargetTransientStateManager(savedStateHandle)
 
     private val domainStateHolder = TargetDomainStateHolder(
         initialTargetImageUri = transientStateManager.currentState.targetImageUri,
+        activeProfileFlow = useCases.observeActiveProfile(),
+        userSettingsFlow = useCases.observeUserSettings(),
         calculateShotGroupUseCase = useCases.calculateShotGroup,
-        rotateTargetImageUseCase = useCases.rotateTargetImage
+        rotateTargetImageUseCase = useCases.rotateTargetImage,
+        defaultDispatcher = defaultDispatcher
     )
 
     val messageManager = UiMessageManager()
-
-    init {
-        viewModelScope.launch {
-            val active = useCases.observeActiveProfile().firstOrNull()
-            if (active == null) {
-                val firstProfile = useCases.getShootingProfiles().firstOrNull()?.firstOrNull()
-                if (firstProfile != null) {
-                    useCases.selectActiveProfile(firstProfile)
-                }
-            }
-        }
-    }
-
-    val hasSavedProfiles: StateFlow<Boolean> = useCases.getShootingProfiles()
-        .map { it.isNotEmpty() }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = false
-        )
 
     val activeProfile: StateFlow<ShootingProfile?> = useCases.observeActiveProfile()
         .stateIn(
@@ -78,35 +61,23 @@ class TargetAnalysisViewModel(
         useCases.resetActiveCalibration()
     }
 
-    private val profileAndSettingsFlow = combine(
-        useCases.observeActiveProfile(),
-        useCases.observeUserSettings()
-    ) { profile, settings ->
-        if (profile != null) {
-            domainStateHolder.applyProfile(profile)
-            useCases.updateActiveCalibration { current ->
-                profile.applyToCalibration(current)
-            }
-        } else {
-            domainStateHolder.applyUserSettings(settings)
-            useCases.updateActiveCalibration { current ->
-                settings.applyToCalibration(current)
-            }
-        }
-        profile to settings
+    private val hasSavedProfilesFlow: Flow<Boolean> = useCases.getShootingProfiles()
+        .map { it.isNotEmpty() }
+
+    private val scannerMessagesAndProfilesFlow = combine(
+        scannerManager.scannerState,
+        messageManager.messages,
+        hasSavedProfilesFlow
+    ) { scanner, messages, hasProfiles ->
+        Triple(scanner, messages, hasProfiles)
     }
 
-    private val domainCalculationStream = combine(
-        profileAndSettingsFlow,
-        domainStateHolder.domainCalculationsFlow
-    ) { _, calc -> calc }
-
     val uiState: StateFlow<TargetAnalysisUiState> = combine(
-        domainCalculationStream,
+        domainStateHolder.domainCalculationsFlow,
         useCases.observeUserSettings(),
         transientStateManager.uiToggles,
-        combine(scannerManager.scannerState, messageManager.messages) { s, m -> s to m }
-    ) { domainMath, userSettings, toggles, (scannerState, messages) ->
+        scannerMessagesAndProfilesFlow
+    ) { domainMath, userSettings, toggles, (scannerState, messages, hasSavedProfiles) ->
         val calculatedGroups = domainMath.groups
         val validGroupIndex = toggles.activeGroupIndex.coerceIn(
             0, (calculatedGroups.size - 1).coerceAtLeast(0)
@@ -117,7 +88,7 @@ class TargetAnalysisViewModel(
             targetImageUri = domainMath.targetImageUri,
             imageRotationDegrees = domainMath.imageRotationDegrees,
             calibration = domainMath.calibration,
-            groups = calculatedGroups.toImmutableList(),
+            groups = calculatedGroups,
             activeGroupIndex = validGroupIndex,
             showStatsCard = toggles.showStatsCard,
             showTargetGrid = toggles.showTargetGrid,
@@ -137,16 +108,33 @@ class TargetAnalysisViewModel(
             moaDotStyle = userSettings.moaDotStyle,
             moaDotColor = userSettings.moaDotColor,
             showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas,
+            hasSavedProfiles = hasSavedProfiles,
+            activeProfile = domainMath.activeProfile,
             userMessages = messages
         ) as TargetAnalysisUiState
     }
-    .onStart { emit(TargetAnalysisUiState.Loading) }
+    .onStart {
+        emit(TargetAnalysisUiState.Loading)
+        ensureInitialActiveProfile()
+    }
     .catch { emit(TargetAnalysisUiState.Error(it.message ?: "Target Analysis Pipeline Error")) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = TargetAnalysisUiState.Loading
     )
+
+    private fun ensureInitialActiveProfile() {
+        viewModelScope.launch {
+            val active = useCases.observeActiveProfile().firstOrNull()
+            if (active == null) {
+                val firstProfile = useCases.getShootingProfiles().firstOrNull()?.firstOrNull()
+                if (firstProfile != null) {
+                    useCases.selectActiveProfile(firstProfile)
+                }
+            }
+        }
+    }
 
     fun onAction(action: TargetAnalysisUiAction) {
         when (action) {
@@ -260,47 +248,30 @@ class TargetAnalysisViewModel(
             is TargetAnalysisUiAction.SetAimPoint -> {
                 if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                    domainStateHolder.updateActiveGroup(activeIdx) { it.copy(aimPoint = action.offset?.toPointF()) }
+                    domainStateHolder.setAimPoint(activeIdx, action.offset?.toPointF())
                 }
             }
             is TargetAnalysisUiAction.AddImpact -> {
                 if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                    domainStateHolder.updateActiveGroup(activeIdx) { group ->
-                        val newImpact = BulletImpact(
-                            id = UUID.randomUUID().toString(),
-                            offset = action.offset.toPointF()
-                        )
-                        group.copy(impacts = (group.impacts + newImpact).toImmutableList())
-                    }
+                    domainStateHolder.addImpact(activeIdx, action.offset.toPointF())
                 }
             }
             is TargetAnalysisUiAction.UpdateImpactOffset -> {
                 if (isValidOffset(action.offset)) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                    domainStateHolder.updateActiveGroup(activeIdx) { group ->
-                        if (action.index in group.impacts.indices) {
-                            val updatedImpacts = group.impacts.toMutableList().apply {
-                                this[action.index] = this[action.index].copy(offset = action.offset.toPointF())
-                            }
-                            group.copy(impacts = updatedImpacts.toImmutableList())
-                        } else group
-                    }
+                    domainStateHolder.updateImpactOffset(activeIdx, action.index, action.offset.toPointF())
                 }
             }
             is TargetAnalysisUiAction.UndoImpact -> {
                 val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
                 when (transientStateManager.uiToggles.value.mode) {
                     AnalysisMode.SET_AIM_POINT -> {
-                        domainStateHolder.updateActiveGroup(activeIdx) { it.copy(aimPoint = null) }
+                        domainStateHolder.clearAimPoint(activeIdx)
                         updateCalibration { it.copy(aimPoint = null) }
                     }
                     AnalysisMode.MARK_IMPACTS -> {
-                        domainStateHolder.updateActiveGroup(activeIdx) { group ->
-                            if (group.impacts.isNotEmpty()) {
-                                group.copy(impacts = group.impacts.dropLast(1).toImmutableList())
-                            } else group
-                        }
+                        domainStateHolder.undoLastImpact(activeIdx)
                     }
                     else -> {}
                 }
@@ -308,7 +279,7 @@ class TargetAnalysisViewModel(
 
             is TargetAnalysisUiAction.ClearAllImpacts -> {
                 val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                domainStateHolder.updateActiveGroup(activeIdx) { it.copy(impacts = kotlinx.collections.immutable.persistentListOf()) }
+                domainStateHolder.clearAllImpacts(activeIdx)
             }
             is TargetAnalysisUiAction.ResetCalibration -> {
                 resetCalibration()

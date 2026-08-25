@@ -135,7 +135,8 @@ class TargetAnalysisViewModelTest {
                 cropTargetDocument = cropTargetDocumentUseCase,
                 calculateRiserSightHeight = calculateRiserSightHeightUseCase
             ),
-            scannerManager = scannerManager
+            scannerManager = scannerManager,
+            defaultDispatcher = testDispatcher
         )
     }
 
