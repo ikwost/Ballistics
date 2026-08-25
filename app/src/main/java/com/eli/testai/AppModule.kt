@@ -13,20 +13,25 @@ import com.eli.testai.domain.repository.ImageFileRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.DocumentScannerEngine
+import com.eli.testai.domain.usecase.AddTargetGroupUseCase
+import com.eli.testai.domain.usecase.AddTargetImpactUseCase
 import com.eli.testai.domain.usecase.ApplyUnitSystemPresetUseCase
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import com.eli.testai.domain.usecase.CalculateRiserSightHeightUseCase
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
 import com.eli.testai.domain.usecase.ChangeTargetDistanceUnitUseCase
+import com.eli.testai.domain.usecase.ChangeTargetGunTypeUseCase
 import com.eli.testai.domain.usecase.ChangeTargetMeasurementUnitUseCase
 import com.eli.testai.domain.usecase.ChangeTargetTurretIncrementUseCase
 import com.eli.testai.domain.usecase.ChangeTargetVelocityUnitUseCase
 import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
+import com.eli.testai.domain.usecase.ClearTargetImpactsUseCase
 import com.eli.testai.domain.usecase.CropTargetDocumentUseCase
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.GetProfileByIdUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
+import com.eli.testai.domain.usecase.ImportTargetImageUseCase
 import com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
@@ -36,7 +41,10 @@ import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
+import com.eli.testai.domain.usecase.SetTargetAimPointUseCase
+import com.eli.testai.domain.usecase.UndoTargetImpactUseCase
 import com.eli.testai.domain.usecase.UpdateActiveCalibrationUseCase
+import com.eli.testai.domain.usecase.UpdateTargetImpactUseCase
 import com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase
 import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
 import com.eli.testai.domain.usecase.ValidateAnalysisModeTransitionUseCase
@@ -87,6 +95,7 @@ val appModule = module {
     // File / Scanner Module
     single<ImageFileRepository> {
         AndroidImageFileRepository(
+            context = androidContext(),
             ioDispatcher = get(named("IoDispatcher"))
         )
     }
@@ -139,6 +148,14 @@ val appModule = module {
     factoryOf(::ChangeTargetTurretIncrementUseCase)
     factory { CropTargetDocumentUseCase(scannerEngine = get(), ioDispatcher = get(named("IoDispatcher"))) }
     factoryOf(::CalculateRiserSightHeightUseCase)
+    factoryOf(::ChangeTargetGunTypeUseCase)
+    factoryOf(::AddTargetImpactUseCase)
+    factoryOf(::UpdateTargetImpactUseCase)
+    factoryOf(::UndoTargetImpactUseCase)
+    factoryOf(::ClearTargetImpactsUseCase)
+    factoryOf(::SetTargetAimPointUseCase)
+    factoryOf(::AddTargetGroupUseCase)
+    factory { ImportTargetImageUseCase(imageFileRepository = get(), ioDispatcher = get(named("IoDispatcher"))) }
 
     // Aggregated UseCases
     factory {
@@ -197,7 +214,15 @@ val appModule = module {
             validateAnalysisModeTransition = get(),
             changeTargetTurretIncrement = get(),
             cropTargetDocument = get(),
-            calculateRiserSightHeight = get()
+            calculateRiserSightHeight = get(),
+            changeTargetGunType = get(),
+            addTargetImpact = get(),
+            updateTargetImpact = get(),
+            undoTargetImpact = get(),
+            clearTargetImpacts = get(),
+            setTargetAimPoint = get(),
+            addTargetGroup = get(),
+            importTargetImage = get()
         )
     }
     factory {
@@ -214,3 +239,4 @@ val appModule = module {
     viewModelOf(::TargetAnalysisViewModel)
     viewModelOf(::MainActivityViewModel)
 }
+

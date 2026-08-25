@@ -22,7 +22,8 @@ class CalculateShotGroupUseCase (
     suspend operator fun invoke(
         impacts: List<BulletImpact>,
         calibration: TargetCalibration,
-        aimPoint: com.eli.testai.core.model.PointF? = null
+        aimPoint: com.eli.testai.core.model.PointF? = null,
+        aspectRatio: Float = 1.0f
     ): Result<ShotGroupResult, BallisticError> = withContext(defaultDispatcher) {
         if (calibration.referenceP1 == null || calibration.referenceP2 == null) {
             return@withContext Result.Error(BallisticError.ReferencePointsMissing)
@@ -32,7 +33,12 @@ class CalculateShotGroupUseCase (
             return@withContext Result.Error(BallisticError.ZeroImpactsProvided)
         }
 
-        val bmpW = 1000f
+        if (calibration.referenceLengthInches <= 0f) {
+            return@withContext Result.Error(BallisticError.InvalidPixelsPerInch)
+        }
+
+        val safeAspect = if (aspectRatio > 0.01f && !aspectRatio.isNaN() && !aspectRatio.isInfinite()) aspectRatio else 1.0f
+        val bmpW = 1000f * safeAspect
         val bmpH = 1000f
 
         val normP1 = calibration.referenceP1 ?: return@withContext Result.Error(BallisticError.ReferencePointsMissing)
@@ -47,7 +53,7 @@ class CalculateShotGroupUseCase (
 
         // 1. Calculate Pixels-per-Inch Ratio
         val pixelsPerInch = BallisticMath.calculateRefPixelsPerInch(p1, p2, calibration.referenceLengthInches)
-        if (pixelsPerInch <= 0f) {
+        if (pixelsPerInch <= 0f || pixelsPerInch.isNaN() || pixelsPerInch.isInfinite()) {
             return@withContext Result.Error(BallisticError.InvalidPixelsPerInch)
         }
 

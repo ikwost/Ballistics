@@ -229,4 +229,53 @@ class CalculateShotGroupUseCaseTest {
         assertNotNull(data.frontSightElevationClicks)
         assertEquals(2, data.frontSightElevationClicks)
     }
+
+    @Test
+    fun invoke_withAspectRatio4x3_scalesHorizontalPhysicalDistanceCorrectly() = runTest {
+        val calibration = TargetCalibration(
+            referenceP1 = PointF(0.1f, 0.5f),
+            referenceP2 = PointF(0.2f, 0.5f),
+            referenceLength = 1.0f,
+            unit = MeasurementUnit.INCHES,
+            distanceValue = 100.0f
+        )
+
+        val impacts = listOf(
+            BulletImpact("1", PointF(0.1f, 0.5f)),
+            BulletImpact("2", PointF(0.2f, 0.5f))
+        )
+
+        val result4x3 = useCase(impacts, calibration, aspectRatio = 4f / 3f)
+        assertTrue(result4x3 is Result.Success)
+        val data4x3 = (result4x3 as Result.Success).data
+        assertEquals(1.0f, data4x3.extremeSpreadInches, 0.001f)
+    }
+
+    @Test
+    fun invoke_withZeroReferenceLength_returnsInvalidPixelsPerInch() = runTest {
+        val calibration = TargetCalibration(
+            referenceP1 = PointF(0.1f, 0.1f),
+            referenceP2 = PointF(0.5f, 0.5f),
+            referenceLength = 0.0f
+        )
+        val impacts = listOf(BulletImpact("1", PointF(0.2f, 0.2f)))
+
+        val result = useCase(impacts, calibration)
+        assertTrue(result is Result.Error)
+        assertEquals(BallisticError.InvalidPixelsPerInch, (result as Result.Error).error)
+    }
+
+    @Test
+    fun invoke_withOverlappingReferencePoints_returnsInvalidPixelsPerInch() = runTest {
+        val calibration = TargetCalibration(
+            referenceP1 = PointF(0.3f, 0.3f),
+            referenceP2 = PointF(0.3f, 0.3f),
+            referenceLength = 1.0f
+        )
+        val impacts = listOf(BulletImpact("1", PointF(0.3f, 0.3f)))
+
+        val result = useCase(impacts, calibration)
+        assertTrue(result is Result.Error)
+        assertEquals(BallisticError.InvalidPixelsPerInch, (result as Result.Error).error)
+    }
 }

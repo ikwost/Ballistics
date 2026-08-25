@@ -1,6 +1,5 @@
 package com.eli.testai.ui.target
 
-import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.eli.testai.core.model.DataError
@@ -114,6 +113,23 @@ class TargetAnalysisViewModelTest {
         cropTargetDocumentUseCase = CropTargetDocumentUseCase(FakeDocumentScannerEngine(), testDispatcher)
         calculateRiserSightHeightUseCase = CalculateRiserSightHeightUseCase()
 
+        val changeTargetGunTypeUseCase = com.eli.testai.domain.usecase.ChangeTargetGunTypeUseCase()
+        val addTargetImpactUseCase = com.eli.testai.domain.usecase.AddTargetImpactUseCase()
+        val updateTargetImpactUseCase = com.eli.testai.domain.usecase.UpdateTargetImpactUseCase()
+        val undoTargetImpactUseCase = com.eli.testai.domain.usecase.UndoTargetImpactUseCase()
+        val clearTargetImpactsUseCase = com.eli.testai.domain.usecase.ClearTargetImpactsUseCase()
+        val setTargetAimPointUseCase = com.eli.testai.domain.usecase.SetTargetAimPointUseCase()
+        val addTargetGroupUseCase = com.eli.testai.domain.usecase.AddTargetGroupUseCase()
+        val importTargetImageUseCase = com.eli.testai.domain.usecase.ImportTargetImageUseCase(
+            imageFileRepository = object : com.eli.testai.domain.repository.ImageFileRepository {
+                override suspend fun deleteTempImage(uriString: String?) {}
+                override suspend fun copyUriToCache(sourceUriString: String, prefix: String): Result<String, DataError.LocalDatabase> {
+                    return Result.Success("file:///cached/target.jpg")
+                }
+            },
+            ioDispatcher = testDispatcher
+        )
+
         viewModel = TargetAnalysisViewModel(
             savedStateHandle = savedStateHandle,
             useCases = TargetUseCases(
@@ -133,7 +149,15 @@ class TargetAnalysisViewModelTest {
                 validateAnalysisModeTransition = validateAnalysisModeTransitionUseCase,
                 changeTargetTurretIncrement = changeTargetTurretIncrementUseCase,
                 cropTargetDocument = cropTargetDocumentUseCase,
-                calculateRiserSightHeight = calculateRiserSightHeightUseCase
+                calculateRiserSightHeight = calculateRiserSightHeightUseCase,
+                changeTargetGunType = changeTargetGunTypeUseCase,
+                addTargetImpact = addTargetImpactUseCase,
+                updateTargetImpact = updateTargetImpactUseCase,
+                undoTargetImpact = undoTargetImpactUseCase,
+                clearTargetImpacts = clearTargetImpactsUseCase,
+                setTargetAimPoint = setTargetAimPointUseCase,
+                addTargetGroup = addTargetGroupUseCase,
+                importTargetImage = importTargetImageUseCase
             ),
             scannerManager = scannerManager,
             defaultDispatcher = testDispatcher
@@ -181,8 +205,8 @@ class TargetAnalysisViewModelTest {
             awaitItem() // Initial Success
 
             viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///test.jpg"))
-            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(100f, 100f)))
-            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(Offset(200f, 100f)))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(PointF(100f, 100f)))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(PointF(200f, 100f)))
             testDispatcher.scheduler.advanceUntilIdle()
 
             // Skip intermediate state emissions
@@ -206,13 +230,13 @@ class TargetAnalysisViewModelTest {
             val initial = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(null, initial.calibration.referenceP1)
 
-            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(50f, 50f)))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(PointF(50f, 50f)))
             testDispatcher.scheduler.advanceUntilIdle()
 
             val afterP1 = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(PointF(50f, 50f), afterP1.calibration.referenceP1)
 
-            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(Offset(150f, 50f)))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(PointF(150f, 50f)))
             testDispatcher.scheduler.advanceUntilIdle()
 
             val afterP2 = awaitItem() as TargetAnalysisUiState.Success
@@ -228,7 +252,7 @@ class TargetAnalysisViewModelTest {
             assertEquals(1, initial.groups.size)
             assertEquals(0, initial.groups[0].impacts.size)
 
-            viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(100f, 100f)))
+            viewModel.onAction(TargetAnalysisUiAction.AddImpact(PointF(100f, 100f)))
             testDispatcher.scheduler.advanceUntilIdle()
 
             val afterImpact = awaitItem() as TargetAnalysisUiState.Success
@@ -297,8 +321,8 @@ class TargetAnalysisViewModelTest {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())
             awaitItem() // Initial
 
-            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(Offset(50f, 50f)))
-            viewModel.onAction(TargetAnalysisUiAction.AddImpact(Offset(100f, 100f)))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(PointF(50f, 50f)))
+            viewModel.onAction(TargetAnalysisUiAction.AddImpact(PointF(100f, 100f)))
             testDispatcher.scheduler.advanceUntilIdle()
 
             cancelAndConsumeRemainingEvents()

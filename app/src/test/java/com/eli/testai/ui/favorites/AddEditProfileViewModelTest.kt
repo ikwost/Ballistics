@@ -105,7 +105,7 @@ class AddEditProfileViewModelTest {
                 saveFavoriteProfile = saveFavoriteProfileUseCase,
                 validateProfileInput = validateUseCase,
                 getProfileById = GetProfileByIdUseCase(repository),
-                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.testai.data.repository.AndroidImageFileRepository(testDispatcher)),
+                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.testai.data.repository.AndroidImageFileRepository(androidx.test.core.app.ApplicationProvider.getApplicationContext(), testDispatcher)),
                 observeActiveCalibration = observeActiveCalibration,
                 observeUserSettings = observeUserSettings
             ),

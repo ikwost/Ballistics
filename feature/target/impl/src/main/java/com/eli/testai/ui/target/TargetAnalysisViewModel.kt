@@ -1,15 +1,14 @@
 package com.eli.testai.ui.target
 
-import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.common.R
+import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.ui.UiMessageManager
-import com.eli.testai.core.ui.toPointF
 import com.eli.testai.domain.usecase.ModeTransitionValidationResult
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +38,12 @@ class TargetAnalysisViewModel(
         userSettingsFlow = useCases.observeUserSettings(),
         calculateShotGroupUseCase = useCases.calculateShotGroup,
         rotateTargetImageUseCase = useCases.rotateTargetImage,
+        addTargetImpactUseCase = useCases.addTargetImpact,
+        updateTargetImpactUseCase = useCases.updateTargetImpact,
+        undoTargetImpactUseCase = useCases.undoTargetImpact,
+        clearTargetImpactsUseCase = useCases.clearTargetImpacts,
+        setTargetAimPointUseCase = useCases.setTargetAimPoint,
+        addTargetGroupUseCase = useCases.addTargetGroup,
         defaultDispatcher = defaultDispatcher
     )
 
@@ -169,6 +174,21 @@ class TargetAnalysisViewModel(
                 transientStateManager.setTargetImageUri(action.uriString)
                 scannerManager.discardScannerState()
             }
+            is TargetAnalysisUiAction.ImportImage -> {
+                viewModelScope.launch {
+                    val result = useCases.importTargetImage(action.uriString)
+                    when (result) {
+                        is Result.Success -> {
+                            domainStateHolder.setTargetImageUri(result.data)
+                            transientStateManager.setTargetImageUri(result.data)
+                            scannerManager.discardScannerState()
+                        }
+                        is Result.Error -> {
+                            messageManager.showMessage(R.string.err_target_image_load_failed)
+                        }
+                    }
+                }
+            }
             is TargetAnalysisUiAction.ClearTargetImage -> {
                 domainStateHolder.clearTargetImageUri()
                 transientStateManager.clearTargetImageUri()
@@ -179,13 +199,13 @@ class TargetAnalysisViewModel(
                 useCases.updateActiveCalibration(domainStateHolder.domainState.value.calibration)
             }
             is TargetAnalysisUiAction.SetReferenceP1 -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
-                    updateCalibration { it.copy(referenceP1 = action.offset.toPointF()) }
+                if (isValidPoint(action.point) && !scannerManager.scannerState.value.isScannerMode) {
+                    updateCalibration { it.copy(referenceP1 = action.point) }
                 }
             }
             is TargetAnalysisUiAction.SetReferenceP2 -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
-                    updateCalibration { it.copy(referenceP2 = action.offset.toPointF()) }
+                if (isValidPoint(action.point) && !scannerManager.scannerState.value.isScannerMode) {
+                    updateCalibration { it.copy(referenceP2 = action.point) }
                 }
             }
             is TargetAnalysisUiAction.UpdateReferenceLength -> {
@@ -193,13 +213,8 @@ class TargetAnalysisViewModel(
                 updateCalibration { it.copy(referenceLength = newLength) }
             }
             is TargetAnalysisUiAction.SelectGunType -> {
-                updateCalibration { 
-                    it.copy(
-                        gunType = action.gunType,
-                        caliber = action.gunType.defaultCaliber,
-                        turretIncrement = action.gunType.defaultTurret,
-                        riserHeightInches = 0.0f
-                    )
+                updateCalibration { current ->
+                    useCases.changeTargetGunType(current, action.gunType)
                 }
             }
             is TargetAnalysisUiAction.UpdateRiserHeight -> {
@@ -246,35 +261,27 @@ class TargetAnalysisViewModel(
                 updateCalibration { it.copy(caliber = action.caliber) }
             }
             is TargetAnalysisUiAction.SetAimPoint -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
+                if (isValidPoint(action.point) && !scannerManager.scannerState.value.isScannerMode) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                    domainStateHolder.setAimPoint(activeIdx, action.offset?.toPointF())
+                    domainStateHolder.setAimPoint(activeIdx, action.point)
                 }
             }
             is TargetAnalysisUiAction.AddImpact -> {
-                if (isValidOffset(action.offset) && !scannerManager.scannerState.value.isScannerMode) {
+                if (isValidPoint(action.point) && !scannerManager.scannerState.value.isScannerMode) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                    domainStateHolder.addImpact(activeIdx, action.offset.toPointF())
+                    domainStateHolder.addImpact(activeIdx, action.point)
                 }
             }
             is TargetAnalysisUiAction.UpdateImpactOffset -> {
-                if (isValidOffset(action.offset)) {
+                if (isValidPoint(action.point)) {
                     val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                    domainStateHolder.updateImpactOffset(activeIdx, action.index, action.offset.toPointF())
+                    domainStateHolder.updateImpactOffset(activeIdx, action.index, action.point)
                 }
             }
             is TargetAnalysisUiAction.UndoImpact -> {
                 val activeIdx = transientStateManager.uiToggles.value.activeGroupIndex
-                when (transientStateManager.uiToggles.value.mode) {
-                    AnalysisMode.SET_AIM_POINT -> {
-                        domainStateHolder.clearAimPoint(activeIdx)
-                        updateCalibration { it.copy(aimPoint = null) }
-                    }
-                    AnalysisMode.MARK_IMPACTS -> {
-                        domainStateHolder.undoLastImpact(activeIdx)
-                    }
-                    else -> {}
-                }
+                val modeName = transientStateManager.uiToggles.value.mode.name
+                domainStateHolder.undoLastImpact(activeIdx, modeName)
             }
 
             is TargetAnalysisUiAction.ClearAllImpacts -> {
@@ -321,7 +328,7 @@ class TargetAnalysisViewModel(
                 transientStateManager.setZoomScale(1.0f)
             }
             is TargetAnalysisUiAction.UpdateScannerCorner -> {
-                scannerManager.updateCorner(action.cornerIndex, action.offset)
+                scannerManager.updateCorner(action.cornerIndex, action.point)
             }
             is TargetAnalysisUiAction.ToggleMagicColor -> {
                 scannerManager.toggleMagicColor()
@@ -381,8 +388,8 @@ class TargetAnalysisViewModel(
         }
     }
 
-    private fun isValidOffset(offset: Offset?): Boolean {
-        if (offset == null) return true
-        return !offset.x.isNaN() && !offset.y.isNaN() && !offset.x.isInfinite() && !offset.y.isInfinite()
+    private fun isValidPoint(point: PointF?): Boolean {
+        if (point == null) return true
+        return !point.x.isNaN() && !point.y.isNaN() && !point.x.isInfinite() && !point.y.isInfinite()
     }
 }

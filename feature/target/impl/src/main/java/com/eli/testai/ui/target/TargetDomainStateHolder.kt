@@ -1,15 +1,24 @@
 package com.eli.testai.ui.target
 
-import com.eli.testai.core.model.BulletImpact
+import com.eli.testai.core.model.DistanceUnit
+import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.model.getOrNull
 import com.eli.testai.domain.mapper.applyToCalibration
+import com.eli.testai.domain.usecase.AddTargetGroupUseCase
+import com.eli.testai.domain.usecase.AddTargetImpactUseCase
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
+import com.eli.testai.domain.usecase.ClearTargetImpactsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
+import com.eli.testai.domain.usecase.SetTargetAimPointUseCase
+import com.eli.testai.domain.usecase.UndoTargetImpactUseCase
+import com.eli.testai.domain.usecase.UpdateTargetImpactUseCase
 import com.eli.testai.domain.util.ShotGroupDomainFactory
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -23,7 +32,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
-import java.util.UUID
 
 internal data class TargetDomainCalculationResult(
     val targetImageUri: String?,
@@ -39,6 +47,12 @@ internal class TargetDomainStateHolder(
     userSettingsFlow: Flow<UserSettings>,
     private val calculateShotGroupUseCase: CalculateShotGroupUseCase,
     private val rotateTargetImageUseCase: RotateTargetImageUseCase,
+    private val addTargetImpactUseCase: AddTargetImpactUseCase = AddTargetImpactUseCase(),
+    private val updateTargetImpactUseCase: UpdateTargetImpactUseCase = UpdateTargetImpactUseCase(),
+    private val undoTargetImpactUseCase: UndoTargetImpactUseCase = UndoTargetImpactUseCase(),
+    private val clearTargetImpactsUseCase: ClearTargetImpactsUseCase = ClearTargetImpactsUseCase(),
+    private val setTargetAimPointUseCase: SetTargetAimPointUseCase = SetTargetAimPointUseCase(),
+    private val addTargetGroupUseCase: AddTargetGroupUseCase = AddTargetGroupUseCase(),
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     val domainState: StateFlow<TargetDomainState>
@@ -49,8 +63,22 @@ internal class TargetDomainStateHolder(
         activeProfileFlow,
         userSettingsFlow
     ) { domain, activeProfile, userSettings ->
-        val resolvedCalibration = activeProfile?.applyToCalibration(domain.calibration)
-            ?: userSettings.applyToCalibration(domain.calibration, hasActiveProfile = false)
+        val resolvedCalibration = if (activeProfile != null) {
+            domain.calibration.copy(
+                unit = MeasurementUnit.fromValue(activeProfile.unitSymbol),
+                distanceUnit = DistanceUnit.fromValue(activeProfile.distanceUnitName),
+                velocityUnit = VelocityUnit.fromValue(activeProfile.velocityUnitName),
+                turretIncrement = TurretIncrement.fromString(activeProfile.turretIncrementName)
+            )
+        } else {
+            domain.calibration.copy(
+                unit = userSettings.scaleUnit,
+                distanceUnit = userSettings.distanceUnit,
+                velocityUnit = userSettings.velocityUnit,
+                turretIncrement = userSettings.turretIncrement
+            )
+        }
+
         val calculatedGroups = domain.groups.map { group ->
             val res = calculateShotGroupUseCase(
                 impacts = group.impacts,
@@ -133,61 +161,36 @@ internal class TargetDomainStateHolder(
 
     fun addImpact(activeIdx: Int, offset: PointF) {
         domainState.update { current ->
-            val updatedGroups = current.groups.mapIndexed { idx, group ->
-                if (idx == activeIdx) {
-                    val newImpact = BulletImpact(
-                        id = UUID.randomUUID().toString(),
-                        offset = offset
-                    )
-                    group.copy(impacts = (group.impacts + newImpact).toImmutableList())
-                } else group
-            }
-            current.copy(groups = updatedGroups.toImmutableList())
+            val updated = addTargetImpactUseCase(current.groups, activeIdx, offset)
+            current.copy(groups = updated)
         }
     }
 
     fun updateImpactOffset(activeIdx: Int, impactIdx: Int, offset: PointF) {
         domainState.update { current ->
-            val updatedGroups = current.groups.mapIndexed { idx, group ->
-                if (idx == activeIdx && impactIdx in group.impacts.indices) {
-                    val updatedImpacts = group.impacts.toMutableList().apply {
-                        this[impactIdx] = this[impactIdx].copy(offset = offset)
-                    }
-                    group.copy(impacts = updatedImpacts.toImmutableList())
-                } else group
-            }
-            current.copy(groups = updatedGroups.toImmutableList())
+            val updated = updateTargetImpactUseCase(current.groups, activeIdx, impactIdx, offset)
+            current.copy(groups = updated)
         }
     }
 
-    fun undoLastImpact(activeIdx: Int) {
+    fun undoLastImpact(activeIdx: Int, modeName: String = "MARK_IMPACTS") {
         domainState.update { current ->
-            val updatedGroups = current.groups.mapIndexed { idx, group ->
-                if (idx == activeIdx && group.impacts.isNotEmpty()) {
-                    group.copy(impacts = group.impacts.dropLast(1).toImmutableList())
-                } else group
-            }
-            current.copy(groups = updatedGroups.toImmutableList())
+            val (newCal, newGroups) = undoTargetImpactUseCase(modeName, current.calibration, current.groups, activeIdx)
+            current.copy(calibration = newCal, groups = newGroups)
         }
     }
 
     fun clearAllImpacts(activeIdx: Int) {
         domainState.update { current ->
-            val updatedGroups = current.groups.mapIndexed { idx, group ->
-                if (idx == activeIdx) {
-                    group.copy(impacts = persistentListOf())
-                } else group
-            }
-            current.copy(groups = updatedGroups.toImmutableList())
+            val updated = clearTargetImpactsUseCase(current.groups, activeIdx)
+            current.copy(groups = updated)
         }
     }
 
     fun setAimPoint(activeIdx: Int, point: PointF?) {
         domainState.update { current ->
-            val updatedGroups = current.groups.mapIndexed { idx, group ->
-                if (idx == activeIdx) group.copy(aimPoint = point) else group
-            }
-            current.copy(groups = updatedGroups.toImmutableList())
+            val updated = setTargetAimPointUseCase(current.groups, activeIdx, point)
+            current.copy(groups = updated)
         }
     }
 
@@ -207,11 +210,9 @@ internal class TargetDomainStateHolder(
     fun addGroup(activeGroupIndex: Int): Int {
         var newIdx = activeGroupIndex
         domainState.update { current ->
-            val newGroup = ShotGroupDomainFactory.createNextGroup(current.groups.size)
-            if (newGroup != null) {
-                newIdx = current.groups.size
-                current.copy(groups = (current.groups + newGroup).toImmutableList())
-            } else current
+            val (idx, updatedGroups) = addTargetGroupUseCase(current.groups, activeGroupIndex)
+            newIdx = idx
+            current.copy(groups = updatedGroups)
         }
         return newIdx
     }

@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.target.util
+package com.eli.testai.ui.target.util
 
 import androidx.compose.ui.geometry.Offset
 
@@ -47,6 +47,17 @@ object TargetImageCoordinateUtil {
         return Offset(normX, normY)
     }
 
+    fun canvasToNormalizedPoint(
+        canvasOffset: Offset,
+        bitmapWidth: Float,
+        bitmapHeight: Float,
+        canvasWidth: Float,
+        canvasHeight: Float
+    ): com.eli.testai.core.model.PointF {
+        val norm = canvasToNormalized(canvasOffset, bitmapWidth, bitmapHeight, canvasWidth, canvasHeight)
+        return com.eli.testai.core.model.PointF(norm.x, norm.y)
+    }
+
     fun normalizedToCanvas(
         normOffset: Offset,
         bitmapWidth: Float,
@@ -60,6 +71,16 @@ object TargetImageCoordinateUtil {
         return Offset(canvasX, canvasY)
     }
 
+    fun normalizedPointToCanvas(
+        point: com.eli.testai.core.model.PointF,
+        bitmapWidth: Float,
+        bitmapHeight: Float,
+        canvasWidth: Float,
+        canvasHeight: Float
+    ): Offset {
+        return normalizedToCanvas(Offset(point.x, point.y), bitmapWidth, bitmapHeight, canvasWidth, canvasHeight)
+    }
+
     fun normalizedToCanvasOrNull(
         normOffset: Offset?,
         bitmapWidth: Float,
@@ -70,4 +91,16 @@ object TargetImageCoordinateUtil {
         val norm = normOffset ?: return null
         return normalizedToCanvas(norm, bitmapWidth, bitmapHeight, canvasWidth, canvasHeight)
     }
+
+    fun normalizedPointToCanvasOrNull(
+        point: com.eli.testai.core.model.PointF?,
+        bitmapWidth: Float,
+        bitmapHeight: Float,
+        canvasWidth: Float,
+        canvasHeight: Float
+    ): Offset? {
+        val p = point ?: return null
+        return normalizedPointToCanvas(p, bitmapWidth, bitmapHeight, canvasWidth, canvasHeight)
+    }
 }
+

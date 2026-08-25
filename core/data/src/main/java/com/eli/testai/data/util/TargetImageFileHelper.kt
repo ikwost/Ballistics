@@ -28,6 +28,16 @@ class TargetImageFileHelper (
                 context.contentResolver.openInputStream(sourceUri)
             } catch (_: Exception) {
                 null
+            } ?: try {
+                context.contentResolver.openFileDescriptor(sourceUri, "r")?.use { pfd ->
+                    java.io.FileInputStream(pfd.fileDescriptor)
+                }
+            } catch (_: Exception) {
+                null
+            } ?: try {
+                context.contentResolver.openAssetFileDescriptor(sourceUri, "r")?.createInputStream()
+            } catch (_: Exception) {
+                null
             } ?: if (sourceUri.scheme == "file" && sourceUri.path != null) {
                 try {
                     val srcFile = File(sourceUri.path!!)

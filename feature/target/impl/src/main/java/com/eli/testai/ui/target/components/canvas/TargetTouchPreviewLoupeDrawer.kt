@@ -21,6 +21,7 @@ import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.ui.target.AnalysisMode
+import com.eli.testai.ui.target.util.TargetImageCoordinateUtil
 import kotlin.math.hypot
 
 private val LENS_BG_COLOR = Color(0xFF10121A)
@@ -103,9 +104,12 @@ fun DrawScope.drawTouchPreviewIndicator(
             AnalysisMode.CALIBRATE_SCALE -> {
                 val p1 = calibration.referenceP1
                 val p2 = calibration.referenceP2
-                if (p1 != null && hypot((touchPos.x - p1.x).toDouble(), (touchPos.y - p1.y).toDouble()) < 96f) {
+                val p1Canvas = TargetImageCoordinateUtil.normalizedPointToCanvasOrNull(p1, imgW, imgH, canvasWidth, canvasHeight)
+                val p2Canvas = TargetImageCoordinateUtil.normalizedPointToCanvasOrNull(p2, imgW, imgH, canvasWidth, canvasHeight)
+
+                if (p1Canvas != null && hypot((touchPos.x - p1Canvas.x).toDouble(), (touchPos.y - p1Canvas.y).toDouble()) < 96f) {
                     "Dot 1"
-                } else if (p2 != null && hypot((touchPos.x - p2.x).toDouble(), (touchPos.y - p2.y).toDouble()) < 96f) {
+                } else if (p2Canvas != null && hypot((touchPos.x - p2Canvas.x).toDouble(), (touchPos.y - p2Canvas.y).toDouble()) < 96f) {
                     "Dot 2"
                 } else if (p1 == null) {
                     "Set Dot 1"

@@ -272,7 +272,7 @@ private fun TargetAnalysisSuccessContent(
                         }
                     },
                     onStartScannerEdit = { w, h, bw, bh -> onAction(TargetAnalysisUiAction.StartScannerEdit(w, h, bw, bh)) },
-                    onUpdateScannerCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateScannerCorner(idx, offset)) },
+                    onUpdateScannerCorner = { idx, offset -> onAction(TargetAnalysisUiAction.UpdateScannerCorner(idx, com.eli.testai.core.model.PointF(offset.x, offset.y))) },
                     onToggleMagicColor = { onAction(TargetAnalysisUiAction.ToggleMagicColor) },
                     onApproveScanner = { w, h ->
                         onAction(TargetAnalysisUiAction.ApproveScanner(w, h))
@@ -300,17 +300,17 @@ private fun TargetAnalysisSuccessContent(
 
                     onDragP1 = { offset ->
                         if (successState.targetImageUri != null) {
-                            onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
+                            onAction(TargetAnalysisUiAction.SetReferenceP1(com.eli.testai.core.model.PointF(offset.x, offset.y)))
                         }
                     },
                     onDragP2 = { offset ->
                         if (successState.targetImageUri != null) {
-                            onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                            onAction(TargetAnalysisUiAction.SetReferenceP2(com.eli.testai.core.model.PointF(offset.x, offset.y)))
                         }
                     },
                     onDragImpact = { idx, offset ->
                         if (successState.targetImageUri != null) {
-                            onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, offset))
+                            onAction(TargetAnalysisUiAction.UpdateImpactOffset(idx, com.eli.testai.core.model.PointF(offset.x, offset.y)))
                         }
                     },
                     onTap = { offset ->
@@ -322,30 +322,31 @@ private fun TargetAnalysisSuccessContent(
                                     }
                                 }
                             } else {
+                                val point = com.eli.testai.core.model.PointF(offset.x, offset.y)
                                 when (successState.mode) {
                                     AnalysisMode.CALIBRATE_SCALE -> {
                                         val p1 = successState.calibration.referenceP1
                                         val p2 = successState.calibration.referenceP2
                                         if (p1 == null) {
-                                            onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
+                                            onAction(TargetAnalysisUiAction.SetReferenceP1(point))
                                         } else if (p2 == null) {
-                                            onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                                            onAction(TargetAnalysisUiAction.SetReferenceP2(point))
                                         } else if (successState.zoomScale <= 1.05f) {
                                             val distP1 = hypot((offset.x - p1.x).toDouble(), (offset.y - p1.y).toDouble())
                                             val distP2 = hypot((offset.x - p2.x).toDouble(), (offset.y - p2.y).toDouble())
                                             if (distP1 <= distP2) {
-                                                onAction(TargetAnalysisUiAction.SetReferenceP1(offset))
+                                                onAction(TargetAnalysisUiAction.SetReferenceP1(point))
                                             } else {
-                                                onAction(TargetAnalysisUiAction.SetReferenceP2(offset))
+                                                onAction(TargetAnalysisUiAction.SetReferenceP2(point))
                                             }
                                         }
                                     }
                                     AnalysisMode.MARK_IMPACTS -> {
-                                        onAction(TargetAnalysisUiAction.AddImpact(offset))
+                                        onAction(TargetAnalysisUiAction.AddImpact(point))
                                     }
                                     AnalysisMode.SET_AIM_POINT -> {
                                         if (successState.activeGroup?.aimPoint == null || successState.zoomScale <= 1.05f) {
-                                            onAction(TargetAnalysisUiAction.SetAimPoint(offset))
+                                            onAction(TargetAnalysisUiAction.SetAimPoint(point))
                                         }
                                     }
                                 }

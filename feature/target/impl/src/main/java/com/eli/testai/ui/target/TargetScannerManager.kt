@@ -49,6 +49,11 @@ class TargetScannerManager {
     }
 
     fun updateCorner(cornerIndex: Int, offset: Offset) {
+        updateCorner(cornerIndex, PointF(offset.x, offset.y))
+    }
+
+    fun updateCorner(cornerIndex: Int, point: PointF) {
+        val offset = Offset(point.x, point.y)
         scannerState.update { current ->
             val currentQuad = current.scannerQuad ?: return@update current
             val newQuad = when (cornerIndex) {

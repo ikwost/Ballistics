@@ -1,7 +1,6 @@
 package com.eli.testai.ui.target
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.geometry.Offset
 import com.eli.testai.core.model.AimDotStyle
 import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.CaliberPreset
@@ -11,6 +10,7 @@ import com.eli.testai.core.model.DotColorPreset
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MoaDotStyle
+import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotDotStyle
 import com.eli.testai.core.model.ShotGroup
@@ -155,14 +155,15 @@ sealed interface TargetAnalysisUiState {
 }
 
 /**
- * Sealed MVI UiAction for user intents
+ * Sealed MVI UiAction for user intents (Pure Domain Contracts with zero Compose UI dependencies)
  */
 sealed interface TargetAnalysisUiAction {
     data class SetTargetImageUri(val uriString: String?) : TargetAnalysisUiAction
+    data class ImportImage(val uriString: String?) : TargetAnalysisUiAction
     data object ClearTargetImage : TargetAnalysisUiAction
     data class RotateTargetImage(val canvasWidth: Float = 0f, val canvasHeight: Float = 0f) : TargetAnalysisUiAction
-    data class SetReferenceP1(val offset: Offset) : TargetAnalysisUiAction
-    data class SetReferenceP2(val offset: Offset) : TargetAnalysisUiAction
+    data class SetReferenceP1(val point: PointF) : TargetAnalysisUiAction
+    data class SetReferenceP2(val point: PointF) : TargetAnalysisUiAction
     data class UpdateReferenceLength(val length: Float) : TargetAnalysisUiAction
     data class SelectGunType(val gunType: GunTypePreset) : TargetAnalysisUiAction
     data class UpdateRiserHeight(val heightInches: Float) : TargetAnalysisUiAction
@@ -173,9 +174,9 @@ sealed interface TargetAnalysisUiAction {
     data class UpdateSightHeight(val heightInches: Float) : TargetAnalysisUiAction
     data class SelectDistanceUnit(val unit: DistanceUnit) : TargetAnalysisUiAction
     data class SelectCaliber(val caliber: CaliberPreset) : TargetAnalysisUiAction
-    data class SetAimPoint(val offset: Offset?) : TargetAnalysisUiAction
-    data class AddImpact(val offset: Offset) : TargetAnalysisUiAction
-    data class UpdateImpactOffset(val index: Int, val offset: Offset) : TargetAnalysisUiAction
+    data class SetAimPoint(val point: PointF?) : TargetAnalysisUiAction
+    data class AddImpact(val point: PointF) : TargetAnalysisUiAction
+    data class UpdateImpactOffset(val index: Int, val point: PointF) : TargetAnalysisUiAction
     data object UndoImpact : TargetAnalysisUiAction
     data object ClearAllImpacts : TargetAnalysisUiAction
     data object ResetCalibration : TargetAnalysisUiAction
@@ -187,7 +188,7 @@ sealed interface TargetAnalysisUiAction {
     data class SelectGroup(val index: Int) : TargetAnalysisUiAction
     data class SetZoomScale(val scale: Float) : TargetAnalysisUiAction
     data class StartScannerEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction
-    data class UpdateScannerCorner(val cornerIndex: Int, val offset: Offset) : TargetAnalysisUiAction
+    data class UpdateScannerCorner(val cornerIndex: Int, val point: PointF) : TargetAnalysisUiAction
     data object ToggleMagicColor : TargetAnalysisUiAction
     data class ApproveScanner(val canvasWidth: Float, val canvasHeight: Float) : TargetAnalysisUiAction
     data object DiscardScanner : TargetAnalysisUiAction

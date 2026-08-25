@@ -1,4 +1,4 @@
-﻿package com.eli.testai.domain.usecase
+package com.eli.testai.domain.usecase
 
 import android.net.Uri
 import com.eli.testai.data.repository.AndroidImageFileRepository
@@ -27,7 +27,8 @@ class CleanUpTempImageUseCaseTest {
 
     @Before
     fun setUp() {
-        val fileRepository = AndroidImageFileRepository(testDispatcher)
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val fileRepository = AndroidImageFileRepository(context, testDispatcher)
         useCase = CleanUpTempImageUseCase(fileRepository)
     }
 

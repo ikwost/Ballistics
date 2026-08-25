@@ -60,7 +60,12 @@ fun rememberTargetImageLaunchers(
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             val scanResult = GmsDocumentScanningResult.fromActivityResultIntent(result.data)
-            val scannedUri = scanResult?.pages?.firstOrNull()?.imageUri ?: result.data?.data
+            val scannedUri = scanResult?.pages?.firstOrNull()?.imageUri
+                ?: result.data?.data
+                ?: result.data?.clipData?.let { clip ->
+                    if (clip.itemCount > 0) clip.getItemAt(0).uri else null
+                }
+
             if (scannedUri != null) {
                 isImportingPhoto = true
                 scope.launch {
@@ -69,6 +74,9 @@ fun rememberTargetImageLaunchers(
                         onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
                         onAction(TargetAnalysisUiAction.ResetCalibration)
                         snackbarHostState.showSnackbar(context.getString(R.string.msg_scanned_mlkit))
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        snackbarHostState.showSnackbar(context.getString(R.string.err_target_image_load_failed))
                     } finally {
                         isImportingPhoto = false
                     }
@@ -84,27 +92,30 @@ fun rememberTargetImageLaunchers(
     val onLaunchMlKitScanner: () -> Unit = {
         try {
             val options = GmsDocumentScannerOptions.Builder()
-                .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_BASE)
+                .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
                 .setGalleryImportAllowed(true)
                 .setPageLimit(1)
                 .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
                 .build()
 
             val scanner = GmsDocumentScanning.getClient(options)
-            scanner.getStartScanIntent(context as Activity)
-                .addOnSuccessListener { intentSender ->
-                    mlKitScannerLauncher.launch(
-                        IntentSenderRequest.Builder(intentSender).build()
-                    )
-                }
-                .addOnFailureListener { e ->
-                    e.printStackTrace()
-                    scope.launch {
-                        snackbarHostState.showSnackbar(
-                            context.getString(R.string.msg_err_document_scanner, e.localizedMessage ?: "")
+            val activity = context as? Activity
+            if (activity != null) {
+                scanner.getStartScanIntent(activity)
+                    .addOnSuccessListener { intentSender ->
+                        mlKitScannerLauncher.launch(
+                            IntentSenderRequest.Builder(intentSender).build()
                         )
                     }
-                }
+                    .addOnFailureListener { e ->
+                        e.printStackTrace()
+                        scope.launch {
+                            snackbarHostState.showSnackbar(
+                                context.getString(R.string.msg_err_document_scanner, e.localizedMessage ?: "")
+                            )
+                        }
+                    }
+            }
         } catch (e: Exception) {
             e.printStackTrace()
         }
