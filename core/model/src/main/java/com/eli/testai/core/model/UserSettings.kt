@@ -155,7 +155,7 @@ data class UserSettings(
         TopBarAction.BALLISTIC_TABLE,
         TopBarAction.GRID_TOGGLE
     ),
-    val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+    val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
     val calibrationDotColor: DotColorPreset = DotColorPreset.ELECTRIC_BLUE,
     val aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
     val aimDotColor: DotColorPreset = DotColorPreset.AMBER_GOLD,

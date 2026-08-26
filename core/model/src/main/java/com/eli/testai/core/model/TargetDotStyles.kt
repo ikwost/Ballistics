@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class CalibrationDotStyle {
-    PRECISION_RETICLE,
+    PRECISION_RETICULE,
     MINIMALIST_PIN,
     CORNER_BRACKETS,
     DIAMOND_CROSSHAIR,
@@ -41,7 +41,7 @@ enum class MoaDotStyle {
     TARGET_BULLSEYE,
     CONCENTRIC_CIRCLES,
     TACTICAL_DIAMOND,
-    STAR_RETICLE,
+    STAR_RETICULE,
     QUAD_TICK_CIRCLE,
     DELTA_CENTER
 }

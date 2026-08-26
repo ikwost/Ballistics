@@ -43,7 +43,7 @@ fun DrawScope.drawTouchPreviewIndicator(
     textMeasurer: TextMeasurer,
     loupeCenterXOverride: Float? = null,
     zoomScale: Float = 1.0f,
-    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
     aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
     shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
     aimDotColorOverride: Color? = null,

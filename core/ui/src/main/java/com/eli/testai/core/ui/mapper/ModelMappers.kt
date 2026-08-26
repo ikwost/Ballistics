@@ -110,7 +110,7 @@ val ImpactMarkerColor.displayName: String
 
 val CalibrationDotStyle.displayName: String
     get() = when (this) {
-        CalibrationDotStyle.PRECISION_RETICLE -> "Precision Reticle"
+        CalibrationDotStyle.PRECISION_RETICULE -> "Precision Reticle"
         CalibrationDotStyle.MINIMALIST_PIN -> "Minimalist Pin"
         CalibrationDotStyle.CORNER_BRACKETS -> "Corner Brackets"
         CalibrationDotStyle.DIAMOND_CROSSHAIR -> "Diamond Crosshair"
@@ -147,7 +147,7 @@ val MoaDotStyle.displayName: String
         MoaDotStyle.TARGET_BULLSEYE -> "Target Bullseye"
         MoaDotStyle.CONCENTRIC_CIRCLES -> "Concentric Circles"
         MoaDotStyle.TACTICAL_DIAMOND -> "Tactical Diamond"
-        MoaDotStyle.STAR_RETICLE -> "Star Reticle"
+        MoaDotStyle.STAR_RETICULE -> "Star Reticle"
         MoaDotStyle.QUAD_TICK_CIRCLE -> "Quad-Tick Circle"
         MoaDotStyle.DELTA_CENTER -> "Delta Center"
     }

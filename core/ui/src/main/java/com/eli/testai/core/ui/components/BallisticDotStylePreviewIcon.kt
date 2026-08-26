@@ -97,7 +97,7 @@ fun BallisticCalibrationDotStyleIcon(
 
                 onDrawBehind {
                     when (style) {
-                        CalibrationDotStyle.PRECISION_RETICLE -> {
+                        CalibrationDotStyle.PRECISION_RETICULE -> {
                             val r1 = w * 0.42f
                             val r2 = w * 0.20f
                             drawCircle(shadowColor, radius = r1, center = center, style = Stroke(width = 3.5f))
@@ -575,7 +575,7 @@ fun BallisticMoaDotStyleIcon(
                                 drawCircle(color, radius = 2.5f, center = center)
                             }
                         }
-                        MoaDotStyle.STAR_RETICLE -> {
+                        MoaDotStyle.STAR_RETICULE -> {
                             val r = w * 0.40f
                             val rInner = w * 0.16f
                             drawCircle(shadowColor, radius = rInner, center = center, style = Stroke(width = 2.5f))
@@ -626,7 +626,7 @@ fun BallisticMoaDotStyleIcon(
 @Composable
 private fun BallisticDotStylePreviewIconLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICLE)
+        BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICULE)
     }
 }
 
@@ -634,6 +634,6 @@ private fun BallisticDotStylePreviewIconLightPreview() {
 @Composable
 private fun BallisticDotStylePreviewIconDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICLE)
+        BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICULE)
     }
 }

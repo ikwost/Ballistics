@@ -29,7 +29,7 @@ fun DrawScope.drawCalibrationOverlay(
     textMeasurer: TextMeasurer,
     dot1Label: String = "Dot 1",
     dot2Label: String = "Dot 2",
-    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
     showImpactNumbers: Boolean = true,
     isDragging: Boolean = false,
     zoomScale: Float = 1.0f

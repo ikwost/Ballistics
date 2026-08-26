@@ -29,7 +29,7 @@ fun DrawScope.drawCalibrationDotPoint(
 ) {
     val s = scale.coerceIn(0.05f, 2.0f)
     when (style) {
-        CalibrationDotStyle.PRECISION_RETICLE -> {
+        CalibrationDotStyle.PRECISION_RETICULE -> {
             val r1 = 42f * s
             val r2 = 18f * s
             val rCenterShadow = (7.5f * s).coerceAtLeast(1.8f)
@@ -602,7 +602,7 @@ fun DrawScope.drawMoaDotPoint(
             drawLine(color = color, start = Offset(pos.x, pos.y - r), end = Offset(pos.x, pos.y + r), strokeWidth = swLine)
             drawCircle(color = color, radius = rCenter, center = pos)
         }
-        MoaDotStyle.STAR_RETICLE -> {
+        MoaDotStyle.STAR_RETICULE -> {
             val r = 28f * s
             val rInner = 10f * s
             val swShadow = (3.5f * s).coerceAtLeast(1.0f)

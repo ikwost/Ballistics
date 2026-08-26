@@ -47,7 +47,7 @@ class TargetCalibrationDrawerTest {
                         textMeasurer = textMeasurer,
                         dot1Label = "Dot 1",
                         dot2Label = "Dot 2",
-                        calibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+                        calibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
                         showImpactNumbers = true,
                         isDragging = false,
                         zoomScale = zoom
@@ -79,7 +79,7 @@ class TargetCalibrationDrawerTest {
                     textMeasurer = textMeasurer,
                     dot1Label = "Dot 1",
                     dot2Label = "Dot 2",
-                    calibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+                    calibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
                     showImpactNumbers = true,
                     isDragging = true,
                     zoomScale = 3.0f

@@ -11,7 +11,7 @@ import com.eli.testai.core.model.ShotDotStyle
  */
 @Immutable
 data class TargetCanvasStyling(
-    val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICLE,
+    val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
     val calibrationDotColorHex: Long? = null,
     val aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
     val aimDotColorHex: Long? = null,
