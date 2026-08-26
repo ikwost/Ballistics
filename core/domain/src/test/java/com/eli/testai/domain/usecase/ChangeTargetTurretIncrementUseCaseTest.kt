@@ -8,11 +8,12 @@ import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
-import com.eli.testai.data.repository.DefaultActiveSessionRepository
 import com.eli.testai.domain.repository.ActiveSessionRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
+import com.eli.testai.domain.test.FakeActiveSessionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,7 +22,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
-private class FakeDistanceTargetRepository(
+private class FakeTurretTargetRepository(
     val activeProfileFlow: MutableStateFlow<ShootingProfile?> = MutableStateFlow(null)
 ) : TargetRepository {
     override val activeProfile: StateFlow<ShootingProfile?> = activeProfileFlow
@@ -47,7 +48,7 @@ private class FakeDistanceTargetRepository(
         Result.Success(Unit)
 }
 
-private class FakeDistanceUserSettingsRepository(
+private class FakeTurretUserSettingsRepository(
     val userSettingsFlow: MutableStateFlow<UserSettings> = MutableStateFlow(UserSettings())
 ) : UserSettingsRepository {
     override val userSettings: Flow<UserSettings> = userSettingsFlow
@@ -61,68 +62,65 @@ private class FakeDistanceUserSettingsRepository(
     }
 }
 
-class ChangeTargetDistanceUnitUseCaseTest {
+class ChangeTargetTurretIncrementUseCaseTest {
 
     private lateinit var activeSessionRepository: ActiveSessionRepository
-    private lateinit var targetRepository: FakeDistanceTargetRepository
-    private lateinit var userSettingsRepository: FakeDistanceUserSettingsRepository
+    private lateinit var targetRepository: FakeTurretTargetRepository
+    private lateinit var userSettingsRepository: FakeTurretUserSettingsRepository
     private lateinit var updateUnitPreferencesUseCase: UpdateUnitPreferencesUseCase
-    private lateinit var useCase: ChangeTargetDistanceUnitUseCase
+    private lateinit var useCase: ChangeTargetTurretIncrementUseCase
 
     @Before
     fun setUp() {
-        activeSessionRepository = DefaultActiveSessionRepository()
-        targetRepository = FakeDistanceTargetRepository()
-        userSettingsRepository = FakeDistanceUserSettingsRepository()
+        activeSessionRepository = FakeActiveSessionRepository()
+        targetRepository = FakeTurretTargetRepository()
+        userSettingsRepository = FakeTurretUserSettingsRepository()
         updateUnitPreferencesUseCase = UpdateUnitPreferencesUseCase(
             userSettingsRepository = userSettingsRepository,
             activeSessionRepository = activeSessionRepository,
             targetRepository = targetRepository
         )
-        useCase = ChangeTargetDistanceUnitUseCase(
+        useCase = ChangeTargetTurretIncrementUseCase(
             updateUnitPreferences = updateUnitPreferencesUseCase
         )
     }
 
     @Test
-    fun `invoke with METERS updates distance unit independently across calibration, profile, and settings`() = runTest {
+    fun `invoke with MIL_TENTH updates active calibration, active profile, and user settings`() = runTest {
         val profile = ShootingProfile(
             id = "p1",
-            title = "Precision Rifle",
+            title = "Test Rifle",
             distanceYards = 100f,
-            caliberName = "CAL_308_WIN",
+            caliberName = "CAL_223_REM",
             unitSymbol = MeasurementUnit.INCHES.symbol,
-            turretIncrementName = "MOA_QUARTER",
-            rifleName = "Tikka T3x",
-            bulletGrain = "175",
-            velocityFps = "2600",
+            turretIncrementName = TurretIncrement.MOA_QUARTER.name,
+            rifleName = "AR-15",
+            bulletGrain = "55",
+            velocityFps = "3200",
             distanceUnitName = DistanceUnit.YARDS.name
         )
         targetRepository.setActiveShootingProfile(profile)
 
-        useCase(DistanceUnit.METERS)
+        useCase(TurretIncrement.MIL_TENTH)
 
         val cal = activeSessionRepository.activeCalibration.value
-        assertEquals(DistanceUnit.METERS, cal.distanceUnit)
-        assertEquals(MeasurementUnit.INCHES, cal.unit) // scaleUnit preserved
+        assertEquals(TurretIncrement.MIL_TENTH, cal.turretIncrement)
 
         val updatedProfile = targetRepository.activeProfile.value
-        assertEquals(DistanceUnit.METERS.name, updatedProfile?.distanceUnitName)
-        assertEquals(MeasurementUnit.INCHES.symbol, updatedProfile?.unitSymbol) // scale preserved
+        assertEquals(TurretIncrement.MIL_TENTH.name, updatedProfile?.turretIncrementName)
 
         val settings = userSettingsRepository.userSettingsFlow.value
-        assertEquals(DistanceUnit.METERS, settings.distanceUnit)
-        assertEquals(MeasurementUnit.INCHES, settings.scaleUnit)
+        assertEquals(TurretIncrement.MIL_TENTH, settings.turretIncrement)
     }
 
     @Test
-    fun `invoke with YARDS updates calibration and user settings distanceUnit`() = runTest {
-        useCase(DistanceUnit.YARDS)
+    fun `invoke with MOA_HALF when no active profile updates calibration and user settings`() = runTest {
+        useCase(TurretIncrement.MOA_HALF)
 
         val cal = activeSessionRepository.activeCalibration.value
-        assertEquals(DistanceUnit.YARDS, cal.distanceUnit)
+        assertEquals(TurretIncrement.MOA_HALF, cal.turretIncrement)
 
         val settings = userSettingsRepository.userSettingsFlow.value
-        assertEquals(DistanceUnit.YARDS, settings.distanceUnit)
+        assertEquals(TurretIncrement.MOA_HALF, settings.turretIncrement)
     }
 }

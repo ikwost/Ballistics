@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 android {
     namespace = "com.eli.testai.core.ui"
@@ -17,6 +18,9 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.material.icons.extended)
+    api(libs.kotlinx.collections.immutable)
+    api(libs.kotlinx.serialization.json)
+    api(libs.androidx.lifecycle.viewmodel.compose)
     
     // Domain Models & Architecture
     api(project(":core:common"))

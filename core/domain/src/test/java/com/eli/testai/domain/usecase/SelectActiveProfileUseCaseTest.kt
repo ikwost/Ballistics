@@ -59,7 +59,7 @@ class SelectActiveProfileUseCaseTest {
     fun `invoke delegates setting active profile to repository, synchronizes user settings, and updates active calibration`() = runTest {
         val fakeRepo = FakeTargetRepository()
         val fakeSettingsRepo = FakeUserSettingsRepository()
-        val fakeActiveSession = com.eli.testai.data.repository.DefaultActiveSessionRepository()
+        val fakeActiveSession = com.eli.testai.domain.test.FakeActiveSessionRepository()
         val useCase = SelectActiveProfileUseCase(fakeRepo, fakeSettingsRepo, fakeActiveSession)
 
         val profile = ShootingProfile(

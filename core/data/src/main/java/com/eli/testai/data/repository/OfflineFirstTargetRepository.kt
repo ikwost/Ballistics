@@ -83,6 +83,7 @@ class OfflineFirstTargetRepository(
                     zeroDistanceYards = calibration.zeroDistanceYards,
                     ballisticCoefficient = calibration.metadata.ballisticCoefficient,
                     distanceUnitName = calibration.distanceUnit.name,
+                    velocityUnitName = calibration.velocityUnit.name,
                     notes = calibration.metadata.weatherNotes,
                     isActive = false,
                     isSession = true

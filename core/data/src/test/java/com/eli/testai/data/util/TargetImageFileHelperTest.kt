@@ -1,11 +1,10 @@
-package com.eli.testai.util
+package com.eli.testai.data.util
 
 import android.content.Context
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
-import com.eli.testai.data.util.TargetImageFileHelper
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -23,7 +22,7 @@ import java.io.FileOutputStream
 class TargetImageFileHelperTest {
 
     private lateinit var context: Context
-    private val testDispatcher = StandardTestDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
     private lateinit var helper: TargetImageFileHelper
 
     @Before

@@ -9,10 +9,10 @@ import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.UserSettings
-import com.eli.testai.data.repository.DefaultActiveSessionRepository
 import com.eli.testai.domain.repository.ActiveSessionRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
+import com.eli.testai.domain.test.FakeActiveSessionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -71,7 +71,7 @@ class ChangeTargetMeasurementUnitUseCaseTest {
 
     @Before
     fun setUp() {
-        activeSessionRepository = DefaultActiveSessionRepository()
+        activeSessionRepository = FakeActiveSessionRepository()
         targetRepository = FakeUnitTargetRepository()
         userSettingsRepository = FakeUnitUserSettingsRepository()
         updateUnitPreferencesUseCase = UpdateUnitPreferencesUseCase(

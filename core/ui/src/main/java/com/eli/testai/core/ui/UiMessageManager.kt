@@ -1,6 +1,5 @@
 package com.eli.testai.core.ui
 
-import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -8,9 +7,9 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarVisuals
 import com.eli.testai.core.designsystem.ui.components.SnackbarVisualType
+import com.eli.testai.core.designsystem.ui.util.UiText
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -20,34 +19,9 @@ import kotlinx.coroutines.flow.update
 import java.util.UUID
 
 /**
- * Type-safe representation of user-facing text, decoupling ViewModels from Android Context.
- */
-sealed interface UiText {
-    data class DynamicString(val value: String) : UiText
-    data class StringResource(
-        @StringRes val resId: Int,
-        val args: List<Any> = emptyList()
-    ) : UiText
-
-    fun asString(context: Context): String = when (this) {
-        is DynamicString -> value
-        is StringResource -> if (args.isEmpty()) {
-            context.getString(resId)
-        } else {
-            context.getString(resId, *args.toTypedArray())
-        }
-    }
-
-    @Composable
-    fun asString(): String = when (this) {
-        is DynamicString -> value
-        is StringResource -> if (args.isEmpty()) {
-            stringResource(resId)
-        } else {
-            stringResource(resId, *args.toTypedArray())
-        }
-    }
-}
+  * Typealias to canonical design system [UiText] for backward compatibility.
+  */
+typealias UiText = com.eli.testai.core.designsystem.ui.util.UiText
 
 /**
  * Pure, immutable descriptor representing a domain or UI notification/snackbar.

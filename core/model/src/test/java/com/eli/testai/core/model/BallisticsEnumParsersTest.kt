@@ -1,10 +1,5 @@
-package com.eli.testai.domain.model
+package com.eli.testai.core.model
 
-import com.eli.testai.core.model.CaliberPreset
-import com.eli.testai.core.model.DistanceUnit
-import com.eli.testai.core.model.GunTypePreset
-import com.eli.testai.core.model.MeasurementUnit
-import com.eli.testai.core.model.TurretIncrement
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

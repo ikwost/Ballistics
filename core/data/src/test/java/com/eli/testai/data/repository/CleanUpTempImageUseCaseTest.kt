@@ -1,7 +1,7 @@
-package com.eli.testai.domain.usecase
+package com.eli.testai.data.repository
 
 import android.net.Uri
-import com.eli.testai.data.repository.AndroidImageFileRepository
+import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -33,7 +33,7 @@ class CleanUpTempImageUseCaseTest {
     }
 
     @Test
-    fun invoke_deletes_file_starting_with_profile_photo() = runTest {
+    fun invoke_deletes_file_starting_with_profile_photo() = runTest(testDispatcher) {
         val tempFile = tempFolder.newFile("profile_photo_12345.jpg")
         assertTrue(tempFile.exists())
 
@@ -43,7 +43,7 @@ class CleanUpTempImageUseCaseTest {
     }
 
     @Test
-    fun invoke_does_not_delete_file_not_starting_with_profile_photo() = runTest {
+    fun invoke_does_not_delete_file_not_starting_with_profile_photo() = runTest(testDispatcher) {
         val tempFile = tempFolder.newFile("target_image_12345.jpg")
         assertTrue(tempFile.exists())
 
@@ -53,17 +53,17 @@ class CleanUpTempImageUseCaseTest {
     }
 
     @Test
-    fun invoke_with_null_uri_completes_safely() = runTest {
+    fun invoke_with_null_uri_completes_safely() = runTest(testDispatcher) {
         useCase(null)
     }
 
     @Test
-    fun invoke_with_non_file_scheme_completes_safely() = runTest {
+    fun invoke_with_non_file_scheme_completes_safely() = runTest(testDispatcher) {
         useCase("content://media/external/images/media/1")
     }
 
     @Test
-    fun invoke_with_non_existent_file_completes_safely() = runTest {
+    fun invoke_with_non_existent_file_completes_safely() = runTest(testDispatcher) {
         val nonExistentPath = File(tempFolder.root, "profile_photo_missing.jpg")
         assertFalse(nonExistentPath.exists())
 

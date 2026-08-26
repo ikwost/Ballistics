@@ -1,7 +1,6 @@
-package com.eli.testai.domain.scanner
+package com.eli.testai.ui.target
 
 import com.eli.testai.core.model.PointF
-import com.eli.testai.ui.target.TargetScannerManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

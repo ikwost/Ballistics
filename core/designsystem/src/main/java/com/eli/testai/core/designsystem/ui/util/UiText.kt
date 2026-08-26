@@ -20,14 +20,22 @@ sealed interface UiText {
     fun asString(): String {
         return when (this) {
             is DynamicString -> value
-            is StringResource -> stringResource(resId, *args.toTypedArray())
+            is StringResource -> if (args.isEmpty()) {
+                stringResource(resId)
+            } else {
+                stringResource(resId, *args.toTypedArray())
+            }
         }
     }
 
     fun asString(context: Context): String {
         return when (this) {
             is DynamicString -> value
-            is StringResource -> context.getString(resId, *args.toTypedArray())
+            is StringResource -> if (args.isEmpty()) {
+                context.getString(resId)
+            } else {
+                context.getString(resId, *args.toTypedArray())
+            }
         }
     }
 }

@@ -3,7 +3,6 @@ package com.eli.testai.data.util
 import android.content.Context
 import android.net.Uri
 import androidx.core.content.FileProvider
-import androidx.core.net.toUri
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -38,14 +37,10 @@ class TargetImageFileHelper (
                 context.contentResolver.openAssetFileDescriptor(sourceUri, "r")?.createInputStream()
             } catch (_: Exception) {
                 null
-            } ?: if (sourceUri.scheme == "file" && sourceUri.path != null) {
-                try {
-                    val srcFile = File(sourceUri.path!!)
-                    if (srcFile.exists()) java.io.FileInputStream(srcFile) else null
-                } catch (_: Exception) {
-                    null
-                }
-            } else null
+            } ?: run {
+                val srcFile = extractFileFromUriString(sourceUri.toString())
+                if (srcFile != null && srcFile.exists()) java.io.FileInputStream(srcFile) else null
+            }
 
             inputStream?.buffered()?.use { input ->
                 FileOutputStream(file).buffered().use { output ->
@@ -73,16 +68,29 @@ class TargetImageFileHelper (
     suspend fun deleteCacheFiles(uriStrings: List<String>) = withContext(ioDispatcher) {
         uriStrings.forEach { uriStr ->
             try {
-                val uri = uriStr.toUri()
-                if (uri.scheme == "file") {
-                    val file = File(uri.path ?: return@forEach)
-                    if (file.exists()) {
-                        file.delete()
-                    }
+                val file = extractFileFromUriString(uriStr)
+                if (file != null && file.exists()) {
+                    file.delete()
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
             }
+        }
+    }
+
+    private fun extractFileFromUriString(uriString: String): File? {
+        if (!uriString.startsWith("file:", ignoreCase = true)) return null
+        return try {
+            val decoded = Uri.decode(uriString)
+            val rawPath = decoded.substring(5).trimStart('/')
+            val finalPath = if (rawPath.length >= 2 && rawPath[0].isLetter() && rawPath[1] == ':') {
+                rawPath
+            } else {
+                "/$rawPath"
+            }
+            File(finalPath.replace('/', File.separatorChar))
+        } catch (_: Exception) {
+            null
         }
     }
 

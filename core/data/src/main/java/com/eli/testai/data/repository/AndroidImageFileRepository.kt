@@ -21,12 +21,9 @@ class AndroidImageFileRepository(
         if (uriString == null) return
         withContext(ioDispatcher) {
             try {
-                val uri = Uri.parse(uriString)
-                if (uri.scheme == "file") {
-                    val file = uri.path?.let { File(it) }
-                    if (file != null && file.exists() && file.name.startsWith("profile_photo_")) {
-                        file.delete()
-                    }
+                val file = extractFileFromUriString(uriString)
+                if (file != null && file.exists() && file.name.startsWith("profile_photo_")) {
+                    file.delete()
                 }
             } catch (_: Exception) {}
         }
@@ -55,14 +52,10 @@ class AndroidImageFileRepository(
                 context.contentResolver.openAssetFileDescriptor(sourceUri, "r")?.createInputStream()
             } catch (_: Exception) {
                 null
-            } ?: if (sourceUri.scheme == "file" && sourceUri.path != null) {
-                try {
-                    val srcFile = File(sourceUri.path!!)
-                    if (srcFile.exists()) FileInputStream(srcFile) else null
-                } catch (_: Exception) {
-                    null
-                }
-            } else null
+            } ?: run {
+                val srcFile = extractFileFromUriString(sourceUriString)
+                if (srcFile != null && srcFile.exists()) FileInputStream(srcFile) else null
+            }
 
             inputStream?.use { input ->
                 FileOutputStream(file).use { output ->
@@ -81,6 +74,22 @@ class AndroidImageFileRepository(
         } catch (e: Exception) {
             e.printStackTrace()
             Result.Error(DataError.LocalDatabase.WRITE_FAILED)
+        }
+    }
+
+    private fun extractFileFromUriString(uriString: String): File? {
+        if (!uriString.startsWith("file:", ignoreCase = true)) return null
+        return try {
+            val decoded = Uri.decode(uriString)
+            val rawPath = decoded.substring(5).trimStart('/')
+            val finalPath = if (rawPath.length >= 2 && rawPath[0].isLetter() && rawPath[1] == ':') {
+                rawPath
+            } else {
+                "/$rawPath"
+            }
+            File(finalPath.replace('/', File.separatorChar))
+        } catch (_: Exception) {
+            null
         }
     }
 }

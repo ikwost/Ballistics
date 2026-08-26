@@ -118,6 +118,7 @@ enum class CaliberPreset(val diameterInches: Float) {
 /**
  * Rifle / Firearm Type Preset for automatic baseline sight height & defaults
  */
+@Serializable
 enum class GunTypePreset(
     val defaultCaliber: CaliberPreset,
     val baseSightHeightInches: Float,
@@ -206,8 +207,8 @@ enum class DistanceUnit(val symbol: String) {
  * Target scale calibration metadata
  */
 data class TargetCalibration(
-    val referenceP1: PointF?,
-    val referenceP2: PointF?,
+    val referenceP1: PointF? = null,
+    val referenceP2: PointF? = null,
     val referenceLength: Float = 1.0f,
     val unit: MeasurementUnit = MeasurementUnit.INCHES,
     val distanceUnit: DistanceUnit = DistanceUnit.YARDS,
