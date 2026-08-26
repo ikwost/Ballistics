@@ -72,7 +72,7 @@ fun BallisticSpecBottomSheet(
                 .fillMaxWidth()
                 .then(maxHeightModifier)
                 .padding(horizontal = 20.dp)
-                .padding(bottom = 28.dp)
+                .padding(top = 8.dp, bottom = 28.dp)
         ) {
             if (title != null || navigationIcon != null || trailingAction != null) {
                 Row(
