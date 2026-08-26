@@ -11,19 +11,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -39,6 +35,7 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
@@ -150,12 +147,13 @@ fun BallisticSpecTextField(
                 if (showClearButton && value.isNotEmpty() && enabled && !readOnly) {
                     IconButton(
                         onClick = { handleValueChange("") },
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.minimumInteractiveComponentSize()
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Clear,
+                            imageVector = BallisticIcons.Close,
                             contentDescription = "Clear text",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                     Spacer(modifier = Modifier.width(4.dp))
@@ -164,7 +162,7 @@ fun BallisticSpecTextField(
                 // Validation Status Badge
                 if (isValid == true && effectiveErrorText.isNullOrBlank()) {
                     Icon(
-                        imageVector = Icons.Default.CheckCircle,
+                        imageVector = BallisticIcons.CheckCircle,
                         contentDescription = "Valid Input",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
@@ -172,7 +170,7 @@ fun BallisticSpecTextField(
                     Spacer(modifier = Modifier.width(4.dp))
                 } else if (isErrorState) {
                     Icon(
-                        imageVector = Icons.Default.Warning,
+                        imageVector = BallisticIcons.Warning,
                         contentDescription = "Out of range",
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(20.dp)
@@ -243,7 +241,7 @@ fun BallisticSpecTextField(
             isError = isErrorState,
             keyboardOptions = keyboardOptions,
             keyboardActions = effectiveKeyboardActions,
-            shape = RoundedCornerShape(12.dp),
+            shape = MaterialTheme.shapes.small,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,

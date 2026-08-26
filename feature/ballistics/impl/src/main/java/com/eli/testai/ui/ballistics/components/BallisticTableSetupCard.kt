@@ -41,6 +41,7 @@ import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.RiserPreset
+import com.eli.testai.core.model.UnitConverterUtil
 import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
@@ -191,7 +192,6 @@ fun BallisticTableSetupCard(
                             .padding(bottom = 6.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        val MPS_TO_FPS = 3.28084f
                         val isMetric = state.isMetric
                         val focusManager = LocalFocusManager.current
 
@@ -210,12 +210,12 @@ fun BallisticTableSetupCard(
                             isMetric = isMetric,
                             metricUnitBadge = "m/s",
                             imperialUnitBadge = "fps",
-                            metricToImperial = { it * MPS_TO_FPS },
-                            imperialToMetric = { it / MPS_TO_FPS },
+                            metricToImperial = { UnitConverterUtil.mpsToFps(it) },
+                            imperialToMetric = { UnitConverterUtil.fpsToMps(it) },
                             formatDisplay = { "%.0f".format(it) },
                             validateDisplay = { raw, v, metric ->
-                                val min = if (metric) 50f else 50f * MPS_TO_FPS
-                                val max = if (metric) 2000f else 2000f * MPS_TO_FPS
+                                val min = if (metric) 50f else UnitConverterUtil.mpsToFps(50f)
+                                val max = if (metric) 2000f else UnitConverterUtil.mpsToFps(2000f)
                                 when {
                                     raw.isBlank() -> errReq
                                     v == null || v.isNaN() || v.isInfinite() -> errInv

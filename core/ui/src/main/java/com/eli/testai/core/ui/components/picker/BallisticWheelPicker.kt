@@ -129,6 +129,7 @@ fun <T> BallisticWheelPicker(
         ) {
             items(
                 count = count,
+                key = { it },
                 contentType = { "wheel_item" }
             ) { index ->
                 val realIndex = ((index % items.size) + items.size) % items.size

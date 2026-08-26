@@ -1,37 +1,26 @@
 package com.eli.testai.ui.target.components
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DocumentScanner
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.GridOn
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.RemoveCircleOutline
-import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.core.ui.mapper.title
 import com.eli.testai.ui.target.TargetAnalysisUiAction
@@ -51,6 +40,7 @@ fun TargetAnalysisTopBar(
     onPickGalleryPhoto: () -> Unit,
     onLaunchMlKitScanner: () -> Unit,
     onAction: (TargetAnalysisUiAction) -> Unit,
+    modifier: Modifier = Modifier,
     onNavigateToBallisticTable: (() -> Unit)? = null,
     onNavigateToFavorites: (() -> Unit)? = null
 ) {
@@ -60,22 +50,9 @@ fun TargetAnalysisTopBar(
     val primaryActions = visibleTopBarActions.take(3)
     val overflowActions = visibleTopBarActions.drop(3)
 
-    TopAppBar(
-        title = {
-            Text(
-                text = stringResource(R.string.app_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        navigationIcon = {
-            IconButton(onClick = onOpenDrawer) {
-                Icon(
-                    imageVector = Icons.Default.Menu,
-                    contentDescription = stringResource(R.string.more_options)
-                )
-            }
-        },
+    BallisticSpecTopAppBar(
+        title = stringResource(R.string.app_title),
+        onOpenDrawer = onOpenDrawer,
         actions = {
             primaryActions.forEach { action ->
                 RenderTopBarActionIcon(
@@ -96,17 +73,16 @@ fun TargetAnalysisTopBar(
 
             if (overflowActions.isNotEmpty()) {
                 Box {
-                    IconButton(onClick = { showOverflowMenu = true }) {
-                        Icon(
-                            imageVector = Icons.Default.MoreVert,
-                            contentDescription = stringResource(R.string.more_options)
-                        )
-                    }
+                    BallisticSpecIconButton(
+                        icon = BallisticIcons.MoreVert,
+                        contentDescription = stringResource(R.string.more_options),
+                        onClick = { showOverflowMenu = true }
+                    )
 
                     DropdownMenu(
                         expanded = showOverflowMenu,
                         onDismissRequest = { showOverflowMenu = false },
-                        shape = RoundedCornerShape(16.dp),
+                        shape = MaterialTheme.shapes.medium,
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                     ) {
                         overflowActions.forEach { action ->
@@ -132,7 +108,8 @@ fun TargetAnalysisTopBar(
             containerColor = MaterialTheme.colorScheme.surface,
             titleContentColor = MaterialTheme.colorScheme.onSurface,
             actionIconContentColor = MaterialTheme.colorScheme.onSurface
-        )
+        ),
+        modifier = modifier
     )
 }
 
@@ -154,18 +131,17 @@ private fun RenderTopBarActionIcon(
     when (action) {
         TopBarAction.PHOTO_DROPDOWN -> {
             Box {
-                IconButton(onClick = { onTogglePhotoDropdown(true) }) {
-                    Icon(
-                        imageVector = Icons.Default.PhotoCamera,
-                        contentDescription = stringResource(R.string.target_photo_cd),
-                        tint = if (targetImageUri != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.PhotoCamera,
+                    contentDescription = stringResource(R.string.target_photo_cd),
+                    tint = if (targetImageUri != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    onClick = { onTogglePhotoDropdown(true) }
+                )
 
                 DropdownMenu(
                     expanded = showPhotoDropdown,
                     onDismissRequest = { onTogglePhotoDropdown(false) },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = MaterialTheme.shapes.medium,
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                 ) {
                     DropdownMenuItem(
@@ -178,7 +154,7 @@ private fun RenderTopBarActionIcon(
                         },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.DocumentScanner,
+                                imageVector = BallisticIcons.DocumentScanner,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -199,7 +175,7 @@ private fun RenderTopBarActionIcon(
                         },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.PhotoCamera,
+                                imageVector = BallisticIcons.PhotoCamera,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -220,7 +196,7 @@ private fun RenderTopBarActionIcon(
                         },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.PhotoLibrary,
+                                imageVector = BallisticIcons.PhotoLibrary,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -244,7 +220,7 @@ private fun RenderTopBarActionIcon(
                             },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.RemoveCircleOutline,
+                                    imageVector = BallisticIcons.RemoveCircle,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.error
                                 )
@@ -259,43 +235,39 @@ private fun RenderTopBarActionIcon(
             }
         }
         TopBarAction.GROUP_ROW_TOGGLE -> {
-            IconButton(onClick = { onAction(TargetAnalysisUiAction.ToggleGroupRow) }) {
-                Icon(
-                    imageVector = Icons.Default.Layers,
-                    contentDescription = stringResource(R.string.toggle_group_row_cd),
-                    tint = if (showGroupRow) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-                )
-            }
+            BallisticSpecIconButton(
+                icon = BallisticIcons.Layers,
+                contentDescription = stringResource(R.string.toggle_group_row_cd),
+                tint = if (showGroupRow) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                onClick = { onAction(TargetAnalysisUiAction.ToggleGroupRow) }
+            )
         }
         TopBarAction.GRID_TOGGLE -> {
-            IconButton(onClick = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) }) {
-                Icon(
-                    imageVector = Icons.Default.GridOn,
-                    contentDescription = stringResource(R.string.toggle_grid_cd),
-                    tint = if (showTargetGrid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-                )
-            }
+            BallisticSpecIconButton(
+                icon = BallisticIcons.GridOn,
+                contentDescription = stringResource(R.string.toggle_grid_cd),
+                tint = if (showTargetGrid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                onClick = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) }
+            )
         }
         TopBarAction.BALLISTIC_TABLE -> {
             if (onNavigateToBallisticTable != null) {
-                IconButton(onClick = onNavigateToBallisticTable) {
-                    Icon(
-                        imageVector = Icons.Default.TableChart,
-                        contentDescription = stringResource(R.string.ballistic_table_title),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.TableChart,
+                    contentDescription = stringResource(R.string.ballistic_table_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                    onClick = onNavigateToBallisticTable
+                )
             }
         }
         TopBarAction.FAVORITES -> {
             if (onNavigateToFavorites != null) {
-                IconButton(onClick = onNavigateToFavorites) {
-                    Icon(
-                        imageVector = Icons.Default.Favorite,
-                        contentDescription = action.title,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.Favorite,
+                    contentDescription = action.title,
+                    tint = MaterialTheme.colorScheme.primary,
+                    onClick = onNavigateToFavorites
+                )
             }
         }
     }

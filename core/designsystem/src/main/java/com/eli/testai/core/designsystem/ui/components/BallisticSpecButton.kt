@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -17,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,7 +52,7 @@ fun BallisticSpecButton(
     variant: BallisticSpecButtonVariant = BallisticSpecButtonVariant.PRIMARY,
     loading: Boolean = false,
     enabled: Boolean = true,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = CircleShape,
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
     content: (@Composable () -> Unit)? = null
 ) {
@@ -194,7 +196,7 @@ fun BallisticSpecIconButton(
             }
         },
         enabled = enabled,
-        modifier = modifier.size(48.dp)
+        modifier = modifier.minimumInteractiveComponentSize()
     ) {
         Icon(
             imageVector = icon,

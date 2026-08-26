@@ -12,6 +12,11 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -20,9 +25,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import kotlin.math.abs
 
 /**
- * Continuous range slider with live value callout badge and haptic feedback.
+ * Continuous range slider with live value callout badge and debounced milestone haptic feedback.
  */
 @Composable
 fun BallisticSpecSlider(
@@ -36,6 +42,22 @@ fun BallisticSpecSlider(
     valueFormatter: (Float) -> String = { "%.1f".format(it) }
 ) {
     val haptic = LocalHapticFeedback.current
+    var lastHapticTime by remember { mutableLongStateOf(0L) }
+    var lastHapticValue by remember { mutableFloatStateOf(value) }
+
+    val milestoneStep = remember(valueRange, steps) {
+        if (steps > 0) {
+            (valueRange.endInclusive - valueRange.start) / (steps + 1)
+        } else {
+            val totalSpan = valueRange.endInclusive - valueRange.start
+            when {
+                totalSpan >= 500f -> 50f
+                totalSpan >= 100f -> 10f
+                totalSpan >= 10f -> 1f
+                else -> totalSpan / 10f
+            }
+        }
+    }
 
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -74,7 +96,13 @@ fun BallisticSpecSlider(
         Slider(
             value = value,
             onValueChange = { newValue ->
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                val now = System.currentTimeMillis()
+                val delta = abs(newValue - lastHapticValue)
+                if (delta >= milestoneStep && (now - lastHapticTime) >= 60L) {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    lastHapticTime = now
+                    lastHapticValue = newValue
+                }
                 onValueChange(newValue)
             },
             valueRange = valueRange,

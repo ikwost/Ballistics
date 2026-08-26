@@ -20,6 +20,8 @@ val OnAmberGoldContainer = Color(0xFFFFDF9E)
 
 val CrimsonRed = Color(0xFFFF3D00)
 val OnCrimsonRed = Color(0xFF550000)
+val CrimsonRedContainer = Color(0xFF550000)
+val OnCrimsonRedContainer = Color(0xFFFFDAD6)
 
 val SurfaceDark = Color(0xFF121212)
 val SurfaceContainerLowestDark = Color(0xFF161616)

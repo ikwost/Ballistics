@@ -73,8 +73,8 @@ private val DarkColorScheme = darkColorScheme(
     outlineVariant = OutlineVariantDark,
     error = CrimsonRed,
     onError = OnCrimsonRed,
-    errorContainer = NeonGreenContainer.copy(alpha = 0.3f),
-    onErrorContainer = CrimsonRed
+    errorContainer = CrimsonRedContainer,
+    onErrorContainer = OnCrimsonRedContainer
 )
 
 private val LightGradientColors = GradientColors(

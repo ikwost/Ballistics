@@ -77,10 +77,10 @@ fun BallisticSpecNoticeBanner(
     }
 
     val iconColor = when (variant) {
-        BallisticSpecNoticeBannerVariant.PRIMARY -> MaterialTheme.colorScheme.primary
+        BallisticSpecNoticeBannerVariant.PRIMARY -> MaterialTheme.colorScheme.onPrimaryContainer
         BallisticSpecNoticeBannerVariant.SURFACE -> MaterialTheme.colorScheme.primary
-        BallisticSpecNoticeBannerVariant.WARNING -> MaterialTheme.colorScheme.tertiary
-        BallisticSpecNoticeBannerVariant.ERROR -> MaterialTheme.colorScheme.error
+        BallisticSpecNoticeBannerVariant.WARNING -> MaterialTheme.colorScheme.onTertiaryContainer
+        BallisticSpecNoticeBannerVariant.ERROR -> MaterialTheme.colorScheme.onErrorContainer
     }
 
     Surface(

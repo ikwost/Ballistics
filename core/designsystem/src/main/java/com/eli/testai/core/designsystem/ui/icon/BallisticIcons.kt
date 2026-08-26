@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Straighten
@@ -81,6 +82,7 @@ object BallisticIcons {
     val RotateRight = Icons.AutoMirrored.Filled.RotateRight
     val AspectRatio = Icons.Default.AspectRatio
     val ZoomOutMap = Icons.Default.ZoomOutMap
+    val Share = Icons.Default.Share
 
     // Core Domain Features
     val Analytics = Icons.Default.Analytics

@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -56,15 +58,13 @@ import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.UnitConverterUtil
 import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.model.velocityUnit
 import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.mapper.shortLabel
 import org.koin.androidx.compose.koinViewModel
-import java.util.Locale
-import kotlin.math.abs
-import kotlin.math.round
 
 @Composable
 fun FavoritesRoute(
@@ -140,6 +140,8 @@ fun FavoritesScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding()
             ) {
                 when (uiState) {
                     is FavoritesUiState.Loading -> {
@@ -342,7 +344,7 @@ private fun ProfileItemCard(
                 val velText = if (profile.velocityFps.isNotBlank()) {
                     val velNum = profile.velocityFps.toFloatOrNull()
                     if (isVelocityMps && velNum != null) {
-                        val mpsVal = (velNum * 0.3048f).let { if (abs(it - round(it)) < 0.05f) it.toInt().toString() else String.format(Locale.US, "%.1f", it) }
+                        val mpsVal = UnitConverterUtil.formatWholeOrDecimal(UnitConverterUtil.fpsToMps(velNum))
                         "$mpsVal m/s"
                     } else {
                         "${profile.velocityFps} fps"

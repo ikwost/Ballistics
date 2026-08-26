@@ -54,7 +54,7 @@ enum class AmmoTrajectoryPreset(
     RIMFIRE_22LR(CaliberPreset.CAL_22LR, 330f, 0.125f, 1.50f, 40);
 
     val defaultMuzzleVelocityFps: Float
-        get() = defaultMuzzleVelocityMps * 3.28084f
+        get() = UnitConverterUtil.mpsToFps(defaultMuzzleVelocityMps)
 
     companion object {
         fun default() = NATO_556_M855
@@ -97,13 +97,13 @@ data class BallisticTrajectoryParams(
         get() = sightHeightInches + riserHeightInches
 
     val muzzleVelocityFps: Float
-        get() = muzzleVelocityMps * 3.2808399f
+        get() = UnitConverterUtil.mpsToFps(muzzleVelocityMps)
 
     val zeroDistanceMeters: Float
-        get() = if (unitSystem.isMetric) zeroDistance else zeroDistance * 0.9144f
+        get() = if (unitSystem.isMetric) zeroDistance else UnitConverterUtil.convertYardsToMeters(zeroDistance)
 
     val sightHeightCm: Float
-        get() = totalSightHeightInches * 2.54f
+        get() = UnitConverterUtil.inchesToCm(totalSightHeightInches)
 }
 
 /**

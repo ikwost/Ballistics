@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
@@ -18,6 +18,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -257,16 +258,14 @@ private fun TrajectoryRowItem(
                             onClick = { onRemoveCustom(pt.distance) },
                             modifier = Modifier
                                 .padding(start = 2.dp)
-                                .height(20.dp)
-                                .width(20.dp)
+                                .minimumInteractiveComponentSize()
+                                .size(24.dp)
                         ) {
                             Icon(
                                 imageVector = BallisticIcons.Close,
                                 contentDescription = stringResource(R.string.cd_remove_custom_distance),
                                 tint = MaterialTheme.colorScheme.outline,
-                                modifier = Modifier
-                                    .height(14.dp)
-                                    .width(14.dp)
+                                modifier = Modifier.size(16.dp)
                             )
                         }
                     }

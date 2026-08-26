@@ -91,7 +91,7 @@ fun BallisticTrajectoryChart(
     val devSymbol = result.params.unitSystem.deviationUnitSymbol
 
     val primaryColor = MaterialTheme.colorScheme.primary
-    val riseColor = Color(0xFF2E7D32)
+    val riseColor = MaterialTheme.colorScheme.tertiary
     val dropColor = MaterialTheme.colorScheme.error
     val gridColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.18f)
     val textLabelColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
@@ -105,6 +105,31 @@ fun BallisticTrajectoryChart(
 
     var inspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
     var retainedInspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
+
+    val densePath = remember { Path() }
+    val riseFillPath = remember { Path() }
+    val riseClipPath = remember { Path() }
+    val dropClipPath = remember { Path() }
+
+    fun findClosestPoint(targetDist: Float): DenseTrajectoryPoint? {
+        if (densePoints.isEmpty()) return null
+        val idx = densePoints.binarySearchBy(targetDist) { it.distance }
+        val exactIdx = if (idx >= 0) {
+            idx
+        } else {
+            val insertion = -idx - 1
+            when {
+                insertion <= 0 -> 0
+                insertion >= densePoints.size -> densePoints.lastIndex
+                else -> {
+                    val prev = densePoints[insertion - 1]
+                    val next = densePoints[insertion]
+                    if (abs(prev.distance - targetDist) <= abs(next.distance - targetDist)) insertion - 1 else insertion
+                }
+            }
+        }
+        return densePoints.getOrNull(exactIdx)
+    }
 
     BallisticSpecCard(
         modifier = modifier.fillMaxWidth(),
@@ -145,7 +170,7 @@ fun BallisticTrajectoryChart(
                                 val maxDist = densePoints.lastOrNull()?.distance ?: 300f
                                 val clampedX = (offset.x - paddingLeft).coerceIn(0f, drawWidth)
                                 val targetDist = (clampedX / drawWidth) * maxDist
-                                inspectPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
+                                inspectPoint = findClosestPoint(targetDist)
                             }
                         }
                     }
@@ -159,7 +184,7 @@ fun BallisticTrajectoryChart(
                                 val maxDist = densePoints.lastOrNull()?.distance ?: 300f
                                 val clampedX = (change.position.x - paddingLeft).coerceIn(0f, drawWidth)
                                 val targetDist = (clampedX / drawWidth) * maxDist
-                                val newPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
+                                val newPoint = findClosestPoint(targetDist)
                                 inspectPoint = newPoint
                                 if (newPoint != null) {
                                     retainedInspectPoint = newPoint
@@ -167,7 +192,8 @@ fun BallisticTrajectoryChart(
                             }
                         }
                     }
-            ) {
+            )
+ {
                 val width = size.width
                 val height = size.height
 
@@ -266,26 +292,35 @@ fun BallisticTrajectoryChart(
                 )
 
                 val progressMaxDist = maxDist * animProgress.value
-                val visibleDensePoints = densePoints.filter { it.distance <= progressMaxDist }
+                var firstPt: DenseTrajectoryPoint? = null
+                var lastPt: DenseTrajectoryPoint? = null
+                var visibleCount = 0
 
-                if (visibleDensePoints.size >= 2) {
-                    val densePath = Path()
-                    val firstPt = visibleDensePoints.first()
-                    densePath.moveTo(getXPx(firstPt.distance), getYPx(getDev(firstPt)))
+                densePath.reset()
+                riseFillPath.reset()
+                riseClipPath.reset()
+                dropClipPath.reset()
 
-                    for (i in 1 until visibleDensePoints.size) {
-                        val pt = visibleDensePoints[i]
+                for (pt in densePoints) {
+                    if (pt.distance > progressMaxDist) break
+                    if (visibleCount == 0) {
+                        firstPt = pt
+                        densePath.moveTo(getXPx(pt.distance), getYPx(getDev(pt)))
+                    } else {
                         densePath.lineTo(getXPx(pt.distance), getYPx(getDev(pt)))
                     }
+                    lastPt = pt
+                    visibleCount++
+                }
 
-                    val riseFillPath = Path().apply { addPath(densePath) }
-                    val lastPt = visibleDensePoints.last()
+                if (visibleCount >= 2 && firstPt != null && lastPt != null) {
+                    riseFillPath.addPath(densePath)
                     riseFillPath.lineTo(getXPx(lastPt.distance), yZeroPx)
                     riseFillPath.lineTo(getXPx(firstPt.distance), yZeroPx)
                     riseFillPath.close()
 
-                    val riseClipRect = Rect(0f, 0f, width, yZeroPx)
-                    clipPath(Path().apply { addRect(riseClipRect) }) {
+                    riseClipPath.addRect(Rect(0f, 0f, width, yZeroPx))
+                    clipPath(riseClipPath) {
                         drawPath(
                             path = riseFillPath,
                             brush = Brush.verticalGradient(
@@ -296,8 +331,8 @@ fun BallisticTrajectoryChart(
                         )
                     }
 
-                    val dropClipRect = Rect(0f, yZeroPx, width, height)
-                    clipPath(Path().apply { addRect(dropClipRect) }) {
+                    dropClipPath.addRect(Rect(0f, yZeroPx, width, height))
+                    clipPath(dropClipPath) {
                         drawPath(
                             path = riseFillPath,
                             brush = Brush.verticalGradient(

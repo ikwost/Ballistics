@@ -1,15 +1,10 @@
-﻿package com.eli.testai.ui.target.components.canvas
+package com.eli.testai.ui.target.components.canvas
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -17,6 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 
 @Composable
 fun TargetCanvasScannerControls(
@@ -45,27 +42,19 @@ fun TargetCanvasScannerControls(
                     strokeWidth = 3.dp
                 )
             } else {
-                IconButton(
-                    onClick = onDiscardScanner,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_target_discard_scan),
-                        tint = MaterialTheme.colorScheme.error
-                    )
-                }
-                IconButton(
-                    onClick = onApproveScanner,
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.Close,
+                    contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_target_discard_scan),
+                    tint = MaterialTheme.colorScheme.error,
+                    onClick = onDiscardScanner
+                )
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.Check,
+                    contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_target_approve_scan),
+                    tint = if (isQuadValid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
                     enabled = isQuadValid,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_target_approve_scan),
-                        tint = if (isQuadValid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                    )
-                }
+                    onClick = onApproveScanner
+                )
             }
         }
     }
