@@ -29,19 +29,26 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentSetOf
+import kotlinx.collections.immutable.toImmutableSet
 
 /**
  * Multi-selection bottom sheet using BallisticSpecBottomSheet and checkboxes.
+ * Hardened with immutable collection stability and Lazy keys/contentType.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> BallisticMultiSelectBottomSheet(
     title: String,
-    items: List<T>,
-    selectedItems: Set<T>,
+    items: ImmutableList<T>,
+    selectedItems: ImmutableSet<T>,
     itemLabel: @Composable (T) -> String,
-    onConfirmSelection: (Set<T>) -> Unit,
-    onDismiss: () -> Unit
+    onConfirmSelection: (ImmutableSet<T>) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
     val currentSelected = remember(selectedItems) {
@@ -51,10 +58,11 @@ fun <T> BallisticMultiSelectBottomSheet(
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title,
+        modifier = modifier,
         trailingAction = {
             BallisticSpecButton(
                 onClick = {
-                    onConfirmSelection(currentSelected.toSet())
+                    onConfirmSelection(currentSelected.toImmutableSet())
                     onDismiss()
                 },
                 text = stringResource(R.string.btn_select),
@@ -67,7 +75,11 @@ fun <T> BallisticMultiSelectBottomSheet(
                 .fillMaxWidth()
                 .height(280.dp)
         ) {
-            items(items) { item ->
+            items(
+                items = items,
+                key = { it.toString() },
+                contentType = { "multi_select_row" }
+            ) { item ->
                 val isChecked = currentSelected.contains(item)
                 Row(
                     modifier = Modifier
@@ -110,8 +122,8 @@ private fun BallisticMultiSelectBottomSheetLightPreview() {
     TestAiTheme(darkTheme = false) {
         BallisticMultiSelectBottomSheet(
             title = "Select Columns",
-            items = listOf("Drop", "Windage", "Velocity", "Energy", "Time"),
-            selectedItems = setOf("Drop", "Velocity"),
+            items = persistentListOf("Drop", "Windage", "Velocity", "Energy", "Time"),
+            selectedItems = persistentSetOf("Drop", "Velocity"),
             itemLabel = { it },
             onConfirmSelection = {},
             onDismiss = {}
@@ -125,12 +137,11 @@ private fun BallisticMultiSelectBottomSheetDarkPreview() {
     TestAiTheme(darkTheme = true) {
         BallisticMultiSelectBottomSheet(
             title = "Select Columns",
-            items = listOf("Drop", "Windage", "Velocity", "Energy", "Time"),
-            selectedItems = setOf("Drop", "Velocity"),
+            items = persistentListOf("Drop", "Windage", "Velocity", "Energy", "Time"),
+            selectedItems = persistentSetOf("Drop", "Velocity"),
             itemLabel = { it },
             onConfirmSelection = {},
             onDismiss = {}
         )
     }
 }
-

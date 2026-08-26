@@ -10,6 +10,9 @@ import com.eli.testai.core.model.AppLanguage
 import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.mapper.flagEmoji
 import com.eli.testai.core.ui.mapper.nativeName
+import kotlinx.collections.immutable.toImmutableList
+
+private val AvailableLanguages = AppLanguage.entries.toImmutableList()
 
 @Composable
 fun LanguagePickerBottomSheet(
@@ -20,7 +23,7 @@ fun LanguagePickerBottomSheet(
     BallisticSpecSelectionListBottomSheet(
         title = stringResource(R.string.language_picker_sheet_title),
         subtitle = stringResource(R.string.language_picker_sheet_subtitle),
-        items = AppLanguage.entries,
+        items = AvailableLanguages,
         selectedItem = currentLanguage,
         onItemSelected = onSelectLanguage,
         itemLabel = { it.nativeName },

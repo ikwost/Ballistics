@@ -1,8 +1,6 @@
 package com.eli.testai.ui.favorites.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -10,10 +8,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
+import kotlinx.collections.immutable.persistentListOf
+
+private val PresetDistances = persistentListOf(25f, 50f, 75f, 100f, 150f, 200f, 250f, 300f, 400f, 500f, 600f, 800f, 1000f)
 
 @Composable
 fun BallisticDistanceSection(
@@ -27,21 +29,20 @@ fun BallisticDistanceSection(
     zeroDistanceErrorMessage: String? = null,
     onInfoClick: (() -> Unit)? = null
 ) {
-    val presetDistances = listOf(25f, 50f, 75f, 100f, 150f, 200f, 250f, 300f, 400f, 500f, 600f, 800f, 1000f)
     val errMin1 = stringResource(R.string.err_min_1)
     val errMax2000 = stringResource(R.string.err_max_2000)
 
     BallisticSpecSection(
         title = stringResource(R.string.section_distance_settings),
-        icon = Icons.Default.Straighten,
+        icon = BallisticIcons.Straighten,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
         BallisticSpecPickerField(
             label = stringResource(R.string.label_target_distance),
             selectedValueText = "$distanceValue ${selectedDistanceUnit.symbol}",
-            options = presetDistances,
-            selectedItem = presetDistances.find { it.toInt().toString() == distanceValue } ?: distanceValue.toFloatOrNull() ?: 100f,
+            options = PresetDistances,
+            selectedItem = PresetDistances.find { it.toInt().toString() == distanceValue } ?: distanceValue.toFloatOrNull() ?: 100f,
             optionLabel = { "${it.toInt()} ${selectedDistanceUnit.symbol}" },
             onOptionSelected = { onDistanceValueChange(it.toInt().toString()) },
             customInputLabel = stringResource(R.string.distance_label_format, selectedDistanceUnit.symbol),
@@ -62,8 +63,8 @@ fun BallisticDistanceSection(
         BallisticSpecPickerField(
             label = stringResource(R.string.optic_zero_distance),
             selectedValueText = "$zeroDistanceValue ${selectedDistanceUnit.symbol}",
-            options = presetDistances,
-            selectedItem = presetDistances.find { it.toInt().toString() == zeroDistanceValue } ?: zeroDistanceValue.toFloatOrNull() ?: 100f,
+            options = PresetDistances,
+            selectedItem = PresetDistances.find { it.toInt().toString() == zeroDistanceValue } ?: zeroDistanceValue.toFloatOrNull() ?: 100f,
             optionLabel = { "${it.toInt()} ${selectedDistanceUnit.symbol}" },
             onOptionSelected = { onZeroDistanceValueChange(it.toInt().toString()) },
             customInputLabel = stringResource(R.string.zero_distance_format, selectedDistanceUnit.symbol),
@@ -110,4 +111,3 @@ private fun BallisticDistanceSectionDarkPreview() {
         )
     }
 }
-

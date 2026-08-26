@@ -6,11 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.ThemeMode
 import com.eli.testai.ui.navigation.AppScreenNavigation
@@ -33,10 +32,7 @@ class MainActivity : ComponentActivity() {
             val startDestination = viewModel.resolveDeepLink(intent)
 
             TestAiTheme(darkTheme = isDark) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
+                BallisticBackground(modifier = Modifier.fillMaxSize()) {
                     AppScreenNavigation(startDestination = startDestination)
                 }
             }

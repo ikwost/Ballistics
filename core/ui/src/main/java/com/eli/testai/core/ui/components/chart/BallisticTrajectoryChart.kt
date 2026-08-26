@@ -1,7 +1,15 @@
-package com.eli.testai.ui.ballistics.components
+package com.eli.testai.core.ui.components.chart
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -9,7 +17,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,11 +25,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -56,6 +59,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTag
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTagVariant
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.AngularCorrectionUnit
 import com.eli.testai.core.model.BallisticTrajectoryResult
 import com.eli.testai.core.model.DenseTrajectoryPoint
@@ -66,15 +73,19 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Modern Jetpack Compose Canvas rendering exterior bullet trajectory.
+ * Modern Jetpack Compose exterior ballistics trajectory visualization chart.
+ * Features animated trajectory curve, interactive touch scrub inspector, line-of-sight reference,
+ * apex/zero indicator markers, and scope click corrections.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun BallisticTrajectoryChartCanvas(
+fun BallisticTrajectoryChart(
     result: BallisticTrajectoryResult,
     modifier: Modifier = Modifier,
     selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA
 ) {
+    val densePoints = result.denseCurvePoints
+    if (densePoints.isEmpty()) return
+
     val isMetric = result.params.unitSystem.isMetric
     val distanceSymbol = result.params.unitSystem.distanceUnitSymbol
     val devSymbol = result.params.unitSystem.deviationUnitSymbol
@@ -86,9 +97,6 @@ fun BallisticTrajectoryChartCanvas(
     val textLabelColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
     val lineOfSightColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
 
-    val densePoints = result.denseCurvePoints
-    if (densePoints.isEmpty()) return
-
     val animProgress = remember { Animatable(0f) }
     LaunchedEffect(result) {
         animProgress.snapTo(0f)
@@ -98,60 +106,17 @@ fun BallisticTrajectoryChartCanvas(
     var inspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
     var retainedInspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-            .padding(horizontal = 12.dp, vertical = 10.dp)
+    BallisticSpecCard(
+        modifier = modifier.fillMaxWidth(),
+        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Top
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.chart_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                val maxDistInt = densePoints.lastOrNull()?.distance?.toInt() ?: 300
-                Text(
-                    text = stringResource(R.string.chart_subtitle_format, distanceSymbol, maxDistInt, distanceSymbol),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier.size(8.dp).clip(CircleShape).background(riseColor)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.legend_rise), style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier.size(8.dp).clip(CircleShape).background(dropColor)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.legend_drop), style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
-                }
-            }
-        }
+        TrajectoryChartHeader(
+            densePoints = densePoints,
+            distanceSymbol = distanceSymbol,
+            riseColor = riseColor,
+            dropColor = dropColor,
+            textLabelColor = textLabelColor
+        )
 
         Spacer(modifier = Modifier.height(6.dp))
 
@@ -172,36 +137,34 @@ fun BallisticTrajectoryChartCanvas(
                 modifier = Modifier
                     .matchParentSize()
                     .pointerInput(densePoints) {
-                        fun updateInspectionPoint(touchX: Float, width: Float, paddingLeft: Float, paddingRight: Float) {
-                            val drawWidth = width - (paddingLeft + paddingRight)
-                            if (drawWidth <= 0f) return
-                            val maxDist = densePoints.lastOrNull()?.distance ?: 300f
-                            val clampedX = (touchX - paddingLeft).coerceIn(0f, drawWidth)
-                            val targetDist = (clampedX / drawWidth) * maxDist
-                            inspectPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
-                        }
-
                         detectTapGestures { offset ->
-                            updateInspectionPoint(offset.x, size.width.toFloat(), 30.dp.toPx(), 8.dp.toPx())
+                            val paddingLeft = 30.dp.toPx()
+                            val paddingRight = 8.dp.toPx()
+                            val drawWidth = size.width - (paddingLeft + paddingRight)
+                            if (drawWidth > 0f) {
+                                val maxDist = densePoints.lastOrNull()?.distance ?: 300f
+                                val clampedX = (offset.x - paddingLeft).coerceIn(0f, drawWidth)
+                                val targetDist = (clampedX / drawWidth) * maxDist
+                                inspectPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
+                            }
                         }
                     }
                     .pointerInput(densePoints) {
-                        fun updateInspectionPoint(touchX: Float, width: Float, paddingLeft: Float, paddingRight: Float) {
-                            val drawWidth = width - (paddingLeft + paddingRight)
-                            if (drawWidth <= 0f) return
-                            val maxDist = densePoints.lastOrNull()?.distance ?: 300f
-                            val clampedX = (touchX - paddingLeft).coerceIn(0f, drawWidth)
-                            val targetDist = (clampedX / drawWidth) * maxDist
-                            val newPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
-                            inspectPoint = newPoint
-                            if (newPoint != null) {
-                                retainedInspectPoint = newPoint
-                            }
-                        }
-
                         detectDragGestures { change, _ ->
                             change.consume()
-                            updateInspectionPoint(change.position.x, size.width.toFloat(), 30.dp.toPx(), 8.dp.toPx())
+                            val paddingLeft = 30.dp.toPx()
+                            val paddingRight = 8.dp.toPx()
+                            val drawWidth = size.width - (paddingLeft + paddingRight)
+                            if (drawWidth > 0f) {
+                                val maxDist = densePoints.lastOrNull()?.distance ?: 300f
+                                val clampedX = (change.position.x - paddingLeft).coerceIn(0f, drawWidth)
+                                val targetDist = (clampedX / drawWidth) * maxDist
+                                val newPoint = densePoints.minByOrNull { abs(it.distance - targetDist) }
+                                inspectPoint = newPoint
+                                if (newPoint != null) {
+                                    retainedInspectPoint = newPoint
+                                }
+                            }
                         }
                     }
             ) {
@@ -241,6 +204,7 @@ fun BallisticTrajectoryChartCanvas(
 
                 val yZeroPx = getYPx(0f)
 
+                // Grid Y Lines & Labels
                 val yStepCount = 4
                 for (i in 0..yStepCount) {
                     val devVal = paddedMinDev + (i * devRange / yStepCount)
@@ -265,6 +229,7 @@ fun BallisticTrajectoryChartCanvas(
                     )
                 }
 
+                // Grid X Lines & Labels
                 val xStepCount = 4
                 for (i in 0..xStepCount) {
                     val distVal = (i * maxDist / xStepCount)
@@ -285,6 +250,7 @@ fun BallisticTrajectoryChartCanvas(
                     )
                 }
 
+                // Line of Sight
                 drawLine(
                     color = lineOfSightColor,
                     start = Offset(paddingLeft, yZeroPx),
@@ -349,6 +315,7 @@ fun BallisticTrajectoryChartCanvas(
                     )
                 }
 
+                // Muzzle Indicator
                 val muzzleX = getXPx(0f)
                 val muzzleY = getYPx(if (isMetric) -result.params.sightHeightCm else -result.params.totalSightHeightInches)
                 drawCircle(
@@ -357,6 +324,7 @@ fun BallisticTrajectoryChartCanvas(
                     center = Offset(muzzleX, muzzleY)
                 )
 
+                // Key Trajectory Discrete Points
                 for (pt in result.points) {
                     if (pt.distance > progressMaxDist) continue
                     val px = getXPx(pt.distance)
@@ -369,7 +337,6 @@ fun BallisticTrajectoryChartCanvas(
                     }
 
                     val radius = if (pt.isZeroDistance) 6.dp.toPx() else 3.5f.dp.toPx()
-
                     drawCircle(
                         color = dotColor,
                         radius = radius,
@@ -385,6 +352,7 @@ fun BallisticTrajectoryChartCanvas(
                     }
                 }
 
+                // Apex Marker
                 val apexDist = result.apexDistance
                 if (apexDist <= progressMaxDist) {
                     val apexPx = getXPx(apexDist)
@@ -402,6 +370,7 @@ fun BallisticTrajectoryChartCanvas(
                     )
                 }
 
+                // Active Touch Inspector Reticle
                 inspectPoint?.let { pt ->
                     val ix = getXPx(pt.distance)
                     val iy = getYPx(getDev(pt))
@@ -440,105 +409,185 @@ fun BallisticTrajectoryChartCanvas(
                 }
             }
 
+            // Animated Inspector Tooltip Callout
             val isLeft = (inspectPoint?.distance ?: retainedInspectPoint?.distance ?: 0f) > ((densePoints.lastOrNull()?.distance ?: 300f) / 2f)
-            val horizontalBias by androidx.compose.animation.core.animateFloatAsState(
+            val horizontalBias by animateFloatAsState(
                 targetValue = if (isLeft) -1f else 1f,
-                animationSpec = androidx.compose.animation.core.spring(
-                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
-                    stiffness = androidx.compose.animation.core.Spring.StiffnessLow
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessLow
                 ),
                 label = "tooltip_alignment"
             )
 
-            androidx.compose.animation.AnimatedVisibility(
+            AnimatedVisibility(
                 visible = inspectPoint != null,
-                enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.95f),
-                exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.95f),
-                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(horizontalBias, -1f))
+                enter = fadeIn() + scaleIn(initialScale = 0.95f),
+                exit = fadeOut() + scaleOut(targetScale = 0.95f),
+                modifier = Modifier.align(BiasAlignment(horizontalBias, -1f))
             ) {
                 retainedInspectPoint?.let { pt ->
-                    val devVal = if (isMetric) pt.deviationCm else pt.deviationInches
-                    val devStr = when {
-                        abs(devVal) < 0.05f -> "0.0 $devSymbol"
-                        devVal > 0f -> "+${"%.1f".format(devVal)} $devSymbol"
-                        else -> "${"%.1f".format(devVal)} $devSymbol"
-                    }
-
-                    val scopeCorrStr = when (selectedCorrectionUnit) {
-                        AngularCorrectionUnit.MOA -> "${"%.1f".format(pt.elevationMOA)} MOA"
-                        AngularCorrectionUnit.MIL -> "${"%.1f".format(pt.elevationMIL)} MIL"
-                        AngularCorrectionUnit.CLICKS_MOA -> "${(pt.elevationMOA / 0.25f).roundToInt()} clk"
-                        AngularCorrectionUnit.CLICKS_MIL -> "${(pt.elevationMIL / 0.10f).roundToInt()} clk"
-                    }
-
-                    val velocityStr = if (isMetric) "${pt.remainingVelocityMps.toInt()} m/s" else "${pt.remainingVelocityFps.toInt()} fps"
-
-                    Card(
-                        modifier = Modifier.padding(top = 4.dp, start = 8.dp, end = 8.dp),
-                    shape = RoundedCornerShape(10.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Column {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = "${pt.distance.toInt()} $distanceSymbol",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = devStr,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (devVal >= 0f) riseColor else dropColor
-                                )
-                            }
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Surface(
-                                    shape = RoundedCornerShape(4.dp),
-                                    color = MaterialTheme.colorScheme.secondaryContainer
-                                ) {
-                                    Text(
-                                        text = scopeCorrStr,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
-                                    )
-                                }
-                                Text(
-                                    text = "$velocityStr • ${pt.flightTimeMs.toInt()}ms",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontSize = 10.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-
-                        IconButton(
-                            onClick = { inspectPoint = null },
-                            modifier = Modifier.size(20.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(com.eli.testai.core.common.R.string.cd_ballistics_clear_inspection),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(14.dp)
-                            )
-                        }
-                    }
+                    TrajectoryInspectorCard(
+                        point = pt,
+                        isMetric = isMetric,
+                        distanceSymbol = distanceSymbol,
+                        devSymbol = devSymbol,
+                        selectedCorrectionUnit = selectedCorrectionUnit,
+                        riseColor = riseColor,
+                        dropColor = dropColor,
+                        onClose = { inspectPoint = null }
+                    )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun TrajectoryChartHeader(
+    densePoints: List<DenseTrajectoryPoint>,
+    distanceSymbol: String,
+    riseColor: Color,
+    dropColor: Color,
+    textLabelColor: Color
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.chart_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            val maxDistInt = densePoints.lastOrNull()?.distance?.toInt() ?: 300
+            Text(
+                text = stringResource(R.string.chart_subtitle_format, distanceSymbol, maxDistInt, distanceSymbol),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 11.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        Column(
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(riseColor)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(stringResource(R.string.legend_rise), style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(dropColor)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(stringResource(R.string.legend_drop), style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, color = textLabelColor)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrajectoryInspectorCard(
+    point: DenseTrajectoryPoint,
+    isMetric: Boolean,
+    distanceSymbol: String,
+    devSymbol: String,
+    selectedCorrectionUnit: AngularCorrectionUnit,
+    riseColor: Color,
+    dropColor: Color,
+    onClose: () -> Unit
+) {
+    val devVal = if (isMetric) point.deviationCm else point.deviationInches
+    val devStr = when {
+        abs(devVal) < 0.05f -> "0.0 $devSymbol"
+        devVal > 0f -> "+${"%.1f".format(devVal)} $devSymbol"
+        else -> "${"%.1f".format(devVal)} $devSymbol"
+    }
+
+    val scopeCorrStr = when (selectedCorrectionUnit) {
+        AngularCorrectionUnit.MOA -> "${"%.1f".format(point.elevationMOA)} MOA"
+        AngularCorrectionUnit.MIL -> "${"%.1f".format(point.elevationMIL)} MIL"
+        AngularCorrectionUnit.CLICKS_MOA -> "${(point.elevationMOA / 0.25f).roundToInt()} clk"
+        AngularCorrectionUnit.CLICKS_MIL -> "${(point.elevationMIL / 0.10f).roundToInt()} clk"
+    }
+
+    val velocityStr = if (isMetric) "${point.remainingVelocityMps.toInt()} m/s" else "${point.remainingVelocityFps.toInt()} fps"
+
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        tonalElevation = 4.dp,
+        shadowElevation = 4.dp,
+        modifier = Modifier.padding(top = 4.dp, start = 8.dp, end = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = "${point.distance.toInt()} $distanceSymbol",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = devStr,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (devVal >= 0f) riseColor else dropColor
+                    )
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    BallisticSpecTag(
+                        label = scopeCorrStr,
+                        variant = BallisticSpecTagVariant.PRIMARY
+                    )
+                    Text(
+                        text = "$velocityStr • ${point.flightTimeMs.toInt()}ms",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontSize = 10.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            IconButton(
+                onClick = onClose,
+                modifier = Modifier.size(20.dp)
+            ) {
+                Icon(
+                    imageVector = BallisticIcons.Close,
+                    contentDescription = stringResource(R.string.cd_ballistics_clear_inspection),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(14.dp)
+                )
             }
         }
     }

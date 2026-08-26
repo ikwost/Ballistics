@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -22,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -50,6 +50,7 @@ fun BallisticSpecButton(
     variant: BallisticSpecButtonVariant = BallisticSpecButtonVariant.PRIMARY,
     loading: Boolean = false,
     enabled: Boolean = true,
+    shape: Shape = MaterialTheme.shapes.medium,
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
     content: (@Composable () -> Unit)? = null
 ) {
@@ -108,7 +109,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
-                shape = RoundedCornerShape(12.dp),
+                shape = shape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -124,7 +125,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
-                shape = RoundedCornerShape(12.dp),
+                shape = shape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -140,7 +141,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
-                shape = RoundedCornerShape(12.dp),
+                shape = shape,
                 border = BorderStroke(
                     1.dp,
                     MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
@@ -159,7 +160,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
-                shape = RoundedCornerShape(12.dp),
+                shape = shape,
                 colors = ButtonDefaults.textButtonColors(
                     contentColor = MaterialTheme.colorScheme.primary
                 ),

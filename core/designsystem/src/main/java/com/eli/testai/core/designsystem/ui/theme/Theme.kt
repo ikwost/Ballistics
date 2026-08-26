@@ -8,7 +8,10 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 
 private val LightColorScheme = lightColorScheme(
     primary = md_theme_light_primary,
@@ -69,13 +72,31 @@ private val DarkColorScheme = darkColorScheme(
     outline = OutlineDark,
     outlineVariant = OutlineVariantDark,
     error = CrimsonRed,
-    onError = OnCrimsonRed
+    onError = OnCrimsonRed,
+    errorContainer = NeonGreenContainer.copy(alpha = 0.3f),
+    onErrorContainer = CrimsonRed
 )
 
+private val LightGradientColors = GradientColors(
+    top = md_theme_light_surfaceContainerLowest,
+    bottom = md_theme_light_surfaceContainerLow,
+    container = md_theme_light_surfaceContainer
+)
+
+private val DarkGradientColors = GradientColors(
+    top = SurfaceContainerLowestDark,
+    bottom = SurfaceDark,
+    container = SurfaceContainerDark
+)
+
+/**
+ * BallisticSpec Master Theme following Now in Android (NiA) design system patterns.
+ * Defaults to curated tactical high-contrast palettes for maximum shooting range visibility.
+ */
 @Composable
 fun TestAiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -87,9 +108,29 @@ fun TestAiTheme(
         else -> LightColorScheme
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    val backgroundTheme = remember(colorScheme) {
+        BackgroundTheme(
+            color = colorScheme.surface,
+            tonalElevation = 2.dp
+        )
+    }
+
+    val gradientColors = remember(darkTheme) {
+        if (darkTheme) DarkGradientColors else LightGradientColors
+    }
+
+    val spacing = remember { Spacing() }
+
+    CompositionLocalProvider(
+        LocalBackgroundTheme provides backgroundTheme,
+        LocalGradientColors provides gradientColors,
+        LocalSpacing provides spacing
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            shapes = BallisticShapes,
+            content = content
+        )
+    }
 }

@@ -1,9 +1,6 @@
 package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBar
@@ -13,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecAutoResizeText
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
@@ -44,13 +41,13 @@ fun BallisticSpecTopAppBar(
             if (onBackClick != null) {
                 BallisticSpecIconButton(
                     onClick = onBackClick,
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    icon = BallisticIcons.ArrowBack,
                     contentDescription = "Navigate back"
                 )
             } else if (onOpenDrawer != null) {
                 BallisticSpecIconButton(
                     onClick = onOpenDrawer,
-                    icon = Icons.Default.Menu,
+                    icon = BallisticIcons.Menu,
                     contentDescription = "Open side menu"
                 )
             }
@@ -60,7 +57,7 @@ fun BallisticSpecTopAppBar(
             if (onBackClick != null && onOpenDrawer != null) {
                 BallisticSpecIconButton(
                     onClick = onOpenDrawer,
-                    icon = Icons.Default.Menu,
+                    icon = BallisticIcons.Menu,
                     contentDescription = "Open side menu"
                 )
             }

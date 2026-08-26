@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,10 +24,14 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.AppLanguage
 import com.eli.testai.core.model.ThemeMode
 import com.eli.testai.core.ui.mapper.flagEmoji
 import com.eli.testai.core.ui.mapper.nativeName
+import kotlinx.collections.immutable.persistentListOf
+
+private val ThemeModes = persistentListOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
 
 @Composable
 fun SettingsAppearanceCard(
@@ -42,7 +43,7 @@ fun SettingsAppearanceCard(
 ) {
     BallisticSpecSection(
         title = stringResource(R.string.settings_category_appearance),
-        icon = Icons.Default.Palette,
+        icon = BallisticIcons.Palette,
         modifier = modifier
     ) {
         Text(
@@ -53,27 +54,20 @@ fun SettingsAppearanceCard(
         )
         Spacer(modifier = Modifier.height(10.dp))
 
-        val themeOptions = listOf(
-            stringResource(R.string.theme_system),
-            stringResource(R.string.theme_light),
-            stringResource(R.string.theme_dark)
-        )
-        val themeSelectedIndex = when (themeMode) {
-            ThemeMode.SYSTEM -> 0
-            ThemeMode.LIGHT -> 1
-            ThemeMode.DARK -> 2
-        }
+        val themeSelectedIndex = ThemeModes.indexOf(themeMode).coerceAtLeast(0)
 
         BallisticSpecSegmentedControl(
-            items = themeOptions,
+            items = ThemeModes,
             selectedIndex = themeSelectedIndex,
-            onItemSelected = { idx ->
-                val selectedMode = when (idx) {
-                    0 -> ThemeMode.SYSTEM
-                    1 -> ThemeMode.LIGHT
-                    else -> ThemeMode.DARK
+            itemLabel = { mode ->
+                when (mode) {
+                    ThemeMode.SYSTEM -> stringResource(R.string.theme_system)
+                    ThemeMode.LIGHT -> stringResource(R.string.theme_light)
+                    ThemeMode.DARK -> stringResource(R.string.theme_dark)
                 }
-                onSelectThemeMode(selectedMode)
+            },
+            onItemSelected = { idx ->
+                onSelectThemeMode(ThemeModes[idx])
             },
             modifier = Modifier.fillMaxWidth()
         )
@@ -96,7 +90,7 @@ fun SettingsAppearanceCard(
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Language,
+                    imageVector = BallisticIcons.Language,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp)
@@ -123,4 +117,3 @@ fun SettingsAppearanceCard(
         }
     }
 }
-

@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,9 +33,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.components.BallisticUnitTextField
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.RiserPreset
@@ -51,7 +48,14 @@ import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.mapper.label
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlin.math.roundToInt
+
+private val ZeroDistances = persistentListOf(25f, 50f, 100f, 200f, 300f, 500f)
+private val AmmoPresets = AmmoTrajectoryPreset.entries.toImmutableList()
+private val RiserPresets = RiserPreset.PRESETS.toImmutableList()
+private val UnitSystemOptions = persistentListOf(MeasurementUnitSystem.IMPERIAL, MeasurementUnitSystem.METRIC)
 
 @Composable
 fun BallisticTableSetupCard(
@@ -59,15 +63,14 @@ fun BallisticTableSetupCard(
     onAction: (BallisticTableUiAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val zeroDistances = listOf(25f, 50f, 100f, 200f, 300f, 500f)
     var isAdvancedExpanded by remember { mutableStateOf(false) }
 
-    Card(
+    BallisticSpecCard(
         modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
     ) {
         Column(
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
@@ -86,13 +89,17 @@ fun BallisticTableSetupCard(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 BallisticSpecSegmentedControl(
-                    items = listOf(
-                        stringResource(R.string.unit_system_imperial_label),
-                        stringResource(R.string.unit_system_metric_label)
-                    ),
+                    items = UnitSystemOptions,
                     selectedIndex = if (state.isMetric) 1 else 0,
+                    itemLabel = { system ->
+                        if (system == MeasurementUnitSystem.METRIC) {
+                            stringResource(R.string.unit_system_metric_label)
+                        } else {
+                            stringResource(R.string.unit_system_imperial_label)
+                        }
+                    },
                     onItemSelected = { index ->
-                        val newSystem = if (index == 1) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
+                        val newSystem = UnitSystemOptions[index]
                         if (newSystem != state.params.unitSystem) {
                             onAction(BallisticTableUiAction.ToggleUnitSystem(newSystem))
                         }
@@ -107,8 +114,8 @@ fun BallisticTableSetupCard(
             BallisticSpecPickerField(
                 label = stringResource(R.string.zero_distance),
                 selectedValueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
-                options = zeroDistances,
-                selectedItem = zeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
+                options = ZeroDistances,
+                selectedItem = ZeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
                 optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
                 onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
                 customInputLabel = stringResource(R.string.zero_distance_format, state.unitSystem.distanceUnitSymbol),
@@ -129,7 +136,7 @@ fun BallisticTableSetupCard(
             BallisticSpecPickerField(
                 label = stringResource(R.string.ammo_preset),
                 selectedValueText = state.params.ammoPreset.displayName,
-                options = AmmoTrajectoryPreset.entries,
+                options = AmmoPresets,
                 selectedItem = state.params.ammoPreset,
                 optionLabel = { it.displayName },
                 onOptionSelected = { onAction(BallisticTableUiAction.SelectAmmoPreset(it)) },
@@ -146,8 +153,8 @@ fun BallisticTableSetupCard(
             BallisticSpecPickerField(
                 label = stringResource(R.string.riser_height),
                 selectedValueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
-                options = RiserPreset.PRESETS,
-                selectedItem = RiserPreset.PRESETS.find { it.heightInches == state.params.riserHeightInches },
+                options = RiserPresets,
+                selectedItem = RiserPresets.find { it.heightInches == state.params.riserHeightInches },
                 optionLabel = { it.label },
                 onOptionSelected = { onAction(BallisticTableUiAction.UpdateRiserHeight(it.heightInches)) },
                 customInputLabel = riserLabelInches,
@@ -270,13 +277,13 @@ fun BallisticTableSetupCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Icon(
-                            imageVector = Icons.Default.KeyboardArrowDown,
+                            imageVector = BallisticIcons.ExpandDown,
                             contentDescription = stringResource(R.string.advanced_parameters),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.Default.KeyboardArrowUp,
+                            imageVector = BallisticIcons.ExpandUp,
                             contentDescription = stringResource(R.string.advanced_parameters),
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -286,4 +293,3 @@ fun BallisticTableSetupCard(
         }
     }
 }
-

@@ -1,4 +1,4 @@
-package com.eli.testai.ui.target.components
+package com.eli.testai.core.ui.components.picker
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -10,18 +10,18 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDropdownChip
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
-import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
-import com.eli.testai.core.ui.components.picker.CustomValueInputContent
-import com.eli.testai.core.ui.components.picker.ParameterExplanation
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Dropdown selector chip integrating BallisticSpecDropdownChip with BallisticPickerBottomSheet and custom value inputs.
+ * Promoted to :core:ui for multi-feature reuse.
  */
 @Composable
 fun <T> BallisticParameterDropdownChip(
     label: String,
     selectedValueText: String,
-    options: List<T>,
+    options: ImmutableList<T>,
     optionLabel: @Composable (T) -> String,
     onOptionSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
@@ -81,7 +81,7 @@ private fun BallisticParameterDropdownChipLightPreview() {
         BallisticParameterDropdownChip(
             label = "Distance",
             selectedValueText = "100.0 yd",
-            options = listOf("100.0 yd", "200.0 yd", "300.0 yd"),
+            options = persistentListOf("100.0 yd", "200.0 yd", "300.0 yd"),
             optionLabel = { it },
             onOptionSelected = {}
         )
@@ -95,10 +95,9 @@ private fun BallisticParameterDropdownChipDarkPreview() {
         BallisticParameterDropdownChip(
             label = "Distance",
             selectedValueText = "100.0 yd",
-            options = listOf("100.0 yd", "200.0 yd", "300.0 yd"),
+            options = persistentListOf("100.0 yd", "200.0 yd", "300.0 yd"),
             optionLabel = { it },
             onOptionSelected = {}
         )
     }
 }
-

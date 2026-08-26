@@ -11,6 +11,13 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.AnalysisMode
+import kotlinx.collections.immutable.persistentListOf
+
+private val AnalysisModes = persistentListOf(
+    AnalysisMode.CALIBRATE_SCALE,
+    AnalysisMode.SET_AIM_POINT,
+    AnalysisMode.MARK_IMPACTS
+)
 
 @Composable
 fun BallisticAnalysisModeSegmentedRow(
@@ -18,28 +25,20 @@ fun BallisticAnalysisModeSegmentedRow(
     onModeSelected: (AnalysisMode) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val modes = listOf(
-        stringResource(R.string.mode_calibrate),
-        stringResource(R.string.mode_aim_point),
-        stringResource(R.string.mode_mark_shots)
-    )
-
-    val selectedIndex = when (currentMode) {
-        AnalysisMode.CALIBRATE_SCALE -> 0
-        AnalysisMode.SET_AIM_POINT -> 1
-        AnalysisMode.MARK_IMPACTS -> 2
-    }
+    val selectedIndex = AnalysisModes.indexOf(currentMode).coerceAtLeast(0)
 
     BallisticSpecSegmentedControl(
-        items = modes,
+        items = AnalysisModes,
         selectedIndex = selectedIndex,
-        onItemSelected = { index ->
-            val mode = when (index) {
-                0 -> AnalysisMode.CALIBRATE_SCALE
-                1 -> AnalysisMode.SET_AIM_POINT
-                else -> AnalysisMode.MARK_IMPACTS
+        itemLabel = { mode ->
+            when (mode) {
+                AnalysisMode.CALIBRATE_SCALE -> stringResource(R.string.mode_calibrate)
+                AnalysisMode.SET_AIM_POINT -> stringResource(R.string.mode_aim_point)
+                AnalysisMode.MARK_IMPACTS -> stringResource(R.string.mode_mark_shots)
             }
-            onModeSelected(mode)
+        },
+        onItemSelected = { index ->
+            onModeSelected(AnalysisModes[index])
         },
         modifier = modifier
             .fillMaxWidth()
@@ -68,4 +67,3 @@ private fun BallisticAnalysisModeSegmentedRowDarkPreview() {
         )
     }
 }
-

@@ -3,8 +3,6 @@ package com.eli.testai.core.ui.components.picker
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -23,7 +21,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Universal Type 2 tactical text field for selecting parameters via BallisticPickerBottomSheet.
@@ -34,7 +35,7 @@ import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 fun <T> BallisticSpecPickerField(
     label: String,
     selectedValueText: String,
-    options: List<T>,
+    options: ImmutableList<T>,
     onOptionSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
     optionLabel: @Composable (T) -> String = { it.toString() },
@@ -62,7 +63,7 @@ fun <T> BallisticSpecPickerField(
             showClearButton = false,
             trailingIcon = {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    imageVector = BallisticIcons.ArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -133,7 +134,7 @@ private fun BallisticSpecPickerFieldLightPreview() {
         BallisticSpecPickerField(
             label = "Ammunition Preset",
             selectedValueText = "5.56 NATO M855 (62gr)",
-            options = listOf("5.56 NATO M855", "7.62 NATO M80", ".300 Blackout"),
+            options = persistentListOf("5.56 NATO M855", "7.62 NATO M80", ".300 Blackout"),
             onOptionSelected = {}
         )
     }
@@ -146,7 +147,7 @@ private fun BallisticSpecPickerFieldDarkPreview() {
         BallisticSpecPickerField(
             label = "Ammunition Preset",
             selectedValueText = "5.56 NATO M855 (62gr)",
-            options = listOf("5.56 NATO M855", "7.62 NATO M80", ".300 Blackout"),
+            options = persistentListOf("5.56 NATO M855", "7.62 NATO M80", ".300 Blackout"),
             onOptionSelected = {}
         )
     }

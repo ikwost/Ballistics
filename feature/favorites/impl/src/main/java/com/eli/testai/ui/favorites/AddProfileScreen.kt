@@ -3,7 +3,6 @@ package com.eli.testai.ui.favorites
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,11 +18,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.RemoveCircleOutline
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -45,13 +39,15 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
 import com.eli.testai.core.designsystem.ui.util.UiText
+import com.eli.testai.core.ui.components.BallisticPhotoAttachmentHeader
 import com.eli.testai.ui.favorites.components.BallisticAmmunitionBallisticsSection
 import com.eli.testai.ui.favorites.components.BallisticDistanceSection
 import com.eli.testai.ui.favorites.components.BallisticFirearmPlatformSection
 import com.eli.testai.ui.favorites.components.BallisticNotesSection
 import com.eli.testai.ui.favorites.components.BallisticOpticsMountingSection
-import com.eli.testai.ui.favorites.components.BallisticProfilePhotoHeader
 import com.eli.testai.ui.favorites.components.BallisticSpecSectionExplanationBottomSheet
 import com.eli.testai.ui.favorites.components.BallisticSpecSectionParamInfoItem
 import com.eli.testai.ui.favorites.util.rememberProfileImageLaunchers
@@ -112,283 +108,285 @@ fun AddProfileScreen(
     val zeroDistanceErrorMessage = uiState.zeroDistanceErrorResId?.let { stringResource(it) }
     val notesErrorMessage = uiState.notesErrorResId?.let { stringResource(it) }
 
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            BallisticSpecTopAppBar(
-                title = if (uiState.isEditing) stringResource(R.string.edit_profile_title) else stringResource(R.string.add_profile_title),
-                onBackClick = { safeNavigateBack() }
-            )
-        },
-        bottomBar = {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                tonalElevation = 6.dp,
-                shadowElevation = 8.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
-                ) {
-                    BallisticSpecButton(
-                        onClick = { viewModel.onAction(AddEditProfileUiAction.SaveProfile) },
-                        text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
-                        icon = Icons.Default.Save,
-                        enabled = uiState.isSaveEnabled,
-                        variant = BallisticSpecButtonVariant.PRIMARY,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding)
-                .imePadding()
-                .background(MaterialTheme.colorScheme.background)
-                .pointerInput(Unit) {
-                    detectTapGestures(onTap = { focusManager.clearFocus() })
-                }
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
-        ) {
-            BallisticProfilePhotoHeader(
-                selectedImageUri = uiState.selectedImageUri,
-                onRequestImagePicker = { viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(true)) },
-                onRemoveImage = { viewModel.onAction(AddEditProfileUiAction.RemoveImage) }
-            )
-
-            BallisticFirearmPlatformSection(
-                profileTitle = uiState.profileTitle,
-                onTitleChange = { viewModel.onAction(AddEditProfileUiAction.TitleChanged(it)) },
-                nameErrorMessage = nameErrorMessage,
-                selectedGunType = uiState.selectedGunType,
-                onGunTypeSelected = { viewModel.onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
-                isMetric = uiState.isMetric,
-                onToggleMetric = { viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem) },
-                onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY)) }
-            )
-
-            BallisticOpticsMountingSection(
-                selectedCaliber = uiState.selectedCaliber,
-                onCaliberSelected = { viewModel.onAction(AddEditProfileUiAction.CaliberSelected(it)) },
-                selectedTurret = uiState.selectedTurret,
-                onTurretSelected = { viewModel.onAction(AddEditProfileUiAction.TurretSelected(it)) },
-                selectedRiser = uiState.selectedRiser,
-                onRiserSelected = { viewModel.onAction(AddEditProfileUiAction.RiserSelected(it)) },
-                onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)) }
-            )
-
-            BallisticDistanceSection(
-                distanceValue = uiState.distanceValue,
-                onDistanceValueChange = { viewModel.onAction(AddEditProfileUiAction.DistanceChanged(it)) },
-                distanceErrorMessage = distanceErrorMessage,
-                selectedDistanceUnit = uiState.selectedDistanceUnit,
-                zeroDistanceValue = uiState.zeroDistanceValue,
-                onZeroDistanceValueChange = { viewModel.onAction(AddEditProfileUiAction.ZeroDistanceChanged(it)) },
-                zeroDistanceErrorMessage = zeroDistanceErrorMessage,
-                onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.DISTANCE_RANGE)) }
-            )
-
-            BallisticAmmunitionBallisticsSection(
-                selectedAmmoPreset = uiState.selectedAmmoPreset,
-                onAmmoPresetSelected = { viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(it)) },
-                bulletGrain = uiState.bulletGrain,
-                onBulletGrainChange = { viewModel.onAction(AddEditProfileUiAction.GrainChanged(it)) },
-                grainErrorMessage = grainErrorMessage,
-                ballisticCoefficient = uiState.ballisticCoefficient,
-                onBallisticCoefficientChange = { viewModel.onAction(AddEditProfileUiAction.BcChanged(it)) },
-                bcErrorMessage = bcErrorMessage,
-                velocityValue = uiState.velocityValue,
-                onVelocityValueChange = { viewModel.onAction(AddEditProfileUiAction.VelocityChanged(it)) },
-                velocityErrorMessage = velocityErrorMessage,
-                isVelocityMps = uiState.isVelocityMps,
-                onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS)) }
-            )
-
-            BallisticNotesSection(
-                notes = uiState.notes,
-                onNotesChange = { viewModel.onAction(AddEditProfileUiAction.NotesChanged(it)) },
-                notesErrorMessage = notesErrorMessage,
-                onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.NOTES)) }
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-        }
-    }
-
-    // --- BottomSheet Pickers & Info ---
-
-    val activeSectionInfo = uiState.activeSectionInfo
-    if (activeSectionInfo != null) {
-        val (titleStr, infoItems) = when (activeSectionInfo) {
-            ProfileSectionInfo.PROFILE_IDENTITY -> {
-                stringResource(R.string.section_profile_identity) to listOf(
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.profile_name_label),
-                        description = UiText.StringResource(R.string.exp_profile_identity_desc)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.firearm_platform_label),
-                        description = UiText.StringResource(R.string.exp_gun_type_what),
-                        influence = UiText.StringResource(R.string.exp_gun_type_influence)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.unit_system),
-                        description = UiText.StringResource(R.string.exp_unit_sys_what),
-                        influence = UiText.StringResource(R.string.exp_unit_sys_influence)
-                    )
+    BallisticBackground {
+        Scaffold(
+            modifier = modifier,
+            topBar = {
+                BallisticSpecTopAppBar(
+                    title = if (uiState.isEditing) stringResource(R.string.edit_profile_title) else stringResource(R.string.add_profile_title),
+                    onBackClick = { safeNavigateBack() }
                 )
-            }
-            ProfileSectionInfo.OPTICS_MOUNTING -> {
-                stringResource(R.string.section_optics_mounting) to listOf(
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.label_caliber),
-                        description = UiText.StringResource(R.string.exp_caliber_what),
-                        influence = UiText.StringResource(R.string.exp_caliber_influence)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.label_turret_clicks),
-                        description = UiText.StringResource(R.string.exp_turret_what),
-                        influence = UiText.StringResource(R.string.exp_turret_influence)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.riser_mount_label),
-                        description = UiText.StringResource(R.string.exp_riser_what),
-                        influence = UiText.StringResource(R.string.exp_riser_influence)
-                    )
-                )
-            }
-            ProfileSectionInfo.DISTANCE_RANGE -> {
-                stringResource(R.string.section_distance_settings) to listOf(
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.label_target_distance),
-                        description = UiText.StringResource(R.string.exp_target_dist_what),
-                        influence = UiText.StringResource(R.string.exp_target_dist_influence)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.optic_zero_distance),
-                        description = UiText.StringResource(R.string.exp_zero_dist_what),
-                        influence = UiText.StringResource(R.string.exp_zero_dist_influence)
-                    )
-                )
-            }
-            ProfileSectionInfo.AMMUNITION_BALLISTICS -> {
-                stringResource(R.string.section_ammunition_ballistics) to listOf(
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.quick_ammo_preset_label),
-                        description = UiText.StringResource(R.string.exp_ammo_what),
-                        influence = UiText.StringResource(R.string.exp_ammo_influence)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.label_bullet_grain),
-                        description = UiText.StringResource(R.string.exp_bullet_grain_desc),
-                        influence = UiText.StringResource(R.string.exp_bullet_grain_influence)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.ballistic_coefficient),
-                        description = UiText.StringResource(R.string.exp_bc_desc),
-                        influence = UiText.StringResource(R.string.exp_bc_influence)
-                    ),
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.muzzle_velocity),
-                        description = UiText.StringResource(R.string.exp_muzzle_velocity_desc),
-                        influence = UiText.StringResource(R.string.exp_muzzle_velocity_influence)
-                    )
-                )
-            }
-            ProfileSectionInfo.NOTES -> {
-                stringResource(R.string.section_notes) to listOf(
-                    BallisticSpecSectionParamInfoItem(
-                        title = UiText.StringResource(R.string.label_notes),
-                        description = UiText.StringResource(R.string.exp_notes_desc)
-                    )
-                )
-            }
-        }
-
-        BallisticSpecSectionExplanationBottomSheet(
-            title = titleStr,
-            items = infoItems,
-            onDismiss = { viewModel.onAction(AddEditProfileUiAction.DismissSectionInfo) }
-        )
-    }
-
-    if (uiState.showImagePickerSheet) {
-        BallisticSpecBottomSheet(
-            onDismissRequest = { viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false)) },
-            title = stringResource(R.string.add_picture)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    BallisticSpecButton(
-                        onClick = {
-                            viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
-                            imageLaunchers.onTakeCameraPhoto()
-                        },
-                        text = stringResource(R.string.take_photo_camera),
-                        icon = Icons.Default.PhotoCamera,
-                        variant = BallisticSpecButtonVariant.PRIMARY,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(56.dp)
-                    )
-
-                    BallisticSpecButton(
-                        onClick = {
-                            viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
-                            imageLaunchers.onPickGalleryPhoto()
-                        },
-                        text = stringResource(R.string.pick_photo_gallery),
-                        icon = Icons.Default.PhotoLibrary,
-                        variant = BallisticSpecButtonVariant.SECONDARY,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(56.dp)
-                    )
-                }
-
-                if (uiState.selectedImageUri != null) {
-                    BallisticSpecButton(
-                        onClick = {
-                            viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
-                            viewModel.onAction(AddEditProfileUiAction.RemoveImage)
-                        },
-                        text = stringResource(R.string.remove_target_photo),
-                        icon = Icons.Default.RemoveCircleOutline,
-                        variant = BallisticSpecButtonVariant.OUTLINED,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        }
-    }
-
-    if (uiState.showDiscardDialog) {
-        BallisticSpecDialog(
-            onDismissRequest = { viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false)) },
-            title = stringResource(R.string.discard_changes_title),
-            message = stringResource(R.string.discard_changes_message),
-            confirmText = stringResource(R.string.delete),
-            onConfirm = {
-                viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false))
-                onNavigateBack()
             },
-            dismissText = stringResource(R.string.cancel),
-            onDismiss = { viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false)) }
-        )
+            bottomBar = {
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    tonalElevation = 6.dp,
+                    shadowElevation = 8.dp,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                    ) {
+                        BallisticSpecButton(
+                            onClick = { viewModel.onAction(AddEditProfileUiAction.SaveProfile) },
+                            text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
+                            icon = BallisticIcons.Save,
+                            enabled = uiState.isSaveEnabled,
+                            variant = BallisticSpecButtonVariant.PRIMARY,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding()
+                    .pointerInput(Unit) {
+                        detectTapGestures(onTap = { focusManager.clearFocus() })
+                    }
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp)
+            ) {
+                BallisticPhotoAttachmentHeader(
+                    selectedImageUri = uiState.selectedImageUri,
+                    onRequestImagePicker = { viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(true)) },
+                    onRemoveImage = { viewModel.onAction(AddEditProfileUiAction.RemoveImage) }
+                )
+
+                BallisticFirearmPlatformSection(
+                    profileTitle = uiState.profileTitle,
+                    onTitleChange = { viewModel.onAction(AddEditProfileUiAction.TitleChanged(it)) },
+                    nameErrorMessage = nameErrorMessage,
+                    selectedGunType = uiState.selectedGunType,
+                    onGunTypeSelected = { viewModel.onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
+                    isMetric = uiState.isMetric,
+                    onToggleMetric = { viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem) },
+                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY)) }
+                )
+
+                BallisticOpticsMountingSection(
+                    selectedCaliber = uiState.selectedCaliber,
+                    onCaliberSelected = { viewModel.onAction(AddEditProfileUiAction.CaliberSelected(it)) },
+                    selectedTurret = uiState.selectedTurret,
+                    onTurretSelected = { viewModel.onAction(AddEditProfileUiAction.TurretSelected(it)) },
+                    selectedRiser = uiState.selectedRiser,
+                    onRiserSelected = { viewModel.onAction(AddEditProfileUiAction.RiserSelected(it)) },
+                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)) }
+                )
+
+                BallisticDistanceSection(
+                    distanceValue = uiState.distanceValue,
+                    onDistanceValueChange = { viewModel.onAction(AddEditProfileUiAction.DistanceChanged(it)) },
+                    distanceErrorMessage = distanceErrorMessage,
+                    selectedDistanceUnit = uiState.selectedDistanceUnit,
+                    zeroDistanceValue = uiState.zeroDistanceValue,
+                    onZeroDistanceValueChange = { viewModel.onAction(AddEditProfileUiAction.ZeroDistanceChanged(it)) },
+                    zeroDistanceErrorMessage = zeroDistanceErrorMessage,
+                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.DISTANCE_RANGE)) }
+                )
+
+                BallisticAmmunitionBallisticsSection(
+                    selectedAmmoPreset = uiState.selectedAmmoPreset,
+                    onAmmoPresetSelected = { viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(it)) },
+                    bulletGrain = uiState.bulletGrain,
+                    onBulletGrainChange = { viewModel.onAction(AddEditProfileUiAction.GrainChanged(it)) },
+                    grainErrorMessage = grainErrorMessage,
+                    ballisticCoefficient = uiState.ballisticCoefficient,
+                    onBallisticCoefficientChange = { viewModel.onAction(AddEditProfileUiAction.BcChanged(it)) },
+                    bcErrorMessage = bcErrorMessage,
+                    velocityValue = uiState.velocityValue,
+                    onVelocityValueChange = { viewModel.onAction(AddEditProfileUiAction.VelocityChanged(it)) },
+                    velocityErrorMessage = velocityErrorMessage,
+                    isVelocityMps = uiState.isVelocityMps,
+                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS)) }
+                )
+
+                BallisticNotesSection(
+                    notes = uiState.notes,
+                    onNotesChange = { viewModel.onAction(AddEditProfileUiAction.NotesChanged(it)) },
+                    notesErrorMessage = notesErrorMessage,
+                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.NOTES)) }
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+        }
+
+        // --- BottomSheet Pickers & Info ---
+
+        val activeSectionInfo = uiState.activeSectionInfo
+        if (activeSectionInfo != null) {
+            val (titleStr, infoItems) = when (activeSectionInfo) {
+                ProfileSectionInfo.PROFILE_IDENTITY -> {
+                    stringResource(R.string.section_profile_identity) to listOf(
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.profile_name_label),
+                            description = UiText.StringResource(R.string.exp_profile_identity_desc)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.firearm_platform_label),
+                            description = UiText.StringResource(R.string.exp_gun_type_what),
+                            influence = UiText.StringResource(R.string.exp_gun_type_influence)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.unit_system),
+                            description = UiText.StringResource(R.string.exp_unit_sys_what),
+                            influence = UiText.StringResource(R.string.exp_unit_sys_influence)
+                        )
+                    )
+                }
+                ProfileSectionInfo.OPTICS_MOUNTING -> {
+                    stringResource(R.string.section_optics_mounting) to listOf(
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.label_caliber),
+                            description = UiText.StringResource(R.string.exp_caliber_what),
+                            influence = UiText.StringResource(R.string.exp_caliber_influence)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.label_turret_clicks),
+                            description = UiText.StringResource(R.string.exp_turret_what),
+                            influence = UiText.StringResource(R.string.exp_turret_influence)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.riser_mount_label),
+                            description = UiText.StringResource(R.string.exp_riser_what),
+                            influence = UiText.StringResource(R.string.exp_riser_influence)
+                        )
+                    )
+                }
+                ProfileSectionInfo.DISTANCE_RANGE -> {
+                    stringResource(R.string.section_distance_settings) to listOf(
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.label_target_distance),
+                            description = UiText.StringResource(R.string.exp_target_dist_what),
+                            influence = UiText.StringResource(R.string.exp_target_dist_influence)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.optic_zero_distance),
+                            description = UiText.StringResource(R.string.exp_zero_dist_what),
+                            influence = UiText.StringResource(R.string.exp_zero_dist_influence)
+                        )
+                    )
+                }
+                ProfileSectionInfo.AMMUNITION_BALLISTICS -> {
+                    stringResource(R.string.section_ammunition_ballistics) to listOf(
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.quick_ammo_preset_label),
+                            description = UiText.StringResource(R.string.exp_ammo_what),
+                            influence = UiText.StringResource(R.string.exp_ammo_influence)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.label_bullet_grain),
+                            description = UiText.StringResource(R.string.exp_bullet_grain_desc),
+                            influence = UiText.StringResource(R.string.exp_bullet_grain_influence)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.ballistic_coefficient),
+                            description = UiText.StringResource(R.string.exp_bc_desc),
+                            influence = UiText.StringResource(R.string.exp_bc_influence)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.muzzle_velocity),
+                            description = UiText.StringResource(R.string.exp_muzzle_velocity_desc),
+                            influence = UiText.StringResource(R.string.exp_muzzle_velocity_influence)
+                        )
+                    )
+                }
+                ProfileSectionInfo.NOTES -> {
+                    stringResource(R.string.section_notes) to listOf(
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.label_notes),
+                            description = UiText.StringResource(R.string.exp_notes_desc)
+                        )
+                    )
+                }
+            }
+
+            BallisticSpecSectionExplanationBottomSheet(
+                title = titleStr,
+                items = infoItems,
+                onDismiss = { viewModel.onAction(AddEditProfileUiAction.DismissSectionInfo) }
+            )
+        }
+
+        if (uiState.showImagePickerSheet) {
+            BallisticSpecBottomSheet(
+                onDismissRequest = { viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false)) },
+                title = stringResource(R.string.add_picture)
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        BallisticSpecButton(
+                            onClick = {
+                                viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
+                                imageLaunchers.onTakeCameraPhoto()
+                            },
+                            text = stringResource(R.string.take_photo_camera),
+                            icon = BallisticIcons.PhotoCamera,
+                            variant = BallisticSpecButtonVariant.PRIMARY,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(56.dp)
+                        )
+
+                        BallisticSpecButton(
+                            onClick = {
+                                viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
+                                imageLaunchers.onPickGalleryPhoto()
+                            },
+                            text = stringResource(R.string.pick_photo_gallery),
+                            icon = BallisticIcons.PhotoLibrary,
+                            variant = BallisticSpecButtonVariant.SECONDARY,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(56.dp)
+                        )
+                    }
+
+                    if (uiState.selectedImageUri != null) {
+                        BallisticSpecButton(
+                            onClick = {
+                                viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
+                                viewModel.onAction(AddEditProfileUiAction.RemoveImage)
+                            },
+                            text = stringResource(R.string.remove_target_photo),
+                            icon = BallisticIcons.RemoveCircle,
+                            variant = BallisticSpecButtonVariant.OUTLINED,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            }
+        }
+
+        if (uiState.showDiscardDialog) {
+            BallisticSpecDialog(
+                onDismissRequest = { viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false)) },
+                title = stringResource(R.string.discard_changes_title),
+                icon = BallisticIcons.Warning,
+                message = stringResource(R.string.discard_changes_message),
+                confirmText = stringResource(R.string.delete),
+                onConfirm = {
+                    viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false))
+                    onNavigateBack()
+                },
+                dismissText = stringResource(R.string.cancel),
+                onDismiss = { viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false)) }
+            )
+        }
     }
 }

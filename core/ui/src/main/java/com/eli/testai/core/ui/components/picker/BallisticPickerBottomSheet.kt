@@ -8,9 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,7 +28,11 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 
 sealed class BallisticPickerWheelEntry<out T> {
     data class Option<T>(val item: T) : BallisticPickerWheelEntry<T>()
@@ -52,11 +53,12 @@ enum class BallisticPickerSheetViewMode {
 @Composable
 fun <T> BallisticPickerBottomSheet(
     title: String,
-    items: List<T>,
+    items: ImmutableList<T>,
     selectedItem: T,
     itemLabel: @Composable (T) -> String,
     onOptionSelected: (T) -> Unit,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
     onCustomClicked: (() -> Unit)? = null,
     customOptionLabel: String? = null,
     customContent: (@Composable (onDismissSheet: () -> Unit) -> Unit)? = null,
@@ -66,12 +68,12 @@ fun <T> BallisticPickerBottomSheet(
     val defaultCustomLabel = stringResource(R.string.custom_option_default)
     val effectiveCustomOptionLabel = customOptionLabel ?: defaultCustomLabel
 
-    val wheelEntries: List<BallisticPickerWheelEntry<T>> = remember(items, hasCustom, effectiveCustomOptionLabel) {
-        val options = items.map { BallisticPickerWheelEntry.Option(it) }
+    val wheelEntries: ImmutableList<BallisticPickerWheelEntry<T>> = remember(items, hasCustom, effectiveCustomOptionLabel) {
+        val options: List<BallisticPickerWheelEntry<T>> = items.map { BallisticPickerWheelEntry.Option(it) }
         if (hasCustom) {
-            options + BallisticPickerWheelEntry.Custom(effectiveCustomOptionLabel)
+            (options + BallisticPickerWheelEntry.Custom(effectiveCustomOptionLabel)).toImmutableList()
         } else {
-            options
+            options.toImmutableList()
         }
     }
 
@@ -119,11 +121,12 @@ fun <T> BallisticPickerBottomSheet(
                 onDismiss()
             }
         },
+        modifier = modifier,
         navigationIcon = if (viewMode != BallisticPickerSheetViewMode.WHEEL_PICKER) {
             {
                 IconButton(onClick = { viewMode = BallisticPickerSheetViewMode.WHEEL_PICKER }) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = BallisticIcons.ArrowBack,
                         contentDescription = stringResource(R.string.cd_back_to_list),
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -140,7 +143,7 @@ fun <T> BallisticPickerBottomSheet(
                 if (viewMode == BallisticPickerSheetViewMode.WHEEL_PICKER && explanation != null) {
                     IconButton(onClick = { viewMode = BallisticPickerSheetViewMode.EXPLANATION }) {
                         Icon(
-                            imageVector = Icons.Default.Info,
+                            imageVector = BallisticIcons.Info,
                             contentDescription = stringResource(R.string.cd_parameter_explanation),
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -211,7 +214,7 @@ private fun BallisticPickerBottomSheetLightPreview() {
     TestAiTheme(darkTheme = false) {
         BallisticPickerBottomSheet(
             title = "Zero Distance",
-            items = listOf("100 m", "200 m", "300 m"),
+            items = persistentListOf("100 m", "200 m", "300 m"),
             selectedItem = "100 m",
             itemLabel = { it },
             onOptionSelected = {},
@@ -226,7 +229,7 @@ private fun BallisticPickerBottomSheetDarkPreview() {
     TestAiTheme(darkTheme = true) {
         BallisticPickerBottomSheet(
             title = "Zero Distance",
-            items = listOf("100 m", "200 m", "300 m"),
+            items = persistentListOf("100 m", "200 m", "300 m"),
             selectedItem = "100 m",
             itemLabel = { it },
             onOptionSelected = {},
@@ -234,4 +237,3 @@ private fun BallisticPickerBottomSheetDarkPreview() {
         )
     }
 }
-

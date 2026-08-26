@@ -23,17 +23,20 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
- * Horizontal scrollable row presenting custom selection cards.
+ * Horizontal scrollable row presenting custom selection cards with parameter stability.
  */
 @Composable
 fun <T> BallisticSpecSelectionRow(
     title: String,
-    options: List<T>,
+    options: ImmutableList<T>,
     selectedOption: T,
     onOptionSelected: (T) -> Unit,
     optionTitle: (T) -> String,
@@ -95,7 +98,7 @@ fun <T> BallisticSpecSelectionRow(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            textAlign = TextAlign.Center,
                             maxLines = 2
                         )
                     }
@@ -111,7 +114,7 @@ private fun BallisticSpecSelectionRowLightPreview() {
     TestAiTheme(darkTheme = false) {
         BallisticSpecSelectionRow(
             title = "Selection Row",
-            options = listOf("Option 1", "Option 2"),
+            options = persistentListOf("Option 1", "Option 2"),
             selectedOption = "Option 1",
             onOptionSelected = {},
             optionTitle = { it },
@@ -126,7 +129,7 @@ private fun BallisticSpecSelectionRowDarkPreview() {
     TestAiTheme(darkTheme = true) {
         BallisticSpecSelectionRow(
             title = "Selection Row",
-            options = listOf("Option 1", "Option 2"),
+            options = persistentListOf("Option 1", "Option 2"),
             selectedOption = "Option 1",
             onOptionSelected = {},
             optionTitle = { it },

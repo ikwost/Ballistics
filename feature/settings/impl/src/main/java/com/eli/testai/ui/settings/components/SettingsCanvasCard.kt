@@ -2,8 +2,6 @@ package com.eli.testai.ui.settings.components
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Style
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -16,6 +14,7 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionRow
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSwitchRow
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.AimDotStyle
 import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.DotColorPreset
@@ -28,6 +27,12 @@ import com.eli.testai.core.ui.components.BallisticDotColorGradientSlider
 import com.eli.testai.core.ui.components.BallisticMoaDotStyleIcon
 import com.eli.testai.core.ui.components.BallisticShotDotStyleIcon
 import com.eli.testai.core.ui.mapper.displayName
+import kotlinx.collections.immutable.toImmutableList
+
+private val CalibrationDotStyles = CalibrationDotStyle.entries.toImmutableList()
+private val AimDotStyles = AimDotStyle.entries.toImmutableList()
+private val ShotDotStyles = ShotDotStyle.entries.toImmutableList()
+private val MoaDotStyles = MoaDotStyle.entries.toImmutableList()
 
 @Composable
 fun SettingsCanvasCard(
@@ -52,13 +57,13 @@ fun SettingsCanvasCard(
 
     BallisticSpecSection(
         title = stringResource(R.string.settings_category_canvas),
-        icon = Icons.Default.Style,
+        icon = BallisticIcons.Style,
         modifier = modifier
     ) {
         // Calibration Dot Style Cards
         BallisticSpecSelectionRow(
             title = stringResource(R.string.calibration_dot_style_title),
-            options = CalibrationDotStyle.entries,
+            options = CalibrationDotStyles,
             selectedOption = settings.calibrationDotStyle,
             onOptionSelected = onSelectCalibrationDotStyle,
             optionTitle = { it.displayName },
@@ -81,7 +86,7 @@ fun SettingsCanvasCard(
         // Aim Point Style Cards
         BallisticSpecSelectionRow(
             title = stringResource(R.string.aim_dot_style_title),
-            options = AimDotStyle.entries,
+            options = AimDotStyles,
             selectedOption = settings.aimDotStyle,
             onOptionSelected = onSelectAimDotStyle,
             optionTitle = { it.displayName },
@@ -101,10 +106,10 @@ fun SettingsCanvasCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Shot Impact Style Cards
+        // Bullet Impact Style Cards
         BallisticSpecSelectionRow(
             title = stringResource(R.string.shot_dot_style_title),
-            options = ShotDotStyle.entries,
+            options = ShotDotStyles,
             selectedOption = settings.shotDotStyle,
             onOptionSelected = onSelectShotDotStyle,
             optionTitle = { it.displayName },
@@ -113,7 +118,7 @@ fun SettingsCanvasCard(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Shot Impact Color Picker
+        // Bullet Impact Color Picker
         BallisticDotColorGradientSlider(
             title = stringResource(R.string.shot_dot_color_title),
             selectedColor = settings.shotDotColor,
@@ -124,10 +129,10 @@ fun SettingsCanvasCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(12.dp))
 
-        // MOA Group Center (MPI) Style Cards
+        // MOA Group Center Style Cards
         BallisticSpecSelectionRow(
             title = stringResource(R.string.moa_dot_style_title),
-            options = MoaDotStyle.entries,
+            options = MoaDotStyles,
             selectedOption = settings.moaDotStyle,
             onOptionSelected = onSelectMoaDotStyle,
             optionTitle = { it.displayName },
@@ -136,7 +141,7 @@ fun SettingsCanvasCard(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // MOA Group Center (MPI) Color Picker
+        // MOA Group Color Picker
         BallisticDotColorGradientSlider(
             title = stringResource(R.string.moa_dot_color_title),
             selectedColor = settings.moaDotColor,
@@ -147,7 +152,7 @@ fun SettingsCanvasCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(4.dp))
 
-        // Canvas Switches
+        // Canvas Interaction Toggles
         BallisticSpecSwitchRow(
             label = stringResource(R.string.show_impact_numbers_label),
             description = stringResource(R.string.show_impact_numbers_desc),
@@ -174,4 +179,3 @@ fun SettingsCanvasCard(
         )
     }
 }
-

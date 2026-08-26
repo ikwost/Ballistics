@@ -7,7 +7,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,6 +28,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
+import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.AnalysisMode
 import com.eli.testai.core.model.PointF
 import com.eli.testai.core.model.TopBarAction
@@ -95,44 +96,43 @@ fun TargetAnalysisScreen(
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null
 ) {
-    when (uiState) {
-        is TargetAnalysisUiState.Loading -> {
-            Box(
-                modifier = modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+    BallisticBackground {
+        when (uiState) {
+            is TargetAnalysisUiState.Loading -> {
+                Box(
+                    modifier = modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                }
             }
-        }
-        is TargetAnalysisUiState.Error -> {
-            Box(
-                modifier = modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(24.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = uiState.message,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyLarge
+            is TargetAnalysisUiState.Error -> {
+                Box(
+                    modifier = modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = uiState.message,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
+            is TargetAnalysisUiState.Success -> {
+                TargetAnalysisSuccessContent(
+                    successState = uiState,
+                    snackbarHostState = snackbarHostState,
+                    visibleTopBarActions = visibleTopBarActions,
+                    hideInlineMetricButtons = hideInlineMetricButtons,
+                    onAction = onAction,
+                    onOpenDrawer = onOpenDrawer,
+                    onNavigateToFavorites = onNavigateToFavorites,
+                    onNavigateToBallisticTable = onNavigateToBallisticTable,
+                    modifier = modifier
                 )
             }
-        }
-        is TargetAnalysisUiState.Success -> {
-            TargetAnalysisSuccessContent(
-                successState = uiState,
-                snackbarHostState = snackbarHostState,
-                visibleTopBarActions = visibleTopBarActions,
-                hideInlineMetricButtons = hideInlineMetricButtons,
-                onAction = onAction,
-                onOpenDrawer = onOpenDrawer,
-                onNavigateToFavorites = onNavigateToFavorites,
-                onNavigateToBallisticTable = onNavigateToBallisticTable,
-                modifier = modifier
-            )
         }
     }
 }
@@ -188,7 +188,6 @@ private fun TargetAnalysisSuccessContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
         ) {
             BallisticAnalysisModeSegmentedRow(
                 currentMode = successState.mode,
@@ -229,7 +228,6 @@ private fun TargetAnalysisSuccessContent(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background)
             ) {
                 var isBottomProximityActive by remember { mutableStateOf(false) }
 
@@ -312,7 +310,7 @@ private fun TargetAnalysisSuccessContent(
 @Preview(name = "Target Analysis Screen - Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun TargetAnalysisScreenPreview() {
-    MaterialTheme {
+    TestAiTheme {
         TargetAnalysisScreen(
             uiState = TargetAnalysisUiState.Success(),
             onAction = {},
@@ -320,5 +318,3 @@ private fun TargetAnalysisScreenPreview() {
         )
     }
 }
-
-

@@ -1,7 +1,9 @@
 package com.eli.testai.core.designsystem.ui.components
 
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,18 +25,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
- * Animated segmented pill tab control with smooth sliding selection indicator and haptic feedback.
+ * Animated segmented pill tab control with smooth sliding selection indicator and tactile haptic feedback.
+ * Implements phase-deferred layout translation and immutable parameter stability.
  */
 @Composable
 fun <T> BallisticSpecSegmentedControl(
-    items: List<T>,
+    items: ImmutableList<T>,
     selectedIndex: Int,
     onItemSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -46,12 +52,9 @@ fun <T> BallisticSpecSegmentedControl(
     val haptic = LocalHapticFeedback.current
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
         modifier = modifier
             .fillMaxWidth()
             .height(48.dp)
@@ -64,19 +67,19 @@ fun <T> BallisticSpecSegmentedControl(
             val segmentWidth = maxWidth / items.size
             val animatedOffset by animateDpAsState(
                 targetValue = segmentWidth * selectedIndex,
-                animationSpec = spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow),
+                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
                 label = "SegmentOffsetAnimation"
             )
 
-            // Animated Selection Indicator Pill
+            // Phase-Deferred Selection Indicator Pill (Avoids Composition Re-runs)
             Box(
                 modifier = Modifier
-                    .offset(x = animatedOffset)
+                    .offset { IntOffset(x = animatedOffset.roundToPx(), y = 0) }
                     .width(segmentWidth)
                     .fillMaxHeight()
                     .background(
                         color = MaterialTheme.colorScheme.primary,
-                        shape = RoundedCornerShape(10.dp)
+                        shape = MaterialTheme.shapes.small
                     )
             )
 
@@ -100,7 +103,7 @@ fun <T> BallisticSpecSegmentedControl(
                                         onItemSelected(index)
                                     }
                                 },
-                                role = androidx.compose.ui.semantics.Role.RadioButton
+                                role = Role.RadioButton
                             ),
                         contentAlignment = Alignment.Center
                     ) {
@@ -125,7 +128,7 @@ private fun BallisticSpecSegmentedControlLightPreview() {
     TestAiTheme(darkTheme = false) {
         Box(modifier = Modifier.padding(16.dp)) {
             BallisticSpecSegmentedControl(
-                items = listOf("Group 1", "Group 2", "Combined"),
+                items = persistentListOf("Group 1", "Group 2", "Combined"),
                 selectedIndex = 0,
                 onItemSelected = {}
             )
@@ -139,7 +142,7 @@ private fun BallisticSpecSegmentedControlDarkPreview() {
     TestAiTheme(darkTheme = true) {
         Box(modifier = Modifier.padding(16.dp)) {
             BallisticSpecSegmentedControl(
-                items = listOf("Group 1", "Group 2", "Combined"),
+                items = persistentListOf("Group 1", "Group 2", "Combined"),
                 selectedIndex = 0,
                 onItemSelected = {}
             )

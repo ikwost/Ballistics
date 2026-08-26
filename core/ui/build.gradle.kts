@@ -28,6 +28,8 @@ dependencies {
     api(project(":core:domain"))
     // Atomic UI Layer
     api(project(":core:designsystem"))
+    api(libs.coil.compose)
+
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

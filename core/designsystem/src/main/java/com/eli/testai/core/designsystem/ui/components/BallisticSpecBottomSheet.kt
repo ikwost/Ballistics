@@ -5,13 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,12 +26,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.BottomSheetShape
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
- * Universal Modal Bottom Sheet container featuring 28dp top corners,
+ * Universal Modal Bottom Sheet container featuring standard top corner shape tokens,
  * glassmorphic surface colors, top bar title header, and action callbacks.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,7 +43,7 @@ fun BallisticSpecBottomSheet(
     navigationIcon: (@Composable () -> Unit)? = null,
     trailingAction: (@Composable () -> Unit)? = null,
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    shape: Shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+    shape: Shape = BottomSheetShape,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
     showDragHandle: Boolean = true,
@@ -58,42 +54,31 @@ fun BallisticSpecBottomSheet(
     val screenHeight = configuration.screenHeightDp.dp
     val maxHeightModifier = if (maxHeightRatio != null) {
         Modifier.heightIn(max = screenHeight * maxHeightRatio)
-    } else Modifier
+    } else {
+        Modifier
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
-        modifier = modifier,
         sheetState = sheetState,
         shape = shape,
         containerColor = containerColor,
         contentColor = contentColor,
-        dragHandle = if (showDragHandle) {
-            {
-                Surface(
-                    modifier = Modifier.padding(vertical = 10.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                    shape = RoundedCornerShape(4.dp)
-                ) {
-                    Spacer(
-                        modifier = Modifier
-                            .width(36.dp)
-                            .height(4.dp)
-                    )
-                }
-            }
-        } else null
+        dragHandle = if (showDragHandle) null else { {} },
+        modifier = modifier
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(maxHeightModifier)
-                .padding(horizontal = 24.dp, vertical = 12.dp)
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 28.dp)
         ) {
             if (title != null || navigationIcon != null || trailingAction != null) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 12.dp),
+                        .padding(bottom = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -106,29 +91,30 @@ fun BallisticSpecBottomSheet(
                             Spacer(modifier = Modifier.width(8.dp))
                         }
                         if (title != null) {
-                            BallisticSpecAutoResizeText(
+                            Text(
                                 text = title,
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                minFontSize = 13.sp
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }
 
                     if (trailingAction != null) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Spacer(modifier = Modifier.width(8.dp))
-                            trailingAction()
+                        trailingAction()
+                    } else {
+                        IconButton(onClick = onDismissRequest) {
+                            Icon(
+                                imageVector = BallisticIcons.Close,
+                                contentDescription = "Close bottom sheet",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
             }
 
             content()
-
-            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
@@ -138,23 +124,13 @@ fun BallisticSpecBottomSheet(
 @Composable
 private fun BallisticSpecBottomSheetLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticSpecBottomSheet(
-            onDismissRequest = {},
-            title = "Ballistic Parameter Selection",
-            trailingAction = {
-                IconButton(onClick = {}) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Close"
-                    )
-                }
+        Surface {
+            BallisticSpecBottomSheet(
+                onDismissRequest = {},
+                title = "Select Distance"
+            ) {
+                Text("Content inside bottom sheet")
             }
-        ) {
-            Text(
-                text = "Bottom sheet body content sample goes here.",
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(vertical = 16.dp)
-            )
         }
     }
 }
@@ -164,23 +140,13 @@ private fun BallisticSpecBottomSheetLightPreview() {
 @Composable
 private fun BallisticSpecBottomSheetDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticSpecBottomSheet(
-            onDismissRequest = {},
-            title = "Ballistic Parameter Selection",
-            trailingAction = {
-                IconButton(onClick = {}) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Close"
-                    )
-                }
+        Surface {
+            BallisticSpecBottomSheet(
+                onDismissRequest = {},
+                title = "Select Distance"
+            ) {
+                Text("Content inside bottom sheet")
             }
-        ) {
-            Text(
-                text = "Bottom sheet body content sample goes here.",
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(vertical = 16.dp)
-            )
         }
     }
 }

@@ -3,8 +3,6 @@ package com.eli.testai.ui.settings.components
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,12 +16,21 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControlRow
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSwitchRow
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.ui.mapper.shortLabel
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
+
+private val UnitSystems = persistentListOf(MeasurementUnitSystem.IMPERIAL, MeasurementUnitSystem.METRIC)
+private val ScaleUnits = persistentListOf(MeasurementUnit.INCHES, MeasurementUnit.CENTIMETERS)
+private val DistanceUnits = persistentListOf(DistanceUnit.YARDS, DistanceUnit.METERS)
+private val TurretIncrements = TurretIncrement.entries.toImmutableList()
+private val VelocityUnits = persistentListOf(VelocityUnit.FEET_PER_SECOND, VelocityUnit.METERS_PER_SECOND)
 
 @Composable
 fun SettingsUnitsCard(
@@ -31,19 +38,19 @@ fun SettingsUnitsCard(
     scaleUnit: MeasurementUnit,
     distanceUnit: DistanceUnit,
     turretIncrement: TurretIncrement,
-    velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND,
     hideInlineMetricButtons: Boolean,
     onSelectUnitSystem: (MeasurementUnitSystem) -> Unit,
     onSelectScaleUnit: (MeasurementUnit) -> Unit,
     onSelectDistanceUnit: (DistanceUnit) -> Unit,
     onSelectTurretIncrement: (TurretIncrement) -> Unit,
-    onSelectVelocityUnit: (VelocityUnit) -> Unit = {},
     onToggleHideInlineMetric: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND,
+    onSelectVelocityUnit: (VelocityUnit) -> Unit = {}
 ) {
     BallisticSpecSection(
         title = stringResource(R.string.settings_category_units),
-        icon = Icons.Default.Straighten,
+        icon = BallisticIcons.Straighten,
         modifier = modifier
     ) {
         Text(
@@ -60,18 +67,20 @@ fun SettingsUnitsCard(
         )
         Spacer(modifier = Modifier.height(10.dp))
 
-        val unitSystemOptions = listOf(
-            stringResource(R.string.unit_system_imperial_full),
-            stringResource(R.string.unit_system_metric_full)
-        )
         val unitSystemSelectedIndex = if (unitSystem == MeasurementUnitSystem.IMPERIAL) 0 else 1
 
         BallisticSpecSegmentedControl(
-            items = unitSystemOptions,
+            items = UnitSystems,
             selectedIndex = unitSystemSelectedIndex,
+            itemLabel = { system ->
+                if (system == MeasurementUnitSystem.IMPERIAL) {
+                    stringResource(R.string.unit_system_imperial_full)
+                } else {
+                    stringResource(R.string.unit_system_metric_full)
+                }
+            },
             onItemSelected = { idx ->
-                val selectedSystem = if (idx == 0) MeasurementUnitSystem.IMPERIAL else MeasurementUnitSystem.METRIC
-                onSelectUnitSystem(selectedSystem)
+                onSelectUnitSystem(UnitSystems[idx])
             },
             modifier = Modifier.fillMaxWidth()
         )
@@ -85,7 +94,7 @@ fun SettingsUnitsCard(
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.scale_unit_override_label),
             selectedText = if (scaleUnit == MeasurementUnit.INCHES) inchesLabel else cmLabel,
-            options = MeasurementUnit.entries,
+            options = ScaleUnits,
             optionLabel = { if (it == MeasurementUnit.INCHES) inchesLabel else cmLabel },
             onOptionSelected = onSelectScaleUnit
         )
@@ -99,7 +108,7 @@ fun SettingsUnitsCard(
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.distance_unit_override_label),
             selectedText = if (distanceUnit == DistanceUnit.YARDS) yardsLabel else metersLabel,
-            options = DistanceUnit.entries,
+            options = DistanceUnits,
             optionLabel = { if (it == DistanceUnit.YARDS) yardsLabel else metersLabel },
             onOptionSelected = onSelectDistanceUnit
         )
@@ -111,7 +120,7 @@ fun SettingsUnitsCard(
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.turret_unit_override_label),
             selectedText = turretIncrement.shortLabel,
-            options = TurretIncrement.entries,
+            options = TurretIncrements,
             optionLabel = { it.shortLabel },
             onOptionSelected = onSelectTurretIncrement
         )
@@ -125,7 +134,7 @@ fun SettingsUnitsCard(
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.velocity_unit_override_label),
             selectedText = if (velocityUnit == VelocityUnit.FEET_PER_SECOND) fpsLabel else mpsLabel,
-            options = VelocityUnit.entries,
+            options = VelocityUnits,
             optionLabel = { if (it == VelocityUnit.FEET_PER_SECOND) fpsLabel else mpsLabel },
             onOptionSelected = onSelectVelocityUnit
         )
@@ -142,5 +151,3 @@ fun SettingsUnitsCard(
         )
     }
 }
-
-

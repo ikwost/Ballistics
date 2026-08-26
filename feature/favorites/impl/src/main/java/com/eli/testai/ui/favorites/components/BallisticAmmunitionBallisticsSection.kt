@@ -3,8 +3,6 @@ package com.eli.testai.ui.favorites.components
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Balance
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -15,11 +13,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.core.ui.mapper.displayName
+import kotlinx.collections.immutable.toImmutableList
+
+private val AmmoPresets = AmmoTrajectoryPreset.entries.toImmutableList()
 
 @Composable
 fun BallisticAmmunitionBallisticsSection(
@@ -42,14 +44,14 @@ fun BallisticAmmunitionBallisticsSection(
 
     BallisticSpecSection(
         title = stringResource(R.string.section_ammunition_ballistics),
-        icon = Icons.Default.Balance,
+        icon = BallisticIcons.Balance,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
         BallisticSpecPickerField(
             label = stringResource(R.string.quick_ammo_preset_label),
             selectedValueText = selectedAmmoPreset?.displayName ?: stringResource(R.string.custom_load_spec),
-            options = AmmoTrajectoryPreset.entries,
+            options = AmmoPresets,
             selectedItem = selectedAmmoPreset ?: AmmoTrajectoryPreset.default(),
             optionLabel = { it.displayName },
             onOptionSelected = onAmmoPresetSelected,
@@ -103,9 +105,9 @@ private fun BallisticAmmunitionBallisticsSectionLightPreview() {
             onBulletGrainChange = {},
             ballisticCoefficient = "0.304",
             onBallisticCoefficientChange = {},
-            velocityValue = "930",
+            velocityValue = "3050",
             onVelocityValueChange = {},
-            isVelocityMps = true
+            isVelocityMps = false
         )
     }
 }
@@ -121,10 +123,9 @@ private fun BallisticAmmunitionBallisticsSectionDarkPreview() {
             onBulletGrainChange = {},
             ballisticCoefficient = "0.304",
             onBallisticCoefficientChange = {},
-            velocityValue = "930",
+            velocityValue = "3050",
             onVelocityValueChange = {},
-            isVelocityMps = true
+            isVelocityMps = false
         )
     }
 }
-

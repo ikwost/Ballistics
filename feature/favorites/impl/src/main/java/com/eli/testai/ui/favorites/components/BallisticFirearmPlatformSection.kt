@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,10 +19,16 @@ import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.testai.core.ui.mapper.displayName
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
+
+private val GunTypes = GunTypePreset.entries.toImmutableList()
+private val MetricToggleOptions = persistentListOf(false, true)
 
 @Composable
 fun BallisticFirearmPlatformSection(
@@ -42,7 +46,7 @@ fun BallisticFirearmPlatformSection(
 
     BallisticSpecSection(
         title = stringResource(R.string.section_profile_identity),
-        icon = Icons.Default.Shield,
+        icon = BallisticIcons.Shield,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
@@ -59,7 +63,7 @@ fun BallisticFirearmPlatformSection(
         BallisticSpecPickerField(
             label = stringResource(R.string.firearm_platform_label),
             selectedValueText = selectedGunType.displayName,
-            options = GunTypePreset.entries,
+            options = GunTypes,
             selectedItem = selectedGunType,
             optionLabel = { it.displayName },
             onOptionSelected = onGunTypeSelected,
@@ -74,11 +78,12 @@ fun BallisticFirearmPlatformSection(
             )
             Spacer(modifier = Modifier.height(6.dp))
             BallisticSpecSegmentedControl(
-                items = listOf(
-                    stringResource(R.string.unit_system_imperial_label),
-                    stringResource(R.string.unit_system_metric_label)
-                ),
+                items = MetricToggleOptions,
                 selectedIndex = if (isMetric) 1 else 0,
+                itemLabel = { metric ->
+                    if (metric) stringResource(R.string.unit_system_metric_label)
+                    else stringResource(R.string.unit_system_imperial_label)
+                },
                 onItemSelected = { index ->
                     if ((index == 1 && !isMetric) || (index == 0 && isMetric)) {
                         onToggleMetric()
@@ -120,4 +125,3 @@ private fun BallisticFirearmPlatformSectionDarkPreview() {
         )
     }
 }
-

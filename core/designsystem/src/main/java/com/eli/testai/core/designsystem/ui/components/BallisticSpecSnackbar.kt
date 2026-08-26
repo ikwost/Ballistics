@@ -7,13 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -30,8 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.core.designsystem.ui.theme.AmberGold
-import com.eli.testai.core.designsystem.ui.theme.NeonGreen
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
@@ -100,29 +92,29 @@ fun BallisticSpecSnackbar(
 ) {
     val (icon, iconTint, borderColor) = when (visualType) {
         SnackbarVisualType.INFO -> Triple(
-            Icons.Default.Info,
+            BallisticIcons.Info,
             MaterialTheme.colorScheme.primary,
             MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
         )
         SnackbarVisualType.SUCCESS -> Triple(
-            Icons.Default.CheckCircle,
-            NeonGreen,
-            NeonGreen.copy(alpha = 0.6f)
+            BallisticIcons.CheckCircle,
+            MaterialTheme.colorScheme.primary,
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
         )
         SnackbarVisualType.WARNING -> Triple(
-            Icons.Default.Warning,
-            AmberGold,
-            AmberGold.copy(alpha = 0.6f)
+            BallisticIcons.Warning,
+            MaterialTheme.colorScheme.tertiary,
+            MaterialTheme.colorScheme.tertiary.copy(alpha = 0.6f)
         )
         SnackbarVisualType.ERROR -> Triple(
-            Icons.Default.Error,
+            BallisticIcons.Warning,
             MaterialTheme.colorScheme.error,
             MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
         )
     }
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = containerColor,
         border = BorderStroke(1.dp, borderColor),
         shadowElevation = 6.dp,
@@ -164,7 +156,7 @@ fun BallisticSpecSnackbar(
                 Spacer(modifier = Modifier.width(4.dp))
                 IconButton(onClick = onDismissClick) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = BallisticIcons.Close,
                         contentDescription = "Dismiss notification",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )

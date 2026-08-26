@@ -21,31 +21,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddAPhoto
-import androidx.compose.material.icons.filled.Adjust
-import androidx.compose.material.icons.filled.Analytics
-import androidx.compose.material.icons.filled.DocumentScanner
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.GridOn
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.RemoveCircleOutline
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
-import androidx.compose.material3.NavigationDrawerItem
-import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,8 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -66,6 +45,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDrawerExpandableItem
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDrawerItem
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.ui.mapper.displayName
@@ -73,7 +55,7 @@ import com.eli.testai.ui.navigation.AppDestinations
 import kotlinx.coroutines.launch
 
 /**
- * Gmail-style Modal Side Navigation Drawer component with expandable "Add target picture" dropdown menu.
+ * Modern side navigation drawer component using BallisticSpec atomic drawer items and centralized icons.
  */
 @Composable
 fun AppNavigationDrawer(
@@ -134,7 +116,7 @@ fun AppNavigationDrawer(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Default.Adjust,
+                                    imageVector = BallisticIcons.Adjust,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(24.dp)
@@ -161,7 +143,7 @@ fun AppNavigationDrawer(
 
                     // Active Profile Card
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = MaterialTheme.shapes.medium,
                         color = MaterialTheme.colorScheme.surfaceContainer,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                         modifier = Modifier
@@ -192,7 +174,7 @@ fun AppNavigationDrawer(
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
-                                            imageVector = Icons.Default.Star,
+                                            imageVector = BallisticIcons.Star,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(20.dp)
@@ -244,9 +226,9 @@ fun AppNavigationDrawer(
                         modifier = Modifier.padding(start = 12.dp, bottom = 8.dp)
                     )
 
-                    DrawerItem(
+                    BallisticSpecDrawerItem(
                         label = stringResource(R.string.menu_target_analysis),
-                        icon = Icons.Default.Analytics,
+                        icon = BallisticIcons.Analytics,
                         selected = currentRoute == AppDestinations.TargetAnalysis,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -254,9 +236,9 @@ fun AppNavigationDrawer(
                         }
                     )
 
-                    DrawerItem(
+                    BallisticSpecDrawerItem(
                         label = stringResource(R.string.ballistic_table_title),
-                        icon = Icons.Default.TableChart,
+                        icon = BallisticIcons.TableChart,
                         selected = currentRoute == AppDestinations.BallisticTable,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -264,9 +246,9 @@ fun AppNavigationDrawer(
                         }
                     )
 
-                    DrawerItem(
+                    BallisticSpecDrawerItem(
                         label = stringResource(R.string.favorites_title),
-                        icon = Icons.Default.Favorite,
+                        icon = BallisticIcons.Favorite,
                         selected = currentRoute == AppDestinations.Favorites,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -288,9 +270,9 @@ fun AppNavigationDrawer(
                     )
 
                     if (onToggleGroupRow != null) {
-                        DrawerItem(
+                        BallisticSpecDrawerItem(
                             label = stringResource(R.string.toggle_group_row_cd),
-                            icon = Icons.Default.Layers,
+                            icon = BallisticIcons.Layers,
                             selected = showGroupRow,
                             onClick = {
                                 scope.launch { drawerState.close() }
@@ -300,9 +282,9 @@ fun AppNavigationDrawer(
                     }
 
                     if (onToggleTargetGrid != null) {
-                        DrawerItem(
+                        BallisticSpecDrawerItem(
                             label = stringResource(R.string.toggle_grid_cd),
-                            icon = Icons.Default.GridOn,
+                            icon = BallisticIcons.GridOn,
                             selected = showTargetGrid,
                             onClick = {
                                 scope.launch { drawerState.close() }
@@ -312,9 +294,9 @@ fun AppNavigationDrawer(
                     }
 
                     // --- Expandable "Add Target Picture" Dropdown Group ---
-                    DrawerExpandableGroupItem(
+                    BallisticSpecDrawerExpandableItem(
                         label = stringResource(R.string.menu_add_target_photo),
-                        icon = Icons.Default.AddAPhoto,
+                        icon = BallisticIcons.AddPhoto,
                         isExpanded = isAddPhotoExpanded,
                         onToggleExpand = { isAddPhotoExpanded = !isAddPhotoExpanded }
                     )
@@ -325,9 +307,9 @@ fun AppNavigationDrawer(
                         exit = shrinkVertically() + fadeOut()
                     ) {
                         Column(modifier = Modifier.padding(start = 16.dp)) {
-                            DrawerItem(
+                            BallisticSpecDrawerItem(
                                 label = stringResource(R.string.scan_target_mlkit),
-                                icon = Icons.Default.DocumentScanner,
+                                icon = BallisticIcons.DocumentScanner,
                                 selected = false,
                                 onClick = {
                                     scope.launch { drawerState.close() }
@@ -335,9 +317,9 @@ fun AppNavigationDrawer(
                                 }
                             )
 
-                            DrawerItem(
+                            BallisticSpecDrawerItem(
                                 label = stringResource(R.string.take_photo_camera),
-                                icon = Icons.Default.PhotoCamera,
+                                icon = BallisticIcons.PhotoCamera,
                                 selected = false,
                                 onClick = {
                                     scope.launch { drawerState.close() }
@@ -345,9 +327,9 @@ fun AppNavigationDrawer(
                                 }
                             )
 
-                            DrawerItem(
+                            BallisticSpecDrawerItem(
                                 label = stringResource(R.string.pick_photo_gallery),
-                                icon = Icons.Default.PhotoLibrary,
+                                icon = BallisticIcons.PhotoLibrary,
                                 selected = false,
                                 onClick = {
                                     scope.launch { drawerState.close() }
@@ -356,9 +338,9 @@ fun AppNavigationDrawer(
                             )
 
                             if (targetImageUri != null) {
-                                DrawerItem(
+                                BallisticSpecDrawerItem(
                                     label = stringResource(R.string.remove_target_photo),
-                                    icon = Icons.Default.RemoveCircleOutline,
+                                    icon = BallisticIcons.RemoveCircle,
                                     selected = false,
                                     isDestructive = true,
                                     onClick = {
@@ -370,9 +352,9 @@ fun AppNavigationDrawer(
                         }
                     }
 
-                    DrawerItem(
+                    BallisticSpecDrawerItem(
                         label = stringResource(R.string.reset_calibration),
-                        icon = Icons.Default.Refresh,
+                        icon = BallisticIcons.Refresh,
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -380,9 +362,9 @@ fun AppNavigationDrawer(
                         }
                     )
 
-                    DrawerItem(
+                    BallisticSpecDrawerItem(
                         label = stringResource(R.string.settings_title),
-                        icon = Icons.Default.Settings,
+                        icon = BallisticIcons.Settings,
                         selected = currentRoute == AppDestinations.Settings,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -406,98 +388,3 @@ fun AppNavigationDrawer(
         content = content
     )
 }
-
-@Composable
-private fun DrawerExpandableGroupItem(
-    label: String,
-    icon: ImageVector,
-    isExpanded: Boolean,
-    onToggleExpand: () -> Unit
-) {
-    NavigationDrawerItem(
-        label = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        },
-        icon = {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(22.dp)
-            )
-        },
-        badge = {
-            Icon(
-                imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp)
-            )
-        },
-        selected = false,
-        onClick = onToggleExpand,
-        shape = RoundedCornerShape(12.dp),
-        colors = NavigationDrawerItemDefaults.colors(
-            unselectedContainerColor = Color.Transparent
-        ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 2.dp)
-    )
-}
-
-@Composable
-private fun DrawerItem(
-    label: String,
-    icon: ImageVector,
-    selected: Boolean,
-    isDestructive: Boolean = false,
-    onClick: () -> Unit
-) {
-    val iconColor = when {
-        isDestructive -> MaterialTheme.colorScheme.error
-        selected -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    val textColor = when {
-        isDestructive -> MaterialTheme.colorScheme.error
-        selected -> MaterialTheme.colorScheme.onSurface
-        else -> MaterialTheme.colorScheme.onSurface
-    }
-
-    NavigationDrawerItem(
-        label = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = textColor
-            )
-        },
-        icon = {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = iconColor,
-                modifier = Modifier.size(22.dp)
-            )
-        },
-        selected = selected,
-        onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        colors = NavigationDrawerItemDefaults.colors(
-            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-            unselectedContainerColor = Color.Transparent
-        ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 2.dp)
-    )
-}
-
-

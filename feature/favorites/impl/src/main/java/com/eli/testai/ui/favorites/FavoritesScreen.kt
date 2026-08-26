@@ -1,7 +1,6 @@
 package com.eli.testai.ui.favorites
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,22 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Adjust
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -34,9 +23,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -54,15 +42,21 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecEmptyState
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTag
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecTagVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
+import com.eli.testai.core.model.CaliberPreset
+import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.model.velocityUnit
 import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.core.ui.mapper.displayName
@@ -110,6 +104,7 @@ fun FavoritesScreen(
 ) {
     var profileToDelete by remember { mutableStateOf<ShootingProfile?>(null) }
     val lazyListState = rememberLazyListState()
+    val isExpanded by remember { derivedStateOf { !lazyListState.isScrollInProgress } }
     val snackbarHostState = remember { SnackbarHostState() }
 
     val userMessages = (uiState as? FavoritesUiState.Loaded)?.userMessages ?: emptyList()
@@ -119,148 +114,113 @@ fun FavoritesScreen(
         onMessageConsumed = { onAction(FavoritesUiAction.MessageConsumed(it)) }
     )
 
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            BallisticSpecTopAppBar(
-                title = stringResource(R.string.favorites_title),
-                onBackClick = onNavigateBack
-            )
-        },
-        snackbarHost = { BallisticSnackbarHost(hostState = snackbarHostState) },
-        floatingActionButton = {
-            val isExpanded = !lazyListState.isScrollInProgress
-            ExtendedFloatingActionButton(
-                onClick = onNavigateToAddProfile,
-                expanded = isExpanded,
-                icon = { Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_profile_title)) },
-                text = { Text(text = stringResource(R.string.add_profile_title), fontWeight = FontWeight.Bold) },
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                shape = RoundedCornerShape(16.dp)
-            )
-        }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
-        ) {
-            when (uiState) {
-                is FavoritesUiState.Loading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+    BallisticBackground {
+        Scaffold(
+            modifier = modifier,
+            topBar = {
+                BallisticSpecTopAppBar(
+                    title = stringResource(R.string.favorites_title),
+                    onBackClick = onNavigateBack
+                )
+            },
+            snackbarHost = { BallisticSnackbarHost(hostState = snackbarHostState) },
+            floatingActionButton = {
+                ExtendedFloatingActionButton(
+                    onClick = onNavigateToAddProfile,
+                    expanded = isExpanded,
+                    icon = { Icon(BallisticIcons.Add, contentDescription = stringResource(R.string.add_profile_title)) },
+                    text = { Text(text = stringResource(R.string.add_profile_title), fontWeight = FontWeight.Bold) },
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    shape = MaterialTheme.shapes.large
+                )
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                when (uiState) {
+                    is FavoritesUiState.Loading -> {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                        }
                     }
-                }
-                is FavoritesUiState.Error -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(R.string.err_generic_prefix, uiState.message),
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    }
-                }
-                is FavoritesUiState.Loaded -> {
-                    if (uiState.profiles.isEmpty()) {
+                    is FavoritesUiState.Error -> {
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(24.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Surface(
-                                    shape = RoundedCornerShape(24.dp),
-                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
-                                    modifier = Modifier.size(96.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            imageVector = Icons.Default.Star,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(48.dp),
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.height(24.dp))
-                                Text(
-                                    text = stringResource(R.string.empty_favorites_title),
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = stringResource(R.string.empty_favorites_subtitle),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 16.dp)
-                                )
-                                Spacer(modifier = Modifier.height(24.dp))
-                                BallisticSpecButton(
-                                    onClick = onNavigateToAddProfile,
-                                    text = stringResource(R.string.add_profile_title),
-                                    icon = Icons.Default.Add,
-                                    variant = BallisticSpecButtonVariant.PRIMARY,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
+                            Text(
+                                text = stringResource(R.string.err_generic_prefix, uiState.message),
+                                color = MaterialTheme.colorScheme.error
+                            )
                         }
-                    } else {
-                        LazyColumn(
-                            state = lazyListState,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            items(
-                                items = uiState.profiles,
-                                key = { it.id }
-                            ) { profile ->
-                                val isActive = profile.id == uiState.activeProfileId
-                                ProfileItemCard(
-                                    profile = profile,
-                                    isActive = isActive,
-                                    onSelect = { onSelectProfile(profile) },
-                                    onEdit = { onNavigateToEditProfile(profile) },
-                                    onDelete = { profileToDelete = profile }
-                                )
+                    }
+                    is FavoritesUiState.Loaded -> {
+                        if (uiState.profiles.isEmpty()) {
+                            BallisticSpecEmptyState(
+                                icon = BallisticIcons.Star,
+                                title = stringResource(R.string.empty_favorites_title),
+                                subtitle = stringResource(R.string.empty_favorites_subtitle),
+                                primaryActionText = stringResource(R.string.add_profile_title),
+                                onPrimaryAction = onNavigateToAddProfile,
+                                primaryActionIcon = BallisticIcons.Add,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(24.dp)
+                            )
+                        } else {
+                            LazyColumn(
+                                state = lazyListState,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                items(
+                                    items = uiState.profiles,
+                                    key = { it.id },
+                                    contentType = { "profile_card" }
+                                ) { profile ->
+                                    val isActive = profile.id == uiState.activeProfileId
+                                    ProfileItemCard(
+                                        profile = profile,
+                                        isActive = isActive,
+                                        onSelect = { onSelectProfile(profile) },
+                                        onEdit = { onNavigateToEditProfile(profile) },
+                                        onDelete = { profileToDelete = profile }
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
         }
-    }
 
-    // Delete Confirmation Dialog
-    profileToDelete?.let { profile ->
-        BallisticSpecDialog(
-            onDismissRequest = { profileToDelete = null },
-            title = stringResource(R.string.delete_profile_title),
-            message = stringResource(R.string.delete_profile_confirm_msg, profile.title),
-            confirmText = stringResource(R.string.delete),
-            onConfirm = {
-                onAction(FavoritesUiAction.DeleteProfile(profile.id))
-                profileToDelete = null
-            },
-            dismissText = stringResource(R.string.cancel),
-            onDismiss = { profileToDelete = null }
-        )
+        // Delete Confirmation Dialog
+        profileToDelete?.let { profile ->
+            BallisticSpecDialog(
+                onDismissRequest = { profileToDelete = null },
+                title = stringResource(R.string.delete_profile_title),
+                icon = BallisticIcons.Delete,
+                message = stringResource(R.string.delete_profile_confirm_msg, profile.title),
+                confirmText = stringResource(R.string.delete),
+                onConfirm = {
+                    onAction(FavoritesUiAction.DeleteProfile(profile.id))
+                    profileToDelete = null
+                },
+                dismissText = stringResource(R.string.cancel),
+                onDismiss = { profileToDelete = null }
+            )
+        }
     }
 }
 
@@ -310,7 +270,7 @@ private fun ProfileItemCard(
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .size(36.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(MaterialTheme.shapes.small)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                     }
@@ -324,19 +284,18 @@ private fun ProfileItemCard(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     BallisticSpecIconButton(
                         onClick = onEdit,
-                        icon = Icons.Default.Edit,
+                        icon = BallisticIcons.Edit,
                         contentDescription = stringResource(R.string.edit_profile_title),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     BallisticSpecIconButton(
                         onClick = onDelete,
-                        icon = Icons.Default.Delete,
+                        icon = BallisticIcons.Delete,
                         contentDescription = stringResource(R.string.delete_profile_title),
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f)
                     )
@@ -350,52 +309,36 @@ private fun ProfileItemCard(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 if (isActive) {
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.primary
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.size(12.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.active_profile_badge),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimary
-                            )
-                        }
-                    }
+                    BallisticSpecTag(
+                        label = stringResource(R.string.active_profile_badge),
+                        icon = BallisticIcons.CheckCircle,
+                        variant = BallisticSpecTagVariant.PRIMARY
+                    )
                 }
 
                 val gunTypePreset = GunTypePreset.fromValue(profile.gunTypeName)
                 val gunTypeName = gunTypePreset.displayName.substringBefore(" / ")
-                ProfileSpecBadge(
-                    icon = Icons.Default.Adjust,
-                    label = gunTypeName
+                BallisticSpecTag(
+                    label = gunTypeName,
+                    icon = BallisticIcons.Target,
+                    variant = BallisticSpecTagVariant.TONAL
                 )
 
-                val caliberPreset = com.eli.testai.core.model.CaliberPreset.fromValue(profile.caliberName)
+                val caliberPreset = CaliberPreset.fromValue(profile.caliberName)
                 val caliberLabel = caliberPreset.displayName.substringBefore(" / ").substringBefore(" (")
-                ProfileSpecBadge(
-                    icon = Icons.Default.Adjust,
-                    label = caliberLabel
+                BallisticSpecTag(
+                    label = caliberLabel,
+                    icon = BallisticIcons.Target,
+                    variant = BallisticSpecTagVariant.TONAL
                 )
 
-                val isDistanceMetric = profile.distanceUnitName == com.eli.testai.core.model.DistanceUnit.METERS.name
+                val isDistanceMetric = profile.distanceUnitName == DistanceUnit.METERS.name
                 val distanceText = if (isDistanceMetric) {
                     "${profile.distanceYards.toInt()} m"
                 } else {
                     "${profile.distanceYards.toInt()} yd"
                 }
-                val isVelocityMps = profile.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND
+                val isVelocityMps = profile.velocityUnit == VelocityUnit.METERS_PER_SECOND
                 val velText = if (profile.velocityFps.isNotBlank()) {
                     val velNum = profile.velocityFps.toFloatOrNull()
                     if (isVelocityMps && velNum != null) {
@@ -416,48 +359,12 @@ private fun ProfileItemCard(
                     }
                 }
 
-                ProfileSpecBadge(
-                    icon = Icons.Default.Straighten,
-                    label = combinedMetricSummary
+                BallisticSpecTag(
+                    label = combinedMetricSummary,
+                    icon = BallisticIcons.Straighten,
+                    variant = BallisticSpecTagVariant.OUTLINED
                 )
             }
         }
     }
 }
-
-@Composable
-private fun ProfileSpecBadge(
-    icon: ImageVector,
-    label: String,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        shape = RoundedCornerShape(6.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
-        modifier = modifier
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(12.dp)
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
-
-

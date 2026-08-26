@@ -1,14 +1,13 @@
 package com.eli.testai.ui.favorites.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.CaliberPreset
 import com.eli.testai.core.model.RiserPreset
@@ -18,8 +17,13 @@ import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.mapper.label
 import com.eli.testai.core.ui.mapper.shortLabel
+import kotlinx.collections.immutable.toImmutableList
 import kotlin.math.abs
 import kotlin.math.roundToInt
+
+private val CaliberPresets = CaliberPreset.entries.toImmutableList()
+private val TurretIncrements = TurretIncrement.entries.toImmutableList()
+private val RiserPresets = RiserPreset.PRESETS.toImmutableList()
 
 @Composable
 fun BallisticOpticsMountingSection(
@@ -32,21 +36,20 @@ fun BallisticOpticsMountingSection(
     modifier: Modifier = Modifier,
     onInfoClick: (() -> Unit)? = null
 ) {
-    val absentShort = stringResource(R.string.riser_preset_absent_short)
     val riserLabelInches = stringResource(R.string.riser_height_inches)
     val errRiserMin = stringResource(R.string.err_riser_min)
     val errRiserMax = stringResource(R.string.err_riser_max)
 
     BallisticSpecSection(
         title = stringResource(R.string.section_optics_mounting),
-        icon = Icons.Default.Tune,
+        icon = BallisticIcons.Tune,
         modifier = modifier,
         onInfoClick = onInfoClick
     ) {
         BallisticSpecPickerField(
             label = stringResource(R.string.label_caliber),
             selectedValueText = selectedCaliber.displayName,
-            options = CaliberPreset.entries,
+            options = CaliberPresets,
             selectedItem = selectedCaliber,
             optionLabel = { it.displayName },
             onOptionSelected = onCaliberSelected,
@@ -56,7 +59,7 @@ fun BallisticOpticsMountingSection(
         BallisticSpecPickerField(
             label = stringResource(R.string.label_turret_clicks),
             selectedValueText = "${selectedTurret.displayName} (${selectedTurret.shortLabel})",
-            options = TurretIncrement.entries,
+            options = TurretIncrements,
             selectedItem = selectedTurret,
             optionLabel = { "${it.displayName} (${it.shortLabel})" },
             onOptionSelected = onTurretSelected,
@@ -66,7 +69,7 @@ fun BallisticOpticsMountingSection(
         BallisticSpecPickerField(
             label = stringResource(R.string.riser_mount_label),
             selectedValueText = selectedRiser.label,
-            options = RiserPreset.PRESETS,
+            options = RiserPresets,
             selectedItem = selectedRiser,
             optionLabel = { it.label },
             onOptionSelected = onRiserSelected,
@@ -98,9 +101,9 @@ private fun BallisticOpticsMountingSectionLightPreview() {
         BallisticOpticsMountingSection(
             selectedCaliber = CaliberPreset.CAL_223_REM,
             onCaliberSelected = {},
-            selectedTurret = TurretIncrement.MIL_TENTH,
+            selectedTurret = TurretIncrement.MOA_QUARTER,
             onTurretSelected = {},
-            selectedRiser = RiserPreset.PRESETS.first(),
+            selectedRiser = RiserPreset.PRESETS[0],
             onRiserSelected = {}
         )
     }
@@ -113,9 +116,9 @@ private fun BallisticOpticsMountingSectionDarkPreview() {
         BallisticOpticsMountingSection(
             selectedCaliber = CaliberPreset.CAL_223_REM,
             onCaliberSelected = {},
-            selectedTurret = TurretIncrement.MIL_TENTH,
+            selectedTurret = TurretIncrement.MOA_QUARTER,
             onTurretSelected = {},
-            selectedRiser = RiserPreset.PRESETS.first(),
+            selectedRiser = RiserPreset.PRESETS[0],
             onRiserSelected = {}
         )
     }

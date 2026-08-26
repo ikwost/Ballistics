@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,28 +23,35 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import kotlinx.collections.immutable.ImmutableList
 
+/**
+ * Universal single-selection list bottom sheet with key/contentType optimization for smooth scrolling.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> BallisticSpecSelectionListBottomSheet(
     title: String,
-    subtitle: String? = null,
-    items: List<T>,
+    items: ImmutableList<T>,
     selectedItem: T,
     onItemSelected: (T) -> Unit,
     itemLabel: (T) -> String,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
     itemSupportingText: ((T) -> String)? = null,
-    itemLeadingIcon: (@Composable (T) -> Unit)? = null,
-    onDismiss: () -> Unit
+    itemLeadingIcon: (@Composable (T) -> Unit)? = null
 ) {
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title,
+        modifier = modifier,
         trailingAction = {
             IconButton(onClick = onDismiss) {
                 Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = "Cancel"
+                    imageVector = BallisticIcons.Close,
+                    contentDescription = null
                 )
             }
         }
@@ -68,7 +72,11 @@ fun <T> BallisticSpecSelectionListBottomSheet(
                     .fillMaxWidth()
                     .heightIn(max = 400.dp)
             ) {
-                items(items) { item ->
+                items(
+                    items = items,
+                    key = { itemLabel(it) },
+                    contentType = { "selection_list_item" }
+                ) { item ->
                     val isSelected = selectedItem == item
                     ListItem(
                         headlineContent = {
@@ -94,7 +102,7 @@ fun <T> BallisticSpecSelectionListBottomSheet(
                         trailingContent = if (isSelected) {
                             {
                                 Icon(
-                                    imageVector = Icons.Default.Check,
+                                    imageVector = BallisticIcons.Check,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(24.dp)

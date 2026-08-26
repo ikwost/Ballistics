@@ -1,6 +1,7 @@
-package com.eli.testai.ui.favorites.components
+package com.eli.testai.core.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,11 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.AddAPhoto
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -32,14 +28,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
+/**
+ * Universal photo attachment card with image preview, picker triggers, change, and remove actions.
+ */
 @Composable
-fun BallisticProfilePhotoHeader(
+fun BallisticPhotoAttachmentHeader(
     selectedImageUri: String?,
     onRequestImagePicker: () -> Unit,
     onRemoveImage: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.add_picture),
+    description: String = stringResource(R.string.attach_photo_desc)
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -49,7 +51,7 @@ fun BallisticProfilePhotoHeader(
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onRequestImagePicker()
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
             modifier = modifier.fillMaxWidth()
@@ -59,14 +61,14 @@ fun BallisticProfilePhotoHeader(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
                     modifier = Modifier.size(48.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Default.AddAPhoto,
-                            contentDescription = stringResource(R.string.add_picture),
+                            imageVector = BallisticIcons.AddPhoto,
+                            contentDescription = title,
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -74,20 +76,20 @@ fun BallisticProfilePhotoHeader(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.add_picture),
+                        text = title,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = stringResource(R.string.attach_photo_desc),
+                        text = description,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    imageVector = BallisticIcons.ArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -95,7 +97,7 @@ fun BallisticProfilePhotoHeader(
         }
     } else {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
             modifier = modifier.fillMaxWidth()
@@ -107,31 +109,55 @@ fun BallisticProfilePhotoHeader(
             ) {
                 AsyncImage(
                     model = selectedImageUri,
-                    contentDescription = stringResource(R.string.add_picture),
+                    contentDescription = title,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
 
-                Surface(
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onRequestImagePicker()
-                    },
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
-                    shadowElevation = 2.dp,
+                Row(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .padding(12.dp)
-                        .size(36.dp)
+                        .padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = stringResource(R.string.btn_change),
-                            modifier = Modifier.size(18.dp),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
+                    Surface(
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onRemoveImage()
+                        },
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+                        shadowElevation = 2.dp,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = BallisticIcons.Delete,
+                                contentDescription = stringResource(R.string.delete),
+                                modifier = Modifier.size(18.dp),
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+
+                    Surface(
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onRequestImagePicker()
+                        },
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+                        shadowElevation = 2.dp,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = BallisticIcons.Edit,
+                                contentDescription = stringResource(R.string.btn_change),
+                                modifier = Modifier.size(18.dp),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
             }
@@ -141,9 +167,9 @@ fun BallisticProfilePhotoHeader(
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
-private fun BallisticProfilePhotoHeaderLightPreview() {
+private fun BallisticPhotoAttachmentHeaderLightPreview() {
     TestAiTheme(darkTheme = false) {
-        BallisticProfilePhotoHeader(
+        BallisticPhotoAttachmentHeader(
             selectedImageUri = null,
             onRequestImagePicker = {},
             onRemoveImage = {}
@@ -153,13 +179,12 @@ private fun BallisticProfilePhotoHeaderLightPreview() {
 
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
-private fun BallisticProfilePhotoHeaderDarkPreview() {
+private fun BallisticPhotoAttachmentHeaderDarkPreview() {
     TestAiTheme(darkTheme = true) {
-        BallisticProfilePhotoHeader(
+        BallisticPhotoAttachmentHeader(
             selectedImageUri = null,
             onRequestImagePicker = {},
             onRemoveImage = {}
         )
     }
 }
-

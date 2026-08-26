@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -32,15 +27,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
- * Universal section container card with 18dp rounded corners, section icon,
+ * Universal section container card with Material 3 large shape tokens, section icon,
  * parameter explanation button trigger, trailing action slot, and expand/collapse support.
  */
 @Composable
@@ -48,6 +44,7 @@ fun BallisticSpecSection(
     title: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.large,
     onInfoClick: (() -> Unit)? = null,
     trailingAction: (@Composable () -> Unit)? = null,
     isExpandable: Boolean = false,
@@ -57,7 +54,7 @@ fun BallisticSpecSection(
     var isExpanded by remember { mutableStateOf(initiallyExpanded) }
 
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
         modifier = modifier.fillMaxWidth()
@@ -106,7 +103,7 @@ fun BallisticSpecSection(
                             modifier = Modifier.size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Info,
+                                imageVector = BallisticIcons.Info,
                                 contentDescription = "Explanation",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
@@ -126,7 +123,7 @@ fun BallisticSpecSection(
                             modifier = Modifier.size(28.dp)
                         ) {
                             Icon(
-                                imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                imageVector = if (isExpanded) BallisticIcons.ExpandUp else BallisticIcons.ExpandDown,
                                 contentDescription = if (isExpanded) "Collapse" else "Expand",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
@@ -163,7 +160,7 @@ private fun BallisticSpecSectionLightPreview() {
     TestAiTheme(darkTheme = false) {
         BallisticSpecSection(
             title = "Ammunition & Ballistics",
-            icon = Icons.Default.Info,
+            icon = BallisticIcons.Balance,
             onInfoClick = {}
         ) {
             Text("Section content fields preview")
@@ -177,7 +174,7 @@ private fun BallisticSpecSectionDarkPreview() {
     TestAiTheme(darkTheme = true) {
         BallisticSpecSection(
             title = "Ammunition & Ballistics",
-            icon = Icons.Default.Info,
+            icon = BallisticIcons.Balance,
             onInfoClick = {}
         ) {
             Text("Section content fields preview")

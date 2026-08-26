@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.BallisticColumn
 import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.ui.components.picker.BallisticMultiSelectBottomSheet
@@ -28,6 +27,12 @@ import com.eli.testai.core.ui.components.picker.ParameterExplanations
 import com.eli.testai.core.ui.mapper.title
 import com.eli.testai.ui.ballistics.BallisticTableUiAction
 import com.eli.testai.ui.ballistics.BallisticTableUiState
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toImmutableSet
+
+private val PresetDistances = persistentListOf(25f, 50f, 75f, 100f, 150f, 200f, 250f, 300f, 400f, 500f, 600f, 800f, 1000f)
+private val RemovableColumns = BallisticColumn.entries.filter { it.isRemovable }.toImmutableList()
 
 @Composable
 fun BallisticCustomDistanceSection(
@@ -38,10 +43,6 @@ fun BallisticCustomDistanceSection(
     var showAddDistanceSheet by remember { mutableStateOf(false) }
     var showAddColumnMenu by remember { mutableStateOf(false) }
 
-    val presetDistances = remember {
-        listOf(25f, 50f, 75f, 100f, 150f, 200f, 250f, 300f, 400f, 500f, 600f, 800f, 1000f)
-    }
-
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -51,7 +52,7 @@ fun BallisticCustomDistanceSection(
         BallisticSpecButton(
             onClick = { showAddDistanceSheet = true },
             text = stringResource(R.string.add_distance),
-            icon = Icons.Default.Add,
+            icon = BallisticIcons.Add,
             variant = BallisticSpecButtonVariant.PRIMARY,
             modifier = Modifier.weight(1f)
         )
@@ -61,7 +62,7 @@ fun BallisticCustomDistanceSection(
             BallisticSpecButton(
                 onClick = { showAddColumnMenu = true },
                 text = stringResource(R.string.btn_column),
-                icon = Icons.Default.Add,
+                icon = BallisticIcons.Add,
                 variant = BallisticSpecButtonVariant.OUTLINED,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -69,13 +70,12 @@ fun BallisticCustomDistanceSection(
             if (showAddColumnMenu) {
                 BallisticMultiSelectBottomSheet(
                     title = stringResource(R.string.add_remove_columns_title),
-                    items = BallisticColumn.entries.filter { it.isRemovable },
-                    selectedItems = state.selectedColumns,
+                    items = RemovableColumns,
+                    selectedItems = state.selectedColumns.toImmutableSet(),
                     itemLabel = { it.title },
                     onConfirmSelection = { selectedSet ->
                         // Toggle columns to match selectedSet
-                        val removable = BallisticColumn.entries.filter { it.isRemovable }
-                        removable.forEach { col ->
+                        RemovableColumns.forEach { col ->
                             val isCurrentlySelected = state.selectedColumns.contains(col)
                             val isNewlySelected = selectedSet.contains(col)
                             if (isCurrentlySelected != isNewlySelected) {
@@ -98,8 +98,8 @@ fun BallisticCustomDistanceSection(
 
         BallisticPickerBottomSheet(
             title = stringResource(R.string.add_distance),
-            items = presetDistances,
-            selectedItem = presetDistances[3],
+            items = PresetDistances,
+            selectedItem = PresetDistances[3],
             itemLabel = { "${it.toInt()} $distanceSymbol" },
             onOptionSelected = { dist ->
                 onAction(BallisticTableUiAction.UpdateCustomDistanceInput(dist.toInt().toString()))
@@ -129,4 +129,3 @@ fun BallisticCustomDistanceSection(
         )
     }
 }
-

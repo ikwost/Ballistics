@@ -1,6 +1,5 @@
 package com.eli.testai.ui.ballistics
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,13 +21,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
+import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
 import com.eli.testai.core.ui.ObserveUserMessages
+import com.eli.testai.core.ui.components.chart.BallisticTrajectoryChart
+import com.eli.testai.core.ui.components.grid.BallisticDataGrid
 import com.eli.testai.ui.ballistics.components.BallisticCustomDistanceSection
 import com.eli.testai.ui.ballistics.components.BallisticSummaryCard
-import com.eli.testai.ui.ballistics.components.BallisticTableDataGrid
 import com.eli.testai.ui.ballistics.components.BallisticTableHeader
 import com.eli.testai.ui.ballistics.components.BallisticTableSetupCard
-import com.eli.testai.ui.ballistics.components.BallisticTrajectoryChartCanvas
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toImmutableSet
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -69,42 +71,43 @@ fun BallisticTableScreen(
     onShareTable: (BallisticTableUiState.Success) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            BallisticTableHeader(
-                onNavigateBack = onNavigateBack,
-                onShareTable = {
-                    if (uiState is BallisticTableUiState.Success) {
-                        onShareTable(uiState)
+    BallisticBackground {
+        Scaffold(
+            modifier = modifier,
+            topBar = {
+                BallisticTableHeader(
+                    onNavigateBack = onNavigateBack,
+                    onShareTable = {
+                        if (uiState is BallisticTableUiState.Success) {
+                            onShareTable(uiState)
+                        }
                     }
-                }
-            )
-        },
-        snackbarHost = { BallisticSnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .background(MaterialTheme.colorScheme.background)
-        ) {
-            when (uiState) {
-                is BallisticTableUiState.Loading -> {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-                }
-                is BallisticTableUiState.Error -> {
-                    Text(
-                        text = uiState.message,
-                        color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.align(Alignment.Center)
-                    )
-                }
-                is BallisticTableUiState.Success -> {
-                    BallisticTableSuccessContent(
-                        state = uiState,
-                        onAction = onAction
-                    )
+                )
+            },
+            snackbarHost = { BallisticSnackbarHost(snackbarHostState) }
+        ) { paddingValues ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+            ) {
+                when (uiState) {
+                    is BallisticTableUiState.Loading -> {
+                        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                    }
+                    is BallisticTableUiState.Error -> {
+                        Text(
+                            text = uiState.message,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.align(Alignment.Center)
+                        )
+                    }
+                    is BallisticTableUiState.Success -> {
+                        BallisticTableSuccessContent(
+                            state = uiState,
+                            onAction = onAction
+                        )
+                    }
                 }
             }
         }
@@ -138,10 +141,14 @@ private fun BallisticTableSuccessContent(
             onAction = onAction
         )
 
-        // 3. Dynamic Trajectory Table
-        BallisticTableDataGrid(
-            state = state,
-            onAction = onAction
+        // 3. Dynamic Trajectory Table (Reusable core:ui data grid)
+        BallisticDataGrid(
+            points = state.result.points.toImmutableList(),
+            selectedColumns = state.selectedColumns.toImmutableSet(),
+            unitSystem = state.unitSystem,
+            selectedCorrectionUnit = state.selectedCorrectionUnit,
+            onCorrectionUnitChanged = { onAction(BallisticTableUiAction.SelectCorrectionUnit(it)) },
+            onRemoveCustomDistance = { onAction(BallisticTableUiAction.RemoveCustomDistance(it)) }
         )
 
         // 4. Summary Metrics Card
@@ -149,11 +156,10 @@ private fun BallisticTableSuccessContent(
             state = state
         )
 
-        // 5. Visual Trajectory Mini-Chart
-        BallisticTrajectoryChartCanvas(
+        // 5. Visual Trajectory Mini-Chart (Reusable core:ui canvas chart)
+        BallisticTrajectoryChart(
             result = state.result,
             selectedCorrectionUnit = state.selectedCorrectionUnit
         )
     }
 }
-

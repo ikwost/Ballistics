@@ -9,8 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecStatCard
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.deviationUnitSymbol
 import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.ui.ballistics.BallisticTableUiState
@@ -21,33 +21,31 @@ fun BallisticSummaryCard(
     modifier: Modifier = Modifier
 ) {
     val res = state.result
-    BallisticSpecCard(
-        modifier = modifier.fillMaxWidth()
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            BallisticSpecStatCard(
-                label = stringResource(R.string.near_zero),
-                value = res.nearZeroDistance?.let { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" } ?: "N/A",
-                modifier = Modifier.weight(1f)
-            )
+        BallisticSpecStatCard(
+            label = stringResource(R.string.near_zero),
+            value = res.nearZeroDistance?.let { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" } ?: "N/A",
+            icon = BallisticIcons.Target,
+            modifier = Modifier.weight(1f)
+        )
 
-            BallisticSpecStatCard(
-                label = stringResource(R.string.far_zero),
-                value = "${res.farZeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
-                modifier = Modifier.weight(1f)
-            )
+        BallisticSpecStatCard(
+            label = stringResource(R.string.far_zero),
+            value = "${res.farZeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
+            icon = BallisticIcons.Target,
+            modifier = Modifier.weight(1f)
+        )
 
-            BallisticSpecStatCard(
-                label = stringResource(R.string.peak_apex),
-                value = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol}",
-                subtitle = "@ ${res.apexDistance.toInt()}${state.unitSystem.distanceUnitSymbol}",
-                modifier = Modifier.weight(1f)
-            )
-        }
+        BallisticSpecStatCard(
+            label = stringResource(R.string.peak_apex),
+            value = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol}",
+            subtitle = "@ ${res.apexDistance.toInt()}${state.unitSystem.distanceUnitSymbol}",
+            icon = BallisticIcons.Analytics,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
-

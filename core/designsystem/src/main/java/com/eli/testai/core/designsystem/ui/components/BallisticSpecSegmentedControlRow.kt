@@ -12,17 +12,18 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.testai.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
- * Labeled settings row presenting option choices as an animated segmented pill control.
+ * Labeled form / settings row presenting option choices as an animated segmented pill control.
  */
 @Composable
 fun <T> BallisticSpecSegmentedControlRow(
     label: String,
     selectedText: String,
-    options: List<T>,
+    options: ImmutableList<T>,
     optionLabel: (T) -> String,
     onOptionSelected: (T) -> Unit,
     modifier: Modifier = Modifier
@@ -36,16 +37,17 @@ fun <T> BallisticSpecSegmentedControlRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 6.dp)
         )
 
         val selectedIndex = options.indexOfFirst { optionLabel(it) == selectedText }.coerceAtLeast(0)
         BallisticSpecSegmentedControl(
-            items = options.map { optionLabel(it) },
+            items = options,
             selectedIndex = selectedIndex,
+            itemLabel = { optionLabel(it) },
             onItemSelected = { idx ->
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onOptionSelected(options[idx])
@@ -62,7 +64,7 @@ private fun BallisticSpecSegmentedControlRowLightPreview() {
         BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
             selectedText = "Yards (yd)",
-            options = listOf("Yards (yd)", "Meters (m)"),
+            options = persistentListOf("Yards (yd)", "Meters (m)"),
             optionLabel = { it },
             onOptionSelected = {}
         )
@@ -76,7 +78,7 @@ private fun BallisticSpecSegmentedControlRowDarkPreview() {
         BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
             selectedText = "Yards (yd)",
-            options = listOf("Yards (yd)", "Meters (m)"),
+            options = persistentListOf("Yards (yd)", "Meters (m)"),
             optionLabel = { it },
             onOptionSelected = {}
         )
