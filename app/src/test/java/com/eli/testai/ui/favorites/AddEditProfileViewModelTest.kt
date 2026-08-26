@@ -166,18 +166,22 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
-    fun `onVelocityUnitToggled preserves velocity string without conversion`() {
+    fun `onVelocityUnitToggled converts velocity value between fps and mps`() {
         viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3000"))
         viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(true))
 
         val mpsState = viewModel.uiState.value
         assertTrue(mpsState.isVelocityMps)
-        assertEquals("3000", mpsState.velocityValue)
+        // 3000 fps ≈ 914 m/s
+        assertEquals("914", mpsState.velocityValue)
+        assertNull(mpsState.velocityErrorResId)
 
         viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(false))
         val fpsState = viewModel.uiState.value
         assertFalse(fpsState.isVelocityMps)
+        // 914 m/s ≈ 3000 fps (rounded to nearest 10)
         assertEquals("3000", fpsState.velocityValue)
+        assertNull(fpsState.velocityErrorResId)
     }
 
     @Test
@@ -373,20 +377,22 @@ class AddEditProfileViewModelTest {
     }
 
     @Test
-    fun `toggleMetricSystem toggles system and preserves velocity value`() {
+    fun `toggleMetricSystem toggles system and converts velocity value`() {
         viewModel.onAction(AddEditProfileUiAction.VelocityChanged("1000"))
         viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
 
         val metricState = viewModel.uiState.value
         assertTrue(metricState.isMetric)
         assertTrue(metricState.isVelocityMps)
-        assertEquals("1000", metricState.velocityValue)
+        // 1000 fps ≈ 305 m/s
+        assertEquals("305", metricState.velocityValue)
         assertNull(metricState.velocityErrorResId)
 
         viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
         val imperialState = viewModel.uiState.value
         assertFalse(imperialState.isMetric)
         assertFalse(imperialState.isVelocityMps)
+        // 305 m/s ≈ 1000 fps (rounded to nearest 10)
         assertEquals("1000", imperialState.velocityValue)
         assertNull(imperialState.velocityErrorResId)
     }

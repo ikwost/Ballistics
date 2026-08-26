@@ -398,9 +398,15 @@ class AddEditProfileViewModel(
     fun onVelocityUnitToggled(toMps: Boolean) {
         updateFormState { state ->
             if (state.isVelocityMps == toMps) return@updateFormState state
+            val convertedVelocity = if (toMps) {
+                UnitConverterUtil.fpsToMpsString(state.velocityValue)
+            } else {
+                UnitConverterUtil.mpsToFpsString(state.velocityValue)
+            }
             state.copy(
                 isVelocityMps = toMps,
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(state.velocityValue, toMps).asStringRes()
+                velocityValue = convertedVelocity,
+                velocityErrorResId = useCases.validateProfileInput.validateVelocity(convertedVelocity, toMps).asStringRes()
             )
         }
     }
@@ -414,7 +420,11 @@ class AddEditProfileViewModel(
 
             val dist = state.distanceValue
             val zeroDist = state.zeroDistanceValue
-            val velocity = state.velocityValue
+            val velocity = if (targetMetric) {
+                UnitConverterUtil.fpsToMpsString(state.velocityValue)
+            } else {
+                UnitConverterUtil.mpsToFpsString(state.velocityValue)
+            }
 
             state.copy(
                 isMetric = targetMetric,
