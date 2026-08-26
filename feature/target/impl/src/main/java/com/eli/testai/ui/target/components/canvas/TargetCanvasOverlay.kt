@@ -23,9 +23,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.toSize
 import com.eli.testai.core.model.AnalysisMode
@@ -94,6 +96,7 @@ fun TargetCanvasOverlay(
     callbacks: TargetCanvasCallbacks,
     modifier: Modifier = Modifier
 ) {
+    val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
 
     var zoomScale by remember { mutableFloatStateOf(1.0f) }
@@ -313,11 +316,36 @@ fun TargetCanvasOverlay(
                                         onZoomChange = { zoomScale = it },
                                         onPanChange = { panOffset = it },
                                         onActiveTouchPosChange = { activeTouchPos = it },
-                                        onTap = { currentOnTap(it) },
-                                        onDragP1 = currentOnDragP1,
-                                        onDragP2 = currentOnDragP2,
-                                        onDragImpact = currentOnDragImpact,
-                                        onDragAimPoint = currentOnDragAimPoint,
+                                        onTap = {
+                                            if (state.styling.hapticFeedbackEnabled) {
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            }
+                                            currentOnTap(it)
+                                        },
+                                        onDragP1 = {
+                                            if (state.styling.hapticFeedbackEnabled) {
+                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                            }
+                                            currentOnDragP1?.invoke(it)
+                                        },
+                                        onDragP2 = {
+                                            if (state.styling.hapticFeedbackEnabled) {
+                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                            }
+                                            currentOnDragP2?.invoke(it)
+                                        },
+                                        onDragImpact = { idx, offset ->
+                                            if (state.styling.hapticFeedbackEnabled) {
+                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                            }
+                                            currentOnDragImpact?.invoke(idx, offset)
+                                        },
+                                        onDragAimPoint = {
+                                            if (state.styling.hapticFeedbackEnabled) {
+                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                            }
+                                            currentOnDragAimPoint?.invoke(it)
+                                        },
                                         onUpdateScannerCorner = { idx, offset -> currentOnUpdateScannerCorner(idx, offset) }
                                     )
                                 }
@@ -381,7 +409,7 @@ fun TargetCanvasOverlay(
                             )
                         }
 
-                        if (activeTouchPos != null) {
+                        if (activeTouchPos != null && state.styling.autoMagnifierEnabled) {
                             Canvas(
                                 modifier = Modifier.fillMaxSize()
                             ) {

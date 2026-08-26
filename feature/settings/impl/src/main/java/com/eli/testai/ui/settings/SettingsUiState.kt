@@ -6,8 +6,6 @@ import com.eli.testai.core.model.AppLanguage
 import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.DotColorPreset
-import com.eli.testai.core.model.ImpactMarkerColor
-import com.eli.testai.core.model.ImpactMarkerStyle
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.MoaDotStyle
@@ -16,21 +14,30 @@ import com.eli.testai.core.model.ThemeMode
 import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.ui.UserMessage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 @Immutable
 sealed interface SettingsDialogState {
     @Serializable
+    @SerialName("none")
     data object None : SettingsDialogState
+
     @Serializable
+    @SerialName("reset_confirmation")
     data object ResetConfirmation : SettingsDialogState
+
     @Serializable
+    @SerialName("top_bar_customization")
     data object TopBarCustomization : SettingsDialogState
+
     @Serializable
+    @SerialName("language_picker")
     data object LanguagePicker : SettingsDialogState
 }
 
@@ -65,7 +72,7 @@ sealed interface SettingsUiAction {
     data class SelectScaleUnit(val scaleUnit: MeasurementUnit) : SettingsUiAction
     data class SelectDistanceUnit(val distanceUnit: DistanceUnit) : SettingsUiAction
     data class SelectTurretIncrement(val turretIncrement: TurretIncrement) : SettingsUiAction
-    data class SelectVelocityUnit(val velocityUnit: com.eli.testai.core.model.VelocityUnit) : SettingsUiAction
+    data class SelectVelocityUnit(val velocityUnit: VelocityUnit) : SettingsUiAction
     data class ToggleHideInlineMetricButtons(val hide: Boolean) : SettingsUiAction
     data class UpdateVisibleTopBarActions(val actions: List<TopBarAction>) : SettingsUiAction
     data class SelectCalibrationDotStyle(val style: CalibrationDotStyle) : SettingsUiAction
@@ -76,8 +83,6 @@ sealed interface SettingsUiAction {
     data class SelectShotDotColor(val color: DotColorPreset) : SettingsUiAction
     data class SelectMoaDotStyle(val style: MoaDotStyle) : SettingsUiAction
     data class SelectMoaDotColor(val color: DotColorPreset) : SettingsUiAction
-    data class SelectImpactMarkerStyle(val style: ImpactMarkerStyle) : SettingsUiAction
-    data class SelectImpactMarkerColor(val color: ImpactMarkerColor) : SettingsUiAction
     data class ToggleShowImpactNumbers(val show: Boolean) : SettingsUiAction
     data class ToggleHapticFeedback(val enabled: Boolean) : SettingsUiAction
     data class ToggleAutoMagnifier(val enabled: Boolean) : SettingsUiAction

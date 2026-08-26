@@ -1,8 +1,10 @@
 package com.eli.testai.data.repository
 
 import android.content.Context
+import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.Serializer
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.dataStore
 import androidx.datastore.migrations.SharedPreferencesMigration
 import androidx.datastore.migrations.SharedPreferencesView
@@ -11,8 +13,6 @@ import com.eli.testai.core.model.AppLanguage
 import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.DotColorPreset
-import com.eli.testai.core.model.ImpactMarkerColor
-import com.eli.testai.core.model.ImpactMarkerStyle
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.MoaDotStyle
@@ -21,12 +21,10 @@ import com.eli.testai.core.model.ThemeMode
 import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.UserSettings
-import com.eli.testai.core.model.defaultDistanceUnit
-import com.eli.testai.core.model.defaultScaleUnit
-import com.eli.testai.core.model.defaultTurretIncrement
-import com.eli.testai.core.model.defaultVelocityUnit
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.io.InputStream
@@ -34,36 +32,47 @@ import java.io.OutputStream
 import java.util.Locale
 
 object UserSettingsSerializer : Serializer<UserSettings> {
+    private val settingsJson = Json {
+        ignoreUnknownKeys = true
+        coerceInputValues = true
+        encodeDefaults = true
+        isLenient = true
+    }
+
     override val defaultValue: UserSettings
         get() {
             val country = Locale.getDefault().country.uppercase()
-            val system = if (country in listOf("US", "LR", "MM")) MeasurementUnitSystem.IMPERIAL else MeasurementUnitSystem.METRIC
-            val scaleUnit = if (system == MeasurementUnitSystem.METRIC) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
-            val distanceUnit = if (system == MeasurementUnitSystem.METRIC) DistanceUnit.METERS else DistanceUnit.YARDS
-            val turretIncrement = if (system == MeasurementUnitSystem.METRIC) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
+            val isMetric = country !in listOf("US", "LR", "MM")
+            val system = if (isMetric) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
+            val scaleUnit = if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
+            val distanceUnit = if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
+            val turretIncrement = if (isMetric) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
+            val velocityUnit = if (isMetric) VelocityUnit.METERS_PER_SECOND else VelocityUnit.FEET_PER_SECOND
             return UserSettings(
                 unitSystem = system,
                 scaleUnit = scaleUnit,
                 distanceUnit = distanceUnit,
-                turretIncrement = turretIncrement
+                turretIncrement = turretIncrement,
+                velocityUnit = velocityUnit
             )
         }
 
     override suspend fun readFrom(input: InputStream): UserSettings {
         return try {
-            Json.decodeFromString(
+            settingsJson.decodeFromString(
                 UserSettings.serializer(), input.readBytes().decodeToString()
             )
         } catch (e: Exception) {
-            e.printStackTrace()
-            defaultValue
+            throw CorruptionException("Cannot read UserSettings payload from disk", e)
         }
     }
 
     override suspend fun writeTo(t: UserSettings, output: OutputStream) {
-        output.write(
-            Json.encodeToString(UserSettings.serializer(), t).encodeToByteArray()
-        )
+        withContext(Dispatchers.IO) {
+            output.write(
+                settingsJson.encodeToString(UserSettings.serializer(), t).encodeToByteArray()
+            )
+        }
     }
 }
 
@@ -73,6 +82,9 @@ private const val DATA_STORE_FILE_NAME = "user_settings.json"
 private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
     fileName = DATA_STORE_FILE_NAME,
     serializer = UserSettingsSerializer,
+    corruptionHandler = ReplaceFileCorruptionHandler {
+        UserSettingsSerializer.defaultValue
+    },
     produceMigrations = { context ->
         listOf(
             SharedPreferencesMigration(
@@ -86,6 +98,7 @@ private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
                     "scale_unit",
                     "distance_unit",
                     "turret_increment",
+                    "velocity_unit",
                     "hide_inline_metric",
                     "top_bar_actions",
                     "top_bar_actions_ordered",
@@ -97,8 +110,6 @@ private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
                     "shot_dot_color",
                     "moa_dot_style",
                     "moa_dot_color",
-                    "marker_style",
-                    "marker_color",
                     "show_numbers",
                     "haptic",
                     "auto_magnifier"
@@ -117,10 +128,12 @@ private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
                 val defaultScaleUnit = if (defaultSystem == MeasurementUnitSystem.METRIC) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
                 val defaultDistanceUnit = if (defaultSystem == MeasurementUnitSystem.METRIC) DistanceUnit.METERS else DistanceUnit.YARDS
                 val defaultTurret = if (defaultSystem == MeasurementUnitSystem.METRIC) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
+                val defaultVelocity = if (defaultSystem == MeasurementUnitSystem.METRIC) VelocityUnit.METERS_PER_SECOND else VelocityUnit.FEET_PER_SECOND
         
                 val scaleUnit = sharedPrefs.getEnum("scale_unit", defaultScaleUnit)
                 val distanceUnit = sharedPrefs.getEnum("distance_unit", defaultDistanceUnit)
                 val turretIncrement = sharedPrefs.getEnum("turret_increment", defaultTurret)
+                val velocityUnit = sharedPrefs.getEnum("velocity_unit", defaultVelocity)
 
                 val hideInline = sharedPrefs.getBoolean("hide_inline_metric", true)
 
@@ -142,8 +155,6 @@ private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
                 val shotColor = sharedPrefs.getEnum("shot_dot_color", DotColorPreset.NEON_GREEN)
                 val moaStyle = sharedPrefs.getEnum("moa_dot_style", MoaDotStyle.MPI_CROSSHAIR_RING)
                 val moaColor = sharedPrefs.getEnum("moa_dot_color", DotColorPreset.CRIMSON_RED)
-                val markerStyle = sharedPrefs.getEnum("marker_style", ImpactMarkerStyle.RING_WITH_DOT)
-                val markerColor = sharedPrefs.getEnum("marker_color", ImpactMarkerColor.NEON_GREEN)
 
                 val showNumbers = sharedPrefs.getBoolean("show_numbers", true)
                 val haptic = sharedPrefs.getBoolean("haptic", true)
@@ -156,6 +167,7 @@ private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
                     scaleUnit = scaleUnit,
                     distanceUnit = distanceUnit,
                     turretIncrement = turretIncrement,
+                    velocityUnit = velocityUnit,
                     hideInlineMetricButtons = hideInline,
                     visibleTopBarActions = visibleTopBar,
                     calibrationDotStyle = calibrationStyle,
@@ -166,8 +178,6 @@ private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
                     shotDotColor = shotColor,
                     moaDotStyle = moaStyle,
                     moaDotColor = moaColor,
-                    impactMarkerStyle = markerStyle,
-                    impactMarkerColor = markerColor,
                     showImpactNumbersOnCanvas = showNumbers,
                     hapticFeedbackEnabled = haptic,
                     autoMagnifierEnabled = autoMagnifier
@@ -196,18 +206,7 @@ class OfflineFirstUserSettingsRepository(
     override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {
         withContext(ioDispatcher) {
             context.settingsDataStore.updateData { current ->
-                val updated = transform(current)
-                // if unit system changes, cascade defaults
-                if (current.unitSystem != updated.unitSystem) {
-                    updated.copy(
-                        scaleUnit = updated.unitSystem.defaultScaleUnit,
-                        distanceUnit = updated.unitSystem.defaultDistanceUnit,
-                        turretIncrement = updated.unitSystem.defaultTurretIncrement,
-                        velocityUnit = updated.unitSystem.defaultVelocityUnit
-                    )
-                } else {
-                    updated
-                }
+                transform(current)
             }
         }
     }

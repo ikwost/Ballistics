@@ -1,17 +1,22 @@
 package com.eli.testai
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.ThemeMode
+import com.eli.testai.core.ui.util.AppLanguageManager
 import com.eli.testai.ui.navigation.AppScreenNavigation
 import org.koin.androidx.compose.koinViewModel
 
@@ -27,6 +32,26 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
                 ThemeMode.DARK -> true
+            }
+
+            DisposableEffect(isDark) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(
+                        Color.TRANSPARENT,
+                        Color.TRANSPARENT,
+                        detectDarkMode = { isDark }
+                    ),
+                    navigationBarStyle = SystemBarStyle.auto(
+                        Color.TRANSPARENT,
+                        Color.TRANSPARENT,
+                        detectDarkMode = { isDark }
+                    )
+                )
+                onDispose {}
+            }
+
+            LaunchedEffect(userSettings.language) {
+                AppLanguageManager.applyLanguage(this@MainActivity, userSettings.language)
             }
 
             val startDestination = viewModel.resolveDeepLink(intent)

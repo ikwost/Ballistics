@@ -22,7 +22,7 @@ import kotlinx.collections.immutable.persistentListOf
 @Composable
 fun <T> BallisticSpecSegmentedControlRow(
     label: String,
-    selectedText: String,
+    selectedOption: T,
     options: ImmutableList<T>,
     optionLabel: (T) -> String,
     onOptionSelected: (T) -> Unit,
@@ -43,7 +43,7 @@ fun <T> BallisticSpecSegmentedControlRow(
             modifier = Modifier.padding(bottom = 6.dp)
         )
 
-        val selectedIndex = options.indexOfFirst { optionLabel(it) == selectedText }.coerceAtLeast(0)
+        val selectedIndex = options.indexOf(selectedOption).coerceAtLeast(0)
         BallisticSpecSegmentedControl(
             items = options,
             selectedIndex = selectedIndex,
@@ -63,7 +63,7 @@ private fun BallisticSpecSegmentedControlRowLightPreview() {
     TestAiTheme(darkTheme = false) {
         BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
-            selectedText = "Yards (yd)",
+            selectedOption = "Yards (yd)",
             options = persistentListOf("Yards (yd)", "Meters (m)"),
             optionLabel = { it },
             onOptionSelected = {}
@@ -77,7 +77,7 @@ private fun BallisticSpecSegmentedControlRowDarkPreview() {
     TestAiTheme(darkTheme = true) {
         BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
-            selectedText = "Yards (yd)",
+            selectedOption = "Yards (yd)",
             options = persistentListOf("Yards (yd)", "Meters (m)"),
             optionLabel = { it },
             onOptionSelected = {}

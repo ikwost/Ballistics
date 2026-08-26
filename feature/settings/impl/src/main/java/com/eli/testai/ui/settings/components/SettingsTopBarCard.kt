@@ -1,5 +1,6 @@
 package com.eli.testai.ui.settings.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,10 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.TopBarAction
 
 @Composable
@@ -33,7 +33,7 @@ fun SettingsTopBarCard(
 ) {
     BallisticSpecSection(
         title = stringResource(R.string.settings_category_top_bar),
-        icon = Icons.Default.Tune,
+        icon = BallisticIcons.Tune,
         modifier = modifier
     ) {
         Row(
@@ -60,14 +60,17 @@ fun SettingsTopBarCard(
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
-            OutlinedButton(
-                onClick = onOpenCustomization,
-                shape = MaterialTheme.shapes.small
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Text(
                     text = stringResource(R.string.configure_count_format, visibleActions.size),
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
             }
         }

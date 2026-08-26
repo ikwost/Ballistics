@@ -26,7 +26,6 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
-import com.eli.testai.core.model.UserSettings
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.ballistics.BallisticTableRoute
@@ -35,8 +34,6 @@ import com.eli.testai.ui.components.navigation.AppNavigationDrawer
 import com.eli.testai.ui.favorites.AddProfileScreen
 import com.eli.testai.ui.favorites.FavoritesRoute
 import com.eli.testai.ui.settings.SettingsRoute
-import com.eli.testai.ui.settings.SettingsUiState
-import com.eli.testai.ui.settings.SettingsViewModel
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.eli.testai.ui.target.TargetAnalysisUiState
 import com.eli.testai.ui.target.TargetAnalysisViewModel
@@ -95,9 +92,6 @@ fun AppScreenNavigation(
     val targetUiState by targetViewModel.uiState.collectAsStateWithLifecycle()
     val tableUiState by tableViewModel.uiState.collectAsStateWithLifecycle()
     val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()
-
-    val settingsViewModel: SettingsViewModel = koinViewModel()
-    val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
     val globalMessages by appSnackbarManager.messages.collectAsStateWithLifecycle()
     val globalSnackbarHostState = remember { SnackbarHostState() }
@@ -192,8 +186,6 @@ fun AppScreenNavigation(
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
                         TargetAnalysisScreenRoute(
-                            visibleTopBarActions = (settingsState as? SettingsUiState.Success)?.userSettings?.visibleTopBarActions ?: UserSettings().visibleTopBarActions,
-                            hideInlineMetricButtons = (settingsState as? SettingsUiState.Success)?.userSettings?.hideInlineMetricButtons ?: false,
                             onOpenDrawer = {
                                 scope.launch { drawerState.open() }
                             },
@@ -250,8 +242,7 @@ fun AppScreenNavigation(
                         SettingsRoute(
                             onNavigateBack = {
                                 backStack.removeLastOrNull()
-                            },
-                            viewModel = settingsViewModel
+                            }
                         )
                     }
                 }

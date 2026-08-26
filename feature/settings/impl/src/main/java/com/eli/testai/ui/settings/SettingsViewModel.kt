@@ -48,7 +48,10 @@ class SettingsViewModel(
         ) as SettingsUiState
     }
     .onStart { /* Declarative stream initialization */ }
-    .catch { messageManager.showMessage(AppSnackbar.Settings.LoadFailed) }
+    .catch { throwable ->
+        messageManager.showMessage(AppSnackbar.Settings.LoadFailed)
+        emit(SettingsUiState.Error(throwable.message ?: "Failed to load settings"))
+    }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -127,8 +130,6 @@ class SettingsViewModel(
             is SettingsUiAction.SelectShotDotColor -> updateSettings { it.copy(shotDotColor = action.color) }
             is SettingsUiAction.SelectMoaDotStyle -> updateSettings { it.copy(moaDotStyle = action.style) }
             is SettingsUiAction.SelectMoaDotColor -> updateSettings { it.copy(moaDotColor = action.color) }
-            is SettingsUiAction.SelectImpactMarkerStyle -> updateSettings { it.copy(impactMarkerStyle = action.style) }
-            is SettingsUiAction.SelectImpactMarkerColor -> updateSettings { it.copy(impactMarkerColor = action.color) }
             is SettingsUiAction.ToggleShowImpactNumbers -> updateSettings { it.copy(showImpactNumbersOnCanvas = action.show) }
             is SettingsUiAction.ToggleHapticFeedback -> updateSettings { it.copy(hapticFeedbackEnabled = action.enabled) }
             is SettingsUiAction.ToggleAutoMagnifier -> updateSettings { it.copy(autoMagnifierEnabled = action.enabled) }

@@ -14,8 +14,6 @@ import com.eli.testai.core.model.CalibrationDotStyle
 import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.DotColorPreset
 import com.eli.testai.core.model.GunTypePreset
-import com.eli.testai.core.model.ImpactMarkerColor
-import com.eli.testai.core.model.ImpactMarkerStyle
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.MoaDotStyle
@@ -88,24 +86,6 @@ val TopBarAction.title: String
         TopBarAction.GRID_TOGGLE -> "Grid Overlay Toggle"
         TopBarAction.GROUP_ROW_TOGGLE -> "Shot Group Bar Toggle"
         TopBarAction.FAVORITES -> "Favorites Profiles"
-    }
-
-val ImpactMarkerStyle.displayName: String
-    get() = when (this) {
-        ImpactMarkerStyle.RING_WITH_DOT -> "Ring with Center Dot"
-        ImpactMarkerStyle.CROSSHAIR -> "Tactical Crosshair"
-        ImpactMarkerStyle.SOLID_BULLET_HOLE -> "Solid Bullet Hole"
-    }
-
-val ImpactMarkerColor.displayName: String
-    get() = when (this) {
-        ImpactMarkerColor.NEON_GREEN -> "Neon Green"
-        ImpactMarkerColor.ELECTRIC_BLUE -> "Electric Blue"
-        ImpactMarkerColor.AMBER_GOLD -> "Amber Gold"
-        ImpactMarkerColor.CRIMSON_RED -> "Crimson Red"
-        ImpactMarkerColor.HOT_PINK -> "Hot Pink"
-        ImpactMarkerColor.BRIGHT_WHITE -> "Bright White"
-        ImpactMarkerColor.SIGNAL_YELLOW -> "Signal Yellow"
     }
 
 val CalibrationDotStyle.displayName: String

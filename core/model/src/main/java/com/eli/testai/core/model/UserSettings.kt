@@ -123,24 +123,6 @@ enum class TopBarAction(val id: String) {
 }
 
 @Serializable
-enum class ImpactMarkerStyle {
-    RING_WITH_DOT,
-    CROSSHAIR,
-    SOLID_BULLET_HOLE
-}
-
-@Serializable
-enum class ImpactMarkerColor(val hex: Long) {
-    NEON_GREEN(0xFF00FF66),
-    ELECTRIC_BLUE(0xFF00E5FF),
-    AMBER_GOLD(0xFFFFB300),
-    CRIMSON_RED(0xFFFF1744),
-    HOT_PINK(0xFFFF4081),
-    BRIGHT_WHITE(0xFFFFFFFF),
-    SIGNAL_YELLOW(0xFFFFEA00)
-}
-
-@Serializable
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val language: AppLanguage = AppLanguage.SYSTEM,
@@ -163,8 +145,6 @@ data class UserSettings(
     val shotDotColor: DotColorPreset = DotColorPreset.NEON_GREEN,
     val moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
     val moaDotColor: DotColorPreset = DotColorPreset.CRIMSON_RED,
-    val impactMarkerStyle: ImpactMarkerStyle = ImpactMarkerStyle.RING_WITH_DOT,
-    val impactMarkerColor: ImpactMarkerColor = ImpactMarkerColor.NEON_GREEN,
     val showImpactNumbersOnCanvas: Boolean = true,
     val hapticFeedbackEnabled: Boolean = true,
     val autoMagnifierEnabled: Boolean = true

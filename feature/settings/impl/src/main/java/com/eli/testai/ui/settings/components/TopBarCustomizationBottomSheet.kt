@@ -13,17 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.GridOn
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.TableChart
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -31,12 +20,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.core.ui.mapper.title
 
@@ -59,21 +53,35 @@ fun TopBarCustomizationBottomSheet(
     onSaveActions: (List<TopBarAction>) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var currentOrderedList by remember(visibleActions) {
+    val actionListSaver = remember {
+        listSaver<List<TopBarAction>, String>(
+            save = { list -> list.map { it.name } },
+            restore = { saved -> saved.mapNotNull { name -> runCatching { TopBarAction.valueOf(name) }.getOrNull() } }
+        )
+    }
+
+    val actionSetSaver = remember {
+        listSaver<Set<TopBarAction>, String>(
+            save = { set -> set.map { it.name } },
+            restore = { saved -> saved.mapNotNull { name -> runCatching { TopBarAction.valueOf(name) }.getOrNull() }.toSet() }
+        )
+    }
+
+    var currentOrderedList by rememberSaveable(visibleActions, stateSaver = actionListSaver) {
         val allEntries = TopBarAction.entries
         val active = visibleActions
         val inactive = allEntries.filter { it !in active }
         mutableStateOf(active + inactive)
     }
-    var activeSet by remember(visibleActions) {
+
+    var activeSet by rememberSaveable(visibleActions, stateSaver = actionSetSaver) {
         mutableStateOf(visibleActions.toSet())
     }
 
-    var selectedSwapAction by remember { mutableStateOf<TopBarAction?>(null) }
     val currentListState = rememberUpdatedState(currentOrderedList)
 
     var draggedIndex by remember { mutableStateOf<Int?>(null) }
-    var dragOffsetY by remember { mutableStateOf(0f) }
+    var dragOffsetY by remember { mutableFloatStateOf(0f) }
     val itemHeightPx = with(LocalDensity.current) { 56.dp.toPx() }
 
     BallisticSpecBottomSheet(
@@ -82,7 +90,7 @@ fun TopBarCustomizationBottomSheet(
         trailingAction = {
             IconButton(onClick = onDismiss) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = BallisticIcons.Close,
                     contentDescription = stringResource(R.string.cancel)
                 )
             }
@@ -98,30 +106,6 @@ fun TopBarCustomizationBottomSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            if (selectedSwapAction != null) {
-                Surface(
-                    shape = MaterialTheme.shapes.small,
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = stringResource(R.string.top_bar_swap_hint, selectedSwapAction?.title ?: ""),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        TextButton(onClick = { selectedSwapAction = null }) {
-                            Text(stringResource(R.string.cancel), style = MaterialTheme.typography.labelSmall)
-                        }
-                    }
-                }
-            }
-
             Surface(
                 shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -134,30 +118,28 @@ fun TopBarCustomizationBottomSheet(
                     currentOrderedList.forEachIndexed { index, action ->
                         val isActive = action in activeSet
                         val isBeingDragged = draggedIndex == index
-                        val isSelectedForSwap = selectedSwapAction == action
                         val offsetY = if (isBeingDragged) dragOffsetY else 0f
                         val zIndex = if (isBeingDragged) 10f else 0f
                         val shadow = if (isBeingDragged) 8.dp else 0.dp
 
                         val actionIcon = when (action) {
-                            TopBarAction.PHOTO_DROPDOWN -> Icons.Default.PhotoCamera
-                            TopBarAction.BALLISTIC_TABLE -> Icons.Default.TableChart
-                            TopBarAction.GRID_TOGGLE -> Icons.Default.GridOn
-                            TopBarAction.GROUP_ROW_TOGGLE -> Icons.Default.Layers
-                            TopBarAction.FAVORITES -> Icons.Default.Favorite
+                            TopBarAction.PHOTO_DROPDOWN -> BallisticIcons.PhotoCamera
+                            TopBarAction.BALLISTIC_TABLE -> BallisticIcons.TableChart
+                            TopBarAction.GRID_TOGGLE -> BallisticIcons.GridOn
+                            TopBarAction.GROUP_ROW_TOGGLE -> BallisticIcons.Layers
+                            TopBarAction.FAVORITES -> BallisticIcons.Favorite
                         }
 
                         Surface(
                             shape = MaterialTheme.shapes.medium,
                             color = when {
                                 isBeingDragged -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.95f)
-                                isSelectedForSwap -> MaterialTheme.colorScheme.tertiaryContainer
                                 isActive -> MaterialTheme.colorScheme.surfaceContainer
                                 else -> MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.5f)
                             },
                             border = BorderStroke(
-                                width = if (isBeingDragged || isSelectedForSwap) 2.dp else 1.dp,
-                                color = if (isBeingDragged) MaterialTheme.colorScheme.primary else if (isSelectedForSwap) MaterialTheme.colorScheme.tertiary else if (isActive) MaterialTheme.colorScheme.outlineVariant else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
+                                width = if (isBeingDragged) 2.dp else 1.dp,
+                                color = if (isBeingDragged) MaterialTheme.colorScheme.primary else if (isActive) MaterialTheme.colorScheme.outlineVariant else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                             ),
                             shadowElevation = shadow,
                             modifier = Modifier
@@ -165,22 +147,7 @@ fun TopBarCustomizationBottomSheet(
                                 .zIndex(zIndex)
                                 .graphicsLayer { translationY = offsetY }
                                 .clickable {
-                                    if (selectedSwapAction != null) {
-                                        if (selectedSwapAction != action) {
-                                            val list = currentOrderedList.toMutableList()
-                                            val idx1 = list.indexOf(selectedSwapAction)
-                                            val idx2 = list.indexOf(action)
-                                            if (idx1 != -1 && idx2 != -1) {
-                                                val temp = list[idx1]
-                                                list[idx1] = list[idx2]
-                                                list[idx2] = temp
-                                                currentOrderedList = list
-                                            }
-                                        }
-                                        selectedSwapAction = null
-                                    } else {
-                                        selectedSwapAction = action
-                                    }
+                                    activeSet = if (isActive) activeSet - action else activeSet + action
                                 }
                         ) {
                             Row(
@@ -232,7 +199,7 @@ fun TopBarCustomizationBottomSheet(
                                         IconButton(
                                             onClick = {
                                                 val list = currentOrderedList.toMutableList()
-                                                val idx = list.indexOfFirst { it.id == action.id }
+                                                val idx = list.indexOf(action)
                                                 if (idx > 0) {
                                                     val temp = list[idx]
                                                     list[idx] = list[idx - 1]
@@ -244,7 +211,7 @@ fun TopBarCustomizationBottomSheet(
                                             modifier = Modifier.size(32.dp)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.KeyboardArrowUp,
+                                                imageVector = BallisticIcons.ExpandUp,
                                                 contentDescription = stringResource(R.string.cd_settings_move_up),
                                                 modifier = Modifier.size(20.dp)
                                             )
@@ -252,7 +219,7 @@ fun TopBarCustomizationBottomSheet(
                                         IconButton(
                                             onClick = {
                                                 val list = currentOrderedList.toMutableList()
-                                                val idx = list.indexOfFirst { it.id == action.id }
+                                                val idx = list.indexOf(action)
                                                 if (idx >= 0 && idx < list.lastIndex) {
                                                     val temp = list[idx]
                                                     list[idx] = list[idx + 1]
@@ -264,7 +231,7 @@ fun TopBarCustomizationBottomSheet(
                                             modifier = Modifier.size(32.dp)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.KeyboardArrowDown,
+                                                imageVector = BallisticIcons.ExpandDown,
                                                 contentDescription = stringResource(R.string.cd_settings_move_down),
                                                 modifier = Modifier.size(20.dp)
                                             )
@@ -279,22 +246,25 @@ fun TopBarCustomizationBottomSheet(
                                             .pointerInput(action.id) {
                                                 detectDragGesturesAfterLongPress(
                                                     onDragStart = {
-                                                        draggedIndex = index
+                                                        val dynamicIdx = currentListState.value.indexOf(action)
+                                                        draggedIndex = if (dynamicIdx != -1) dynamicIdx else index
                                                         dragOffsetY = 0f
                                                     },
                                                     onDrag = { change, dragAmount ->
                                                         change.consume()
                                                         dragOffsetY += dragAmount.y
-                                                        val itemHeightPx = 52.dp.toPx()
-                                                        val deltaIndex = (dragOffsetY / itemHeightPx).toInt()
-                                                        val targetIndex = (index + deltaIndex).coerceIn(0, currentOrderedList.lastIndex)
-                                                        if (targetIndex != index) {
-                                                            val list = currentOrderedList.toMutableList()
-                                                            val item = list.removeAt(index)
-                                                            list.add(targetIndex, item)
-                                                            currentOrderedList = list
-                                                            draggedIndex = targetIndex
-                                                            dragOffsetY -= (targetIndex - index) * itemHeightPx
+                                                        val currentIdx = currentListState.value.indexOf(action)
+                                                        if (currentIdx != -1) {
+                                                            val deltaIndex = (dragOffsetY / itemHeightPx).toInt()
+                                                            val targetIndex = (currentIdx + deltaIndex).coerceIn(0, currentListState.value.lastIndex)
+                                                            if (targetIndex != currentIdx) {
+                                                                val list = currentListState.value.toMutableList()
+                                                                val item = list.removeAt(currentIdx)
+                                                                list.add(targetIndex, item)
+                                                                currentOrderedList = list
+                                                                draggedIndex = targetIndex
+                                                                dragOffsetY -= (targetIndex - currentIdx) * itemHeightPx
+                                                            }
                                                         }
                                                     },
                                                     onDragEnd = {
@@ -310,7 +280,7 @@ fun TopBarCustomizationBottomSheet(
                                             .padding(6.dp)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.DragHandle,
+                                            imageVector = BallisticIcons.DragHandle,
                                             contentDescription = stringResource(R.string.cd_settings_long_press_reorder),
                                             tint = if (isBeingDragged) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                             modifier = Modifier.size(24.dp)
@@ -325,19 +295,15 @@ fun TopBarCustomizationBottomSheet(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Button(
+            BallisticSpecButton(
                 onClick = {
                     val finalActiveOrdered = currentOrderedList.filter { it in activeSet }
                     onSaveActions(finalActiveOrdered)
                 },
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium
-            ) {
-                Text(
-                    text = stringResource(R.string.btn_save),
-                    fontWeight = FontWeight.Bold
-                )
-            }
+                text = stringResource(R.string.btn_save),
+                variant = BallisticSpecButtonVariant.PRIMARY,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }

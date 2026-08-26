@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 
 @Composable
 fun SettingsSystemCard(
@@ -27,7 +26,7 @@ fun SettingsSystemCard(
 ) {
     BallisticSpecSection(
         title = stringResource(R.string.settings_category_system),
-        icon = Icons.Default.Refresh,
+        icon = BallisticIcons.Refresh,
         modifier = modifier
     ) {
         OutlinedButton(
@@ -40,7 +39,7 @@ fun SettingsSystemCard(
             modifier = Modifier.fillMaxWidth()
         ) {
             Icon(
-                imageVector = Icons.Default.Refresh,
+                imageVector = BallisticIcons.Refresh,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp)
             )

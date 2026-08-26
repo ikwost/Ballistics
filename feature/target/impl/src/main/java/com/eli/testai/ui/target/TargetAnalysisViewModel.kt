@@ -14,6 +14,7 @@ import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.usecase.ModeTransitionValidationResult
 import com.eli.testai.ui.target.components.canvas.TargetCanvasStyling
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -112,7 +113,9 @@ class TargetAnalysisViewModel(
             shotDotColorHex = userSettings.shotDotColor.hex,
             moaDotStyle = userSettings.moaDotStyle,
             moaDotColorHex = userSettings.moaDotColor.hex,
-            showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas
+            showImpactNumbersOnCanvas = userSettings.showImpactNumbersOnCanvas,
+            hapticFeedbackEnabled = userSettings.hapticFeedbackEnabled,
+            autoMagnifierEnabled = userSettings.autoMagnifierEnabled
         )
 
         TargetAnalysisUiState.Success(
@@ -134,7 +137,9 @@ class TargetAnalysisViewModel(
             styling = styling,
             hasSavedProfiles = snapshot.hasSavedProfiles,
             activeProfile = domainMath.activeProfile,
-            userMessages = snapshot.messages
+            userMessages = snapshot.messages,
+            visibleTopBarActions = userSettings.visibleTopBarActions.toImmutableList(),
+            hideInlineMetricButtons = userSettings.hideInlineMetricButtons
         ) as TargetAnalysisUiState
     }
     .onStart {

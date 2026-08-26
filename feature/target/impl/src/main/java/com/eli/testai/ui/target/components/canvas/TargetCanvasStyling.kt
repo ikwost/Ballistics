@@ -19,5 +19,7 @@ data class TargetCanvasStyling(
     val shotDotColorHex: Long? = null,
     val moaDotStyle: MoaDotStyle = MoaDotStyle.MPI_CROSSHAIR_RING,
     val moaDotColorHex: Long? = null,
-    val showImpactNumbersOnCanvas: Boolean = true
+    val showImpactNumbersOnCanvas: Boolean = true,
+    val hapticFeedbackEnabled: Boolean = true,
+    val autoMagnifierEnabled: Boolean = true
 )

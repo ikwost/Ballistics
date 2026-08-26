@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.GridOn
@@ -63,6 +64,7 @@ object BallisticIcons {
     val Close = Icons.Default.Close
     val ExpandDown = Icons.Default.KeyboardArrowDown
     val ExpandUp = Icons.Default.KeyboardArrowUp
+    val DragHandle = Icons.Default.DragHandle
 
     // Primary Actions & File Tools
     val Add = Icons.Default.Add

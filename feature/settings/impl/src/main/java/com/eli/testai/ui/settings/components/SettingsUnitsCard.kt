@@ -93,7 +93,7 @@ fun SettingsUnitsCard(
         val cmLabel = stringResource(R.string.unit_cm_with_symbol)
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.scale_unit_override_label),
-            selectedText = if (scaleUnit == MeasurementUnit.INCHES) inchesLabel else cmLabel,
+            selectedOption = scaleUnit,
             options = ScaleUnits,
             optionLabel = { if (it == MeasurementUnit.INCHES) inchesLabel else cmLabel },
             onOptionSelected = onSelectScaleUnit
@@ -107,7 +107,7 @@ fun SettingsUnitsCard(
         val metersLabel = stringResource(R.string.unit_meters_with_symbol)
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.distance_unit_override_label),
-            selectedText = if (distanceUnit == DistanceUnit.YARDS) yardsLabel else metersLabel,
+            selectedOption = distanceUnit,
             options = DistanceUnits,
             optionLabel = { if (it == DistanceUnit.YARDS) yardsLabel else metersLabel },
             onOptionSelected = onSelectDistanceUnit
@@ -119,7 +119,7 @@ fun SettingsUnitsCard(
 
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.turret_unit_override_label),
-            selectedText = turretIncrement.shortLabel,
+            selectedOption = turretIncrement,
             options = TurretIncrements,
             optionLabel = { it.shortLabel },
             onOptionSelected = onSelectTurretIncrement
@@ -133,7 +133,7 @@ fun SettingsUnitsCard(
         val mpsLabel = stringResource(R.string.unit_mps_with_symbol)
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.velocity_unit_override_label),
-            selectedText = if (velocityUnit == VelocityUnit.FEET_PER_SECOND) fpsLabel else mpsLabel,
+            selectedOption = velocityUnit,
             options = VelocityUnits,
             optionLabel = { if (it == VelocityUnit.FEET_PER_SECOND) fpsLabel else mpsLabel },
             onOptionSelected = onSelectVelocityUnit

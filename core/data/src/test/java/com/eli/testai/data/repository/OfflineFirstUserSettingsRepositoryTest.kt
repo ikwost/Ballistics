@@ -1,4 +1,4 @@
-﻿package com.eli.testai.data.repository
+package com.eli.testai.data.repository
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
@@ -54,8 +54,23 @@ class OfflineFirstUserSettingsRepositoryTest {
     }
 
     @Test
-    fun `updateUnitSystem updates unit system, scale unit, distance unit, and turret increment`() = runTest {
+    fun `updateUnitSystem updates unit system`() = runTest {
         repository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
+
+        val updated = repository.userSettings.first()
+        assertEquals(MeasurementUnitSystem.METRIC, updated.unitSystem)
+    }
+
+    @Test
+    fun `updateSettings with multiple fields updates granularly without overwriting`() = runTest {
+        repository.updateSettings {
+            it.copy(
+                unitSystem = MeasurementUnitSystem.METRIC,
+                scaleUnit = MeasurementUnit.CENTIMETERS,
+                distanceUnit = DistanceUnit.METERS,
+                turretIncrement = TurretIncrement.MIL_TENTH
+            )
+        }
 
         val updated = repository.userSettings.first()
         assertEquals(MeasurementUnitSystem.METRIC, updated.unitSystem)
@@ -81,5 +96,7 @@ class OfflineFirstUserSettingsRepositoryTest {
 
         val reset = repository.userSettings.first()
         assertNotNull(reset)
+        assertEquals(MeasurementUnitSystem.IMPERIAL, reset.unitSystem)
+        assertEquals(ShotDotStyle.RING_WITH_DOT, reset.shotDotStyle)
     }
 }

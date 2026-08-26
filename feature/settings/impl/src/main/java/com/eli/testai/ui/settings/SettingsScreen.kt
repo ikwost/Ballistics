@@ -1,6 +1,5 @@
 package com.eli.testai.ui.settings
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +15,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -29,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecEmptyState
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
@@ -54,19 +53,43 @@ fun SettingsRoute(
 
     when (val state = uiState) {
         is SettingsUiState.Loading -> {
-            Box(
-                modifier = modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
+            BallisticBackground {
+                Box(
+                    modifier = modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                }
             }
         }
         is SettingsUiState.Error -> {
-            Box(
-                modifier = modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(state.message, color = MaterialTheme.colorScheme.error)
+            BallisticBackground {
+                Scaffold(
+                    modifier = modifier,
+                    topBar = {
+                        BallisticSpecTopAppBar(
+                            title = stringResource(R.string.settings_title),
+                            onBackClick = onNavigateBack
+                        )
+                    }
+                ) { innerPadding ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        BallisticSpecEmptyState(
+                            title = stringResource(R.string.err_settings_load_failed),
+                            subtitle = state.message,
+                            icon = BallisticIcons.Warning,
+                            primaryActionText = stringResource(R.string.btn_reset_defaults),
+                            onPrimaryAction = {
+                                viewModel.onAction(SettingsUiAction.ConfirmResetToDefaults)
+                            }
+                        )
+                    }
+                }
             }
         }
         is SettingsUiState.Success -> {
@@ -115,7 +138,6 @@ fun SettingsScreen(
                     .padding(innerPadding)
                     .consumeWindowInsets(innerPadding)
                     .imePadding()
-                    .background(MaterialTheme.colorScheme.surface)
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)

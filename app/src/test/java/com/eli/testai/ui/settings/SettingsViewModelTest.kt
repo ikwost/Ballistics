@@ -69,7 +69,10 @@ class SettingsViewModelTest {
             useCases = SettingsUseCases(
                 observeUserSettings = ObserveUserSettingsUseCase(fakeRepository),
                 updateUserSettings = UpdateUserSettingsUseCase(fakeRepository),
-                resetUserSettings = ResetUserSettingsUseCase(fakeRepository),
+                resetUserSettings = ResetUserSettingsUseCase(
+                    repository = fakeRepository,
+                    updateUnitPreferences = updateUnitPreferencesUseCase
+                ),
                 changeTargetMeasurementUnit = ChangeTargetMeasurementUnitUseCase(updateUnitPreferencesUseCase),
                 changeTargetDistanceUnit = ChangeTargetDistanceUnitUseCase(updateUnitPreferencesUseCase),
                 changeTargetTurretIncrement = ChangeTargetTurretIncrementUseCase(updateUnitPreferencesUseCase),

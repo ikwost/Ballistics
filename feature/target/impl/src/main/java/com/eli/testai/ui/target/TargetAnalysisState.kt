@@ -13,6 +13,7 @@ import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TargetMetadata
+import com.eli.testai.core.model.TopBarAction
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.ui.UserMessage
 import com.eli.testai.domain.util.ShotGroupDomainFactory
@@ -111,7 +112,13 @@ sealed interface TargetAnalysisUiState {
         val styling: TargetCanvasStyling = TargetCanvasStyling(),
         val hasSavedProfiles: Boolean = false,
         val activeProfile: ShootingProfile? = null,
-        val userMessages: ImmutableList<UserMessage> = persistentListOf()
+        val userMessages: ImmutableList<UserMessage> = persistentListOf(),
+        val visibleTopBarActions: ImmutableList<TopBarAction> = persistentListOf(
+            TopBarAction.PHOTO_DROPDOWN,
+            TopBarAction.BALLISTIC_TABLE,
+            TopBarAction.GRID_TOGGLE
+        ),
+        val hideInlineMetricButtons: Boolean = true
     ) : TargetAnalysisUiState {
         val activeGroup: ShotGroup?
             get() = groups.getOrNull(activeGroupIndex)

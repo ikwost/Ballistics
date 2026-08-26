@@ -53,8 +53,6 @@ import org.koin.androidx.compose.koinViewModel
 fun TargetAnalysisRoute(
     onOpenDrawer: () -> Unit,
     modifier: Modifier = Modifier,
-    visibleTopBarActions: List<TopBarAction> = TopBarAction.entries,
-    hideInlineMetricButtons: Boolean = false,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToAddProfile: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
@@ -62,13 +60,14 @@ fun TargetAnalysisRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val hasSavedProfiles = (uiState as? TargetAnalysisUiState.Success)?.hasSavedProfiles ?: false
+    val successState = uiState as? TargetAnalysisUiState.Success
+    val hasSavedProfiles = successState?.hasSavedProfiles ?: false
 
     TargetAnalysisScreen(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
-        visibleTopBarActions = visibleTopBarActions,
-        hideInlineMetricButtons = hideInlineMetricButtons,
+        visibleTopBarActions = successState?.visibleTopBarActions ?: TopBarAction.entries,
+        hideInlineMetricButtons = successState?.hideInlineMetricButtons ?: true,
         onAction = viewModel::onAction,
         onOpenDrawer = onOpenDrawer,
         onNavigateToFavorites = {
