@@ -59,7 +59,7 @@ class TargetAnalysisViewModel(
         defaultDispatcher = defaultDispatcher
     )
 
-    private val messageManager = UiMessageManager()
+private val messageManager = UiMessageManager()
 
     val activeProfile: StateFlow<ShootingProfile?> = useCases.observeActiveProfile()
         .stateIn(

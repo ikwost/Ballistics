@@ -22,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -82,7 +84,9 @@ fun TopBarCustomizationBottomSheet(
 
     var draggedIndex by remember { mutableStateOf<Int?>(null) }
     var dragOffsetY by remember { mutableFloatStateOf(0f) }
-    val itemHeightPx = with(LocalDensity.current) { 56.dp.toPx() }
+    val spacingPx = with(LocalDensity.current) { 6.dp.toPx() }
+    val initialItemHeightPx = with(LocalDensity.current) { 62.dp.toPx() }
+    var itemHeightPx by remember { mutableFloatStateOf(initialItemHeightPx) }
 
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
@@ -116,6 +120,7 @@ fun TopBarCustomizationBottomSheet(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     currentOrderedList.forEachIndexed { index, action ->
+                        key(action) {
                         val isActive = action in activeSet
                         val isBeingDragged = draggedIndex == index
                         val offsetY = if (isBeingDragged) dragOffsetY else 0f
@@ -146,6 +151,11 @@ fun TopBarCustomizationBottomSheet(
                                 .fillMaxWidth()
                                 .zIndex(zIndex)
                                 .graphicsLayer { translationY = offsetY }
+                                .onSizeChanged { size ->
+                                    if (size.height > 0) {
+                                        itemHeightPx = size.height.toFloat() + spacingPx
+                                    }
+                                }
                                 .clickable {
                                     activeSet = if (isActive) activeSet - action else activeSet + action
                                 }
@@ -288,6 +298,7 @@ fun TopBarCustomizationBottomSheet(
                                     }
                                 }
                             }
+                        }
                         }
                     }
                 }
