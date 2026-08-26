@@ -1,11 +1,6 @@
 package com.eli.testai.ui.navigation
 
 import android.content.Intent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.DrawerValue
@@ -23,9 +18,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.metadata
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
+import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.ui.ballistics.BallisticTableRoute
@@ -175,14 +172,9 @@ fun AppScreenNavigation(
             NavDisplay(
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
-                transitionSpec = {
-                    (slideInHorizontally { width -> width } + fadeIn()) togetherWith 
-                    (slideOutHorizontally { width -> -width / 3 } + fadeOut())
-                },
-                popTransitionSpec = {
-                    (slideInHorizontally { width -> -width / 3 } + fadeIn()) togetherWith 
-                    (slideOutHorizontally { width -> width } + fadeOut())
-                },
+                transitionSpec = { BallisticMotion.slideForward() },
+                popTransitionSpec = { BallisticMotion.slideBack() },
+                predictivePopTransitionSpec = { BallisticMotion.slideBack() },
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
                         TargetAnalysisScreenRoute(
@@ -227,7 +219,19 @@ fun AppScreenNavigation(
                             }
                         )
                     }
-                    entry<AppDestinations.AddProfile> { navKey ->
+                    entry<AppDestinations.AddProfile>(
+                        metadata = metadata {
+                            put(NavDisplay.TransitionKey) {
+                                BallisticMotion.slideUpOverlay()
+                            }
+                            put(NavDisplay.PopTransitionKey) {
+                                BallisticMotion.slideDownOverlay()
+                            }
+                            put(NavDisplay.PredictivePopTransitionKey) {
+                                BallisticMotion.slideDownOverlay()
+                            }
+                        }
+                    ) { navKey ->
                         AddProfileScreen(
                             profileId = navKey.profileId,
                             onNavigateBack = {
