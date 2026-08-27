@@ -1,0 +1,471 @@
+# AGENTS.md: Machine-Readable Operational Manual for BallisticSpec
+
+```yaml
+schema_version: "1.0.0"
+app_name: "BallisticSpec"
+package_name: "com.eli.testai"
+main_activity: "com.eli.testai.MainActivity"
+file_provider_authority: "com.eli.testai.fileprovider"
+default_locale: "en"
+ui_toolkit: "Jetpack Compose (Material3 + Navigation3)"
+```
+
+For project architecture, API boundaries, and documentation links, please consult @llms.txt.
+
+---
+
+## 1. Application Metadata & ADB Execution Harness
+
+```yaml
+adb_commands:
+  launch_app: "adb shell am start -S -n com.eli.testai/.MainActivity"
+  stop_app: "adb shell am force-stop com.eli.testai"
+  clear_storage: "adb shell pm clear com.eli.testai"
+  grant_camera_permission: "adb shell pm grant com.eli.testai android.permission.CAMERA"
+  dismiss_ime: "adb shell input keyevent 111"
+  send_system_back: "adb shell input keyevent 4"
+  dump_ui_hierarchy: "adb exec-out uiautomator dump /dev/tty"
+  capture_screenshot: "adb exec-out screencap -p > screenshot.png"
+  input_text: "adb shell input text '%s'"
+  tap_coordinates: "adb shell input tap %d %d"
+  drag_coordinates: "adb shell input draganddrop %d %d %d %d %d"
+```
+
+---
+
+## 2. Capability & Intent Registry
+
+```yaml
+intents:
+  - id: "intent_main_launch"
+    description: "Launches default main entry route (Target Analysis)."
+    action: "android.intent.action.MAIN"
+    category: "android.intent.category.LAUNCHER"
+    component: "com.eli.testai/.MainActivity"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity"
+    target_route: "AppDestinations.TargetAnalysis"
+
+  - id: "intent_deeplink_ballistics"
+    description: "Deep link directly bypassing GUI to open Ballistic Trajectory Table."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.testai/.MainActivity"
+    data_uri: "app://ballistics"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://ballistics'"
+    target_route: "AppDestinations.BallisticTable"
+
+  - id: "intent_deeplink_target"
+    description: "Deep link directly to Target Analysis screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.testai/.MainActivity"
+    data_uri: "app://target"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://target'"
+    target_route: "AppDestinations.TargetAnalysis"
+
+file_provider_spec:
+  authority: "com.eli.testai.fileprovider"
+  paths:
+    - path_name: "temp_images"
+      relative_dir: "cache/temp_images/"
+      purpose: "Temporary target photo storage for CameraX / external camera captures"
+```
+
+---
+
+## 3. View Hierarchy & Accessibility Schema
+
+### 3.1 Navigation Drawer (`AppNavigationDrawer`)
+Modal drawer accessible from TopBar menu button or edge swipe on root destinations.
+
+| Machine Identifier / Resource Key | Semantic Context (`contentDescription` / Text) | Action / Navigation Target |
+| :--- | :--- | :--- |
+| `active_profile_card` | `Active Profile: {ProfileName}` | Navigates to `Favorites` |
+| `menu_target_analysis` | `Target Analysis` | Navigates to `TargetAnalysis` |
+| `ballistic_table_title` | `Ballistic Trajectory Table` | Navigates to `BallisticTable` |
+| `favorites_title` | `Favorites` | Navigates to `Favorites` |
+| `toggle_group_row_cd` | `Toggle shot group bar` | Toggles group tab bar visibility |
+| `toggle_grid_cd` | `Toggle target grid overlay` | Toggles canvas grid lines |
+| `menu_add_target_photo` | `Add target picture` | Expands nested photo options |
+| `scan_target_mlkit` | `Scan Target (Google ML Kit)` | Launches ML Kit Document Scanner |
+| `take_photo_camera` | `Camera` | Launches device camera capture |
+| `pick_photo_gallery` | `Gallery` | Launches system photo picker |
+| `remove_target_photo` | `Remove Photo` | Clears current target image |
+| `reset_calibration` | `Reset Scale Calibration` | Resets calibration pin state |
+| `settings_title` | `Settings` | Navigates to `Settings` |
+
+---
+
+### 3.2 Screen: Target Analysis (`TargetAnalysisRoute`)
+Root destination for photo-based bullet impact analysis and scale calibration.
+
+#### Top App Bar (`TargetAnalysisTopBar`)
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `menu_navigation` | `Navigation` | Opens Navigation Drawer |
+| `more_options` | `More Options` | Opens TopBar overflow dropdown menu |
+| `target_photo_cd` | `Target photo options` | Shortcut 1 (default): Opens Photo selection sheet |
+| `ballistic_table_title` | `Ballistic Trajectory Table` | Shortcut 2 (default): Navigates to Ballistic Table |
+| `toggle_grid_cd` | `Toggle target grid overlay` | Shortcut 3 (default): Toggles grid display |
+| `save_target_session` | `Save Target Session` | Saves analysis record to Room DB |
+
+#### Mode Segmented Row (`BallisticAnalysisModeSegmentedRow`)
+| Machine Identifier / Resource Key | Semantic Context | Action / State Change |
+| :--- | :--- | :--- |
+| `mode_calibrate` | `1. Calibrate` | Enters Scale Calibration mode |
+| `mode_aim_point` | `2. Aim Point` | Enters Point of Aim (POA) mode |
+| `mode_mark_shots` | `3. Mark Shots` | Enters Bullet Hole Marking mode |
+
+#### Multi-Group Tab Bar (`MultiGroupTabBar`)
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `group_tab_{groupId}` | `Group {Name}` | Switches active shot group |
+| `cd_target_add_group` | `Add Group` | Creates and activates a new shot group |
+
+#### Parameter Filter Chips (`BallisticParametersRow`)
+* **Mode: Calibrate**
+  - Gun Type: `label_gun` (`AR-15`, `Handgun`, `Bolt-Action`, etc.)
+  - Scale Unit Toggle: `unit_in` (`in`) vs `unit_cm` (`cm`)
+  - Reference Length: `label_length_format` (`1.0"`, `2.5 cm`, etc.)
+  - Riser Height: `label_riser` (`Absent`, `Lower 1/3`, `1.93"`, `Unity FAST`)
+* **Mode: Aim Point**
+  - Target Range: `label_target` (`100 yd`, `50 m`, etc.)
+  - Zero Distance: `label_zero` (`50 yd`, `100 yd`, `200 yd`, etc.)
+  - Range Unit: `unit_symbol_yds` (`yd`) vs `unit_symbol_m` (`m`)
+* **Mode: Mark Shots**
+  - Bullet Caliber: `label_caliber` (`5.56 NATO`, `9mm Luger`, `.308 Win`, etc.)
+  - Turret Clicks: `label_clicks` (`1/4 MOA`, `1/2 MOA`, `0.1 MIL`, etc.)
+
+#### Instruction Banner (`ModeInstructionBanner`)
+| Machine Identifier / Resource Key | Semantic Context | Condition & Action |
+| :--- | :--- | :--- |
+| `btn_next_aim_point` | `Next: Aim Point` | Visible when 2 calibration points are set; switches to Aim Point mode |
+| `btn_next_mark_shots` | `Next: Mark Shots` | Visible when POA is set; switches to Mark Shots mode |
+
+#### Canvas Action Sidebar (`TargetCanvasActionSidebar`)
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
+| `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
+| `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
+| `cd_target_rotate_90` | `Rotate Photo 90°` | Rotates target image 90 degrees clockwise |
+| `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
+| `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
+| `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |
+
+#### Scanner Perspective Controls (`TargetCanvasScannerControls`)
+*Displayed when manual crop mode is active.*
+| Machine Identifier / Resource Key | Semantic Context | Action / Preconditions |
+| :--- | :--- | :--- |
+| `cd_target_discard_scan` | `Discard Scan` | Cancels crop and restores previous image |
+| `cd_target_approve_scan` | `Approve Scan & Crop` | Executes homography crop (Requires strictly convex quadrilateral) |
+
+#### Group Statistics Card (`TargetGroupStatsCard`)
+Floating overlay displaying calculated dispersion metrics:
+- Extreme Spread (`label_group_size`): MOA / in / mm
+- Mean Radius & Radial Standard Deviation
+- Center of Impact (MPI) vs Point of Aim (POA) offset
+- Scope Turret Adjustment Clicks: Direction (UP/DOWN/LEFT/RIGHT) and click count
+
+---
+
+### 3.3 Screen: Ballistic Trajectory Table (`BallisticTableRoute`)
+Full exterior ballistics simulation engine and distance drop table.
+
+#### Header & Actions (`BallisticTableHeader`)
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `back` | `Back` | Pops backstack to previous screen |
+| `share_table` | `Share Table` | Generates formatted trajectory image/text share intent |
+
+#### Setup Card (`BallisticTableSetupCard`)
+| Machine Identifier / Resource Key | Semantic Context | Input Mechanism |
+| :--- | :--- | :--- |
+| `unit_system` | `Unit System` | Segmented toggle: `Imperial` vs `Metric` |
+| `zero_distance` | `Zero Distance` | Wheel/Dropdown picker (e.g., 50 yd, 100 yd) |
+| `ammo_preset` | `Ammunition Preset` | Dropdown selector (10+ ballistic presets) |
+| `riser_height` | `Scope Riser Height` | Dropdown selector (Mount height offsets) |
+| `advanced_parameters` | `Advanced Parameters` | Collapsible section for Velocity and G1 BC overrides |
+| `muzzle_velocity` | `Muzzle Velocity` | Number input field (FPS or m/s) |
+| `ballistic_coefficient` | `Ballistic Coefficient` | Decimal input field (0.001 - 1.500) |
+
+#### Custom Distance Controls (`BallisticCustomDistanceSection`)
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `add_distance` | `Range` | Opens custom distance input dialog |
+| `btn_column` | `Column` | Opens Add/Remove Columns bottom sheet |
+| `cd_remove_custom_distance` | `Remove Custom Distance` | Deletes user-added range row |
+
+#### Data Grid Columns (`BallisticDataGrid`)
+| Column Identifier | Header Label | Unit Options (Tap to Toggle) |
+| :--- | :--- | :--- |
+| `col_distance` | `RANGE` | `yd` / `m` |
+| `col_elevation` | `DROP` | `in` / `cm` / `MOA` / `MIL` |
+| `col_scope` | `SCOPE` | `1/4 MOA Clicks` / `0.1 MIL Clicks` |
+| `col_velocity` | `VELOCITY` | `fps` / `m/s` |
+| `col_energy` | `ENERGY` | `ft-lbs` / `Joules` |
+| `col_time` | `TIME` | `ms` |
+
+---
+
+### 3.4 Screen: Favorites / Profiles (`FavoritesRoute`)
+List of saved firearm, ammunition, and optic configurations.
+
+| Machine Identifier / Resource Key | Semantic Context | Action / Navigation Target |
+| :--- | :--- | :--- |
+| `back` | `Back` | Pops backstack |
+| `add_profile_title` | `Add Profile` (FAB) | Navigates to `AddProfile(profileId = null)` |
+| `profile_card_{id}` | `{Profile Name}` | Tapping card applies profile to active session |
+| `active_profile_badge` | `Active Profile` | Semantic indicator of currently selected profile |
+| `edit_profile_title` | `Edit Profile` | Navigates to `AddProfile(profileId = id)` |
+| `delete_profile_title` | `Delete Profile?` | Opens deletion confirmation dialog |
+| `delete` (in Dialog) | `Delete` | Permanently deletes profile record |
+| `cancel` (in Dialog) | `Cancel` | Dismisses deletion dialog |
+
+---
+
+### 3.5 Screen: Add / Edit Profile (`AddProfileScreen`)
+Form for authoring and modifying firearm and ammunition profiles.
+
+| Machine Identifier / Resource Key | Semantic Context | Input Type / Constraints |
+| :--- | :--- | :--- |
+| `profile_name_label` | `Profile / Rifle Name` | Text field (Mandatory, unique) |
+| `attach_photo_desc` | `Add Picture` / `Change` | Launches photo picker for profile thumbnail |
+| `firearm_platform_label` | `Firearm Platform` | Dropdown picker (Gun types) |
+| `label_caliber` | `Caliber` | Dropdown picker |
+| `label_turret_clicks` | `Turret Increment` | Dropdown picker (1/4 MOA, 0.1 MIL) |
+| `riser_mount_label` | `Riser Mount Height` | Dropdown picker |
+| `label_target_distance` | `Target Distance` | Numeric picker / text |
+| `optic_zero_distance` | `Optic Zero Distance` | Numeric picker / text |
+| `quick_ammo_preset_label` | `Quick Ammo Preset` | Preset selector (Autofills Grain, BC, Velocity) |
+| `label_bullet_grain` | `Bullet Weight` | Numeric field (1 - 1000 gr) |
+| `ballistic_coefficient` | `Ballistic Coefficient` | Decimal field (0.001 - 1.500 G1) |
+| `muzzle_velocity` | `Muzzle Velocity` | Numeric field (FPS / m/s) |
+| `label_notes` | `Notes` | Multi-line text field (Max 300 chars) |
+| `btn_save_profile` / `btn_save_changes` | `Save Profile` / `Save Changes` | Validates and commits profile to Room DB |
+| `discard_changes_title` | `Discard Unsaved Changes?` | Dialog on back press with unsaved changes |
+
+---
+
+### 3.6 Screen: Settings (`SettingsRoute`)
+Global preferences, styling, and customization engine.
+
+| Category / Component | Machine Identifier / Resource Key | Semantic Context | Options / Behaviors |
+| :--- | :--- | :--- | :--- |
+| **Appearance** | `theme_mode_label` | `Theme Mode` | `System`, `Light`, `Dark` |
+| **Language** | `language_label` | `Language` | Opens `LanguagePickerBottomSheet` (en, es, etc.) |
+| **Units** | `unit_system_global_label` | `Global Unit System` | `Imperial (yd, in, MOA)` vs `Metric (m, cm, MIL)` |
+| **Granular Overrides** | `scale_unit_override_label` | `Target Scale Unit` | `Inches (in)` vs `Centimeters (cm)` |
+| | `distance_unit_override_label` | `Target Range Unit` | `Yards (yd)` vs `Meters (m)` |
+| | `turret_unit_override_label` | `Scope Click Unit` | `1/4 MOA` vs `0.1 MIL` |
+| | `velocity_unit_override_label` | `Velocity / Speed Unit` | `Feet/sec (fps)` vs `Meters/sec (m/s)` |
+| | `hide_inline_metric_buttons_label` | `Hide Main Screen Metric Buttons` | Switch toggle (Cleaner UI) |
+| **Top Bar Customization** | `customize_top_bar_label` | `Customize Top Bar Shortcuts` | Opens `CustomizeTopBarDialog` (Reorder / Select top 3) |
+| **Canvas Visual Style** | `calibration_dot_style_title` | `Calibration Dot Style` | Dot shape picker |
+| | `calibration_dot_color_title` | `Calibration Dot Color` | Primary color palette picker |
+| | `aim_dot_style_title` | `Aim Point Style (POA)` | Dot shape picker |
+| | `aim_dot_color_title` | `Aim Point Color` | Primary color palette picker |
+| | `shot_dot_style_title` | `Shot Impact Style` | Dot shape picker |
+| | `shot_dot_color_title` | `Shot Impact Color` | Primary color palette picker |
+| | `moa_dot_style_title` | `MOA Center Style (MPI)` | Dot shape picker |
+| | `moa_dot_color_title` | `MOA Center Color` | Primary color palette picker |
+| | `show_impact_numbers_label` | `Dot Text & Number Labels` | Switch toggle |
+| | `haptic_feedback_label` | `Haptic Vibration Touch Feedback`| Switch toggle |
+| | `auto_magnifier_label` | `Auto-Magnifier Loupe on Drag` | Switch toggle |
+| **System & Data** | `btn_reset_defaults` | `Reset All Settings to Defaults` | Triggers confirmation dialog to wipe preferences |
+
+---
+
+## 4. Canvas Coordinate & Gesture Protocol
+
+The Target Canvas renders raw graphics via Jetpack Compose `Canvas`. LLM agents interact using normalized touch coordinate mapping.
+
+```
+Coordinate Space: (0.0, 0.0) [Top-Left] to (1.0, 1.0) [Bottom-Right]
+```
+
+### 4.1 Coordinate Transformation Formula
+Given Canvas bounding box $(X_{min}, Y_{min}, X_{max}, Y_{max})$ obtained from UIAutomator hierarchy:
+$$X_{screen} = X_{min} + u \cdot (X_{max} - X_{min})$$
+$$Y_{screen} = Y_{min} + v \cdot (Y_{max} - Y_{min})$$
+
+### 4.2 Interaction Workflow & Gesture Scripts
+1. **Scale Calibration Mode (`mode_calibrate`):**
+   - Tap Point 1: `adb shell input tap $X1 $Y1`
+   - Tap Point 2: `adb shell input tap $X2 $Y2`
+   - Drag adjustment: `adb shell input draganddrop $X_start $Y_start $X_end $Y_end 250`
+2. **Point of Aim Mode (`mode_aim_point`):**
+   - Tap Bullseye Center: `adb shell input tap $X_poa $Y_poa`
+3. **Mark Shots Mode (`mode_mark_shots`):**
+   - Tap each bullet impact: `adb shell input tap $X_shot $Y_shot`
+4. **Perspective Crop Mode (`cd_target_manual_crop`):**
+   - Drag Top-Left handle: `adb shell input draganddrop $X_tl $Y_tl $X_target $Y_target 300`
+   - Drag Top-Right handle: `adb shell input draganddrop $X_tr $Y_tr $X_target $Y_target 300`
+   - Drag Bottom-Right handle: `adb shell input draganddrop $X_br $Y_br $X_target $Y_target 300`
+   - Drag Bottom-Left handle: `adb shell input draganddrop $X_bl $Y_bl $X_target $Y_target 300`
+   - Confirm Crop: Tap `cd_target_approve_scan` (Requires convex quadrilateral).
+
+---
+
+## 5. Form Validation & Value Range Preconditions
+
+```yaml
+validation_schemas:
+  profile:
+    profile_name:
+      type: "string"
+      required: true
+      min_length: 1
+      max_length: 50
+      unique: true
+      error_message_res: "err_profile_name_empty"
+    bullet_grain:
+      type: "float"
+      required: false
+      min: 1.0
+      max: 1000.0
+      unit: "gr"
+      error_message_res: "err_invalid_grain"
+    ballistic_coefficient_g1:
+      type: "float"
+      required: false
+      min: 0.001
+      max: 1.500
+      error_message_res: "err_invalid_bc"
+    muzzle_velocity_fps:
+      type: "float"
+      required: false
+      min: 100.0
+      max: 5000.0
+      unit: "fps"
+      error_message_res: "err_invalid_velocity"
+    muzzle_velocity_mps:
+      type: "float"
+      required: false
+      min: 30.0
+      max: 1524.0
+      unit: "m/s"
+      error_message_res: "err_invalid_velocity_mps"
+    zero_distance_yards:
+      type: "int"
+      required: false
+      min: 1
+      max: 3000
+      unit: "yd"
+      error_message_res: "err_invalid_zero_distance_yards"
+    zero_distance_meters:
+      type: "int"
+      required: false
+      min: 1
+      max: 2743
+      unit: "m"
+      error_message_res: "err_invalid_zero_distance_meters"
+    notes:
+      type: "string"
+      required: false
+      max_length: 300
+      error_message_res: "err_notes_too_long"
+
+  calibration:
+    reference_length:
+      type: "float"
+      min: 0.01
+      max: 500.0
+    points_required: 2
+
+  custom_distance:
+    range_value:
+      type: "int"
+      min: 1
+      max: 2000
+      error_message_res: "invalid_distance_error"
+```
+
+---
+
+## 6. Window Transition Graph (WTG) & State Machine
+
+```yaml
+states:
+  - id: "STATE_TARGET_ANALYSIS"
+    nav_key: "AppDestinations.TargetAnalysis"
+    is_root: true
+    transitions:
+      - trigger: "tap(target_topbar.ballistic_table_title) | drawer.ballistic_table_title"
+        target: "STATE_BALLISTIC_TABLE"
+      - trigger: "tap(active_profile_card) | drawer.favorites_title"
+        target: "STATE_FAVORITES"
+      - trigger: "drawer.settings_title"
+        target: "STATE_SETTINGS"
+      - trigger: "tap(cd_target_manual_crop)"
+        target: "STATE_CROP_OVERLAY"
+      - trigger: "tap(scan_target_mlkit)"
+        target: "EXTERNAL_MLKIT_SCANNER"
+
+  - id: "STATE_CROP_OVERLAY"
+    nav_key: "TargetAnalysis (Mode: PerspectiveCrop)"
+    parent: "STATE_TARGET_ANALYSIS"
+    transitions:
+      - trigger: "tap(cd_target_approve_scan)"
+        target: "STATE_TARGET_ANALYSIS"
+        condition: "quadrilateral.isConvex == true"
+      - trigger: "tap(cd_target_discard_scan) | back_press"
+        target: "STATE_TARGET_ANALYSIS"
+
+  - id: "STATE_BALLISTIC_TABLE"
+    nav_key: "AppDestinations.BallisticTable"
+    transitions:
+      - trigger: "tap(back) | back_press"
+        target: "STATE_TARGET_ANALYSIS"
+      - trigger: "tap(btn_column)"
+        target: "MODAL_COLUMNS_BOTTOM_SHEET"
+      - trigger: "tap(add_distance)"
+        target: "DIALOG_ADD_CUSTOM_DISTANCE"
+
+  - id: "STATE_FAVORITES"
+    nav_key: "AppDestinations.Favorites"
+    transitions:
+      - trigger: "tap(back) | back_press"
+        target: "STATE_TARGET_ANALYSIS"
+      - trigger: "tap(add_profile_title)"
+        target: "STATE_ADD_PROFILE"
+      - trigger: "tap(edit_profile_title)"
+        target: "STATE_EDIT_PROFILE"
+      - trigger: "tap(delete_profile_title)"
+        target: "DIALOG_DELETE_CONFIRMATION"
+      - trigger: "tap(profile_card)"
+        target: "STATE_TARGET_ANALYSIS"
+        effect: "Applies selected profile to active session"
+
+  - id: "STATE_ADD_PROFILE"
+    nav_key: "AppDestinations.AddProfile(profileId = null)"
+    transitions:
+      - trigger: "tap(btn_save_profile)"
+        target: "STATE_FAVORITES"
+        condition: "validation.passed == true"
+      - trigger: "tap(back) | back_press"
+        target: "STATE_FAVORITES"
+        condition: "has_unsaved_changes == false"
+      - trigger: "tap(back) | back_press"
+        target: "DIALOG_DISCARD_CHANGES"
+        condition: "has_unsaved_changes == true"
+
+  - id: "STATE_EDIT_PROFILE"
+    nav_key: "AppDestinations.AddProfile(profileId = id)"
+    transitions:
+      - trigger: "tap(btn_save_changes)"
+        target: "STATE_FAVORITES"
+        condition: "validation.passed == true"
+      - trigger: "tap(back) | back_press"
+        target: "STATE_FAVORITES"
+
+  - id: "STATE_SETTINGS"
+    nav_key: "AppDestinations.Settings"
+    transitions:
+      - trigger: "tap(back) | back_press"
+        target: "STATE_TARGET_ANALYSIS"
+      - trigger: "tap(language_label)"
+        target: "MODAL_LANGUAGE_PICKER_SHEET"
+      - trigger: "tap(customize_top_bar_label)"
+        target: "DIALOG_CUSTOMIZE_TOP_BAR"
+      - trigger: "tap(btn_reset_defaults)"
+        target: "DIALOG_RESET_DEFAULTS"
+```

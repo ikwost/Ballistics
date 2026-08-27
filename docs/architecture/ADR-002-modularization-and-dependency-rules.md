@@ -20,28 +20,28 @@ The codebase is structured into three distinct layers:
                                     │     :app     │
                                     └──────┬───────┘
                                            │
-         ┌─────────────────────────────────┼─────────────────────────────────┐
-         ▼                                 ▼                                 ▼
-┌──────────────────┐             ┌──────────────────┐             ┌──────────────────┐
-│ :feature:target  │             │:feature:settings │             │:feature:ballistic│
-│   :api / :impl   │             │   :api / :impl   │             │   :api / :impl   │
-└────────┬─────────┘             └────────┬─────────┘             └────────┬─────────┘
-         │                                │                                │
-         └────────────────────────────────┼────────────────────────────────┘
-                                          ▼
-                         ┌─────────────────────────────────┐
-                         │           :core Layer           │
-                         │ :model, :domain, :data, :ui,    │
-                         │ :designsystem, :common, :nav    │
-                         └─────────────────────────────────┘
+         ┌───────────────────┬─────────────┴──────────────┬───────────────────┐
+         ▼                   ▼                            ▼                   ▼
+┌──────────────────┐┌──────────────────┐        ┌──────────────────┐┌──────────────────┐
+│ :feature:target  ││:feature:ballistics│       │:feature:favorites││:feature:settings │
+│   :api / :impl   ││   :api / :impl   │        │   :api / :impl   ││   :api / :impl   │
+└────────┬─────────┘└────────┬─────────┘        └────────┬─────────┘└────────┬─────────┘
+         │                   │                           │                   │
+         └───────────────────┴─────────────┬─────────────┴───────────────────┘
+                                           ▼
+                         ┌───────────────────────────────────┐
+                         │            :core Layer            │
+                         │ :model, :domain, :data, :ui,      │
+                         │ :designsystem, :common, :navigation│
+                         └───────────────────────────────────┘
 ```
 
 ### 2. Core Module Responsibilities
 - **`:core:model`**: Pure Kotlin data classes, domain models, enums (`UserSettings`, `ShootingProfile`, `UnitPreferences`), and domain errors (`DataError`, `Result`). Zero Android framework dependencies.
 - **`:core:domain`**: Use cases, business logic algorithms (ballistics math, grouping geometry), repository interfaces, and scanner contracts.
-- **`:core:data`**: Repository implementations (`OfflineFirstUserSettingsRepository`, `DefaultActiveSessionRepository`), Room DAOs, Proto DataStore serializers, and Room entity mappers.
+- **`:core:data`**: Repository implementations (`OfflineFirstUserSettingsRepository`, `DefaultActiveSessionRepository`, `DefaultTargetRepository`), Room DAOs, Proto DataStore serializers, and Room entity mappers.
 - **`:core:ui` / `:core:designsystem`**: Shared Compose UI components, theme palettes, typography, and canvas rendering utilities.
-- **`:core:navigation`**: Type-safe navigation routes and deep link decoders.
+- **`:core:navigation`**: Type-safe navigation contracts, `AppNavigator`, and navigation composition locals.
 
 ### 3. Feature API / Implementation Separation (`:api` vs `:impl`)
 - **`:feature:<name>:api`**: Public interfaces, navigation destinations, and contract interfaces exposed to other modules.
