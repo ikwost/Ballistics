@@ -50,6 +50,7 @@ import com.eli.testai.core.ui.mapper.displayVelocity
 import com.eli.testai.core.ui.mapper.title
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * Universal tabular exterior ballistics data grid with sticky leading distance column,
@@ -70,7 +71,7 @@ fun BallisticDataGrid(
         containerColor = MaterialTheme.colorScheme.surface
     ) {
         val activeColumns = remember(selectedColumns) {
-            BallisticColumn.entries.filter { selectedColumns.contains(it) }
+            BallisticColumn.entries.filter { selectedColumns.contains(it) }.toImmutableList()
         }
         var showScopeUnitMenu by remember { mutableStateOf(false) }
         val tableHorizontalScrollState = rememberScrollState()
@@ -207,7 +208,7 @@ private fun TrajectoryRowItem(
     pt: TrajectoryPoint,
     unitSystem: MeasurementUnitSystem,
     selectedCorrectionUnit: AngularCorrectionUnit,
-    activeColumns: List<BallisticColumn>,
+    activeColumns: ImmutableList<BallisticColumn>,
     scrollState: androidx.compose.foundation.ScrollState,
     onRemoveCustom: ((Float) -> Unit)?,
     modifier: Modifier = Modifier

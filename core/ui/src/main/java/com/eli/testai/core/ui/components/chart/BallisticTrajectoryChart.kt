@@ -35,6 +35,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
@@ -111,24 +112,27 @@ fun BallisticTrajectoryChart(
     val riseClipPath = remember { Path() }
     val dropClipPath = remember { Path() }
 
+    val currentDensePoints by rememberUpdatedState(densePoints)
+
     fun findClosestPoint(targetDist: Float): DenseTrajectoryPoint? {
-        if (densePoints.isEmpty()) return null
-        val idx = densePoints.binarySearchBy(targetDist) { it.distance }
+        val points = currentDensePoints
+        if (points.isEmpty()) return null
+        val idx = points.binarySearchBy(targetDist) { it.distance }
         val exactIdx = if (idx >= 0) {
             idx
         } else {
             val insertion = -idx - 1
             when {
                 insertion <= 0 -> 0
-                insertion >= densePoints.size -> densePoints.lastIndex
+                insertion >= points.size -> points.lastIndex
                 else -> {
-                    val prev = densePoints[insertion - 1]
-                    val next = densePoints[insertion]
+                    val prev = points[insertion - 1]
+                    val next = points[insertion]
                     if (abs(prev.distance - targetDist) <= abs(next.distance - targetDist)) insertion - 1 else insertion
                 }
             }
         }
-        return densePoints.getOrNull(exactIdx)
+        return points.getOrNull(exactIdx)
     }
 
     BallisticSpecCard(
@@ -161,36 +165,57 @@ fun BallisticTrajectoryChart(
             Canvas(
                 modifier = Modifier
                     .matchParentSize()
-                    .pointerInput(densePoints) {
+                    .pointerInput(Unit) {
                         detectTapGestures { offset ->
                             val paddingLeft = 30.dp.toPx()
                             val paddingRight = 8.dp.toPx()
                             val drawWidth = size.width - (paddingLeft + paddingRight)
                             if (drawWidth > 0f) {
-                                val maxDist = densePoints.lastOrNull()?.distance ?: 300f
+                                val maxDist = currentDensePoints.lastOrNull()?.distance ?: 300f
                                 val clampedX = (offset.x - paddingLeft).coerceIn(0f, drawWidth)
                                 val targetDist = (clampedX / drawWidth) * maxDist
-                                inspectPoint = findClosestPoint(targetDist)
-                            }
-                        }
-                    }
-                    .pointerInput(densePoints) {
-                        detectDragGestures { change, _ ->
-                            change.consume()
-                            val paddingLeft = 30.dp.toPx()
-                            val paddingRight = 8.dp.toPx()
-                            val drawWidth = size.width - (paddingLeft + paddingRight)
-                            if (drawWidth > 0f) {
-                                val maxDist = densePoints.lastOrNull()?.distance ?: 300f
-                                val clampedX = (change.position.x - paddingLeft).coerceIn(0f, drawWidth)
-                                val targetDist = (clampedX / drawWidth) * maxDist
-                                val newPoint = findClosestPoint(targetDist)
-                                inspectPoint = newPoint
-                                if (newPoint != null) {
-                                    retainedInspectPoint = newPoint
+                                val point = findClosestPoint(targetDist)
+                                inspectPoint = point
+                                if (point != null) {
+                                    retainedInspectPoint = point
                                 }
                             }
                         }
+                    }
+                    .pointerInput(Unit) {
+                        detectDragGestures(
+                            onDragStart = { offset ->
+                                val paddingLeft = 30.dp.toPx()
+                                val paddingRight = 8.dp.toPx()
+                                val drawWidth = size.width - (paddingLeft + paddingRight)
+                                if (drawWidth > 0f) {
+                                    val maxDist = currentDensePoints.lastOrNull()?.distance ?: 300f
+                                    val clampedX = (offset.x - paddingLeft).coerceIn(0f, drawWidth)
+                                    val targetDist = (clampedX / drawWidth) * maxDist
+                                    val point = findClosestPoint(targetDist)
+                                    inspectPoint = point
+                                    if (point != null) {
+                                        retainedInspectPoint = point
+                                    }
+                                }
+                            },
+                            onDrag = { change, _ ->
+                                change.consume()
+                                val paddingLeft = 30.dp.toPx()
+                                val paddingRight = 8.dp.toPx()
+                                val drawWidth = size.width - (paddingLeft + paddingRight)
+                                if (drawWidth > 0f) {
+                                    val maxDist = currentDensePoints.lastOrNull()?.distance ?: 300f
+                                    val clampedX = (change.position.x - paddingLeft).coerceIn(0f, drawWidth)
+                                    val targetDist = (clampedX / drawWidth) * maxDist
+                                    val newPoint = findClosestPoint(targetDist)
+                                    inspectPoint = newPoint
+                                    if (newPoint != null) {
+                                        retainedInspectPoint = newPoint
+                                    }
+                                }
+                            }
+                        )
                     }
             )
  {
@@ -319,25 +344,27 @@ fun BallisticTrajectoryChart(
                     riseFillPath.lineTo(getXPx(firstPt.distance), yZeroPx)
                     riseFillPath.close()
 
-                    riseClipPath.addRect(Rect(0f, 0f, width, yZeroPx))
+                    val clampedYZero = yZeroPx.coerceIn(paddingTop, height - paddingBottom)
+
+                    riseClipPath.addRect(Rect(0f, 0f, width, clampedYZero))
                     clipPath(riseClipPath) {
                         drawPath(
                             path = riseFillPath,
                             brush = Brush.verticalGradient(
                                 colors = listOf(riseColor.copy(alpha = 0.35f), riseColor.copy(alpha = 0.05f)),
                                 startY = paddingTop,
-                                endY = yZeroPx
+                                endY = clampedYZero
                             )
                         )
                     }
 
-                    dropClipPath.addRect(Rect(0f, yZeroPx, width, height))
+                    dropClipPath.addRect(Rect(0f, clampedYZero, width, height))
                     clipPath(dropClipPath) {
                         drawPath(
                             path = riseFillPath,
                             brush = Brush.verticalGradient(
                                 colors = listOf(dropColor.copy(alpha = 0.05f), dropColor.copy(alpha = 0.35f)),
-                                startY = yZeroPx,
+                                startY = clampedYZero,
                                 endY = height - paddingBottom
                             )
                         )

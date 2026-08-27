@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -33,6 +34,7 @@ import com.eli.testai.ui.ballistics.components.BallisticTableHeader
 import com.eli.testai.ui.ballistics.components.BallisticTableSetupCard
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -43,6 +45,7 @@ fun BallisticTableRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
     val messages = (uiState as? BallisticTableUiState.Success)?.userMessages ?: emptyList()
@@ -58,7 +61,9 @@ fun BallisticTableRoute(
         onNavigateBack = onNavigateBack,
         onAction = viewModel::onAction,
         onShareTable = { state ->
-            BallisticTableExporter.shareTableAsImage(context, state)
+            scope.launch {
+                BallisticTableExporter.shareTableAsImage(context, state)
+            }
         },
         modifier = modifier
     )

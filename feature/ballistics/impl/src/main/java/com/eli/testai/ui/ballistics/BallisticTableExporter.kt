@@ -17,6 +17,8 @@ import com.eli.testai.core.ui.mapper.displayCorrection
 import com.eli.testai.core.ui.mapper.displayEnergy
 import com.eli.testai.core.ui.mapper.displayVelocity
 import com.eli.testai.core.ui.mapper.nameRes
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
@@ -44,11 +46,17 @@ private object ExportColorPalette {
 
 object BallisticTableExporter {
 
-    fun shareTableAsImage(context: Context, state: BallisticTableUiState.Success) {
+    suspend fun exportTableBitmap(context: Context, state: BallisticTableUiState.Success): File? = withContext(Dispatchers.IO) {
         val bitmap = renderTableBitmap(context, state)
-        val file = saveBitmapToCache(context, bitmap)
+        saveBitmapToCache(context, bitmap)
+    }
+
+    suspend fun shareTableAsImage(context: Context, state: BallisticTableUiState.Success) {
+        val file = exportTableBitmap(context, state)
         if (file != null) {
-            shareImageFile(context, file)
+            withContext(Dispatchers.Main) {
+                shareImageFile(context, file)
+            }
         }
     }
 
@@ -199,7 +207,8 @@ object BallisticTableExporter {
 
         // Row 2 Left & Right
         val zeroStr = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}"
-        val velStr = "${state.params.muzzleVelocityMps.toInt()} m/s | BC: ${"%.3f".format(state.params.ballisticCoefficientG1)}"
+        val velVal = if (state.isMetric) "${state.params.muzzleVelocityMps.toInt()} m/s" else "${state.params.muzzleVelocityFps.toInt()} fps"
+        val velStr = "$velVal | BC: ${"%.3f".format(state.params.ballisticCoefficientG1)}"
         canvas.drawText("Zero: $zeroStr  ·  V0: $velStr", col1X, row2Y, valuePaint)
 
         val riserStr = if (state.params.riserHeightInches == 0f) "0.0\"" else "+${state.params.riserHeightInches}\""

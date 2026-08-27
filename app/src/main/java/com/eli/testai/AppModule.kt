@@ -168,7 +168,6 @@ val appModule = module {
             calculateBallisticTrajectory = get(),
             observeActiveProfile = get(),
             observeUserSettings = get(),
-            updateUserSettings = get(),
             observeActiveCalibration = get()
         )
     }

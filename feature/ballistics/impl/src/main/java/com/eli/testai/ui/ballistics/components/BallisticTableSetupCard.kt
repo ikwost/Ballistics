@@ -195,7 +195,7 @@ fun BallisticTableSetupCard(
                         val isMetric = state.isMetric
                         val focusManager = LocalFocusManager.current
 
-                        var bcInput by remember(state.params.ammoPreset, isMetric) {
+                        var bcInput by remember(state.params.ammoPreset, state.params.ballisticCoefficientG1, isMetric) {
                             mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
                         }
 

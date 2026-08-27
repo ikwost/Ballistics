@@ -87,7 +87,6 @@ fun AppScreenNavigation(
     val currentRoute = backStack.lastOrNull() ?: startDestination
 
     val targetUiState by targetViewModel.uiState.collectAsStateWithLifecycle()
-    val tableUiState by tableViewModel.uiState.collectAsStateWithLifecycle()
     val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()
 
     val globalMessages by appSnackbarManager.messages.collectAsStateWithLifecycle()

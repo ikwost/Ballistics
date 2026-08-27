@@ -80,6 +80,20 @@ data class RiserPreset(
 }
 
 /**
+ * Parameter overrides applied by user in ballistic table
+ */
+@Serializable
+enum class ProfileOverride {
+    AMMO_PRESET,
+    ZERO_DISTANCE,
+    MUZZLE_VELOCITY,
+    BALLISTIC_COEFFICIENT,
+    SIGHT_HEIGHT,
+    RISER_HEIGHT,
+    UNIT_SYSTEM
+}
+
+/**
  * Ballistic Trajectory Calculation Parameters
  */
 @Serializable
@@ -90,6 +104,7 @@ data class BallisticTrajectoryParams(
     val ballisticCoefficientG1: Float = AmmoTrajectoryPreset.default().defaultBCG1,
     val sightHeightInches: Float = AmmoTrajectoryPreset.default().defaultSightHeightInches,
     val riserHeightInches: Float = 0.0f,
+    val bulletWeightGrains: Float = AmmoTrajectoryPreset.default().defaultGrain.toFloat(),
     val unitSystem: MeasurementUnitSystem = MeasurementUnitSystem.IMPERIAL,
     val customDistances: List<Float> = emptyList() // extra distances added by user
 ) {

@@ -1,5 +1,6 @@
 package com.eli.testai.ui.ballistics
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.CaliberPreset
@@ -8,6 +9,7 @@ import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.ProfileOverride
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
@@ -16,7 +18,9 @@ import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
+import com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -29,6 +33,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -93,18 +98,16 @@ class BallisticTableViewModelTest {
         settingsRepository = FakeUserSettingsRepository()
         activeSessionRepository = com.eli.testai.data.repository.DefaultActiveSessionRepository()
         val observeActiveProfile = ObserveActiveProfileUseCase(repository)
-        val observeUserSettings = com.eli.testai.domain.usecase.ObserveUserSettingsUseCase(settingsRepository)
-        val updateUserSettings = com.eli.testai.domain.usecase.UpdateUserSettingsUseCase(settingsRepository)
-        val observeActiveCalibration = com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
+        val observeUserSettings = ObserveUserSettingsUseCase(settingsRepository)
+        val observeActiveCalibration = ObserveActiveCalibrationUseCase(activeSessionRepository)
         viewModel = BallisticTableViewModel(
             useCases = BallisticUseCases(
                 calculateBallisticTrajectory = useCase,
                 observeActiveProfile = observeActiveProfile,
                 observeUserSettings = observeUserSettings,
-                updateUserSettings = updateUserSettings,
                 observeActiveCalibration = observeActiveCalibration
             ),
-            savedStateHandle = androidx.lifecycle.SavedStateHandle()
+            savedStateHandle = SavedStateHandle()
         )
     }
 
@@ -233,8 +236,8 @@ class BallisticTableViewModelTest {
         repository.setActiveShootingProfile(newProfile)
         activeSessionRepository.updateCalibration { current ->
             current.copy(
-                gunType = com.eli.testai.core.model.GunTypePreset.fromValue(newProfile.gunTypeName),
-                caliber = com.eli.testai.core.model.CaliberPreset.fromValue(newProfile.caliberName),
+                gunType = GunTypePreset.fromValue(newProfile.gunTypeName),
+                caliber = CaliberPreset.fromValue(newProfile.caliberName),
                 zeroDistanceValue = newProfile.zeroDistanceYards,
                 metadata = current.metadata.copy(
                     rifleName = newProfile.title,
@@ -258,13 +261,13 @@ class BallisticTableViewModelTest {
         val calibration = TargetCalibration(
             referenceP1 = null,
             referenceP2 = null,
-            gunType = com.eli.testai.core.model.GunTypePreset.AR10,
-            caliber = com.eli.testai.core.model.CaliberPreset.CAL_308_WIN,
-            turretIncrement = com.eli.testai.core.model.TurretIncrement.MOA_QUARTER,
+            gunType = GunTypePreset.AR10,
+            caliber = CaliberPreset.CAL_308_WIN,
+            turretIncrement = TurretIncrement.MOA_QUARTER,
             riserHeightInches = 0.49f,
             zeroDistanceValue = 50f,
             distanceValue = 150f,
-            distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS,
+            distanceUnit = DistanceUnit.METERS,
             metadata = com.eli.testai.core.model.TargetMetadata(
                 velocityFps = "2650",
                 ballisticCoefficient = 0.480f
@@ -278,11 +281,10 @@ class BallisticTableViewModelTest {
         assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.params.ammoPreset)
         assertEquals(50f, state.params.zeroDistance, 0.1f)
         assertEquals(0.49f, state.params.riserHeightInches, 0.01f)
-        assertEquals(com.eli.testai.core.model.GunTypePreset.AR10.baseSightHeightInches, state.params.sightHeightInches, 0.01f)
+        assertEquals(GunTypePreset.AR10.baseSightHeightInches, state.params.sightHeightInches, 0.01f)
         assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
         assertEquals(2650f * 0.3048f, state.params.muzzleVelocityMps, 0.5f)
         assertEquals(0.480f, state.params.ballisticCoefficientG1, 0.001f)
-        assertTrue("Target distance 150m should be in custom distances", state.params.customDistances.contains(150f))
     }
 
     @Test
@@ -297,8 +299,8 @@ class BallisticTableViewModelTest {
         // 2. Change gun type to AK-47 on target screen
         activeSessionRepository.updateCalibration { current ->
             current.copy(
-                gunType = com.eli.testai.core.model.GunTypePreset.AK47,
-                caliber = com.eli.testai.core.model.GunTypePreset.AK47.defaultCaliber
+                gunType = GunTypePreset.AK47,
+                caliber = GunTypePreset.AK47.defaultCaliber
             )
         }
         testDispatcher.scheduler.advanceUntilIdle()
@@ -311,8 +313,8 @@ class BallisticTableViewModelTest {
         // 3. Change gun type to Handgun on target screen
         activeSessionRepository.updateCalibration { current ->
             current.copy(
-                gunType = com.eli.testai.core.model.GunTypePreset.HANDGUN,
-                caliber = com.eli.testai.core.model.GunTypePreset.HANDGUN.defaultCaliber
+                gunType = GunTypePreset.HANDGUN,
+                caliber = GunTypePreset.HANDGUN.defaultCaliber
             )
         }
         testDispatcher.scheduler.advanceUntilIdle()
@@ -353,71 +355,107 @@ class BallisticTableViewModelTest {
     }
 
     @Test
-    fun `ToggleUnitSystem in ballistic table is local and does not mutate user settings`() = runTest {
+    fun `UpdateBallisticCoefficient preserves user BC when active profile or calibration emits`() = runTest {
         backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // 1. Initial state is IMPERIAL from settings
+        // User edits BC to 0.420
+        viewModel.onAction(BallisticTableUiAction.UpdateBallisticCoefficient(0.420f))
+        testDispatcher.scheduler.advanceUntilIdle()
+
         var state = viewModel.uiState.value as BallisticTableUiState.Success
-        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+        assertEquals(0.420f, state.params.ballisticCoefficientG1, 0.001f)
 
-        // 2. User toggles to METRIC on Ballistic Table screen
-        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.METRIC))
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        state = viewModel.uiState.value as BallisticTableUiState.Success
-        assertEquals(MeasurementUnitSystem.METRIC, state.params.unitSystem)
-
-        // 3. UserSettingsRepository is UNCHANGED (still IMPERIAL)
-        var currentGlobalSettings = com.eli.testai.core.model.UserSettings()
-        settingsRepository.userSettings.test {
-            currentGlobalSettings = awaitItem()
-            cancelAndConsumeRemainingEvents()
-        }
-        assertEquals(MeasurementUnitSystem.IMPERIAL, currentGlobalSettings.unitSystem)
-
-        // 4. When a new profile is selected / session resets, ballistic table resets back to settings (IMPERIAL)
-        repository.setActiveShootingProfile(
-            ShootingProfile(
-                id = "p-reset",
-                title = "Reset Profile",
-                distanceYards = 100f,
-                caliberName = CaliberPreset.CAL_223_REM.name,
-                unitSymbol = MeasurementUnit.INCHES.name,
-                turretIncrementName = TurretIncrement.MOA_QUARTER.name,
-                rifleName = "AR15",
-                bulletGrain = "55",
-                velocityFps = "3200",
-                gunTypeName = GunTypePreset.AR15.name,
-                zeroDistanceYards = 100f
+        // Target calibration emits with a different BC (0.243)
+        activeSessionRepository.updateCalibration { current ->
+            current.copy(
+                metadata = current.metadata.copy(ballisticCoefficient = 0.243f)
             )
-        )
+        }
         testDispatcher.scheduler.advanceUntilIdle()
 
+        // Overridden BC (0.420) must be preserved
         state = viewModel.uiState.value as BallisticTableUiState.Success
-        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
+        assertEquals(0.420f, state.params.ballisticCoefficientG1, 0.001f)
     }
 
     @Test
-    fun `changing user settings updates unit system in ballistic table`() = runTest {
+    fun `UpdateRiserHeight preserves user riser height when active profile or calibration emits`() = runTest {
         backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // 1. Settings is IMPERIAL
-        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.IMPERIAL) }
+        // User edits riser height to 0.72"
+        viewModel.onAction(BallisticTableUiAction.UpdateRiserHeight(0.72f))
         testDispatcher.scheduler.advanceUntilIdle()
 
         var state = viewModel.uiState.value as BallisticTableUiState.Success
-        assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
-        assertFalse(state.isMetric)
+        assertEquals(0.72f, state.params.riserHeightInches, 0.001f)
 
-        // 2. User goes to Settings and switches to METRIC
-        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
+        // Target calibration emits with riserHeight 0.20
+        activeSessionRepository.updateCalibration { current ->
+            current.copy(riserHeightInches = 0.20f)
+        }
         testDispatcher.scheduler.advanceUntilIdle()
 
+        // User override (0.72") must be preserved
         state = viewModel.uiState.value as BallisticTableUiState.Success
-        assertEquals(MeasurementUnitSystem.METRIC, state.params.unitSystem)
-        assertTrue(state.isMetric)
+        assertEquals(0.72f, state.params.riserHeightInches, 0.001f)
+    }
+
+    @Test
+    fun `RemoveCustomDistance successfully removes target distance without re-adding it`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Add 150m custom distance
+        viewModel.onAction(BallisticTableUiAction.UpdateCustomDistanceInput("150"))
+        viewModel.onAction(BallisticTableUiAction.AddCustomDistance)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        var state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertTrue("Custom 150 should be present", state.params.customDistances.contains(150f))
+
+        // Remove 150m
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(150f))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Verify it is removed and does not reappear
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertFalse("Custom 150 should be removed", state.params.customDistances.contains(150f))
+    }
+
+    @Test
+    fun `process death restoration retains profile overrides and transient state`() = runTest {
+        val handle = SavedStateHandle()
+        val initialTransient = BallisticTransientState(
+            params = com.eli.testai.core.model.BallisticTrajectoryParams(
+                zeroDistance = 250f,
+                ballisticCoefficientG1 = 0.550f
+            ),
+            profileOverrides = setOf(ProfileOverride.ZERO_DISTANCE, ProfileOverride.BALLISTIC_COEFFICIENT),
+            selectedCorrectionUnit = com.eli.testai.core.model.AngularCorrectionUnit.MIL
+        )
+        handle["transient_state"] = Json.encodeToString(initialTransient)
+
+        val restoredViewModel = BallisticTableViewModel(
+            useCases = BallisticUseCases(
+                calculateBallisticTrajectory = useCase,
+                observeActiveProfile = ObserveActiveProfileUseCase(repository),
+                observeUserSettings = ObserveUserSettingsUseCase(settingsRepository),
+                observeActiveCalibration = ObserveActiveCalibrationUseCase(activeSessionRepository)
+            ),
+            savedStateHandle = handle
+        )
+
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) {
+            restoredViewModel.uiState.collect {}
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = restoredViewModel.uiState.value as BallisticTableUiState.Success
+        assertEquals(250f, state.params.zeroDistance, 0.1f)
+        assertEquals(0.550f, state.params.ballisticCoefficientG1, 0.001f)
+        assertEquals(com.eli.testai.core.model.AngularCorrectionUnit.MIL, state.selectedCorrectionUnit)
     }
 
     @Test

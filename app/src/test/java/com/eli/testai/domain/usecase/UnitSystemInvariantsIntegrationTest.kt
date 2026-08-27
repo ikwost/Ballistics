@@ -248,7 +248,6 @@ class UnitSystemInvariantsIntegrationTest {
                 calculateBallisticTrajectory = calculateTrajectoryUseCase,
                 observeActiveProfile = ObserveActiveProfileUseCase(targetRepo),
                 observeUserSettings = ObserveUserSettingsUseCase(userSettingsRepo),
-                updateUserSettings = UpdateUserSettingsUseCase(userSettingsRepo),
                 observeActiveCalibration = ObserveActiveCalibrationUseCase(activeSessionRepo)
             ),
             savedStateHandle = androidx.lifecycle.SavedStateHandle()

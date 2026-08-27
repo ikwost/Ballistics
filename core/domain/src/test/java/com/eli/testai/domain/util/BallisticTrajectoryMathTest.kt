@@ -1,5 +1,6 @@
 package com.eli.testai.domain.util
 
+import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.BallisticTrajectoryParams
 import com.eli.testai.core.model.MeasurementUnitSystem
 import org.junit.Assert.assertEquals
@@ -70,5 +71,52 @@ class BallisticTrajectoryMathTest {
         assertTrue("Apex distance should be greater than zero", result.apexDistance > 0f)
         assertTrue("Apex height deviation should be positive", result.apexHeightDeviation > 0f)
         assertTrue("Apex distance should be less than zero distance for high trajectory zero", result.apexDistance < result.farZeroDistance)
+    }
+
+    @Test
+    fun `calculateTrajectory calculates exact kinetic energy scaled by actual bullet weight grains`() {
+        // 1. Heavy bullet: .308 Win M118LR (175 grains at 790 m/s)
+        val params308 = BallisticTrajectoryParams(
+            ammoPreset = AmmoTrajectoryPreset.WIN_308_M118LR,
+            muzzleVelocityMps = 790f,
+            bulletWeightGrains = 175f,
+            unitSystem = MeasurementUnitSystem.METRIC
+        )
+        val result308 = BallisticTrajectoryMath.calculateTrajectory(params308)
+        val point308At25m = result308.points.first { it.distance == 25f }
+        // E = 0.5 * (175 * 6.479891e-5 kg) * (~780 m/s)^2 ~= 3450-3530 Joules
+        val expectedMass308Kg = 175f * 0.00006479891f
+        val expectedEnergy308 = 0.5f * expectedMass308Kg * point308At25m.remainingVelocityMps * point308At25m.remainingVelocityMps
+        assertEquals(expectedEnergy308, point308At25m.energyJoules, 10f)
+        assertTrue("Energy for .308 175gr should be > 3000 Joules", point308At25m.energyJoules > 3000f)
+
+        // 2. Light bullet: .22 LR (40 grains at 330 m/s)
+        val params22LR = BallisticTrajectoryParams(
+            ammoPreset = AmmoTrajectoryPreset.RIMFIRE_22LR,
+            muzzleVelocityMps = 330f,
+            bulletWeightGrains = 40f,
+            unitSystem = MeasurementUnitSystem.METRIC
+        )
+        val result22LR = BallisticTrajectoryMath.calculateTrajectory(params22LR)
+        val point22LRAt25m = result22LR.points.first { it.distance == 25f }
+        // E = 0.5 * (40 * 6.479891e-5 kg) * (~315 m/s)^2 ~= 125-140 Joules
+        val expectedMass22Kg = 40f * 0.00006479891f
+        val expectedEnergy22 = 0.5f * expectedMass22Kg * point22LRAt25m.remainingVelocityMps * point22LRAt25m.remainingVelocityMps
+        assertEquals(expectedEnergy22, point22LRAt25m.energyJoules, 5f)
+        assertTrue("Energy for .22 LR 40gr should be between 100 and 200 Joules", point22LRAt25m.energyJoules in 100f..200f)
+    }
+
+    @Test
+    fun `calculateTrajectory protects d=0 singularity with zero elevation angle`() {
+        val params = BallisticTrajectoryParams(
+            muzzleVelocityMps = 900f,
+            unitSystem = MeasurementUnitSystem.METRIC
+        )
+        val result = BallisticTrajectoryMath.calculateTrajectory(params)
+
+        val originDense = result.denseCurvePoints.first()
+        assertEquals(0f, originDense.distance, 0.001f)
+        assertEquals(0f, originDense.elevationMOA, 0.001f)
+        assertEquals(0f, originDense.elevationMIL, 0.001f)
     }
 }

@@ -7,6 +7,7 @@ import com.eli.testai.core.model.AngularCorrectionUnit
 import com.eli.testai.core.model.BallisticColumn
 import com.eli.testai.core.model.BallisticTrajectoryParams
 import com.eli.testai.core.model.BallisticTrajectoryResult
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
@@ -24,8 +25,7 @@ class BallisticTableExporterTest {
     }
 
     @Test
-    fun `shareTableAsImage runs without crashing`() {
-        // Just testing that the code path runs without exceptions since it's hard to assert on image share intent easily without shadowing.
+    fun `exportTableBitmap creates valid cached png file`() = runTest {
         val params = BallisticTrajectoryParams(
             ammoPreset = AmmoTrajectoryPreset.RIMFIRE_22LR,
             zeroDistance = 50f,
@@ -48,11 +48,10 @@ class BallisticTableExporterTest {
             )
         )
         
-        try {
-            BallisticTableExporter.shareTableAsImage(context, state)
-        } catch (e: Exception) {
-            // It might fail if FileProvider is not set up correctly in tests, that's normal for Robolectric sometimes
-            assertNotNull(e)
-        }
+        val file = BallisticTableExporter.exportTableBitmap(context, state)
+        assertNotNull(file)
+        org.junit.Assert.assertTrue(file?.exists() == true)
+        org.junit.Assert.assertTrue(file?.length() ?: 0L > 0L)
+        file?.delete()
     }
 }

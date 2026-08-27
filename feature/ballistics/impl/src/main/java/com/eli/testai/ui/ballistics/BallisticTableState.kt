@@ -7,20 +7,23 @@ import com.eli.testai.core.model.BallisticColumn
 import com.eli.testai.core.model.BallisticTrajectoryParams
 import com.eli.testai.core.model.BallisticTrajectoryResult
 import com.eli.testai.core.model.MeasurementUnitSystem
+import com.eli.testai.core.model.ProfileOverride
 import com.eli.testai.core.model.isMetric
 import com.eli.testai.core.ui.UserMessage
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.serialization.Serializable
 
 @Serializable
 @Immutable
 data class BallisticTransientState(
     val params: BallisticTrajectoryParams = BallisticTrajectoryParams(),
-    val customDistances: List<Float> = emptyList(),
     val customDistanceInputText: String = "",
     val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
-    val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA
+    val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
+    val profileOverrides: Set<ProfileOverride> = emptySet()
 )
 
 /**
@@ -38,7 +41,7 @@ sealed interface BallisticTableUiState {
     data class Success(
         val params: BallisticTrajectoryParams,
         val result: BallisticTrajectoryResult,
-        val selectedColumns: kotlinx.collections.immutable.ImmutableSet<BallisticColumn> = kotlinx.collections.immutable.persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
+        val selectedColumns: ImmutableSet<BallisticColumn> = persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
         val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
         val customDistanceInputText: String = "",
         val userMessages: ImmutableList<UserMessage> = persistentListOf()
@@ -69,5 +72,3 @@ sealed interface BallisticTableUiAction {
     data class RemoveCustomDistance(val distance: Float) : BallisticTableUiAction
     data class MessageConsumed(val messageId: Long) : BallisticTableUiAction
 }
-
-
