@@ -1,4 +1,4 @@
-﻿package com.eli.testai.domain.usecase
+package com.eli.testai.domain.usecase
 
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.Result
@@ -56,15 +56,30 @@ private class TestDeleteTargetRepository : TargetRepository {
     }
 }
 
+private class FakeDeleteUserSettingsRepository : com.eli.testai.domain.repository.UserSettingsRepository {
+    private val _settings = MutableStateFlow(com.eli.testai.core.model.UserSettings())
+    override val userSettings: Flow<com.eli.testai.core.model.UserSettings> = _settings
+    override suspend fun updateSettings(transform: (com.eli.testai.core.model.UserSettings) -> com.eli.testai.core.model.UserSettings) {
+        _settings.value = transform(_settings.value)
+    }
+    override suspend fun resetToDefaults() {
+        _settings.value = com.eli.testai.core.model.UserSettings()
+    }
+}
+
 class DeleteFavoriteProfileUseCaseTest {
 
     private lateinit var repository: TestDeleteTargetRepository
+    private lateinit var selectActiveProfileUseCase: SelectActiveProfileUseCase
     private lateinit var useCase: DeleteFavoriteProfileUseCase
 
     @Before
     fun setUp() {
         repository = TestDeleteTargetRepository()
-        useCase = DeleteFavoriteProfileUseCase(repository)
+        val userSettingsRepo = FakeDeleteUserSettingsRepository()
+        val activeSessionRepo = com.eli.testai.domain.test.FakeActiveSessionRepository()
+        selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, userSettingsRepo, activeSessionRepo)
+        useCase = DeleteFavoriteProfileUseCase(repository, selectActiveProfileUseCase)
     }
 
     @Test

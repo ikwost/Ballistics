@@ -86,9 +86,6 @@ class AddEditProfileViewModelTest {
         Dispatchers.setMain(testDispatcher)
         repository = FakeTargetRepository()
         activeSessionRepository = com.eli.testai.data.repository.DefaultActiveSessionRepository()
-        saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository)
-        val validateUseCase = com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase()
-        val observeActiveCalibration = com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
         val fakeUserSettingsRepo = object : com.eli.testai.domain.repository.UserSettingsRepository {
             private val flow = MutableStateFlow(com.eli.testai.core.model.UserSettings())
             override val userSettings: Flow<com.eli.testai.core.model.UserSettings> = flow
@@ -99,6 +96,10 @@ class AddEditProfileViewModelTest {
                 flow.value = com.eli.testai.core.model.UserSettings()
             }
         }
+        val selectActiveProfileUseCase = com.eli.testai.domain.usecase.SelectActiveProfileUseCase(repository, fakeUserSettingsRepo, activeSessionRepository)
+        val validateUseCase = com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase()
+        saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository, selectActiveProfileUseCase, validateUseCase)
+        val observeActiveCalibration = com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
         val observeUserSettings = com.eli.testai.domain.usecase.ObserveUserSettingsUseCase(fakeUserSettingsRepo)
         viewModel = AddEditProfileViewModel(
             useCases = AddEditProfileUseCases(
@@ -496,5 +497,66 @@ class AddEditProfileViewModelTest {
         assertFalse(state.isModified)
         assertFalse(state.isEditing)
         assertNull(state.id)
+    }
+
+    @Test
+    fun `process death restoration reconstructs form draft accurately`() {
+        val handle = androidx.lifecycle.SavedStateHandle()
+        val draft = ProfileFormDraft(
+            profileId = "profile_123",
+            profileTitle = "Restored Precision",
+            gunTypeName = com.eli.testai.core.model.GunTypePreset.AR15.name,
+            caliberName = CaliberPreset.CAL_223_REM.name,
+            bulletGrain = "77",
+            velocityValue = "2750",
+            ballisticCoefficient = "0.372",
+            isModified = true
+        )
+        handle["profile_form_draft"] = com.eli.testai.core.ui.savedStateJson.encodeToString(draft)
+
+        val validateUseCase = com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase()
+        val fakeUserSettingsRepo = object : com.eli.testai.domain.repository.UserSettingsRepository {
+            private val flow = MutableStateFlow(com.eli.testai.core.model.UserSettings())
+            override val userSettings: Flow<com.eli.testai.core.model.UserSettings> = flow
+            override suspend fun updateSettings(transform: (com.eli.testai.core.model.UserSettings) -> com.eli.testai.core.model.UserSettings) {
+                flow.value = transform(flow.value)
+            }
+            override suspend fun resetToDefaults() {
+                flow.value = com.eli.testai.core.model.UserSettings()
+            }
+        }
+        val restoredVm = AddEditProfileViewModel(
+            useCases = AddEditProfileUseCases(
+                saveFavoriteProfile = saveFavoriteProfileUseCase,
+                validateProfileInput = validateUseCase,
+                getProfileById = GetProfileByIdUseCase(repository),
+                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.testai.data.repository.AndroidImageFileRepository(androidx.test.core.app.ApplicationProvider.getApplicationContext(), testDispatcher)),
+                observeActiveCalibration = com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository),
+                observeUserSettings = com.eli.testai.domain.usecase.ObserveUserSettingsUseCase(fakeUserSettingsRepo)
+            ),
+            savedStateHandle = handle
+        )
+
+        restoredVm.onAction(AddEditProfileUiAction.InitWithProfile("profile_123"))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = restoredVm.uiState.value
+        assertEquals("Restored Precision", state.profileTitle)
+        assertEquals("77", state.bulletGrain)
+        assertEquals("2750", state.velocityValue)
+        assertEquals("0.372", state.ballisticCoefficient)
+        assertTrue(state.isModified)
+    }
+
+    @Test
+    fun `DiscardDraft clears modified state and resets form`() {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Unsaved Work"))
+        assertTrue(viewModel.uiState.value.isModified)
+
+        viewModel.onAction(AddEditProfileUiAction.DiscardDraft)
+        val state = viewModel.uiState.value
+
+        assertEquals("", state.profileTitle)
+        assertFalse(state.isModified)
     }
 }

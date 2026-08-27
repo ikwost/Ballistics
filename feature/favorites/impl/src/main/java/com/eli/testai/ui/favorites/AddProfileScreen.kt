@@ -70,12 +70,6 @@ fun AddProfileScreen(
         viewModel.onAction(AddEditProfileUiAction.InitWithProfile(profileId))
     }
 
-    DisposableEffect(profileId) {
-        onDispose {
-            viewModel.onAction(AddEditProfileUiAction.ResetForm)
-        }
-    }
-
     LaunchedEffect(uiState.saveSuccess) {
         if (uiState.saveSuccess) {
             val title = uiState.profileTitle
@@ -135,6 +129,7 @@ fun AddProfileScreen(
                             text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
                             icon = BallisticIcons.Save,
                             enabled = uiState.isSaveEnabled,
+                            loading = uiState.isSaving,
                             variant = BallisticSpecButtonVariant.PRIMARY,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -382,6 +377,7 @@ fun AddProfileScreen(
                 confirmText = stringResource(R.string.delete),
                 onConfirm = {
                     viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false))
+                    viewModel.onAction(AddEditProfileUiAction.DiscardDraft)
                     onNavigateBack()
                 },
                 dismissText = stringResource(R.string.cancel),

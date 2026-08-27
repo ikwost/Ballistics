@@ -57,6 +57,7 @@ fun BallisticDistanceSection(
             },
             customKeyboardType = KeyboardType.Number,
             explanation = ParameterExplanations.TARGET_DISTANCE,
+            errorText = distanceErrorMessage,
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -79,6 +80,7 @@ fun BallisticDistanceSection(
             },
             customKeyboardType = KeyboardType.Number,
             explanation = ParameterExplanations.ZERO_DISTANCE,
+            errorText = zeroDistanceErrorMessage,
             modifier = Modifier.fillMaxWidth()
         )
     }

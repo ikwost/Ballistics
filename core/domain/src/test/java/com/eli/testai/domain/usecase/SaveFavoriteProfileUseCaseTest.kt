@@ -56,15 +56,30 @@ private class TestSaveTargetRepository : TargetRepository {
     }
 }
 
+private class FakeTestUserSettingsRepository : com.eli.testai.domain.repository.UserSettingsRepository {
+    private val _settings = MutableStateFlow(com.eli.testai.core.model.UserSettings())
+    override val userSettings: Flow<com.eli.testai.core.model.UserSettings> = _settings
+    override suspend fun updateSettings(transform: (com.eli.testai.core.model.UserSettings) -> com.eli.testai.core.model.UserSettings) {
+        _settings.value = transform(_settings.value)
+    }
+    override suspend fun resetToDefaults() {
+        _settings.value = com.eli.testai.core.model.UserSettings()
+    }
+}
+
 class SaveFavoriteProfileUseCaseTest {
 
     private lateinit var repository: TestSaveTargetRepository
+    private lateinit var selectActiveProfileUseCase: SelectActiveProfileUseCase
     private lateinit var useCase: SaveFavoriteProfileUseCase
 
     @Before
     fun setUp() {
         repository = TestSaveTargetRepository()
-        useCase = SaveFavoriteProfileUseCase(repository)
+        val userSettingsRepo = FakeTestUserSettingsRepository()
+        val activeSessionRepo = com.eli.testai.domain.test.FakeActiveSessionRepository()
+        selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, userSettingsRepo, activeSessionRepo)
+        useCase = SaveFavoriteProfileUseCase(repository, selectActiveProfileUseCase)
     }
 
     @Test
@@ -192,6 +207,64 @@ class SaveFavoriteProfileUseCaseTest {
         val result = useCase(input)
         assertTrue(result is Result.Error)
         assertEquals(ProfileSaveError.InvalidGrain, (result as Result.Error).error)
+    }
+
+    @Test
+    fun saveProfile_succeeds_for_metric_velocity_under_100mps() = runTest {
+        val input = ProfileInput(
+            title = "Subsonic 300 BLK",
+            distanceYards = 100f,
+            caliberName = ".300 BLK",
+            unitSymbol = "cm",
+            turretIncrementName = "MIL_TENTH",
+            rifleName = "Remington 700",
+            bulletGrain = "220",
+            velocityFps = "300", // 300 m/s is valid metric velocity (< 1000 fps if misconstrued as FPS, but valid MPS)
+            velocityUnitName = com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND.name,
+            distanceUnitName = com.eli.testai.core.model.DistanceUnit.METERS.name
+        )
+
+        val result = useCase(input)
+        assertTrue(result is Result.Success)
+    }
+
+    @Test
+    fun saveProfile_fails_on_metric_velocity_out_of_bounds() = runTest {
+        val input = ProfileInput(
+            title = "Too Slow Metric",
+            distanceYards = 100f,
+            caliberName = ".223 Rem",
+            unitSymbol = "cm",
+            turretIncrementName = "MIL_TENTH",
+            rifleName = "Test Rifle",
+            bulletGrain = "55",
+            velocityFps = "20", // Below 30 m/s
+            velocityUnitName = com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND.name,
+            distanceUnitName = com.eli.testai.core.model.DistanceUnit.METERS.name
+        )
+
+        val result = useCase(input)
+        assertTrue(result is Result.Error)
+        assertEquals(ProfileSaveError.InvalidVelocity, (result as Result.Error).error)
+    }
+
+    @Test
+    fun saveProfile_fails_on_notes_too_long() = runTest {
+        val input = ProfileInput(
+            title = "Long Notes Test",
+            distanceYards = 100f,
+            caliberName = ".223 Rem",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Test Rifle",
+            bulletGrain = "55",
+            velocityFps = "3000",
+            notes = "A".repeat(301)
+        )
+
+        val result = useCase(input)
+        assertTrue(result is Result.Error)
+        assertEquals(ProfileSaveError.NotesTooLong, (result as Result.Error).error)
     }
 }
 

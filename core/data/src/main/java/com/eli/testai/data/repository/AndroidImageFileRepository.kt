@@ -22,7 +22,7 @@ class AndroidImageFileRepository(
         withContext(ioDispatcher) {
             try {
                 val file = extractFileFromUriString(uriString)
-                if (file != null && file.exists() && file.name.startsWith("profile_photo_")) {
+                if (file != null && file.exists() && (file.name.startsWith("profile_photo_") || file.name.startsWith("camera_target_"))) {
                     file.delete()
                 }
             } catch (_: Exception) {}

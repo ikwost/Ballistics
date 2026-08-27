@@ -1,4 +1,4 @@
-﻿package com.eli.testai.core.model
+package com.eli.testai.core.model
 
 /**
  * Pure domain error model for profile saving failures.
@@ -11,5 +11,6 @@ sealed interface ProfileSaveError {
     data object InvalidDistance : ProfileSaveError
     data object InvalidZeroDistance : ProfileSaveError
     data object InvalidGrain : ProfileSaveError
+    data object NotesTooLong : ProfileSaveError
     data object DatabaseError : ProfileSaveError
 }

@@ -1,4 +1,4 @@
-﻿package com.eli.testai.ui.favorites
+package com.eli.testai.ui.favorites
 
 import androidx.annotation.StringRes
 import com.eli.testai.core.common.R
@@ -14,5 +14,6 @@ val ProfileSaveError.messageResId: Int
         ProfileSaveError.InvalidDistance -> R.string.err_invalid_distance
         ProfileSaveError.InvalidZeroDistance -> R.string.err_invalid_zero_distance_yards
         ProfileSaveError.InvalidGrain -> R.string.err_invalid_grain
+        ProfileSaveError.NotesTooLong -> R.string.err_notes_too_long
         ProfileSaveError.DatabaseError -> R.string.err_profile_save_failed
     }

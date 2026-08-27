@@ -14,11 +14,13 @@ import com.eli.testai.core.model.ProfileSaveError
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.RiserPreset
 import com.eli.testai.core.model.TurretIncrement
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.model.defaultDistanceUnit
 import com.eli.testai.core.model.defaultScaleUnit
 import com.eli.testai.core.model.isMetric
 import com.eli.testai.core.model.unitSystem
 import com.eli.testai.core.model.velocityUnit
+import com.eli.testai.core.ui.savedStateJson
 import com.eli.testai.domain.util.UnitConverterUtil
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshot
 import com.eli.testai.ui.favorites.util.ProfileFormSnapshotMapper
@@ -27,9 +29,32 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
 import java.util.Collections
 import kotlin.math.abs
 import kotlin.math.roundToInt
+
+@Serializable
+data class ProfileFormDraft(
+    val profileId: String? = null,
+    val profileTitle: String = "",
+    val gunTypeName: String = "",
+    val caliberName: String = "",
+    val turretName: String = "",
+    val riserHeightInches: Float = 0f,
+    val bulletGrain: String = "",
+    val ballisticCoefficient: String = "",
+    val velocityValue: String = "",
+    val isVelocityMps: Boolean = false,
+    val isMetric: Boolean = false,
+    val distanceValue: String = "",
+    val distanceUnitName: String = "",
+    val zeroDistanceValue: String = "",
+    val unitSymbol: String = "",
+    val notes: String = "",
+    val selectedImageUri: String? = null,
+    val isModified: Boolean = false
+)
 
 class AddEditProfileViewModel(
     private val useCases: AddEditProfileUseCases,
@@ -79,6 +104,7 @@ class AddEditProfileViewModel(
                 uiState.update { it.copy(saveSuccess = false) }
                 resetForm()
             }
+            is AddEditProfileUiAction.DiscardDraft -> discardDraft()
             is AddEditProfileUiAction.ResetForm -> resetForm()
         }
     }
@@ -87,18 +113,45 @@ class AddEditProfileViewModel(
         isInitialized = false
         currentLoadedProfileId = null
         initialSnapshot = null
+        clearSavedDraft()
         uiState.update { AddEditProfileUiState() }
+    }
+
+    fun discardDraft() {
+        clearSavedDraft()
+        val imageToDelete = uiState.value.selectedImageUri
+        if (imageToDelete != null && initialSnapshot?.imageUri != imageToDelete) {
+            viewModelScope.launch { useCases.cleanUpTempImage(imageToDelete) }
+        }
+        val toDelete = synchronized(pendingImageDeletions) {
+            val list = pendingImageDeletions.toList()
+            pendingImageDeletions.clear()
+            list
+        }
+        toDelete.forEach { uri ->
+            viewModelScope.launch { useCases.cleanUpTempImage(uri) }
+        }
+        resetForm()
     }
 
     fun initWithProfile(
         profileId: String?
     ) {
-        if (isInitialized && currentLoadedProfileId == profileId && profileId != null) return
+        if (isInitialized && currentLoadedProfileId == profileId) return
         isInitialized = true
         currentLoadedProfileId = profileId
 
         viewModelScope.launch {
             try {
+                val savedDraftJson = savedStateHandle.get<String>(DRAFT_KEY)
+                val savedDraft = if (savedDraftJson != null) {
+                    try {
+                        savedStateJson.decodeFromString<ProfileFormDraft>(savedDraftJson).takeIf { it.profileId == profileId }
+                    } catch (_: Exception) {
+                        null
+                    }
+                } else null
+
                 val editingProfile = profileId?.let { id ->
                     useCases.getProfileById(id)
                 }
@@ -107,27 +160,34 @@ class AddEditProfileViewModel(
                 } else null
 
                 val isEditing = editingProfile != null
-                val profileTitle = editingProfile?.title ?: ""
+                val profileTitle = savedDraft?.profileTitle ?: editingProfile?.title ?: ""
 
                 val selectedGunType = when {
+                    savedDraft != null && savedDraft.gunTypeName.isNotBlank() -> GunTypePreset.fromValue(savedDraft.gunTypeName)
                     editingProfile != null -> GunTypePreset.fromValue(editingProfile.gunTypeName)
                     activeCalibration != null -> activeCalibration.gunType
                     else -> GunTypePreset.default()
                 }
 
                 val selectedCaliber = when {
+                    savedDraft != null && savedDraft.caliberName.isNotBlank() -> CaliberPreset.fromValue(savedDraft.caliberName)
                     editingProfile != null -> CaliberPreset.fromValue(editingProfile.caliberName)
                     activeCalibration != null -> activeCalibration.caliber
                     else -> selectedGunType.defaultCaliber
                 }
 
                 val selectedTurret = when {
+                    savedDraft != null && savedDraft.turretName.isNotBlank() -> TurretIncrement.fromString(savedDraft.turretName)
                     editingProfile != null -> TurretIncrement.fromString(editingProfile.turretIncrementName)
                     activeCalibration != null -> activeCalibration.turretIncrement
                     else -> selectedGunType.defaultTurret
                 }
 
                 val selectedRiser = when {
+                    savedDraft != null -> {
+                        RiserPreset.PRESETS.find { abs(it.heightInches - savedDraft.riserHeightInches) < 0.01f }
+                            ?: RiserPreset(savedDraft.riserHeightInches)
+                    }
                     editingProfile != null -> {
                         RiserPreset.PRESETS.find { abs(it.heightInches - editingProfile.riserHeightInches) < 0.01f }
                             ?: RiserPreset(editingProfile.riserHeightInches)
@@ -141,6 +201,7 @@ class AddEditProfileViewModel(
 
                 val userSettings = useCases.observeUserSettings().firstOrNull()
                 val isMetric = when {
+                    savedDraft != null -> savedDraft.isMetric
                     editingProfile != null -> editingProfile.unitSystem.isMetric
                     activeCalibration != null -> activeCalibration.distanceUnit == DistanceUnit.METERS ||
                         activeCalibration.unit == MeasurementUnit.CENTIMETERS
@@ -148,32 +209,37 @@ class AddEditProfileViewModel(
                 }
 
                 val selectedDistanceUnit = when {
+                    savedDraft != null && savedDraft.distanceUnitName.isNotBlank() -> DistanceUnit.fromValue(savedDraft.distanceUnitName)
                     editingProfile != null -> DistanceUnit.fromValue(editingProfile.distanceUnitName)
                     activeCalibration != null -> activeCalibration.distanceUnit
                     else -> userSettings?.distanceUnit ?: if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
                 }
 
                 val selectedUnit = when {
+                    savedDraft != null && savedDraft.unitSymbol.isNotBlank() -> MeasurementUnit.fromValue(savedDraft.unitSymbol)
                     editingProfile != null -> MeasurementUnit.fromValue(editingProfile.unitSymbol)
                     activeCalibration != null -> activeCalibration.unit
                     else -> userSettings?.scaleUnit ?: if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
                 }
 
                 val isVelocityMps = when {
-                    editingProfile != null -> editingProfile.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND
-                    activeCalibration != null -> activeCalibration.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND
-                    else -> userSettings?.velocityUnit == com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND || isMetric
+                    savedDraft != null -> savedDraft.isVelocityMps
+                    editingProfile != null -> editingProfile.velocityUnit == VelocityUnit.METERS_PER_SECOND
+                    activeCalibration != null -> activeCalibration.velocityUnit == VelocityUnit.METERS_PER_SECOND
+                    else -> userSettings?.velocityUnit == VelocityUnit.METERS_PER_SECOND || isMetric
                 }
 
                 val matchingAmmoPreset = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == selectedCaliber }
                     ?: AmmoTrajectoryPreset.default()
 
                 val rawVelocityFps = when {
+                    savedDraft != null -> savedDraft.velocityValue.takeIf { it.isNotBlank() }
                     editingProfile != null -> editingProfile.velocityFps.takeIf { it.isNotBlank() }
                     activeCalibration != null -> activeCalibration.metadata.velocityFps.takeIf { it.isNotBlank() }
                     else -> null
                 }
                 val rawGrain = when {
+                    savedDraft != null -> savedDraft.bulletGrain.takeIf { it.isNotBlank() }
                     editingProfile != null -> editingProfile.bulletGrain.takeIf { it.isNotBlank() }
                     activeCalibration != null -> activeCalibration.metadata.bulletGrain.takeIf { it.isNotBlank() }
                     else -> null
@@ -181,6 +247,7 @@ class AddEditProfileViewModel(
 
                 val bulletGrain = rawGrain ?: matchingAmmoPreset.defaultGrain.toString()
                 val rawBc = when {
+                    savedDraft != null -> savedDraft.ballisticCoefficient.takeIf { it.isNotBlank() }
                     editingProfile != null -> editingProfile.ballisticCoefficient.toString().takeIf { it.isNotBlank() }
                     activeCalibration != null && (activeCalibration.metadata.bulletGrain.isNotBlank() || activeCalibration.metadata.velocityFps.isNotBlank()) && activeCalibration.metadata.ballisticCoefficient > 0.01f -> activeCalibration.metadata.ballisticCoefficient.toString()
                     else -> null
@@ -205,12 +272,12 @@ class AddEditProfileViewModel(
                     else -> 100f
                 }
 
-                val distanceValue = UnitConverterUtil.formatDistanceValue(rawDistanceYards, selectedDistanceUnit)
-                val zeroDistanceValue = UnitConverterUtil.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit)
-                val notes = editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: ""
-                val selectedImageUri = editingProfile?.imageUri
+                val distanceValue = savedDraft?.distanceValue ?: UnitConverterUtil.formatDistanceValue(rawDistanceYards, selectedDistanceUnit)
+                val zeroDistanceValue = savedDraft?.zeroDistanceValue ?: UnitConverterUtil.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit)
+                val notes = savedDraft?.notes ?: editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: ""
+                val selectedImageUri = savedDraft?.selectedImageUri ?: editingProfile?.imageUri
 
-                val selectedAmmoPreset = if (isEditing) {
+                val selectedAmmoPreset = if (isEditing || savedDraft != null) {
                     AmmoTrajectoryPreset.entries.find {
                         it.defaultCaliber == selectedCaliber &&
                         it.defaultGrain.toString() == bulletGrain &&
@@ -219,6 +286,58 @@ class AddEditProfileViewModel(
                 } else {
                     matchingAmmoPreset
                 }
+
+                val baselineState = AddEditProfileUiState(
+                    id = editingProfile?.id,
+                    isEditing = isEditing,
+                    profileTitle = editingProfile?.title ?: "",
+                    selectedGunType = when {
+                        editingProfile != null -> GunTypePreset.fromValue(editingProfile.gunTypeName)
+                        activeCalibration != null -> activeCalibration.gunType
+                        else -> GunTypePreset.default()
+                    },
+                    selectedCaliber = when {
+                        editingProfile != null -> CaliberPreset.fromValue(editingProfile.caliberName)
+                        activeCalibration != null -> activeCalibration.caliber
+                        else -> selectedGunType.defaultCaliber
+                    },
+                    selectedTurret = when {
+                        editingProfile != null -> TurretIncrement.fromString(editingProfile.turretIncrementName)
+                        activeCalibration != null -> activeCalibration.turretIncrement
+                        else -> selectedGunType.defaultTurret
+                    },
+                    selectedRiser = when {
+                        editingProfile != null -> {
+                            RiserPreset.PRESETS.find { abs(it.heightInches - editingProfile.riserHeightInches) < 0.01f }
+                                ?: RiserPreset(editingProfile.riserHeightInches)
+                        }
+                        activeCalibration != null -> {
+                            RiserPreset.PRESETS.find { abs(it.heightInches - activeCalibration.riserHeightInches) < 0.01f }
+                                ?: RiserPreset(activeCalibration.riserHeightInches)
+                        }
+                        else -> RiserPreset.PRESETS.first()
+                    },
+                    selectedAmmoPreset = if (isEditing) {
+                        AmmoTrajectoryPreset.entries.find {
+                            it.defaultCaliber == selectedCaliber &&
+                            it.defaultGrain.toString() == bulletGrain &&
+                            abs(it.defaultBCG1 - (ballisticCoefficient.toFloatOrNull() ?: 0f)) < 0.001f
+                        }
+                    } else matchingAmmoPreset,
+                    bulletGrain = (if (editingProfile != null) editingProfile.bulletGrain.takeIf { it.isNotBlank() } else activeCalibration?.metadata?.bulletGrain?.takeIf { it.isNotBlank() }) ?: matchingAmmoPreset.defaultGrain.toString(),
+                    velocityValue = (if (editingProfile != null) editingProfile.velocityFps.takeIf { it.isNotBlank() } else activeCalibration?.metadata?.velocityFps?.takeIf { it.isNotBlank() }) ?: (if (isVelocityMps) matchingAmmoPreset.defaultMuzzleVelocityMps.roundToInt().toString() else matchingAmmoPreset.defaultMuzzleVelocityFps.roundToInt().toString()),
+                    isVelocityMps = isVelocityMps,
+                    isMetric = isMetric,
+                    ballisticCoefficient = (if (editingProfile != null) editingProfile.ballisticCoefficient.toString().takeIf { it.isNotBlank() } else activeCalibration?.metadata?.ballisticCoefficient?.toString()?.takeIf { activeCalibration.metadata.ballisticCoefficient > 0.01f }) ?: matchingAmmoPreset.defaultBCG1.toString(),
+                    distanceValue = UnitConverterUtil.formatDistanceValue(rawDistanceYards, selectedDistanceUnit),
+                    selectedDistanceUnit = selectedDistanceUnit,
+                    zeroDistanceValue = UnitConverterUtil.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit),
+                    selectedUnit = selectedUnit,
+                    notes = editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: "",
+                    selectedImageUri = editingProfile?.imageUri
+                )
+
+                initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
 
                 val initialState = AddEditProfileUiState(
                     id = editingProfile?.id,
@@ -231,7 +350,7 @@ class AddEditProfileViewModel(
                     selectedAmmoPreset = selectedAmmoPreset,
                     bulletGrain = bulletGrain,
                     velocityValue = velocityValue,
-                    isVelocityMps = isMetric,
+                    isVelocityMps = isVelocityMps,
                     isMetric = isMetric,
                     ballisticCoefficient = ballisticCoefficient,
                     distanceValue = distanceValue,
@@ -243,14 +362,13 @@ class AddEditProfileViewModel(
                     nameErrorResId = if (profileTitle.isBlank()) null else useCases.validateProfileInput.validateTitle(profileTitle).asStringRes(),
                     grainErrorResId = if (bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(bulletGrain).asStringRes(),
                     bcErrorResId = useCases.validateProfileInput.validateBc(ballisticCoefficient).asStringRes(),
-                    velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocityValue, isMetric).asStringRes(),
+                    velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocityValue, isVelocityMps).asStringRes(),
                     distanceErrorResId = useCases.validateProfileInput.validateDistance(distanceValue, selectedDistanceUnit).asStringRes(),
                     zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDistanceValue, selectedDistanceUnit).asStringRes(),
                     notesErrorResId = useCases.validateProfileInput.validateNotes(notes).asStringRes(),
-                    isModified = false
+                    isModified = savedDraft?.isModified ?: false
                 )
 
-                initialSnapshot = ProfileFormSnapshotMapper.fromState(initialState)
                 uiState.update { initialState }
             } catch (e: Exception) {
                 // Fallback state on error
@@ -261,10 +379,45 @@ class AddEditProfileViewModel(
         }
     }
 
+    private fun persistDraft(state: AddEditProfileUiState) {
+        if (state.isModified) {
+            val draft = ProfileFormDraft(
+                profileId = currentLoadedProfileId,
+                profileTitle = state.profileTitle,
+                gunTypeName = state.selectedGunType.name,
+                caliberName = state.selectedCaliber.name,
+                turretName = state.selectedTurret.name,
+                riserHeightInches = state.selectedRiser.heightInches,
+                bulletGrain = state.bulletGrain,
+                ballisticCoefficient = state.ballisticCoefficient,
+                velocityValue = state.velocityValue,
+                isVelocityMps = state.isVelocityMps,
+                isMetric = state.isMetric,
+                distanceValue = state.distanceValue,
+                distanceUnitName = state.selectedDistanceUnit.name,
+                zeroDistanceValue = state.zeroDistanceValue,
+                unitSymbol = state.selectedUnit.name,
+                notes = state.notes,
+                selectedImageUri = state.selectedImageUri,
+                isModified = true
+            )
+            savedStateHandle[DRAFT_KEY] = savedStateJson.encodeToString(draft)
+        } else {
+            clearSavedDraft()
+        }
+    }
+
+    private fun clearSavedDraft() {
+        savedStateHandle.remove<String>(DRAFT_KEY)
+    }
+
     private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {
         uiState.update { currentState ->
             val updated = block(currentState)
-            updated.copy(isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated))
+            val isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated)
+            val result = updated.copy(isModified = isModified)
+            persistDraft(result)
+            result
         }
     }
 
@@ -420,10 +573,14 @@ class AddEditProfileViewModel(
 
             val dist = state.distanceValue
             val zeroDist = state.zeroDistanceValue
-            val velocity = if (targetMetric) {
-                UnitConverterUtil.fpsToMpsString(state.velocityValue)
+            val velocity = if (state.isVelocityMps != targetMetric) {
+                if (targetMetric) {
+                    UnitConverterUtil.fpsToMpsString(state.velocityValue)
+                } else {
+                    UnitConverterUtil.mpsToFpsString(state.velocityValue)
+                }
             } else {
-                UnitConverterUtil.mpsToFpsString(state.velocityValue)
+                state.velocityValue
             }
 
             state.copy(
@@ -543,6 +700,8 @@ class AddEditProfileViewModel(
     }
 
     fun saveProfile() {
+        if (uiState.value.isSaving || !uiState.value.isSaveEnabled) return
+        uiState.update { it.copy(isSaving = true) }
         viewModelScope.launch {
             try {
                 val currentState = uiState.value
@@ -567,7 +726,7 @@ class AddEditProfileViewModel(
                     zeroDistanceYards = finalZeroDistanceYards,
                     ballisticCoefficient = bc,
                     distanceUnitName = currentState.selectedDistanceUnit.name,
-                    velocityUnitName = if (currentState.isVelocityMps) com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND.name else com.eli.testai.core.model.VelocityUnit.FEET_PER_SECOND.name,
+                    velocityUnitName = if (currentState.isVelocityMps) VelocityUnit.METERS_PER_SECOND.name else VelocityUnit.FEET_PER_SECOND.name,
                     notes = currentState.notes,
                     imageUri = currentState.selectedImageUri
                 )
@@ -582,16 +741,19 @@ class AddEditProfileViewModel(
                             list
                         }
                         toDelete.forEach { uri ->
-                            viewModelScope.launch { useCases.cleanUpTempImage(uri) }
+                            useCases.cleanUpTempImage(uri)
                         }
+                        clearSavedDraft()
                         uiState.update {
                             it.copy(
+                                isSaving = false,
                                 nameErrorResId = null,
                                 velocityErrorResId = null,
                                 bcErrorResId = null,
                                 distanceErrorResId = null,
                                 zeroDistanceErrorResId = null,
                                 grainErrorResId = null,
+                                notesErrorResId = null,
                                 isModified = false,
                                 saveSuccess = true
                             )
@@ -600,23 +762,33 @@ class AddEditProfileViewModel(
                     is Result.Error -> {
                         val err = saveResult.error
                         uiState.update { state ->
-                            when (err) {
-                                is ProfileSaveError.EmptyTitle, is ProfileSaveError.DuplicateTitle -> state.copy(nameErrorResId = err.messageResId)
-                                is ProfileSaveError.InvalidVelocity -> state.copy(velocityErrorResId = err.messageResId)
-                                is ProfileSaveError.InvalidBallisticCoefficient -> state.copy(bcErrorResId = err.messageResId)
-                                is ProfileSaveError.InvalidDistance -> state.copy(distanceErrorResId = err.messageResId)
-                                is ProfileSaveError.InvalidZeroDistance -> state.copy(zeroDistanceErrorResId = err.messageResId)
-                                is ProfileSaveError.InvalidGrain -> state.copy(grainErrorResId = err.messageResId)
-                                is ProfileSaveError.DatabaseError -> state.copy(nameErrorResId = err.messageResId)
-                            }
+                            state.copy(
+                                isSaving = false,
+                                nameErrorResId = if (err is ProfileSaveError.EmptyTitle || err is ProfileSaveError.DuplicateTitle || err is ProfileSaveError.DatabaseError) err.messageResId else state.nameErrorResId,
+                                velocityErrorResId = if (err is ProfileSaveError.InvalidVelocity) err.messageResId else state.velocityErrorResId,
+                                bcErrorResId = if (err is ProfileSaveError.InvalidBallisticCoefficient) err.messageResId else state.bcErrorResId,
+                                distanceErrorResId = if (err is ProfileSaveError.InvalidDistance) err.messageResId else state.distanceErrorResId,
+                                zeroDistanceErrorResId = if (err is ProfileSaveError.InvalidZeroDistance) err.messageResId else state.zeroDistanceErrorResId,
+                                grainErrorResId = if (err is ProfileSaveError.InvalidGrain) err.messageResId else state.grainErrorResId,
+                                notesErrorResId = if (err is ProfileSaveError.NotesTooLong) err.messageResId else state.notesErrorResId
+                            )
                         }
                     }
                 }
             } catch (_: Exception) {
                 uiState.update { state ->
-                    state.copy(nameErrorResId = com.eli.testai.core.common.R.string.err_profile_save_failed)
+                    state.copy(
+                        isSaving = false,
+                        nameErrorResId = com.eli.testai.core.common.R.string.err_profile_save_failed
+                    )
                 }
+            } finally {
+                uiState.update { it.copy(isSaving = false) }
             }
         }
+    }
+
+    companion object {
+        private const val DRAFT_KEY = "profile_form_draft"
     }
 }

@@ -51,6 +51,7 @@ data class AddEditProfileUiState(
     val grainErrorResId: Int? = null,
     val notesErrorResId: Int? = null,
     val isModified: Boolean = false,
+    val isSaving: Boolean = false,
     val saveSuccess: Boolean = false,
 
     val activeSectionInfo: ProfileSectionInfo? = null,
@@ -68,7 +69,8 @@ data class AddEditProfileUiState(
         get() = selectedGunType.baseSightHeightInches + selectedRiser.heightInches
 
     val isSaveEnabled: Boolean
-        get() = profileTitle.isNotBlank() &&
+        get() = !isSaving &&
+                profileTitle.isNotBlank() &&
                 nameErrorResId == null &&
                 velocityErrorResId == null &&
                 bcErrorResId == null &&
@@ -116,6 +118,7 @@ sealed interface AddEditProfileUiAction {
 
     data object SaveProfile : AddEditProfileUiAction
     data object SaveSuccessConsumed : AddEditProfileUiAction
+    data object DiscardDraft : AddEditProfileUiAction
     data object ResetForm : AddEditProfileUiAction
 }
 

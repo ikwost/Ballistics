@@ -1,4 +1,4 @@
-﻿package com.eli.testai.domain.usecase
+package com.eli.testai.domain.usecase
 
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.Result
@@ -9,11 +9,11 @@ import kotlinx.coroutines.flow.first
  * Domain Use Case to delete a shooting profile and automatically
  * fall back active profile selection to the next most recently updated profile.
  */
-class DeleteFavoriteProfileUseCase (
-    private val repository: TargetRepository
+class DeleteFavoriteProfileUseCase(
+    private val repository: TargetRepository,
+    private val selectActiveProfile: SelectActiveProfileUseCase
 ) {
     suspend operator fun invoke(id: String): Result<Unit, DataError.LocalDatabase> {
-        val existingProfiles = repository.getShootingProfiles().first()
         val wasActive = repository.activeProfile.first()?.id == id
 
         val deleteResult = repository.deleteShootingProfile(id)
@@ -23,7 +23,7 @@ class DeleteFavoriteProfileUseCase (
                 val nextActive = remainingProfiles
                     .filter { it.id != id }
                     .maxByOrNull { it.timestampEpochMillis }
-                repository.setActiveShootingProfile(nextActive)
+                selectActiveProfile(nextActive)
             }
         }
 

@@ -45,7 +45,7 @@ class AppModuleKoinTest {
         val addEditProfileViewModel: AddEditProfileViewModel = koin.get { parametersOf(SavedStateHandle()) }
         assertNotNull(addEditProfileViewModel)
 
-        val favoritesViewModel: FavoritesViewModel = koin.get()
+        val favoritesViewModel: FavoritesViewModel = koin.get { parametersOf(SavedStateHandle()) }
         assertNotNull(favoritesViewModel)
 
         val mainActivityViewModel: MainActivityViewModel = koin.get()

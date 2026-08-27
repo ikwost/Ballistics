@@ -31,6 +31,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +45,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecEmptyState
@@ -102,7 +105,8 @@ fun FavoritesScreen(
     onAction: (FavoritesUiAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var profileToDelete by remember { mutableStateOf<ShootingProfile?>(null) }
+    var profileToDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val profileToDelete = (uiState as? FavoritesUiState.Loaded)?.profiles?.find { it.id == profileToDeleteId }
     val lazyListState = rememberLazyListState()
     val isExpanded by remember { derivedStateOf { !lazyListState.isScrollInProgress } }
     val snackbarHostState = remember { SnackbarHostState() }
@@ -159,10 +163,22 @@ fun FavoritesScreen(
                                 .padding(24.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = stringResource(R.string.err_generic_prefix, uiState.message),
-                                color = MaterialTheme.colorScheme.error
-                            )
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(16.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.err_generic_prefix, uiState.message),
+                                    color = MaterialTheme.colorScheme.error,
+                                    style = MaterialTheme.typography.bodyLarge
+                                )
+                                BallisticSpecButton(
+                                    onClick = { onAction(FavoritesUiAction.Retry) },
+                                    text = stringResource(R.string.btn_continue),
+                                    icon = BallisticIcons.Refresh,
+                                    variant = BallisticSpecButtonVariant.SECONDARY
+                                )
+                            }
                         }
                     }
                     is FavoritesUiState.Loaded -> {
@@ -197,7 +213,7 @@ fun FavoritesScreen(
                                         isActive = isActive,
                                         onSelect = { onSelectProfile(profile) },
                                         onEdit = { onNavigateToEditProfile(profile) },
-                                        onDelete = { profileToDelete = profile }
+                                        onDelete = { profileToDeleteId = profile.id }
                                     )
                                 }
                             }
@@ -210,17 +226,17 @@ fun FavoritesScreen(
         // Delete Confirmation Dialog
         profileToDelete?.let { profile ->
             BallisticSpecDialog(
-                onDismissRequest = { profileToDelete = null },
+                onDismissRequest = { profileToDeleteId = null },
                 title = stringResource(R.string.delete_profile_title),
                 icon = BallisticIcons.Delete,
                 message = stringResource(R.string.delete_profile_confirm_msg, profile.title),
                 confirmText = stringResource(R.string.delete),
                 onConfirm = {
                     onAction(FavoritesUiAction.DeleteProfile(profile.id))
-                    profileToDelete = null
+                    profileToDeleteId = null
                 },
                 dismissText = stringResource(R.string.cancel),
-                onDismiss = { profileToDelete = null }
+                onDismiss = { profileToDeleteId = null }
             )
         }
     }
@@ -342,10 +358,8 @@ private fun ProfileItemCard(
                 }
                 val isVelocityMps = profile.velocityUnit == VelocityUnit.METERS_PER_SECOND
                 val velText = if (profile.velocityFps.isNotBlank()) {
-                    val velNum = profile.velocityFps.toFloatOrNull()
-                    if (isVelocityMps && velNum != null) {
-                        val mpsVal = UnitConverterUtil.formatWholeOrDecimal(UnitConverterUtil.fpsToMps(velNum))
-                        "$mpsVal m/s"
+                    if (isVelocityMps) {
+                        "${profile.velocityFps} m/s"
                     } else {
                         "${profile.velocityFps} fps"
                     }

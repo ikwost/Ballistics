@@ -1,11 +1,13 @@
 package com.eli.testai.ui.favorites
 
+import androidx.lifecycle.SavedStateHandle
 import com.eli.testai.core.model.DataError
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
 import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
@@ -15,11 +17,13 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -88,14 +92,15 @@ class FavoritesViewModelTest {
         val activeSessionRepo = com.eli.testai.data.repository.DefaultActiveSessionRepository()
         val getFavoritesUseCase = GetFavoritesUseCase(repository)
         val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepo, activeSessionRepo)
-        val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository)
+        val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository, selectActiveProfileUseCase)
 
         viewModel = FavoritesViewModel(
             useCases = FavoritesUseCases(
                 getFavorites = getFavoritesUseCase,
                 selectActiveProfile = selectActiveProfileUseCase,
                 deleteFavoriteProfile = deleteFavoriteProfileUseCase
-            )
+            ),
+            savedStateHandle = SavedStateHandle()
         )
     }
 
@@ -124,5 +129,28 @@ class FavoritesViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertTrue(repository.items.isEmpty())
+    }
+
+    @Test
+    fun `select profile shows profile applied snackbar`() = runTest {
+        val testProfile = ShootingProfile(
+            id = "test_profile_1",
+            title = "Precision .308",
+            isActive = false,
+            distanceYards = 100f,
+            caliberName = ".308 Win",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA",
+            rifleName = "Test Rifle",
+            bulletGrain = "168",
+            velocityFps = "2600"
+        )
+
+        viewModel.onAction(FavoritesUiAction.SelectProfile(testProfile))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val messages = viewModel.messageManager.messages.first()
+        assertEquals(1, messages.size)
+        assertEquals(AppSnackbar.Favorites.ProfileApplied("Precision .308"), messages[0].snackbar)
     }
 }

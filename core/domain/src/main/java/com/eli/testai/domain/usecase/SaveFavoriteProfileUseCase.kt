@@ -1,10 +1,13 @@
 package com.eli.testai.domain.usecase
 
+import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.ProfileInput
 import com.eli.testai.core.model.ProfileSaveError
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.domain.repository.TargetRepository
+import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
 import kotlinx.coroutines.flow.first
 import java.util.UUID
 
@@ -12,8 +15,10 @@ import java.util.UUID
  * Domain Use Case encapsulating strict validation, FPS unit normalization,
  * auto-activation, and profile persistence.
  */
-class SaveFavoriteProfileUseCase (
-    private val repository: TargetRepository
+class SaveFavoriteProfileUseCase(
+    private val repository: TargetRepository,
+    private val selectActiveProfile: SelectActiveProfileUseCase,
+    private val validateProfileInput: ValidateProfileInputUseCase = ValidateProfileInputUseCase()
 ) {
     suspend operator fun invoke(input: ProfileInput): Result<Unit, ProfileSaveError> {
         val trimmedTitle = input.title.trim()
@@ -29,31 +34,28 @@ class SaveFavoriteProfileUseCase (
             return Result.Error(ProfileSaveError.DuplicateTitle)
         }
 
-        // Distance validation (1 to 3000 yards)
-        if (input.distanceYards < 1f || input.distanceYards > 3000f) {
-            return Result.Error(ProfileSaveError.InvalidDistance)
-        }
+        val isMps = input.velocityUnitName == VelocityUnit.METERS_PER_SECOND.name
+        val distanceUnit = DistanceUnit.fromValue(input.distanceUnitName)
 
-        if (input.zeroDistanceYards < 1f || input.zeroDistanceYards > 3000f) {
-            return Result.Error(ProfileSaveError.InvalidZeroDistance)
-        }
+        val validationResult = validateProfileInput(
+            title = trimmedTitle,
+            grain = input.bulletGrain,
+            bc = input.ballisticCoefficient.toString(),
+            velocity = input.velocityFps,
+            isMps = isMps,
+            distance = input.distanceYards.toString(),
+            distanceUnit = distanceUnit,
+            zeroDistance = input.zeroDistanceYards.toString(),
+            notes = input.notes
+        )
 
-        // Ballistic Coefficient validation (0.001 to 1.500)
-        if (input.ballisticCoefficient < 0.001f || input.ballisticCoefficient > 1.500f) {
-            return Result.Error(ProfileSaveError.InvalidBallisticCoefficient)
-        }
-
-        // Muzzle Velocity validation (100 to 5000 FPS)
-        val parsedVelocity = input.velocityFps.toFloatOrNull()
-        if (parsedVelocity != null && (parsedVelocity < 100f || parsedVelocity > 5000f)) {
-            return Result.Error(ProfileSaveError.InvalidVelocity)
-        }
-
-        // Bullet Grain validation (1 to 1000 gr) if provided
-        val parsedGrain = input.bulletGrain.toFloatOrNull()
-        if (input.bulletGrain.isNotBlank() && (parsedGrain == null || parsedGrain < 1f || parsedGrain > 1000f)) {
-            return Result.Error(ProfileSaveError.InvalidGrain)
-        }
+        if (validationResult.titleError != null) return Result.Error(ProfileSaveError.EmptyTitle)
+        if (validationResult.grainError != null) return Result.Error(ProfileSaveError.InvalidGrain)
+        if (validationResult.bcError != null) return Result.Error(ProfileSaveError.InvalidBallisticCoefficient)
+        if (validationResult.velocityError != null) return Result.Error(ProfileSaveError.InvalidVelocity)
+        if (validationResult.distanceError != null) return Result.Error(ProfileSaveError.InvalidDistance)
+        if (validationResult.zeroDistanceError != null) return Result.Error(ProfileSaveError.InvalidZeroDistance)
+        if (validationResult.notesError != null) return Result.Error(ProfileSaveError.NotesTooLong)
 
         val profile = ShootingProfile(
             id = input.id ?: UUID.randomUUID().toString(),
@@ -80,7 +82,7 @@ class SaveFavoriteProfileUseCase (
         val saveResult = repository.saveShootingProfile(profile)
         return when (saveResult) {
             is Result.Success -> {
-                repository.setActiveShootingProfile(profile)
+                selectActiveProfile(profile)
                 Result.Success(Unit)
             }
             is Result.Error -> Result.Error(ProfileSaveError.DatabaseError)

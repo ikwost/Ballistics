@@ -48,6 +48,7 @@ fun <T> BallisticSpecPickerField(
     customValidate: ((Float) -> String?)? = null,
     customKeyboardType: KeyboardType = KeyboardType.Decimal,
     explanation: ParameterExplanation? = null,
+    errorText: String? = null,
     enabled: Boolean = true
 ) {
     var showSheet by remember { mutableStateOf(false) }
@@ -60,6 +61,7 @@ fun <T> BallisticSpecPickerField(
             readOnly = true,
             enabled = enabled,
             label = label,
+            errorText = errorText,
             showClearButton = false,
             trailingIcon = {
                 Icon(

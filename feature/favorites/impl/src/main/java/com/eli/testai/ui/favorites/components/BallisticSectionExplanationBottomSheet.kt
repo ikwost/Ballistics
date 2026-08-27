@@ -48,7 +48,7 @@ fun BallisticSpecSectionExplanationBottomSheet(
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
         title = title,
-        maxHeightRatio = 0.50f,
+        maxHeightRatio = 0.75f,
         modifier = modifier
     ) {
         Column(

@@ -41,4 +41,13 @@ class BallisticMotionTest {
     fun `parallax divisor is 3 for standard 33 percent outgoing parallax`() {
         assertEquals(3, BallisticMotion.ParallaxDivisor)
     }
+
+    @Test
+    fun `spring tuning constants match slower and smoother profile`() {
+        assertEquals(270f, BallisticMotion.DefaultSpatialStiffness, 0.001f)
+        assertEquals(0.88f, BallisticMotion.DefaultSpatialDampingRatio, 0.001f)
+        assertEquals(950f, BallisticMotion.FastSpatialStiffness, 0.001f)
+        assertEquals(1.0f, BallisticMotion.FastSpatialDampingRatio, 0.001f)
+        assertEquals(500f, BallisticMotion.EffectsStiffness, 0.001f)
+    }
 }

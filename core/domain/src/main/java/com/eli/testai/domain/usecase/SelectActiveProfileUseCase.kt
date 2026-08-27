@@ -7,6 +7,9 @@ import com.eli.testai.domain.repository.ActiveSessionRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+
 /**
  * Domain Use Case to set a shooting profile as the active selection for target analysis sessions,
  * synchronizing its configuration to [TargetRepository], [ActiveSessionRepository], and [UserSettingsRepository].
@@ -16,7 +19,12 @@ class SelectActiveProfileUseCase(
     private val userSettingsRepository: UserSettingsRepository,
     private val activeSessionRepository: ActiveSessionRepository
 ) {
-    suspend operator fun invoke(profile: ShootingProfile) {
+    suspend operator fun invoke(profile: ShootingProfile?) = withContext(NonCancellable) {
+        if (profile == null) {
+            repository.setActiveShootingProfile(null)
+            return@withContext
+        }
+
         repository.saveShootingProfile(profile)
         repository.setActiveShootingProfile(profile)
 

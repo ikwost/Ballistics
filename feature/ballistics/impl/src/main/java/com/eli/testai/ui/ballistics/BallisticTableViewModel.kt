@@ -10,6 +10,7 @@ import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.unitSystem
+import com.eli.testai.core.model.velocityMps
 import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.UiMessageManager
 import com.eli.testai.core.ui.serializedState
@@ -69,12 +70,9 @@ class BallisticTableViewModel(
                     it.defaultCaliber == caliber
                 }
                 val gunType = GunTypePreset.fromValue(profile.gunTypeName)
-                val velocityFps = profile.velocityFps.toFloatOrNull()
-                val velMps = if (velocityFps != null && velocityFps > 0f) {
-                    velocityFps * 0.3048f
-                } else {
-                    matchedPreset?.defaultMuzzleVelocityMps ?: 930f
-                }
+                val velMps = profile.velocityMps?.takeIf { it > 0f }
+                    ?: matchedPreset?.defaultMuzzleVelocityMps
+                    ?: 930f
                 val bc = if (profile.ballisticCoefficient > 0.01f) profile.ballisticCoefficient else (matchedPreset?.defaultBCG1 ?: 0.304f)
                 val profileUnit = profile.unitSystem
 
@@ -246,12 +244,8 @@ class BallisticTableViewModel(
         val gunType = GunTypePreset.fromValue(profile.gunTypeName)
         val totalSightHeight = gunType.baseSightHeightInches
 
-        val velocityFps = profile.velocityFps.toFloatOrNull()
-        val profileVelocityMps = if (velocityFps != null && velocityFps > 0f) {
-            velocityFps * 0.3048f
-        } else {
-            matchedPreset.defaultMuzzleVelocityMps
-        }
+        val profileVelocityMps = profile.velocityMps?.takeIf { it > 0f }
+            ?: matchedPreset.defaultMuzzleVelocityMps
 
         val zeroDistanceDisplay = profile.zeroDistanceYards
         val bc = if (profile.ballisticCoefficient > 0.01f) profile.ballisticCoefficient else matchedPreset.defaultBCG1

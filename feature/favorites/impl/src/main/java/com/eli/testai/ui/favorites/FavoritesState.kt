@@ -25,6 +25,8 @@ sealed interface FavoritesUiState {
 sealed interface FavoritesUiAction {
     data class SelectProfile(val profile: ShootingProfile) : FavoritesUiAction
     data class DeleteProfile(val id: String) : FavoritesUiAction
+    data object Refresh : FavoritesUiAction
+    data object Retry : FavoritesUiAction
     data class MessageConsumed(val messageId: Long) : FavoritesUiAction
 }
 

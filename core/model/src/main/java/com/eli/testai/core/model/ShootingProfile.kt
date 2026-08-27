@@ -29,6 +29,18 @@ data class ShootingProfile(
 val ShootingProfile.velocityUnit: VelocityUnit
     get() = VelocityUnit.fromValue(velocityUnitName)
 
+val ShootingProfile.velocityMps: Float?
+    get() {
+        val num = velocityFps.toFloatOrNull() ?: return null
+        return if (velocityUnit == VelocityUnit.METERS_PER_SECOND) num else UnitConverterUtil.fpsToMps(num)
+    }
+
+val ShootingProfile.velocityInFps: Float?
+    get() {
+        val num = velocityFps.toFloatOrNull() ?: return null
+        return if (velocityUnit == VelocityUnit.FEET_PER_SECOND) num else UnitConverterUtil.mpsToFps(num)
+    }
+
 val ShootingProfile.unitPreferences: UnitPreferences
     get() = UnitPreferences(
         scaleUnit = MeasurementUnit.fromValue(unitSymbol),
@@ -39,4 +51,5 @@ val ShootingProfile.unitPreferences: UnitPreferences
 
 val ShootingProfile.unitSystem: MeasurementUnitSystem
     get() = unitPreferences.systemPreset
+
 
