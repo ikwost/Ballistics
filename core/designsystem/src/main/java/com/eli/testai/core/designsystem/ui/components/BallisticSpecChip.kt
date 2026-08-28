@@ -1,6 +1,7 @@
 package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -34,6 +36,7 @@ fun BallisticSpecChip(
     isSelected: Boolean = false,
     icon: ImageVector? = null
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
     val haptic = LocalHapticFeedback.current
 
     Surface(
@@ -41,13 +44,14 @@ fun BallisticSpecChip(
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             onClick()
         },
+        interactionSource = interactionSource,
         shape = MaterialTheme.shapes.small,
         color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(
             1.dp,
             if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
         ),
-        modifier = modifier.bounceClick(enabled = true, onClick = onClick)
+        modifier = modifier.bounceClick(interactionSource = interactionSource, enabled = true)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),

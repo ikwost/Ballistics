@@ -1,6 +1,7 @@
 package com.eli.testai.ui.target.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -15,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,9 +49,11 @@ fun MultiGroupTabBar(
             key = { _, group -> group.id }
         ) { index, group ->
             val isActive = index == activeGroupIndex
+            val chipInteractionSource = remember(group.id) { MutableInteractionSource() }
             FilterChip(
                 selected = isActive,
                 onClick = { onAction(TargetAnalysisUiAction.SelectGroup(index)) },
+                interactionSource = chipInteractionSource,
                 label = {
                     val countText = if (group.impacts.isNotEmpty()) " (${group.impacts.size})" else ""
                     Text(
@@ -61,9 +65,7 @@ fun MultiGroupTabBar(
                 modifier = Modifier
                     .animateItem()
                     .padding(end = 6.dp)
-                    .bounceClick(enabled = true) {
-                        onAction(TargetAnalysisUiAction.SelectGroup(index))
-                    },
+                    .bounceClick(interactionSource = chipInteractionSource, enabled = true),
                 shape = MaterialTheme.shapes.small,
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = Color(group.colorHex),
@@ -74,14 +76,14 @@ fun MultiGroupTabBar(
             )
         }
         item {
+            val addInteractionSource = remember { MutableInteractionSource() }
             OutlinedButton(
                 onClick = { onAction(TargetAnalysisUiAction.AddGroup) },
+                interactionSource = addInteractionSource,
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier
                     .height(32.dp)
-                    .bounceClick(enabled = true) {
-                        onAction(TargetAnalysisUiAction.AddGroup)
-                    }
+                    .bounceClick(interactionSource = addInteractionSource, enabled = true)
             ) {
                 Icon(
                     Icons.Default.Add,

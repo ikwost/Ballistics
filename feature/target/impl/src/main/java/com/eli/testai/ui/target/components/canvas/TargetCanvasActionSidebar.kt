@@ -1,5 +1,6 @@
 package com.eli.testai.ui.target.components.canvas
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -16,6 +17,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -65,12 +67,9 @@ fun TargetCanvasActionSidebar(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (mode == AnalysisMode.SET_AIM_POINT) {
-                IconButton(
+                SidebarIconButton(
                     onClick = onBack,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = undoBackStr }
-                        .bounceClick(enabled = true, onClick = onBack)
+                    contentDescription = undoBackStr
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Undo,
@@ -79,12 +78,9 @@ fun TargetCanvasActionSidebar(
                     )
                 }
             } else if (mode == AnalysisMode.MARK_IMPACTS) {
-                IconButton(
+                SidebarIconButton(
                     onClick = onBack,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = undoBackStr }
-                        .bounceClick(enabled = true, onClick = onBack)
+                    contentDescription = undoBackStr
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Undo,
@@ -92,12 +88,9 @@ fun TargetCanvasActionSidebar(
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                IconButton(
+                SidebarIconButton(
                     onClick = onToggleStatsCard,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = toggleInfoStr }
-                        .bounceClick(enabled = true, onClick = onToggleStatsCard)
+                    contentDescription = toggleInfoStr
                 ) {
                     Icon(
                         imageVector = Icons.Default.Analytics,
@@ -106,39 +99,27 @@ fun TargetCanvasActionSidebar(
                     )
                 }
             } else {
-                IconButton(
+                SidebarIconButton(
                     onClick = onZoomIn,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = zoomInStr }
-                        .bounceClick(enabled = true, onClick = onZoomIn)
+                    contentDescription = zoomInStr
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                IconButton(
+                SidebarIconButton(
                     onClick = onZoomOut,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = zoomOutStr }
-                        .bounceClick(enabled = true, onClick = onZoomOut)
+                    contentDescription = zoomOutStr
                 ) {
                     Icon(Icons.Default.Remove, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                IconButton(
+                SidebarIconButton(
                     onClick = onRotatePhoto,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = rotate90Str }
-                        .bounceClick(enabled = true, onClick = onRotatePhoto)
+                    contentDescription = rotate90Str
                 ) {
                     Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
-                IconButton(
+                SidebarIconButton(
                     onClick = onStartScannerEdit,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = manualCropStr }
-                        .bounceClick(enabled = true, onClick = onStartScannerEdit)
+                    contentDescription = manualCropStr
                 ) {
                     Icon(
                         imageVector = Icons.Default.AspectRatio,
@@ -147,18 +128,35 @@ fun TargetCanvasActionSidebar(
                     )
                 }
                 if (zoomScale > 1.0f || panOffset != Offset.Zero) {
-                    IconButton(
+                    SidebarIconButton(
                         onClick = onResetZoom,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .semantics { contentDescription = resetZoomStr }
-                            .bounceClick(enabled = true, onClick = onResetZoom)
+                        contentDescription = resetZoomStr
                     ) {
                         Icon(Icons.Default.ZoomOutMap, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SidebarIconButton(
+    onClick: () -> Unit,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    IconButton(
+        onClick = onClick,
+        interactionSource = interactionSource,
+        modifier = modifier
+            .size(48.dp)
+            .semantics { this.contentDescription = contentDescription }
+            .bounceClick(interactionSource = interactionSource, enabled = true)
+    ) {
+        content()
     }
 }
 

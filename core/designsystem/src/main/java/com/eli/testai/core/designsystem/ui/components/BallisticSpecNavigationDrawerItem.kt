@@ -1,5 +1,6 @@
 package com.eli.testai.core.designsystem.ui.components
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -9,6 +10,7 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -41,6 +43,8 @@ fun BallisticSpecDrawerItem(
         else -> MaterialTheme.colorScheme.onSurface
     }
 
+    val interactionSource = remember { MutableInteractionSource() }
+
     NavigationDrawerItem(
         label = {
             Text(
@@ -60,6 +64,7 @@ fun BallisticSpecDrawerItem(
         },
         selected = selected,
         onClick = onClick,
+        interactionSource = interactionSource,
         shape = MaterialTheme.shapes.medium,
         colors = NavigationDrawerItemDefaults.colors(
             selectedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
@@ -68,7 +73,7 @@ fun BallisticSpecDrawerItem(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
-            .bounceClick(enabled = true, onClick = onClick)
+            .bounceClick(interactionSource = interactionSource, enabled = true)
     )
 }
 
@@ -83,6 +88,8 @@ fun BallisticSpecDrawerExpandableItem(
     onToggleExpand: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+
     NavigationDrawerItem(
         label = {
             Text(
@@ -110,6 +117,7 @@ fun BallisticSpecDrawerExpandableItem(
         },
         selected = false,
         onClick = onToggleExpand,
+        interactionSource = interactionSource,
         shape = MaterialTheme.shapes.medium,
         colors = NavigationDrawerItemDefaults.colors(
             unselectedContainerColor = Color.Transparent
@@ -117,6 +125,6 @@ fun BallisticSpecDrawerExpandableItem(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
-            .bounceClick(enabled = true, onClick = onToggleExpand)
+            .bounceClick(interactionSource = interactionSource, enabled = true)
     )
 }

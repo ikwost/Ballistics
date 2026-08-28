@@ -149,8 +149,10 @@ fun AppNavigationDrawer(
                         modifier = Modifier
                             .fillMaxWidth()
                             .bounceClick(enabled = true) {
+                                if (currentRoute != AppDestinations.Favorites) {
+                                    onNavigateToRoute(AppDestinations.Favorites)
+                                }
                                 scope.launch { drawerState.close() }
-                                onNavigateToRoute(AppDestinations.Favorites)
                             }
                     ) {
                         Row(
@@ -231,8 +233,10 @@ fun AppNavigationDrawer(
                         icon = BallisticIcons.Analytics,
                         selected = currentRoute == AppDestinations.TargetAnalysis,
                         onClick = {
+                            if (currentRoute != AppDestinations.TargetAnalysis) {
+                                onNavigateToRoute(AppDestinations.TargetAnalysis)
+                            }
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.TargetAnalysis)
                         }
                     )
 
@@ -241,8 +245,10 @@ fun AppNavigationDrawer(
                         icon = BallisticIcons.TableChart,
                         selected = currentRoute == AppDestinations.BallisticTable,
                         onClick = {
+                            if (currentRoute != AppDestinations.BallisticTable) {
+                                onNavigateToRoute(AppDestinations.BallisticTable)
+                            }
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.BallisticTable)
                         }
                     )
 
@@ -251,8 +257,10 @@ fun AppNavigationDrawer(
                         icon = BallisticIcons.Favorite,
                         selected = currentRoute == AppDestinations.Favorites,
                         onClick = {
+                            if (currentRoute != AppDestinations.Favorites) {
+                                onNavigateToRoute(AppDestinations.Favorites)
+                            }
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.Favorites)
                         }
                     )
 
@@ -275,8 +283,10 @@ fun AppNavigationDrawer(
                             icon = BallisticIcons.Layers,
                             selected = showGroupRow,
                             onClick = {
-                                scope.launch { drawerState.close() }
-                                onToggleGroupRow()
+                                scope.launch {
+                                    drawerState.close()
+                                    onToggleGroupRow()
+                                }
                             }
                         )
                     }
@@ -287,8 +297,10 @@ fun AppNavigationDrawer(
                             icon = BallisticIcons.GridOn,
                             selected = showTargetGrid,
                             onClick = {
-                                scope.launch { drawerState.close() }
-                                onToggleTargetGrid()
+                                scope.launch {
+                                    drawerState.close()
+                                    onToggleTargetGrid()
+                                }
                             }
                         )
                     }
@@ -312,8 +324,10 @@ fun AppNavigationDrawer(
                                 icon = BallisticIcons.DocumentScanner,
                                 selected = false,
                                 onClick = {
-                                    scope.launch { drawerState.close() }
-                                    onLaunchMlKitScanner()
+                                    scope.launch {
+                                        drawerState.close()
+                                        onLaunchMlKitScanner()
+                                    }
                                 }
                             )
 
@@ -322,8 +336,10 @@ fun AppNavigationDrawer(
                                 icon = BallisticIcons.PhotoCamera,
                                 selected = false,
                                 onClick = {
-                                    scope.launch { drawerState.close() }
-                                    onTakeCameraPhoto()
+                                    scope.launch {
+                                        drawerState.close()
+                                        onTakeCameraPhoto()
+                                    }
                                 }
                             )
 
@@ -332,8 +348,10 @@ fun AppNavigationDrawer(
                                 icon = BallisticIcons.PhotoLibrary,
                                 selected = false,
                                 onClick = {
-                                    scope.launch { drawerState.close() }
-                                    onPickGalleryPhoto()
+                                    scope.launch {
+                                        drawerState.close()
+                                        onPickGalleryPhoto()
+                                    }
                                 }
                             )
 
@@ -344,8 +362,10 @@ fun AppNavigationDrawer(
                                     selected = false,
                                     isDestructive = true,
                                     onClick = {
-                                        scope.launch { drawerState.close() }
-                                        onClearTargetImage()
+                                        scope.launch {
+                                            drawerState.close()
+                                            onClearTargetImage()
+                                        }
                                     }
                                 )
                             }
@@ -357,8 +377,10 @@ fun AppNavigationDrawer(
                         icon = BallisticIcons.Refresh,
                         selected = false,
                         onClick = {
-                            scope.launch { drawerState.close() }
-                            onResetCalibration()
+                            scope.launch {
+                                drawerState.close()
+                                onResetCalibration()
+                            }
                         }
                     )
 
@@ -367,8 +389,10 @@ fun AppNavigationDrawer(
                         icon = BallisticIcons.Settings,
                         selected = currentRoute == AppDestinations.Settings,
                         onClick = {
+                            if (currentRoute != AppDestinations.Settings) {
+                                onNavigateToRoute(AppDestinations.Settings)
+                            }
                             scope.launch { drawerState.close() }
-                            onNavigateToRoute(AppDestinations.Settings)
                         }
                     )
 

@@ -31,16 +31,16 @@ object BallisticMotion {
     /** Parallax divisor — outgoing screen slides 33% of its width. */
     const val ParallaxDivisor: Int = 3
 
-    /** Depth scale factor for outgoing screens during Telegram-style navigation. */
-    const val DepthScale: Float = 0.94f
+    /** Depth scale factor for outgoing screens during layered navigation (0.95 = subtle depth recede). */
+    const val DepthScale: Float = 0.95f
 
     // ── Motion Physics Tuning Constants ────────────────────────────────
 
-    /** Stiffness for default screen navigation (slide forward/back, modal entrance). */
-    const val DefaultSpatialStiffness: Float = 270f
+    /** Default spatial stiffness for responsive screen transitions and drawer animations. */
+    const val DefaultSpatialStiffness: Float = 380f
 
-    /** Damping ratio for default screen navigation — subtle settling with velvet-smooth deceleration. */
-    const val DefaultSpatialDampingRatio: Float = 0.88f
+    /** Critically damped ratio for default screen navigation — eliminates bounce and wobble. */
+    const val DefaultSpatialDampingRatio: Float = 1.0f
 
     /** Fast spatial stiffness for dismissals and responsive springs. */
     const val FastSpatialStiffness: Float = 950f
@@ -52,7 +52,7 @@ object BallisticMotion {
     const val SlowSpatialStiffness: Float = 135f
 
     /** Damping ratio for slow ambient transitions. */
-    const val SlowSpatialDampingRatio: Float = 0.9f
+    const val SlowSpatialDampingRatio: Float = 1.0f
 
     /** Stiffness for alpha/fade effects — harmonized with the spatial slide duration. */
     const val EffectsStiffness: Float = 500f
@@ -62,23 +62,23 @@ object BallisticMotion {
 
     // ── Telegram & Modern iOS Physics Presets ──────────────────────────
 
-    /** Telegram-style snappy spatial stiffness for screen transitions and drawer animations. */
+    /** Telegram/iOS snappy spatial stiffness for screen transitions and drawer animations. */
     const val TelegramSpatialStiffness: Float = 380f
 
-    /** Telegram-style spatial damping ratio — subtle bounce/settling. */
-    const val TelegramSpatialDampingRatio: Float = 0.78f
+    /** Telegram/iOS spatial damping ratio — critically damped for velvet-smooth glides without overshoot. */
+    const val TelegramSpatialDampingRatio: Float = 1.0f
 
     /** Telegram-style tactile bouncy stiffness for press feedback, pops, and badges. */
     const val TelegramBouncyStiffness: Float = 500f
 
-    /** Telegram-style bouncy damping ratio for tactile overshoot return. */
+    /** Telegram-style bouncy damping ratio for tactile overshoot return on small controls. */
     const val TelegramBouncyDampingRatio: Float = 0.65f
 
-    /** Telegram-style velvet deceleration stiffness for modal sheets. */
-    const val TelegramDecelStiffness: Float = 240f
+    /** Velvet deceleration stiffness for modal sheets. */
+    const val TelegramDecelStiffness: Float = 320f
 
-    /** Telegram-style velvet deceleration damping ratio. */
-    const val TelegramDecelDampingRatio: Float = 0.88f
+    /** Velvet deceleration damping ratio. */
+    const val TelegramDecelDampingRatio: Float = 1.0f
 
     // ── Spring Specification Factories ────────────────────────────────
 
@@ -141,44 +141,11 @@ object BallisticMotion {
     // ── Navigation Transitions ───────────────────────────────────────
 
     /**
-     * Standard forward (push) navigation.
+     * Standard forward (push) navigation:
+     * - Incoming screen glides in from the right (100%) with spring deceleration and fades in.
+     * - Outgoing (closing) screen slides out left with parallax (33%), scales down to [DepthScale] (0.95), and fades out.
      */
     fun slideForward(): ContentTransform =
-        (slideInHorizontally(
-            initialOffsetX = { it },
-            animationSpec = defaultSpatialSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith (slideOutHorizontally(
-            targetOffsetX = { -it / ParallaxDivisor },
-            animationSpec = defaultSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
-
-    /**
-     * Standard pop (back) navigation.
-     */
-    fun slideBack(): ContentTransform =
-        (slideInHorizontally(
-            initialOffsetX = { -it / ParallaxDivisor },
-            animationSpec = defaultSpatialSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith (slideOutHorizontally(
-            targetOffsetX = { it },
-            animationSpec = defaultSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
-
-    /**
-     * Telegram-Style Forward (Push) Navigation:
-     * - Incoming screen slides in from the right (100%) with spring deceleration.
-     * - Outgoing screen slides out left with parallax (33%), scales down to [DepthScale] (0.94),
-     *   and subtly fades for a 3D layered card illusion.
-     */
-    fun slideForwardTelegram(): ContentTransform =
         (slideInHorizontally(
             initialOffsetX = { it },
             animationSpec = telegramSpatialSpring()
@@ -195,12 +162,11 @@ object BallisticMotion {
         ))
 
     /**
-     * Telegram-Style Pop (Back) Navigation:
-     * - Previous screen slides in from the left (-33% parallax), scales up from [DepthScale] (0.94) to 1.0,
-     *   and fades in.
-     * - Current screen slides out to the right (100%) and fades out.
+     * Standard pop (back) navigation:
+     * - Incoming screen glides in from the left (-33% parallax), scales up from [DepthScale] (0.95 -> 1.0), and fades in.
+     * - Current (closing) screen slides out to the right (100%) and fades out.
      */
-    fun slideBackTelegram(): ContentTransform =
+    fun slideBack(): ContentTransform =
         (slideInHorizontally(
             initialOffsetX = { -it / ParallaxDivisor },
             animationSpec = telegramSpatialSpring()
@@ -215,6 +181,18 @@ object BallisticMotion {
         ) + fadeOut(
             animationSpec = fastEffectsSpring()
         ))
+
+    /**
+     * Telegram/iOS-Style Forward (Push) Navigation:
+     * High frame-rate parallax horizontal push with harmonized alpha fade.
+     */
+    fun slideForwardTelegram(): ContentTransform = slideForward()
+
+    /**
+     * Telegram/iOS-Style Pop (Back) Navigation:
+     * High frame-rate parallax horizontal pop with harmonized alpha fade.
+     */
+    fun slideBackTelegram(): ContentTransform = slideBack()
 
     // ── Overlay / Modal Transitions ──────────────────────────────────
 
@@ -274,7 +252,61 @@ object BallisticMotion {
             animationSpec = fastEffectsSpring()
         ))
 
+    // ── Drawer Trailing & Specialized Navigation Transitions ────────
+
+    /**
+     * Drawer Trailing Edge Drag & Reveal Transition:
+     * - Incoming screen slides in from the right (+100% -> 0%) concurrently with the closing drawer,
+     *   appearing directly attached to and dragged in by the retreating drawer sheet.
+     * - Outgoing (closing) screen translates left (-33% parallax), scales down to [DepthScale] (0.95),
+     *   and fades out gracefully with spring physics.
+     */
+    fun drawerTrailingReveal(): ContentTransform =
+        (slideInHorizontally(
+            initialOffsetX = { it },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeIn(
+            animationSpec = fastEffectsSpring()
+        )) togetherWith (slideOutHorizontally(
+            targetOffsetX = { -it / ParallaxDivisor },
+            animationSpec = telegramSpatialSpring()
+        ) + scaleOut(
+            targetScale = DepthScale,
+            animationSpec = telegramSpatialSpring()
+        ) + fadeOut(
+            animationSpec = fastEffectsSpring()
+        ))
+
     // ── Utility Transitions ──────────────────────────────────────────
+
+    /**
+     * Shared Axis X transition: ideal for switching between top-level peer tabs or drawer destinations.
+     */
+    fun sharedAxisForward(): ContentTransform =
+        (slideInHorizontally(
+            initialOffsetX = { it / 4 },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeIn(
+            animationSpec = fastEffectsSpring()
+        )) togetherWith (slideOutHorizontally(
+            targetOffsetX = { -it / 4 },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeOut(
+            animationSpec = fastEffectsSpring()
+        ))
+
+    fun sharedAxisBackward(): ContentTransform =
+        (slideInHorizontally(
+            initialOffsetX = { -it / 4 },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeIn(
+            animationSpec = fastEffectsSpring()
+        )) togetherWith (slideOutHorizontally(
+            targetOffsetX = { it / 4 },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeOut(
+            animationSpec = fastEffectsSpring()
+        ))
 
     /**
      * Fade-through transition: outgoing content fades out, incoming content fades in.

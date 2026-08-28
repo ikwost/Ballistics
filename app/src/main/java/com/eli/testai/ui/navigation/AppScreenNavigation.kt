@@ -10,8 +10,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -98,6 +100,8 @@ fun AppScreenNavigation(
         onMessageConsumed = appSnackbarManager::onMessageConsumed
     )
 
+    var isDrawerNavigation by remember { mutableStateOf(false) }
+
     val successTargetState = targetUiState as? TargetAnalysisUiState.Success
     val targetImageUri = successTargetState?.targetImageUri
     val showGroupRow = successTargetState?.showGroupRow ?: false
@@ -119,6 +123,7 @@ fun AppScreenNavigation(
         onToggleTargetGrid = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
         onNavigateToRoute = { destinationRoute ->
             if (currentRoute != destinationRoute) {
+                isDrawerNavigation = true
                 // Clear backstack back to start destination if it's not the current
                 val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
                 if (idx != -1) {
@@ -136,18 +141,21 @@ fun AppScreenNavigation(
             }
         },
         onTakeCameraPhoto = {
+            isDrawerNavigation = false
             if (currentRoute != AppDestinations.TargetAnalysis) {
                 backStack.add(AppDestinations.TargetAnalysis)
             }
             launcherHolder.onTakeCameraPhoto()
         },
         onPickGalleryPhoto = {
+            isDrawerNavigation = false
             if (currentRoute != AppDestinations.TargetAnalysis) {
                 backStack.add(AppDestinations.TargetAnalysis)
             }
             launcherHolder.onPickGalleryPhoto()
         },
         onLaunchMlKitScanner = {
+            isDrawerNavigation = false
             if (currentRoute != AppDestinations.TargetAnalysis) {
                 backStack.add(AppDestinations.TargetAnalysis)
             }
@@ -159,6 +167,7 @@ fun AppScreenNavigation(
         onResetCalibration = {
             targetViewModel.onAction(TargetAnalysisUiAction.ResetCalibration)
             if (currentRoute != AppDestinations.TargetAnalysis) {
+                isDrawerNavigation = false
                 backStack.add(AppDestinations.TargetAnalysis)
             }
         }
@@ -170,10 +179,19 @@ fun AppScreenNavigation(
             ) {
             NavDisplay(
                 backStack = backStack,
-                onBack = { backStack.removeLastOrNull() },
-                transitionSpec = { BallisticMotion.slideForwardTelegram() },
-                popTransitionSpec = { BallisticMotion.slideBackTelegram() },
-                predictivePopTransitionSpec = { BallisticMotion.slideBackTelegram() },
+                onBack = {
+                    isDrawerNavigation = false
+                    backStack.removeLastOrNull()
+                },
+                transitionSpec = {
+                    if (isDrawerNavigation) {
+                        BallisticMotion.drawerTrailingReveal()
+                    } else {
+                        BallisticMotion.slideForward()
+                    }
+                },
+                popTransitionSpec = { BallisticMotion.slideBack() },
+                predictivePopTransitionSpec = { BallisticMotion.slideBack() },
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
                         TargetAnalysisScreenRoute(
@@ -181,12 +199,15 @@ fun AppScreenNavigation(
                                 scope.launch { drawerState.open() }
                             },
                             onNavigateToFavorites = {
+                                isDrawerNavigation = false
                                 backStack.add(AppDestinations.Favorites)
                             },
                             onNavigateToAddProfile = {
+                                isDrawerNavigation = false
                                 backStack.add(AppDestinations.AddProfile())
                             },
                             onNavigateToBallisticTable = {
+                                isDrawerNavigation = false
                                 backStack.add(AppDestinations.BallisticTable)
                             },
                             viewModel = targetViewModel
@@ -195,6 +216,7 @@ fun AppScreenNavigation(
                     entry<AppDestinations.BallisticTable> {
                         BallisticTableRoute(
                             onNavigateBack = {
+                                isDrawerNavigation = false
                                 backStack.removeLastOrNull()
                             },
                             viewModel = tableViewModel
@@ -203,12 +225,15 @@ fun AppScreenNavigation(
                     entry<AppDestinations.Favorites> {
                         FavoritesRoute(
                             onNavigateBack = {
+                                isDrawerNavigation = false
                                 backStack.removeLastOrNull()
                             },
                             onNavigateToAddProfile = {
+                                isDrawerNavigation = false
                                 backStack.add(AppDestinations.AddProfile())
                             },
                             onNavigateToEditProfile = { profile ->
+                                isDrawerNavigation = false
                                 backStack.add(AppDestinations.AddProfile(profileId = profile.id))
                             },
                             onProfileApplied = {
@@ -244,6 +269,7 @@ fun AppScreenNavigation(
                     entry<AppDestinations.Settings> {
                         SettingsRoute(
                             onNavigateBack = {
+                                isDrawerNavigation = false
                                 backStack.removeLastOrNull()
                             }
                         )

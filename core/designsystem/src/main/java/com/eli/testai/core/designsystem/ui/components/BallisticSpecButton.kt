@@ -1,6 +1,7 @@
 package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -60,6 +62,7 @@ fun BallisticSpecButton(
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
     content: (@Composable () -> Unit)? = null
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
     val haptic = LocalHapticFeedback.current
 
     val handleOnClick: () -> Unit = {
@@ -71,7 +74,7 @@ fun BallisticSpecButton(
 
     val buttonModifier = modifier
         .defaultMinSize(minWidth = 80.dp, minHeight = 48.dp)
-        .bounceClick(enabled = enabled && !loading, onClick = handleOnClick)
+        .bounceClick(interactionSource = interactionSource, enabled = enabled && !loading)
 
     val innerContent: @Composable () -> Unit = {
         if (loading) {
@@ -120,6 +123,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
+                interactionSource = interactionSource,
                 shape = shape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
@@ -136,6 +140,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
+                interactionSource = interactionSource,
                 shape = shape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -152,6 +157,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
+                interactionSource = interactionSource,
                 shape = shape,
                 colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -168,6 +174,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
+                interactionSource = interactionSource,
                 shape = shape,
                 border = BorderStroke(
                     1.dp,
@@ -187,6 +194,7 @@ fun BallisticSpecButton(
                 onClick = handleOnClick,
                 modifier = buttonModifier,
                 enabled = enabled && !loading,
+                interactionSource = interactionSource,
                 shape = shape,
                 colors = ButtonDefaults.textButtonColors(
                     contentColor = MaterialTheme.colorScheme.primary
@@ -212,6 +220,7 @@ fun BallisticSpecIconButton(
     tint: Color = MaterialTheme.colorScheme.primary
 ) {
     val haptic = LocalHapticFeedback.current
+    val interactionSource = remember { MutableInteractionSource() }
 
     IconButton(
         onClick = {
@@ -221,9 +230,10 @@ fun BallisticSpecIconButton(
             }
         },
         enabled = enabled,
+        interactionSource = interactionSource,
         modifier = modifier
             .minimumInteractiveComponentSize()
-            .bounceClick(enabled = enabled, onClick = onClick)
+            .bounceClick(interactionSource = interactionSource, enabled = enabled)
     ) {
         Icon(
             imageVector = icon,

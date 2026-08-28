@@ -1,6 +1,7 @@
 package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,8 +45,10 @@ fun BallisticSpecCard(
     content: @Composable () -> Unit
 ) {
     if (onClick != null) {
+        val interactionSource = remember { MutableInteractionSource() }
         Surface(
             onClick = onClick,
+            interactionSource = interactionSource,
             shape = shape,
             color = containerColor,
             border = border,
@@ -52,7 +56,7 @@ fun BallisticSpecCard(
             shadowElevation = elevation,
             modifier = modifier
                 .fillMaxWidth()
-                .bounceClick(enabled = true, onClick = onClick)
+                .bounceClick(interactionSource = interactionSource, enabled = true)
         ) {
             Column(
                 modifier = Modifier.padding(16.dp)
