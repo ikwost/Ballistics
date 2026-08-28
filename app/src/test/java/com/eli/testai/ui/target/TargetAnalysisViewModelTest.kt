@@ -399,6 +399,41 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
+    fun `UserSettings update in Settings screen updates target screen calibration units when active profile is present`() = runTest {
+        fakeActiveProfile.value = ShootingProfile(
+            id = "profile_1",
+            title = "AR-15 Precision",
+            distanceYards = 100f,
+            caliberName = "CAL_223_REM",
+            unitSymbol = "in",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "AR-15 Precision",
+            bulletGrain = "55",
+            velocityFps = "2750",
+            distanceUnitName = "YARDS"
+        )
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            val initial = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.INCHES, initial.calibration.unit)
+            assertEquals(com.eli.testai.core.model.DistanceUnit.YARDS, initial.calibration.distanceUnit)
+
+            // Simulate user going to Settings screen and changing unit system to METRIC
+            fakeUserSettings.value = UserSettings(
+                unitSystem = com.eli.testai.core.model.MeasurementUnitSystem.METRIC,
+                scaleUnit = com.eli.testai.core.model.MeasurementUnit.CENTIMETERS,
+                distanceUnit = com.eli.testai.core.model.DistanceUnit.METERS
+            )
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val updated = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(com.eli.testai.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
+            assertEquals(com.eli.testai.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
     fun `SelectTurretIncrement updates turret increment across calibration and user settings`() = runTest {
         viewModel.uiState.test {
             assertEquals(TargetAnalysisUiState.Loading, awaitItem())

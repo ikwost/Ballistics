@@ -22,11 +22,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.modifier.bounceClick
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.ui.target.TargetAnalysisUiAction
 
 /**
- * M3 Multi-Group Filter Chip Tab Selector Bar
+ * M3 Multi-Group Filter Chip Tab Selector Bar with Telegram-style spring reordering and bouncy press.
  */
 @Composable
 fun MultiGroupTabBar(
@@ -57,7 +58,12 @@ fun MultiGroupTabBar(
                         fontWeight = FontWeight.Bold
                     )
                 },
-                modifier = Modifier.padding(end = 6.dp),
+                modifier = Modifier
+                    .animateItem()
+                    .padding(end = 6.dp)
+                    .bounceClick(enabled = true) {
+                        onAction(TargetAnalysisUiAction.SelectGroup(index))
+                    },
                 shape = MaterialTheme.shapes.small,
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = Color(group.colorHex),
@@ -71,7 +77,11 @@ fun MultiGroupTabBar(
             OutlinedButton(
                 onClick = { onAction(TargetAnalysisUiAction.AddGroup) },
                 shape = MaterialTheme.shapes.small,
-                modifier = Modifier.height(32.dp)
+                modifier = Modifier
+                    .height(32.dp)
+                    .bounceClick(enabled = true) {
+                        onAction(TargetAnalysisUiAction.AddGroup)
+                    }
             ) {
                 Icon(
                     Icons.Default.Add,

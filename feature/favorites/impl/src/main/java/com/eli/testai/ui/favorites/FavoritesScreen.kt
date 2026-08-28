@@ -61,7 +61,6 @@ import com.eli.testai.core.model.DistanceUnit
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TurretIncrement
-import com.eli.testai.core.model.UnitConverterUtil
 import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.model.velocityUnit
 import com.eli.testai.core.ui.ObserveUserMessages
@@ -213,7 +212,8 @@ fun FavoritesScreen(
                                         isActive = isActive,
                                         onSelect = { onSelectProfile(profile) },
                                         onEdit = { onNavigateToEditProfile(profile) },
-                                        onDelete = { profileToDeleteId = profile.id }
+                                        onDelete = { profileToDeleteId = profile.id },
+                                        modifier = Modifier.animateItem()
                                     )
                                 }
                             }
@@ -242,7 +242,6 @@ fun FavoritesScreen(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProfileItemCard(
     profile: ShootingProfile,
@@ -252,8 +251,6 @@ private fun ProfileItemCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val formattedTurret = TurretIncrement.fromString(profile.turretIncrementName).shortLabel
-
     BallisticSpecCard(
         onClick = onSelect,
         containerColor = if (isActive) {
@@ -271,116 +268,143 @@ private fun ProfileItemCard(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Row 1: Profile Name + Active Badge + Edit/Delete Buttons
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    if (profile.imageUri != null) {
-                        AsyncImage(
-                            model = profile.imageUri,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(MaterialTheme.shapes.small)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                    }
+            ProfileCardHeader(
+                profile = profile,
+                onEdit = onEdit,
+                onDelete = onDelete
+            )
 
-                    Text(
-                        text = profile.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                }
+            ProfileCardTagsRow(
+                profile = profile,
+                isActive = isActive
+            )
+        }
+    }
+}
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    BallisticSpecIconButton(
-                        onClick = onEdit,
-                        icon = BallisticIcons.Edit,
-                        contentDescription = stringResource(R.string.edit_profile_title),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    BallisticSpecIconButton(
-                        onClick = onDelete,
-                        icon = BallisticIcons.Delete,
-                        contentDescription = stringResource(R.string.delete_profile_title),
-                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f)
-                    )
-                }
+@Composable
+private fun ProfileCardHeader(
+    profile: ShootingProfile,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.weight(1f)
+        ) {
+            if (profile.imageUri != null) {
+                AsyncImage(
+                    model = profile.imageUri,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(MaterialTheme.shapes.small)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
             }
 
-            // Row 2: Badges in FlowRow with clean concise chips
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                if (isActive) {
-                    BallisticSpecTag(
-                        label = stringResource(R.string.active_profile_badge),
-                        icon = BallisticIcons.CheckCircle,
-                        variant = BallisticSpecTagVariant.PRIMARY
-                    )
-                }
+            Text(
+                text = profile.title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+        }
 
-                val gunTypePreset = GunTypePreset.fromValue(profile.gunTypeName)
-                val gunTypeName = gunTypePreset.displayName.substringBefore(" / ")
-                BallisticSpecTag(
-                    label = gunTypeName,
-                    icon = BallisticIcons.Target,
-                    variant = BallisticSpecTagVariant.TONAL
-                )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BallisticSpecIconButton(
+                onClick = onEdit,
+                icon = BallisticIcons.Edit,
+                contentDescription = stringResource(R.string.edit_profile_title),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            BallisticSpecIconButton(
+                onClick = onDelete,
+                icon = BallisticIcons.Delete,
+                contentDescription = stringResource(R.string.delete_profile_title),
+                tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f)
+            )
+        }
+    }
+}
 
-                val caliberPreset = CaliberPreset.fromValue(profile.caliberName)
-                val caliberLabel = caliberPreset.displayName.substringBefore(" / ").substringBefore(" (")
-                BallisticSpecTag(
-                    label = caliberLabel,
-                    icon = BallisticIcons.Target,
-                    variant = BallisticSpecTagVariant.TONAL
-                )
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ProfileCardTagsRow(
+    profile: ShootingProfile,
+    isActive: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val formattedTurret = TurretIncrement.fromString(profile.turretIncrementName).shortLabel
 
-                val isDistanceMetric = profile.distanceUnitName == DistanceUnit.METERS.name
-                val distanceText = if (isDistanceMetric) {
-                    "${profile.distanceYards.toInt()} m"
-                } else {
-                    "${profile.distanceYards.toInt()} yd"
-                }
-                val isVelocityMps = profile.velocityUnit == VelocityUnit.METERS_PER_SECOND
-                val velText = if (profile.velocityFps.isNotBlank()) {
-                    if (isVelocityMps) {
-                        "${profile.velocityFps} m/s"
-                    } else {
-                        "${profile.velocityFps} fps"
-                    }
-                } else null
+    FlowRow(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        if (isActive) {
+            BallisticSpecTag(
+                label = stringResource(R.string.active_profile_badge),
+                icon = BallisticIcons.CheckCircle,
+                variant = BallisticSpecTagVariant.PRIMARY
+            )
+        }
 
-                val combinedMetricSummary = buildString {
-                    append(distanceText)
-                    append(" · ")
-                    append(formattedTurret)
-                    if (velText != null) {
-                        append(" · ")
-                        append(velText)
-                    }
-                }
+        val gunTypePreset = GunTypePreset.fromValue(profile.gunTypeName)
+        val gunTypeName = gunTypePreset.displayName.substringBefore(" / ")
+        BallisticSpecTag(
+            label = gunTypeName,
+            icon = BallisticIcons.Target,
+            variant = BallisticSpecTagVariant.TONAL
+        )
 
-                BallisticSpecTag(
-                    label = combinedMetricSummary,
-                    icon = BallisticIcons.Straighten,
-                    variant = BallisticSpecTagVariant.OUTLINED
-                )
+        val caliberPreset = CaliberPreset.fromValue(profile.caliberName)
+        val caliberLabel = caliberPreset.displayName.substringBefore(" / ").substringBefore(" (")
+        BallisticSpecTag(
+            label = caliberLabel,
+            icon = BallisticIcons.Target,
+            variant = BallisticSpecTagVariant.TONAL
+        )
+
+        val isDistanceMetric = profile.distanceUnitName == DistanceUnit.METERS.name
+        val distanceText = if (isDistanceMetric) {
+            "${profile.distanceYards.toInt()} m"
+        } else {
+            "${profile.distanceYards.toInt()} yd"
+        }
+        val isVelocityMps = profile.velocityUnit == VelocityUnit.METERS_PER_SECOND
+        val velText = if (profile.velocityFps.isNotBlank()) {
+            if (isVelocityMps) {
+                "${profile.velocityFps} m/s"
+            } else {
+                "${profile.velocityFps} fps"
+            }
+        } else null
+
+        val combinedMetricSummary = buildString {
+            append(distanceText)
+            append(" · ")
+            append(formattedTurret)
+            if (velText != null) {
+                append(" · ")
+                append(velText)
             }
         }
+
+        BallisticSpecTag(
+            label = combinedMetricSummary,
+            icon = BallisticIcons.Straighten,
+            variant = BallisticSpecTagVariant.OUTLINED
+        )
     }
 }

@@ -1,7 +1,6 @@
 package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,12 +25,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.modifier.bounceClick
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
- * Standard container card with glassmorphism surface styling and Material 3 large shape tokens.
+ * Standard container card with glassmorphism surface styling, bouncy touch response, and Material 3 large shape tokens.
  */
 @Composable
 fun BallisticSpecCard(
@@ -43,24 +42,38 @@ fun BallisticSpecCard(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
     content: @Composable () -> Unit
 ) {
-    Surface(
-        shape = shape,
-        color = containerColor,
-        border = border,
-        tonalElevation = elevation,
-        shadowElevation = elevation,
-        modifier = modifier
-            .fillMaxWidth()
-            .then(
-                if (onClick != null) {
-                    Modifier.clickable { onClick() }
-                } else Modifier
-            )
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
+    if (onClick != null) {
+        Surface(
+            onClick = onClick,
+            shape = shape,
+            color = containerColor,
+            border = border,
+            tonalElevation = elevation,
+            shadowElevation = elevation,
+            modifier = modifier
+                .fillMaxWidth()
+                .bounceClick(enabled = true, onClick = onClick)
         ) {
-            content()
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                content()
+            }
+        }
+    } else {
+        Surface(
+            shape = shape,
+            color = containerColor,
+            border = border,
+            tonalElevation = elevation,
+            shadowElevation = elevation,
+            modifier = modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                content()
+            }
         }
     }
 }
@@ -131,12 +144,11 @@ fun BallisticSpecStatCard(
         Row(
             verticalAlignment = Alignment.Bottom
         ) {
-            BallisticSpecAutoResizeText(
-                text = value,
+            BallisticAnimatedCounter(
+                value = value,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
-                minFontSize = 14.sp,
                 modifier = Modifier.weight(1f, fill = false)
             )
 

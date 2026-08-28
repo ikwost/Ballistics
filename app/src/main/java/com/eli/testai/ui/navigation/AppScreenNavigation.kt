@@ -171,9 +171,9 @@ fun AppScreenNavigation(
             NavDisplay(
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
-                transitionSpec = { BallisticMotion.slideForward() },
-                popTransitionSpec = { BallisticMotion.slideBack() },
-                predictivePopTransitionSpec = { BallisticMotion.slideBack() },
+                transitionSpec = { BallisticMotion.slideForwardTelegram() },
+                popTransitionSpec = { BallisticMotion.slideBackTelegram() },
+                predictivePopTransitionSpec = { BallisticMotion.slideBackTelegram() },
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
                         TargetAnalysisScreenRoute(

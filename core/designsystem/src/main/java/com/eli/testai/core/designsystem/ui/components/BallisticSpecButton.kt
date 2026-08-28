@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,18 +32,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.modifier.bounceClick
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 enum class BallisticSpecButtonVariant {
     PRIMARY,
     SECONDARY,
     OUTLINED,
-    TEXT
+    TEXT,
+    TONAL
 }
 
 /**
  * Standardized tactical action button featuring built-in loading spinner,
- * min 48dp touch target size, glowing focus borders, and tactile haptics.
+ * min 48dp touch target size, glowing focus borders, bouncy tactile feedback, and haptics.
  */
 @Composable
 fun BallisticSpecButton(
@@ -66,7 +69,9 @@ fun BallisticSpecButton(
         }
     }
 
-    val buttonModifier = modifier.defaultMinSize(minWidth = 80.dp, minHeight = 48.dp)
+    val buttonModifier = modifier
+        .defaultMinSize(minWidth = 80.dp, minHeight = 48.dp)
+        .bounceClick(enabled = enabled && !loading, onClick = handleOnClick)
 
     val innerContent: @Composable () -> Unit = {
         if (loading) {
@@ -76,6 +81,7 @@ fun BallisticSpecButton(
                 color = when (variant) {
                     BallisticSpecButtonVariant.PRIMARY -> MaterialTheme.colorScheme.onPrimary
                     BallisticSpecButtonVariant.SECONDARY -> MaterialTheme.colorScheme.onSecondaryContainer
+                    BallisticSpecButtonVariant.TONAL -> MaterialTheme.colorScheme.onSecondaryContainer
                     else -> MaterialTheme.colorScheme.primary
                 }
             )
@@ -141,6 +147,22 @@ fun BallisticSpecButton(
             }
         }
 
+        BallisticSpecButtonVariant.TONAL -> {
+            FilledTonalButton(
+                onClick = handleOnClick,
+                modifier = buttonModifier,
+                enabled = enabled && !loading,
+                shape = shape,
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                ),
+                contentPadding = contentPadding
+            ) {
+                innerContent()
+            }
+        }
+
         BallisticSpecButtonVariant.OUTLINED -> {
             OutlinedButton(
                 onClick = handleOnClick,
@@ -178,7 +200,7 @@ fun BallisticSpecButton(
 }
 
 /**
- * Standardized tactical icon button with tactile haptic feedback and min 48dp touch target.
+ * Standardized tactical icon button with tactile bouncy feedback and min 48dp touch target.
  */
 @Composable
 fun BallisticSpecIconButton(
@@ -199,7 +221,9 @@ fun BallisticSpecIconButton(
             }
         },
         enabled = enabled,
-        modifier = modifier.minimumInteractiveComponentSize()
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .bounceClick(enabled = enabled, onClick = onClick)
     ) {
         Icon(
             imageVector = icon,

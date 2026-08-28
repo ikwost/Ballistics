@@ -33,9 +33,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,6 +57,7 @@ fun TopBarCustomizationBottomSheet(
     onSaveActions: (List<TopBarAction>) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     val actionListSaver = remember {
         listSaver<List<TopBarAction>, String>(
             save = { list -> list.map { it.name } },
@@ -268,6 +271,7 @@ fun TopBarCustomizationBottomSheet(
                                                             val deltaIndex = (dragOffsetY / itemHeightPx).toInt()
                                                             val targetIndex = (currentIdx + deltaIndex).coerceIn(0, currentListState.value.lastIndex)
                                                             if (targetIndex != currentIdx) {
+                                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                                 val list = currentListState.value.toMutableList()
                                                                 val item = list.removeAt(currentIdx)
                                                                 list.add(targetIndex, item)

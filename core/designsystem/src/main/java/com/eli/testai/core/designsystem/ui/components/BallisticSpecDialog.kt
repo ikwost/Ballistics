@@ -1,5 +1,10 @@
 package com.eli.testai.core.designsystem.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,6 +20,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -23,11 +33,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.designsystem.ui.theme.DialogShape
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
- * Universal tactical modal popup dialog wrapper with Material 3 shape tokens.
+ * Universal tactical modal popup dialog wrapper with Telegram-style elastic scale-pop entrance.
  */
 @Composable
 fun BallisticSpecDialog(
@@ -43,73 +54,94 @@ fun BallisticSpecDialog(
     shape: Shape = DialogShape,
     content: (@Composable () -> Unit)? = null
 ) {
+    var isVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        isVisible = true
+    }
+
     Dialog(onDismissRequest = onDismissRequest) {
-        Surface(
-            shape = shape,
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-            modifier = modifier.fillMaxWidth()
+        AnimatedVisibility(
+            visible = isVisible,
+            enter = scaleIn(
+                initialScale = 0.82f,
+                animationSpec = BallisticMotion.telegramBouncySpring()
+            ) + fadeIn(
+                animationSpec = BallisticMotion.fastEffectsSpring()
+            ),
+            exit = scaleOut(
+                targetScale = 0.82f,
+                animationSpec = BallisticMotion.fastSpatialSpring()
+            ) + fadeOut(
+                animationSpec = BallisticMotion.fastEffectsSpring()
+            )
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp)
+            Surface(
+                shape = shape,
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+                modifier = modifier.fillMaxWidth()
             ) {
-                // Header Row
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp)
                 ) {
-                    if (icon != null) {
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(24.dp)
+                    // Header Row
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (icon != null) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
+                        }
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
-                        Spacer(modifier = Modifier.width(10.dp))
                     }
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
 
-                if (!message.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Text(
-                        text = message,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                    if (!message.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
 
-                if (content != null) {
-                    Spacer(modifier = Modifier.height(14.dp))
-                    content()
-                }
+                    if (content != null) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        content()
+                    }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
 
-                // Action Buttons
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    if (dismissText != null && onDismiss != null) {
+                    // Action Buttons
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        if (dismissText != null && onDismiss != null) {
+                            BallisticSpecButton(
+                                onClick = onDismiss,
+                                text = dismissText,
+                                variant = BallisticSpecButtonVariant.OUTLINED
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                        }
                         BallisticSpecButton(
-                            onClick = onDismiss,
-                            text = dismissText,
-                            variant = BallisticSpecButtonVariant.OUTLINED
+                            onClick = onConfirm,
+                            text = confirmText,
+                            variant = BallisticSpecButtonVariant.PRIMARY
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
                     }
-                    BallisticSpecButton(
-                        onClick = onConfirm,
-                        text = confirmText,
-                        variant = BallisticSpecButtonVariant.PRIMARY
-                    )
                 }
             }
         }

@@ -1,8 +1,6 @@
 package com.eli.testai.ui.target.components
 
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,11 +29,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticAnimatedCounter
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTag
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTagVariant
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
-import com.eli.testai.core.designsystem.ui.theme.withTabularDigits
+import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.model.MeasurementUnit
 import com.eli.testai.core.model.ShotGroup
 import com.eli.testai.core.model.ShotGroupResult
@@ -45,7 +44,7 @@ import com.eli.testai.core.ui.mapper.displayName
 /**
  * Tactical target analysis shot group calculation statistics card.
  * Displays group title, shot count badge, recommended scope/sight turret adjustments,
- * extreme spread size, and angular MOA/MIL measurements.
+ * extreme spread size, and angular MOA/MIL measurements with rolling digit animations.
  */
 @Composable
 fun TargetGroupStatsCard(
@@ -56,11 +55,8 @@ fun TargetGroupStatsCard(
 ) {
     var isPressed by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.98f else 1.0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
+        targetValue = if (isPressed) 0.97f else 1.0f,
+        animationSpec = BallisticMotion.telegramBouncySpring(),
         label = "StatsCardSpringScale"
     )
 
@@ -155,9 +151,9 @@ fun TargetGroupStatsCard(
                             )
                         }
 
-                        Text(
-                            text = scopeText,
-                            style = MaterialTheme.typography.titleMedium.withTabularDigits(),
+                        BallisticAnimatedCounter(
+                            value = scopeText,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -186,9 +182,9 @@ fun TargetGroupStatsCard(
                     } else {
                         stringResource(R.string.format_cm_val, result.extremeSpreadCm)
                     }
-                    Text(
-                        text = spreadText,
-                        style = MaterialTheme.typography.titleMedium.withTabularDigits(),
+                    BallisticAnimatedCounter(
+                        value = spreadText,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -201,9 +197,9 @@ fun TargetGroupStatsCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     val moaText = if (result.shotCount == 1) stringResource(R.string.one_shot) else stringResource(R.string.format_moa_val, result.extremeSpreadMOA)
-                    Text(
-                        text = moaText,
-                        style = MaterialTheme.typography.titleMedium.withTabularDigits(),
+                    BallisticAnimatedCounter(
+                        value = moaText,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.tertiary
                     )

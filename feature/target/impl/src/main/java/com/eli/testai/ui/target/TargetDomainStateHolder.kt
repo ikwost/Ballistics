@@ -65,7 +65,7 @@ internal class TargetDomainStateHolder(
     private val addTargetGroupUseCase: AddTargetGroupUseCase = AddTargetGroupUseCase(),
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
-    private var lastAppliedProfileId: String? = null
+    private var lastAppliedProfile: ShootingProfile? = null
 
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
@@ -87,14 +87,18 @@ internal class TargetDomainStateHolder(
         unitSettingsFlow
     ) { domain, activeProfile, unitSettings ->
         val baseCalibration = if (activeProfile != null) {
-            if (activeProfile.id != lastAppliedProfileId) {
-                lastAppliedProfileId = activeProfile.id
+            if (activeProfile != lastAppliedProfile) {
+                lastAppliedProfile = activeProfile
                 activeProfile.applyToCalibration(domain.calibration)
             } else {
-                domain.calibration
+                domain.calibration.copy(
+                    unit = unitSettings.scaleUnit,
+                    distanceUnit = unitSettings.distanceUnit,
+                    velocityUnit = unitSettings.velocityUnit
+                )
             }
         } else {
-            lastAppliedProfileId = null
+            lastAppliedProfile = null
             domain.calibration.copy(
                 unit = unitSettings.scaleUnit,
                 distanceUnit = unitSettings.distanceUnit,

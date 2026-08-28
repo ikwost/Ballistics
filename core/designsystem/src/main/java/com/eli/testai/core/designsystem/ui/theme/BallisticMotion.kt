@@ -7,39 +7,34 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import com.eli.testai.core.designsystem.ui.theme.BallisticMotion.DepthScale
 
 /**
  * BallisticSpec Motion Design Tokens.
  *
  * Centralized, physics-based animation presets for navigation transitions,
- * content switches, and overlay entrances/exits — following the
- * Material 3 Expressive Motion system.
+ * content switches, and overlay entrances/exits — following modern
+ * Telegram, iOS, and Material 3 Expressive motion dynamics.
  *
  * All spatial animations use tuned spring physics specs, which are interruptible,
  * retargetable, and produce naturally fluid and smooth motion.
- *
- * Usage:
- * ```
- * NavDisplay(
- *     transitionSpec = { BallisticMotion.slideForward() },
- *     popTransitionSpec = { BallisticMotion.slideBack() },
- *     predictivePopTransitionSpec = { BallisticMotion.slideBack() },
- *     ...
- * )
- * ```
  */
 object BallisticMotion {
 
     /** Parallax divisor — outgoing screen slides 33% of its width. */
     const val ParallaxDivisor: Int = 3
 
+    /** Depth scale factor for outgoing screens during Telegram-style navigation. */
+    const val DepthScale: Float = 0.94f
+
     // ── Motion Physics Tuning Constants ────────────────────────────────
-    // Tuned ~25% slower with higher damping for an ultra-smooth, fluid feel.
 
     /** Stiffness for default screen navigation (slide forward/back, modal entrance). */
     const val DefaultSpatialStiffness: Float = 270f
@@ -47,7 +42,7 @@ object BallisticMotion {
     /** Damping ratio for default screen navigation — subtle settling with velvet-smooth deceleration. */
     const val DefaultSpatialDampingRatio: Float = 0.88f
 
-    /** Stiffness for fast spatial dismissals (modal slide down). */
+    /** Fast spatial stiffness for dismissals and responsive springs. */
     const val FastSpatialStiffness: Float = 950f
 
     /** Damping ratio for fast spatial transitions — critically damped to eliminate bounce. */
@@ -65,11 +60,30 @@ object BallisticMotion {
     /** Damping ratio for alpha/fade effects. */
     const val EffectsDampingRatio: Float = 1.0f
 
+    // ── Telegram & Modern iOS Physics Presets ──────────────────────────
+
+    /** Telegram-style snappy spatial stiffness for screen transitions and drawer animations. */
+    const val TelegramSpatialStiffness: Float = 380f
+
+    /** Telegram-style spatial damping ratio — subtle bounce/settling. */
+    const val TelegramSpatialDampingRatio: Float = 0.78f
+
+    /** Telegram-style tactile bouncy stiffness for press feedback, pops, and badges. */
+    const val TelegramBouncyStiffness: Float = 500f
+
+    /** Telegram-style bouncy damping ratio for tactile overshoot return. */
+    const val TelegramBouncyDampingRatio: Float = 0.65f
+
+    /** Telegram-style velvet deceleration stiffness for modal sheets. */
+    const val TelegramDecelStiffness: Float = 240f
+
+    /** Telegram-style velvet deceleration damping ratio. */
+    const val TelegramDecelDampingRatio: Float = 0.88f
+
     // ── Spring Specification Factories ────────────────────────────────
 
     /**
      * Standard navigation spring for spatial movements (slide/offset).
-     * Tuned for relaxed speed and silky-smooth natural deceleration.
      */
     fun <T> defaultSpatialSpring(): FiniteAnimationSpec<T> = spring(
         dampingRatio = DefaultSpatialDampingRatio,
@@ -77,8 +91,31 @@ object BallisticMotion {
     )
 
     /**
+     * Telegram-style spatial spring for snappy, physics-driven screen and container transitions.
+     */
+    fun <T> telegramSpatialSpring(): FiniteAnimationSpec<T> = spring(
+        dampingRatio = TelegramSpatialDampingRatio,
+        stiffness = TelegramSpatialStiffness
+    )
+
+    /**
+     * Telegram-style tactile spring for bouncy press-down feedback and pop-in scales.
+     */
+    fun <T> telegramBouncySpring(): FiniteAnimationSpec<T> = spring(
+        dampingRatio = TelegramBouncyDampingRatio,
+        stiffness = TelegramBouncyStiffness
+    )
+
+    /**
+     * Telegram-style deceleration spring for modal sheet entrances and ambient reveals.
+     */
+    fun <T> telegramDecelSpring(): FiniteAnimationSpec<T> = spring(
+        dampingRatio = TelegramDecelDampingRatio,
+        stiffness = TelegramDecelStiffness
+    )
+
+    /**
      * Fast spring for quick feedback and smooth dismissals (overlays, sheets).
-     * Critically damped (1.0f) to prevent overshoot.
      */
     fun <T> fastSpatialSpring(): FiniteAnimationSpec<T> = spring(
         dampingRatio = FastSpatialDampingRatio,
@@ -94,9 +131,9 @@ object BallisticMotion {
     )
 
     /**
-     * Effects spring for alpha / fade transitions harmonized with spatial movement.
+     * Effects spring for alpha / fade / color transitions harmonized with spatial movement.
      */
-    fun fastEffectsSpring(): FiniteAnimationSpec<Float> = spring(
+    fun <T> fastEffectsSpring(): FiniteAnimationSpec<T> = spring(
         dampingRatio = EffectsDampingRatio,
         stiffness = EffectsStiffness
     )
@@ -104,10 +141,7 @@ object BallisticMotion {
     // ── Navigation Transitions ───────────────────────────────────────
 
     /**
-     * Forward (push) navigation: incoming screen slides in from the right (100%),
-     * current screen slides out to the left with parallax (33%).
-     *
-     * Uses [defaultSpatialSpring] — smooth, interruptible, physics-based.
+     * Standard forward (push) navigation.
      */
     fun slideForward(): ContentTransform =
         (slideInHorizontally(
@@ -123,10 +157,7 @@ object BallisticMotion {
         ))
 
     /**
-     * Pop (back) navigation: previous screen slides in from the left with parallax (33%),
-     * current screen slides out to the right (100%).
-     *
-     * Uses [defaultSpatialSpring] — smooth, interruptible, physics-based.
+     * Standard pop (back) navigation.
      */
     fun slideBack(): ContentTransform =
         (slideInHorizontally(
@@ -141,16 +172,60 @@ object BallisticMotion {
             animationSpec = fastEffectsSpring()
         ))
 
+    /**
+     * Telegram-Style Forward (Push) Navigation:
+     * - Incoming screen slides in from the right (100%) with spring deceleration.
+     * - Outgoing screen slides out left with parallax (33%), scales down to [DepthScale] (0.94),
+     *   and subtly fades for a 3D layered card illusion.
+     */
+    fun slideForwardTelegram(): ContentTransform =
+        (slideInHorizontally(
+            initialOffsetX = { it },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeIn(
+            animationSpec = fastEffectsSpring()
+        )) togetherWith (slideOutHorizontally(
+            targetOffsetX = { -it / ParallaxDivisor },
+            animationSpec = telegramSpatialSpring()
+        ) + scaleOut(
+            targetScale = DepthScale,
+            animationSpec = telegramSpatialSpring()
+        ) + fadeOut(
+            animationSpec = fastEffectsSpring()
+        ))
+
+    /**
+     * Telegram-Style Pop (Back) Navigation:
+     * - Previous screen slides in from the left (-33% parallax), scales up from [DepthScale] (0.94) to 1.0,
+     *   and fades in.
+     * - Current screen slides out to the right (100%) and fades out.
+     */
+    fun slideBackTelegram(): ContentTransform =
+        (slideInHorizontally(
+            initialOffsetX = { -it / ParallaxDivisor },
+            animationSpec = telegramSpatialSpring()
+        ) + scaleIn(
+            initialScale = DepthScale,
+            animationSpec = telegramSpatialSpring()
+        ) + fadeIn(
+            animationSpec = fastEffectsSpring()
+        )) togetherWith (slideOutHorizontally(
+            targetOffsetX = { it },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeOut(
+            animationSpec = fastEffectsSpring()
+        ))
+
     // ── Overlay / Modal Transitions ──────────────────────────────────
 
     /**
      * Modal overlay entrance (e.g. AddProfile sheet/screen):
-     * Content slides up from bottom while underlying screen remains in place.
+     * Content slides up from bottom with spring deceleration.
      */
     fun slideUpOverlay(): ContentTransform =
         (slideInVertically(
             initialOffsetY = { it },
-            animationSpec = defaultSpatialSpring()
+            animationSpec = telegramDecelSpring()
         ) + fadeIn(
             animationSpec = fastEffectsSpring()
         )) togetherWith ExitTransition.None
@@ -167,11 +242,42 @@ object BallisticMotion {
             animationSpec = fastEffectsSpring()
         ))
 
+    /**
+     * Elastic scale-pop entrance for dialogs, action capsules, and floating badges.
+     */
+    fun scalePopIn(): ContentTransform =
+        (scaleIn(
+            initialScale = 0.80f,
+            animationSpec = telegramBouncySpring()
+        ) + fadeIn(
+            animationSpec = fastEffectsSpring()
+        )) togetherWith (scaleOut(
+            targetScale = 0.80f,
+            animationSpec = fastSpatialSpring()
+        ) + fadeOut(
+            animationSpec = fastEffectsSpring()
+        ))
+
+    /**
+     * Direction-aware horizontal sliding for segmented controls and multi-step modes.
+     */
+    fun slideDirectional(isForward: Boolean): ContentTransform =
+        (slideInHorizontally(
+            initialOffsetX = { if (isForward) it / 2 else -it / 2 },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeIn(
+            animationSpec = fastEffectsSpring()
+        )) togetherWith (slideOutHorizontally(
+            targetOffsetX = { if (isForward) -it / 2 else it / 2 },
+            animationSpec = telegramSpatialSpring()
+        ) + fadeOut(
+            animationSpec = fastEffectsSpring()
+        ))
+
     // ── Utility Transitions ──────────────────────────────────────────
 
     /**
      * Fade-through transition: outgoing content fades out, incoming content fades in.
-     * Ideal for tab switches or same-level destination swaps.
      */
     fun fadeThrough(): ContentTransform =
         fadeIn(

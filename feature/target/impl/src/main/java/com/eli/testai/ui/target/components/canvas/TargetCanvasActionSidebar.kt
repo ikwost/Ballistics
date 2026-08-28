@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.modifier.bounceClick
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.AnalysisMode
 
@@ -69,6 +70,7 @@ fun TargetCanvasActionSidebar(
                     modifier = Modifier
                         .size(48.dp)
                         .semantics { contentDescription = undoBackStr }
+                        .bounceClick(enabled = true, onClick = onBack)
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Undo,
@@ -82,6 +84,7 @@ fun TargetCanvasActionSidebar(
                     modifier = Modifier
                         .size(48.dp)
                         .semantics { contentDescription = undoBackStr }
+                        .bounceClick(enabled = true, onClick = onBack)
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Undo,
@@ -94,6 +97,7 @@ fun TargetCanvasActionSidebar(
                     modifier = Modifier
                         .size(48.dp)
                         .semantics { contentDescription = toggleInfoStr }
+                        .bounceClick(enabled = true, onClick = onToggleStatsCard)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Analytics,
@@ -107,6 +111,7 @@ fun TargetCanvasActionSidebar(
                     modifier = Modifier
                         .size(48.dp)
                         .semantics { contentDescription = zoomInStr }
+                        .bounceClick(enabled = true, onClick = onZoomIn)
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -115,6 +120,7 @@ fun TargetCanvasActionSidebar(
                     modifier = Modifier
                         .size(48.dp)
                         .semantics { contentDescription = zoomOutStr }
+                        .bounceClick(enabled = true, onClick = onZoomOut)
                 ) {
                     Icon(Icons.Default.Remove, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -123,6 +129,7 @@ fun TargetCanvasActionSidebar(
                     modifier = Modifier
                         .size(48.dp)
                         .semantics { contentDescription = rotate90Str }
+                        .bounceClick(enabled = true, onClick = onRotatePhoto)
                 ) {
                     Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
@@ -131,6 +138,7 @@ fun TargetCanvasActionSidebar(
                     modifier = Modifier
                         .size(48.dp)
                         .semantics { contentDescription = manualCropStr }
+                        .bounceClick(enabled = true, onClick = onStartScannerEdit)
                 ) {
                     Icon(
                         imageVector = Icons.Default.AspectRatio,
@@ -144,6 +152,7 @@ fun TargetCanvasActionSidebar(
                         modifier = Modifier
                             .size(48.dp)
                             .semantics { contentDescription = resetZoomStr }
+                            .bounceClick(enabled = true, onClick = onResetZoom)
                     ) {
                         Icon(Icons.Default.ZoomOutMap, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     }

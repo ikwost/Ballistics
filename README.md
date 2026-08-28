@@ -95,6 +95,7 @@ Core architectural decisions and system invariants are documented in [`docs/arch
 | [**ADR-002**](docs/architecture/ADR-002-modularization-and-dependency-rules.md) | Multi-Module Architecture and Dependency Boundaries | Module Isolation & API/Impl Rules |
 | [**ADR-003**](docs/architecture/ADR-003-offline-first-data-layer-and-active-session.md) | Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle | Proto DataStore, Room DB & Session State |
 | [**ADR-004**](docs/architecture/ADR-004-unit-system-ssot-and-granular-toggles.md) | Unit System SSOT, Granular Dimension Toggles, and Local Isolation | 4D `UnitPreferences` & Transient Isolation |
+| [**Spec: Unit System**](docs/architecture/unit-system-specification.md) | Unit System Specification & Multi-Dimension Operational Guide | Full App Behavior, SSOT Triad & Checklists |
 | [**ADR-005**](docs/architecture/ADR-005-target-canvas-coordinates-gestures-and-homography.md) | Target Canvas Normalized Coordinates, Gesture Transformation & Homography | Canvas Coordinate Math & Scanner |
 | [**ADR-006**](docs/architecture/ADR-006-exterior-ballistics-simulation-and-sight-geometry.md) | G1 Exterior Ballistics Simulation Engine & Optical Sight Height Geometry | Aerodynamics Math & Sight Physics |
 | [**ADR-007**](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md) | Jetpack Navigation 3 Type-Safe Scene Architecture & Deep Link Contracts | Navigation 3 Routes & Deep Linking |

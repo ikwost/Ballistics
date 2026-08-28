@@ -65,4 +65,5 @@ To ensure zero regressions in the future, the test suite includes [`UnitSystemIn
 1. **Never create two-way side effects between unit dimensions.** Mutating `distanceUnit` must not touch `scaleUnit`, `turretIncrement`, or `velocityUnit`.
 2. **Always route global unit updates through `UpdateUnitPreferencesUseCase`.** Do not call `userSettingsRepository.updateSettings` directly from ViewModels for unit changes.
 3. **Keep Ballistics Table overrides transient.**
-4. **Always run `./gradlew test` before creating a pull request.**
+4. **Consult [Unit System Specification](unit-system-specification.md)** for exhaustive screen behavior matrices, flow diagrams, and formulas.
+5. **Always run `./gradlew test` before creating a pull request.**

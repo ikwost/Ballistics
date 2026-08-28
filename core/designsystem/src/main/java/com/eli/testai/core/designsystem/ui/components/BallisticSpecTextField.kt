@@ -36,6 +36,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.modifier.shakeOnError
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
@@ -183,7 +184,11 @@ fun BallisticSpecTextField(
 
     val effectiveTrailingIcon = trailingIcon ?: defaultTrailingContent
 
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .shakeOnError(trigger = if (isErrorState) effectiveErrorText else null)
+    ) {
         OutlinedTextField(
             value = value,
             onValueChange = handleValueChange,

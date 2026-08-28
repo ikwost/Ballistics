@@ -1,8 +1,7 @@
 package com.eli.testai.core.designsystem.ui.components
 
-import androidx.compose.animation.core.Spring
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -67,7 +67,7 @@ fun <T> BallisticSpecSegmentedControl(
             val segmentWidth = maxWidth / items.size
             val animatedOffset by animateDpAsState(
                 targetValue = segmentWidth * selectedIndex,
-                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                animationSpec = BallisticMotion.telegramSpatialSpring(),
                 label = "SegmentOffsetAnimation"
             )
 
@@ -91,6 +91,12 @@ fun <T> BallisticSpecSegmentedControl(
             ) {
                 items.forEachIndexed { index, item ->
                     val isSelected = index == selectedIndex
+                    val animatedTextColor by animateColorAsState(
+                        targetValue = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        animationSpec = BallisticMotion.fastEffectsSpring(),
+                        label = "SegmentTextColor_$index"
+                    )
+
                     Box(
                         modifier = Modifier
                             .width(segmentWidth)
@@ -111,7 +117,7 @@ fun <T> BallisticSpecSegmentedControl(
                             text = itemLabel(item),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = animatedTextColor,
                             textAlign = TextAlign.Center,
                             maxLines = 1
                         )

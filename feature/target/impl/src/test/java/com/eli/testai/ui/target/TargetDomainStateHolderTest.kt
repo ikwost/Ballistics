@@ -86,6 +86,7 @@ class TargetDomainStateHolderTest {
             assertEquals("profile_1", withProfile.activeProfile?.id)
 
             // 2. User manually changes distance unit to METERS on active session
+            userSettingsFlow.value = userSettingsFlow.value.copy(distanceUnit = DistanceUnit.METERS)
             stateHolder.updateCalibration { it.copy(distanceUnit = DistanceUnit.METERS, distanceValue = 200f) }
             testDispatcher.scheduler.advanceUntilIdle()
             val afterManualChange = awaitItem()

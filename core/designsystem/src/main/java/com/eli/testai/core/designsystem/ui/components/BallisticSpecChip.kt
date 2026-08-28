@@ -1,7 +1,6 @@
 package com.eli.testai.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -21,10 +20,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.modifier.bounceClick
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
- * Tactical selection chip composable with active highlights and tactile haptics.
+ * Tactical selection chip composable with active highlights, bouncy tactile feedback, and haptics.
  */
 @Composable
 fun BallisticSpecChip(
@@ -37,16 +37,17 @@ fun BallisticSpecChip(
     val haptic = LocalHapticFeedback.current
 
     Surface(
+        onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+        },
         shape = MaterialTheme.shapes.small,
         color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(
             1.dp,
             if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
         ),
-        modifier = modifier.clickable {
-            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            onClick()
-        }
+        modifier = modifier.bounceClick(enabled = true, onClick = onClick)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -72,7 +73,7 @@ fun BallisticSpecChip(
 }
 
 /**
- * Dropdown selector chip displaying label, active value, and dropdown arrow icon.
+ * Dropdown selector chip displaying label, active value, dropdown arrow icon, and bouncy tactile feedback.
  */
 @Composable
 fun BallisticSpecDropdownChip(
@@ -85,13 +86,14 @@ fun BallisticSpecDropdownChip(
     val haptic = LocalHapticFeedback.current
 
     Surface(
+        onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+        },
         shape = MaterialTheme.shapes.small,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-        modifier = modifier.clickable {
-            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            onClick()
-        }
+        modifier = modifier.bounceClick(enabled = true, onClick = onClick)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

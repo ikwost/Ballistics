@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.modifier.pulseBeacon
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 
 /**
@@ -47,7 +48,9 @@ fun BallisticSpecEmptyState(
         Surface(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
-            modifier = Modifier.size(88.dp)
+            modifier = Modifier
+                .size(88.dp)
+                .pulseBeacon(isPulsing = true, minScale = 0.94f, maxScale = 1.05f)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(

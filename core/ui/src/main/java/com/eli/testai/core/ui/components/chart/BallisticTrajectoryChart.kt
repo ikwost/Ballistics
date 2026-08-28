@@ -5,7 +5,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -33,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -50,7 +50,9 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -64,12 +66,14 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTag
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTagVariant
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.model.AngularCorrectionUnit
 import com.eli.testai.core.model.BallisticTrajectoryResult
 import com.eli.testai.core.model.DenseTrajectoryPoint
 import com.eli.testai.core.model.deviationUnitSymbol
 import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.model.isMetric
+import kotlinx.collections.immutable.toImmutableList
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -98,14 +102,16 @@ fun BallisticTrajectoryChart(
     val textLabelColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
     val lineOfSightColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
 
+    val haptic = LocalHapticFeedback.current
     val animProgress = remember { Animatable(0f) }
     LaunchedEffect(result) {
         animProgress.snapTo(0f)
-        animProgress.animateTo(1f, animationSpec = tween(durationMillis = 600))
+        animProgress.animateTo(1f, animationSpec = BallisticMotion.telegramDecelSpring())
     }
 
     var inspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
     var retainedInspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
+    var lastHapticDist by remember { mutableFloatStateOf(-1f) }
 
     val densePath = remember { Path() }
     val riseFillPath = remember { Path() }
@@ -140,7 +146,7 @@ fun BallisticTrajectoryChart(
         containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
     ) {
         TrajectoryChartHeader(
-            densePoints = densePoints,
+            densePoints = densePoints.toImmutableList(),
             distanceSymbol = distanceSymbol,
             riseColor = riseColor,
             dropColor = dropColor,
@@ -178,6 +184,7 @@ fun BallisticTrajectoryChart(
                                 inspectPoint = point
                                 if (point != null) {
                                     retainedInspectPoint = point
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 }
                             }
                         }
@@ -196,6 +203,8 @@ fun BallisticTrajectoryChart(
                                     inspectPoint = point
                                     if (point != null) {
                                         retainedInspectPoint = point
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        lastHapticDist = point.distance
                                     }
                                 }
                             },
@@ -212,6 +221,10 @@ fun BallisticTrajectoryChart(
                                     inspectPoint = newPoint
                                     if (newPoint != null) {
                                         retainedInspectPoint = newPoint
+                                        if (abs(newPoint.distance - lastHapticDist) >= 25f) {
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            lastHapticDist = newPoint.distance
+                                        }
                                     }
                                 }
                             }
@@ -507,7 +520,7 @@ fun BallisticTrajectoryChart(
 
 @Composable
 private fun TrajectoryChartHeader(
-    densePoints: List<DenseTrajectoryPoint>,
+    densePoints: kotlinx.collections.immutable.ImmutableList<DenseTrajectoryPoint>,
     distanceSymbol: String,
     riseColor: Color,
     dropColor: Color,

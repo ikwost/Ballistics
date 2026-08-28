@@ -16,6 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 
+import com.eli.testai.core.designsystem.ui.modifier.bounceClick
+
 /**
  * Standardized navigation drawer destination item.
  */
@@ -66,6 +68,7 @@ fun BallisticSpecDrawerItem(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
+            .bounceClick(enabled = true, onClick = onClick)
     )
 }
 
@@ -114,5 +117,6 @@ fun BallisticSpecDrawerExpandableItem(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
+            .bounceClick(enabled = true, onClick = onToggleExpand)
     )
 }

@@ -1,6 +1,5 @@
 package com.eli.testai.core.designsystem.ui.components
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.modifier.bounceClick
 import kotlinx.collections.immutable.ImmutableList
 
 /**
@@ -110,12 +110,17 @@ fun <T> BallisticSpecSelectionListBottomSheet(
                             }
                         } else null,
                         colors = ListItemDefaults.colors(
-                            containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f) else Color.Transparent
+                            containerColor = if (isSelected) {
+                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                            } else {
+                                Color.Transparent
+                            }
                         ),
                         modifier = Modifier
+                            .animateItem()
                             .fillMaxWidth()
-                            .clip(MaterialTheme.shapes.medium)
-                            .clickable { onItemSelected(item) }
+                            .clip(MaterialTheme.shapes.small)
+                            .bounceClick(enabled = true) { onItemSelected(item) }
                     )
                 }
             }
