@@ -15,6 +15,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,6 +73,8 @@ fun <T> BallisticWheelPicker(
     val pickerHeight = itemHeight * visibleItemsCount
     val verticalPadding = itemHeight * ((visibleItemsCount - 1) / 2)
 
+    var isInitialMount by remember { mutableStateOf(true) }
+
     // Decoupled snapshotFlow selection listener (Zero composition churn during scrolls)
     LaunchedEffect(listState, items.size) {
         snapshotFlow {
@@ -89,8 +95,12 @@ fun <T> BallisticWheelPicker(
         }
             .distinctUntilChanged()
             .collect { newIndex ->
-                onSelectedIndexChanged(newIndex)
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                if (isInitialMount) {
+                    isInitialMount = false
+                } else {
+                    onSelectedIndexChanged(newIndex)
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                }
             }
     }
 

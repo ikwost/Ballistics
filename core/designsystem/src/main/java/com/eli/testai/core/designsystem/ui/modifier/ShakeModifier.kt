@@ -24,6 +24,7 @@ fun Modifier.shakeOnError(
     LaunchedEffect(trigger) {
         if (trigger != null) {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            offsetX.snapTo(0f)
             val shakeSpec: KeyframesSpec<Float> = keyframes {
                 durationMillis = 400
                 0f at 0

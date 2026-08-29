@@ -17,6 +17,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -177,6 +179,7 @@ fun AppScreenNavigation(
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.background
             ) {
+            val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
             NavDisplay(
                 backStack = backStack,
                 onBack = {
@@ -185,7 +188,7 @@ fun AppScreenNavigation(
                 },
                 transitionSpec = {
                     if (isDrawerNavigation) {
-                        BallisticMotion.drawerCurtainReveal()
+                        BallisticMotion.drawerCurtainReveal(isRtl = isRtl)
                     } else {
                         BallisticMotion.slideForward()
                     }

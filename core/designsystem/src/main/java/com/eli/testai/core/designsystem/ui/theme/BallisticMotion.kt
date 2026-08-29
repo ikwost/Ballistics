@@ -385,15 +385,17 @@ object BallisticMotion {
 
     /**
      * Drawer Synchronized Slide & Fast Dissolve Navigation Transition:
-     * - Incoming screen slides in from the right at the exact same speed as the closing drawer (280ms, FastOutSlowInEasing) and fades in.
+     * - Incoming screen slides in at the exact same speed as the closing drawer (280ms, FastOutSlowInEasing) and fades in.
      * - Outgoing screen rapidly fades out in place (90ms) with zero horizontal movement or visual clutter.
      * - [ContentTransform.targetContentZIndex] is set to 1f so the incoming screen layers cleanly.
      * - Runs concurrently with the drawer closing animation at t = 0ms.
+     * - In RTL layout direction, the drawer slides out to the right, so the incoming screen slides in from the left (-it).
      */
-    fun drawerCurtainReveal(): ContentTransform {
+    fun drawerCurtainReveal(isRtl: Boolean = false): ContentTransform {
+        val initialX: (Int) -> Int = if (isRtl) { { -it } } else { { it } }
         val transform = (
             slideInHorizontally(
-                initialOffsetX = { it },
+                initialOffsetX = initialX,
                 animationSpec = drawerSpatialSpec()
             ) + fadeIn(
                 animationSpec = drawerSpatialSpec()
@@ -410,8 +412,8 @@ object BallisticMotion {
     /**
      * Aliases for drawer navigation presets.
      */
-    fun drawerDissolveAndSlide(): ContentTransform = drawerCurtainReveal()
-    fun drawerTrailingReveal(): ContentTransform = drawerCurtainReveal()
+    fun drawerDissolveAndSlide(isRtl: Boolean = false): ContentTransform = drawerCurtainReveal(isRtl)
+    fun drawerTrailingReveal(isRtl: Boolean = false): ContentTransform = drawerCurtainReveal(isRtl)
 
     // ── Utility Transitions ──────────────────────────────────────────
 

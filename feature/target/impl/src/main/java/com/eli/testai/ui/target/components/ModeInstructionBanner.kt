@@ -10,6 +10,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -72,6 +73,7 @@ fun ModeInstructionBanner(
         label = "mode_instruction_banner_animation",
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 68.dp)
             .padding(horizontal = 8.dp, vertical = 4.dp)
     ) { state ->
         when (state) {

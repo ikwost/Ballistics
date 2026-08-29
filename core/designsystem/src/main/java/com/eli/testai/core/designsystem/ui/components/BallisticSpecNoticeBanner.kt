@@ -52,7 +52,8 @@ fun BallisticSpecNoticeBanner(
     onClick: (() -> Unit)? = null
 ) {
     val iconScale = remember { Animatable(0.4f) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(title, icon) {
+        iconScale.snapTo(0.4f)
         iconScale.animateTo(
             targetValue = 1.0f,
             animationSpec = spring(

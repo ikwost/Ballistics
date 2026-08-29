@@ -10,11 +10,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.designsystem.ui.theme.withTabularDigits
 
@@ -32,37 +35,39 @@ fun BallisticAnimatedCounter(
     color: Color = Color.Unspecified,
     fontWeight: FontWeight? = null
 ) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        val effectiveStyle = style.withTabularDigits()
-        value.forEachIndexed { index, char ->
-            AnimatedContent(
-                targetState = char,
-                transitionSpec = {
-                    (slideInVertically(
-                        initialOffsetY = { height -> height },
-                        animationSpec = BallisticMotion.telegramSpatialSpring()
-                    ) + fadeIn(
-                        animationSpec = BallisticMotion.fastEffectsSpring()
-                    )).togetherWith(
-                        slideOutVertically(
-                            targetOffsetY = { height -> -height },
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier = modifier,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val effectiveStyle = style.withTabularDigits()
+            value.forEachIndexed { index, char ->
+                AnimatedContent(
+                    targetState = char,
+                    transitionSpec = {
+                        (slideInVertically(
+                            initialOffsetY = { height -> height },
                             animationSpec = BallisticMotion.telegramSpatialSpring()
-                        ) + fadeOut(
+                        ) + fadeIn(
                             animationSpec = BallisticMotion.fastEffectsSpring()
+                        )).togetherWith(
+                            slideOutVertically(
+                                targetOffsetY = { height -> -height },
+                                animationSpec = BallisticMotion.telegramSpatialSpring()
+                            ) + fadeOut(
+                                animationSpec = BallisticMotion.fastEffectsSpring()
+                            )
                         )
+                    },
+                    label = "AnimatedDigitCounter_$index"
+                ) { targetChar ->
+                    Text(
+                        text = targetChar.toString(),
+                        style = effectiveStyle,
+                        color = color,
+                        fontWeight = fontWeight
                     )
-                },
-                label = "AnimatedDigitCounter_$index"
-            ) { targetChar ->
-                Text(
-                    text = targetChar.toString(),
-                    style = effectiveStyle,
-                    color = color,
-                    fontWeight = fontWeight
-                )
+                }
             }
         }
     }

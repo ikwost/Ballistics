@@ -34,8 +34,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.DotColorPreset
@@ -68,6 +70,7 @@ fun BallisticDotColorGradientSlider(
     modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     val targetIndex = remember(selectedColor) {
         orderedPresets.indexOf(selectedColor).coerceAtLeast(0).toFloat()
@@ -83,6 +86,9 @@ fun BallisticDotColorGradientSlider(
 
     val gradientColors = remember {
         orderedPresets.map { Color(it.hex) }
+    }
+    val displayGradientColors = remember(gradientColors, isRtl) {
+        if (isRtl) gradientColors.reversed() else gradientColors
     }
 
     val maxIndex = (orderedPresets.size - 1).toFloat()
@@ -128,7 +134,7 @@ fun BallisticDotColorGradientSlider(
                     .fillMaxWidth()
                     .height(12.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(Brush.horizontalGradient(gradientColors))
+                    .background(Brush.horizontalGradient(displayGradientColors))
                     .border(
                         width = 1.dp,
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),

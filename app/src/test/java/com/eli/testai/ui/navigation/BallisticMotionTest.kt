@@ -71,6 +71,22 @@ class BallisticMotionTest {
     }
 
     @Test
+    fun `drawerCurtainReveal with isRtl true and false returns non-null ContentTransform with targetContentZIndex 1f`() {
+        val curtainLtr = BallisticMotion.drawerCurtainReveal(isRtl = false)
+        val curtainRtl = BallisticMotion.drawerCurtainReveal(isRtl = true)
+        val trailingLtr = BallisticMotion.drawerTrailingReveal(isRtl = false)
+        val trailingRtl = BallisticMotion.drawerTrailingReveal(isRtl = true)
+        assertNotNull(curtainLtr)
+        assertNotNull(curtainRtl)
+        assertNotNull(trailingLtr)
+        assertNotNull(trailingRtl)
+        assertEquals(1f, curtainLtr.targetContentZIndex, 0.001f)
+        assertEquals(1f, curtainRtl.targetContentZIndex, 0.001f)
+        assertEquals(1f, trailingLtr.targetContentZIndex, 0.001f)
+        assertEquals(1f, trailingRtl.targetContentZIndex, 0.001f)
+    }
+
+    @Test
     fun `parallax divisor is 3 for standard 33 percent outgoing parallax and depth scale is 0_95`() {
         assertEquals(3, BallisticMotion.ParallaxDivisor)
         assertEquals(0.95f, BallisticMotion.DepthScale, 0.001f)

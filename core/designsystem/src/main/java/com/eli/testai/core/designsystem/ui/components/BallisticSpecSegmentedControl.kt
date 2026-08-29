@@ -24,11 +24,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
@@ -64,17 +66,20 @@ fun <T> BallisticSpecSegmentedControl(
                 .fillMaxWidth()
                 .padding(4.dp)
         ) {
+            val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
             val segmentWidth = maxWidth / items.size
             val animatedOffset by animateDpAsState(
                 targetValue = segmentWidth * selectedIndex,
                 animationSpec = BallisticMotion.telegramSpatialSpring(),
                 label = "SegmentOffsetAnimation"
             )
+            val xOffsetSign = if (isRtl) -1 else 1
 
             // Phase-Deferred Selection Indicator Pill (Avoids Composition Re-runs)
             Box(
                 modifier = Modifier
-                    .offset { IntOffset(x = animatedOffset.roundToPx(), y = 0) }
+                    .align(Alignment.TopStart)
+                    .offset { IntOffset(x = xOffsetSign * animatedOffset.roundToPx(), y = 0) }
                     .width(segmentWidth)
                     .fillMaxHeight()
                     .background(
