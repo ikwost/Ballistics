@@ -93,14 +93,16 @@ class BallisticMotionTest {
     }
 
     @Test
-    fun `navFadeEffectsSpring and fastExitFadeSpring and ultraFastFadeSpec and drawerSpatialSpec return non-null specs`() {
+    fun `navFadeEffectsSpring and fastExitFadeSpring and fastExitFadeSpec and ultraFastFadeSpec and drawerSpatialSpec return non-null specs`() {
         val spec = BallisticMotion.navFadeEffectsSpring<Float>()
         val fastSpec = BallisticMotion.fastExitFadeSpring<Float>()
+        val fastExitSpec = BallisticMotion.fastExitFadeSpec()
         val ultraFastSpec = BallisticMotion.ultraFastFadeSpec<Float>()
         val drawerSpec = BallisticMotion.drawerSpatialSpec<Float>()
         val delayedFadeSpec = BallisticMotion.drawerDelayedFadeSpec()
         assertNotNull(spec)
         assertNotNull(fastSpec)
+        assertNotNull(fastExitSpec)
         assertNotNull(ultraFastSpec)
         assertNotNull(drawerSpec)
         assertNotNull(delayedFadeSpec)

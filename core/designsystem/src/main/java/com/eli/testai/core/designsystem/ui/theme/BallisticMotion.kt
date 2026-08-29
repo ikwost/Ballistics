@@ -150,6 +150,16 @@ object BallisticMotion {
     )
 
     /**
+     * Fast fade-out keyframe specification for rapid alpha clearance of outgoing screens:
+     * Starting point of fading is 70% faded / 30% opacity (0.30f) at t = 0ms, fading down smoothly to 0.0f by 100ms.
+     */
+    fun fastExitFadeSpec(): FiniteAnimationSpec<Float> = keyframes {
+        durationMillis = 100
+        0.30f at 0 using FastOutSlowInEasing
+        0.0f at 100 using FastOutSlowInEasing
+    }
+
+    /**
      * Synchronized spatial spec for drawer trailing edge drag:
      * Perfectly tuned to match the Material 3 Drawer close duration (280ms) and FastOutSlowInEasing curve,
      * ensuring the Target screen translates left in exact lockstep with the retreating drawer sheet without exposing hidden content.
@@ -183,7 +193,7 @@ object BallisticMotion {
     /**
      * Standard forward (push) navigation:
      * - Incoming (second) screen glides in from the right (100%) with spring deceleration and fades in over the outgoing screen.
-     * - Outgoing (first) screen slides out left with parallax (33%), scales down to [DepthScale] (0.95), and smoothly fades out in lockstep.
+     * - Outgoing (first) screen slides out left with parallax (33%), scales down to [DepthScale] (0.95), and rapidly fades out starting from 70% faded / 30% opacity (0.30f) to 0%.
      * - [ContentTransform.targetContentZIndex] is set to 1f so the incoming screen layers cleanly on top.
      */
     fun slideForward(): ContentTransform {
@@ -202,7 +212,7 @@ object BallisticMotion {
                 targetScale = DepthScale,
                 animationSpec = telegramSpatialSpring()
             ) + fadeOut(
-                animationSpec = navFadeEffectsSpring()
+                animationSpec = fastExitFadeSpec()
             )
         )
         transform.targetContentZIndex = 1f
@@ -212,7 +222,7 @@ object BallisticMotion {
     /**
      * Standard pop (back) navigation:
      * - Incoming (first) screen glides in from the left (-33% parallax), scales up from [DepthScale] (0.95 -> 1.0), and fades back in.
-     * - Current (second) screen slides out to the right (100%) and fades out smoothly.
+     * - Current (second) screen slides out to the right (100%) and rapidly fades out starting from 70% faded / 30% opacity (0.30f) to 0%.
      */
     fun slideBack(): ContentTransform {
         val transform = (
@@ -230,7 +240,7 @@ object BallisticMotion {
                 targetOffsetX = { it },
                 animationSpec = telegramSpatialSpring()
             ) + fadeOut(
-                animationSpec = navFadeEffectsSpring()
+                animationSpec = fastExitFadeSpec()
             )
         )
         transform.targetContentZIndex = 0f
@@ -256,7 +266,7 @@ object BallisticMotion {
                 targetScale = DepthScale,
                 animationSpec = telegramSpatialSpring()
             ) + fadeOut(
-                animationSpec = navFadeEffectsSpring()
+                animationSpec = fastExitFadeSpec()
             )
         )
         transform.targetContentZIndex = 1f
@@ -282,7 +292,7 @@ object BallisticMotion {
                 targetOffsetX = { it },
                 animationSpec = telegramSpatialSpring()
             ) + fadeOut(
-                animationSpec = navFadeEffectsSpring()
+                animationSpec = fastExitFadeSpec()
             )
         )
         transform.targetContentZIndex = 0f
