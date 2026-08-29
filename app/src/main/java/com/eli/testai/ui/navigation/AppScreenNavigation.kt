@@ -185,7 +185,7 @@ fun AppScreenNavigation(
                 },
                 transitionSpec = {
                     if (isDrawerNavigation) {
-                        BallisticMotion.drawerTrailingReveal()
+                        BallisticMotion.drawerCurtainReveal()
                     } else {
                         BallisticMotion.slideForward()
                     }

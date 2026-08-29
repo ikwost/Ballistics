@@ -58,9 +58,16 @@ class BallisticMotionTest {
     }
 
     @Test
-    fun `drawerTrailingReveal returns non-null ContentTransform`() {
-        val transform = BallisticMotion.drawerTrailingReveal()
-        assertNotNull(transform)
+    fun `drawerCurtainReveal and aliases return non-null ContentTransform with targetContentZIndex 1f`() {
+        val curtainReveal = BallisticMotion.drawerCurtainReveal()
+        val dissolveAndSlide = BallisticMotion.drawerDissolveAndSlide()
+        val trailingReveal = BallisticMotion.drawerTrailingReveal()
+        assertNotNull(curtainReveal)
+        assertNotNull(dissolveAndSlide)
+        assertNotNull(trailingReveal)
+        assertEquals(1f, curtainReveal.targetContentZIndex, 0.001f)
+        assertEquals(1f, dissolveAndSlide.targetContentZIndex, 0.001f)
+        assertEquals(1f, trailingReveal.targetContentZIndex, 0.001f)
     }
 
     @Test
@@ -70,13 +77,15 @@ class BallisticMotionTest {
     }
 
     @Test
-    fun `navFadeEffectsSpring and fastExitFadeSpring and drawerSpatialSpec and drawerDelayedFadeSpec return non-null specs`() {
+    fun `navFadeEffectsSpring and fastExitFadeSpring and ultraFastFadeSpec and drawerSpatialSpec return non-null specs`() {
         val spec = BallisticMotion.navFadeEffectsSpring<Float>()
         val fastSpec = BallisticMotion.fastExitFadeSpring<Float>()
+        val ultraFastSpec = BallisticMotion.ultraFastFadeSpec<Float>()
         val drawerSpec = BallisticMotion.drawerSpatialSpec<Float>()
         val delayedFadeSpec = BallisticMotion.drawerDelayedFadeSpec()
         assertNotNull(spec)
         assertNotNull(fastSpec)
+        assertNotNull(ultraFastSpec)
         assertNotNull(drawerSpec)
         assertNotNull(delayedFadeSpec)
     }

@@ -16,7 +16,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import com.eli.testai.core.designsystem.ui.theme.BallisticMotion.DepthScale
-import com.eli.testai.core.designsystem.ui.theme.BallisticMotion.drawerDelayedFadeSpec
 
 /**
  * BallisticSpec Motion Design Tokens.
@@ -374,29 +373,45 @@ object BallisticMotion {
             animationSpec = fastEffectsSpring()
         ))
 
-    // ── Drawer Trailing & Specialized Navigation Transitions ────────
+    /**
+     * Ultra-fast fade-out specification for rapid clearance of outgoing screens during drawer transitions (90ms).
+     */
+    fun <T> ultraFastFadeSpec(): FiniteAnimationSpec<T> = tween(
+        durationMillis = 90,
+        easing = FastOutSlowInEasing
+    )
+
+    // ── Drawer Navigation Transitions ─────────────────────────────────
 
     /**
-     * Drawer Continuous Drag & Reveal Transition:
-     * - Outgoing screen translates left with 70% displacement (`-(it * 0.70f)`), matching the exact 320dp width and speed of the closing drawer.
-     * - Outgoing screen uses [drawerDelayedFadeSpec] to stay 100% solid for the first half (0-140ms), then smoothly dissolve during the second half (140-280ms).
-     * - Incoming screen (e.g. Favorites) starts directly adjacent to the visible 30% strip (+30% offset) and slides into 0% as a solid, opaque surface (Z = 1f).
+     * Drawer Synchronized Slide & Fast Dissolve Navigation Transition:
+     * - Incoming screen slides in from the right at the exact same speed as the closing drawer (280ms, FastOutSlowInEasing) and fades in.
+     * - Outgoing screen rapidly fades out in place (90ms) with zero horizontal movement or visual clutter.
+     * - [ContentTransform.targetContentZIndex] is set to 1f so the incoming screen layers cleanly.
+     * - Runs concurrently with the drawer closing animation at t = 0ms.
      */
-    fun drawerTrailingReveal(): ContentTransform {
-        val transform = slideInHorizontally(
-            initialOffsetX = { (it * 0.30f).toInt() },
-            animationSpec = drawerSpatialSpec()
-        ) togetherWith (
-            slideOutHorizontally(
-                targetOffsetX = { -(it * 0.70f).toInt() },
+    fun drawerCurtainReveal(): ContentTransform {
+        val transform = (
+            slideInHorizontally(
+                initialOffsetX = { it },
                 animationSpec = drawerSpatialSpec()
-            ) + fadeOut(
-                animationSpec = drawerDelayedFadeSpec()
+            ) + fadeIn(
+                animationSpec = drawerSpatialSpec()
+            )
+        ) togetherWith (
+            fadeOut(
+                animationSpec = ultraFastFadeSpec()
             )
         )
         transform.targetContentZIndex = 1f
         return transform
     }
+
+    /**
+     * Aliases for drawer navigation presets.
+     */
+    fun drawerDissolveAndSlide(): ContentTransform = drawerCurtainReveal()
+    fun drawerTrailingReveal(): ContentTransform = drawerCurtainReveal()
 
     // ── Utility Transitions ──────────────────────────────────────────
 
