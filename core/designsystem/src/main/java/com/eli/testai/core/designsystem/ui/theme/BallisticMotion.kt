@@ -42,8 +42,8 @@ object BallisticMotion {
     /** Default spatial stiffness for responsive screen transitions and drawer animations. */
     const val DefaultSpatialStiffness: Float = 380f
 
-    /** Critically damped ratio for default screen navigation — eliminates bounce and wobble. */
-    const val DefaultSpatialDampingRatio: Float = 1.0f
+    /** Default spatial damping ratio — elastic overshoot & settling for visible screen bounce (+30% bounce). */
+    const val DefaultSpatialDampingRatio: Float = 0.70f
 
     /** Fast spatial stiffness for dismissals and responsive springs. */
     const val FastSpatialStiffness: Float = 950f
@@ -68,8 +68,8 @@ object BallisticMotion {
     /** Telegram/iOS snappy spatial stiffness for screen transitions and drawer animations. */
     const val TelegramSpatialStiffness: Float = 380f
 
-    /** Telegram/iOS spatial damping ratio — critically damped for velvet-smooth glides without overshoot. */
-    const val TelegramSpatialDampingRatio: Float = 1.0f
+    /** Telegram/iOS spatial damping ratio — elastic overshoot & settling for visible screen bounce (+30% bounce). */
+    const val TelegramSpatialDampingRatio: Float = 0.70f
 
     /** Telegram-style tactile bouncy stiffness for press feedback, pops, and badges. */
     const val TelegramBouncyStiffness: Float = 500f
