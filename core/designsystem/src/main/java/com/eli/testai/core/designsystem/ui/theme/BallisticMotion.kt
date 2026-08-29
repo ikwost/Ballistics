@@ -1,6 +1,8 @@
 package com.eli.testai.core.designsystem.ui.theme
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.keyframes
@@ -384,27 +386,14 @@ object BallisticMotion {
     // ── Drawer Navigation Transitions ─────────────────────────────────
 
     /**
-     * Drawer Synchronized Slide & Fast Dissolve Navigation Transition:
-     * - Incoming screen slides in at the exact same speed as the closing drawer (280ms, FastOutSlowInEasing) and fades in.
-     * - Outgoing screen rapidly fades out in place (90ms) with zero horizontal movement or visual clutter.
+     * Drawer Synchronized Reveal Navigation Transition:
+     * - Incoming screen replaces the content immediately and stationary behind the drawer with zero horizontal movement or delay.
+     * - Outgoing screen exits immediately without lingering or flashing behind the retreating drawer.
      * - [ContentTransform.targetContentZIndex] is set to 1f so the incoming screen layers cleanly.
-     * - Runs concurrently with the drawer closing animation at t = 0ms.
-     * - In RTL layout direction, the drawer slides out to the right, so the incoming screen slides in from the left (-it).
+     * - Allows the drawer sheet to naturally glide closed over the newly active destination.
      */
     fun drawerCurtainReveal(isRtl: Boolean = false): ContentTransform {
-        val initialX: (Int) -> Int = if (isRtl) { { -it } } else { { it } }
-        val transform = (
-            slideInHorizontally(
-                initialOffsetX = initialX,
-                animationSpec = drawerSpatialSpec()
-            ) + fadeIn(
-                animationSpec = drawerSpatialSpec()
-            )
-        ) togetherWith (
-            fadeOut(
-                animationSpec = ultraFastFadeSpec()
-            )
-        )
+        val transform = EnterTransition.None togetherWith ExitTransition.None
         transform.targetContentZIndex = 1f
         return transform
     }

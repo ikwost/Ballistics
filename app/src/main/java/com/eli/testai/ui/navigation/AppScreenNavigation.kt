@@ -193,7 +193,13 @@ fun AppScreenNavigation(
                         BallisticMotion.slideForward()
                     }
                 },
-                popTransitionSpec = { BallisticMotion.slideBack() },
+                popTransitionSpec = {
+                    if (isDrawerNavigation) {
+                        BallisticMotion.drawerCurtainReveal(isRtl = isRtl)
+                    } else {
+                        BallisticMotion.slideBack()
+                    }
+                },
                 predictivePopTransitionSpec = { BallisticMotion.slideBack() },
                 entryProvider = entryProvider {
                     entry<AppDestinations.TargetAnalysis> {
@@ -240,6 +246,7 @@ fun AppScreenNavigation(
                                 backStack.add(AppDestinations.AddProfile(profileId = profile.id))
                             },
                             onProfileApplied = {
+                                isDrawerNavigation = false
                                 while (backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
                                     backStack.removeLastOrNull()
                                 }
@@ -262,9 +269,11 @@ fun AppScreenNavigation(
                         AddProfileScreen(
                             profileId = navKey.profileId,
                             onNavigateBack = {
+                                isDrawerNavigation = false
                                 backStack.removeLastOrNull()
                             },
                             onProfileSaved = {
+                                isDrawerNavigation = false
                                 backStack.removeLastOrNull()
                             }
                         )
