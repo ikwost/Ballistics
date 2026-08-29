@@ -10,15 +10,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -86,7 +81,6 @@ fun AppScreenNavigation(
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
 
     val currentRoute = backStack.lastOrNull() ?: startDestination
 
@@ -101,8 +95,6 @@ fun AppScreenNavigation(
         snackbarHostState = globalSnackbarHostState,
         onMessageConsumed = appSnackbarManager::onMessageConsumed
     )
-
-    var isDrawerNavigation by remember { mutableStateOf(false) }
 
     val successTargetState = targetUiState as? TargetAnalysisUiState.Success
     val targetImageUri = successTargetState?.targetImageUri
@@ -125,7 +117,6 @@ fun AppScreenNavigation(
         onToggleTargetGrid = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
         onNavigateToRoute = { destinationRoute ->
             if (currentRoute != destinationRoute) {
-                isDrawerNavigation = true
                 // Clear backstack back to start destination if it's not the current
                 val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
                 if (idx != -1) {
@@ -143,21 +134,18 @@ fun AppScreenNavigation(
             }
         },
         onTakeCameraPhoto = {
-            isDrawerNavigation = false
             if (currentRoute != AppDestinations.TargetAnalysis) {
                 backStack.add(AppDestinations.TargetAnalysis)
             }
             launcherHolder.onTakeCameraPhoto()
         },
         onPickGalleryPhoto = {
-            isDrawerNavigation = false
             if (currentRoute != AppDestinations.TargetAnalysis) {
                 backStack.add(AppDestinations.TargetAnalysis)
             }
             launcherHolder.onPickGalleryPhoto()
         },
         onLaunchMlKitScanner = {
-            isDrawerNavigation = false
             if (currentRoute != AppDestinations.TargetAnalysis) {
                 backStack.add(AppDestinations.TargetAnalysis)
             }
@@ -169,7 +157,6 @@ fun AppScreenNavigation(
         onResetCalibration = {
             targetViewModel.onAction(TargetAnalysisUiAction.ResetCalibration)
             if (currentRoute != AppDestinations.TargetAnalysis) {
-                isDrawerNavigation = false
                 backStack.add(AppDestinations.TargetAnalysis)
             }
         }
@@ -179,116 +166,91 @@ fun AppScreenNavigation(
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.background
             ) {
-            val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            NavDisplay(
-                backStack = backStack,
-                onBack = {
-                    isDrawerNavigation = false
-                    backStack.removeLastOrNull()
-                },
-                transitionSpec = {
-                    if (isDrawerNavigation) {
-                        BallisticMotion.drawerCurtainReveal(isRtl = isRtl)
-                    } else {
-                        BallisticMotion.slideForward()
-                    }
-                },
-                popTransitionSpec = {
-                    if (isDrawerNavigation) {
-                        BallisticMotion.drawerCurtainReveal(isRtl = isRtl)
-                    } else {
-                        BallisticMotion.slideBack()
-                    }
-                },
-                predictivePopTransitionSpec = { BallisticMotion.slideBack() },
-                entryProvider = entryProvider {
-                    entry<AppDestinations.TargetAnalysis> {
-                        TargetAnalysisScreenRoute(
-                            onOpenDrawer = {
-                                scope.launch { drawerState.open() }
-                            },
-                            onNavigateToFavorites = {
-                                isDrawerNavigation = false
-                                backStack.add(AppDestinations.Favorites)
-                            },
-                            onNavigateToAddProfile = {
-                                isDrawerNavigation = false
-                                backStack.add(AppDestinations.AddProfile())
-                            },
-                            onNavigateToBallisticTable = {
-                                isDrawerNavigation = false
-                                backStack.add(AppDestinations.BallisticTable)
-                            },
-                            viewModel = targetViewModel
-                        )
-                    }
-                    entry<AppDestinations.BallisticTable> {
-                        BallisticTableRoute(
-                            onNavigateBack = {
-                                isDrawerNavigation = false
-                                backStack.removeLastOrNull()
-                            },
-                            viewModel = tableViewModel
-                        )
-                    }
-                    entry<AppDestinations.Favorites> {
-                        FavoritesRoute(
-                            onNavigateBack = {
-                                isDrawerNavigation = false
-                                backStack.removeLastOrNull()
-                            },
-                            onNavigateToAddProfile = {
-                                isDrawerNavigation = false
-                                backStack.add(AppDestinations.AddProfile())
-                            },
-                            onNavigateToEditProfile = { profile ->
-                                isDrawerNavigation = false
-                                backStack.add(AppDestinations.AddProfile(profileId = profile.id))
-                            },
-                            onProfileApplied = {
-                                isDrawerNavigation = false
-                                while (backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
+                NavDisplay(
+                    backStack = backStack,
+                    onBack = {
+                        backStack.removeLastOrNull()
+                    },
+                    transitionSpec = { BallisticMotion.slideForward() },
+                    popTransitionSpec = { BallisticMotion.slideBack() },
+                    predictivePopTransitionSpec = { BallisticMotion.slideBack() },
+                    entryProvider = entryProvider {
+                        entry<AppDestinations.TargetAnalysis> {
+                            TargetAnalysisScreenRoute(
+                                onOpenDrawer = {
+                                    scope.launch { drawerState.open() }
+                                },
+                                onNavigateToFavorites = {
+                                    backStack.add(AppDestinations.Favorites)
+                                },
+                                onNavigateToAddProfile = {
+                                    backStack.add(AppDestinations.AddProfile())
+                                },
+                                onNavigateToBallisticTable = {
+                                    backStack.add(AppDestinations.BallisticTable)
+                                },
+                                viewModel = targetViewModel
+                            )
+                        }
+                        entry<AppDestinations.BallisticTable> {
+                            BallisticTableRoute(
+                                onNavigateBack = {
                                     backStack.removeLastOrNull()
+                                },
+                                viewModel = tableViewModel
+                            )
+                        }
+                        entry<AppDestinations.Favorites> {
+                            FavoritesRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigateToAddProfile = {
+                                    backStack.add(AppDestinations.AddProfile())
+                                },
+                                onNavigateToEditProfile = { profile ->
+                                    backStack.add(AppDestinations.AddProfile(profileId = profile.id))
+                                },
+                                onProfileApplied = {
+                                    while (backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
+                                        backStack.removeLastOrNull()
+                                    }
+                                }
+                            )
+                        }
+                        entry<AppDestinations.AddProfile>(
+                            metadata = metadata {
+                                put(NavDisplay.TransitionKey) {
+                                    BallisticMotion.slideUpOverlay()
+                                }
+                                put(NavDisplay.PopTransitionKey) {
+                                    BallisticMotion.slideDownOverlay()
+                                }
+                                put(NavDisplay.PredictivePopTransitionKey) {
+                                    BallisticMotion.slideDownOverlay()
                                 }
                             }
-                        )
-                    }
-                    entry<AppDestinations.AddProfile>(
-                        metadata = metadata {
-                            put(NavDisplay.TransitionKey) {
-                                BallisticMotion.slideUpOverlay()
-                            }
-                            put(NavDisplay.PopTransitionKey) {
-                                BallisticMotion.slideDownOverlay()
-                            }
-                            put(NavDisplay.PredictivePopTransitionKey) {
-                                BallisticMotion.slideDownOverlay()
-                            }
+                        ) { navKey ->
+                            AddProfileScreen(
+                                profileId = navKey.profileId,
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onProfileSaved = {
+                                    backStack.removeLastOrNull()
+                                }
+                            )
                         }
-                    ) { navKey ->
-                        AddProfileScreen(
-                            profileId = navKey.profileId,
-                            onNavigateBack = {
-                                isDrawerNavigation = false
-                                backStack.removeLastOrNull()
-                            },
-                            onProfileSaved = {
-                                isDrawerNavigation = false
-                                backStack.removeLastOrNull()
-                            }
-                        )
+                        entry<AppDestinations.Settings> {
+                            SettingsRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                }
+                            )
+                        }
                     }
-                    entry<AppDestinations.Settings> {
-                        SettingsRoute(
-                            onNavigateBack = {
-                                isDrawerNavigation = false
-                                backStack.removeLastOrNull()
-                            }
-                        )
-                    }
-                }
-            )
-        }
+                )
+            }
         BallisticSnackbarHost(
             hostState = globalSnackbarHostState,
             modifier = Modifier.align(Alignment.BottomCenter)
