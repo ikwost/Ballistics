@@ -124,46 +124,46 @@ val appModule = module {
     factory { TargetImageFileHelper(context = androidContext(), ioDispatcher = get(named("IoDispatcher"))) }
     factoryOf(::TargetScannerManager)
 
-    // UseCases
-    factory { CalculateBallisticTrajectoryUseCase(defaultDispatcher = get(named("DefaultDispatcher"))) }
-    factory { CalculateShotGroupUseCase(defaultDispatcher = get(named("DefaultDispatcher"))) }
-    factoryOf(::DeleteFavoriteProfileUseCase)
-    factoryOf(::GetFavoritesUseCase)
-    factoryOf(::RotateTargetImageUseCase)
-    factoryOf(::SaveFavoriteProfileUseCase)
-    factoryOf(::SelectActiveProfileUseCase)
-    factoryOf(::ValidateProfileInputUseCase)
-    factoryOf(::ObserveActiveProfileUseCase)
-    factoryOf(::GetProfileByIdUseCase)
-    factoryOf(::CleanUpTempImageUseCase)
-    factoryOf(::ObserveUserSettingsUseCase)
-    factoryOf(::UpdateUserSettingsUseCase)
-    factoryOf(::ResetUserSettingsUseCase)
-    factoryOf(::GetShootingProfilesUseCase)
-    factoryOf(::SaveTargetSessionUseCase)
-    factoryOf(::ObserveActiveCalibrationUseCase)
-    factoryOf(::UpdateActiveCalibrationUseCase)
-    factoryOf(::ResetActiveCalibrationUseCase)
-    factoryOf(::UpdateUnitPreferencesUseCase)
-    factoryOf(::ApplyUnitSystemPresetUseCase)
-    factoryOf(::ChangeTargetVelocityUnitUseCase)
-    factoryOf(::ChangeTargetMeasurementUnitUseCase)
-    factoryOf(::ChangeTargetDistanceUnitUseCase)
-    factoryOf(::ValidateAnalysisModeTransitionUseCase)
-    factoryOf(::ChangeTargetTurretIncrementUseCase)
-    factory { CropTargetDocumentUseCase(scannerEngine = get(), ioDispatcher = get(named("IoDispatcher"))) }
-    factoryOf(::CalculateRiserSightHeightUseCase)
-    factoryOf(::ChangeTargetGunTypeUseCase)
-    factoryOf(::AddTargetImpactUseCase)
-    factoryOf(::UpdateTargetImpactUseCase)
-    factoryOf(::UndoTargetImpactUseCase)
-    factoryOf(::ClearTargetImpactsUseCase)
-    factoryOf(::SetTargetAimPointUseCase)
-    factoryOf(::AddTargetGroupUseCase)
-    factory { ImportTargetImageUseCase(imageFileRepository = get(), ioDispatcher = get(named("IoDispatcher"))) }
+    // UseCases (Stateless singletons for instant zero-allocation resolution on navigation)
+    single { CalculateBallisticTrajectoryUseCase(defaultDispatcher = get(named("DefaultDispatcher"))) }
+    single { CalculateShotGroupUseCase(defaultDispatcher = get(named("DefaultDispatcher"))) }
+    singleOf(::DeleteFavoriteProfileUseCase)
+    singleOf(::GetFavoritesUseCase)
+    singleOf(::RotateTargetImageUseCase)
+    singleOf(::SaveFavoriteProfileUseCase)
+    singleOf(::SelectActiveProfileUseCase)
+    singleOf(::ValidateProfileInputUseCase)
+    singleOf(::ObserveActiveProfileUseCase)
+    singleOf(::GetProfileByIdUseCase)
+    singleOf(::CleanUpTempImageUseCase)
+    singleOf(::ObserveUserSettingsUseCase)
+    singleOf(::UpdateUserSettingsUseCase)
+    singleOf(::ResetUserSettingsUseCase)
+    singleOf(::GetShootingProfilesUseCase)
+    singleOf(::SaveTargetSessionUseCase)
+    singleOf(::ObserveActiveCalibrationUseCase)
+    singleOf(::UpdateActiveCalibrationUseCase)
+    singleOf(::ResetActiveCalibrationUseCase)
+    singleOf(::UpdateUnitPreferencesUseCase)
+    singleOf(::ApplyUnitSystemPresetUseCase)
+    singleOf(::ChangeTargetVelocityUnitUseCase)
+    singleOf(::ChangeTargetMeasurementUnitUseCase)
+    singleOf(::ChangeTargetDistanceUnitUseCase)
+    singleOf(::ValidateAnalysisModeTransitionUseCase)
+    singleOf(::ChangeTargetTurretIncrementUseCase)
+    single { CropTargetDocumentUseCase(scannerEngine = get(), ioDispatcher = get(named("IoDispatcher"))) }
+    singleOf(::CalculateRiserSightHeightUseCase)
+    singleOf(::ChangeTargetGunTypeUseCase)
+    singleOf(::AddTargetImpactUseCase)
+    singleOf(::UpdateTargetImpactUseCase)
+    singleOf(::UndoTargetImpactUseCase)
+    singleOf(::ClearTargetImpactsUseCase)
+    singleOf(::SetTargetAimPointUseCase)
+    singleOf(::AddTargetGroupUseCase)
+    single { ImportTargetImageUseCase(imageFileRepository = get(), ioDispatcher = get(named("IoDispatcher"))) }
 
     // Aggregated UseCases
-    factory {
+    single {
         BallisticUseCases(
             calculateBallisticTrajectory = get(),
             observeActiveProfile = get(),
@@ -171,7 +171,7 @@ val appModule = module {
             observeActiveCalibration = get()
         )
     }
-    factory {
+    single {
         AddEditProfileUseCases(
             saveFavoriteProfile = get(),
             validateProfileInput = get(),
@@ -181,14 +181,14 @@ val appModule = module {
             observeUserSettings = get()
         )
     }
-    factory {
+    single {
         FavoritesUseCases(
             getFavorites = get(),
             selectActiveProfile = get(),
             deleteFavoriteProfile = get()
         )
     }
-    factory {
+    single {
         SettingsUseCases(
             observeUserSettings = get(),
             updateUserSettings = get(),
@@ -200,7 +200,7 @@ val appModule = module {
             applyUnitSystemPreset = get()
         )
     }
-    factory {
+    single {
         TargetUseCases(
             calculateShotGroup = get(),
             rotateTargetImage = get(),
@@ -229,7 +229,7 @@ val appModule = module {
             importTargetImage = get()
         )
     }
-    factory {
+    single {
         MainActivityUseCases(
             observeUserSettings = get()
         )
@@ -243,4 +243,3 @@ val appModule = module {
     viewModelOf(::TargetAnalysisViewModel)
     viewModelOf(::MainActivityViewModel)
 }
-

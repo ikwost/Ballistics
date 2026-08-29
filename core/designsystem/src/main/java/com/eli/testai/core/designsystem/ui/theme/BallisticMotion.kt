@@ -1,10 +1,11 @@
 package com.eli.testai.core.designsystem.ui.theme
 
 import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -15,6 +16,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import com.eli.testai.core.designsystem.ui.theme.BallisticMotion.DepthScale
+import com.eli.testai.core.designsystem.ui.theme.BallisticMotion.drawerDelayedFadeSpec
 
 /**
  * BallisticSpec Motion Design Tokens.
@@ -131,7 +133,44 @@ object BallisticMotion {
     )
 
     /**
-     * Effects spring for alpha / fade / color transitions harmonized with spatial movement.
+     * Navigation fade spring for alpha transitions harmonized with spatial movement.
+     */
+    fun <T> navFadeEffectsSpring(): FiniteAnimationSpec<T> = spring(
+        dampingRatio = TelegramSpatialDampingRatio,
+        stiffness = TelegramSpatialStiffness
+    )
+
+    /**
+     * Fast fade-out spring for rapid alpha clearance of outgoing screens during drawer transitions (stiffness = 950f).
+     */
+    fun <T> fastExitFadeSpring(): FiniteAnimationSpec<T> = spring(
+        dampingRatio = FastSpatialDampingRatio,
+        stiffness = FastSpatialStiffness
+    )
+
+    /**
+     * Synchronized spatial spec for drawer trailing edge drag:
+     * Perfectly tuned to match the Material 3 Drawer close duration (280ms) and FastOutSlowInEasing curve,
+     * ensuring the Target screen translates left in exact lockstep with the retreating drawer sheet without exposing hidden content.
+     */
+    fun <T> drawerSpatialSpec(): FiniteAnimationSpec<T> = tween(
+        durationMillis = 280,
+        easing = FastOutSlowInEasing
+    )
+
+    /**
+     * Delayed fade specification for drawer trailing drag:
+     * - Stays 100% solid & opaque (1.0f) during the first 50% of the transition (0 - 140ms) while moving in sync with the drawer.
+     * - Smoothly fades out from 1.0f down to 0.0f during the second 50% (140 - 280ms) as it reaches the screen edge.
+     */
+    fun drawerDelayedFadeSpec(): FiniteAnimationSpec<Float> = keyframes {
+        durationMillis = 280
+        1.0f at 140 using FastOutSlowInEasing
+        0.0f at 280 using FastOutSlowInEasing
+    }
+
+    /**
+     * Effects spring for alpha / fade / color transitions harmonized with fast spatial movement.
      */
     fun <T> fastEffectsSpring(): FiniteAnimationSpec<T> = spring(
         dampingRatio = EffectsDampingRatio,
@@ -142,99 +181,182 @@ object BallisticMotion {
 
     /**
      * Standard forward (push) navigation:
-     * - Incoming screen glides in from the right (100%) with spring deceleration and fades in.
-     * - Outgoing (closing) screen slides out left with parallax (33%), scales down to [DepthScale] (0.95), and fades out.
+     * - Incoming (second) screen glides in from the right (100%) with spring deceleration and fades in over the outgoing screen.
+     * - Outgoing (first) screen slides out left with parallax (33%), scales down to [DepthScale] (0.95), and smoothly fades out in lockstep.
+     * - [ContentTransform.targetContentZIndex] is set to 1f so the incoming screen layers cleanly on top.
      */
-    fun slideForward(): ContentTransform =
-        (slideInHorizontally(
-            initialOffsetX = { it },
-            animationSpec = telegramSpatialSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith (slideOutHorizontally(
-            targetOffsetX = { -it / ParallaxDivisor },
-            animationSpec = telegramSpatialSpring()
-        ) + scaleOut(
-            targetScale = DepthScale,
-            animationSpec = telegramSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
+    fun slideForward(): ContentTransform {
+        val transform = (
+            slideInHorizontally(
+                initialOffsetX = { it },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeIn(
+                animationSpec = navFadeEffectsSpring()
+            )
+        ) togetherWith (
+            slideOutHorizontally(
+                targetOffsetX = { -it / ParallaxDivisor },
+                animationSpec = telegramSpatialSpring()
+            ) + scaleOut(
+                targetScale = DepthScale,
+                animationSpec = telegramSpatialSpring()
+            ) + fadeOut(
+                animationSpec = navFadeEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 1f
+        return transform
+    }
 
     /**
      * Standard pop (back) navigation:
-     * - Incoming screen glides in from the left (-33% parallax), scales up from [DepthScale] (0.95 -> 1.0), and fades in.
-     * - Current (closing) screen slides out to the right (100%) and fades out.
+     * - Incoming (first) screen glides in from the left (-33% parallax), scales up from [DepthScale] (0.95 -> 1.0), and fades back in.
+     * - Current (second) screen slides out to the right (100%) and fades out smoothly.
      */
-    fun slideBack(): ContentTransform =
-        (slideInHorizontally(
-            initialOffsetX = { -it / ParallaxDivisor },
-            animationSpec = telegramSpatialSpring()
-        ) + scaleIn(
-            initialScale = DepthScale,
-            animationSpec = telegramSpatialSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith (slideOutHorizontally(
-            targetOffsetX = { it },
-            animationSpec = telegramSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
+    fun slideBack(): ContentTransform {
+        val transform = (
+            slideInHorizontally(
+                initialOffsetX = { -it / ParallaxDivisor },
+                animationSpec = telegramSpatialSpring()
+            ) + scaleIn(
+                initialScale = DepthScale,
+                animationSpec = telegramSpatialSpring()
+            ) + fadeIn(
+                animationSpec = navFadeEffectsSpring()
+            )
+        ) togetherWith (
+            slideOutHorizontally(
+                targetOffsetX = { it },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeOut(
+                animationSpec = navFadeEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 0f
+        return transform
+    }
 
     /**
-     * Telegram/iOS-Style Forward (Push) Navigation:
-     * High frame-rate parallax horizontal push with harmonized alpha fade.
+     * Telegram/iOS-style physics-driven forward push transition with depth scaling.
      */
-    fun slideForwardTelegram(): ContentTransform = slideForward()
+    fun slideForwardTelegram(): ContentTransform {
+        val transform = (
+            slideInHorizontally(
+                initialOffsetX = { it },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeIn(
+                animationSpec = navFadeEffectsSpring()
+            )
+        ) togetherWith (
+            slideOutHorizontally(
+                targetOffsetX = { -it / ParallaxDivisor },
+                animationSpec = telegramSpatialSpring()
+            ) + scaleOut(
+                targetScale = DepthScale,
+                animationSpec = telegramSpatialSpring()
+            ) + fadeOut(
+                animationSpec = navFadeEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 1f
+        return transform
+    }
 
     /**
-     * Telegram/iOS-Style Pop (Back) Navigation:
-     * High frame-rate parallax horizontal pop with harmonized alpha fade.
+     * Telegram/iOS-style physics-driven pop transition with depth un-scaling.
      */
-    fun slideBackTelegram(): ContentTransform = slideBack()
+    fun slideBackTelegram(): ContentTransform {
+        val transform = (
+            slideInHorizontally(
+                initialOffsetX = { -it / ParallaxDivisor },
+                animationSpec = telegramSpatialSpring()
+            ) + scaleIn(
+                initialScale = DepthScale,
+                animationSpec = telegramSpatialSpring()
+            ) + fadeIn(
+                animationSpec = navFadeEffectsSpring()
+            )
+        ) togetherWith (
+            slideOutHorizontally(
+                targetOffsetX = { it },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeOut(
+                animationSpec = navFadeEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 0f
+        return transform
+    }
 
     // ── Overlay / Modal Transitions ──────────────────────────────────
 
     /**
-     * Modal overlay entrance (e.g. AddProfile sheet/screen):
-     * Content slides up from bottom with spring deceleration.
-     */
-    fun slideUpOverlay(): ContentTransform =
-        (slideInVertically(
-            initialOffsetY = { it },
-            animationSpec = telegramDecelSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith ExitTransition.None
-
-    /**
-     * Modal overlay dismissal:
-     * Content slides down smoothly to reveal the underlying screen.
-     */
-    fun slideDownOverlay(): ContentTransform =
-        EnterTransition.None togetherWith (slideOutVertically(
-            targetOffsetY = { it },
-            animationSpec = fastSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
-
-    /**
-     * Elastic scale-pop entrance for dialogs, action capsules, and floating badges.
+     * Scale-and-pop entrance for modals and dialog cards.
      */
     fun scalePopIn(): ContentTransform =
         (scaleIn(
-            initialScale = 0.80f,
+            initialScale = 0.88f,
             animationSpec = telegramBouncySpring()
         ) + fadeIn(
             animationSpec = fastEffectsSpring()
         )) togetherWith (scaleOut(
-            targetScale = 0.80f,
+            targetScale = 0.94f,
             animationSpec = fastSpatialSpring()
         ) + fadeOut(
             animationSpec = fastEffectsSpring()
         ))
+
+    /**
+     * Bottom-sheet / modal slide-up entrance with underlying screen recede & dimming:
+     * - Incoming screen slides up vertically from the bottom (+100% -> 0%) with deceleration.
+     * - Outgoing (underlying) screen scales down to [DepthScale] (0.95) and dims down smoothly to 0.4f alpha.
+     */
+    fun slideUpOverlay(): ContentTransform {
+        val transform = (
+            slideInVertically(
+                initialOffsetY = { it },
+                animationSpec = telegramDecelSpring()
+            ) + fadeIn(
+                animationSpec = fastEffectsSpring()
+            )
+        ) togetherWith (
+            scaleOut(
+                targetScale = DepthScale,
+                animationSpec = telegramSpatialSpring()
+            ) + fadeOut(
+                targetAlpha = 0.4f,
+                animationSpec = fastEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 1f
+        return transform
+    }
+
+    /**
+     * Bottom-sheet / modal slide-down dismissal with underlying screen restore:
+     * - Current screen slides down vertically (+100%) and fades out.
+     * - Underlying screen scales back up from [DepthScale] (0.95 -> 1.0) and restores from 0.4f alpha back to 1.0f.
+     */
+    fun slideDownOverlay(): ContentTransform {
+        val transform = (
+            scaleIn(
+                initialScale = DepthScale,
+                animationSpec = telegramSpatialSpring()
+            ) + fadeIn(
+                initialAlpha = 0.4f,
+                animationSpec = fastEffectsSpring()
+            )
+        ) togetherWith (
+            slideOutVertically(
+                targetOffsetY = { it },
+                animationSpec = fastSpatialSpring()
+            ) + fadeOut(
+                animationSpec = fastEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 0f
+        return transform
+    }
 
     /**
      * Direction-aware horizontal sliding for segmented controls and multi-step modes.
@@ -255,58 +377,71 @@ object BallisticMotion {
     // ── Drawer Trailing & Specialized Navigation Transitions ────────
 
     /**
-     * Drawer Trailing Edge Drag & Reveal Transition:
-     * - Incoming screen slides in from the right (+100% -> 0%) concurrently with the closing drawer,
-     *   appearing directly attached to and dragged in by the retreating drawer sheet.
-     * - Outgoing (closing) screen translates left (-33% parallax), scales down to [DepthScale] (0.95),
-     *   and fades out gracefully with spring physics.
+     * Drawer Continuous Drag & Reveal Transition:
+     * - Outgoing screen translates left with 70% displacement (`-(it * 0.70f)`), matching the exact 320dp width and speed of the closing drawer.
+     * - Outgoing screen uses [drawerDelayedFadeSpec] to stay 100% solid for the first half (0-140ms), then smoothly dissolve during the second half (140-280ms).
+     * - Incoming screen (e.g. Favorites) starts directly adjacent to the visible 30% strip (+30% offset) and slides into 0% as a solid, opaque surface (Z = 1f).
      */
-    fun drawerTrailingReveal(): ContentTransform =
-        (slideInHorizontally(
-            initialOffsetX = { it },
-            animationSpec = telegramSpatialSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith (slideOutHorizontally(
-            targetOffsetX = { -it / ParallaxDivisor },
-            animationSpec = telegramSpatialSpring()
-        ) + scaleOut(
-            targetScale = DepthScale,
-            animationSpec = telegramSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
+    fun drawerTrailingReveal(): ContentTransform {
+        val transform = slideInHorizontally(
+            initialOffsetX = { (it * 0.30f).toInt() },
+            animationSpec = drawerSpatialSpec()
+        ) togetherWith (
+            slideOutHorizontally(
+                targetOffsetX = { -(it * 0.70f).toInt() },
+                animationSpec = drawerSpatialSpec()
+            ) + fadeOut(
+                animationSpec = drawerDelayedFadeSpec()
+            )
+        )
+        transform.targetContentZIndex = 1f
+        return transform
+    }
 
     // ── Utility Transitions ──────────────────────────────────────────
 
     /**
      * Shared Axis X transition: ideal for switching between top-level peer tabs or drawer destinations.
      */
-    fun sharedAxisForward(): ContentTransform =
-        (slideInHorizontally(
-            initialOffsetX = { it / 4 },
-            animationSpec = telegramSpatialSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith (slideOutHorizontally(
-            targetOffsetX = { -it / 4 },
-            animationSpec = telegramSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
+    fun sharedAxisForward(): ContentTransform {
+        val transform = (
+            slideInHorizontally(
+                initialOffsetX = { it / 4 },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeIn(
+                animationSpec = navFadeEffectsSpring()
+            )
+        ) togetherWith (
+            slideOutHorizontally(
+                targetOffsetX = { -it / 4 },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeOut(
+                animationSpec = navFadeEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 1f
+        return transform
+    }
 
-    fun sharedAxisBackward(): ContentTransform =
-        (slideInHorizontally(
-            initialOffsetX = { -it / 4 },
-            animationSpec = telegramSpatialSpring()
-        ) + fadeIn(
-            animationSpec = fastEffectsSpring()
-        )) togetherWith (slideOutHorizontally(
-            targetOffsetX = { it / 4 },
-            animationSpec = telegramSpatialSpring()
-        ) + fadeOut(
-            animationSpec = fastEffectsSpring()
-        ))
+    fun sharedAxisBackward(): ContentTransform {
+        val transform = (
+            slideInHorizontally(
+                initialOffsetX = { -it / 4 },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeIn(
+                animationSpec = navFadeEffectsSpring()
+            )
+        ) togetherWith (
+            slideOutHorizontally(
+                targetOffsetX = { it / 4 },
+                animationSpec = telegramSpatialSpring()
+            ) + fadeOut(
+                animationSpec = navFadeEffectsSpring()
+            )
+        )
+        transform.targetContentZIndex = 0f
+        return transform
+    }
 
     /**
      * Fade-through transition: outgoing content fades out, incoming content fades in.

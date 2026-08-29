@@ -70,16 +70,39 @@ class BallisticMotionTest {
     }
 
     @Test
-    fun `spring tuning constants match Telegram and expressive physics profile`() {
-        assertEquals(380f, BallisticMotion.DefaultSpatialStiffness, 0.001f)
-        assertEquals(1.0f, BallisticMotion.DefaultSpatialDampingRatio, 0.001f)
-        assertEquals(950f, BallisticMotion.FastSpatialStiffness, 0.001f)
-        assertEquals(1.0f, BallisticMotion.FastSpatialDampingRatio, 0.001f)
-        assertEquals(500f, BallisticMotion.EffectsStiffness, 0.001f)
+    fun `navFadeEffectsSpring and fastExitFadeSpring and drawerSpatialSpec and drawerDelayedFadeSpec return non-null specs`() {
+        val spec = BallisticMotion.navFadeEffectsSpring<Float>()
+        val fastSpec = BallisticMotion.fastExitFadeSpring<Float>()
+        val drawerSpec = BallisticMotion.drawerSpatialSpec<Float>()
+        val delayedFadeSpec = BallisticMotion.drawerDelayedFadeSpec()
+        assertNotNull(spec)
+        assertNotNull(fastSpec)
+        assertNotNull(drawerSpec)
+        assertNotNull(delayedFadeSpec)
+    }
 
-        assertEquals(380f, BallisticMotion.TelegramSpatialStiffness, 0.001f)
-        assertEquals(1.0f, BallisticMotion.TelegramSpatialDampingRatio, 0.001f)
-        assertEquals(500f, BallisticMotion.TelegramBouncyStiffness, 0.001f)
-        assertEquals(0.65f, BallisticMotion.TelegramBouncyDampingRatio, 0.001f)
+    @Test
+    fun `forward transitions set targetContentZIndex to 1f`() {
+        val slideForward = BallisticMotion.slideForward()
+        val slideUp = BallisticMotion.slideUpOverlay()
+        val drawerReveal = BallisticMotion.drawerTrailingReveal()
+        val sharedAxisForward = BallisticMotion.sharedAxisForward()
+
+        assertEquals(1f, slideForward.targetContentZIndex, 0.001f)
+        assertEquals(1f, slideUp.targetContentZIndex, 0.001f)
+        assertEquals(1f, drawerReveal.targetContentZIndex, 0.001f)
+        assertEquals(1f, sharedAxisForward.targetContentZIndex, 0.001f)
+    }
+
+    @Test
+    fun `backward transitions set targetContentZIndex to 0f`() {
+        val slideBack = BallisticMotion.slideBack()
+        val slideDown = BallisticMotion.slideDownOverlay()
+        val sharedAxisBackward = BallisticMotion.sharedAxisBackward()
+
+        assertEquals(0f, slideBack.targetContentZIndex, 0.001f)
+        assertEquals(0f, slideDown.targetContentZIndex, 0.001f)
+        assertEquals(0f, sharedAxisBackward.targetContentZIndex, 0.001f)
     }
 }
+

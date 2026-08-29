@@ -31,6 +31,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // TODO: Configure proper production keystore signing before production release to Google Play
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {

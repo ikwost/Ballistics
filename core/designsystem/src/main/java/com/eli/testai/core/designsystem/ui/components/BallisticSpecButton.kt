@@ -74,7 +74,7 @@ fun BallisticSpecButton(
 
     val buttonModifier = modifier
         .defaultMinSize(minWidth = 80.dp, minHeight = 48.dp)
-        .bounceClick(interactionSource = interactionSource, enabled = enabled && !loading)
+        .bounceClick(interactionSource = interactionSource, enabled = enabled && !loading, performHaptics = false)
 
     val innerContent: @Composable () -> Unit = {
         if (loading) {
@@ -233,7 +233,7 @@ fun BallisticSpecIconButton(
         interactionSource = interactionSource,
         modifier = modifier
             .minimumInteractiveComponentSize()
-            .bounceClick(interactionSource = interactionSource, enabled = enabled)
+            .bounceClick(interactionSource = interactionSource, enabled = enabled, performHaptics = false)
     ) {
         Icon(
             imageVector = icon,
