@@ -79,7 +79,8 @@ class BuzzerPlayer(private val context: Context) {
             delay(durationMs.toLong())
             track.stop()
         } catch (_: Exception) {
-            // Audio output fallback
+            // Audio output fallback to ToneGenerator
+            playToneGeneratorFallback(durationMs)
         } finally {
             try {
                 track?.release()
@@ -134,10 +135,25 @@ class BuzzerPlayer(private val context: Context) {
             delay(durationMs.toLong())
             track.stop()
         } catch (_: Exception) {
-            // Audio output fallback
+            // ToneGenerator fallback
+            playToneGeneratorFallback(durationMs)
         } finally {
             try {
                 track?.release()
+            } catch (_: Exception) {}
+        }
+    }
+
+    private suspend fun playToneGeneratorFallback(durationMs: Int) {
+        var tg: android.media.ToneGenerator? = null
+        try {
+            tg = android.media.ToneGenerator(android.media.AudioManager.STREAM_ALARM, 100)
+            tg.startTone(android.media.ToneGenerator.TONE_CDMA_ALERT_NETWORK_LITE, durationMs)
+            delay(durationMs.toLong())
+        } catch (_: Exception) {
+        } finally {
+            try {
+                tg?.release()
             } catch (_: Exception) {}
         }
     }

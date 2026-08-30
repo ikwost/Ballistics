@@ -25,41 +25,71 @@ class AudioCaptureManager(
     private var readingJob: Job? = null
     private val audioTimestamp = AudioTimestamp()
 
-    val sampleRate: Int by lazy {
-        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-        val nativeRateStr = audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
-        val rate = nativeRateStr?.toIntOrNull() ?: 44100
-        if (rate >= 44100) rate else 44100
-    }
+    private var activeSampleRate: Int = 44100
+
+    val sampleRate: Int
+        get() = activeSampleRate
 
     @SuppressLint("MissingPermission")
     fun startCapture(scope: CoroutineScope) {
         if (audioRecord != null) return
 
-        val minBufferSize = AudioRecord.getMinBufferSize(
-            sampleRate,
-            AudioFormat.CHANNEL_IN_MONO,
-            AudioFormat.ENCODING_PCM_16BIT
-        )
-        val bufferSize = maxOf(minBufferSize, 2048)
-
         val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        val nativeRateStr = audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
+        val preferredRate = nativeRateStr?.toIntOrNull()?.takeIf { it >= 16000 } ?: 44100
+
         val isUnprocessedSupported = audioManager?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true"
-        val audioSource = if (isUnprocessedSupported) {
-            MediaRecorder.AudioSource.UNPROCESSED
-        } else {
-            MediaRecorder.AudioSource.VOICE_RECOGNITION
+
+        // Multi-stage fallback cascade: UNPROCESSED -> VOICE_RECOGNITION -> MIC -> DEFAULT
+        val candidateSources = mutableListOf<Int>()
+        if (isUnprocessedSupported && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            candidateSources.add(MediaRecorder.AudioSource.UNPROCESSED)
+        }
+        candidateSources.add(MediaRecorder.AudioSource.VOICE_RECOGNITION)
+        candidateSources.add(MediaRecorder.AudioSource.MIC)
+        candidateSources.add(MediaRecorder.AudioSource.DEFAULT)
+
+        val candidateSampleRates = listOf(preferredRate, 48000, 44100, 16000).distinct()
+
+        var initializedRecord: AudioRecord? = null
+        var chosenRate = preferredRate
+
+        rateLoop@ for (rate in candidateSampleRates) {
+            val minBufferSize = AudioRecord.getMinBufferSize(
+                rate,
+                AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT
+            )
+            if (minBufferSize <= 0) continue
+
+            val bufferSize = maxOf(minBufferSize, 2048)
+
+            for (source in candidateSources) {
+                try {
+                    val record = AudioRecord(
+                        source,
+                        rate,
+                        AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT,
+                        bufferSize
+                    )
+                    if (record.state == AudioRecord.STATE_INITIALIZED) {
+                        initializedRecord = record
+                        chosenRate = rate
+                        break@rateLoop
+                    } else {
+                        record.release()
+                    }
+                } catch (_: Exception) {
+                    // Try next candidate
+                }
+            }
         }
 
-        try {
-            val record = AudioRecord(
-                audioSource,
-                sampleRate,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                bufferSize
-            )
+        val record = initializedRecord ?: return
+        activeSampleRate = chosenRate
 
+        try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && audioManager != null) {
                 val devices = audioManager.getDevices(AudioManager.GET_DEVICES_INPUTS)
                 devices.find { it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC }?.let {
@@ -75,18 +105,25 @@ class AudioCaptureManager(
                 Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
                 val chunkBuffer = ShortArray(256)
                 var totalFramesRead = 0L
+                val anchorNanoTime = SystemClock.elapsedRealtimeNanos()
 
                 while (isActive && audioRecord?.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
                     val readCount = record.read(chunkBuffer, 0, chunkBuffer.size)
                     if (readCount > 0) {
                         val arrivalNanoTime = SystemClock.elapsedRealtimeNanos()
+                        val continuousFrameNano = anchorNanoTime + (totalFramesRead * 1_000_000_000L / sampleRate)
+
                         val hardwareNanoTime = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N &&
                             record.getTimestamp(audioTimestamp, AudioTimestamp.TIMEBASE_BOOTTIME) == AudioRecord.SUCCESS
                         ) {
                             val frameDelta = totalFramesRead - audioTimestamp.framePosition
-                            audioTimestamp.nanoTime + (frameDelta * 1_000_000_000L / sampleRate)
+                            if (frameDelta >= 0) {
+                                audioTimestamp.nanoTime + (frameDelta * 1_000_000_000L / sampleRate)
+                            } else {
+                                continuousFrameNano
+                            }
                         } else {
-                            arrivalNanoTime
+                            if (continuousFrameNano > 0) continuousFrameNano else arrivalNanoTime
                         }
 
                         shotDetector.processChunk(chunkBuffer, readCount, hardwareNanoTime, sampleRate)

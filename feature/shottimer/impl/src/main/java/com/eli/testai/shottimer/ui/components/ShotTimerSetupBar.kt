@@ -21,12 +21,14 @@ import java.util.Locale
 
 @Composable
 fun ShotTimerSetupBar(
+    drillPreset: com.eli.testai.core.model.DrillPreset = com.eli.testai.core.model.DrillPreset.FREE_PRACTICE,
     operatingMode: TimerOperatingMode,
     delayMode: StartDelayMode,
     rangeEnvironment: RangeEnvironment,
     sensitivityThreshold: Float,
     echoLockoutMs: Int,
     parTimeMillis: Long?,
+    onOpenDrillDialog: () -> Unit,
     onOpenModeDialog: () -> Unit,
     onOpenDelayDialog: () -> Unit,
     onOpenEnvDialog: () -> Unit,
@@ -42,6 +44,22 @@ fun ShotTimerSetupBar(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        // Drill Preset Chip
+        FilterChip(
+            selected = drillPreset != com.eli.testai.core.model.DrillPreset.FREE_PRACTICE,
+            onClick = onOpenDrillDialog,
+            label = {
+                Text(
+                    text = "Drill: ${drillPreset.displayName}",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        )
+
         // Operating Mode Chip (Live Fire / Dry Fire)
         FilterChip(
             selected = operatingMode == TimerOperatingMode.DRY_FIRE,

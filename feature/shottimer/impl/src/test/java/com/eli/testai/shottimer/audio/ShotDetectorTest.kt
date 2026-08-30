@@ -205,5 +205,47 @@ class ShotDetectorTest {
 
         job.cancel()
     }
+
+    @Test
+    fun testSubSamplePeakOffsetCalculatesExactNanoseconds() = runTest(UnconfinedTestDispatcher()) {
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        // Create chunk where the shockwave peak is located at sample index 128
+        val chunkWithPeakAtIndex128 = ShortArray(256) { i ->
+            if (i >= 128 && (i - 128) % 2 == 0) 32000.toShort()
+            else if (i >= 128) (-32000).toShort()
+            else 200.toShort()
+        }
+
+        val baseNanoTime = 2_000_000_000L
+        val sampleRate = 44100
+        detector.processChunk(chunkWithPeakAtIndex128, chunkWithPeakAtIndex128.size, baseNanoTime, sampleRate)
+
+        assertEquals(1, events.size)
+        val expectedOffsetNano = (128L * 1_000_000_000L / sampleRate)
+        assertEquals(baseNanoTime + expectedOffsetNano, events[0].timestampNanos)
+
+        job.cancel()
+    }
+
+    @Test
+    fun testLiveRmsFlowEmitsEvenWhenDisarmed() = runTest(UnconfinedTestDispatcher()) {
+        detector.isArmed = false
+        val rmsList = mutableListOf<Float>()
+        val job = launch {
+            detector.liveRmsFlow.collect { rmsList.add(it) }
+        }
+
+        val chunk = createGunshotChunk()
+        detector.processChunk(chunk, chunk.size, 1_000_000_000L, 44100)
+
+        assertEquals(1, rmsList.size)
+        assertTrue(rmsList[0] > 0.80f)
+
+        job.cancel()
+    }
 }
 

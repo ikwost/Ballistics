@@ -285,6 +285,39 @@ Global preferences, styling, and customization engine.
 
 ---
 
+### 3.7 Screen: Shot Timer (`ShotTimerRoute`)
+Real-time acoustic gunshot detection, split timing, and drill analytics.
+
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `back` | `Back` | Pops backstack |
+| `history_button` | `Drill History` | Navigates to `ShotTimerHistory` |
+| `start_button` | `START` | Initiates countdown delay and arms acoustic detection |
+| `stop_button` | `STOP DRILL` | Halts active drill and stops audio capture |
+| `reset_button` | `Reset` | Clears active splits and resets to Idle |
+| `share_button` | `Share` | Opens Android share intent with formatted drill report |
+| `save_button` | `Save` | Opens `SaveSessionDialog` |
+| `drill_preset_chip` | `Drill: {Preset}` | Opens `DrillPresetsDialog` (Bill Drill, El Presidente, etc.) |
+| `mode_chip` | `Live Fire` / `Dry Fire` | Opens `OperatingModeDialog` |
+| `delay_chip` | `Delay: {Mode}` | Opens `DelayModeDialog` |
+| `env_chip` | `Env: {Environment}` | Opens `RangeEnvDialog` |
+| `sensitivity_chip` | `Sens: {Threshold}` | Opens `SensitivityDialog` with Live VU meter |
+| `lockout_chip` | `Lockout: {ms}` | Opens `LockoutDialog` |
+| `par_chip` | `Par: {Time}` | Opens `ParTimeDialog` |
+
+---
+
+### 3.8 Screen: Shot Timer History (`ShotTimerHistoryRoute`)
+Saved drill records, split tables, and stage history.
+
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `back` | `Back` | Pops backstack to Shot Timer |
+| `session_card_{id}` | `{Drill Name}` | Expands detailed shot splits |
+| `delete_session` | `Delete Session` | Opens confirmation dialog and deletes session record |
+
+---
+
 ## 4. Canvas Coordinate & Gesture Protocol
 
 The Target Canvas renders raw graphics via Jetpack Compose `Canvas`. LLM agents interact using normalized touch coordinate mapping.

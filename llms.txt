@@ -20,6 +20,7 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
 - [ADR-005: Target Canvas Coordinates and Homography](docs/architecture/ADR-005-target-canvas-coordinates-gestures-and-homography.md): Normalized [0.0, 1.0] coordinate system, dynamic loupe magnifier, and strictly convex perspective scanning.
 - [ADR-006: Exterior Ballistics Simulation and Sight Geometry](docs/architecture/ADR-006-exterior-ballistics-simulation-and-sight-geometry.md): G1 drag model, numerical step integration, sight-to-bore riser offsets, and angular turret click calculations.
 - [ADR-007: Navigation 3 Scenes and Deep Links](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md): Jetpack Navigation 3 type-safe backstack scenes, modal overlay transitions, and deep link contracts.
+- [ADR-008: Acoustic Shot Timer and DSP Engine](docs/architecture/ADR-008-acoustic-shot-timer-and-dsp-engine.md): Acoustic gunshot shockwave detection, sub-sample hardware timestamp synchronization, and Android 14 FGS compliance.
 
 ## Machine-Readable Operational Manuals
 - [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, and Window Transition Graph (WTG).

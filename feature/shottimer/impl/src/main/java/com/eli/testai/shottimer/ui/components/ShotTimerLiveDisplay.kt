@@ -1,9 +1,5 @@
 package com.eli.testai.shottimer.ui.components
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -82,39 +78,35 @@ fun ShotTimerLiveDisplay(
                 is TimerState.Interrupted -> "ERR"
             }
 
-            AnimatedContent(
-                targetState = displayTimeText,
-                transitionSpec = { fadeIn() togetherWith fadeOut() },
-                label = "TimerMainValue"
-            ) { text ->
-                Text(
-                    text = text,
-                    style = MaterialTheme.typography.displayLarge.copy(
-                        fontSize = if (highVisHud) 76.sp else 64.sp,
-                        fontWeight = FontWeight.Black,
-                        fontFamily = FontFamily.Monospace
-                    ),
-                    color = when (timerState) {
-                        is TimerState.Delay -> MaterialTheme.colorScheme.tertiary
-                        is TimerState.Beep -> Color(0xFFFF5722)
-                        is TimerState.Recording -> {
-                            if (parTimeMillis != null && timerState.elapsedMillis > parTimeMillis) {
-                                MaterialTheme.colorScheme.error
-                            } else if (highVisHud) {
-                                Color(0xFF00E676)
-                            } else {
-                                MaterialTheme.colorScheme.primary
-                            }
-                        }
-                        is TimerState.Stopped -> if (parTimeMillis != null && metrics.totalTimeMs > parTimeMillis) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            primaryTextColor
-                        }
-                        else -> primaryTextColor
+            val timerColor = when (timerState) {
+                is TimerState.Delay -> MaterialTheme.colorScheme.tertiary
+                is TimerState.Beep -> Color(0xFFFF5722)
+                is TimerState.Recording -> {
+                    if (parTimeMillis != null && timerState.elapsedMillis > parTimeMillis) {
+                        MaterialTheme.colorScheme.error
+                    } else if (highVisHud) {
+                        Color(0xFF00E676)
+                    } else {
+                        MaterialTheme.colorScheme.primary
                     }
-                )
+                }
+                is TimerState.Stopped -> if (parTimeMillis != null && metrics.totalTimeMs > parTimeMillis) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    primaryTextColor
+                }
+                else -> primaryTextColor
             }
+
+            Text(
+                text = displayTimeText,
+                style = MaterialTheme.typography.displayLarge.copy(
+                    fontSize = if (highVisHud) 76.sp else 64.sp,
+                    fontWeight = FontWeight.Black,
+                    fontFamily = FontFamily.Monospace
+                ),
+                color = timerColor
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
 

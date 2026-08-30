@@ -30,7 +30,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -45,13 +44,25 @@ class ShotTimerService : Service() {
     private val audioCaptureManager by lazy { AudioCaptureManager(this, shotDetector) }
     private val buzzerPlayer by lazy { BuzzerPlayer(this) }
 
-    private val _timerState = MutableStateFlow<TimerState>(TimerState.Idle)
-    val timerState: StateFlow<TimerState> = _timerState.asStateFlow()
+    val timerState: StateFlow<TimerState>
+        field = MutableStateFlow<TimerState>(TimerState.Idle)
+    val liveRmsFlow = shotDetector.liveRmsFlow
 
     private val shotsList = mutableListOf<ShotRecord>()
     private var startBeepNanoTime = 0L
     private var currentSessionId = UUID.randomUUID().toString()
     private var currentParTimeMs: Long? = null
+
+    fun startSensitivityMonitoring(sensitivity: Float) {
+        shotDetector.sensitivityThreshold = sensitivity
+        audioCaptureManager.startCapture(serviceScope)
+    }
+
+    fun stopSensitivityMonitoring() {
+        if (timerState.value is TimerState.Idle) {
+            audioCaptureManager.stopCapture()
+        }
+    }
 
     inner class LocalBinder : Binder() {
         fun getService(): ShotTimerService = this@ShotTimerService
@@ -94,17 +105,17 @@ class ShotTimerService : Service() {
 
         stageJob = serviceScope.launch {
             // Standby Delay
-            _timerState.value = TimerState.Delay(delayMs, delayMs)
+            timerState.value = TimerState.Delay(delayMs, delayMs)
             val step = 100L
             var remaining = delayMs
             while (remaining > 0) {
                 delay(step)
                 remaining -= step
-                _timerState.value = TimerState.Delay(maxOf(0L, remaining), delayMs)
+                timerState.value = TimerState.Delay(maxOf(0L, remaining), delayMs)
             }
 
             // Buzzer Sound & Start Timestamp Baseline
-            _timerState.value = TimerState.Beep
+            timerState.value = TimerState.Beep
             val buzzerDurationMs = 200
             val startBlankingMs = 500L
 
@@ -120,10 +131,8 @@ class ShotTimerService : Service() {
                 delay(remainingBlanking)
             }
 
-            shotDetector.reset()
-            shotDetector.minShotNanoTime = startBeepNanoTime + (startBlankingMs * 1_000_000L)
-            shotDetector.isArmed = true
-            _timerState.value = TimerState.Recording(0L, 0, emptyList())
+            shotDetector.armDetection(startBeepNanoTime + (startBlankingMs * 1_000_000L))
+            timerState.value = TimerState.Recording(0L, 0, emptyList())
             updateNotification(0, 0L)
 
             // Schedule Audible Par Beep (Stop Tone)
@@ -133,7 +142,7 @@ class ShotTimerService : Service() {
                     if (delayMs > 0) {
                         delay(delayMs)
                     }
-                    if (_timerState.value is TimerState.Recording) {
+                    if (timerState.value is TimerState.Recording) {
                         val parBeepStartNano = SystemClock.elapsedRealtimeNanos()
                         val parBlankingMs = 450L
                         shotDetector.pauseDetectionUntil(parBeepStartNano + (parBlankingMs * 1_000_000L))
@@ -146,12 +155,10 @@ class ShotTimerService : Service() {
             val tickerJob = launch {
                 while (true) {
                     delay(40)
-                    if (_timerState.value !is TimerState.Recording) break
+                    if (timerState.value !is TimerState.Recording) break
                     val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
-                    val lastShotTime = shotsList.lastOrNull()?.absoluteTimeMillis
-                    val displayTime = if (shotsList.isEmpty()) currentElapsed else (lastShotTime ?: currentElapsed)
-                    _timerState.value = TimerState.Recording(
-                        elapsedMillis = displayTime,
+                    timerState.value = TimerState.Recording(
+                        elapsedMillis = currentElapsed,
                         shotCount = shotsList.size,
                         currentSplits = shotsList.toList()
                     )
@@ -187,14 +194,15 @@ class ShotTimerService : Service() {
                         deltaToParMillis = deltaToPar
                     )
                     shotsList.add(record)
-                    _timerState.value = TimerState.Recording(absoluteTimeMs, shotsList.size, shotsList.toList())
+                    val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
+                    timerState.value = TimerState.Recording(currentElapsed, shotsList.size, shotsList.toList())
                     updateNotification(shotsList.size, absoluteTimeMs)
                 }
             }
 
             // Inactivity Watchdog (3 minutes)
             val startTime = System.currentTimeMillis()
-            while (_timerState.value is TimerState.Recording) {
+            while (timerState.value is TimerState.Recording) {
                 delay(1000)
                 if (System.currentTimeMillis() - startTime > 180_000L && shotsList.isEmpty()) {
                     stopTimerStage()
@@ -212,16 +220,24 @@ class ShotTimerService : Service() {
         audioCaptureManager.stopCapture()
         releaseWakeLock()
 
-        val totalTime = shotsList.lastOrNull()?.absoluteTimeMillis ?: 0L
+        val lastShotTime = shotsList.lastOrNull()?.absoluteTimeMillis
+        val elapsedFallback = if (startBeepNanoTime > 0) {
+            (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
+        } else 0L
+        val totalTime = lastShotTime ?: maxOf(0L, elapsedFallback)
         val isParExceeded = currentParTimeMs != null && totalTime > currentParTimeMs!!
-        _timerState.value = TimerState.Stopped(
+        timerState.value = TimerState.Stopped(
             totalTimeMillis = totalTime,
             shotCount = shotsList.size,
             splits = shotsList.toList(),
             isParExceeded = isParExceeded
         )
-        updateNotification(shotsList.size, totalTime)
-        stopForeground(STOP_FOREGROUND_DETACH)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        } else {
+            @Suppress("DEPRECATION")
+            stopForeground(true)
+        }
     }
 
     private fun acquireWakeLock() {

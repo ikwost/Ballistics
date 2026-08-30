@@ -1,15 +1,20 @@
 package com.eli.testai.shottimer.ui
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eli.testai.core.model.DrillPreset
 import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.RangeEnvironment
+import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.ShotRecord
 import com.eli.testai.core.model.ShotTimerSession
 import com.eli.testai.core.model.StartDelayMode
 import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.model.TimerState
+import com.eli.testai.core.ui.AppSnackbarManager
+import com.eli.testai.core.ui.UiSnackbar
 import com.eli.testai.domain.usecase.CalculateShotSplitsUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
@@ -17,16 +22,26 @@ import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.SaveShotTimerSessionUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import com.eli.testai.shottimer.service.ShotTimerService
+import com.eli.testai.shottimer.ui.state.ShotTimerConfigManager
+import com.eli.testai.shottimer.ui.state.ShotTimerServiceCoordinator
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.UUID
 import kotlin.random.Random
+
+data class ShotTimerProfileState(
+    val activeProfile: ShootingProfile? = null,
+    val availableProfiles: ImmutableList<ShootingProfile> = persistentListOf()
+)
 
 sealed interface ShotTimerUiState {
     data class Ready(
@@ -42,6 +57,8 @@ sealed interface ShotTimerUiState {
         val parTimeMillis: Long?,
         val rangeEnvironment: RangeEnvironment,
         val operatingMode: TimerOperatingMode,
+        val drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
+        val liveRms: Float = 0.0f,
         val highVisHud: Boolean,
         val splits: ImmutableList<ShotRecord>,
         val metrics: CalculateShotSplitsUseCase.SplitMetrics
@@ -58,10 +75,13 @@ sealed interface ShotTimerUiAction {
     data class SelectParTime(val parTimeMs: Long?) : ShotTimerUiAction
     data class SelectRangeEnvironment(val env: RangeEnvironment) : ShotTimerUiAction
     data class SelectOperatingMode(val mode: TimerOperatingMode) : ShotTimerUiAction
+    data class SelectDrillPreset(val preset: DrillPreset) : ShotTimerUiAction
     data class SelectProfile(val profile: ShootingProfile) : ShotTimerUiAction
     data class SelectGunTypePreset(val preset: GunTypePreset) : ShotTimerUiAction
     data class SetCustomRifle(val rifleName: String, val caliberName: String) : ShotTimerUiAction
     data object ClearRifleSelection : ShotTimerUiAction
+    data object StartSensitivityTest : ShotTimerUiAction
+    data object StopSensitivityTest : ShotTimerUiAction
     data class SaveSession(val title: String, val notes: String, val linkTargetAnalysisId: String?) : ShotTimerUiAction
 }
 
@@ -69,88 +89,66 @@ class ShotTimerViewModel(
     private val saveSessionUseCase: SaveShotTimerSessionUseCase,
     private val calculateShotSplitsUseCase: CalculateShotSplitsUseCase,
     private val selectActiveProfileUseCase: SelectActiveProfileUseCase,
+    private val appSnackbarManager: AppSnackbarManager,
+    savedStateHandle: SavedStateHandle,
     getShootingProfilesUseCase: GetShootingProfilesUseCase,
     observeActiveProfileUseCase: ObserveActiveProfileUseCase,
     observeUserSettingsUseCase: ObserveUserSettingsUseCase
 ) : ViewModel() {
 
-    private var timerService: ShotTimerService? = null
-    private val serviceTimerState = MutableStateFlow<TimerState>(TimerState.Idle)
+    val configManager = ShotTimerConfigManager(savedStateHandle)
+    val serviceCoordinator = ShotTimerServiceCoordinator()
 
-    private val delayModeFlow = MutableStateFlow(StartDelayMode.RANDOM_1_3S)
-    private val sensitivityFlow = MutableStateFlow(0.80f)
-    private val lockoutFlow = MutableStateFlow(100)
-    private val parTimeFlow = MutableStateFlow<Long?>(null)
-    private val rangeEnvFlow = MutableStateFlow(RangeEnvironment.OUTDOOR_FAST)
-    private val opModeFlow = MutableStateFlow(TimerOperatingMode.LIVE_FIRE)
-    private val customRifleNameFlow = MutableStateFlow<String?>(null)
-    private val customCaliberNameFlow = MutableStateFlow<String?>(null)
+    private val profilesFlow = combine(
+        observeActiveProfileUseCase(),
+        getShootingProfilesUseCase()
+    ) { active, available ->
+        ShotTimerProfileState(
+            activeProfile = active,
+            availableProfiles = available.toImmutableList()
+        )
+    }
 
     fun bindService(service: ShotTimerService) {
-        timerService = service
-        viewModelScope.launch {
-            service.timerState.collect { state ->
-                serviceTimerState.value = state
-            }
-        }
+        serviceCoordinator.bindService(service, viewModelScope)
     }
 
     fun unbindService() {
-        timerService = null
+        serviceCoordinator.unbindService()
     }
 
     val uiState: StateFlow<ShotTimerUiState> = combine(
-        serviceTimerState,
-        observeActiveProfileUseCase(),
-        getShootingProfilesUseCase(),
-        observeUserSettingsUseCase(),
-        delayModeFlow,
-        sensitivityFlow,
-        lockoutFlow,
-        parTimeFlow,
-        rangeEnvFlow,
-        opModeFlow,
-        customRifleNameFlow,
-        customCaliberNameFlow
-    ) { params ->
-        val timerState = params[0] as TimerState
-        val activeProfile = params[1] as? ShootingProfile
-        @Suppress("UNCHECKED_CAST")
-        val availableProfiles = (params[2] as? List<ShootingProfile>)?.toImmutableList() ?: persistentListOf()
-        val settings = params[3] as com.eli.testai.core.model.UserSettings
-        val delayMode = params[4] as StartDelayMode
-        val sensitivity = params[5] as Float
-        val lockoutMs = params[6] as Int
-        val parTime = params[7] as? Long
-        val rangeEnv = params[8] as RangeEnvironment
-        val opMode = params[9] as TimerOperatingMode
-        val customRifleName = params[10] as? String
-        val customCaliberName = params[11] as? String
+        serviceCoordinator.serviceState,
+        configManager.configFlow,
+        profilesFlow,
+        observeUserSettingsUseCase()
+    ) { service, config, profiles, settings ->
+        val isCustomRifle = config.customRifleName != null
+        val displayRifleName = config.customRifleName ?: profiles.activeProfile?.title
+        val displayCaliberName = config.customCaliberName ?: profiles.activeProfile?.caliberName
 
-        val isCustomRifle = customRifleName != null
-        val displayRifleName = customRifleName ?: activeProfile?.title
-        val displayCaliberName = customCaliberName ?: activeProfile?.caliberName
-
-        val splits = when (timerState) {
-            is TimerState.Recording -> timerState.currentSplits
-            is TimerState.Stopped -> timerState.splits
+        val splits = when (val state = service.timerState) {
+            is TimerState.Recording -> state.currentSplits
+            is TimerState.Stopped -> state.splits
             else -> emptyList()
         }
         val metrics = calculateShotSplitsUseCase.calculate(splits)
 
         ShotTimerUiState.Ready(
-            timerState = timerState,
-            activeProfile = activeProfile,
+            timerState = service.timerState,
+            activeProfile = profiles.activeProfile,
             displayRifleName = displayRifleName,
             displayCaliberName = displayCaliberName,
             isCustomRifle = isCustomRifle,
-            availableProfiles = availableProfiles,
-            sensitivityThreshold = sensitivity,
-            echoLockoutMs = lockoutMs,
-            delayMode = delayMode,
-            parTimeMillis = parTime,
-            rangeEnvironment = rangeEnv,
-            operatingMode = opMode,
+            availableProfiles = profiles.availableProfiles,
+            sensitivityThreshold = config.sensitivityThreshold,
+            echoLockoutMs = config.echoLockoutMs,
+            delayMode = config.delayMode,
+            parTimeMillis = config.parTimeMillis,
+            rangeEnvironment = config.rangeEnvironment,
+            operatingMode = config.operatingMode,
+            drillPreset = config.drillPreset,
+            liveRms = service.liveRms,
             highVisHud = settings.highVisRangeHudEnabled,
             splits = splits.toImmutableList(),
             metrics = metrics
@@ -171,8 +169,10 @@ class ShotTimerViewModel(
             parTimeMillis = null,
             rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
             operatingMode = TimerOperatingMode.LIVE_FIRE,
+            drillPreset = DrillPreset.FREE_PRACTICE,
+            liveRms = 0.0f,
             highVisHud = false,
-            splits = emptyList<ShotRecord>().toImmutableList(),
+            splits = persistentListOf(),
             metrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L)
         )
     )
@@ -180,58 +180,43 @@ class ShotTimerViewModel(
     fun onAction(action: ShotTimerUiAction) {
         when (action) {
             ShotTimerUiAction.StartTimer -> {
-                val delayMs = when (delayModeFlow.value) {
+                val currentConfig = configManager.config
+                val delayMs = when (currentConfig.delayMode) {
                     StartDelayMode.RANDOM_1_3S -> Random.nextLong(1000, 3000)
                     StartDelayMode.FIXED_2S -> 2000L
                     StartDelayMode.FIXED_3S -> 3000L
                     StartDelayMode.INSTANT_0S -> 0L
                 }
-                timerService?.startTimerStage(
+                serviceCoordinator.timerService?.startTimerStage(
                     delayMs = delayMs,
-                    sensitivity = sensitivityFlow.value,
-                    lockoutMs = lockoutFlow.value,
-                    parTimeMs = parTimeFlow.value,
-                    rangeEnvironment = rangeEnvFlow.value,
-                    operatingMode = opModeFlow.value
+                    sensitivity = currentConfig.sensitivityThreshold,
+                    lockoutMs = currentConfig.echoLockoutMs,
+                    parTimeMs = currentConfig.parTimeMillis,
+                    rangeEnvironment = currentConfig.rangeEnvironment,
+                    operatingMode = currentConfig.operatingMode
                 )
             }
-            ShotTimerUiAction.StopTimer -> timerService?.stopTimerStage()
+            ShotTimerUiAction.StopTimer -> serviceCoordinator.timerService?.stopTimerStage()
             ShotTimerUiAction.ResetTimer -> {
-                timerService?.stopTimerStage()
-                serviceTimerState.value = TimerState.Idle
+                serviceCoordinator.resetTimerState()
             }
-            is ShotTimerUiAction.SelectDelayMode -> delayModeFlow.value = action.mode
-            is ShotTimerUiAction.SelectSensitivity -> sensitivityFlow.value = action.threshold
-            is ShotTimerUiAction.SelectLockout -> lockoutFlow.value = action.lockoutMs
-            is ShotTimerUiAction.SelectParTime -> parTimeFlow.value = action.parTimeMs
-            is ShotTimerUiAction.SelectRangeEnvironment -> rangeEnvFlow.value = action.env
-            is ShotTimerUiAction.SelectOperatingMode -> opModeFlow.value = action.mode
-            is ShotTimerUiAction.SelectGunTypePreset -> {
-                val presetName = when (action.preset) {
-                    GunTypePreset.AR15 -> "AR-15 / M4"
-                    GunTypePreset.AR10 -> "AR-10 / SR-25"
-                    GunTypePreset.BOLT_ACTION -> "Bolt-Action Precision"
-                    GunTypePreset.AK47 -> "AK-47 / AKM"
-                    GunTypePreset.HANDGUN -> "Handgun / Pistol"
-                    GunTypePreset.HANDGUN_RMR -> "Handgun + RDS"
-                    GunTypePreset.PCC -> "Pistol Caliber Carbine"
-                    GunTypePreset.RIMFIRE -> "Rimfire .22 LR"
-                    GunTypePreset.SHOTGUN_SLUG -> "Shotgun"
-                }
-                customRifleNameFlow.value = presetName
-                customCaliberNameFlow.value = action.preset.defaultCaliber.name.replace("CAL_", "").replace("_", " ")
+            is ShotTimerUiAction.SelectDelayMode -> configManager.setDelayMode(action.mode)
+            is ShotTimerUiAction.SelectSensitivity -> {
+                configManager.setSensitivity(action.threshold)
+                serviceCoordinator.timerService?.startSensitivityMonitoring(action.threshold)
             }
-            is ShotTimerUiAction.SetCustomRifle -> {
-                customRifleNameFlow.value = action.rifleName.trim().ifBlank { "Custom Firearm" }
-                customCaliberNameFlow.value = action.caliberName.trim().ifBlank { null }
-            }
-            ShotTimerUiAction.ClearRifleSelection -> {
-                customRifleNameFlow.value = null
-                customCaliberNameFlow.value = null
-            }
+            is ShotTimerUiAction.SelectLockout -> configManager.setLockout(action.lockoutMs)
+            is ShotTimerUiAction.SelectParTime -> configManager.setParTime(action.parTimeMs)
+            is ShotTimerUiAction.SelectRangeEnvironment -> configManager.setRangeEnvironment(action.env)
+            is ShotTimerUiAction.SelectOperatingMode -> configManager.setOperatingMode(action.mode)
+            is ShotTimerUiAction.SelectDrillPreset -> configManager.setDrillPreset(action.preset)
+            ShotTimerUiAction.StartSensitivityTest -> serviceCoordinator.timerService?.startSensitivityMonitoring(configManager.config.sensitivityThreshold)
+            ShotTimerUiAction.StopSensitivityTest -> serviceCoordinator.timerService?.stopSensitivityMonitoring()
+            is ShotTimerUiAction.SelectGunTypePreset -> configManager.setGunTypePreset(action.preset)
+            is ShotTimerUiAction.SetCustomRifle -> configManager.setCustomRifle(action.rifleName, action.caliberName)
+            ShotTimerUiAction.ClearRifleSelection -> configManager.clearRifleSelection()
             is ShotTimerUiAction.SelectProfile -> {
-                customRifleNameFlow.value = null
-                customCaliberNameFlow.value = null
+                configManager.clearRifleSelection()
                 viewModelScope.launch {
                     selectActiveProfileUseCase(action.profile)
                 }
@@ -239,7 +224,8 @@ class ShotTimerViewModel(
             is ShotTimerUiAction.SaveSession -> {
                 val currentState = uiState.value as? ShotTimerUiState.Ready ?: return
                 val session = ShotTimerSession(
-                    title = action.title.ifBlank { "Shot Drill ${java.text.SimpleDateFormat("MMM dd HH:mm", java.util.Locale.getDefault()).format(java.util.Date())}" },
+                    id = UUID.randomUUID().toString(),
+                    title = action.title.ifBlank { "${currentState.drillPreset.displayName} ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}" },
                     timestampEpochMillis = System.currentTimeMillis(),
                     totalTimeMillis = currentState.metrics.totalTimeMs,
                     shotCount = currentState.splits.size,
@@ -259,11 +245,54 @@ class ShotTimerViewModel(
                     shots = currentState.splits
                 )
                 viewModelScope.launch {
-                    saveSessionUseCase(session)
-                    onAction(ShotTimerUiAction.ResetTimer)
+                    when (saveSessionUseCase(session)) {
+                        is Result.Success -> {
+                            appSnackbarManager.showMessage(UiSnackbar.Success("Drill session saved successfully"))
+                            onAction(ShotTimerUiAction.ResetTimer)
+                        }
+                        is Result.Error -> {
+                            appSnackbarManager.showMessage(UiSnackbar.Error("Failed to save drill session"))
+                        }
+                    }
                 }
             }
         }
     }
-}
 
+    fun generateFormattedShareText(state: ShotTimerUiState.Ready): String {
+        val sb = StringBuilder()
+        sb.appendLine("🎯 BallisticSpec Shot Timer Report")
+        sb.appendLine("Drill: ${state.drillPreset.displayName}")
+        if (state.displayRifleName != null) {
+            val caliber = state.displayCaliberName?.let { " ($it)" } ?: ""
+            sb.appendLine("Firearm: ${state.displayRifleName}$caliber")
+        }
+        val totalSec = String.format(Locale.US, "%.2fs", state.metrics.totalTimeMs / 1000.0)
+        sb.appendLine("Total Time: $totalSec | Shots: ${state.splits.size}")
+        if (state.metrics.firstShotMs > 0) {
+            val drawSec = String.format(Locale.US, "%.2fs", state.metrics.firstShotMs / 1000.0)
+            sb.appendLine("Draw (1st Shot): $drawSec")
+        }
+        if (state.metrics.bestSplitMs > 0) {
+            val bestSec = String.format(Locale.US, "%.2fs", state.metrics.bestSplitMs / 1000.0)
+            val avgSec = String.format(Locale.US, "%.2fs", state.metrics.avgSplitMs / 1000.0)
+            sb.appendLine("Best Split: $bestSec | Avg Split: $avgSec")
+        }
+        if (state.parTimeMillis != null) {
+            val parSec = String.format(Locale.US, "%.2fs", state.parTimeMillis / 1000.0)
+            sb.appendLine("Par Time: $parSec")
+        }
+        sb.appendLine("\nSplits Breakdown:")
+        state.splits.forEach { shot ->
+            val splitSec = if (shot.shotNumber == 1) {
+                String.format(Locale.US, "%.2fs (1st)", shot.splitTimeMillis / 1000.0)
+            } else {
+                String.format(Locale.US, "+%.2fs", shot.splitTimeMillis / 1000.0)
+            }
+            val totalTime = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
+            val lateTag = if (shot.isLate) " [LATE]" else ""
+            sb.appendLine("Shot #${shot.shotNumber}: $splitSec -> Total: $totalTime$lateTag")
+        }
+        return sb.toString()
+    }
+}

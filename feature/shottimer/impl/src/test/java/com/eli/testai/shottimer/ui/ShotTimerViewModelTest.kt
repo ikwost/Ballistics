@@ -28,6 +28,7 @@ import org.junit.Before
 import org.junit.Test
 
 import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotRecord
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 
@@ -65,10 +66,15 @@ class ShotTimerViewModelTest {
         every { observeUserSettingsUseCase() } returns flowOf(UserSettings())
         coEvery { saveSessionUseCase(any()) } returns Result.Success(Unit)
 
+        val savedStateHandle = androidx.lifecycle.SavedStateHandle()
+        val appSnackbarManager = com.eli.testai.core.ui.AppSnackbarManager()
+
         viewModel = ShotTimerViewModel(
             saveSessionUseCase = saveSessionUseCase,
             calculateShotSplitsUseCase = calculateShotSplitsUseCase,
             selectActiveProfileUseCase = selectActiveProfileUseCase,
+            appSnackbarManager = appSnackbarManager,
+            savedStateHandle = savedStateHandle,
             getShootingProfilesUseCase = getShootingProfilesUseCase,
             observeActiveProfileUseCase = observeActiveProfileUseCase,
             observeUserSettingsUseCase = observeUserSettingsUseCase
@@ -164,6 +170,50 @@ class ShotTimerViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         coVerify { saveSessionUseCase(match { it.title == "Test Drill" && it.notes == "Good splits" }) }
+    }
+
+    @Test
+    fun testSelectDrillPresetUpdatesPresetAndParTime() = runTest(testDispatcher) {
+        viewModel.uiState.test {
+            awaitItem() // initial
+            awaitItem() // loaded
+
+            viewModel.onAction(ShotTimerUiAction.SelectDrillPreset(com.eli.testai.core.model.DrillPreset.BILL_DRILL))
+            val state = awaitItem() as ShotTimerUiState.Ready
+            assertEquals(com.eli.testai.core.model.DrillPreset.BILL_DRILL, state.drillPreset)
+            assertEquals(3000L, state.parTimeMillis)
+        }
+    }
+
+    @Test
+    fun testGenerateFormattedShareTextProducesCleanReport() = runTest(testDispatcher) {
+        val shot1 = ShotRecord(id = "s1", sessionId = "sess", shotNumber = 1, splitTimeMillis = 1100L, absoluteTimeMillis = 1100L)
+        val shot2 = ShotRecord(id = "s2", sessionId = "sess", shotNumber = 2, splitTimeMillis = 200L, absoluteTimeMillis = 1300L)
+        val readyState = ShotTimerUiState.Ready(
+            timerState = TimerState.Stopped(1300L, 2, listOf(shot1, shot2)),
+            activeProfile = null,
+            displayRifleName = "AR-15",
+            displayCaliberName = "5.56 NATO",
+            isCustomRifle = true,
+            availableProfiles = kotlinx.collections.immutable.persistentListOf(),
+            sensitivityThreshold = 0.80f,
+            echoLockoutMs = 100,
+            delayMode = StartDelayMode.FIXED_2S,
+            parTimeMillis = 2000L,
+            rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+            operatingMode = TimerOperatingMode.LIVE_FIRE,
+            drillPreset = com.eli.testai.core.model.DrillPreset.BILL_DRILL,
+            liveRms = 0.0f,
+            highVisHud = false,
+            splits = listOf(shot1, shot2).let { kotlinx.collections.immutable.persistentListOf(shot1, shot2) },
+            metrics = CalculateShotSplitsUseCase.SplitMetrics(1300L, 1100L, 200L, 200L, 200L)
+        )
+
+        val report = viewModel.generateFormattedShareText(readyState)
+        org.junit.Assert.assertTrue(report.contains("🎯 BallisticSpec Shot Timer Report"))
+        org.junit.Assert.assertTrue(report.contains("Bill Drill"))
+        org.junit.Assert.assertTrue(report.contains("AR-15 (5.56 NATO)"))
+        org.junit.Assert.assertTrue(report.contains("Total Time: 1.30s"))
     }
 }
 

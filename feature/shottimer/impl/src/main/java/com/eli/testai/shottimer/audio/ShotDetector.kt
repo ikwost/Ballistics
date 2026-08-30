@@ -4,7 +4,6 @@ import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.TimerOperatingMode
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.sqrt
@@ -16,7 +15,10 @@ data class ShotDetectionEvent(
 
 class ShotDetector {
     private val _shotEvents = MutableSharedFlow<ShotDetectionEvent>(extraBufferCapacity = 64)
-    val shotEvents: SharedFlow<ShotDetectionEvent> = _shotEvents.asSharedFlow()
+    val shotEvents: SharedFlow<ShotDetectionEvent> = _shotEvents
+
+    private val _liveRmsFlow = MutableSharedFlow<Float>(extraBufferCapacity = 1)
+    val liveRmsFlow: SharedFlow<Float> = _liveRmsFlow
 
     @Volatile var isArmed: Boolean = false
     @Volatile var minShotNanoTime: Long = 0L
@@ -36,32 +38,63 @@ class ShotDetector {
         blankUntilNanoTime = maxOf(blankUntilNanoTime, nanoTime)
     }
 
+    fun armDetection(minNanoTime: Long) {
+        minShotNanoTime = minNanoTime
+        blankUntilNanoTime = maxOf(blankUntilNanoTime, minNanoTime)
+        isArmed = true
+    }
+
     fun processChunk(samples: ShortArray, count: Int, chunkNanoTime: Long, sampleRate: Int) {
-        if (!isArmed || count == 0 || chunkNanoTime < minShotNanoTime || chunkNanoTime < blankUntilNanoTime) return
+        if (count == 0) return
 
         var sumSquare = 0.0
         var maxSlope = 0.0
+        var peakSampleIndex = 0
+        var maxSampleMagnitude = 0.0
+        var hasHardClipping = false
 
         for (i in 0 until count) {
             val raw = samples[i] / 32768.0
+            val absRaw = abs(raw)
+            if (absRaw > maxSampleMagnitude) {
+                maxSampleMagnitude = absRaw
+                peakSampleIndex = i
+            }
+            if (abs(samples[i].toInt()) >= 31000) {
+                hasHardClipping = true
+            }
+
             // 50Hz DC Blocker: y[n] = x[n] - x[n-1] + 0.995 * y[n-1]
             val filtered = raw - lastDcSample + 0.995 * lastDcOutput
+            sumSquare += filtered * filtered
+
+            val slope = abs(filtered - lastDcOutput)
+            if (slope > maxSlope) {
+                maxSlope = slope
+            }
+
             lastDcSample = raw
             lastDcOutput = filtered
-
-            sumSquare += filtered * filtered
-            if (i > 0) {
-                val slope = abs(filtered - (samples[i - 1] / 32768.0))
-                if (slope > maxSlope) maxSlope = slope
-            }
         }
 
         val chunkRms = sqrt(sumSquare / count).toFloat()
 
-        // Continuous Dynamic Noise Floor Tracking (CNFT)
-        noiseFloorRms = 0.999 * noiseFloorRms + 0.001 * chunkRms
+        // Expose live RMS for VU calibration meter (even when disarmed)
+        _liveRmsFlow.tryEmit(chunkRms)
 
-        val elapsedSinceLastShotMs = (chunkNanoTime - lastShotNanoTime) / 1_000_000L
+        if (!isArmed || chunkNanoTime < minShotNanoTime || chunkNanoTime < blankUntilNanoTime) {
+            return
+        }
+
+        // Continuous Dynamic Noise Floor Tracking (Gated so gunshots never elevate baseline)
+        if (chunkRms < (sensitivityThreshold * 0.5f)) {
+            noiseFloorRms = 0.999 * noiseFloorRms + 0.001 * chunkRms
+        }
+
+        // Sub-sample nanosecond mapping: map peak sample index k to exact time
+        val exactShotNanoTime = chunkNanoTime + (peakSampleIndex.toLong() * 1_000_000_000L / sampleRate)
+        val elapsedSinceLastShotNano = exactShotNanoTime - lastShotNanoTime
+        val elapsedSinceLastShotMs = elapsedSinceLastShotNano / 1_000_000L
 
         // Adaptive Exponential Decay Threshold
         val decayTau = when (rangeEnvironment) {
@@ -78,17 +111,19 @@ class ShotDetector {
 
         val requiredThreshold = maxOf(dynamicDecayThreshold, (noiseFloorRms * 4.0).toFloat())
 
-        // Detection condition: RMS threshold + steep rise-time slope (>0.12 for live fire, >0.03 for dry fire)
+        // Detection condition: RMS threshold or hard clipping rail + steep rise-time slope
         val isTransientSlopeValid = if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
-            maxSlope >= 0.12f
+            maxSlope >= 0.12f || (hasHardClipping && maxSlope >= 0.08f)
         } else {
             maxSlope >= 0.03f // Dry fire striker/hammer click
         }
 
-        if (elapsedSinceLastShotMs >= echoLockoutMs && chunkRms >= requiredThreshold && isTransientSlopeValid) {
-            lastShotNanoTime = chunkNanoTime
-            lastPeakRms = chunkRms
-            _shotEvents.tryEmit(ShotDetectionEvent(chunkNanoTime, chunkRms))
+        val isEnergySufficient = chunkRms >= requiredThreshold || (hasHardClipping && chunkRms >= (requiredThreshold * 0.75f))
+
+        if (elapsedSinceLastShotMs >= echoLockoutMs && isEnergySufficient && isTransientSlopeValid) {
+            lastShotNanoTime = exactShotNanoTime
+            lastPeakRms = maxOf(chunkRms, maxSampleMagnitude.toFloat())
+            _shotEvents.tryEmit(ShotDetectionEvent(exactShotNanoTime, lastPeakRms))
         }
     }
 

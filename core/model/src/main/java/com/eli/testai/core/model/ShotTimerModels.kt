@@ -25,6 +25,23 @@ enum class TimerOperatingMode {
 }
 
 @Serializable
+enum class DrillPreset(
+    val displayName: String,
+    val description: String,
+    val targetShots: Int?,
+    val defaultParMs: Long?
+) {
+    FREE_PRACTICE("Free Practice", "Unrestricted shot recording", null, null),
+    BILL_DRILL("Bill Drill", "6 shots rapid fire at 7 yards", 6, 3000L),
+    EL_PRESIDENTE("El Presidente", "12 shots (6 shots, reload, 6 shots)", 12, 10000L),
+    MOZAMBIQUE("Mozambique Drill", "3 shots (2 body, 1 head failure drill)", 3, 2500L),
+    FAST_DRILL("FAST Drill", "6 shots (2 head, slide-lock reload, 4 body)", 6, 5000L),
+    STEEL_CHALLENGE("Steel Challenge", "5 shots string on steel plates", 5, 3500L),
+    DRAW_FIRST_SHOT("Draw & 1st Shot", "1 shot from holster reaction test", 1, 1500L),
+    CUSTOM("Custom Drill", "User-defined target drills", null, null)
+}
+
+@Serializable
 sealed interface TimerState {
     @Serializable
     data object Idle : TimerState

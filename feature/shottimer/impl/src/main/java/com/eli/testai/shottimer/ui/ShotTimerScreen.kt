@@ -10,9 +10,9 @@ import android.os.Build
 import android.os.IBinder
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +28,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -40,9 +39,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -53,9 +53,11 @@ import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.TimerState
 import com.eli.testai.shottimer.service.ShotTimerService
 import com.eli.testai.shottimer.ui.components.DelayModeDialog
+import com.eli.testai.shottimer.ui.components.DrillPresetsDialog
 import com.eli.testai.shottimer.ui.components.LockoutDialog
 import com.eli.testai.shottimer.ui.components.OperatingModeDialog
 import com.eli.testai.shottimer.ui.components.ParTimeDialog
+import com.eli.testai.shottimer.ui.components.ProfileSelectionDialog
 import com.eli.testai.shottimer.ui.components.RangeEnvDialog
 import com.eli.testai.shottimer.ui.components.SaveSessionDialog
 import com.eli.testai.shottimer.ui.components.SensitivityDialog
@@ -63,10 +65,6 @@ import com.eli.testai.shottimer.ui.components.ShotSplitTable
 import com.eli.testai.shottimer.ui.components.ShotTimerLiveDisplay
 import com.eli.testai.shottimer.ui.components.ShotTimerSetupBar
 import org.koin.androidx.compose.koinViewModel
-
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
-import com.eli.testai.shottimer.ui.components.ProfileSelectionDialog
 
 @Composable
 fun ShotTimerRoute(
@@ -107,6 +105,15 @@ fun ShotTimerRoute(
             ShotTimerScreen(
                 state = state,
                 onAction = viewModel::onAction,
+                onShareClick = {
+                    val shareText = viewModel.generateFormattedShareText(state)
+                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                        putExtra(Intent.EXTRA_TEXT, shareText)
+                        type = "text/plain"
+                    }
+                    val shareIntent = Intent.createChooser(sendIntent, "Share Shot Timer Drill")
+                    context.startActivity(shareIntent)
+                },
                 onNavigateBack = onNavigateBack,
                 onNavigateToHistory = onNavigateToHistory,
                 onNavigateToFavorites = onNavigateToFavorites,
@@ -120,6 +127,7 @@ fun ShotTimerRoute(
 fun ShotTimerScreen(
     state: ShotTimerUiState.Ready,
     onAction: (ShotTimerUiAction) -> Unit,
+    onShareClick: () -> Unit,
     onNavigateBack: () -> Unit,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
@@ -128,6 +136,7 @@ fun ShotTimerScreen(
     val context = LocalContext.current
 
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showDrillDialog by remember { mutableStateOf(false) }
     var showSaveDialog by remember { mutableStateOf(false) }
     var showDelayDialog by remember { mutableStateOf(false) }
     var showModeDialog by remember { mutableStateOf(false) }
@@ -179,7 +188,22 @@ fun ShotTimerScreen(
                 title = "Shot Timer",
                 onBackClick = onNavigateBack,
                 actions = {
-                    IconButton(onClick = onNavigateToHistory) {
+                    if (state.splits.isNotEmpty()) {
+                        IconButton(
+                            onClick = onShareClick,
+                            modifier = Modifier.semantics { contentDescription = "Share" }
+                        ) {
+                            Icon(
+                                imageVector = BallisticIcons.Share,
+                                contentDescription = "Share",
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    IconButton(
+                        onClick = onNavigateToHistory,
+                        modifier = Modifier.semantics { contentDescription = "Drill History" }
+                    ) {
                         Icon(
                             imageVector = BallisticIcons.Analytics,
                             contentDescription = "Drill History",
@@ -268,16 +292,16 @@ fun ShotTimerScreen(
                 }
             }
 
-
-
             // Quick Setup Bar
             ShotTimerSetupBar(
+                drillPreset = state.drillPreset,
                 operatingMode = state.operatingMode,
                 delayMode = state.delayMode,
                 rangeEnvironment = state.rangeEnvironment,
                 sensitivityThreshold = state.sensitivityThreshold,
                 echoLockoutMs = state.echoLockoutMs,
                 parTimeMillis = state.parTimeMillis,
+                onOpenDrillDialog = { showDrillDialog = true },
                 onOpenModeDialog = { showModeDialog = true },
                 onOpenDelayDialog = { showDelayDialog = true },
                 onOpenEnvDialog = { showEnvDialog = true },
@@ -309,6 +333,7 @@ fun ShotTimerScreen(
 
             // Controls Bar
             val isRunning = state.timerState is TimerState.Recording || state.timerState is TimerState.Delay || state.timerState is TimerState.Beep
+            val hasRecordedSplits = state.splits.isNotEmpty() && !isRunning
 
             Row(
                 modifier = Modifier
@@ -323,14 +348,15 @@ fun ShotTimerScreen(
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier
-                            .weight(1f)
+                            .fillMaxWidth()
                             .height(56.dp)
+                            .semantics { contentDescription = "STOP DRILL" }
                     ) {
                         Icon(imageVector = BallisticIcons.RemoveCircle, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(text = "STOP DRILL", fontWeight = FontWeight.Black)
                     }
-                } else {
+                } else if (hasRecordedSplits) {
                     Button(
                         onClick = { handleStartClick() },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00C853)),
@@ -338,31 +364,39 @@ fun ShotTimerScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(56.dp)
+                            .semantics { contentDescription = "START" }
                     ) {
                         Icon(imageVector = BallisticIcons.CheckCircle, contentDescription = null, tint = Color.White)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(text = "START", fontWeight = FontWeight.Black, color = Color.White)
-                    }
-                }
-
-                if (state.splits.isNotEmpty()) {
-                    OutlinedButton(
-                        onClick = { onAction(ShotTimerUiAction.ResetTimer) },
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.height(56.dp)
-                    ) {
-                        Icon(imageVector = BallisticIcons.Refresh, contentDescription = "Reset")
                     }
 
                     Button(
                         onClick = { showSaveDialog = true },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.height(56.dp)
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(56.dp)
+                            .semantics { contentDescription = "Save" }
                     ) {
                         Icon(imageVector = BallisticIcons.Save, contentDescription = null)
-                        Spacer(modifier = Modifier.width(6.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(text = "Save", fontWeight = FontWeight.Bold)
+                    }
+                } else {
+                    Button(
+                        onClick = { handleStartClick() },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00C853)),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .semantics { contentDescription = "START" }
+                    ) {
+                        Icon(imageVector = BallisticIcons.CheckCircle, contentDescription = null, tint = Color.White)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(text = "START", fontWeight = FontWeight.Black, color = Color.White)
                     }
                 }
             }
@@ -377,6 +411,14 @@ fun ShotTimerScreen(
                 onAction(ShotTimerUiAction.SaveSession(title, notes, null))
             },
             onDismiss = { showSaveDialog = false }
+        )
+    }
+
+    if (showDrillDialog) {
+        DrillPresetsDialog(
+            currentPreset = state.drillPreset,
+            onSelectPreset = { onAction(ShotTimerUiAction.SelectDrillPreset(it)) },
+            onDismiss = { showDrillDialog = false }
         )
     }
 
@@ -407,7 +449,10 @@ fun ShotTimerScreen(
     if (showSensDialog) {
         SensitivityDialog(
             currentThreshold = state.sensitivityThreshold,
+            liveRms = state.liveRms,
             onSelectThreshold = { onAction(ShotTimerUiAction.SelectSensitivity(it)) },
+            onStartTest = { onAction(ShotTimerUiAction.StartSensitivityTest) },
+            onStopTest = { onAction(ShotTimerUiAction.StopSensitivityTest) },
             onDismiss = { showSensDialog = false }
         )
     }
@@ -441,5 +486,3 @@ fun ShotTimerScreen(
         )
     }
 }
-
-

@@ -1,0 +1,91 @@
+package com.eli.testai.shottimer.ui.state
+
+import androidx.lifecycle.SavedStateHandle
+import com.eli.testai.core.model.DrillPreset
+import com.eli.testai.core.model.GunTypePreset
+import com.eli.testai.core.model.RangeEnvironment
+import com.eli.testai.core.model.StartDelayMode
+import com.eli.testai.core.model.TimerOperatingMode
+import com.eli.testai.core.ui.serializedState
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class ShotTimerConfig(
+    val delayMode: StartDelayMode = StartDelayMode.RANDOM_1_3S,
+    val sensitivityThreshold: Float = 0.80f,
+    val echoLockoutMs: Int = 100,
+    val parTimeMillis: Long? = null,
+    val rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+    val operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE,
+    val drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
+    val customRifleName: String? = null,
+    val customCaliberName: String? = null
+)
+
+class ShotTimerConfigManager(
+    savedStateHandle: SavedStateHandle
+) {
+    var config: ShotTimerConfig by savedStateHandle.serializedState("shot_timer_config") {
+        ShotTimerConfig()
+    }
+        private set
+
+    val configFlow: StateFlow<ShotTimerConfig>
+        field = MutableStateFlow(config)
+
+    private inline fun updateConfig(block: (ShotTimerConfig) -> ShotTimerConfig) {
+        val updated = block(config)
+        config = updated
+        configFlow.value = updated
+    }
+
+    fun setDelayMode(mode: StartDelayMode) = updateConfig { it.copy(delayMode = mode) }
+
+    fun setSensitivity(threshold: Float) = updateConfig { it.copy(sensitivityThreshold = threshold) }
+
+    fun setLockout(lockoutMs: Int) = updateConfig { it.copy(echoLockoutMs = lockoutMs) }
+
+    fun setParTime(parTimeMs: Long?) = updateConfig { it.copy(parTimeMillis = parTimeMs) }
+
+    fun setRangeEnvironment(env: RangeEnvironment) = updateConfig { it.copy(rangeEnvironment = env) }
+
+    fun setOperatingMode(mode: TimerOperatingMode) = updateConfig { it.copy(operatingMode = mode) }
+
+    fun setDrillPreset(preset: DrillPreset) = updateConfig {
+        it.copy(
+            drillPreset = preset,
+            parTimeMillis = preset.defaultParMs ?: it.parTimeMillis
+        )
+    }
+
+    fun setGunTypePreset(preset: GunTypePreset) = updateConfig {
+        val presetName = when (preset) {
+            GunTypePreset.AR15 -> "AR-15 / M4"
+            GunTypePreset.AR10 -> "AR-10 / SR-25"
+            GunTypePreset.BOLT_ACTION -> "Bolt-Action Precision"
+            GunTypePreset.AK47 -> "AK-47 / AKM"
+            GunTypePreset.HANDGUN -> "Handgun / Pistol"
+            GunTypePreset.HANDGUN_RMR -> "Handgun + RDS"
+            GunTypePreset.PCC -> "Pistol Caliber Carbine"
+            GunTypePreset.RIMFIRE -> "Rimfire .22 LR"
+            GunTypePreset.SHOTGUN_SLUG -> "Shotgun"
+        }
+        it.copy(
+            customRifleName = presetName,
+            customCaliberName = preset.defaultCaliber.name.replace("CAL_", "").replace("_", " ")
+        )
+    }
+
+    fun setCustomRifle(name: String, caliber: String) = updateConfig {
+        it.copy(
+            customRifleName = name.trim().ifBlank { "Custom Firearm" },
+            customCaliberName = caliber.trim().ifBlank { null }
+        )
+    }
+
+    fun clearRifleSelection() = updateConfig {
+        it.copy(customRifleName = null, customCaliberName = null)
+    }
+}

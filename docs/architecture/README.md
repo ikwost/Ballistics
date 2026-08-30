@@ -14,6 +14,7 @@ This directory documents the core architectural decisions, design patterns, and 
 | [**ADR-005**](ADR-005-target-canvas-coordinates-gestures-and-homography.md) | Target Canvas Normalized Coordinates, Gesture Transformation, and Perspective Homography | Accepted | 2026-08-27 |
 | [**ADR-006**](ADR-006-exterior-ballistics-simulation-and-sight-geometry.md) | G1 Exterior Ballistics Simulation Engine and Optical Sight Height Geometry | Accepted | 2026-08-27 |
 | [**ADR-007**](ADR-007-navigation3-type-safe-scenes-and-deep-links.md) | Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts | Accepted | 2026-08-27 |
+| [**ADR-008**](ADR-008-acoustic-shot-timer-and-dsp-engine.md) | Acoustic Gunshot Detection DSP Pipeline, HAL Hardware Timing, and Android 14 FGS | Accepted | 2026-08-31 |
 
 ---
 

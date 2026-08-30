@@ -1,0 +1,71 @@
+package com.eli.testai.shottimer.ui.components
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.eli.testai.core.model.TimerOperatingMode
+
+@Composable
+fun OperatingModeDialog(
+    currentMode: TimerOperatingMode,
+    onSelectMode: (TimerOperatingMode) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val modes = listOf(
+        TimerOperatingMode.LIVE_FIRE to "Live Fire (Acoustic Shockwave)",
+        TimerOperatingMode.DRY_FIRE to "Dry Fire (Striker / Hammer Click)"
+    )
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = "Operating Mode", fontWeight = FontWeight.Bold) },
+        text = {
+            Column {
+                modes.forEach { (mode, label) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .selectable(
+                                selected = mode == currentMode,
+                                onClick = {
+                                    onSelectMode(mode)
+                                    onDismiss()
+                                }
+                            )
+                            .padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = mode == currentMode,
+                            onClick = {
+                                onSelectMode(mode)
+                                onDismiss()
+                            }
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(text = label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
