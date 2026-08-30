@@ -119,7 +119,8 @@ enum class TopBarAction(val id: String) {
     BALLISTIC_TABLE("ballistic_table"),
     GRID_TOGGLE("grid"),
     GROUP_ROW_TOGGLE("group_row"),
-    FAVORITES("favorites")
+    FAVORITES("favorites"),
+    SHOT_TIMER("shot_timer")
 }
 
 @Serializable
@@ -147,7 +148,12 @@ data class UserSettings(
     val moaDotColor: DotColorPreset = DotColorPreset.CRIMSON_RED,
     val showImpactNumbersOnCanvas: Boolean = true,
     val hapticFeedbackEnabled: Boolean = true,
-    val autoMagnifierEnabled: Boolean = true
+    val autoMagnifierEnabled: Boolean = true,
+    val defaultTimerSensitivity: Float = 0.80f,
+    val defaultEchoLockoutMs: Int = 100,
+    val defaultStartDelayMode: StartDelayMode = StartDelayMode.RANDOM_1_3S,
+    val defaultParTimeMillis: Long? = null,
+    val highVisRangeHudEnabled: Boolean = false
 ) {
     val unitPreferences: UnitPreferences
         get() = UnitPreferences(
@@ -157,3 +163,4 @@ data class UserSettings(
             velocityUnit = velocityUnit
         )
 }
+

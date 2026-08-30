@@ -24,6 +24,8 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.core.ui.ObserveUserMessages
+import com.eli.testai.shottimer.ui.ShotTimerRoute
+import com.eli.testai.shottimer.ui.history.ShotTimerHistoryRoute
 import com.eli.testai.ui.ballistics.BallisticTableRoute
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
 import com.eli.testai.ui.components.navigation.AppNavigationDrawer
@@ -54,16 +56,21 @@ object AppDestinations {
     data class AddProfile(val profileId: String? = null) : NavKey
     @Serializable
     data object Settings : NavKey
+    @Serializable
+    data object ShotTimer : NavKey
+    @Serializable
+    data object ShotTimerHistory : NavKey
 
     fun fromIntent(intent: Intent?): NavKey {
         val data = intent?.dataString ?: return TargetAnalysis
-        return if (data.contains("ballistics")) {
-            BallisticTable
-        } else {
-            TargetAnalysis
+        return when {
+            data.contains("ballistics") -> BallisticTable
+            data.contains("shottimer") || data.contains("timer") -> ShotTimer
+            else -> TargetAnalysis
         }
     }
 }
+
 
 /**
  * Top-Level App Screen Orchestrator leveraging Jetpack Navigation 3
@@ -189,6 +196,9 @@ fun AppScreenNavigation(
                                 onNavigateToBallisticTable = {
                                     backStack.add(AppDestinations.BallisticTable)
                                 },
+                                onNavigateToShotTimer = {
+                                    backStack.add(AppDestinations.ShotTimer)
+                                },
                                 viewModel = targetViewModel
                             )
                         }
@@ -248,6 +258,28 @@ fun AppScreenNavigation(
                                 }
                             )
                         }
+                        entry<AppDestinations.ShotTimer> {
+                            ShotTimerRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigateToHistory = {
+                                    backStack.add(AppDestinations.ShotTimerHistory)
+                                },
+                                onNavigateToFavorites = {
+                                    backStack.add(AppDestinations.Favorites)
+                                }
+                            )
+                        }
+
+                        entry<AppDestinations.ShotTimerHistory> {
+                            ShotTimerHistoryRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                }
+                            )
+                        }
+
                     }
                 )
             }

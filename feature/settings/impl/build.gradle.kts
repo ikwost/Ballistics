@@ -1,7 +1,7 @@
 plugins {
-    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -23,6 +23,12 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
+}
+
 dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:common"))
@@ -39,7 +45,6 @@ dependencies {
     implementation(libs.koin.compose.navigation3)
 
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material.icons.extended)
@@ -51,4 +56,3 @@ dependencies {
     testImplementation(libs.turbine)
     testImplementation(libs.mockk)
 }
-

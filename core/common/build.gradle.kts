@@ -10,6 +10,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 }
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
+}
+
 dependencies {
     implementation(libs.androidx.annotation)
 }
+

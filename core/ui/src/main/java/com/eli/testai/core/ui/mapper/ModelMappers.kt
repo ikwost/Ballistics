@@ -86,7 +86,9 @@ val TopBarAction.title: String
         TopBarAction.GRID_TOGGLE -> "Grid Overlay Toggle"
         TopBarAction.GROUP_ROW_TOGGLE -> "Shot Group Bar Toggle"
         TopBarAction.FAVORITES -> "Favorites Profiles"
+        TopBarAction.SHOT_TIMER -> "Shot Timer"
     }
+
 
 val CalibrationDotStyle.displayName: String
     get() = when (this) {

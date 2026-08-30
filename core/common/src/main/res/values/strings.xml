@@ -471,5 +471,23 @@
     <string name="menu_default_profile">Default Profile</string>
     <string name="menu_tap_select_profile">Tap to select profile</string>
     <string name="app_subtitle">Ballistics &amp; Group Analysis</string>
+    <string name="menu_shot_timer">Shot Timer</string>
+    <string name="shot_timer_title">Shot Timer</string>
+    <string name="shot_timer_history_title">Shot Drill History</string>
+    <string name="shot_timer_start">START</string>
+    <string name="shot_timer_stop">STOP DRILL</string>
+    <string name="shot_timer_save">Save Drill</string>
+    <string name="shot_timer_ready">READY</string>
+    <string name="shot_timer_standby">STANDBY</string>
+    <string name="shot_timer_beep">BEEP</string>
+    <string name="shot_timer_recording">RECORDING</string>
+    <string name="shot_timer_finished">FINISHED</string>
+    <string name="shot_timer_split">SPLIT</string>
+    <string name="shot_timer_shots">SHOTS</string>
+    <string name="shot_timer_first_shot">1ST SHOT</string>
+    <string name="shot_timer_best_split">BEST SPLIT</string>
+    <string name="shot_timer_avg_split">AVG SPLIT</string>
+    <string name="shot_timer_par_time">Par Time</string>
 </resources>
+
 

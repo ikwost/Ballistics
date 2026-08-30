@@ -42,7 +42,8 @@ fun TargetAnalysisTopBar(
     onAction: (TargetAnalysisUiAction) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToBallisticTable: (() -> Unit)? = null,
-    onNavigateToFavorites: (() -> Unit)? = null
+    onNavigateToFavorites: (() -> Unit)? = null,
+    onNavigateToShotTimer: (() -> Unit)? = null
 ) {
     var showPhotoDropdown by remember { mutableStateOf(false) }
     var showOverflowMenu by remember { mutableStateOf(false) }
@@ -67,7 +68,8 @@ fun TargetAnalysisTopBar(
                     onLaunchMlKitScanner = onLaunchMlKitScanner,
                     onAction = onAction,
                     onNavigateToBallisticTable = onNavigateToBallisticTable,
-                    onNavigateToFavorites = onNavigateToFavorites
+                    onNavigateToFavorites = onNavigateToFavorites,
+                    onNavigateToShotTimer = onNavigateToShotTimer
                 )
             }
 
@@ -96,6 +98,7 @@ fun TargetAnalysisTopBar(
                                         TopBarAction.GROUP_ROW_TOGGLE -> onAction(TargetAnalysisUiAction.ToggleGroupRow)
                                         TopBarAction.BALLISTIC_TABLE -> onNavigateToBallisticTable?.invoke()
                                         TopBarAction.FAVORITES -> onNavigateToFavorites?.invoke()
+                                        TopBarAction.SHOT_TIMER -> onNavigateToShotTimer?.invoke()
                                     }
                                 }
                             )
@@ -104,6 +107,7 @@ fun TargetAnalysisTopBar(
                 }
             }
         },
+
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
             titleContentColor = MaterialTheme.colorScheme.onSurface,
@@ -126,7 +130,8 @@ private fun RenderTopBarActionIcon(
     onLaunchMlKitScanner: () -> Unit,
     onAction: (TargetAnalysisUiAction) -> Unit,
     onNavigateToBallisticTable: (() -> Unit)?,
-    onNavigateToFavorites: (() -> Unit)? = null
+    onNavigateToFavorites: (() -> Unit)? = null,
+    onNavigateToShotTimer: (() -> Unit)? = null
 ) {
     when (action) {
         TopBarAction.PHOTO_DROPDOWN -> {
@@ -270,6 +275,17 @@ private fun RenderTopBarActionIcon(
                 )
             }
         }
+        TopBarAction.SHOT_TIMER -> {
+            if (onNavigateToShotTimer != null) {
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.Analytics,
+                    contentDescription = action.title,
+                    tint = MaterialTheme.colorScheme.primary,
+                    onClick = onNavigateToShotTimer
+                )
+            }
+        }
     }
 }
+
 

@@ -136,7 +136,9 @@ fun TopBarCustomizationBottomSheet(
                             TopBarAction.GRID_TOGGLE -> BallisticIcons.GridOn
                             TopBarAction.GROUP_ROW_TOGGLE -> BallisticIcons.Layers
                             TopBarAction.FAVORITES -> BallisticIcons.Favorite
+                            TopBarAction.SHOT_TIMER -> BallisticIcons.Analytics
                         }
+
 
                         Surface(
                             shape = MaterialTheme.shapes.medium,

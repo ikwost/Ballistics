@@ -61,6 +61,15 @@ intents:
     adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://target'"
     target_route: "AppDestinations.TargetAnalysis"
 
+  - id: "intent_deeplink_shottimer"
+    description: "Deep link directly to Shot Timer screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.testai/.MainActivity"
+    data_uri: "app://timer"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://timer'"
+    target_route: "AppDestinations.ShotTimer"
+
+
 file_provider_spec:
   authority: "com.eli.testai.fileprovider"
   paths:
@@ -82,7 +91,9 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 | `menu_target_analysis` | `Target Analysis` | Navigates to `TargetAnalysis` |
 | `ballistic_table_title` | `Ballistic Trajectory Table` | Navigates to `BallisticTable` |
 | `favorites_title` | `Favorites` | Navigates to `Favorites` |
+| `menu_shot_timer` | `Shot Timer` | Navigates to `ShotTimer` |
 | `toggle_group_row_cd` | `Toggle shot group bar` | Toggles group tab bar visibility |
+
 | `toggle_grid_cd` | `Toggle target grid overlay` | Toggles canvas grid lines |
 | `menu_add_target_photo` | `Add target picture` | Expands nested photo options |
 | `scan_target_mlkit` | `Scan Target (Google ML Kit)` | Launches ML Kit Document Scanner |
@@ -468,4 +479,19 @@ states:
         target: "DIALOG_CUSTOMIZE_TOP_BAR"
       - trigger: "tap(btn_reset_defaults)"
         target: "DIALOG_RESET_DEFAULTS"
+
+  - id: "STATE_SHOT_TIMER"
+    nav_key: "AppDestinations.ShotTimer"
+    transitions:
+      - trigger: "tap(back) | back_press"
+        target: "STATE_TARGET_ANALYSIS"
+      - trigger: "tap(history_button)"
+        target: "STATE_SHOT_TIMER_HISTORY"
+
+  - id: "STATE_SHOT_TIMER_HISTORY"
+    nav_key: "AppDestinations.ShotTimerHistory"
+    transitions:
+      - trigger: "tap(back) | back_press"
+        target: "STATE_SHOT_TIMER"
+
 ```

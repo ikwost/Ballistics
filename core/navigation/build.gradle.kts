@@ -1,5 +1,4 @@
 plugins {
-    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.android.library)
 }
 
@@ -17,6 +16,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 }
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
+}
+
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))

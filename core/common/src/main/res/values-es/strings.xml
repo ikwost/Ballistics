@@ -347,6 +347,24 @@
     <string name="unit_fps_with_symbol">Pies/seg (fps)</string>
     <string name="unit_mps_with_symbol">Metros/seg (m/s)</string>
     <string name="velocity_unit_override_label">Unidad de velocidad / rapidez</string>
+    <string name="menu_shot_timer">Temporizador de disparos</string>
+    <string name="shot_timer_title">Temporizador de disparos</string>
+    <string name="shot_timer_history_title">Historial de entrenamientos</string>
+    <string name="shot_timer_start">INICIAR</string>
+    <string name="shot_timer_stop">DETENER</string>
+    <string name="shot_timer_save">Guardar entrenamiento</string>
+    <string name="shot_timer_ready">LISTO</string>
+    <string name="shot_timer_standby">EN ESPERA</string>
+    <string name="shot_timer_beep">PITIDO</string>
+    <string name="shot_timer_recording">GRABANDO</string>
+    <string name="shot_timer_finished">FINALIZADO</string>
+    <string name="shot_timer_split">INTERVALO</string>
+    <string name="shot_timer_shots">DISPAROS</string>
+    <string name="shot_timer_first_shot">1.ER DISPARO</string>
+    <string name="shot_timer_best_split">MEJOR INTERVALO</string>
+    <string name="shot_timer_avg_split">INTERVALO MEDIO</string>
+    <string name="shot_timer_par_time">Tiempo límite (Par)</string>
 </resources>
+
 
 

@@ -1,16 +1,19 @@
 package com.eli.testai
 
 import com.eli.testai.core.ui.AppSnackbarManager
+import com.eli.testai.data.dao.ShotTimerDao
 import com.eli.testai.data.dao.TargetDao
 import com.eli.testai.data.database.TargetDatabase
 import com.eli.testai.data.repository.AndroidImageFileRepository
 import com.eli.testai.data.repository.DefaultActiveSessionRepository
+import com.eli.testai.data.repository.OfflineFirstShotTimerRepository
 import com.eli.testai.data.repository.OfflineFirstTargetRepository
 import com.eli.testai.data.repository.OfflineFirstUserSettingsRepository
 import com.eli.testai.data.scanner.AndroidDocumentScannerEngine
 import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.domain.repository.ActiveSessionRepository
 import com.eli.testai.domain.repository.ImageFileRepository
+import com.eli.testai.domain.repository.ShotTimerRepository
 import com.eli.testai.domain.repository.TargetRepository
 import com.eli.testai.domain.repository.UserSettingsRepository
 import com.eli.testai.domain.scanner.DocumentScannerEngine
@@ -20,6 +23,7 @@ import com.eli.testai.domain.usecase.ApplyUnitSystemPresetUseCase
 import com.eli.testai.domain.usecase.CalculateBallisticTrajectoryUseCase
 import com.eli.testai.domain.usecase.CalculateRiserSightHeightUseCase
 import com.eli.testai.domain.usecase.CalculateShotGroupUseCase
+import com.eli.testai.domain.usecase.CalculateShotSplitsUseCase
 import com.eli.testai.domain.usecase.ChangeTargetDistanceUnitUseCase
 import com.eli.testai.domain.usecase.ChangeTargetGunTypeUseCase
 import com.eli.testai.domain.usecase.ChangeTargetMeasurementUnitUseCase
@@ -29,17 +33,21 @@ import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
 import com.eli.testai.domain.usecase.ClearTargetImpactsUseCase
 import com.eli.testai.domain.usecase.CropTargetDocumentUseCase
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
+import com.eli.testai.domain.usecase.DeleteShotTimerSessionUseCase
 import com.eli.testai.domain.usecase.GetFavoritesUseCase
 import com.eli.testai.domain.usecase.GetProfileByIdUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
+import com.eli.testai.domain.usecase.GetShotTimerSessionByIdUseCase
 import com.eli.testai.domain.usecase.ImportTargetImageUseCase
 import com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.ObserveShotTimerSessionsUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.ResetActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ResetUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
+import com.eli.testai.domain.usecase.SaveShotTimerSessionUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 import com.eli.testai.domain.usecase.SetTargetAimPointUseCase
@@ -50,6 +58,8 @@ import com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase
 import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
 import com.eli.testai.domain.usecase.ValidateAnalysisModeTransitionUseCase
 import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
+import com.eli.testai.shottimer.ui.ShotTimerViewModel
+import com.eli.testai.shottimer.ui.history.ShotTimerHistoryViewModel
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
 import com.eli.testai.ui.ballistics.BallisticUseCases
 import com.eli.testai.ui.favorites.AddEditProfileUseCases
@@ -88,6 +98,7 @@ val appModule = module {
     // DatabaseModule
     single<TargetDatabase> { TargetDatabase.getDatabase(androidContext()) }
     single<TargetDao> { get<TargetDatabase>().targetDao() }
+    single<ShotTimerDao> { get<TargetDatabase>().shotTimerDao() }
 
     // SettingsModule
     single<UserSettingsRepository> { 
@@ -111,14 +122,21 @@ val appModule = module {
         ) 
     }
 
-    // RepositoryModule (TargetRepository & ActiveSessionRepository)
+    // RepositoryModule (TargetRepository & ActiveSessionRepository & ShotTimerRepository)
     single<TargetRepository> { 
         OfflineFirstTargetRepository(
             targetDao = get(),
             ioDispatcher = get(named("IoDispatcher"))
         ) 
     }
+    single<ShotTimerRepository> {
+        OfflineFirstShotTimerRepository(
+            shotTimerDao = get(),
+            ioDispatcher = get(named("IoDispatcher"))
+        )
+    }
     single<ActiveSessionRepository> { DefaultActiveSessionRepository() }
+
 
     // Utilities / UI Stateholders
     factory { TargetImageFileHelper(context = androidContext(), ioDispatcher = get(named("IoDispatcher"))) }
@@ -161,6 +179,11 @@ val appModule = module {
     singleOf(::SetTargetAimPointUseCase)
     singleOf(::AddTargetGroupUseCase)
     single { ImportTargetImageUseCase(imageFileRepository = get(), ioDispatcher = get(named("IoDispatcher"))) }
+    singleOf(::ObserveShotTimerSessionsUseCase)
+    singleOf(::GetShotTimerSessionByIdUseCase)
+    singleOf(::SaveShotTimerSessionUseCase)
+    singleOf(::DeleteShotTimerSessionUseCase)
+    singleOf(::CalculateShotSplitsUseCase)
 
     // Aggregated UseCases
     single {
@@ -242,4 +265,6 @@ val appModule = module {
     viewModelOf(::SettingsViewModel)
     viewModelOf(::TargetAnalysisViewModel)
     viewModelOf(::MainActivityViewModel)
+    viewModelOf(::ShotTimerViewModel)
+    viewModelOf(::ShotTimerHistoryViewModel)
 }

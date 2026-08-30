@@ -1,0 +1,301 @@
+package com.eli.testai.shottimer.service
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Binder
+import android.os.Build
+import android.os.IBinder
+import android.os.PowerManager
+import android.os.SystemClock
+import androidx.core.app.NotificationCompat
+import com.eli.testai.core.common.R
+import com.eli.testai.core.model.RangeEnvironment
+import com.eli.testai.core.model.ShotRecord
+import com.eli.testai.core.model.TimerOperatingMode
+import com.eli.testai.core.model.TimerState
+import com.eli.testai.shottimer.audio.AudioCaptureManager
+import com.eli.testai.shottimer.audio.BuzzerPlayer
+import com.eli.testai.shottimer.audio.ShotDetector
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.util.UUID
+
+class ShotTimerService : Service() {
+
+    private val binder = LocalBinder()
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var stageJob: Job? = null
+
+    private val shotDetector = ShotDetector()
+    private val audioCaptureManager by lazy { AudioCaptureManager(this, shotDetector) }
+    private val buzzerPlayer by lazy { BuzzerPlayer(this) }
+
+    private val _timerState = MutableStateFlow<TimerState>(TimerState.Idle)
+    val timerState: StateFlow<TimerState> = _timerState.asStateFlow()
+
+    private val shotsList = mutableListOf<ShotRecord>()
+    private var startBeepNanoTime = 0L
+    private var currentSessionId = UUID.randomUUID().toString()
+    private var currentParTimeMs: Long? = null
+
+    inner class LocalBinder : Binder() {
+        fun getService(): ShotTimerService = this@ShotTimerService
+    }
+
+    override fun onBind(intent: Intent?): IBinder = binder
+
+    override fun onCreate() {
+        super.onCreate()
+        createNotificationChannel()
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP) {
+            stopTimerStage()
+        }
+        return START_NOT_STICKY
+    }
+
+    fun startTimerStage(
+        delayMs: Long,
+        sensitivity: Float,
+        lockoutMs: Int,
+        parTimeMs: Long?,
+        rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+        operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE
+    ) {
+        stageJob?.cancel()
+        shotsList.clear()
+        currentSessionId = UUID.randomUUID().toString()
+        currentParTimeMs = parTimeMs
+        acquireWakeLock()
+        startForegroundServiceNotification()
+
+        shotDetector.sensitivityThreshold = sensitivity
+        shotDetector.echoLockoutMs = lockoutMs
+        shotDetector.rangeEnvironment = rangeEnvironment
+        shotDetector.operatingMode = operatingMode
+        audioCaptureManager.startCapture(serviceScope)
+
+        stageJob = serviceScope.launch {
+            // Standby Delay
+            _timerState.value = TimerState.Delay(delayMs, delayMs)
+            val step = 100L
+            var remaining = delayMs
+            while (remaining > 0) {
+                delay(step)
+                remaining -= step
+                _timerState.value = TimerState.Delay(maxOf(0L, remaining), delayMs)
+            }
+
+            // Buzzer Sound & Start Timestamp Baseline
+            _timerState.value = TimerState.Beep
+            val buzzerDurationMs = 200
+            val startBlankingMs = 500L
+
+            startBeepNanoTime = SystemClock.elapsedRealtimeNanos()
+            shotDetector.reset()
+            shotDetector.minShotNanoTime = startBeepNanoTime + (startBlankingMs * 1_000_000L)
+            shotDetector.pauseDetectionUntil(shotDetector.minShotNanoTime)
+
+            buzzerPlayer.playStartBuzzer(buzzerDurationMs)
+
+            val remainingBlanking = startBlankingMs - buzzerDurationMs
+            if (remainingBlanking > 0) {
+                delay(remainingBlanking)
+            }
+
+            shotDetector.reset()
+            shotDetector.minShotNanoTime = startBeepNanoTime + (startBlankingMs * 1_000_000L)
+            shotDetector.isArmed = true
+            _timerState.value = TimerState.Recording(0L, 0, emptyList())
+            updateNotification(0, 0L)
+
+            // Schedule Audible Par Beep (Stop Tone)
+            val parJob = if (parTimeMs != null && parTimeMs > 0) {
+                launch {
+                    val delayMs = parTimeMs - ((SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
+                    if (delayMs > 0) {
+                        delay(delayMs)
+                    }
+                    if (_timerState.value is TimerState.Recording) {
+                        val parBeepStartNano = SystemClock.elapsedRealtimeNanos()
+                        val parBlankingMs = 450L
+                        shotDetector.pauseDetectionUntil(parBeepStartNano + (parBlankingMs * 1_000_000L))
+                        buzzerPlayer.playParBuzzer(150)
+                    }
+                }
+            } else null
+
+            // Live Time Ticker Coroutine
+            val tickerJob = launch {
+                while (true) {
+                    delay(40)
+                    if (_timerState.value !is TimerState.Recording) break
+                    val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
+                    val lastShotTime = shotsList.lastOrNull()?.absoluteTimeMillis
+                    val displayTime = if (shotsList.isEmpty()) currentElapsed else (lastShotTime ?: currentElapsed)
+                    _timerState.value = TimerState.Recording(
+                        elapsedMillis = displayTime,
+                        shotCount = shotsList.size,
+                        currentSplits = shotsList.toList()
+                    )
+                }
+            }
+
+            // Collect Shot Events
+            val shotCollectorJob = launch {
+                shotDetector.shotEvents.collect { event ->
+                    val absoluteTimeMs = (event.timestampNanos - startBeepNanoTime) / 1_000_000L
+                    if (absoluteTimeMs < startBlankingMs) {
+                        return@collect
+                    }
+                    if (parTimeMs != null && absoluteTimeMs >= (parTimeMs - 50L) && absoluteTimeMs <= (parTimeMs + 450L)) {
+                        return@collect
+                    }
+                    val splitTimeMs = if (shotsList.isEmpty()) {
+                        absoluteTimeMs
+                    } else {
+                        absoluteTimeMs - shotsList.last().absoluteTimeMillis
+                    }
+                    val isLate = parTimeMs != null && absoluteTimeMs > parTimeMs
+                    val deltaToPar = if (parTimeMs != null) absoluteTimeMs - parTimeMs else null
+
+                    val record = ShotRecord(
+                        id = UUID.randomUUID().toString(),
+                        sessionId = currentSessionId,
+                        shotNumber = shotsList.size + 1,
+                        splitTimeMillis = splitTimeMs,
+                        absoluteTimeMillis = absoluteTimeMs,
+                        peakRms = event.peakRms,
+                        isLate = isLate,
+                        deltaToParMillis = deltaToPar
+                    )
+                    shotsList.add(record)
+                    _timerState.value = TimerState.Recording(absoluteTimeMs, shotsList.size, shotsList.toList())
+                    updateNotification(shotsList.size, absoluteTimeMs)
+                }
+            }
+
+            // Inactivity Watchdog (3 minutes)
+            val startTime = System.currentTimeMillis()
+            while (_timerState.value is TimerState.Recording) {
+                delay(1000)
+                if (System.currentTimeMillis() - startTime > 180_000L && shotsList.isEmpty()) {
+                    stopTimerStage()
+                    break
+                }
+            }
+            parJob?.cancel()
+            tickerJob.cancel()
+            shotCollectorJob.cancel()
+        }
+    }
+
+    fun stopTimerStage() {
+        stageJob?.cancel()
+        audioCaptureManager.stopCapture()
+        releaseWakeLock()
+
+        val totalTime = shotsList.lastOrNull()?.absoluteTimeMillis ?: 0L
+        val isParExceeded = currentParTimeMs != null && totalTime > currentParTimeMs!!
+        _timerState.value = TimerState.Stopped(
+            totalTimeMillis = totalTime,
+            shotCount = shotsList.size,
+            splits = shotsList.toList(),
+            isParExceeded = isParExceeded
+        )
+        updateNotification(shotsList.size, totalTime)
+        stopForeground(STOP_FOREGROUND_DETACH)
+    }
+
+    private fun acquireWakeLock() {
+        if (wakeLock == null) {
+            val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+            wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "BallisticSpec:ShotTimerWakeLock")?.apply {
+                acquire(30 * 60 * 1000L) // 30 minutes max
+            }
+        }
+    }
+
+    private fun releaseWakeLock() {
+        try {
+            wakeLock?.let {
+                if (it.isHeld) it.release()
+            }
+        } catch (_: Exception) {}
+        wakeLock = null
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "Shot Timer Active Session",
+                NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                description = "Shows live status and shot count of active shooting drill"
+            }
+            val manager = getSystemService(NotificationManager::class.java)
+            manager?.createNotificationChannel(channel)
+        }
+    }
+
+    private fun startForegroundServiceNotification() {
+        val notification = buildNotification(0, 0L)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
+    }
+
+    private fun updateNotification(shotCount: Int, elapsedMs: Long) {
+        val manager = getSystemService(NotificationManager::class.java)
+        manager?.notify(NOTIFICATION_ID, buildNotification(shotCount, elapsedMs))
+    }
+
+    private fun buildNotification(shotCount: Int, elapsedMs: Long): Notification {
+        val stopIntent = Intent(this, ShotTimerService::class.java).apply { action = ACTION_STOP }
+        val stopPendingIntent = PendingIntent.getService(this, 1, stopIntent, PendingIntent.FLAG_IMMUTABLE)
+
+        val seconds = elapsedMs / 1000.0
+        val contentText = "Shots: $shotCount | Time: ${String.format(java.util.Locale.US, "%.2f", seconds)}s"
+
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setContentTitle("Shot Timer Active")
+            .setContentText(contentText)
+            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setOngoing(true)
+            .addAction(R.drawable.ic_launcher_foreground, "Stop", stopPendingIntent)
+            .build()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        serviceScope.cancel()
+        audioCaptureManager.stopCapture()
+        releaseWakeLock()
+    }
+
+    companion object {
+        const val CHANNEL_ID = "shot_timer_service_channel"
+        const val NOTIFICATION_ID = 2001
+        const val ACTION_STOP = "com.eli.testai.ACTION_STOP_SHOT_TIMER"
+    }
+}

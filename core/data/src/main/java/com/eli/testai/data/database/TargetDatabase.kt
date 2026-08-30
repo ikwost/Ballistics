@@ -6,17 +6,25 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.eli.testai.data.dao.ShotTimerDao
 import com.eli.testai.data.dao.TargetDao
+import com.eli.testai.data.entity.ShotRecordEntity
+import com.eli.testai.data.entity.ShotTimerSessionEntity
 import com.eli.testai.data.entity.TargetAnalysisEntity
 
 @Database(
-    entities = [TargetAnalysisEntity::class],
-    version = 5,
+    entities = [
+        TargetAnalysisEntity::class,
+        ShotTimerSessionEntity::class,
+        ShotRecordEntity::class
+    ],
+    version = 6,
     exportSchema = false
 )
 abstract class TargetDatabase : RoomDatabase() {
 
     abstract fun targetDao(): TargetDao
+    abstract fun shotTimerDao(): ShotTimerDao
 
     companion object {
         val MIGRATION_3_4 = object : Migration(3, 4) {
@@ -32,6 +40,55 @@ abstract class TargetDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `shot_timer_sessions` (
+                        `id` TEXT NOT NULL PRIMARY KEY,
+                        `title` TEXT NOT NULL,
+                        `timestampEpochMillis` INTEGER NOT NULL,
+                        `totalTimeMillis` INTEGER NOT NULL,
+                        `shotCount` INTEGER NOT NULL,
+                        `firstShotMillis` INTEGER NOT NULL,
+                        `averageSplitMillis` INTEGER NOT NULL,
+                        `bestSplitMillis` INTEGER NOT NULL,
+                        `worstSplitMillis` INTEGER NOT NULL,
+                        `parTimeMillis` INTEGER,
+                        `sensitivityThreshold` REAL NOT NULL,
+                        `echoLockoutMs` INTEGER NOT NULL,
+                        `rangeEnvironmentName` TEXT NOT NULL,
+                        `operatingModeName` TEXT NOT NULL,
+                        `fkProfileId` TEXT,
+                        `profileName` TEXT,
+                        `fkTargetAnalysisId` TEXT,
+                        `isDraft` INTEGER NOT NULL DEFAULT 0,
+                        `notes` TEXT NOT NULL,
+                        FOREIGN KEY(`fkProfileId`) REFERENCES `target_analyses`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL,
+                        FOREIGN KEY(`fkTargetAnalysisId`) REFERENCES `target_analyses`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_shot_timer_sessions_fkProfileId` ON `shot_timer_sessions` (`fkProfileId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_shot_timer_sessions_fkTargetAnalysisId` ON `shot_timer_sessions` (`fkTargetAnalysisId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_shot_timer_sessions_timestampEpochMillis` ON `shot_timer_sessions` (`timestampEpochMillis`)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `shot_records` (
+                        `id` TEXT NOT NULL PRIMARY KEY,
+                        `sessionId` TEXT NOT NULL,
+                        `shotNumber` INTEGER NOT NULL,
+                        `splitTimeMillis` INTEGER NOT NULL,
+                        `absoluteTimeMillis` INTEGER NOT NULL,
+                        `peakRms` REAL NOT NULL,
+                        `isLate` INTEGER NOT NULL DEFAULT 0,
+                        `deltaToParMillis` INTEGER,
+                        FOREIGN KEY(`sessionId`) REFERENCES `shot_timer_sessions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_shot_records_sessionId` ON `shot_records` (`sessionId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_shot_records_shotNumber` ON `shot_records` (`shotNumber`)")
+            }
+        }
+
         @Volatile
         private var INSTANCE: TargetDatabase? = null
 
@@ -42,7 +99,7 @@ abstract class TargetDatabase : RoomDatabase() {
                     TargetDatabase::class.java,
                     "target_analysis_database"
                 )
-                .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                 .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
                 INSTANCE = instance
@@ -51,3 +108,4 @@ abstract class TargetDatabase : RoomDatabase() {
         }
     }
 }
+

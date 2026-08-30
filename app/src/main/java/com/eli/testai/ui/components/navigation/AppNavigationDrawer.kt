@@ -83,8 +83,10 @@ fun AppNavigationDrawer(
         AppDestinations.TargetAnalysis,
         AppDestinations.BallisticTable,
         AppDestinations.Favorites,
+        AppDestinations.ShotTimer,
         AppDestinations.Settings
     )
+
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -264,9 +266,22 @@ fun AppNavigationDrawer(
                         }
                     )
 
+                    BallisticSpecDrawerItem(
+                        label = stringResource(R.string.menu_shot_timer),
+                        icon = BallisticIcons.Analytics,
+                        selected = currentRoute == AppDestinations.ShotTimer,
+                        onClick = {
+                            if (currentRoute != AppDestinations.ShotTimer) {
+                                onNavigateToRoute(AppDestinations.ShotTimer)
+                            }
+                            scope.launch { drawerState.close() }
+                        }
+                    )
+
                     Spacer(modifier = Modifier.height(12.dp))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                     Spacer(modifier = Modifier.height(12.dp))
+
 
                     // --- Section 2: Session & Ballistic Actions ---
                     Text(

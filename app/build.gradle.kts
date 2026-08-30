@@ -67,6 +67,8 @@ dependencies {
     implementation(project(":feature:ballistics:impl"))
     implementation(project(":feature:favorites:impl"))
     implementation(project(":feature:settings:impl"))
+    implementation(project(":feature:shottimer:api"))
+    implementation(project(":feature:shottimer:impl"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

@@ -56,6 +56,7 @@ fun TargetAnalysisRoute(
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToAddProfile: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
+    onNavigateToShotTimer: (() -> Unit)? = null,
     viewModel: TargetAnalysisViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -78,6 +79,7 @@ fun TargetAnalysisRoute(
             }
         },
         onNavigateToBallisticTable = onNavigateToBallisticTable,
+        onNavigateToShotTimer = onNavigateToShotTimer,
         modifier = modifier
     )
 }
@@ -95,7 +97,8 @@ fun TargetAnalysisScreen(
     visibleTopBarActions: List<TopBarAction> = TopBarAction.entries,
     hideInlineMetricButtons: Boolean = false,
     onNavigateToFavorites: (() -> Unit)? = null,
-    onNavigateToBallisticTable: (() -> Unit)? = null
+    onNavigateToBallisticTable: (() -> Unit)? = null,
+    onNavigateToShotTimer: (() -> Unit)? = null
 ) {
     BallisticBackground {
         when (uiState) {
@@ -131,6 +134,7 @@ fun TargetAnalysisScreen(
                     onOpenDrawer = onOpenDrawer,
                     onNavigateToFavorites = onNavigateToFavorites,
                     onNavigateToBallisticTable = onNavigateToBallisticTable,
+                    onNavigateToShotTimer = onNavigateToShotTimer,
                     modifier = modifier
                 )
             }
@@ -148,7 +152,8 @@ private fun TargetAnalysisSuccessContent(
     onOpenDrawer: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
-    onNavigateToBallisticTable: (() -> Unit)? = null
+    onNavigateToBallisticTable: (() -> Unit)? = null,
+    onNavigateToShotTimer: (() -> Unit)? = null
 ) {
     val launcherHolder = rememberTargetImageLaunchers(
         onAction = onAction,
@@ -180,9 +185,11 @@ private fun TargetAnalysisSuccessContent(
                 onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
                 onAction = onAction,
                 onNavigateToBallisticTable = onNavigateToBallisticTable,
-                onNavigateToFavorites = onNavigateToFavorites
+                onNavigateToFavorites = onNavigateToFavorites,
+                onNavigateToShotTimer = onNavigateToShotTimer
             )
         },
+
         snackbarHost = { BallisticSnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
         Column(
