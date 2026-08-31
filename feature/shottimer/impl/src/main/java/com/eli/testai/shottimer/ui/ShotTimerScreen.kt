@@ -80,14 +80,14 @@ fun ShotTimerRoute(
         val serviceIntent = Intent(context, ShotTimerService::class.java)
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
-                val binder = service as? ShotTimerService.LocalBinder
-                binder?.getService()?.let { s ->
-                    viewModel.bindService(s)
+                val controller = service as? com.eli.testai.shottimer.service.ShotTimerController
+                if (controller != null) {
+                    viewModel.bindController(controller)
                 }
             }
 
             override fun onServiceDisconnected(name: ComponentName?) {
-                viewModel.unbindService()
+                viewModel.unbindController()
             }
         }
 
@@ -95,28 +95,13 @@ fun ShotTimerRoute(
 
         onDispose {
             context.unbindService(connection)
-            viewModel.unbindService()
+            viewModel.unbindController()
         }
     }
 
-    val startServiceWithConfig = {
-        val readyState = (uiState as? ShotTimerUiState.Ready)
+    val startServiceAndDrill = {
         val serviceIntent = Intent(context, ShotTimerService::class.java).apply {
-            action = ShotTimerService.ACTION_START_STAGE
-            if (readyState != null) {
-                val delayMs = when (readyState.delayMode) {
-                    StartDelayMode.INSTANT_0S -> 0L
-                    StartDelayMode.FIXED_2S -> 2000L
-                    StartDelayMode.FIXED_3S -> 3000L
-                    StartDelayMode.RANDOM_1_3S -> (1000L + (Math.random() * 2000L).toLong())
-                }
-                putExtra(ShotTimerService.EXTRA_DELAY_MS, delayMs)
-                putExtra(ShotTimerService.EXTRA_SENSITIVITY, readyState.sensitivityThreshold)
-                putExtra(ShotTimerService.EXTRA_LOCKOUT_MS, readyState.echoLockoutMs)
-                readyState.parTimeMillis?.let { putExtra(ShotTimerService.EXTRA_PAR_TIME_MS, it) }
-                putExtra(ShotTimerService.EXTRA_RANGE_ENV, readyState.rangeEnvironment.name)
-                putExtra(ShotTimerService.EXTRA_OPERATING_MODE, readyState.operatingMode.name)
-            }
+            action = ShotTimerService.ACTION_START_FOREGROUND
         }
         ContextCompat.startForegroundService(context, serviceIntent)
         viewModel.onAction(ShotTimerUiAction.StartTimer)
@@ -127,7 +112,7 @@ fun ShotTimerRoute(
     ) { permissions ->
         val recordAudioGranted = permissions[Manifest.permission.RECORD_AUDIO] == true
         if (recordAudioGranted) {
-            startServiceWithConfig()
+            startServiceAndDrill()
         } else {
             appSnackbarManager.showMessage(AppSnackbar.ShotTimer.MicPermissionRequired)
         }
@@ -154,7 +139,7 @@ fun ShotTimerRoute(
         }
 
         if (permissionsToRequest.isEmpty()) {
-            startServiceWithConfig()
+            startServiceAndDrill()
         } else {
             permissionLauncher.launch(permissionsToRequest.toTypedArray())
         }
@@ -242,7 +227,7 @@ fun ShotTimerScreen(
                     .imePadding()
                     .padding(horizontal = 16.dp)
             ) {
-                val isSetupVisible = state.timerState is TimerState.Idle
+                val isSetupVisible = state.timerState is TimerState.Idle || state.timerState is TimerState.Stopped
 
                 AnimatedVisibility(
                     visible = isSetupVisible,

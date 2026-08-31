@@ -9,42 +9,45 @@ class CalculateShotSplitsUseCaseTest {
     private val useCase = CalculateShotSplitsUseCase()
 
     @Test
-    fun testEmptyShotsYieldsZero() {
-        val result = useCase.calculate(emptyList())
-        assertEquals(0L, result.totalTimeMs)
-        assertEquals(0L, result.firstShotMs)
-        assertEquals(0L, result.avgSplitMs)
-        assertEquals(0L, result.bestSplitMs)
-        assertEquals(0L, result.worstSplitMs)
+    fun testEmptyShotsReturnsZeroMetrics() {
+        val metrics = useCase.calculate(emptyList())
+        assertEquals(0L, metrics.totalTimeMs)
+        assertEquals(0L, metrics.firstShotMs)
+        assertEquals(0L, metrics.avgSplitMs)
+        assertEquals(0L, metrics.bestSplitMs)
+        assertEquals(0L, metrics.worstSplitMs)
     }
 
     @Test
     fun testSingleShotMetrics() {
-        val shots = listOf(
-            ShotRecord(sessionId = "s1", shotNumber = 1, splitTimeMillis = 1500L, absoluteTimeMillis = 1500L)
+        val shot = ShotRecord(
+            id = "s1",
+            sessionId = "sess1",
+            shotNumber = 1,
+            splitTimeMillis = 1450L,
+            absoluteTimeMillis = 1450L
         )
-        val result = useCase.calculate(shots)
-        assertEquals(1500L, result.totalTimeMs)
-        assertEquals(1500L, result.firstShotMs)
-        assertEquals(0L, result.avgSplitMs)
-        assertEquals(0L, result.bestSplitMs)
-        assertEquals(0L, result.worstSplitMs)
+        val metrics = useCase.calculate(listOf(shot))
+        assertEquals(1450L, metrics.totalTimeMs)
+        assertEquals(1450L, metrics.firstShotMs)
+        assertEquals(0L, metrics.avgSplitMs)
+        assertEquals(0L, metrics.bestSplitMs)
+        assertEquals(0L, metrics.worstSplitMs)
     }
 
     @Test
-    fun testSplitMetricsWithFiveShots() {
-        val shots = listOf(
-            ShotRecord(sessionId = "s1", shotNumber = 1, splitTimeMillis = 1200L, absoluteTimeMillis = 1200L),
-            ShotRecord(sessionId = "s1", shotNumber = 2, splitTimeMillis = 250L, absoluteTimeMillis = 1450L),
-            ShotRecord(sessionId = "s1", shotNumber = 3, splitTimeMillis = 200L, absoluteTimeMillis = 1650L),
-            ShotRecord(sessionId = "s1", shotNumber = 4, splitTimeMillis = 300L, absoluteTimeMillis = 1950L),
-            ShotRecord(sessionId = "s1", shotNumber = 5, splitTimeMillis = 250L, absoluteTimeMillis = 2200L)
-        )
-        val result = useCase.calculate(shots)
-        assertEquals(2200L, result.totalTimeMs)
-        assertEquals(1200L, result.firstShotMs)
-        assertEquals(250L, result.avgSplitMs) // (250 + 200 + 300 + 250) / 4 = 250
-        assertEquals(200L, result.bestSplitMs)
-        assertEquals(300L, result.worstSplitMs)
+    fun testMultipleShotsCalculatesSplitsCorrectly() {
+        val shot1 = ShotRecord(id = "s1", sessionId = "sess1", shotNumber = 1, splitTimeMillis = 1200L, absoluteTimeMillis = 1200L)
+        val shot2 = ShotRecord(id = "s2", sessionId = "sess1", shotNumber = 2, splitTimeMillis = 250L, absoluteTimeMillis = 1450L)
+        val shot3 = ShotRecord(id = "s3", sessionId = "sess1", shotNumber = 3, splitTimeMillis = 350L, absoluteTimeMillis = 1800L)
+        val shot4 = ShotRecord(id = "s4", sessionId = "sess1", shotNumber = 4, splitTimeMillis = 200L, absoluteTimeMillis = 2000L)
+
+        val metrics = useCase.calculate(listOf(shot1, shot2, shot3, shot4))
+        assertEquals(2000L, metrics.totalTimeMs)
+        assertEquals(1200L, metrics.firstShotMs)
+        // Splits after 1st: 250, 350, 200 -> avg = (250+350+200)/3 = 266L
+        assertEquals(266L, metrics.avgSplitMs)
+        assertEquals(200L, metrics.bestSplitMs)
+        assertEquals(350L, metrics.worstSplitMs)
     }
 }

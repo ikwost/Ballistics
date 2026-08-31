@@ -9,6 +9,7 @@ import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.ui.serializedState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -35,10 +36,12 @@ class ShotTimerConfigManager(
     val configFlow: StateFlow<ShotTimerConfig>
         field = MutableStateFlow(config)
 
-    private inline fun updateConfig(block: (ShotTimerConfig) -> ShotTimerConfig) {
-        val updated = block(config)
-        config = updated
-        configFlow.value = updated
+    private inline fun updateConfig(crossinline block: (ShotTimerConfig) -> ShotTimerConfig) {
+        configFlow.update { current ->
+            val updated = block(current)
+            config = updated
+            updated
+        }
     }
 
     fun setDelayMode(mode: StartDelayMode) = updateConfig { it.copy(delayMode = mode) }

@@ -4,9 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShotTimerSession
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.AppSnackbarManager
-import com.eli.testai.domain.usecase.DeleteShotTimerSessionUseCase
-import com.eli.testai.domain.usecase.ObserveShotTimerSessionsUseCase
+import com.eli.testai.shottimer.ui.ShotTimerUseCases
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -26,12 +26,11 @@ sealed interface ShotTimerHistoryUiAction {
 }
 
 class ShotTimerHistoryViewModel(
-    observeShotTimerSessionsUseCase: ObserveShotTimerSessionsUseCase,
-    private val deleteShotTimerSessionUseCase: DeleteShotTimerSessionUseCase,
+    private val useCases: ShotTimerUseCases,
     private val appSnackbarManager: AppSnackbarManager
 ) : ViewModel() {
 
-    val uiState: StateFlow<ShotTimerHistoryUiState> = observeShotTimerSessionsUseCase()
+    val uiState: StateFlow<ShotTimerHistoryUiState> = useCases.observeSessions()
         .map { sessions ->
             ShotTimerHistoryUiState.Success(sessions.toImmutableList()) as ShotTimerHistoryUiState
         }
@@ -45,12 +44,12 @@ class ShotTimerHistoryViewModel(
         when (action) {
             is ShotTimerHistoryUiAction.DeleteSession -> {
                 viewModelScope.launch {
-                    when (deleteShotTimerSessionUseCase(action.sessionId)) {
+                    when (useCases.deleteSession(action.sessionId)) {
                         is Result.Success -> {
-                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionDeleted)
+                            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.SessionDeleted)
                         }
                         is Result.Error -> {
-                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionDeleteFailed)
+                            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.SessionDeleteFailed)
                         }
                     }
                 }

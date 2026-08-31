@@ -1,19 +1,30 @@
 package com.eli.testai.shottimer.ui.state
 
+import com.eli.testai.core.model.RangeEnvironment
+import com.eli.testai.core.model.ShotRecord
+import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.model.TimerState
-import com.eli.testai.shottimer.service.ShotTimerService
+import com.eli.testai.shottimer.service.ShotTimerController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class ServiceBridgeState(
     val timerState: TimerState = TimerState.Idle
 )
 
+/**
+ * Tier 1 Sub-StateHolder acting as a pure bridge between the [ShotTimerController]
+ * IPC interface and the presentation layer ViewModel.
+ */
 class ShotTimerServiceCoordinator {
-    var timerService: ShotTimerService? = null
+    var timerController: ShotTimerController? = null
         private set
 
     val serviceState: StateFlow<ServiceBridgeState>
@@ -25,34 +36,77 @@ class ShotTimerServiceCoordinator {
     private var stateCollectionJob: Job? = null
     private var rmsCollectionJob: Job? = null
 
-    fun bindService(service: ShotTimerService, scope: CoroutineScope) {
-        timerService = service
+    /**
+     * Dedicated reactive stream for shot splits, isolated from high-frequency (25Hz) elapsed-time ticks.
+     */
+    val splitsFlow: Flow<List<ShotRecord>> = serviceState
+        .map { bridge ->
+            when (val state = bridge.timerState) {
+                is TimerState.Recording -> state.currentSplits
+                is TimerState.Stopped -> state.splits
+                else -> emptyList()
+            }
+        }
+        .distinctUntilChanged()
+
+    fun bindController(controller: ShotTimerController, scope: CoroutineScope) {
+        timerController = controller
         stateCollectionJob?.cancel()
         rmsCollectionJob?.cancel()
 
         stateCollectionJob = scope.launch {
-            service.timerState.collect { state ->
-                serviceState.value = serviceState.value.copy(timerState = state)
+            controller.timerState.collect { state ->
+                serviceState.update { it.copy(timerState = state) }
             }
         }
         rmsCollectionJob = scope.launch {
-            service.liveRmsFlow.collect { rms ->
-                liveRmsFlow.value = rms
+            controller.liveRmsFlow.collect { rms ->
+                liveRmsFlow.update { rms }
             }
         }
     }
 
-    fun unbindService() {
+    fun unbindController() {
         stateCollectionJob?.cancel()
         rmsCollectionJob?.cancel()
         stateCollectionJob = null
         rmsCollectionJob = null
-        timerService = null
-        liveRmsFlow.value = 0.0f
+        timerController = null
+        liveRmsFlow.update { 0.0f }
+    }
+
+    fun startTimerStage(
+        delayMs: Long,
+        sensitivity: Float,
+        lockoutMs: Int,
+        parTimeMs: Long?,
+        rangeEnvironment: RangeEnvironment,
+        operatingMode: TimerOperatingMode
+    ) {
+        timerController?.startTimerStage(
+            delayMs = delayMs,
+            sensitivity = sensitivity,
+            lockoutMs = lockoutMs,
+            parTimeMs = parTimeMs,
+            rangeEnvironment = rangeEnvironment,
+            operatingMode = operatingMode
+        )
+    }
+
+    fun stopTimerStage() {
+        timerController?.stopTimerStage()
     }
 
     fun resetTimerState() {
-        timerService?.resetTimerStage()
-        serviceState.value = serviceState.value.copy(timerState = TimerState.Idle)
+        timerController?.resetTimerStage()
+        serviceState.update { it.copy(timerState = TimerState.Idle) }
+    }
+
+    fun startSensitivityMonitoring(sensitivity: Float) {
+        timerController?.startSensitivityMonitoring(sensitivity)
+    }
+
+    fun stopSensitivityMonitoring() {
+        timerController?.stopSensitivityMonitoring()
     }
 }

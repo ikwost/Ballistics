@@ -13,14 +13,10 @@ import com.eli.testai.core.model.ShotTimerSession
 import com.eli.testai.core.model.StartDelayMode
 import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.model.TimerState
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.domain.usecase.CalculateShotSplitsUseCase
-import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
-import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
-import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
-import com.eli.testai.domain.usecase.SaveShotTimerSessionUseCase
-import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
-import com.eli.testai.shottimer.service.ShotTimerService
+import com.eli.testai.shottimer.service.ShotTimerController
 import com.eli.testai.shottimer.ui.state.ShotTimerConfigManager
 import com.eli.testai.shottimer.ui.state.ShotTimerServiceCoordinator
 import kotlinx.collections.immutable.ImmutableList
@@ -29,6 +25,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -57,7 +54,6 @@ sealed interface ShotTimerUiState {
         val rangeEnvironment: RangeEnvironment,
         val operatingMode: TimerOperatingMode,
         val drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
-        val liveRms: Float = 0.0f,
         val highVisHud: Boolean,
         val splits: ImmutableList<ShotRecord>,
         val metrics: CalculateShotSplitsUseCase.SplitMetrics
@@ -84,23 +80,23 @@ sealed interface ShotTimerUiAction {
     data class SaveSession(val title: String, val notes: String, val linkTargetAnalysisId: String?) : ShotTimerUiAction
 }
 
+/**
+ * Presentation Orchestrator ViewModel for the Shot Timer acoustic analysis screen.
+ * Follows 2-Tier StateHolders architecture, combining Tier 1 coordinators ([ShotTimerConfigManager],
+ * [ShotTimerServiceCoordinator], splits-metrics pipeline) with [ShotTimerUseCases].
+ */
 class ShotTimerViewModel(
-    private val saveSessionUseCase: SaveShotTimerSessionUseCase,
-    private val calculateShotSplitsUseCase: CalculateShotSplitsUseCase,
-    private val selectActiveProfileUseCase: SelectActiveProfileUseCase,
+    private val useCases: ShotTimerUseCases,
     private val appSnackbarManager: AppSnackbarManager,
-    savedStateHandle: SavedStateHandle,
-    getShootingProfilesUseCase: GetShootingProfilesUseCase,
-    observeActiveProfileUseCase: ObserveActiveProfileUseCase,
-    observeUserSettingsUseCase: ObserveUserSettingsUseCase
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     val configManager = ShotTimerConfigManager(savedStateHandle)
     val serviceCoordinator = ShotTimerServiceCoordinator()
 
     private val profilesFlow = combine(
-        observeActiveProfileUseCase(),
-        getShootingProfilesUseCase()
+        useCases.observeActiveProfile(),
+        useCases.getShootingProfiles()
     ) { active, available ->
         ShotTimerProfileState(
             activeProfile = active,
@@ -108,42 +104,45 @@ class ShotTimerViewModel(
         )
     }
 
-    fun bindService(service: ShotTimerService) {
-        serviceCoordinator.bindService(service, viewModelScope)
+    /**
+     * Pure 2-Tier reactive stream isolating shot split calculations from 25Hz live timer ticks.
+     */
+    private val splitsMetricsFlow = serviceCoordinator.splitsFlow
+        .map { splits ->
+            splits to useCases.calculateShotSplits.calculate(splits)
+        }
+
+    fun bindController(controller: ShotTimerController) {
+        serviceCoordinator.bindController(controller, viewModelScope)
+    }
+
+    fun unbindController() {
+        serviceCoordinator.unbindController()
     }
 
     val liveRmsFlow: StateFlow<Float> = serviceCoordinator.liveRmsFlow
 
-    private var cachedSplits: List<ShotRecord> = emptyList()
-    private var cachedMetrics: CalculateShotSplitsUseCase.SplitMetrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L)
-
-    fun unbindService() {
-        serviceCoordinator.unbindService()
+    private val settingsProfilesFlow = combine(
+        profilesFlow,
+        useCases.observeUserSettings()
+    ) { profiles, settings ->
+        profiles to settings
     }
 
     val uiState: StateFlow<ShotTimerUiState> = combine(
         serviceCoordinator.serviceState,
+        splitsMetricsFlow,
         configManager.configFlow,
-        profilesFlow,
-        observeUserSettingsUseCase()
-    ) { service, config, profiles, settings ->
+        settingsProfilesFlow
+    ) { service, splitsMetrics, config, settingsProfiles ->
+        val splits = splitsMetrics.first
+        val metrics = splitsMetrics.second
+        val profiles = settingsProfiles.first
+        val settings = settingsProfiles.second
+
         val isCustomRifle = config.customRifleName != null
         val displayRifleName = config.customRifleName ?: profiles.activeProfile?.title
         val displayCaliberName = config.customCaliberName ?: profiles.activeProfile?.caliberName
-
-        val splits = when (val state = service.timerState) {
-            is TimerState.Recording -> state.currentSplits
-            is TimerState.Stopped -> state.splits
-            else -> emptyList()
-        }
-        val metrics = if (splits == cachedSplits) {
-            cachedMetrics
-        } else {
-            val calculated = calculateShotSplitsUseCase.calculate(splits)
-            cachedSplits = splits
-            cachedMetrics = calculated
-            calculated
-        }
 
         ShotTimerUiState.Ready(
             timerState = service.timerState,
@@ -159,7 +158,6 @@ class ShotTimerViewModel(
             rangeEnvironment = config.rangeEnvironment,
             operatingMode = config.operatingMode,
             drillPreset = config.drillPreset,
-            liveRms = 0.0f,
             highVisHud = settings.highVisRangeHudEnabled,
             splits = splits.toImmutableList(),
             metrics = metrics
@@ -181,7 +179,6 @@ class ShotTimerViewModel(
             rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
             operatingMode = TimerOperatingMode.LIVE_FIRE,
             drillPreset = DrillPreset.FREE_PRACTICE,
-            liveRms = 0.0f,
             highVisHud = false,
             splits = persistentListOf(),
             metrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L)
@@ -198,7 +195,7 @@ class ShotTimerViewModel(
                     StartDelayMode.FIXED_3S -> 3000L
                     StartDelayMode.INSTANT_0S -> 0L
                 }
-                serviceCoordinator.timerService?.startTimerStage(
+                serviceCoordinator.startTimerStage(
                     delayMs = delayMs,
                     sensitivity = currentConfig.sensitivityThreshold,
                     lockoutMs = currentConfig.echoLockoutMs,
@@ -207,29 +204,61 @@ class ShotTimerViewModel(
                     operatingMode = currentConfig.operatingMode
                 )
             }
-            ShotTimerUiAction.StopTimer -> serviceCoordinator.timerService?.stopTimerStage()
+            ShotTimerUiAction.StopTimer -> {
+                serviceCoordinator.stopTimerStage()
+                viewModelScope.launch {
+                    val currentState = uiState.value as? ShotTimerUiState.Ready ?: return@launch
+                    if (currentState.splits.isNotEmpty()) {
+                        val draftSession = ShotTimerSession(
+                            id = UUID.randomUUID().toString(),
+                            title = "${currentState.drillPreset.displayName} Draft",
+                            timestampEpochMillis = System.currentTimeMillis(),
+                            totalTimeMillis = currentState.metrics.totalTimeMs,
+                            shotCount = currentState.splits.size,
+                            firstShotMillis = currentState.metrics.firstShotMs,
+                            averageSplitMillis = currentState.metrics.avgSplitMs,
+                            bestSplitMillis = currentState.metrics.bestSplitMs,
+                            worstSplitMillis = currentState.metrics.worstSplitMs,
+                            parTimeMillis = currentState.parTimeMillis,
+                            sensitivityThreshold = currentState.sensitivityThreshold,
+                            echoLockoutMs = currentState.echoLockoutMs,
+                            rangeEnvironment = currentState.rangeEnvironment,
+                            operatingMode = currentState.operatingMode,
+                            fkProfileId = if (currentState.isCustomRifle) null else currentState.activeProfile?.id,
+                            profileName = currentState.displayRifleName,
+                            fkTargetAnalysisId = null,
+                            notes = "",
+                            shots = currentState.splits
+                        )
+                        useCases.saveDraft(draftSession)
+                    }
+                }
+            }
             ShotTimerUiAction.ResetTimer -> {
                 serviceCoordinator.resetTimerState()
+                viewModelScope.launch {
+                    useCases.clearDraft()
+                }
             }
             is ShotTimerUiAction.SelectDelayMode -> configManager.setDelayMode(action.mode)
             is ShotTimerUiAction.SelectSensitivity -> {
                 configManager.setSensitivity(action.threshold)
-                serviceCoordinator.timerService?.startSensitivityMonitoring(action.threshold)
+                serviceCoordinator.startSensitivityMonitoring(action.threshold)
             }
             is ShotTimerUiAction.SelectLockout -> configManager.setLockout(action.lockoutMs)
             is ShotTimerUiAction.SelectParTime -> configManager.setParTime(action.parTimeMs)
             is ShotTimerUiAction.SelectRangeEnvironment -> configManager.setRangeEnvironment(action.env)
             is ShotTimerUiAction.SelectOperatingMode -> configManager.setOperatingMode(action.mode)
             is ShotTimerUiAction.SelectDrillPreset -> configManager.setDrillPreset(action.preset)
-            ShotTimerUiAction.StartSensitivityTest -> serviceCoordinator.timerService?.startSensitivityMonitoring(configManager.config.sensitivityThreshold)
-            ShotTimerUiAction.StopSensitivityTest -> serviceCoordinator.timerService?.stopSensitivityMonitoring()
+            ShotTimerUiAction.StartSensitivityTest -> serviceCoordinator.startSensitivityMonitoring(configManager.config.sensitivityThreshold)
+            ShotTimerUiAction.StopSensitivityTest -> serviceCoordinator.stopSensitivityMonitoring()
             is ShotTimerUiAction.SelectGunTypePreset -> configManager.setGunTypePreset(action.preset)
             is ShotTimerUiAction.SetCustomRifle -> configManager.setCustomRifle(action.rifleName, action.caliberName)
             ShotTimerUiAction.ClearRifleSelection -> configManager.clearRifleSelection()
             is ShotTimerUiAction.SelectProfile -> {
                 configManager.clearRifleSelection()
                 viewModelScope.launch {
-                    selectActiveProfileUseCase(action.profile)
+                    useCases.selectActiveProfile(action.profile)
                 }
             }
             is ShotTimerUiAction.SaveSession -> {
@@ -256,13 +285,14 @@ class ShotTimerViewModel(
                     shots = currentState.splits
                 )
                 viewModelScope.launch {
-                    when (saveSessionUseCase(session)) {
+                    when (useCases.saveSession(session)) {
                         is Result.Success -> {
-                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionSaved)
+                            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.SessionSaved)
+                            useCases.clearDraft()
                             onAction(ShotTimerUiAction.ResetTimer)
                         }
                         is Result.Error -> {
-                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionSaveFailed)
+                            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.SessionSaveFailed)
                         }
                     }
                 }

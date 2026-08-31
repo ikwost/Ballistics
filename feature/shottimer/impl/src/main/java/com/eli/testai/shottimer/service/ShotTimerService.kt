@@ -67,7 +67,47 @@ class ShotTimerService : Service() {
         }
     }
 
-    inner class LocalBinder : Binder() {
+    inner class LocalBinder : Binder(), ShotTimerController {
+        override val timerState: StateFlow<TimerState>
+            get() = this@ShotTimerService.timerState
+
+        override val liveRmsFlow: kotlinx.coroutines.flow.Flow<Float>
+            get() = this@ShotTimerService.liveRmsFlow
+
+        override fun startTimerStage(
+            delayMs: Long,
+            sensitivity: Float,
+            lockoutMs: Int,
+            parTimeMs: Long?,
+            rangeEnvironment: RangeEnvironment,
+            operatingMode: TimerOperatingMode
+        ) {
+            this@ShotTimerService.startTimerStage(
+                delayMs,
+                sensitivity,
+                lockoutMs,
+                parTimeMs,
+                rangeEnvironment,
+                operatingMode
+            )
+        }
+
+        override fun stopTimerStage() {
+            this@ShotTimerService.stopTimerStage()
+        }
+
+        override fun resetTimerStage() {
+            this@ShotTimerService.resetTimerStage()
+        }
+
+        override fun startSensitivityMonitoring(sensitivity: Float) {
+            this@ShotTimerService.startSensitivityMonitoring(sensitivity)
+        }
+
+        override fun stopSensitivityMonitoring() {
+            this@ShotTimerService.stopSensitivityMonitoring()
+        }
+
         fun getService(): ShotTimerService = this@ShotTimerService
     }
 
@@ -81,6 +121,9 @@ class ShotTimerService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> stopTimerStage()
+            ACTION_START_FOREGROUND -> {
+                startForegroundServiceNotification()
+            }
             ACTION_START_STAGE -> {
                 val delayMs = intent.getLongExtra(EXTRA_DELAY_MS, 0L)
                 val sensitivity = intent.getFloatExtra(EXTRA_SENSITIVITY, 0.80f)
@@ -364,6 +407,7 @@ class ShotTimerService : Service() {
         const val CHANNEL_ID = "shot_timer_service_channel"
         const val NOTIFICATION_ID = 2001
         const val ACTION_STOP = "com.eli.testai.ACTION_STOP_SHOT_TIMER"
+        const val ACTION_START_FOREGROUND = "com.eli.testai.ACTION_START_SHOT_TIMER_FOREGROUND"
         const val ACTION_START_STAGE = "com.eli.testai.ACTION_START_SHOT_TIMER_STAGE"
 
         const val EXTRA_DELAY_MS = "extra_delay_ms"

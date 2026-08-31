@@ -30,6 +30,7 @@ import com.eli.testai.domain.usecase.ChangeTargetMeasurementUnitUseCase
 import com.eli.testai.domain.usecase.ChangeTargetTurretIncrementUseCase
 import com.eli.testai.domain.usecase.ChangeTargetVelocityUnitUseCase
 import com.eli.testai.domain.usecase.CleanUpTempImageUseCase
+import com.eli.testai.domain.usecase.ClearShotTimerDraftUseCase
 import com.eli.testai.domain.usecase.ClearTargetImpactsUseCase
 import com.eli.testai.domain.usecase.CropTargetDocumentUseCase
 import com.eli.testai.domain.usecase.DeleteFavoriteProfileUseCase
@@ -41,12 +42,14 @@ import com.eli.testai.domain.usecase.GetShotTimerSessionByIdUseCase
 import com.eli.testai.domain.usecase.ImportTargetImageUseCase
 import com.eli.testai.domain.usecase.ObserveActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.ObserveLatestShotTimerDraftUseCase
 import com.eli.testai.domain.usecase.ObserveShotTimerSessionsUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.testai.domain.usecase.ResetActiveCalibrationUseCase
 import com.eli.testai.domain.usecase.ResetUserSettingsUseCase
 import com.eli.testai.domain.usecase.RotateTargetImageUseCase
 import com.eli.testai.domain.usecase.SaveFavoriteProfileUseCase
+import com.eli.testai.domain.usecase.SaveShotTimerDraftUseCase
 import com.eli.testai.domain.usecase.SaveShotTimerSessionUseCase
 import com.eli.testai.domain.usecase.SaveTargetSessionUseCase
 import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
@@ -58,6 +61,7 @@ import com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase
 import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
 import com.eli.testai.domain.usecase.ValidateAnalysisModeTransitionUseCase
 import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
+import com.eli.testai.shottimer.ui.ShotTimerUseCases
 import com.eli.testai.shottimer.ui.ShotTimerViewModel
 import com.eli.testai.shottimer.ui.history.ShotTimerHistoryViewModel
 import com.eli.testai.ui.ballistics.BallisticTableViewModel
@@ -183,9 +187,27 @@ val appModule = module {
     singleOf(::GetShotTimerSessionByIdUseCase)
     singleOf(::SaveShotTimerSessionUseCase)
     singleOf(::DeleteShotTimerSessionUseCase)
+    singleOf(::SaveShotTimerDraftUseCase)
+    singleOf(::ObserveLatestShotTimerDraftUseCase)
+    singleOf(::ClearShotTimerDraftUseCase)
     singleOf(::CalculateShotSplitsUseCase)
 
     // Aggregated UseCases
+    single {
+        ShotTimerUseCases(
+            saveSession = get(),
+            saveDraft = get(),
+            clearDraft = get(),
+            observeLatestDraft = get(),
+            calculateShotSplits = get(),
+            selectActiveProfile = get(),
+            getShootingProfiles = get(),
+            observeActiveProfile = get(),
+            observeUserSettings = get(),
+            observeSessions = get(),
+            deleteSession = get()
+        )
+    }
     single {
         BallisticUseCases(
             calculateBallisticTrajectory = get(),

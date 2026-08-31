@@ -3,20 +3,32 @@ package com.eli.testai.shottimer.ui
 import app.cash.turbine.test
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.Result
+import com.eli.testai.core.model.ShootingProfile
+import com.eli.testai.core.model.ShotRecord
 import com.eli.testai.core.model.StartDelayMode
 import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.model.TimerState
 import com.eli.testai.core.model.UserSettings
 import com.eli.testai.domain.usecase.CalculateShotSplitsUseCase
+import com.eli.testai.domain.usecase.ClearShotTimerDraftUseCase
+import com.eli.testai.domain.usecase.DeleteShotTimerSessionUseCase
+import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
+import com.eli.testai.domain.usecase.ObserveLatestShotTimerDraftUseCase
+import com.eli.testai.domain.usecase.ObserveShotTimerSessionsUseCase
 import com.eli.testai.domain.usecase.ObserveUserSettingsUseCase
+import com.eli.testai.domain.usecase.SaveShotTimerDraftUseCase
 import com.eli.testai.domain.usecase.SaveShotTimerSessionUseCase
+import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
+import com.eli.testai.shottimer.service.ShotTimerController
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -24,25 +36,28 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-
-import com.eli.testai.core.model.ShootingProfile
-import com.eli.testai.core.model.ShotRecord
-import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
-import com.eli.testai.domain.usecase.SelectActiveProfileUseCase
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ShotTimerViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private val saveSessionUseCase: SaveShotTimerSessionUseCase = mockk()
+    private val saveDraftUseCase: SaveShotTimerDraftUseCase = mockk(relaxed = true)
+    private val clearDraftUseCase: ClearShotTimerDraftUseCase = mockk(relaxed = true)
+    private val observeLatestDraftUseCase: ObserveLatestShotTimerDraftUseCase = mockk()
     private val calculateShotSplitsUseCase = CalculateShotSplitsUseCase()
     private val selectActiveProfileUseCase: SelectActiveProfileUseCase = mockk(relaxed = true)
     private val getShootingProfilesUseCase: GetShootingProfilesUseCase = mockk()
     private val observeActiveProfileUseCase: ObserveActiveProfileUseCase = mockk()
     private val observeUserSettingsUseCase: ObserveUserSettingsUseCase = mockk()
+    private val observeSessionsUseCase: ObserveShotTimerSessionsUseCase = mockk()
+    private val deleteSessionUseCase: DeleteShotTimerSessionUseCase = mockk()
 
+    private lateinit var useCases: ShotTimerUseCases
     private lateinit var viewModel: ShotTimerViewModel
 
     private val testProfile = ShootingProfile(
@@ -57,27 +72,39 @@ class ShotTimerViewModelTest {
         velocityFps = "2750"
     )
 
-
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
         every { observeActiveProfileUseCase() } returns flowOf(null)
         every { getShootingProfilesUseCase() } returns flowOf(listOf(testProfile))
         every { observeUserSettingsUseCase() } returns flowOf(UserSettings())
+        every { observeLatestDraftUseCase() } returns flowOf(null)
+        every { observeSessionsUseCase() } returns flowOf(emptyList())
         coEvery { saveSessionUseCase(any()) } returns Result.Success(Unit)
+        coEvery { saveDraftUseCase(any()) } returns Result.Success(Unit)
+        coEvery { clearDraftUseCase() } returns Result.Success(Unit)
+
+        useCases = ShotTimerUseCases(
+            saveSession = saveSessionUseCase,
+            saveDraft = saveDraftUseCase,
+            clearDraft = clearDraftUseCase,
+            observeLatestDraft = observeLatestDraftUseCase,
+            calculateShotSplits = calculateShotSplitsUseCase,
+            selectActiveProfile = selectActiveProfileUseCase,
+            getShootingProfiles = getShootingProfilesUseCase,
+            observeActiveProfile = observeActiveProfileUseCase,
+            observeUserSettings = observeUserSettingsUseCase,
+            observeSessions = observeSessionsUseCase,
+            deleteSession = deleteSessionUseCase
+        )
 
         val savedStateHandle = androidx.lifecycle.SavedStateHandle()
         val appSnackbarManager = com.eli.testai.core.ui.AppSnackbarManager()
 
         viewModel = ShotTimerViewModel(
-            saveSessionUseCase = saveSessionUseCase,
-            calculateShotSplitsUseCase = calculateShotSplitsUseCase,
-            selectActiveProfileUseCase = selectActiveProfileUseCase,
+            useCases = useCases,
             appSnackbarManager = appSnackbarManager,
-            savedStateHandle = savedStateHandle,
-            getShootingProfilesUseCase = getShootingProfilesUseCase,
-            observeActiveProfileUseCase = observeActiveProfileUseCase,
-            observeUserSettingsUseCase = observeUserSettingsUseCase
+            savedStateHandle = savedStateHandle
         )
     }
 
@@ -103,6 +130,34 @@ class ShotTimerViewModelTest {
         }
     }
 
+    @Test
+    fun testBindControllerConnectsFlows() = runTest(testDispatcher) {
+        val mockController = mockk<ShotTimerController>(relaxed = true)
+        val mockStateFlow = MutableStateFlow<TimerState>(TimerState.Recording(1500L, 2, emptyList()))
+        val mockRmsFlow = MutableStateFlow(0.42f)
+        every { mockController.timerState } returns mockStateFlow
+        every { mockController.liveRmsFlow } returns mockRmsFlow
+
+        viewModel.uiState.test {
+            // Initial item before binding
+            awaitItem()
+
+            viewModel.bindController(mockController)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            val state = awaitItem() as ShotTimerUiState.Ready
+            assertTrue(state.timerState is TimerState.Recording)
+            assertEquals(1500L, (state.timerState as TimerState.Recording).elapsedMillis)
+        }
+
+        viewModel.liveRmsFlow.test {
+            assertEquals(0.42f, awaitItem())
+        }
+
+        viewModel.unbindController()
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(0.0f, viewModel.liveRmsFlow.value)
+    }
 
     @Test
     fun testSelectProfileInvokesUseCase() = runTest(testDispatcher) {
@@ -135,7 +190,6 @@ class ShotTimerViewModelTest {
             assertEquals(2500L, state4.parTimeMillis)
         }
     }
-
 
     @Test
     fun testSelectGunTypePresetSetsDisplayRifle() = runTest(testDispatcher) {
@@ -195,7 +249,7 @@ class ShotTimerViewModelTest {
             displayRifleName = "AR-15",
             displayCaliberName = "5.56 NATO",
             isCustomRifle = true,
-            availableProfiles = kotlinx.collections.immutable.persistentListOf(),
+            availableProfiles = persistentListOf(),
             sensitivityThreshold = 0.80f,
             echoLockoutMs = 100,
             delayMode = StartDelayMode.FIXED_2S,
@@ -203,17 +257,16 @@ class ShotTimerViewModelTest {
             rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
             operatingMode = TimerOperatingMode.LIVE_FIRE,
             drillPreset = com.eli.testai.core.model.DrillPreset.BILL_DRILL,
-            liveRms = 0.0f,
             highVisHud = false,
-            splits = listOf(shot1, shot2).let { kotlinx.collections.immutable.persistentListOf(shot1, shot2) },
+            splits = persistentListOf(shot1, shot2),
             metrics = CalculateShotSplitsUseCase.SplitMetrics(1300L, 1100L, 200L, 200L, 200L)
         )
 
         val report = viewModel.generateFormattedShareText(readyState)
-        org.junit.Assert.assertTrue(report.contains("🎯 BallisticSpec Shot Timer Report"))
-        org.junit.Assert.assertTrue(report.contains("Bill Drill"))
-        org.junit.Assert.assertTrue(report.contains("AR-15 (5.56 NATO)"))
-        org.junit.Assert.assertTrue(report.contains("Total Time: 1.30s"))
+        assertTrue(report.contains("🎯 BallisticSpec Shot Timer Report"))
+        assertTrue(report.contains("Bill Drill"))
+        assertTrue(report.contains("AR-15 (5.56 NATO)"))
+        assertTrue(report.contains("Total Time: 1.30s"))
     }
 
     @Test
@@ -238,10 +291,7 @@ class ShotTimerViewModelTest {
             // Switch to Free Practice
             viewModel.onAction(ShotTimerUiAction.SelectDrillPreset(com.eli.testai.core.model.DrillPreset.FREE_PRACTICE))
             val state2 = awaitItem() as ShotTimerUiState.Ready
-            org.junit.Assert.assertNull(state2.parTimeMillis)
+            assertNull(state2.parTimeMillis)
         }
     }
 }
-
-
-

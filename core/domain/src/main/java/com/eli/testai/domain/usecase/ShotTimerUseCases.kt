@@ -25,6 +25,20 @@ class DeleteShotTimerSessionUseCase(private val repository: ShotTimerRepository)
         repository.deleteSession(sessionId)
 }
 
+class SaveShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
+    suspend operator fun invoke(session: ShotTimerSession): Result<Unit, DataError.LocalDatabase> =
+        repository.saveDraft(session)
+}
+
+class ObserveLatestShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
+    operator fun invoke(): Flow<ShotTimerSession?> = repository.getLatestDraftStream()
+}
+
+class ClearShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
+    suspend operator fun invoke(): Result<Unit, DataError.LocalDatabase> =
+        repository.clearDraft()
+}
+
 
 class CalculateShotSplitsUseCase {
     data class SplitMetrics(
