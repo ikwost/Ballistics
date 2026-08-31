@@ -12,10 +12,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.model.DrillPreset
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.StartDelayMode
@@ -40,18 +42,22 @@ fun ShotTimerSetupBar(
     onOpenParTimeDialog: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val drillLabel = "Drill: ${drillPreset.displayName}"
-    val modeLabel = if (operatingMode == TimerOperatingMode.LIVE_FIRE) "Live Fire" else "Dry Fire"
+    val drillLabel = stringResource(R.string.shot_timer_drill_prefix, drillPreset.displayName)
+    val modeLabel = if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
+        stringResource(R.string.shot_timer_mode_live_chip)
+    } else {
+        stringResource(R.string.shot_timer_mode_dry_chip)
+    }
     val delayLabel = when (delayMode) {
-        StartDelayMode.RANDOM_1_3S -> "Delay: Rand 1-3s"
-        StartDelayMode.FIXED_2S -> "Delay: 2.0s"
-        StartDelayMode.FIXED_3S -> "Delay: 3.0s"
-        StartDelayMode.INSTANT_0S -> "Delay: Instant"
+        StartDelayMode.RANDOM_1_3S -> stringResource(R.string.shot_timer_delay_random_chip)
+        StartDelayMode.FIXED_2S -> stringResource(R.string.shot_timer_delay_2s_chip)
+        StartDelayMode.FIXED_3S -> stringResource(R.string.shot_timer_delay_3s_chip)
+        StartDelayMode.INSTANT_0S -> stringResource(R.string.shot_timer_delay_instant_chip)
     }
     val envLabel = when (rangeEnvironment) {
-        RangeEnvironment.OUTDOOR_FAST -> "Env: Outdoor"
-        RangeEnvironment.INDOOR_REVERB -> "Env: Indoor"
-        RangeEnvironment.SUPPRESSED_22LR -> "Env: .22 LR / Supp"
+        RangeEnvironment.OUTDOOR_FAST -> stringResource(R.string.shot_timer_env_outdoor_chip)
+        RangeEnvironment.INDOOR_REVERB -> stringResource(R.string.shot_timer_env_indoor_chip)
+        RangeEnvironment.SUPPRESSED_22LR -> stringResource(R.string.shot_timer_env_suppressed_chip)
     }
     val sensLabel = String.format(Locale.US, "Sens: %.2f", sensitivityThreshold)
     val lockoutLabel = "Lockout: ${echoLockoutMs}ms"

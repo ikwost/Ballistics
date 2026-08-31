@@ -23,7 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -36,6 +36,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.model.StartDelayMode
+import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.shottimer.service.ShotTimerService
 import com.eli.testai.shottimer.ui.components.ShotSplitTable
 import com.eli.testai.shottimer.ui.components.ShotTimerControlsBar
@@ -44,6 +46,7 @@ import com.eli.testai.shottimer.ui.components.ShotTimerLiveDisplay
 import com.eli.testai.shottimer.ui.components.ShotTimerRifleCard
 import com.eli.testai.shottimer.ui.components.ShotTimerSetupBar
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @Composable
 fun ShotTimerRoute(
@@ -51,12 +54,13 @@ fun ShotTimerRoute(
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
-    viewModel: ShotTimerViewModel = koinViewModel()
+    viewModel: ShotTimerViewModel = koinViewModel(),
+    appSnackbarManager: AppSnackbarManager = koinInject()
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    DisposableEffect(context) {
+    DisposableEffect(Unit) {
         val serviceIntent = Intent(context, ShotTimerService::class.java)
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
@@ -79,14 +83,37 @@ fun ShotTimerRoute(
         }
     }
 
+    val startServiceWithConfig = {
+        val readyState = (uiState as? ShotTimerUiState.Ready)
+        val serviceIntent = Intent(context, ShotTimerService::class.java).apply {
+            action = ShotTimerService.ACTION_START_STAGE
+            if (readyState != null) {
+                val delayMs = when (readyState.delayMode) {
+                    StartDelayMode.INSTANT_0S -> 0L
+                    StartDelayMode.FIXED_2S -> 2000L
+                    StartDelayMode.FIXED_3S -> 3000L
+                    StartDelayMode.RANDOM_1_3S -> (1000L + (Math.random() * 2000L).toLong())
+                }
+                putExtra(ShotTimerService.EXTRA_DELAY_MS, delayMs)
+                putExtra(ShotTimerService.EXTRA_SENSITIVITY, readyState.sensitivityThreshold)
+                putExtra(ShotTimerService.EXTRA_LOCKOUT_MS, readyState.echoLockoutMs)
+                readyState.parTimeMillis?.let { putExtra(ShotTimerService.EXTRA_PAR_TIME_MS, it) }
+                putExtra(ShotTimerService.EXTRA_RANGE_ENV, readyState.rangeEnvironment.name)
+                putExtra(ShotTimerService.EXTRA_OPERATING_MODE, readyState.operatingMode.name)
+            }
+        }
+        ContextCompat.startForegroundService(context, serviceIntent)
+        viewModel.onAction(ShotTimerUiAction.StartTimer)
+    }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         val recordAudioGranted = permissions[Manifest.permission.RECORD_AUDIO] == true
         if (recordAudioGranted) {
-            val serviceIntent = Intent(context, ShotTimerService::class.java)
-            ContextCompat.startForegroundService(context, serviceIntent)
-            viewModel.onAction(ShotTimerUiAction.StartTimer)
+            startServiceWithConfig()
+        } else {
+            appSnackbarManager.showMessage(R.string.shot_timer_permission_mic_required)
         }
     }
 
@@ -111,9 +138,7 @@ fun ShotTimerRoute(
         }
 
         if (permissionsToRequest.isEmpty()) {
-            val serviceIntent = Intent(context, ShotTimerService::class.java)
-            ContextCompat.startForegroundService(context, serviceIntent)
-            viewModel.onAction(ShotTimerUiAction.StartTimer)
+            startServiceWithConfig()
         } else {
             permissionLauncher.launch(permissionsToRequest.toTypedArray())
         }
@@ -123,6 +148,7 @@ fun ShotTimerRoute(
         is ShotTimerUiState.Ready -> {
             ShotTimerScreen(
                 state = state,
+                liveRmsFlow = viewModel.liveRmsFlow,
                 onAction = viewModel::onAction,
                 onStartClick = onStartClick,
                 onShareClick = {
@@ -146,6 +172,7 @@ fun ShotTimerRoute(
 @Composable
 fun ShotTimerScreen(
     state: ShotTimerUiState.Ready,
+    liveRmsFlow: kotlinx.coroutines.flow.StateFlow<Float>,
     onAction: (ShotTimerUiAction) -> Unit,
     onStartClick: () -> Unit,
     onShareClick: () -> Unit,
@@ -154,15 +181,18 @@ fun ShotTimerScreen(
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null
 ) {
-    var showProfileDialog by remember { mutableStateOf(false) }
-    var showDrillDialog by remember { mutableStateOf(false) }
-    var showSaveDialog by remember { mutableStateOf(false) }
-    var showDelayDialog by remember { mutableStateOf(false) }
-    var showModeDialog by remember { mutableStateOf(false) }
-    var showEnvDialog by remember { mutableStateOf(false) }
-    var showSensDialog by remember { mutableStateOf(false) }
-    var showLockoutDialog by remember { mutableStateOf(false) }
-    var showParDialog by remember { mutableStateOf(false) }
+    var showProfileDialog by rememberSaveable { mutableStateOf(false) }
+    var showDrillDialog by rememberSaveable { mutableStateOf(false) }
+    var showSaveDialog by rememberSaveable { mutableStateOf(false) }
+    var showDelayDialog by rememberSaveable { mutableStateOf(false) }
+    var showModeDialog by rememberSaveable { mutableStateOf(false) }
+    var showEnvDialog by rememberSaveable { mutableStateOf(false) }
+    var showSensDialog by rememberSaveable { mutableStateOf(false) }
+    var showLockoutDialog by rememberSaveable { mutableStateOf(false) }
+    var showParDialog by rememberSaveable { mutableStateOf(false) }
+
+    val shareCd = stringResource(R.string.shot_timer_share_cd)
+    val historyCd = stringResource(R.string.shot_timer_history_title)
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -174,22 +204,22 @@ fun ShotTimerScreen(
                     if (state.splits.isNotEmpty()) {
                         IconButton(
                             onClick = onShareClick,
-                            modifier = Modifier.semantics { contentDescription = "Share" }
+                            modifier = Modifier.semantics { contentDescription = shareCd }
                         ) {
                             Icon(
                                 imageVector = BallisticIcons.Share,
-                                contentDescription = "Share",
+                                contentDescription = shareCd,
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }
                     IconButton(
                         onClick = onNavigateToHistory,
-                        modifier = Modifier.semantics { contentDescription = "Drill History" }
+                        modifier = Modifier.semantics { contentDescription = historyCd }
                     ) {
                         Icon(
                             imageVector = BallisticIcons.Analytics,
-                            contentDescription = "Drill History",
+                            contentDescription = historyCd,
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -259,6 +289,7 @@ fun ShotTimerScreen(
 
     ShotTimerDialogs(
         state = state,
+        liveRmsFlow = liveRmsFlow,
         showProfileDialog = showProfileDialog,
         showDrillDialog = showDrillDialog,
         showSaveDialog = showSaveDialog,

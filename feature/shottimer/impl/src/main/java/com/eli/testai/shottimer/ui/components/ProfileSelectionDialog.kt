@@ -30,7 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,10 +66,10 @@ fun ProfileSelectionDialog(
     onNavigateToFavorites: (() -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
-    var selectedTab by remember { mutableIntStateOf(0) }
-    var selectedGunType by remember { mutableStateOf(GunTypePreset.AR15) }
-    var selectedCaliber by remember { mutableStateOf(CaliberPreset.CAL_223_REM) }
-    var customRifleInput by remember { mutableStateOf("") }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+    var selectedGunType by rememberSaveable { mutableStateOf(GunTypePreset.AR15) }
+    var selectedCaliber by rememberSaveable { mutableStateOf(CaliberPreset.CAL_223_REM) }
+    var customRifleInput by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -175,7 +175,7 @@ fun ProfileSelectionDialog(
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Text(
-                                                text = "Default: $caliberName",
+                                                text = stringResource(R.string.shot_timer_default_caliber_format, caliberName),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -240,7 +240,7 @@ fun ProfileSelectionDialog(
                             BallisticSpecTextField(
                                 value = customRifleInput,
                                 onValueChange = { customRifleInput = it },
-                                label = "Custom Rifle Name / Notes (Optional)",
+                                label = stringResource(R.string.shot_timer_custom_notes_label),
                                 placeholder = currentPlatformName,
                                 modifier = Modifier.fillMaxWidth()
                             )

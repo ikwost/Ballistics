@@ -113,6 +113,11 @@ class ShotTimerViewModel(
         serviceCoordinator.bindService(service, viewModelScope)
     }
 
+    val liveRmsFlow: StateFlow<Float> = serviceCoordinator.liveRmsFlow
+
+    private var cachedSplits: List<ShotRecord> = emptyList()
+    private var cachedMetrics: CalculateShotSplitsUseCase.SplitMetrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L)
+
     fun unbindService() {
         serviceCoordinator.unbindService()
     }
@@ -132,7 +137,14 @@ class ShotTimerViewModel(
             is TimerState.Stopped -> state.splits
             else -> emptyList()
         }
-        val metrics = calculateShotSplitsUseCase.calculate(splits)
+        val metrics = if (splits == cachedSplits) {
+            cachedMetrics
+        } else {
+            val calculated = calculateShotSplitsUseCase.calculate(splits)
+            cachedSplits = splits
+            cachedMetrics = calculated
+            calculated
+        }
 
         ShotTimerUiState.Ready(
             timerState = service.timerState,
@@ -148,7 +160,7 @@ class ShotTimerViewModel(
             rangeEnvironment = config.rangeEnvironment,
             operatingMode = config.operatingMode,
             drillPreset = config.drillPreset,
-            liveRms = service.liveRms,
+            liveRms = 0.0f,
             highVisHud = settings.highVisRangeHudEnabled,
             splits = splits.toImmutableList(),
             metrics = metrics

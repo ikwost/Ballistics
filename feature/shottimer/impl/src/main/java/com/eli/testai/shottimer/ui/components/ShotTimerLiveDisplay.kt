@@ -92,7 +92,7 @@ fun ShotTimerLiveDisplay(
                         MaterialTheme.colorScheme.primary
                     }
                 }
-                is TimerState.Stopped -> if (parTimeMillis != null && metrics.totalTimeMs > parTimeMillis) {
+                is TimerState.Stopped -> if (timerState.isParExceeded || (parTimeMillis != null && timerState.totalTimeMillis > parTimeMillis)) {
                     MaterialTheme.colorScheme.error
                 } else {
                     primaryTextColor
@@ -107,7 +107,9 @@ fun ShotTimerLiveDisplay(
                     fontWeight = FontWeight.Black,
                     fontFamily = FontFamily.Monospace
                 ),
-                color = timerColor
+                color = timerColor,
+                maxLines = 1,
+                softWrap = false
             )
 
             Spacer(modifier = Modifier.height(16.dp))

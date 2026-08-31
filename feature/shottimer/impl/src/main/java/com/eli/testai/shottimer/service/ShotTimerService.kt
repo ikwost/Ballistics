@@ -48,7 +48,7 @@ class ShotTimerService : Service() {
         field = MutableStateFlow<TimerState>(TimerState.Idle)
     val liveRmsFlow = shotDetector.liveRmsFlow
 
-    private val shotsList = mutableListOf<ShotRecord>()
+    private val shotsList = java.util.concurrent.CopyOnWriteArrayList<ShotRecord>()
     private var startBeepNanoTime = 0L
     private var currentSessionId = UUID.randomUUID().toString()
     private var currentParTimeMs: Long? = null
@@ -79,8 +79,27 @@ class ShotTimerService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACTION_STOP) {
-            stopTimerStage()
+        when (intent?.action) {
+            ACTION_STOP -> stopTimerStage()
+            ACTION_START_STAGE -> {
+                val delayMs = intent.getLongExtra(EXTRA_DELAY_MS, 0L)
+                val sensitivity = intent.getFloatExtra(EXTRA_SENSITIVITY, 0.80f)
+                val lockoutMs = intent.getIntExtra(EXTRA_LOCKOUT_MS, 100)
+                val parTimeMs = if (intent.hasExtra(EXTRA_PAR_TIME_MS)) intent.getLongExtra(EXTRA_PAR_TIME_MS, 0L) else null
+                val envName = intent.getStringExtra(EXTRA_RANGE_ENV) ?: RangeEnvironment.OUTDOOR_FAST.name
+                val modeName = intent.getStringExtra(EXTRA_OPERATING_MODE) ?: TimerOperatingMode.LIVE_FIRE.name
+                val rangeEnvironment = try { RangeEnvironment.valueOf(envName) } catch (_: Exception) { RangeEnvironment.OUTDOOR_FAST }
+                val operatingMode = try { TimerOperatingMode.valueOf(modeName) } catch (_: Exception) { TimerOperatingMode.LIVE_FIRE }
+
+                startTimerStage(
+                    delayMs = delayMs,
+                    sensitivity = sensitivity,
+                    lockoutMs = lockoutMs,
+                    parTimeMs = parTimeMs,
+                    rangeEnvironment = rangeEnvironment,
+                    operatingMode = operatingMode
+                )
+            }
         }
         return START_NOT_STICKY
     }
@@ -121,7 +140,7 @@ class ShotTimerService : Service() {
             // Buzzer Sound & Start Timestamp Baseline
             timerState.value = TimerState.Beep
             val buzzerDurationMs = 200
-            val startBlankingMs = 500L
+            val startBlankingMs = 260L
 
             startBeepNanoTime = SystemClock.elapsedRealtimeNanos()
             shotDetector.reset()
@@ -310,6 +329,17 @@ class ShotTimerService : Service() {
         val stopIntent = Intent(this, ShotTimerService::class.java).apply { action = ACTION_STOP }
         val stopPendingIntent = PendingIntent.getService(this, 1, stopIntent, PendingIntent.FLAG_IMMUTABLE)
 
+        val contentIntent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("app://timer")).apply {
+            setPackage(packageName)
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val contentPendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            contentIntent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+
         val seconds = elapsedMs / 1000.0
         val contentText = "Shots: $shotCount | Time: ${String.format(java.util.Locale.US, "%.2f", seconds)}s"
 
@@ -317,6 +347,7 @@ class ShotTimerService : Service() {
             .setContentTitle("Shot Timer Active")
             .setContentText(contentText)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setContentIntent(contentPendingIntent)
             .setOngoing(true)
             .addAction(R.drawable.ic_launcher_foreground, "Stop", stopPendingIntent)
             .build()
@@ -333,5 +364,13 @@ class ShotTimerService : Service() {
         const val CHANNEL_ID = "shot_timer_service_channel"
         const val NOTIFICATION_ID = 2001
         const val ACTION_STOP = "com.eli.testai.ACTION_STOP_SHOT_TIMER"
+        const val ACTION_START_STAGE = "com.eli.testai.ACTION_START_SHOT_TIMER_STAGE"
+
+        const val EXTRA_DELAY_MS = "extra_delay_ms"
+        const val EXTRA_SENSITIVITY = "extra_sensitivity"
+        const val EXTRA_LOCKOUT_MS = "extra_lockout_ms"
+        const val EXTRA_PAR_TIME_MS = "extra_par_time_ms"
+        const val EXTRA_RANGE_ENV = "extra_range_env"
+        const val EXTRA_OPERATING_MODE = "extra_operating_mode"
     }
 }

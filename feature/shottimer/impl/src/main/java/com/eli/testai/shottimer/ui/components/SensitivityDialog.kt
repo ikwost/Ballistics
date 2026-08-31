@@ -23,7 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,7 +34,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
-import java.util.Locale
 
 @Composable
 fun SensitivityDialog(
@@ -45,7 +44,7 @@ fun SensitivityDialog(
     onStopTest: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    var threshold by remember { mutableFloatStateOf(currentThreshold) }
+    var threshold by rememberSaveable { mutableFloatStateOf(currentThreshold) }
 
     DisposableEffect(Unit) {
         onStartTest()
@@ -71,7 +70,7 @@ fun SensitivityDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = String.format(Locale.US, "Trigger Threshold: %.2f", threshold),
+                    text = stringResource(R.string.shot_timer_trigger_threshold, threshold),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -127,7 +126,7 @@ fun SensitivityDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "LIVE: " + String.format(Locale.US, "%.2f", liveRms),
+                                text = stringResource(R.string.shot_timer_live_rms, liveRms),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = if (isTriggered) Color.Black else MaterialTheme.colorScheme.onSurface
@@ -151,8 +150,7 @@ fun SensitivityDialog(
                         threshold = it
                         onSelectThreshold(it)
                     },
-                    valueRange = 0.20f..0.99f,
-                    steps = 15
+                    valueRange = 0.20f..0.99f
                 )
             }
         },

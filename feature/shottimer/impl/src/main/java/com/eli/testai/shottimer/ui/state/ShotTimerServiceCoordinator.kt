@@ -9,8 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 data class ServiceBridgeState(
-    val timerState: TimerState = TimerState.Idle,
-    val liveRms: Float = 0.0f
+    val timerState: TimerState = TimerState.Idle
 )
 
 class ShotTimerServiceCoordinator {
@@ -19,6 +18,9 @@ class ShotTimerServiceCoordinator {
 
     val serviceState: StateFlow<ServiceBridgeState>
         field = MutableStateFlow(ServiceBridgeState())
+
+    val liveRmsFlow: StateFlow<Float>
+        field = MutableStateFlow(0.0f)
 
     private var stateCollectionJob: Job? = null
     private var rmsCollectionJob: Job? = null
@@ -35,7 +37,7 @@ class ShotTimerServiceCoordinator {
         }
         rmsCollectionJob = scope.launch {
             service.liveRmsFlow.collect { rms ->
-                serviceState.value = serviceState.value.copy(liveRms = rms)
+                liveRmsFlow.value = rms
             }
         }
     }
@@ -46,6 +48,7 @@ class ShotTimerServiceCoordinator {
         stateCollectionJob = null
         rmsCollectionJob = null
         timerService = null
+        liveRmsFlow.value = 0.0f
     }
 
     fun resetTimerState() {

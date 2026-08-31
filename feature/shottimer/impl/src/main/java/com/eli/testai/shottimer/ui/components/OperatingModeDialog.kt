@@ -28,8 +28,8 @@ fun OperatingModeDialog(
     onDismiss: () -> Unit
 ) {
     val modes = listOf(
-        TimerOperatingMode.LIVE_FIRE to "Live Fire (Acoustic Shockwave)",
-        TimerOperatingMode.DRY_FIRE to "Dry Fire (Striker / Hammer Click)"
+        TimerOperatingMode.LIVE_FIRE to stringResource(R.string.shot_timer_mode_live),
+        TimerOperatingMode.DRY_FIRE to stringResource(R.string.shot_timer_mode_dry)
     )
 
     AlertDialog(

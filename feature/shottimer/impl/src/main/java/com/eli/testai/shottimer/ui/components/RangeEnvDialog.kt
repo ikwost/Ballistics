@@ -28,9 +28,9 @@ fun RangeEnvDialog(
     onDismiss: () -> Unit
 ) {
     val environments = listOf(
-        RangeEnvironment.OUTDOOR_FAST to "Outdoor Fast (80ms lockout, fast recovery)",
-        RangeEnvironment.INDOOR_REVERB to "Indoor Reverb (160ms lockout, high echo damping)",
-        RangeEnvironment.SUPPRESSED_22LR to "Suppressed / .22 LR (Low threshold, high gain)"
+        RangeEnvironment.OUTDOOR_FAST to stringResource(R.string.shot_timer_env_outdoor),
+        RangeEnvironment.INDOOR_REVERB to stringResource(R.string.shot_timer_env_indoor),
+        RangeEnvironment.SUPPRESSED_22LR to stringResource(R.string.shot_timer_env_suppressed)
     )
 
     AlertDialog(

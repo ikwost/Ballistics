@@ -544,6 +544,34 @@
     <string name="shot_timer_range_env_title">Shooting Range Environment</string>
     <string name="shot_timer_competitive_drills">Standard Competitive Drills</string>
     <string name="shot_timer_start_delay_title">Start Delay Mode</string>
+    <string name="shot_timer_env_outdoor">Outdoor Fast (80ms lockout, fast recovery)</string>
+    <string name="shot_timer_env_indoor">Indoor Reverb (160ms lockout, high echo damping)</string>
+    <string name="shot_timer_env_suppressed">Suppressed / .22 LR (Low threshold, high gain)</string>
+    <string name="shot_timer_env_outdoor_chip">Env: Outdoor</string>
+    <string name="shot_timer_env_indoor_chip">Env: Indoor</string>
+    <string name="shot_timer_env_suppressed_chip">Env: .22 LR / Supp</string>
+    <string name="shot_timer_mode_live">Live Fire (Acoustic Shockwave)</string>
+    <string name="shot_timer_mode_dry">Dry Fire (Striker / Hammer Click)</string>
+    <string name="shot_timer_mode_live_chip">Live Fire</string>
+    <string name="shot_timer_mode_dry_chip">Dry Fire</string>
+    <string name="shot_timer_delay_random">Random (1.0s – 3.0s)</string>
+    <string name="shot_timer_delay_2s">Fixed 2.0s Delay</string>
+    <string name="shot_timer_delay_3s">Fixed 3.0s Delay</string>
+    <string name="shot_timer_delay_instant">Instant (0.0s Delay)</string>
+    <string name="shot_timer_delay_random_chip">Delay: Rand 1-3s</string>
+    <string name="shot_timer_delay_2s_chip">Delay: 2.0s</string>
+    <string name="shot_timer_delay_3s_chip">Delay: 3.0s</string>
+    <string name="shot_timer_delay_instant_chip">Delay: Instant</string>
+    <string name="shot_timer_drill_prefix">Drill: %1$s</string>
+    <string name="shot_timer_share_cd">Share</string>
+    <string name="shot_timer_permission_mic_required">Microphone permission is required for gunshot detection</string>
+    <string name="shot_timer_custom_notes_label">Custom Rifle Name / Notes (Optional)</string>
+    <string name="shot_timer_default_caliber_format">Default: %1$s</string>
+    <string name="shot_timer_shot_num_format">Shot #%1$d</string>
+    <string name="shot_timer_first_shot_split_format">%1$.2fs (1st)</string>
+    <string name="shot_timer_subsequent_split_format">+%1$.2fs</string>
+    <string name="shot_timer_target_par_format">Target Par: %1$.1fs</string>
+    <string name="shot_timer_target_shots_format"> • %1$d Shots</string>
 </resources>
 
 

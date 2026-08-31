@@ -16,7 +16,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +32,7 @@ fun LockoutDialog(
     onDismiss: () -> Unit
 ) {
     val lockouts = listOf(50, 80, 100, 120, 150, 200)
-    var selectedLockout by remember { mutableIntStateOf(currentLockoutMs) }
+    var selectedLockout by rememberSaveable { mutableIntStateOf(currentLockoutMs) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

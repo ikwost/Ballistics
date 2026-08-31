@@ -28,10 +28,10 @@ fun DelayModeDialog(
     onDismiss: () -> Unit
 ) {
     val modes = listOf(
-        StartDelayMode.RANDOM_1_3S to "Random (1.0s – 3.0s)",
-        StartDelayMode.FIXED_2S to "Fixed 2.0s Delay",
-        StartDelayMode.FIXED_3S to "Fixed 3.0s Delay",
-        StartDelayMode.INSTANT_0S to "Instant (0.0s Delay)"
+        StartDelayMode.RANDOM_1_3S to stringResource(R.string.shot_timer_delay_random),
+        StartDelayMode.FIXED_2S to stringResource(R.string.shot_timer_delay_2s),
+        StartDelayMode.FIXED_3S to stringResource(R.string.shot_timer_delay_3s),
+        StartDelayMode.INSTANT_0S to stringResource(R.string.shot_timer_delay_instant)
     )
 
     AlertDialog(

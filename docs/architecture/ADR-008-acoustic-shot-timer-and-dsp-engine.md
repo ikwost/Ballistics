@@ -40,7 +40,7 @@ To eliminate OS-level buffer delivery jitter and Dalvik/ART GC scheduling delays
 
 ### 4. Acoustic Feedback & Dual-Frequency Buzzer
 - **Piercing Synthesizer**: Dual-frequency tone ($2800\text{ Hz} + 3600\text{ Hz}$) with cosine attack/decay envelope for maximum audibility through hearing protection, with automatic fail-safe fallback to `ToneGenerator`.
-- **Acoustic Blanking Gates**: $500\text{ms}$ start buzzer blanking and $450\text{ms}$ par buzzer blanking via `pauseDetectionUntil()` to prevent microphone self-triggering.
+- **Acoustic Blanking Gates**: $260\text{ms}$ start buzzer blanking ($200\text{ms}$ tone + $60\text{ms}$ acoustic decay) and $450\text{ms}$ par buzzer blanking via `pauseDetectionUntil()` to prevent microphone self-triggering while capturing sub-0.5s fast draws.
 
 ### 5. Android 14+ Foreground Service Compliance
 - `ShotTimerService` declared with `android:foregroundServiceType="microphone"`.

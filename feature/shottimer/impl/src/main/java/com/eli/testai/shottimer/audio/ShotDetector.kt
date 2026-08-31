@@ -2,6 +2,7 @@ package com.eli.testai.shottimer.audio
 
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.TimerOperatingMode
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlin.math.abs
@@ -14,10 +15,16 @@ data class ShotDetectionEvent(
 )
 
 class ShotDetector {
-    private val _shotEvents = MutableSharedFlow<ShotDetectionEvent>(extraBufferCapacity = 64)
+    private val _shotEvents = MutableSharedFlow<ShotDetectionEvent>(
+        extraBufferCapacity = 64,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
     val shotEvents: SharedFlow<ShotDetectionEvent> = _shotEvents
 
-    private val _liveRmsFlow = MutableSharedFlow<Float>(extraBufferCapacity = 1)
+    private val _liveRmsFlow = MutableSharedFlow<Float>(
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
     val liveRmsFlow: SharedFlow<Float> = _liveRmsFlow
 
     @Volatile var isArmed: Boolean = false
@@ -28,11 +35,11 @@ class ShotDetector {
     @Volatile var rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST
     @Volatile var operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE
 
-    private var lastDcSample = 0.0
-    private var lastDcOutput = 0.0
-    private var noiseFloorRms = 0.01
-    private var lastShotNanoTime = 0L
-    private var lastPeakRms = 0.0f
+    @Volatile private var lastDcSample = 0.0
+    @Volatile private var lastDcOutput = 0.0
+    @Volatile private var noiseFloorRms = 0.01
+    @Volatile private var lastShotNanoTime = 0L
+    @Volatile private var lastPeakRms = 0.0f
 
     fun pauseDetectionUntil(nanoTime: Long) {
         blankUntilNanoTime = maxOf(blankUntilNanoTime, nanoTime)

@@ -56,7 +56,7 @@ class ShotTimerConfigManager(
     fun setDrillPreset(preset: DrillPreset) = updateConfig {
         it.copy(
             drillPreset = preset,
-            parTimeMillis = preset.defaultParMs ?: it.parTimeMillis
+            parTimeMillis = if (preset == DrillPreset.CUSTOM) it.parTimeMillis else preset.defaultParMs
         )
     }
 

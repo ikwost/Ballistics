@@ -223,6 +223,24 @@ class ShotTimerViewModelTest {
         val state = viewModel.uiState.value as ShotTimerUiState.Ready
         assertEquals(TimerState.Idle, state.timerState)
     }
+
+    @Test
+    fun testFreePracticeClearsParTimeInUiState() = runTest(testDispatcher) {
+        viewModel.uiState.test {
+            awaitItem() // initial
+            awaitItem() // loaded
+
+            // Set Bill Drill (3000L par)
+            viewModel.onAction(ShotTimerUiAction.SelectDrillPreset(com.eli.testai.core.model.DrillPreset.BILL_DRILL))
+            val state1 = awaitItem() as ShotTimerUiState.Ready
+            assertEquals(3000L, state1.parTimeMillis)
+
+            // Switch to Free Practice
+            viewModel.onAction(ShotTimerUiAction.SelectDrillPreset(com.eli.testai.core.model.DrillPreset.FREE_PRACTICE))
+            val state2 = awaitItem() as ShotTimerUiState.Ready
+            org.junit.Assert.assertNull(state2.parTimeMillis)
+        }
+    }
 }
 
 

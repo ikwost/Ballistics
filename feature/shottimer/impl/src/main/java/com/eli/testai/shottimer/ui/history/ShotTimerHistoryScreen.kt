@@ -258,7 +258,7 @@ private fun ShotHistorySessionCard(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Shot #${shot.shotNumber}",
+                                text = stringResource(R.string.shot_timer_shot_num_format, shot.shotNumber),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold
                             )

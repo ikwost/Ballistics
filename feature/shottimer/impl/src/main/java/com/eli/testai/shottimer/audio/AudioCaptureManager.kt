@@ -12,15 +12,22 @@ import android.os.Build
 import android.os.Process
 import android.os.SystemClock
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import java.util.concurrent.Executors
 
 class AudioCaptureManager(
     private val context: Context,
     private val shotDetector: ShotDetector
 ) {
+    private val audioDispatcher = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "ShotTimerAudioCapture").apply {
+            priority = Thread.MAX_PRIORITY
+        }
+    }.asCoroutineDispatcher()
+
     private var audioRecord: AudioRecord? = null
     private var readingJob: Job? = null
     private val audioTimestamp = AudioTimestamp()
@@ -95,13 +102,15 @@ class AudioCaptureManager(
                 devices.find { it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC }?.let {
                     record.preferredDevice = it
                 }
-                record.setPreferredMicrophoneDirection(AudioRecord.MIC_DIRECTION_TOWARDS_USER)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    record.setPreferredMicrophoneDirection(AudioRecord.MIC_DIRECTION_TOWARDS_USER)
+                }
             }
 
             record.startRecording()
             audioRecord = record
 
-            readingJob = scope.launch(Dispatchers.IO) {
+            readingJob = scope.launch(audioDispatcher) {
                 Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
                 val chunkBuffer = ShortArray(256)
                 var totalFramesRead = 0L
@@ -140,10 +149,13 @@ class AudioCaptureManager(
         readingJob?.cancel()
         readingJob = null
         try {
-            audioRecord?.stop()
-            audioRecord?.release()
+            val record = audioRecord
+            audioRecord = null
+            if (record?.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
+                record.stop()
+            }
+            record?.release()
         } catch (_: Exception) {}
-        audioRecord = null
         shotDetector.reset()
     }
 }

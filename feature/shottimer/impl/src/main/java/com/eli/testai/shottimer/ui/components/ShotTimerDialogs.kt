@@ -1,12 +1,16 @@
 package com.eli.testai.shottimer.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.shottimer.ui.ShotTimerUiAction
 import com.eli.testai.shottimer.ui.ShotTimerUiState
+import kotlinx.coroutines.flow.StateFlow
 
 @Composable
 fun ShotTimerDialogs(
     state: ShotTimerUiState.Ready,
+    liveRmsFlow: StateFlow<Float>,
     showProfileDialog: Boolean,
     showDrillDialog: Boolean,
     showSaveDialog: Boolean,
@@ -71,9 +75,10 @@ fun ShotTimerDialogs(
     }
 
     if (showSensDialog) {
+        val liveRms by liveRmsFlow.collectAsStateWithLifecycle()
         SensitivityDialog(
             currentThreshold = state.sensitivityThreshold,
-            liveRms = state.liveRms,
+            liveRms = liveRms,
             onSelectThreshold = { onAction(ShotTimerUiAction.SelectSensitivity(it)) },
             onStartTest = { onAction(ShotTimerUiAction.StartSensitivityTest) },
             onStopTest = { onAction(ShotTimerUiAction.StopSensitivityTest) },

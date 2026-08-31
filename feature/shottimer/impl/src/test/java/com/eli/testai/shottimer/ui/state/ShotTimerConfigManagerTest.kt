@@ -81,4 +81,34 @@ class ShotTimerConfigManagerTest {
         assertNull(manager.config.customRifleName)
         assertNull(manager.config.customCaliberName)
     }
+
+    @Test
+    fun testSwitchingFromPresetToFreePracticeClearsParTime() {
+        val handle = SavedStateHandle()
+        val manager = ShotTimerConfigManager(handle)
+
+        // Select Bill Drill (par = 3000L)
+        manager.setDrillPreset(DrillPreset.BILL_DRILL)
+        assertEquals(3000L, manager.config.parTimeMillis)
+
+        // Switch to Free Practice (par should become null)
+        manager.setDrillPreset(DrillPreset.FREE_PRACTICE)
+        assertEquals(DrillPreset.FREE_PRACTICE, manager.config.drillPreset)
+        assertNull(manager.config.parTimeMillis)
+    }
+
+    @Test
+    fun testCustomDrillPreservesCustomParTime() {
+        val handle = SavedStateHandle()
+        val manager = ShotTimerConfigManager(handle)
+
+        // Set custom par time of 4.5s
+        manager.setParTime(4500L)
+        assertEquals(4500L, manager.config.parTimeMillis)
+
+        // Set drill preset to CUSTOM
+        manager.setDrillPreset(DrillPreset.CUSTOM)
+        assertEquals(DrillPreset.CUSTOM, manager.config.drillPreset)
+        assertEquals(4500L, manager.config.parTimeMillis)
+    }
 }
