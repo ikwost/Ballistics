@@ -42,7 +42,8 @@ enum class BallisticSpecButtonVariant {
     SECONDARY,
     OUTLINED,
     TEXT,
-    TONAL
+    TONAL,
+    ERROR
 }
 
 /**
@@ -85,6 +86,7 @@ fun BallisticSpecButton(
                     BallisticSpecButtonVariant.PRIMARY -> MaterialTheme.colorScheme.onPrimary
                     BallisticSpecButtonVariant.SECONDARY -> MaterialTheme.colorScheme.onSecondaryContainer
                     BallisticSpecButtonVariant.TONAL -> MaterialTheme.colorScheme.onSecondaryContainer
+                    BallisticSpecButtonVariant.ERROR -> MaterialTheme.colorScheme.onError
                     else -> MaterialTheme.colorScheme.primary
                 }
             )
@@ -198,6 +200,23 @@ fun BallisticSpecButton(
                 shape = shape,
                 colors = ButtonDefaults.textButtonColors(
                     contentColor = MaterialTheme.colorScheme.primary
+                ),
+                contentPadding = contentPadding
+            ) {
+                innerContent()
+            }
+        }
+
+        BallisticSpecButtonVariant.ERROR -> {
+            Button(
+                onClick = handleOnClick,
+                modifier = buttonModifier,
+                enabled = enabled && !loading,
+                interactionSource = interactionSource,
+                shape = shape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
                 ),
                 contentPadding = contentPadding
             ) {

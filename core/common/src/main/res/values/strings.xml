@@ -572,6 +572,12 @@
     <string name="shot_timer_subsequent_split_format">+%1$.2fs</string>
     <string name="shot_timer_target_par_format">Target Par: %1$.1fs</string>
     <string name="shot_timer_target_shots_format"> • %1$d Shots</string>
+    <string name="shot_timer_col_shot_num">SHOT #</string>
+    <string name="shot_timer_col_total_time">TOTAL TIME</string>
+    <string name="shot_timer_badge_late">LATE</string>
+    <string name="shot_timer_badge_best">BEST</string>
+    <string name="shot_timer_badge_slow">SLOW</string>
+    <string name="shot_timer_col_time">TIME</string>
 </resources>
 
 

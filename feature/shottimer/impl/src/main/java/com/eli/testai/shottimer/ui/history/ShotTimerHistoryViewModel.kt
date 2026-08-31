@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShotTimerSession
 import com.eli.testai.core.ui.AppSnackbarManager
-import com.eli.testai.core.ui.UiSnackbar
 import com.eli.testai.domain.usecase.DeleteShotTimerSessionUseCase
 import com.eli.testai.domain.usecase.ObserveShotTimerSessionsUseCase
 import kotlinx.collections.immutable.ImmutableList
@@ -48,10 +47,10 @@ class ShotTimerHistoryViewModel(
                 viewModelScope.launch {
                     when (deleteShotTimerSessionUseCase(action.sessionId)) {
                         is Result.Success -> {
-                            appSnackbarManager.showMessage(UiSnackbar.Success("Drill session deleted"))
+                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionDeleted)
                         }
                         is Result.Error -> {
-                            appSnackbarManager.showMessage(UiSnackbar.Error("Failed to delete session"))
+                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionDeleteFailed)
                         }
                     }
                 }

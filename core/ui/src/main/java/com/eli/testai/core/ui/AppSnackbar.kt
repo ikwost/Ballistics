@@ -188,6 +188,34 @@ sealed interface AppSnackbar {
         ), Settings
     }
 
+    // 🎯 Shot Timer Feature
+    sealed interface ShotTimer : AppSnackbar {
+        data object SessionSaved : UiSnackbar(
+            resId = R.string.shot_timer_save_success,
+            visualType = SnackbarVisualType.SUCCESS
+        ), ShotTimer
+
+        data object SessionSaveFailed : UiSnackbar(
+            resId = R.string.shot_timer_save_error,
+            visualType = SnackbarVisualType.ERROR
+        ), ShotTimer
+
+        data object SessionDeleted : UiSnackbar(
+            resId = R.string.shot_timer_delete_success,
+            visualType = SnackbarVisualType.SUCCESS
+        ), ShotTimer
+
+        data object SessionDeleteFailed : UiSnackbar(
+            resId = R.string.shot_timer_delete_error,
+            visualType = SnackbarVisualType.ERROR
+        ), ShotTimer
+
+        data object MicPermissionRequired : UiSnackbar(
+            resId = R.string.shot_timer_permission_mic_required,
+            visualType = SnackbarVisualType.WARNING
+        ), ShotTimer
+    }
+
     // 🌐 Common / Global App-Wide
     sealed interface Common : AppSnackbar {
         data class ActionFailed(val reason: String) : UiSnackbar(

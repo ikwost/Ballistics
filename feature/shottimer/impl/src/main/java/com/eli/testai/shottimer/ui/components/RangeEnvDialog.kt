@@ -1,25 +1,20 @@
 package com.eli.testai.shottimer.ui.components
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.RangeEnvironment
+import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 fun RangeEnvDialog(
@@ -27,49 +22,59 @@ fun RangeEnvDialog(
     onSelectEnv: (RangeEnvironment) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val environments = listOf(
-        RangeEnvironment.OUTDOOR_FAST to stringResource(R.string.shot_timer_env_outdoor),
-        RangeEnvironment.INDOOR_REVERB to stringResource(R.string.shot_timer_env_indoor),
-        RangeEnvironment.SUPPRESSED_22LR to stringResource(R.string.shot_timer_env_suppressed)
-    )
+    val envs = remember { RangeEnvironment.entries.toImmutableList() }
+    val labelOutdoor = stringResource(R.string.shot_timer_env_outdoor)
+    val labelIndoor = stringResource(R.string.shot_timer_env_indoor)
+    val labelSuppressed = stringResource(R.string.shot_timer_env_suppressed)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.shot_timer_range_env_title), fontWeight = FontWeight.Bold) },
-        text = {
-            Column {
-                environments.forEach { (env, label) ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .selectable(
-                                selected = env == currentEnv,
-                                onClick = {
-                                    onSelectEnv(env)
-                                    onDismiss()
-                                }
-                            )
-                            .padding(vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(
-                            selected = env == currentEnv,
-                            onClick = {
-                                onSelectEnv(env)
-                                onDismiss()
-                            }
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = label, style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
+    BallisticSpecSelectionListBottomSheet(
+        title = stringResource(R.string.shot_timer_range_env_title),
+        items = envs,
+        selectedItem = currentEnv,
+        onItemSelected = {
+            onSelectEnv(it)
+            onDismiss()
+        },
+        itemLabel = { env ->
+            when (env) {
+                RangeEnvironment.OUTDOOR_FAST -> labelOutdoor
+                RangeEnvironment.INDOOR_REVERB -> labelIndoor
+                RangeEnvironment.SUPPRESSED_22LR -> labelSuppressed
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
-            }
-        }
+        itemLeadingIcon = {
+            Icon(
+                imageVector = BallisticIcons.Shield,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
+            )
+        },
+        onDismiss = onDismiss
     )
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun RangeEnvDialogLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        RangeEnvDialog(
+            currentEnv = RangeEnvironment.OUTDOOR_FAST,
+            onSelectEnv = {},
+            onDismiss = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun RangeEnvDialogDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        RangeEnvDialog(
+            currentEnv = RangeEnvironment.INDOOR_REVERB,
+            onSelectEnv = {},
+            onDismiss = {}
+        )
+    }
 }
 

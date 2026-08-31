@@ -6,18 +6,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDropdownChip
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.DrillPreset
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.StartDelayMode
@@ -42,110 +38,88 @@ fun ShotTimerSetupBar(
     onOpenParTimeDialog: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val drillLabel = stringResource(R.string.shot_timer_drill_prefix, drillPreset.displayName)
-    val modeLabel = if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
+    val drillValue = drillPreset.displayName
+    val modeValue = if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
         stringResource(R.string.shot_timer_mode_live_chip)
     } else {
         stringResource(R.string.shot_timer_mode_dry_chip)
     }
-    val delayLabel = when (delayMode) {
-        StartDelayMode.RANDOM_1_3S -> stringResource(R.string.shot_timer_delay_random_chip)
-        StartDelayMode.FIXED_2S -> stringResource(R.string.shot_timer_delay_2s_chip)
-        StartDelayMode.FIXED_3S -> stringResource(R.string.shot_timer_delay_3s_chip)
-        StartDelayMode.INSTANT_0S -> stringResource(R.string.shot_timer_delay_instant_chip)
+    val delayValue = when (delayMode) {
+        StartDelayMode.RANDOM_1_3S -> "Rand 1-3s"
+        StartDelayMode.FIXED_2S -> "2.0s"
+        StartDelayMode.FIXED_3S -> "3.0s"
+        StartDelayMode.INSTANT_0S -> "Instant"
     }
-    val envLabel = when (rangeEnvironment) {
-        RangeEnvironment.OUTDOOR_FAST -> stringResource(R.string.shot_timer_env_outdoor_chip)
-        RangeEnvironment.INDOOR_REVERB -> stringResource(R.string.shot_timer_env_indoor_chip)
-        RangeEnvironment.SUPPRESSED_22LR -> stringResource(R.string.shot_timer_env_suppressed_chip)
+    val envValue = when (rangeEnvironment) {
+        RangeEnvironment.OUTDOOR_FAST -> "Outdoor"
+        RangeEnvironment.INDOOR_REVERB -> "Indoor"
+        RangeEnvironment.SUPPRESSED_22LR -> ".22LR/Supp"
     }
-    val sensLabel = String.format(Locale.US, "Sens: %.2f", sensitivityThreshold)
-    val lockoutLabel = "Lockout: ${echoLockoutMs}ms"
-    val parLabel = if (parTimeMillis != null) {
-        String.format(Locale.US, "Par: %.2fs", parTimeMillis / 1000.0)
+    val sensValue = String.format(Locale.US, "%.2f", sensitivityThreshold)
+    val lockoutValue = "${echoLockoutMs}ms"
+    val parValue = if (parTimeMillis != null) {
+        String.format(Locale.US, "%.2fs", parTimeMillis / 1000.0)
     } else {
-        "Par: Off"
+        "Off"
     }
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        // Drill Preset Chip
-        FilterChip(
-            selected = drillPreset != DrillPreset.FREE_PRACTICE,
-            onClick = onOpenDrillDialog,
-            label = {
-                Text(
-                    text = drillLabel,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            colors = FilterChipDefaults.filterChipColors(
-                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-            ),
-            modifier = Modifier.semantics { contentDescription = drillLabel }
-        )
+        BallisticSpecDropdownChip(label = "Drill", value = drillValue, onClick = onOpenDrillDialog)
+        BallisticSpecDropdownChip(label = "Mode", value = modeValue, onClick = onOpenModeDialog)
+        BallisticSpecDropdownChip(label = "Delay", value = delayValue, onClick = onOpenDelayDialog)
+        BallisticSpecDropdownChip(label = "Env", value = envValue, onClick = onOpenEnvDialog)
+        BallisticSpecDropdownChip(label = "Sens", value = sensValue, onClick = onOpenSensitivityDialog)
+        BallisticSpecDropdownChip(label = "Lockout", value = lockoutValue, onClick = onOpenLockoutDialog)
+        BallisticSpecDropdownChip(label = "Par", value = parValue, onClick = onOpenParTimeDialog)
+    }
+}
 
-        // Operating Mode Chip (Live Fire / Dry Fire)
-        FilterChip(
-            selected = operatingMode == TimerOperatingMode.DRY_FIRE,
-            onClick = onOpenModeDialog,
-            label = {
-                Text(
-                    text = modeLabel,
-                    fontWeight = FontWeight.SemiBold
-                )
-            },
-            colors = FilterChipDefaults.filterChipColors(
-                selectedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                selectedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer
-            ),
-            modifier = Modifier.semantics { contentDescription = modeLabel }
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun ShotTimerSetupBarLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        ShotTimerSetupBar(
+            operatingMode = TimerOperatingMode.LIVE_FIRE,
+            delayMode = StartDelayMode.RANDOM_1_3S,
+            rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+            sensitivityThreshold = 0.80f,
+            echoLockoutMs = 100,
+            parTimeMillis = null,
+            onOpenDrillDialog = {},
+            onOpenModeDialog = {},
+            onOpenDelayDialog = {},
+            onOpenEnvDialog = {},
+            onOpenSensitivityDialog = {},
+            onOpenLockoutDialog = {},
+            onOpenParTimeDialog = {}
         )
+    }
+}
 
-        // Delay Mode Chip
-        FilterChip(
-            selected = false,
-            onClick = onOpenDelayDialog,
-            label = { Text(text = delayLabel, fontWeight = FontWeight.SemiBold) },
-            modifier = Modifier.semantics { contentDescription = delayLabel }
-        )
-
-        // Range Environment Chip
-        FilterChip(
-            selected = false,
-            onClick = onOpenEnvDialog,
-            label = { Text(text = envLabel, fontWeight = FontWeight.SemiBold) },
-            modifier = Modifier.semantics { contentDescription = envLabel }
-        )
-
-        // Sensitivity Chip
-        FilterChip(
-            selected = false,
-            onClick = onOpenSensitivityDialog,
-            label = { Text(text = sensLabel, fontWeight = FontWeight.SemiBold) },
-            modifier = Modifier.semantics { contentDescription = sensLabel }
-        )
-
-        // Echo Lockout Chip
-        FilterChip(
-            selected = false,
-            onClick = onOpenLockoutDialog,
-            label = { Text(text = lockoutLabel, fontWeight = FontWeight.SemiBold) },
-            modifier = Modifier.semantics { contentDescription = lockoutLabel }
-        )
-
-        // Par Time Chip
-        FilterChip(
-            selected = parTimeMillis != null,
-            onClick = onOpenParTimeDialog,
-            label = { Text(text = parLabel, fontWeight = FontWeight.SemiBold) },
-            modifier = Modifier.semantics { contentDescription = parLabel }
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun ShotTimerSetupBarDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerSetupBar(
+            operatingMode = TimerOperatingMode.DRY_FIRE,
+            delayMode = StartDelayMode.FIXED_2S,
+            rangeEnvironment = RangeEnvironment.INDOOR_REVERB,
+            sensitivityThreshold = 0.65f,
+            echoLockoutMs = 120,
+            parTimeMillis = 3000L,
+            onOpenDrillDialog = {},
+            onOpenModeDialog = {},
+            onOpenDelayDialog = {},
+            onOpenEnvDialog = {},
+            onOpenSensitivityDialog = {},
+            onOpenLockoutDialog = {},
+            onOpenParTimeDialog = {}
         )
     }
 }

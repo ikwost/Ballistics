@@ -6,24 +6,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,13 +33,22 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecEmptyState
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.model.ShotRecord
 import com.eli.testai.core.model.ShotTimerSession
+import kotlinx.collections.immutable.persistentListOf
 import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -73,50 +79,54 @@ fun ShotTimerHistoryScreen(
 ) {
     var sessionToDelete by remember { mutableStateOf<ShotTimerSession?>(null) }
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        topBar = {
-            BallisticSpecTopAppBar(
-                title = stringResource(R.string.shot_timer_history_title),
-                onBackClick = onNavigateBack
-            )
-        }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            when (uiState) {
-                is ShotTimerHistoryUiState.Loading -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
+    BallisticBackground(modifier = modifier) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {
+                BallisticSpecTopAppBar(
+                    title = stringResource(R.string.shot_timer_history_title),
+                    onBackClick = onNavigateBack
+                )
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding()
+            ) {
+                when (uiState) {
+                    is ShotTimerHistoryUiState.Loading -> {
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator()
+                        }
                     }
-                }
-                is ShotTimerHistoryUiState.Success -> {
-                    if (uiState.sessions.isEmpty()) {
-                        BallisticSpecEmptyState(
-                            title = stringResource(R.string.shot_timer_no_drills_title),
-                            subtitle = stringResource(R.string.shot_timer_no_drills_desc),
-                            icon = BallisticIcons.Analytics,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 16.dp, vertical = 8.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            items(
-                                items = uiState.sessions,
-                                key = { it.id },
-                                contentType = { "session_card" }
-                            ) { session ->
-                                ShotHistorySessionCard(
-                                    session = session,
-                                    onDeleteClick = { sessionToDelete = session }
-                                )
+                    is ShotTimerHistoryUiState.Success -> {
+                        if (uiState.sessions.isEmpty()) {
+                            BallisticSpecEmptyState(
+                                title = stringResource(R.string.shot_timer_no_drills_title),
+                                subtitle = stringResource(R.string.shot_timer_no_drills_desc),
+                                icon = BallisticIcons.Analytics,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                items(
+                                    items = uiState.sessions,
+                                    key = { it.id },
+                                    contentType = { "session_card" }
+                                ) { session ->
+                                    ShotHistorySessionCard(
+                                        session = session,
+                                        onDeleteClick = { sessionToDelete = session }
+                                    )
+                                }
                             }
                         }
                     }
@@ -126,25 +136,18 @@ fun ShotTimerHistoryScreen(
     }
 
     sessionToDelete?.let { session ->
-        AlertDialog(
+        BallisticSpecDialog(
             onDismissRequest = { sessionToDelete = null },
-            title = { Text(stringResource(R.string.shot_timer_delete_dialog_title)) },
-            text = { Text(stringResource(R.string.shot_timer_delete_dialog_msg, session.title)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onAction(ShotTimerHistoryUiAction.DeleteSession(session.id))
-                        sessionToDelete = null
-                    }
-                ) {
-                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
-                }
+            title = stringResource(R.string.shot_timer_delete_dialog_title),
+            icon = BallisticIcons.Delete,
+            message = stringResource(R.string.shot_timer_delete_dialog_msg, session.title),
+            confirmText = stringResource(R.string.delete),
+            onConfirm = {
+                onAction(ShotTimerHistoryUiAction.DeleteSession(session.id))
+                sessionToDelete = null
             },
-            dismissButton = {
-                TextButton(onClick = { sessionToDelete = null }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            dismissText = stringResource(R.string.cancel),
+            onDismiss = { sessionToDelete = null }
         )
     }
 }
@@ -160,9 +163,8 @@ private fun ShotHistorySessionCard(
         SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.getDefault()).format(Date(session.timestampEpochMillis))
     }
 
-    OutlinedCard(
+    BallisticSpecCard(
         onClick = { expanded = !expanded },
-        shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
             .semantics { contentDescription = "session_card_${session.id}" }
@@ -191,23 +193,20 @@ private fun ShotHistorySessionCard(
                     )
                 }
 
-                IconButton(
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.Delete,
+                    contentDescription = stringResource(R.string.delete),
+                    tint = MaterialTheme.colorScheme.error,
                     onClick = onDeleteClick,
                     modifier = Modifier.semantics { contentDescription = "Delete Session" }
-                ) {
-                    Icon(
-                        imageVector = BallisticIcons.Delete,
-                        contentDescription = "Delete Session",
-                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
-                    )
-                }
+                )
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // Metrics Row
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = MaterialTheme.shapes.small,
                 color = MaterialTheme.colorScheme.surfaceContainer
             ) {
                 Row(
@@ -217,7 +216,7 @@ private fun ShotHistorySessionCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    MetricColumn("TIME", String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0))
+                    MetricColumn(stringResource(R.string.shot_timer_col_time), String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0))
                     MetricColumn(stringResource(R.string.shot_timer_shots), "${session.shotCount}")
                     MetricColumn(stringResource(R.string.shot_timer_first_shot), String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0))
                     MetricColumn(stringResource(R.string.shot_timer_best_split), String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0))
@@ -250,34 +249,104 @@ private fun ShotHistorySessionCard(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
 
+                    // Split Table Header
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.shot_timer_col_shot_num),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.width(48.dp),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Start
+                        )
+                        Text(
+                            text = stringResource(R.string.shot_timer_split),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                        Text(
+                            text = stringResource(R.string.shot_timer_col_total_time),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.width(85.dp)
+                        )
+                    }
+
                     session.shots.forEach { shot ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = stringResource(R.string.shot_timer_shot_num_format, shot.shotNumber),
                                 style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.width(48.dp),
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Start
                             )
-                            val split = if (shot.shotNumber == 1) {
-                                String.format(Locale.US, "%.2fs (1st)", shot.splitTimeMillis / 1000.0)
-                            } else {
-                                String.format(Locale.US, "+%.2fs", shot.splitTimeMillis / 1000.0)
+
+                            Box(
+                                modifier = Modifier.weight(1f),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (shot.shotNumber == 1) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(
+                                            text = String.format(Locale.US, "%.2fs", shot.splitTimeMillis / 1000.0),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.Bold,
+                                            fontFamily = FontFamily.Monospace,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Surface(
+                                            shape = androidx.compose.foundation.shape.CircleShape,
+                                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f)
+                                        ) {
+                                            Text(
+                                                text = "1st",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    Text(
+                                        text = String.format(Locale.US, "+%.2fs", shot.splitTimeMillis / 1000.0),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontFamily = FontFamily.Monospace,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.tertiary,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                    )
+                                }
                             }
-                            Text(
-                                text = split,
-                                style = MaterialTheme.typography.bodySmall,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.tertiary
-                            )
+
                             Text(
                                 text = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                                modifier = Modifier.width(85.dp)
                             )
                         }
                     }
@@ -301,6 +370,55 @@ private fun MetricColumn(label: String, value: String) {
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Bold,
             fontFamily = FontFamily.Monospace
+        )
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun ShotTimerHistoryScreenLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        ShotTimerHistoryScreen(
+            uiState = ShotTimerHistoryUiState.Success(
+                sessions = persistentListOf(
+                    ShotTimerSession(
+                        id = "1",
+                        title = "Bill Drill - 6 shots",
+                        timestampEpochMillis = 1700000000000L,
+                        totalTimeMillis = 2450L,
+                        shotCount = 6,
+                        firstShotMillis = 1200L,
+                        bestSplitMillis = 220L,
+                        worstSplitMillis = 300L,
+                        averageSplitMillis = 250L,
+                        shots = persistentListOf(
+                            ShotRecord(id = "1", sessionId = "1", shotNumber = 1, absoluteTimeMillis = 1200L, splitTimeMillis = 1200L),
+                            ShotRecord(id = "2", sessionId = "1", shotNumber = 2, absoluteTimeMillis = 1450L, splitTimeMillis = 250L),
+                            ShotRecord(id = "3", sessionId = "1", shotNumber = 3, absoluteTimeMillis = 1680L, splitTimeMillis = 230L),
+                            ShotRecord(id = "4", sessionId = "1", shotNumber = 4, absoluteTimeMillis = 1900L, splitTimeMillis = 220L),
+                            ShotRecord(id = "5", sessionId = "1", shotNumber = 5, absoluteTimeMillis = 2150L, splitTimeMillis = 250L),
+                            ShotRecord(id = "6", sessionId = "1", shotNumber = 6, absoluteTimeMillis = 2450L, splitTimeMillis = 300L)
+                        ),
+                        notes = "Clean run on A-zone"
+                    )
+                )
+            ),
+            onAction = {},
+            onNavigateBack = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode - Empty", showBackground = true)
+@Composable
+private fun ShotTimerHistoryScreenEmptyDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerHistoryScreen(
+            uiState = ShotTimerHistoryUiState.Success(
+                sessions = persistentListOf()
+            ),
+            onAction = {},
+            onNavigateBack = {}
         )
     }
 }

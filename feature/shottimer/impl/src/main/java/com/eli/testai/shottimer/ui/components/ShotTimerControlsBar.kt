@@ -1,36 +1,27 @@
 package com.eli.testai.shottimer.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.TimerState
-
-private val StartGreen = Color(0xFF00C853)
 
 @Composable
 fun ShotTimerControlsBar(
@@ -59,92 +50,96 @@ fun ShotTimerControlsBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (isRunning) {
-            Button(
+            BallisticSpecButton(
                 onClick = onStopClick,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                shape = RoundedCornerShape(14.dp),
+                text = cdStop,
+                icon = BallisticIcons.RemoveCircle,
+                variant = BallisticSpecButtonVariant.ERROR,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp)
                     .semantics { contentDescription = cdStop }
-            ) {
-                Icon(
-                    imageVector = BallisticIcons.RemoveCircle,
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = cdStop,
-                    fontWeight = FontWeight.Black,
-                    fontSize = 18.sp
-                )
-            }
+            )
         } else if (hasRecordedSplits) {
-            OutlinedButton(
+            BallisticSpecIconButton(
                 onClick = onResetClick,
-                shape = RoundedCornerShape(14.dp),
-                contentPadding = PaddingValues(0.dp),
-                modifier = Modifier
-                    .size(56.dp)
-                    .semantics { contentDescription = cdReset }
-            ) {
-                Icon(
-                    imageVector = BallisticIcons.Refresh,
-                    contentDescription = cdReset,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+                icon = BallisticIcons.Refresh,
+                contentDescription = cdReset,
+                modifier = Modifier.size(56.dp)
+            )
 
-            Button(
+            BallisticSpecButton(
                 onClick = onStartClick,
-                colors = ButtonDefaults.buttonColors(containerColor = StartGreen),
-                shape = RoundedCornerShape(14.dp),
+                text = cdStart,
+                variant = BallisticSpecButtonVariant.PRIMARY,
                 modifier = Modifier
                     .weight(1f)
                     .height(56.dp)
                     .semantics { contentDescription = cdStart }
-            ) {
-                Text(
-                    text = cdStart,
-                    fontWeight = FontWeight.Black,
-                    fontSize = 18.sp,
-                    color = Color.White
-                )
-            }
+            )
 
-            Button(
+            BallisticSpecIconButton(
                 onClick = onSaveClick,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                shape = RoundedCornerShape(14.dp),
-                contentPadding = PaddingValues(0.dp),
-                modifier = Modifier
-                    .size(56.dp)
-                    .semantics { contentDescription = cdSave }
-            ) {
-                Icon(
-                    imageVector = BallisticIcons.Save,
-                    contentDescription = cdSave,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+                icon = BallisticIcons.Save,
+                contentDescription = cdSave,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(56.dp)
+            )
         } else {
-            Button(
+            BallisticSpecButton(
                 onClick = onStartClick,
-                colors = ButtonDefaults.buttonColors(containerColor = StartGreen),
-                shape = RoundedCornerShape(14.dp),
+                text = cdStart,
+                variant = BallisticSpecButtonVariant.PRIMARY,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp)
                     .semantics { contentDescription = cdStart }
-            ) {
-                Text(
-                    text = cdStart,
-                    fontWeight = FontWeight.Black,
-                    fontSize = 18.sp,
-                    color = Color.White
-                )
-            }
+            )
         }
+    }
+}
+
+@Preview(name = "Light Mode - Idle", showBackground = true)
+@Composable
+private fun ShotTimerControlsBarIdleLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        ShotTimerControlsBar(
+            timerState = TimerState.Idle,
+            hasRecordedSplits = false,
+            onStartClick = {},
+            onStopClick = {},
+            onResetClick = {},
+            onSaveClick = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode - Running", showBackground = true)
+@Composable
+private fun ShotTimerControlsBarRunningDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerControlsBar(
+            timerState = TimerState.Recording(elapsedMillis = 1500L, shotCount = 2),
+            hasRecordedSplits = true,
+            onStartClick = {},
+            onStopClick = {},
+            onResetClick = {},
+            onSaveClick = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode - Stopped with Splits", showBackground = true)
+@Composable
+private fun ShotTimerControlsBarStoppedWithSplitsDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerControlsBar(
+            timerState = TimerState.Stopped(totalTimeMillis = 3500L, shotCount = 5, splits = emptyList(), isParExceeded = false),
+            hasRecordedSplits = true,
+            onStartClick = {},
+            onStopClick = {},
+            onResetClick = {},
+            onSaveClick = {}
+        )
     }
 }

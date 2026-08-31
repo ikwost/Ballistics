@@ -14,7 +14,6 @@ import com.eli.testai.core.model.StartDelayMode
 import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.model.TimerState
 import com.eli.testai.core.ui.AppSnackbarManager
-import com.eli.testai.core.ui.UiSnackbar
 import com.eli.testai.domain.usecase.CalculateShotSplitsUseCase
 import com.eli.testai.domain.usecase.GetShootingProfilesUseCase
 import com.eli.testai.domain.usecase.ObserveActiveProfileUseCase
@@ -259,11 +258,11 @@ class ShotTimerViewModel(
                 viewModelScope.launch {
                     when (saveSessionUseCase(session)) {
                         is Result.Success -> {
-                            appSnackbarManager.showMessage(UiSnackbar.Success("Drill session saved successfully"))
+                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionSaved)
                             onAction(ShotTimerUiAction.ResetTimer)
                         }
                         is Result.Error -> {
-                            appSnackbarManager.showMessage(UiSnackbar.Error("Failed to save drill session"))
+                            appSnackbarManager.showMessage(com.eli.testai.core.ui.AppSnackbar.ShotTimer.SessionSaveFailed)
                         }
                     }
                 }

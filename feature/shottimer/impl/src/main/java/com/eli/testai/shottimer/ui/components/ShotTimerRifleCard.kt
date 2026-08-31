@@ -1,7 +1,6 @@
 package com.eli.testai.shottimer.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,10 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,9 +19,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.ShootingProfile
 
 @Composable
@@ -35,48 +35,46 @@ fun ShotTimerRifleCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val hasSelectedRifle = displayRifleName != null
     val cdRifle = stringResource(R.string.shot_timer_choose_rifle_prompt)
 
-    Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = if (hasSelectedRifle) {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+    BallisticSpecCard(
+        onClick = onClick,
+        containerColor = if (displayRifleName != null) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
         } else {
-            MaterialTheme.colorScheme.surfaceContainer
+            MaterialTheme.colorScheme.surfaceContainerLow
         },
         border = BorderStroke(
             width = 1.dp,
-            color = if (hasSelectedRifle) {
+            color = if (displayRifleName != null) {
                 MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
             } else {
-                MaterialTheme.colorScheme.outlineVariant
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
             }
         ),
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clickable(onClick = onClick)
             .semantics { contentDescription = cdRifle }
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 imageVector = if (activeProfile != null) BallisticIcons.Star else BallisticIcons.Adjust,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(20.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 if (displayRifleName != null) {
                     Text(
                         text = stringResource(R.string.shot_timer_rifle_prefix, displayRifleName),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -107,5 +105,31 @@ fun ShotTimerRifleCard(
                 modifier = Modifier.size(24.dp)
             )
         }
+    }
+}
+
+@Preview(name = "Light Mode - Selected Rifle", showBackground = true)
+@Composable
+private fun ShotTimerRifleCardSelectedLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        ShotTimerRifleCard(
+            displayRifleName = "AR-15 Precision",
+            displayCaliberName = "5.56 NATO",
+            activeProfile = null,
+            onClick = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode - Unselected", showBackground = true)
+@Composable
+private fun ShotTimerRifleCardUnselectedDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerRifleCard(
+            displayRifleName = null,
+            displayCaliberName = null,
+            activeProfile = null,
+            onClick = {}
+        )
     }
 }

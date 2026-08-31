@@ -10,14 +10,21 @@ import android.os.Build
 import android.os.IBinder
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -28,15 +35,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.model.DrillPreset
+import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.StartDelayMode
+import com.eli.testai.core.model.TimerOperatingMode
+import com.eli.testai.core.model.TimerState
+import com.eli.testai.core.ui.AppSnackbar
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.shottimer.service.ShotTimerService
 import com.eli.testai.shottimer.ui.components.ShotSplitTable
@@ -45,6 +59,8 @@ import com.eli.testai.shottimer.ui.components.ShotTimerDialogs
 import com.eli.testai.shottimer.ui.components.ShotTimerLiveDisplay
 import com.eli.testai.shottimer.ui.components.ShotTimerRifleCard
 import com.eli.testai.shottimer.ui.components.ShotTimerSetupBar
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -113,7 +129,7 @@ fun ShotTimerRoute(
         if (recordAudioGranted) {
             startServiceWithConfig()
         } else {
-            appSnackbarManager.showMessage(R.string.shot_timer_permission_mic_required)
+            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.MicPermissionRequired)
         }
     }
 
@@ -194,96 +210,100 @@ fun ShotTimerScreen(
     val shareCd = stringResource(R.string.shot_timer_share_cd)
     val historyCd = stringResource(R.string.shot_timer_history_title)
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        topBar = {
-            BallisticSpecTopAppBar(
-                title = stringResource(R.string.shot_timer_title),
-                onBackClick = onNavigateBack,
-                actions = {
-                    if (state.splits.isNotEmpty()) {
-                        IconButton(
-                            onClick = onShareClick,
-                            modifier = Modifier.semantics { contentDescription = shareCd }
-                        ) {
-                            Icon(
-                                imageVector = BallisticIcons.Share,
+    BallisticBackground(modifier = modifier) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {
+                BallisticSpecTopAppBar(
+                    title = stringResource(R.string.shot_timer_title),
+                    onBackClick = onNavigateBack,
+                    actions = {
+                        if (state.splits.isNotEmpty()) {
+                            BallisticSpecIconButton(
+                                icon = BallisticIcons.Share,
                                 contentDescription = shareCd,
-                                tint = MaterialTheme.colorScheme.onSurface
+                                onClick = onShareClick
                             )
                         }
-                    }
-                    IconButton(
-                        onClick = onNavigateToHistory,
-                        modifier = Modifier.semantics { contentDescription = historyCd }
-                    ) {
-                        Icon(
-                            imageVector = BallisticIcons.Analytics,
+                        BallisticSpecIconButton(
+                            icon = BallisticIcons.Analytics,
                             contentDescription = historyCd,
-                            tint = MaterialTheme.colorScheme.onSurface
+                            onClick = onNavigateToHistory
                         )
                     }
+                )
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding()
+                    .padding(horizontal = 16.dp)
+            ) {
+                val isSetupVisible = state.timerState is TimerState.Idle
+
+                AnimatedVisibility(
+                    visible = isSetupVisible,
+                    enter = fadeIn(animationSpec = tween(220)) + expandVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
+                    exit = fadeOut(animationSpec = tween(150)) + shrinkVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
+                ) {
+                    Column {
+                        ShotTimerRifleCard(
+                            displayRifleName = state.displayRifleName,
+                            displayCaliberName = state.displayCaliberName,
+                            activeProfile = state.activeProfile,
+                            onClick = { showProfileDialog = true }
+                        )
+
+                        ShotTimerSetupBar(
+                            drillPreset = state.drillPreset,
+                            operatingMode = state.operatingMode,
+                            delayMode = state.delayMode,
+                            rangeEnvironment = state.rangeEnvironment,
+                            sensitivityThreshold = state.sensitivityThreshold,
+                            echoLockoutMs = state.echoLockoutMs,
+                            parTimeMillis = state.parTimeMillis,
+                            onOpenDrillDialog = { showDrillDialog = true },
+                            onOpenModeDialog = { showModeDialog = true },
+                            onOpenDelayDialog = { showDelayDialog = true },
+                            onOpenEnvDialog = { showEnvDialog = true },
+                            onOpenSensitivityDialog = { showSensDialog = true },
+                            onOpenLockoutDialog = { showLockoutDialog = true },
+                            onOpenParTimeDialog = { showParDialog = true }
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
                 }
-            )
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp)
-        ) {
-            ShotTimerRifleCard(
-                displayRifleName = state.displayRifleName,
-                displayCaliberName = state.displayCaliberName,
-                activeProfile = state.activeProfile,
-                onClick = { showProfileDialog = true }
-            )
 
-            ShotTimerSetupBar(
-                drillPreset = state.drillPreset,
-                operatingMode = state.operatingMode,
-                delayMode = state.delayMode,
-                rangeEnvironment = state.rangeEnvironment,
-                sensitivityThreshold = state.sensitivityThreshold,
-                echoLockoutMs = state.echoLockoutMs,
-                parTimeMillis = state.parTimeMillis,
-                onOpenDrillDialog = { showDrillDialog = true },
-                onOpenModeDialog = { showModeDialog = true },
-                onOpenDelayDialog = { showDelayDialog = true },
-                onOpenEnvDialog = { showEnvDialog = true },
-                onOpenSensitivityDialog = { showSensDialog = true },
-                onOpenLockoutDialog = { showLockoutDialog = true },
-                onOpenParTimeDialog = { showParDialog = true }
-            )
+                ShotTimerLiveDisplay(
+                    timerState = state.timerState,
+                    metrics = state.metrics,
+                    shotCount = state.splits.size,
+                    parTimeMillis = state.parTimeMillis,
+                    highVisHud = state.highVisHud
+                )
 
-            Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-            ShotTimerLiveDisplay(
-                timerState = state.timerState,
-                metrics = state.metrics,
-                shotCount = state.splits.size,
-                parTimeMillis = state.parTimeMillis,
-                highVisHud = state.highVisHud
-            )
+                ShotSplitTable(
+                    splits = state.splits,
+                    modifier = Modifier.weight(1f)
+                )
 
-            Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-            ShotSplitTable(
-                splits = state.splits,
-                modifier = Modifier.weight(1f)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            ShotTimerControlsBar(
-                timerState = state.timerState,
-                hasRecordedSplits = state.splits.isNotEmpty(),
-                onStartClick = onStartClick,
-                onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
-                onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
-                onSaveClick = { showSaveDialog = true }
-            )
+                ShotTimerControlsBar(
+                    timerState = state.timerState,
+                    hasRecordedSplits = state.splits.isNotEmpty(),
+                    onStartClick = onStartClick,
+                    onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
+                    onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
+                    onSaveClick = { showSaveDialog = true }
+                )
+            }
         }
     }
 
@@ -311,4 +331,70 @@ fun ShotTimerScreen(
         onAction = onAction,
         onNavigateToFavorites = onNavigateToFavorites
     )
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun ShotTimerScreenLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        ShotTimerScreen(
+            state = ShotTimerUiState.Ready(
+                timerState = TimerState.Idle,
+                splits = persistentListOf(),
+                metrics = com.eli.testai.domain.usecase.CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L),
+                drillPreset = DrillPreset.FREE_PRACTICE,
+                delayMode = StartDelayMode.RANDOM_1_3S,
+                operatingMode = TimerOperatingMode.LIVE_FIRE,
+                rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+                sensitivityThreshold = 0.80f,
+                echoLockoutMs = 100,
+                parTimeMillis = null,
+                activeProfile = null,
+                displayRifleName = "AR-15 / M4",
+                displayCaliberName = "5.56 NATO",
+                isCustomRifle = false,
+                highVisHud = false,
+                availableProfiles = persistentListOf()
+            ),
+            liveRmsFlow = MutableStateFlow(0.1f),
+            onAction = {},
+            onStartClick = {},
+            onShareClick = {},
+            onNavigateBack = {},
+            onNavigateToHistory = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun ShotTimerScreenDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerScreen(
+            state = ShotTimerUiState.Ready(
+                timerState = TimerState.Recording(elapsedMillis = 2450L, shotCount = 0),
+                splits = persistentListOf(),
+                metrics = com.eli.testai.domain.usecase.CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L),
+                drillPreset = DrillPreset.BILL_DRILL,
+                delayMode = StartDelayMode.RANDOM_1_3S,
+                operatingMode = TimerOperatingMode.LIVE_FIRE,
+                rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+                sensitivityThreshold = 0.80f,
+                echoLockoutMs = 100,
+                parTimeMillis = 3000L,
+                activeProfile = null,
+                displayRifleName = "AR-15 / M4",
+                displayCaliberName = "5.56 NATO",
+                isCustomRifle = false,
+                highVisHud = false,
+                availableProfiles = persistentListOf()
+            ),
+            liveRmsFlow = MutableStateFlow(0.45f),
+            onAction = {},
+            onStartClick = {},
+            onShareClick = {},
+            onNavigateBack = {},
+            onNavigateToHistory = {}
+        )
+    }
 }

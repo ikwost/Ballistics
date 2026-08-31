@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,9 +23,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.TimerState
 import com.eli.testai.domain.usecase.CalculateShotSplitsUseCase
 import java.util.Locale
@@ -40,29 +42,15 @@ fun ShotTimerLiveDisplay(
     highVisHud: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val containerBg = if (highVisHud) {
-        Color.Black
-    } else {
-        MaterialTheme.colorScheme.surfaceContainer
-    }
+    val primaryTextColor = MaterialTheme.colorScheme.onSurface
 
-    val primaryTextColor = if (highVisHud) {
-        Color.Yellow
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
-
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp)),
-        color = containerBg,
-        tonalElevation = 4.dp
+    BallisticSpecCard(
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp),
+                .padding(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Status Header Badge
@@ -82,12 +70,10 @@ fun ShotTimerLiveDisplay(
 
             val timerColor = when (timerState) {
                 is TimerState.Delay -> MaterialTheme.colorScheme.tertiary
-                is TimerState.Beep -> Color(0xFFFF5722)
+                is TimerState.Beep -> MaterialTheme.colorScheme.error
                 is TimerState.Recording -> {
                     if (parTimeMillis != null && timerState.elapsedMillis > parTimeMillis) {
                         MaterialTheme.colorScheme.error
-                    } else if (highVisHud) {
-                        Color(0xFF00E676)
                     } else {
                         MaterialTheme.colorScheme.primary
                     }
@@ -135,7 +121,7 @@ fun ShotTimerLiveDisplay(
                 MetricItem(
                     label = stringResource(R.string.shot_timer_best_split),
                     value = if (metrics.bestSplitMs > 0) String.format(Locale.US, "%.2fs", metrics.bestSplitMs / 1000.0) else "--",
-                    textColor = Color(0xFF00C853)
+                    textColor = MaterialTheme.colorScheme.primary
                 )
 
                 MetricItem(
@@ -162,12 +148,12 @@ private fun TimerStatusBadge(timerState: TimerState, parTimeMillis: Long? = null
     val (label, bgTint, textTint) = when (timerState) {
         is TimerState.Idle -> Triple(readyLabel, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
         is TimerState.Delay -> Triple(standbyLabel, MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
-        is TimerState.Beep -> Triple(beepLabel, Color(0xFFFF5722).copy(alpha = 0.2f), Color(0xFFFF5722))
+        is TimerState.Beep -> Triple(beepLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
         is TimerState.Recording -> {
             if (parTimeMillis != null && timerState.elapsedMillis > parTimeMillis) {
                 Triple(parExceededLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
             } else {
-                Triple(recordingLabel, Color(0xFF00E676).copy(alpha = 0.2f), Color(0xFF00E676))
+                Triple(recordingLabel, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.primary)
             }
         }
         is TimerState.Stopped -> {
@@ -226,6 +212,48 @@ private fun MetricItem(
             fontWeight = FontWeight.Black,
             fontFamily = FontFamily.Monospace,
             color = textColor
+        )
+    }
+}
+
+@Preview(name = "Light Mode - Idle", showBackground = true)
+@Composable
+private fun ShotTimerLiveDisplayIdleLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        ShotTimerLiveDisplay(
+            timerState = TimerState.Idle,
+            metrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L),
+            shotCount = 0,
+            parTimeMillis = null,
+            highVisHud = false
+        )
+    }
+}
+
+@Preview(name = "Dark Mode - Recording", showBackground = true)
+@Composable
+private fun ShotTimerLiveDisplayRecordingDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerLiveDisplay(
+            timerState = TimerState.Recording(elapsedMillis = 2450L, shotCount = 3),
+            metrics = CalculateShotSplitsUseCase.SplitMetrics(2450L, 1200L, 625L, 550L, 700L),
+            shotCount = 3,
+            parTimeMillis = 3000L,
+            highVisHud = false
+        )
+    }
+}
+
+@Preview(name = "Dark Mode - Stopped Over Par", showBackground = true)
+@Composable
+private fun ShotTimerLiveDisplayStoppedOverParDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotTimerLiveDisplay(
+            timerState = TimerState.Stopped(totalTimeMillis = 3450L, shotCount = 5, splits = emptyList(), isParExceeded = true),
+            metrics = CalculateShotSplitsUseCase.SplitMetrics(3450L, 1100L, 580L, 450L, 750L),
+            shotCount = 5,
+            parTimeMillis = 3000L,
+            highVisHud = false
         )
     }
 }

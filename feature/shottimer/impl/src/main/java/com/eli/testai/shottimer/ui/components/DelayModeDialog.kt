@@ -1,25 +1,20 @@
 package com.eli.testai.shottimer.ui.components
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.StartDelayMode
+import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 fun DelayModeDialog(
@@ -27,50 +22,61 @@ fun DelayModeDialog(
     onSelectMode: (StartDelayMode) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val modes = listOf(
-        StartDelayMode.RANDOM_1_3S to stringResource(R.string.shot_timer_delay_random),
-        StartDelayMode.FIXED_2S to stringResource(R.string.shot_timer_delay_2s),
-        StartDelayMode.FIXED_3S to stringResource(R.string.shot_timer_delay_3s),
-        StartDelayMode.INSTANT_0S to stringResource(R.string.shot_timer_delay_instant)
-    )
+    val modes = remember { StartDelayMode.entries.toImmutableList() }
+    val labelRandom = stringResource(R.string.shot_timer_delay_random)
+    val labelFixed2s = stringResource(R.string.shot_timer_delay_2s)
+    val labelFixed3s = stringResource(R.string.shot_timer_delay_3s)
+    val labelInstant = stringResource(R.string.shot_timer_delay_instant)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.shot_timer_start_delay_title), fontWeight = FontWeight.Bold) },
-        text = {
-            Column {
-                modes.forEach { (mode, label) ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .selectable(
-                                selected = mode == currentMode,
-                                onClick = {
-                                    onSelectMode(mode)
-                                    onDismiss()
-                                }
-                            )
-                            .padding(vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(
-                            selected = mode == currentMode,
-                            onClick = {
-                                onSelectMode(mode)
-                                onDismiss()
-                            }
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = label, style = MaterialTheme.typography.bodyLarge)
-                    }
-                }
+    BallisticSpecSelectionListBottomSheet(
+        title = stringResource(R.string.shot_timer_start_delay_title),
+        items = modes,
+        selectedItem = currentMode,
+        onItemSelected = {
+            onSelectMode(it)
+            onDismiss()
+        },
+        itemLabel = { mode ->
+            when (mode) {
+                StartDelayMode.RANDOM_1_3S -> labelRandom
+                StartDelayMode.FIXED_2S -> labelFixed2s
+                StartDelayMode.FIXED_3S -> labelFixed3s
+                StartDelayMode.INSTANT_0S -> labelInstant
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
-            }
-        }
+        itemLeadingIcon = {
+            Icon(
+                imageVector = BallisticIcons.Tune,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
+            )
+        },
+        onDismiss = onDismiss
     )
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun DelayModeDialogLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        DelayModeDialog(
+            currentMode = StartDelayMode.RANDOM_1_3S,
+            onSelectMode = {},
+            onDismiss = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun DelayModeDialogDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        DelayModeDialog(
+            currentMode = StartDelayMode.FIXED_2S,
+            onSelectMode = {},
+            onDismiss = {}
+        )
+    }
 }
 

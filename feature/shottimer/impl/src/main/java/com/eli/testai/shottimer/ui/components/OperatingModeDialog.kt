@@ -1,25 +1,20 @@
 package com.eli.testai.shottimer.ui.components
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.testai.core.common.R
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
 import com.eli.testai.core.model.TimerOperatingMode
+import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 fun OperatingModeDialog(
@@ -27,48 +22,57 @@ fun OperatingModeDialog(
     onSelectMode: (TimerOperatingMode) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val modes = listOf(
-        TimerOperatingMode.LIVE_FIRE to stringResource(R.string.shot_timer_mode_live),
-        TimerOperatingMode.DRY_FIRE to stringResource(R.string.shot_timer_mode_dry)
-    )
+    val modes = remember { TimerOperatingMode.entries.toImmutableList() }
+    val labelLive = stringResource(R.string.shot_timer_mode_live)
+    val labelDry = stringResource(R.string.shot_timer_mode_dry)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.shot_timer_operating_mode_title), fontWeight = FontWeight.Bold) },
-        text = {
-            Column {
-                modes.forEach { (mode, label) ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .selectable(
-                                selected = mode == currentMode,
-                                onClick = {
-                                    onSelectMode(mode)
-                                    onDismiss()
-                                }
-                            )
-                            .padding(vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(
-                            selected = mode == currentMode,
-                            onClick = {
-                                onSelectMode(mode)
-                                onDismiss()
-                            }
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = label, style = MaterialTheme.typography.bodyLarge)
-                    }
-                }
+    BallisticSpecSelectionListBottomSheet(
+        title = stringResource(R.string.shot_timer_operating_mode_title),
+        items = modes,
+        selectedItem = currentMode,
+        onItemSelected = {
+            onSelectMode(it)
+            onDismiss()
+        },
+        itemLabel = { mode ->
+            when (mode) {
+                TimerOperatingMode.LIVE_FIRE -> labelLive
+                TimerOperatingMode.DRY_FIRE -> labelDry
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
-            }
-        }
+        itemLeadingIcon = {
+            Icon(
+                imageVector = BallisticIcons.Adjust,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
+            )
+        },
+        onDismiss = onDismiss
     )
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Composable
+private fun OperatingModeDialogLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        OperatingModeDialog(
+            currentMode = TimerOperatingMode.LIVE_FIRE,
+            onSelectMode = {},
+            onDismiss = {}
+        )
+    }
+}
+
+@Preview(name = "Dark Mode", showBackground = true)
+@Composable
+private fun OperatingModeDialogDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        OperatingModeDialog(
+            currentMode = TimerOperatingMode.DRY_FIRE,
+            onSelectMode = {},
+            onDismiss = {}
+        )
+    }
 }
 
