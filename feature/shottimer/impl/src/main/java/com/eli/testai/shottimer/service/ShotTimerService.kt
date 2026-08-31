@@ -173,13 +173,19 @@ class ShotTimerService : Service() {
 
         stageJob = serviceScope.launch {
             // Standby Delay
-            timerState.value = TimerState.Delay(delayMs, delayMs)
-            val step = 100L
-            var remaining = delayMs
-            while (remaining > 0) {
-                delay(step)
-                remaining -= step
-                timerState.value = TimerState.Delay(maxOf(0L, remaining), delayMs)
+            if (delayMs > 0) {
+                val startDelayTime = SystemClock.elapsedRealtime()
+                val endDelayTime = startDelayTime + delayMs
+                timerState.value = TimerState.Delay(delayMs, delayMs)
+                while (true) {
+                    val now = SystemClock.elapsedRealtime()
+                    val remaining = endDelayTime - now
+                    if (remaining <= 0) break
+                    val sleepTime = minOf(100L, remaining)
+                    delay(sleepTime)
+                    val updatedRemaining = maxOf(0L, endDelayTime - SystemClock.elapsedRealtime())
+                    timerState.value = TimerState.Delay(updatedRemaining, delayMs)
+                }
             }
 
             // Buzzer Sound & Start Timestamp Baseline

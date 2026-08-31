@@ -52,11 +52,9 @@ class AudioCaptureManager(
         val nativeRateStr = audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
         val preferredRate = nativeRateStr?.toIntOrNull()?.takeIf { it >= 16000 } ?: 44100
 
-        val isUnprocessedSupported = audioManager?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true"
-
         // Multi-stage fallback cascade: UNPROCESSED -> VOICE_RECOGNITION -> MIC -> DEFAULT
         val candidateSources = mutableListOf<Int>()
-        if (isUnprocessedSupported && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             candidateSources.add(MediaRecorder.AudioSource.UNPROCESSED)
         }
         candidateSources.add(MediaRecorder.AudioSource.VOICE_RECOGNITION)
@@ -68,17 +66,17 @@ class AudioCaptureManager(
         var initializedRecord: AudioRecord? = null
         var chosenRate = preferredRate
 
-        rateLoop@ for (rate in candidateSampleRates) {
-            val minBufferSize = AudioRecord.getMinBufferSize(
-                rate,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT
-            )
-            if (minBufferSize <= 0) continue
+        sourceLoop@ for (source in candidateSources) {
+            for (rate in candidateSampleRates) {
+                val minBufferSize = AudioRecord.getMinBufferSize(
+                    rate,
+                    AudioFormat.CHANNEL_IN_MONO,
+                    AudioFormat.ENCODING_PCM_16BIT
+                )
+                if (minBufferSize <= 0) continue
 
-            val bufferSize = maxOf(minBufferSize, 2048)
+                val bufferSize = maxOf(minBufferSize, 2048)
 
-            for (source in candidateSources) {
                 try {
                     val record = AudioRecord(
                         source,
@@ -90,7 +88,7 @@ class AudioCaptureManager(
                     if (record.state == AudioRecord.STATE_INITIALIZED) {
                         initializedRecord = record
                         chosenRate = rate
-                        break@rateLoop
+                        break@sourceLoop
                     } else {
                         record.release()
                     }

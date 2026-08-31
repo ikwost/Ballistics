@@ -420,6 +420,40 @@
     <string name="shot_timer_range_env_title">Entorno de campo de tiro</string>
     <string name="shot_timer_competitive_drills">Ejercicios competitivos estándar</string>
     <string name="shot_timer_start_delay_title">Modo de retardo inicial</string>
+    <string name="shot_timer_env_outdoor">Exterior rápido (bloqueo 80ms, recuperación rápida)</string>
+    <string name="shot_timer_env_indoor">Interior reverberante (bloqueo 160ms, amortiguación de eco)</string>
+    <string name="shot_timer_env_suppressed">Silenciado / .22 LR (umbral bajo, ganancia alta)</string>
+    <string name="shot_timer_env_outdoor_chip">Ent: Exterior</string>
+    <string name="shot_timer_env_indoor_chip">Ent: Interior</string>
+    <string name="shot_timer_env_suppressed_chip">Ent: .22 LR / Sil</string>
+    <string name="shot_timer_mode_live">Fuego Real (Onda acústica)</string>
+    <string name="shot_timer_mode_dry">Fuego en Seco (Clic de aguja / percutor)</string>
+    <string name="shot_timer_mode_live_chip">Fuego Real</string>
+    <string name="shot_timer_mode_dry_chip">Fuego Seco</string>
+    <string name="shot_timer_delay_random">Aleatorio (1.0s – 3.0s)</string>
+    <string name="shot_timer_delay_2s">Retardo fijo 2.0s</string>
+    <string name="shot_timer_delay_3s">Retardo fijo 3.0s</string>
+    <string name="shot_timer_delay_instant">Instantáneo (0.0s)</string>
+    <string name="shot_timer_delay_random_chip">Ret: Aleat 1-3s</string>
+    <string name="shot_timer_delay_2s_chip">Ret: 2.0s</string>
+    <string name="shot_timer_delay_3s_chip">Ret: 3.0s</string>
+    <string name="shot_timer_delay_instant_chip">Ret: Instantáneo</string>
+    <string name="shot_timer_drill_prefix">Ejercicio: %1$s</string>
+    <string name="shot_timer_share_cd">Compartir</string>
+    <string name="shot_timer_permission_mic_required">Se requiere permiso de micrófono para detectar disparos</string>
+    <string name="shot_timer_custom_notes_label">Nombre de rifle / Notas (Opcional)</string>
+    <string name="shot_timer_default_caliber_format">Por defecto: %1$s</string>
+    <string name="shot_timer_shot_num_format">Disparo #%1$d</string>
+    <string name="shot_timer_first_shot_split_format">%1$.2fs (1º)</string>
+    <string name="shot_timer_subsequent_split_format">+%1$.2fs</string>
+    <string name="shot_timer_target_par_format">Tiempo Par: %1$.1fs</string>
+    <string name="shot_timer_target_shots_format"> • %1$d Disparos</string>
+    <string name="shot_timer_col_shot_num">DISPARO #</string>
+    <string name="shot_timer_col_total_time">TIEMPO TOTAL</string>
+    <string name="shot_timer_badge_late">TARDE</string>
+    <string name="shot_timer_badge_best">MEJOR</string>
+    <string name="shot_timer_badge_slow">LENTO</string>
+    <string name="shot_timer_col_time">TIEMPO</string>
 </resources>
 
 

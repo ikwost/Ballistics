@@ -294,4 +294,77 @@ class ShotTimerViewModelTest {
             assertNull(state2.parTimeMillis)
         }
     }
+
+    @Test
+    fun testStartTimerPassesCorrectDelayForFixedAndInstantModes() = runTest(testDispatcher) {
+        val mockController = mockk<ShotTimerController>(relaxed = true)
+        val mockStateFlow = MutableStateFlow<TimerState>(TimerState.Idle)
+        val mockRmsFlow = MutableStateFlow(0.0f)
+        every { mockController.timerState } returns mockStateFlow
+        every { mockController.liveRmsFlow } returns mockRmsFlow
+
+        viewModel.bindController(mockController)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 1. Fixed 2s
+        viewModel.onAction(ShotTimerUiAction.SelectDelayMode(StartDelayMode.FIXED_2S))
+        viewModel.onAction(ShotTimerUiAction.StartTimer)
+        io.mockk.verify(exactly = 1) {
+            mockController.startTimerStage(
+                delayMs = 2000L,
+                sensitivity = 0.80f,
+                lockoutMs = 100,
+                parTimeMs = null,
+                rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+                operatingMode = TimerOperatingMode.LIVE_FIRE
+            )
+        }
+        io.mockk.clearMocks(mockController, answers = false)
+
+        // 2. Fixed 3s
+        viewModel.onAction(ShotTimerUiAction.SelectDelayMode(StartDelayMode.FIXED_3S))
+        viewModel.onAction(ShotTimerUiAction.StartTimer)
+        io.mockk.verify(exactly = 1) {
+            mockController.startTimerStage(
+                delayMs = 3000L,
+                sensitivity = 0.80f,
+                lockoutMs = 100,
+                parTimeMs = null,
+                rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+                operatingMode = TimerOperatingMode.LIVE_FIRE
+            )
+        }
+        io.mockk.clearMocks(mockController, answers = false)
+
+        // 3. Instant 0s
+        viewModel.onAction(ShotTimerUiAction.SelectDelayMode(StartDelayMode.INSTANT_0S))
+        viewModel.onAction(ShotTimerUiAction.StartTimer)
+        io.mockk.verify(exactly = 1) {
+            mockController.startTimerStage(
+                delayMs = 0L,
+                sensitivity = 0.80f,
+                lockoutMs = 100,
+                parTimeMs = null,
+                rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+                operatingMode = TimerOperatingMode.LIVE_FIRE
+            )
+        }
+        io.mockk.clearMocks(mockController, answers = false)
+
+        // 4. Random 1-3s (between 1000 and 3000 ms)
+        val slot = io.mockk.slot<Long>()
+        viewModel.onAction(ShotTimerUiAction.SelectDelayMode(StartDelayMode.RANDOM_1_3S))
+        viewModel.onAction(ShotTimerUiAction.StartTimer)
+        io.mockk.verify(exactly = 1) {
+            mockController.startTimerStage(
+                delayMs = capture(slot),
+                sensitivity = 0.80f,
+                lockoutMs = 100,
+                parTimeMs = null,
+                rangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+                operatingMode = TimerOperatingMode.LIVE_FIRE
+            )
+        }
+        assertTrue("Delay ${slot.captured} should be between 1000 and 3000ms", slot.captured in 1000L..3000L)
+    }
 }

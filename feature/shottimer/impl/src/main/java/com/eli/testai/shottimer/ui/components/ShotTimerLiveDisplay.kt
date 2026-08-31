@@ -90,7 +90,7 @@ fun ShotTimerLiveDisplay(
 
             val a11yTimerDescription = when (timerState) {
                 is TimerState.Idle -> stringResource(R.string.shot_timer_ready)
-                is TimerState.Delay -> "${timerState.remainingMs / 1000} seconds until start"
+                is TimerState.Delay -> "${String.format(Locale.US, "%.1f", timerState.remainingMs / 1000.0)} seconds until start"
                 is TimerState.Beep -> "Start buzzer sounding"
                 is TimerState.Recording -> "$displayTimeText seconds, $shotCount shots"
                 is TimerState.Stopped -> "Finished: $displayTimeText seconds, $shotCount shots"
