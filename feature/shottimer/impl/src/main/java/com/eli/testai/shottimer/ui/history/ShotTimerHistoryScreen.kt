@@ -31,10 +31,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecEmptyState
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
@@ -73,7 +77,7 @@ fun ShotTimerHistoryScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             BallisticSpecTopAppBar(
-                title = "Shot Drill History",
+                title = stringResource(R.string.shot_timer_history_title),
                 onBackClick = onNavigateBack
             )
         }
@@ -92,13 +96,12 @@ fun ShotTimerHistoryScreen(
                 is ShotTimerHistoryUiState.Success -> {
                     if (uiState.sessions.isEmpty()) {
                         BallisticSpecEmptyState(
-                            title = "No Drills Saved",
-                            subtitle = "Completed shot timer drills and split logs will appear here.",
+                            title = stringResource(R.string.shot_timer_no_drills_title),
+                            subtitle = stringResource(R.string.shot_timer_no_drills_desc),
                             icon = BallisticIcons.Analytics,
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
-
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -107,7 +110,8 @@ fun ShotTimerHistoryScreen(
                         ) {
                             items(
                                 items = uiState.sessions,
-                                key = { it.id }
+                                key = { it.id },
+                                contentType = { "session_card" }
                             ) { session ->
                                 ShotHistorySessionCard(
                                     session = session,
@@ -124,8 +128,8 @@ fun ShotTimerHistoryScreen(
     sessionToDelete?.let { session ->
         AlertDialog(
             onDismissRequest = { sessionToDelete = null },
-            title = { Text("Delete Drill Record?") },
-            text = { Text("Are you sure you want to delete '${session.title}'? This action cannot be undone.") },
+            title = { Text(stringResource(R.string.shot_timer_delete_dialog_title)) },
+            text = { Text(stringResource(R.string.shot_timer_delete_dialog_msg, session.title)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -133,12 +137,12 @@ fun ShotTimerHistoryScreen(
                         sessionToDelete = null
                     }
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { sessionToDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -159,7 +163,9 @@ private fun ShotHistorySessionCard(
     OutlinedCard(
         onClick = { expanded = !expanded },
         shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = "session_card_${session.id}" }
     ) {
         Column(
             modifier = Modifier
@@ -185,7 +191,10 @@ private fun ShotHistorySessionCard(
                     )
                 }
 
-                IconButton(onClick = onDeleteClick) {
+                IconButton(
+                    onClick = onDeleteClick,
+                    modifier = Modifier.semantics { contentDescription = "Delete Session" }
+                ) {
                     Icon(
                         imageVector = BallisticIcons.Delete,
                         contentDescription = "Delete Session",
@@ -209,17 +218,17 @@ private fun ShotHistorySessionCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     MetricColumn("TIME", String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0))
-                    MetricColumn("SHOTS", "${session.shotCount}")
-                    MetricColumn("1ST SHOT", String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0))
-                    MetricColumn("BEST SPLIT", String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0))
-                    MetricColumn("AVG SPLIT", String.format(Locale.US, "%.2fs", session.averageSplitMillis / 1000.0))
+                    MetricColumn(stringResource(R.string.shot_timer_shots), "${session.shotCount}")
+                    MetricColumn(stringResource(R.string.shot_timer_first_shot), String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0))
+                    MetricColumn(stringResource(R.string.shot_timer_best_split), String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0))
+                    MetricColumn(stringResource(R.string.shot_timer_avg_split), String.format(Locale.US, "%.2fs", session.averageSplitMillis / 1000.0))
                 }
             }
 
             if (!session.notes.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Notes: ${session.notes}",
+                    text = stringResource(R.string.shot_timer_notes_label, session.notes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -234,7 +243,7 @@ private fun ShotHistorySessionCard(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "DETAILED SHOT SPLITS",
+                        text = stringResource(R.string.shot_timer_detailed_splits),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -295,3 +304,4 @@ private fun MetricColumn(label: String, value: String) {
         )
     }
 }
+

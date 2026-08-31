@@ -15,8 +15,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.model.TimerOperatingMode
 
 @Composable
@@ -32,7 +34,7 @@ fun OperatingModeDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Operating Mode", fontWeight = FontWeight.Bold) },
+        title = { Text(text = stringResource(R.string.shot_timer_operating_mode_title), fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 modes.forEach { (mode, label) ->
@@ -64,8 +66,9 @@ fun OperatingModeDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
 }
+

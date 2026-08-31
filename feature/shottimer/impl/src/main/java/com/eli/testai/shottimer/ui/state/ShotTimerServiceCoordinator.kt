@@ -49,7 +49,7 @@ class ShotTimerServiceCoordinator {
     }
 
     fun resetTimerState() {
-        timerService?.stopTimerStage()
+        timerService?.resetTimerStage()
         serviceState.value = serviceState.value.copy(timerState = TimerState.Idle)
     }
 }

@@ -59,7 +59,10 @@ class ShotTimerService : Service() {
     }
 
     fun stopSensitivityMonitoring() {
-        if (timerState.value is TimerState.Idle) {
+        if (timerState.value !is TimerState.Recording &&
+            timerState.value !is TimerState.Delay &&
+            timerState.value !is TimerState.Beep
+        ) {
             audioCaptureManager.stopCapture()
         }
     }
@@ -92,6 +95,7 @@ class ShotTimerService : Service() {
     ) {
         stageJob?.cancel()
         shotsList.clear()
+        startBeepNanoTime = 0L
         currentSessionId = UUID.randomUUID().toString()
         currentParTimeMs = parTimeMs
         acquireWakeLock()
@@ -138,9 +142,9 @@ class ShotTimerService : Service() {
             // Schedule Audible Par Beep (Stop Tone)
             val parJob = if (parTimeMs != null && parTimeMs > 0) {
                 launch {
-                    val delayMs = parTimeMs - ((SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
-                    if (delayMs > 0) {
-                        delay(delayMs)
+                    val delayToPar = parTimeMs - ((SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
+                    if (delayToPar > 0) {
+                        delay(delayToPar)
                     }
                     if (timerState.value is TimerState.Recording) {
                         val parBeepStartNano = SystemClock.elapsedRealtimeNanos()
@@ -165,14 +169,14 @@ class ShotTimerService : Service() {
                 }
             }
 
+            // Inactivity Watchdog tracking last recorded activity
+            var lastActivityTime = System.currentTimeMillis()
+
             // Collect Shot Events
             val shotCollectorJob = launch {
                 shotDetector.shotEvents.collect { event ->
                     val absoluteTimeMs = (event.timestampNanos - startBeepNanoTime) / 1_000_000L
                     if (absoluteTimeMs < startBlankingMs) {
-                        return@collect
-                    }
-                    if (parTimeMs != null && absoluteTimeMs >= (parTimeMs - 50L) && absoluteTimeMs <= (parTimeMs + 450L)) {
                         return@collect
                     }
                     val splitTimeMs = if (shotsList.isEmpty()) {
@@ -194,17 +198,17 @@ class ShotTimerService : Service() {
                         deltaToParMillis = deltaToPar
                     )
                     shotsList.add(record)
+                    lastActivityTime = System.currentTimeMillis()
                     val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
                     timerState.value = TimerState.Recording(currentElapsed, shotsList.size, shotsList.toList())
                     updateNotification(shotsList.size, absoluteTimeMs)
                 }
             }
 
-            // Inactivity Watchdog (3 minutes)
-            val startTime = System.currentTimeMillis()
+            // Inactivity Watchdog (auto-stops after 3 minutes without shots)
             while (timerState.value is TimerState.Recording) {
                 delay(1000)
-                if (System.currentTimeMillis() - startTime > 180_000L && shotsList.isEmpty()) {
+                if (System.currentTimeMillis() - lastActivityTime > 180_000L) {
                     stopTimerStage()
                     break
                 }
@@ -216,28 +220,44 @@ class ShotTimerService : Service() {
     }
 
     fun stopTimerStage() {
+        val currentState = timerState.value
         stageJob?.cancel()
         audioCaptureManager.stopCapture()
         releaseWakeLock()
 
-        val lastShotTime = shotsList.lastOrNull()?.absoluteTimeMillis
-        val elapsedFallback = if (startBeepNanoTime > 0) {
-            (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
-        } else 0L
-        val totalTime = lastShotTime ?: maxOf(0L, elapsedFallback)
-        val isParExceeded = currentParTimeMs != null && totalTime > currentParTimeMs!!
-        timerState.value = TimerState.Stopped(
-            totalTimeMillis = totalTime,
-            shotCount = shotsList.size,
-            splits = shotsList.toList(),
-            isParExceeded = isParExceeded
-        )
+        if (currentState is TimerState.Delay || currentState is TimerState.Beep || (shotsList.isEmpty() && startBeepNanoTime == 0L)) {
+            // Aborted before the start buzzer sounded: drill never began, return to Idle (0.00)
+            shotsList.clear()
+            startBeepNanoTime = 0L
+            timerState.value = TimerState.Idle
+        } else {
+            val lastShotTime = shotsList.lastOrNull()?.absoluteTimeMillis
+            val elapsedFallback = if (startBeepNanoTime > 0) {
+                (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
+            } else 0L
+            val totalTime = lastShotTime ?: maxOf(0L, elapsedFallback)
+            val isParExceeded = currentParTimeMs != null && totalTime > currentParTimeMs!!
+            timerState.value = TimerState.Stopped(
+                totalTimeMillis = totalTime,
+                shotCount = shotsList.size,
+                splits = shotsList.toList(),
+                isParExceeded = isParExceeded
+            )
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } else {
             @Suppress("DEPRECATION")
             stopForeground(true)
         }
+    }
+
+    fun resetTimerStage() {
+        stopTimerStage()
+        startBeepNanoTime = 0L
+        shotsList.clear()
+        timerState.value = TimerState.Idle
     }
 
     private fun acquireWakeLock() {

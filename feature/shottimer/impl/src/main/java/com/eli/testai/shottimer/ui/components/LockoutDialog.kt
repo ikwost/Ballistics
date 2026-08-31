@@ -20,8 +20,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 
 @Composable
 fun LockoutDialog(
@@ -34,11 +36,11 @@ fun LockoutDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Echo Lockout Window", fontWeight = FontWeight.Bold) },
+        title = { Text(text = stringResource(R.string.shot_timer_lockout_title), fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 Text(
-                    text = "Minimum duration between consecutive shots to prevent reverberation double-triggers.",
+                    text = stringResource(R.string.shot_timer_lockout_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -69,13 +71,14 @@ fun LockoutDialog(
                 onSelectLockout(selectedLockout)
                 onDismiss()
             }) {
-                Text("Apply")
+                Text(stringResource(R.string.shot_timer_apply))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
 }
+

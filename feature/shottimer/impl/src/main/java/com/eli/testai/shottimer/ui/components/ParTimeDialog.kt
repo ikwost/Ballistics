@@ -23,9 +23,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import java.util.Locale
 
@@ -43,11 +45,11 @@ fun ParTimeDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Par Time Target", fontWeight = FontWeight.Bold) },
+        title = { Text(text = stringResource(R.string.shot_timer_par_title), fontWeight = FontWeight.Bold) },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Set drill target time in seconds. When time expires, a stop beep sounds.",
+                    text = stringResource(R.string.shot_timer_par_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -55,12 +57,12 @@ fun ParTimeDialog(
                 BallisticSpecTextField(
                     value = textValue,
                     onValueChange = { textValue = it },
-                    label = "Par Time (seconds)",
+                    label = stringResource(R.string.shot_timer_par_label),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "Quick Presets:",
+                    text = stringResource(R.string.shot_timer_par_presets),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -104,7 +106,7 @@ fun ParTimeDialog(
                 onSelectParTime(parMs)
                 onDismiss()
             }) {
-                Text("Apply")
+                Text(stringResource(R.string.shot_timer_apply))
             }
         },
         dismissButton = {
@@ -112,8 +114,9 @@ fun ParTimeDialog(
                 onSelectParTime(null)
                 onDismiss()
             }) {
-                Text("Disable Par")
+                Text(stringResource(R.string.shot_timer_disable_par))
             }
         }
     )
 }
+

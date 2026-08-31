@@ -24,7 +24,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.DrillPreset
 import java.util.Locale
@@ -46,7 +48,7 @@ fun DrillPresetsDialog(
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Standard Competitive Drills")
+                Text(text = stringResource(R.string.shot_timer_competitive_drills))
             }
         },
         text = {
@@ -56,7 +58,11 @@ fun DrillPresetsDialog(
                     .heightIn(max = 380.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(DrillPreset.entries) { preset ->
+                items(
+                    items = DrillPreset.entries,
+                    key = { it.name },
+                    contentType = { "drill_preset_item" }
+                ) { preset ->
                     val isSelected = preset == currentPreset
                     val defaultPar = preset.defaultParMs
                     Surface(
@@ -113,8 +119,9 @@ fun DrillPresetsDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Close")
+                Text(stringResource(R.string.shot_timer_close))
             }
         }
     )
 }
+

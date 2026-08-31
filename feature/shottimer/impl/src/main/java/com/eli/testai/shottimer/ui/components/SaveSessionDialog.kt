@@ -14,8 +14,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -35,7 +37,7 @@ fun SaveSessionDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = "Save Shot Timer Drill",
+                text = stringResource(R.string.shot_timer_save_dialog_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -45,14 +47,14 @@ fun SaveSessionDialog(
                 BallisticSpecTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = "Drill / Session Name",
+                    label = stringResource(R.string.shot_timer_session_name),
                     singleLine = true
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 BallisticSpecTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = "Notes (Optional)",
+                    label = stringResource(R.string.shot_timer_notes_optional),
                     singleLine = false,
                     maxLines = 3
                 )
@@ -65,13 +67,14 @@ fun SaveSessionDialog(
                     onDismiss()
                 }
             ) {
-                Text("Save Drill")
+                Text(stringResource(R.string.shot_timer_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
 }
+

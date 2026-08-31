@@ -36,10 +36,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.CaliberPreset
@@ -80,7 +82,7 @@ fun ProfileSelectionDialog(
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Choose Firearm / Rifle", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.shot_timer_choose_firearm_title), fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -94,17 +96,17 @@ fun ProfileSelectionDialog(
                     Tab(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        text = { Text("Presets", style = MaterialTheme.typography.labelMedium) }
+                        text = { Text(stringResource(R.string.shot_timer_tab_presets), style = MaterialTheme.typography.labelMedium) }
                     )
                     Tab(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
-                        text = { Text("Custom", style = MaterialTheme.typography.labelMedium) }
+                        text = { Text(stringResource(R.string.shot_timer_tab_custom), style = MaterialTheme.typography.labelMedium) }
                     )
                     Tab(
                         selected = selectedTab == 2,
                         onClick = { selectedTab = 2 },
-                        text = { Text("Profiles (${availableProfiles.size})", style = MaterialTheme.typography.labelMedium) }
+                        text = { Text(stringResource(R.string.shot_timer_tab_profiles, availableProfiles.size), style = MaterialTheme.typography.labelMedium) }
                     )
                 }
 
@@ -119,7 +121,11 @@ fun ProfileSelectionDialog(
                                 .heightIn(max = 340.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            items(GunTypePreset.entries) { preset ->
+                            items(
+                                items = GunTypePreset.entries,
+                                key = { it.name },
+                                contentType = { "gun_type_preset_item" }
+                            ) { preset ->
                                 val presetName = when (preset) {
                                     GunTypePreset.AR15 -> "AR-15 / M4"
                                     GunTypePreset.AR10 -> "AR-10 / SR-25"
@@ -198,14 +204,14 @@ fun ProfileSelectionDialog(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = "Select firearm platform and caliber with pickers, or type a custom rifle name.",
+                                text = stringResource(R.string.shot_timer_custom_instructions),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
                             // Firearm Platform Picker Field
                             BallisticSpecPickerField(
-                                label = "Firearm Platform",
+                                label = stringResource(R.string.label_gun),
                                 selectedValueText = currentPlatformName,
                                 options = GunTypes,
                                 selectedItem = selectedGunType,
@@ -219,7 +225,7 @@ fun ProfileSelectionDialog(
 
                             // Caliber / Cartridge Picker Field
                             BallisticSpecPickerField(
-                                label = "Caliber / Cartridge",
+                                label = stringResource(R.string.label_caliber),
                                 selectedValueText = currentCaliberName,
                                 options = CaliberPresets,
                                 selectedItem = selectedCaliber,
@@ -251,7 +257,7 @@ fun ProfileSelectionDialog(
                             ) {
                                 Icon(imageVector = BallisticIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Use for this Drill")
+                                Text(stringResource(R.string.shot_timer_use_for_drill))
                             }
                         }
                     }
@@ -265,7 +271,7 @@ fun ProfileSelectionDialog(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "No saved profiles found.",
+                                    text = stringResource(R.string.shot_timer_no_profiles),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -279,7 +285,7 @@ fun ProfileSelectionDialog(
                                     ) {
                                         Icon(imageVector = BallisticIcons.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Create Profile in Favorites")
+                                        Text(stringResource(R.string.shot_timer_create_profile))
                                     }
                                 }
                             }
@@ -290,7 +296,11 @@ fun ProfileSelectionDialog(
                                     .heightIn(max = 340.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                items(availableProfiles, key = { it.id }) { profile ->
+                                items(
+                                    items = availableProfiles,
+                                    key = { it.id },
+                                    contentType = { "saved_profile_item" }
+                                ) { profile ->
                                     val isSelected = currentRifleName == profile.title
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
@@ -381,14 +391,15 @@ fun ProfileSelectionDialog(
                         onDismiss()
                     }
                 ) {
-                    Text("Clear Selection")
+                    Text(stringResource(R.string.shot_timer_clear_selection))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Close")
+                Text(stringResource(R.string.shot_timer_close))
             }
         }
     )
 }
+

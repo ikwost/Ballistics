@@ -29,8 +29,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import java.util.Locale
 
@@ -63,7 +65,7 @@ fun SensitivityDialog(
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Mic Sensitivity & Live VU Meter", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.shot_timer_dialog_mic_title), fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -74,7 +76,7 @@ fun SensitivityDialog(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Test with claps, dry-fire clicks, or ambient range sounds.",
+                    text = stringResource(R.string.shot_timer_dialog_mic_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -132,7 +134,7 @@ fun SensitivityDialog(
                             )
                             if (isTriggered) {
                                 Text(
-                                    text = "TRIGGER!",
+                                    text = stringResource(R.string.shot_timer_trigger_indicator),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Black,
                                     color = Color(0xFF007E33)
@@ -159,8 +161,9 @@ fun SensitivityDialog(
                 onSelectThreshold(threshold)
                 onDismiss()
             }) {
-                Text("Done")
+                Text(stringResource(R.string.shot_timer_done))
             }
         }
     )
 }
+

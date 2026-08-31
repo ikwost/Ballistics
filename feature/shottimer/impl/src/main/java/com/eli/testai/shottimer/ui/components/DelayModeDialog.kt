@@ -15,8 +15,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.model.StartDelayMode
 
 @Composable
@@ -34,7 +36,7 @@ fun DelayModeDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Start Delay Mode", fontWeight = FontWeight.Bold) },
+        title = { Text(text = stringResource(R.string.shot_timer_start_delay_title), fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 modes.forEach { (mode, label) ->
@@ -66,8 +68,9 @@ fun DelayModeDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
 }
+

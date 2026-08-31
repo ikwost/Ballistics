@@ -1,0 +1,112 @@
+package com.eli.testai.shottimer.ui.components
+
+import androidx.compose.runtime.Composable
+import com.eli.testai.shottimer.ui.ShotTimerUiAction
+import com.eli.testai.shottimer.ui.ShotTimerUiState
+
+@Composable
+fun ShotTimerDialogs(
+    state: ShotTimerUiState.Ready,
+    showProfileDialog: Boolean,
+    showDrillDialog: Boolean,
+    showSaveDialog: Boolean,
+    showDelayDialog: Boolean,
+    showModeDialog: Boolean,
+    showEnvDialog: Boolean,
+    showSensDialog: Boolean,
+    showLockoutDialog: Boolean,
+    showParDialog: Boolean,
+    onDismissProfileDialog: () -> Unit,
+    onDismissDrillDialog: () -> Unit,
+    onDismissSaveDialog: () -> Unit,
+    onDismissDelayDialog: () -> Unit,
+    onDismissModeDialog: () -> Unit,
+    onDismissEnvDialog: () -> Unit,
+    onDismissSensDialog: () -> Unit,
+    onDismissLockoutDialog: () -> Unit,
+    onDismissParDialog: () -> Unit,
+    onAction: (ShotTimerUiAction) -> Unit,
+    onNavigateToFavorites: (() -> Unit)? = null
+) {
+    if (showSaveDialog) {
+        SaveSessionDialog(
+            shotCount = state.splits.size,
+            onSave = { title, notes ->
+                onAction(ShotTimerUiAction.SaveSession(title, notes, null))
+            },
+            onDismiss = onDismissSaveDialog
+        )
+    }
+
+    if (showDrillDialog) {
+        DrillPresetsDialog(
+            currentPreset = state.drillPreset,
+            onSelectPreset = { onAction(ShotTimerUiAction.SelectDrillPreset(it)) },
+            onDismiss = onDismissDrillDialog
+        )
+    }
+
+    if (showDelayDialog) {
+        DelayModeDialog(
+            currentMode = state.delayMode,
+            onSelectMode = { onAction(ShotTimerUiAction.SelectDelayMode(it)) },
+            onDismiss = onDismissDelayDialog
+        )
+    }
+
+    if (showModeDialog) {
+        OperatingModeDialog(
+            currentMode = state.operatingMode,
+            onSelectMode = { onAction(ShotTimerUiAction.SelectOperatingMode(it)) },
+            onDismiss = onDismissModeDialog
+        )
+    }
+
+    if (showEnvDialog) {
+        RangeEnvDialog(
+            currentEnv = state.rangeEnvironment,
+            onSelectEnv = { onAction(ShotTimerUiAction.SelectRangeEnvironment(it)) },
+            onDismiss = onDismissEnvDialog
+        )
+    }
+
+    if (showSensDialog) {
+        SensitivityDialog(
+            currentThreshold = state.sensitivityThreshold,
+            liveRms = state.liveRms,
+            onSelectThreshold = { onAction(ShotTimerUiAction.SelectSensitivity(it)) },
+            onStartTest = { onAction(ShotTimerUiAction.StartSensitivityTest) },
+            onStopTest = { onAction(ShotTimerUiAction.StopSensitivityTest) },
+            onDismiss = onDismissSensDialog
+        )
+    }
+
+    if (showLockoutDialog) {
+        LockoutDialog(
+            currentLockoutMs = state.echoLockoutMs,
+            onSelectLockout = { onAction(ShotTimerUiAction.SelectLockout(it)) },
+            onDismiss = onDismissLockoutDialog
+        )
+    }
+
+    if (showParDialog) {
+        ParTimeDialog(
+            currentParTimeMillis = state.parTimeMillis,
+            onSelectParTime = { onAction(ShotTimerUiAction.SelectParTime(it)) },
+            onDismiss = onDismissParDialog
+        )
+    }
+
+    if (showProfileDialog) {
+        ProfileSelectionDialog(
+            availableProfiles = state.availableProfiles,
+            currentRifleName = state.displayRifleName,
+            onSelectGunTypePreset = { onAction(ShotTimerUiAction.SelectGunTypePreset(it)) },
+            onSetCustomRifle = { name, caliber -> onAction(ShotTimerUiAction.SetCustomRifle(name, caliber)) },
+            onSelectProfile = { onAction(ShotTimerUiAction.SelectProfile(it)) },
+            onClearSelection = { onAction(ShotTimerUiAction.ClearRifleSelection) },
+            onNavigateToFavorites = onNavigateToFavorites,
+            onDismiss = onDismissProfileDialog
+        )
+    }
+}

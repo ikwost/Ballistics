@@ -20,9 +20,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.model.ShotRecord
 import kotlinx.collections.immutable.ImmutableList
 import java.util.Locale
@@ -60,7 +62,7 @@ fun ShotSplitTable(
                     modifier = Modifier.width(60.dp)
                 )
                 Text(
-                    text = "SPLIT",
+                    text = stringResource(R.string.shot_timer_split),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -85,7 +87,7 @@ fun ShotSplitTable(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No shots detected. Press START drill.",
+                        text = stringResource(R.string.shot_timer_no_shots),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                     )
@@ -96,7 +98,8 @@ fun ShotSplitTable(
                 ) {
                     itemsIndexed(
                         items = splits,
-                        key = { _, item -> item.id }
+                        key = { _, item -> item.id },
+                        contentType = { _, _ -> "shot_split_row" }
                     ) { index, shot ->
                         val isEven = index % 2 == 0
                         val rowBg = if (isEven) {
@@ -161,3 +164,4 @@ fun ShotSplitTable(
         }
     }
 }
+

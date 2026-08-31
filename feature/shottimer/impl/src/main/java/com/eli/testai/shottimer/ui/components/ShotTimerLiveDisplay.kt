@@ -21,10 +21,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.model.TimerState
 import com.eli.testai.domain.usecase.CalculateShotSplitsUseCase
 import java.util.Locale
@@ -117,25 +119,25 @@ fun ShotTimerLiveDisplay(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 MetricItem(
-                    label = "SHOTS",
+                    label = stringResource(R.string.shot_timer_shots),
                     value = "$shotCount",
                     textColor = primaryTextColor
                 )
 
                 MetricItem(
-                    label = "1ST SHOT",
+                    label = stringResource(R.string.shot_timer_first_shot),
                     value = if (metrics.firstShotMs > 0) String.format(Locale.US, "%.2fs", metrics.firstShotMs / 1000.0) else "--",
                     textColor = primaryTextColor
                 )
 
                 MetricItem(
-                    label = "BEST SPLIT",
+                    label = stringResource(R.string.shot_timer_best_split),
                     value = if (metrics.bestSplitMs > 0) String.format(Locale.US, "%.2fs", metrics.bestSplitMs / 1000.0) else "--",
                     textColor = Color(0xFF00C853)
                 )
 
                 MetricItem(
-                    label = "AVG SPLIT",
+                    label = stringResource(R.string.shot_timer_avg_split),
                     value = if (metrics.avgSplitMs > 0) String.format(Locale.US, "%.2fs", metrics.avgSplitMs / 1000.0) else "--",
                     textColor = primaryTextColor
                 )
@@ -146,25 +148,34 @@ fun ShotTimerLiveDisplay(
 
 @Composable
 private fun TimerStatusBadge(timerState: TimerState, parTimeMillis: Long? = null) {
+    val readyLabel = stringResource(R.string.shot_timer_ready)
+    val standbyLabel = stringResource(R.string.shot_timer_standby)
+    val beepLabel = stringResource(R.string.shot_timer_beep)
+    val recordingLabel = stringResource(R.string.shot_timer_recording)
+    val parExceededLabel = stringResource(R.string.shot_timer_par_exceeded)
+    val overParLabel = stringResource(R.string.shot_timer_over_par)
+    val finishedLabel = stringResource(R.string.shot_timer_finished)
+    val stoppedLabel = stringResource(R.string.shot_timer_stopped)
+
     val (label, bgTint, textTint) = when (timerState) {
-        is TimerState.Idle -> Triple("READY", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
-        is TimerState.Delay -> Triple("STANDBY", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
-        is TimerState.Beep -> Triple("BEEP", Color(0xFFFF5722).copy(alpha = 0.2f), Color(0xFFFF5722))
+        is TimerState.Idle -> Triple(readyLabel, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
+        is TimerState.Delay -> Triple(standbyLabel, MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+        is TimerState.Beep -> Triple(beepLabel, Color(0xFFFF5722).copy(alpha = 0.2f), Color(0xFFFF5722))
         is TimerState.Recording -> {
             if (parTimeMillis != null && timerState.elapsedMillis > parTimeMillis) {
-                Triple("PAR EXCEEDED", MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
+                Triple(parExceededLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
             } else {
-                Triple("RECORDING", Color(0xFF00E676).copy(alpha = 0.2f), Color(0xFF00E676))
+                Triple(recordingLabel, Color(0xFF00E676).copy(alpha = 0.2f), Color(0xFF00E676))
             }
         }
         is TimerState.Stopped -> {
             if (timerState.isParExceeded || (parTimeMillis != null && timerState.totalTimeMillis > parTimeMillis)) {
-                Triple("OVER PAR", MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
+                Triple(overParLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
             } else {
-                Triple("FINISHED", MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
+                Triple(finishedLabel, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
             }
         }
-        is TimerState.Interrupted -> Triple("STOPPED", MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
+        is TimerState.Interrupted -> Triple(stoppedLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
     }
 
     Surface(
@@ -216,3 +227,4 @@ private fun MetricItem(
         )
     }
 }
+

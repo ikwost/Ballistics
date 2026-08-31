@@ -15,8 +15,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.testai.core.common.R
 import com.eli.testai.core.model.RangeEnvironment
 
 @Composable
@@ -33,7 +35,7 @@ fun RangeEnvDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "Shooting Range Environment", fontWeight = FontWeight.Bold) },
+        title = { Text(text = stringResource(R.string.shot_timer_range_env_title), fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 environments.forEach { (env, label) ->
@@ -65,8 +67,9 @@ fun RangeEnvDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
 }
+

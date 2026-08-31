@@ -215,6 +215,15 @@ class ShotTimerViewModelTest {
         org.junit.Assert.assertTrue(report.contains("AR-15 (5.56 NATO)"))
         org.junit.Assert.assertTrue(report.contains("Total Time: 1.30s"))
     }
+
+    @Test
+    fun testResetTimerResetsServiceState() = runTest(testDispatcher) {
+        viewModel.onAction(ShotTimerUiAction.ResetTimer)
+        testDispatcher.scheduler.advanceUntilIdle()
+        val state = viewModel.uiState.value as ShotTimerUiState.Ready
+        assertEquals(TimerState.Idle, state.timerState)
+    }
 }
+
 
 
