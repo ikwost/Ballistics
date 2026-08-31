@@ -39,6 +39,7 @@ class OfflineFirstShotTimerRepository(
     override suspend fun saveDraft(session: ShotTimerSession): Result<Unit, DataError.LocalDatabase> {
         return withContext(ioDispatcher) {
             try {
+                shotTimerDao.clearDraftSessions()
                 val sessionEntity = session.toEntity().copy(isDraft = true)
                 val shotEntities = session.shots.map { it.toEntity() }
                 shotTimerDao.upsertSessionWithShots(sessionEntity, shotEntities)

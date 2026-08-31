@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -86,6 +88,15 @@ fun ShotTimerLiveDisplay(
                 else -> primaryTextColor
             }
 
+            val a11yTimerDescription = when (timerState) {
+                is TimerState.Idle -> stringResource(R.string.shot_timer_ready)
+                is TimerState.Delay -> "${timerState.remainingMs / 1000} seconds until start"
+                is TimerState.Beep -> "Start buzzer sounding"
+                is TimerState.Recording -> "$displayTimeText seconds, $shotCount shots"
+                is TimerState.Stopped -> "Finished: $displayTimeText seconds, $shotCount shots"
+                is TimerState.Interrupted -> "Timer interrupted"
+            }
+
             Text(
                 text = displayTimeText,
                 style = MaterialTheme.typography.displayLarge.copy(
@@ -95,7 +106,8 @@ fun ShotTimerLiveDisplay(
                 ),
                 color = timerColor,
                 maxLines = 1,
-                softWrap = false
+                softWrap = false,
+                modifier = Modifier.semantics { contentDescription = a11yTimerDescription }
             )
 
             Spacer(modifier = Modifier.height(16.dp))

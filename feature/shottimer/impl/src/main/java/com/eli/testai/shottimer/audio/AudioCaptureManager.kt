@@ -16,17 +16,15 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 class AudioCaptureManager(
     private val context: Context,
     private val shotDetector: ShotDetector
 ) {
-    private val audioDispatcher = Executors.newSingleThreadExecutor { runnable ->
-        Thread(runnable, "ShotTimerAudioCapture").apply {
-            priority = Thread.MAX_PRIORITY
-        }
-    }.asCoroutineDispatcher()
+    private var executorService: ExecutorService? = null
+    private var audioDispatcher: kotlinx.coroutines.CoroutineDispatcher? = null
 
     private var audioRecord: AudioRecord? = null
     private var readingJob: Job? = null
@@ -40,6 +38,15 @@ class AudioCaptureManager(
     @SuppressLint("MissingPermission")
     fun startCapture(scope: CoroutineScope) {
         if (audioRecord != null) return
+
+        val executor = Executors.newSingleThreadExecutor { runnable ->
+            Thread(runnable, "ShotTimerAudioCapture").apply {
+                priority = Thread.MAX_PRIORITY
+            }
+        }
+        executorService = executor
+        val dispatcher = executor.asCoroutineDispatcher()
+        audioDispatcher = dispatcher
 
         val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         val nativeRateStr = audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
@@ -110,7 +117,7 @@ class AudioCaptureManager(
             record.startRecording()
             audioRecord = record
 
-            readingJob = scope.launch(audioDispatcher) {
+            readingJob = scope.launch(dispatcher) {
                 Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
                 val chunkBuffer = ShortArray(256)
                 var totalFramesRead = 0L
@@ -137,6 +144,9 @@ class AudioCaptureManager(
 
                         shotDetector.processChunk(chunkBuffer, readCount, hardwareNanoTime, sampleRate)
                         totalFramesRead += readCount
+                    } else if (readCount < 0) {
+                        // Unrecoverable read error (e.g. mic hijacked, HAL error)
+                        break
                     }
                 }
             }
@@ -157,5 +167,12 @@ class AudioCaptureManager(
             record?.release()
         } catch (_: Exception) {}
         shotDetector.reset()
+        executorService?.shutdown()
+        executorService = null
+        audioDispatcher = null
+    }
+
+    fun release() {
+        stopCapture()
     }
 }

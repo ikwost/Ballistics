@@ -75,7 +75,7 @@ class ShotTimerConfigManagerTest {
 
         manager.setGunTypePreset(GunTypePreset.AR15)
         assertEquals("AR-15 / M4", manager.config.customRifleName)
-        assertEquals("223 REM", manager.config.customCaliberName)
+        assertEquals(".223 Rem / 5.56mm", manager.config.customCaliberName)
 
         manager.clearRifleSelection()
         assertNull(manager.config.customRifleName)

@@ -116,7 +116,8 @@ class ShotDetector {
             sensitivityThreshold
         }
 
-        val requiredThreshold = maxOf(dynamicDecayThreshold, (noiseFloorRms * 4.0).toFloat())
+        val noiseFloorLimit = (noiseFloorRms * 4.0).toFloat().coerceAtMost(sensitivityThreshold * 1.2f)
+        val requiredThreshold = maxOf(dynamicDecayThreshold, noiseFloorLimit)
 
         // Detection condition: RMS threshold or hard clipping rail + steep rise-time slope
         val isTransientSlopeValid = if (operatingMode == TimerOperatingMode.LIVE_FIRE) {

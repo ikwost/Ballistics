@@ -6,6 +6,7 @@ import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.StartDelayMode
 import com.eli.testai.core.model.TimerOperatingMode
+import com.eli.testai.core.ui.mapper.displayName
 import com.eli.testai.core.ui.serializedState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -77,7 +78,7 @@ class ShotTimerConfigManager(
         }
         it.copy(
             customRifleName = presetName,
-            customCaliberName = preset.defaultCaliber.name.replace("CAL_", "").replace("_", " ")
+            customCaliberName = preset.defaultCaliber.displayName
         )
     }
 

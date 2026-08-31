@@ -102,6 +102,41 @@ class OfflineFirstShotTimerRepositoryTest {
     }
 
     @Test
+    fun testSaveDraftClearsOldDraftsAndCallsDao() = runTest(testDispatcher) {
+        val session = ShotTimerSession(
+            id = "draft_1",
+            title = "Active Draft",
+            timestampEpochMillis = 1000L,
+            totalTimeMillis = 1500L,
+            shotCount = 1,
+            firstShotMillis = 1500L,
+            averageSplitMillis = 0L,
+            bestSplitMillis = 0L,
+            worstSplitMillis = 0L,
+            shots = listOf(ShotRecord(id = "r1", sessionId = "draft_1", shotNumber = 1, splitTimeMillis = 1500L, absoluteTimeMillis = 1500L))
+        )
+
+        coEvery { dao.clearDraftSessions() } returns Unit
+        coEvery { dao.upsertSessionWithShots(any(), any()) } returns Unit
+
+        val result = repository.saveDraft(session)
+        assertEquals(com.eli.testai.core.model.Result.Success(Unit), result)
+        coVerify(ordering = io.mockk.Ordering.ORDERED) {
+            dao.clearDraftSessions()
+            dao.upsertSessionWithShots(match { it.id == "draft_1" && it.isDraft }, match { it.size == 1 })
+        }
+    }
+
+    @Test
+    fun testClearDraftCallsDao() = runTest(testDispatcher) {
+        coEvery { dao.clearDraftSessions() } returns Unit
+
+        val result = repository.clearDraft()
+        assertEquals(com.eli.testai.core.model.Result.Success(Unit), result)
+        coVerify { dao.clearDraftSessions() }
+    }
+
+    @Test
     fun testDeleteSessionCallsDao() = runTest(testDispatcher) {
         coEvery { dao.deleteSessionById("s1") } returns Unit
 

@@ -49,6 +49,7 @@ class ShotTimerService : Service() {
     val liveRmsFlow = shotDetector.liveRmsFlow
 
     private val shotsList = java.util.concurrent.CopyOnWriteArrayList<ShotRecord>()
+    @Volatile private var cachedSplitsSnapshot: List<ShotRecord> = emptyList()
     private var startBeepNanoTime = 0L
     private var currentSessionId = UUID.randomUUID().toString()
     private var currentParTimeMs: Long? = null
@@ -157,6 +158,7 @@ class ShotTimerService : Service() {
     ) {
         stageJob?.cancel()
         shotsList.clear()
+        cachedSplitsSnapshot = emptyList()
         startBeepNanoTime = 0L
         currentSessionId = UUID.randomUUID().toString()
         currentParTimeMs = parTimeMs
@@ -226,7 +228,7 @@ class ShotTimerService : Service() {
                     timerState.value = TimerState.Recording(
                         elapsedMillis = currentElapsed,
                         shotCount = shotsList.size,
-                        currentSplits = shotsList.toList()
+                        currentSplits = cachedSplitsSnapshot
                     )
                 }
             }
@@ -260,9 +262,10 @@ class ShotTimerService : Service() {
                         deltaToParMillis = deltaToPar
                     )
                     shotsList.add(record)
+                    cachedSplitsSnapshot = shotsList.toList()
                     lastActivityTime = System.currentTimeMillis()
                     val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
-                    timerState.value = TimerState.Recording(currentElapsed, shotsList.size, shotsList.toList())
+                    timerState.value = TimerState.Recording(currentElapsed, shotsList.size, cachedSplitsSnapshot)
                     updateNotification(shotsList.size, absoluteTimeMs)
                 }
             }
@@ -290,6 +293,7 @@ class ShotTimerService : Service() {
         if (currentState is TimerState.Delay || currentState is TimerState.Beep || (shotsList.isEmpty() && startBeepNanoTime == 0L)) {
             // Aborted before the start buzzer sounded: drill never began, return to Idle (0.00)
             shotsList.clear()
+            cachedSplitsSnapshot = emptyList()
             startBeepNanoTime = 0L
             timerState.value = TimerState.Idle
         } else {
@@ -302,7 +306,7 @@ class ShotTimerService : Service() {
             timerState.value = TimerState.Stopped(
                 totalTimeMillis = totalTime,
                 shotCount = shotsList.size,
-                splits = shotsList.toList(),
+                splits = cachedSplitsSnapshot,
                 isParExceeded = isParExceeded
             )
         }
@@ -319,6 +323,7 @@ class ShotTimerService : Service() {
         stopTimerStage()
         startBeepNanoTime = 0L
         shotsList.clear()
+        cachedSplitsSnapshot = emptyList()
         timerState.value = TimerState.Idle
     }
 
@@ -399,7 +404,7 @@ class ShotTimerService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         serviceScope.cancel()
-        audioCaptureManager.stopCapture()
+        audioCaptureManager.release()
         releaseWakeLock()
     }
 

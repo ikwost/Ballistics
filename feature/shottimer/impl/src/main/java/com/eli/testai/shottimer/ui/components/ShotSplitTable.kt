@@ -285,6 +285,8 @@ private fun SplitCadenceSparkline(
             val isFirst = shot.shotNumber == 1
             val fraction = if (isFirst) {
                 0.5f
+            } else if (minSplit == maxSplit) {
+                0.6f
             } else {
                 ((shot.splitTimeMillis - minSplit).toFloat() / spread).coerceIn(0.2f, 1.0f)
             }
