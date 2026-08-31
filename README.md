@@ -29,7 +29,14 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Optical Sight Height Physics**: Accounts for baseline gun platform offsets (AR-15, Handgun, Bolt-Action) and optic riser mounts (Lower 1/3, 1.93", Unity FAST).
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
-### 4. Profiles & Preferences
+### 4. Acoustic Shot Timer & Bimodal DSP Engine
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1–3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
+* **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
+* **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
+* **Screen-Off Range Operation**: Android 14/15/16 Foreground Service (`FOREGROUND_SERVICE_TYPE_MICROPHONE`), `START_STICKY`, and `PARTIAL_WAKE_LOCK` for continuous pocket and belt usage.
+
+### 5. Profiles & Preferences
 * **Firearm & Ammo Profiles**: Save custom rifles, calibers, bullet weights (grains), ballistic coefficients (G1), and muzzle velocities.
 * **Granular Unit Orthogonality**: Independent 4-dimensional unit controls (`scaleUnit`, `distanceUnit`, `turretIncrement`, `velocityUnit`) with Single Source of Truth (SSOT) atomic synchronization.
 
@@ -56,14 +63,14 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
                                     │     :app     │
                                     └──────┬───────┘
                                            │
-         ┌───────────────────┬─────────────┴──────────────┬───────────────────┐
-         ▼                   ▼                            ▼                   ▼
-┌──────────────────┐┌──────────────────┐        ┌──────────────────┐┌──────────────────┐
-│ :feature:target  ││:feature:ballistics│       │:feature:favorites││:feature:settings │
-│   :api / :impl   ││   :api / :impl   │        │   :api / :impl   ││   :api / :impl   │
-└────────┬─────────┘└────────┬─────────┘        └────────┬─────────┘└────────┬─────────┘
-         │                   │                           │                   │
-         └───────────────────┴─────────────┬─────────────┴───────────────────┘
+         ┌───────────────────┬─────────────┼─────────────┬───────────────────┬───────────────────┐
+         ▼                   ▼             ▼             ▼                   ▼                   ▼
+┌──────────────────┐┌──────────────────┐┌──────────────────┐┌──────────────────┐┌──────────────────┐
+│ :feature:target  ││:feature:ballistics││:feature:shottimer││:feature:favorites││:feature:settings │
+│   :api / :impl   ││   :api / :impl   ││   :api / :impl   ││   :api / :impl   ││   :api / :impl   │
+└────────┬─────────┘└────────┬─────────┘└────────┬─────────┘└────────┬─────────┘└────────┬─────────┘
+         │                   │                   │                   │                   │
+         └───────────────────┴─────────────┬─────┴───────────────────┴───────────────────┘
                                            ▼
                          ┌───────────────────────────────────┐
                          │            :core Layer            │
@@ -99,6 +106,7 @@ Core architectural decisions and system invariants are documented in [`docs/arch
 | [**ADR-005**](docs/architecture/ADR-005-target-canvas-coordinates-gestures-and-homography.md) | Target Canvas Normalized Coordinates, Gesture Transformation & Homography | Canvas Coordinate Math & Scanner |
 | [**ADR-006**](docs/architecture/ADR-006-exterior-ballistics-simulation-and-sight-geometry.md) | G1 Exterior Ballistics Simulation Engine & Optical Sight Height Geometry | Aerodynamics Math & Sight Physics |
 | [**ADR-007**](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md) | Jetpack Navigation 3 Type-Safe Scene Architecture & Deep Link Contracts | Navigation 3 Routes & Deep Linking |
+| [**ADR-008**](docs/architecture/ADR-008-acoustic-shot-timer-and-dsp-engine.md) | Acoustic Shot Timer and Bimodal DSP Engine | Real-Time Time-Domain DSP, MMAP Fast Path & FGS |
 
 ---
 
@@ -151,4 +159,7 @@ adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://ballistics'
 
 # Deep link directly to Target Analysis
 adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://target'
+
+# Deep link directly to Shot Timer
+adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://timer'
 ```

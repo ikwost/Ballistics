@@ -19,6 +19,17 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
+/**
+ * Low-Latency Float32 Audio Ingestion Manager.
+ *
+ * Implements:
+ * 1. 32-bit Float PCM Ingestion (AudioFormat.ENCODING_PCM_FLOAT) for maximum dynamic headroom.
+ * 2. Native hardware sample rate (e.g. 48,000 Hz) and buffer burst alignment to stay on Hardware Fast Path.
+ * 3. Probing fallback cascade: UNPROCESSED -> VOICE_RECOGNITION -> MIC -> DEFAULT.
+ * 4. Microsecond presentation timestamping via AudioTimestamp (TIMEBASE_BOOTTIME).
+ * 5. Cardioid/Hypercardioid directional beamforming towards user (AudioRecord.MIC_DIRECTION_TOWARDS_USER).
+ * 6. Dynamic audio routing change recovery (Headset / Bluetooth transition).
+ */
 class AudioCaptureManager(
     private val context: Context,
     private val shotDetector: ShotDetector
@@ -30,7 +41,7 @@ class AudioCaptureManager(
     private var readingJob: Job? = null
     private val audioTimestamp = AudioTimestamp()
 
-    private var activeSampleRate: Int = 44100
+    private var activeSampleRate: Int = 48000
 
     val sampleRate: Int
         get() = activeSampleRate
@@ -50,11 +61,16 @@ class AudioCaptureManager(
 
         val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         val nativeRateStr = audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
-        val preferredRate = nativeRateStr?.toIntOrNull()?.takeIf { it >= 16000 } ?: 44100
+        val preferredRate = nativeRateStr?.toIntOrNull()?.takeIf { it >= 16000 } ?: 48000
 
-        // Multi-stage fallback cascade: UNPROCESSED -> VOICE_RECOGNITION -> MIC -> DEFAULT
+        // Probe for UNPROCESSED audio support
+        val supportsUnprocessed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            val prop = audioManager?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
+            prop?.toBoolean() ?: true
+        } else false
+
         val candidateSources = mutableListOf<Int>()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        if (supportsUnprocessed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             candidateSources.add(MediaRecorder.AudioSource.UNPROCESSED)
         }
         candidateSources.add(MediaRecorder.AudioSource.VOICE_RECOGNITION)
@@ -71,7 +87,7 @@ class AudioCaptureManager(
                 val minBufferSize = AudioRecord.getMinBufferSize(
                     rate,
                     AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT
+                    AudioFormat.ENCODING_PCM_FLOAT
                 )
                 if (minBufferSize <= 0) continue
 
@@ -82,7 +98,7 @@ class AudioCaptureManager(
                         source,
                         rate,
                         AudioFormat.CHANNEL_IN_MONO,
-                        AudioFormat.ENCODING_PCM_16BIT,
+                        AudioFormat.ENCODING_PCM_FLOAT,
                         bufferSize
                     )
                     if (record.state == AudioRecord.STATE_INITIALIZED) {
@@ -108,8 +124,23 @@ class AudioCaptureManager(
                     record.preferredDevice = it
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    record.setPreferredMicrophoneDirection(AudioRecord.MIC_DIRECTION_TOWARDS_USER)
+                    try {
+                        record.setPreferredMicrophoneDirection(AudioRecord.MIC_DIRECTION_TOWARDS_USER)
+                    } catch (_: Exception) {}
                 }
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                record.addOnRoutingChangedListener(
+                    { _ ->
+                        try {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                record.setPreferredMicrophoneDirection(AudioRecord.MIC_DIRECTION_TOWARDS_USER)
+                            }
+                        } catch (_: Exception) {}
+                    },
+                    null
+                )
             }
 
             record.startRecording()
@@ -117,12 +148,12 @@ class AudioCaptureManager(
 
             readingJob = scope.launch(dispatcher) {
                 Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
-                val chunkBuffer = ShortArray(256)
+                val chunkBuffer = FloatArray(256)
                 var totalFramesRead = 0L
                 val anchorNanoTime = SystemClock.elapsedRealtimeNanos()
 
                 while (isActive && audioRecord?.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
-                    val readCount = record.read(chunkBuffer, 0, chunkBuffer.size)
+                    val readCount = record.read(chunkBuffer, 0, chunkBuffer.size, AudioRecord.READ_BLOCKING)
                     if (readCount > 0) {
                         val arrivalNanoTime = SystemClock.elapsedRealtimeNanos()
                         val continuousFrameNano = anchorNanoTime + (totalFramesRead * 1_000_000_000L / sampleRate)

@@ -27,15 +27,19 @@ class ShotDetectorTest {
         }
     }
 
-    private fun createGunshotChunk(): ShortArray {
-        return ShortArray(256) { i ->
-            if (i % 2 == 0) 32000.toShort() else (-32000).toShort()
+    private fun createGunshotChunk(): FloatArray {
+        return FloatArray(256) { i ->
+            if (i % 2 == 0) 1.0f else -1.0f
         }
     }
 
-    private fun createDryFireClickChunk(): ShortArray {
-        return ShortArray(256) { i ->
-            if (i % 2 == 0) 15000.toShort() else (-15000).toShort()
+    private fun createDryFireClickChunk(): FloatArray {
+        return FloatArray(256) { i ->
+            if (i in 10..30) {
+                if (i % 2 == 0) 0.35f else -0.35f
+            } else {
+                0.001f
+            }
         }
     }
 
@@ -48,10 +52,10 @@ class ShotDetectorTest {
 
         val chunk = createGunshotChunk()
         val baseNanoTime = 1_000_000_000L
-        detector.processChunk(chunk, chunk.size, baseNanoTime, 44100)
+        detector.processChunk(chunk, chunk.size, baseNanoTime, 48000)
 
         assertEquals(1, events.size)
-        assertTrue(events[0].peakRms > 0.80f)
+        assertTrue(events[0].peakRms >= 0.80f)
         assertEquals(baseNanoTime, events[0].timestampNanos)
 
         job.cancel()
@@ -68,12 +72,12 @@ class ShotDetectorTest {
         val shotChunk = createGunshotChunk()
 
         // Shot 1 at t = 0ms
-        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime, 48000)
         assertEquals(1, events.size)
 
         // Echo at t = 50ms (within 100ms lockout)
         val echoNanoTime = baseNanoTime + 50_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, echoNanoTime, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, echoNanoTime, 48000)
 
         // Echo should be ignored due to lockout
         assertEquals(1, events.size)
@@ -92,12 +96,12 @@ class ShotDetectorTest {
         val shotChunk = createGunshotChunk()
 
         // Shot 1 at t = 0ms
-        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime, 48000)
         assertEquals(1, events.size)
 
         // Shot 2 at t = 120ms (after 100ms lockout)
         val shot2NanoTime = baseNanoTime + 120_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, shot2NanoTime, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, shot2NanoTime, 48000)
 
         assertEquals(2, events.size)
         assertEquals(shot2NanoTime, events[1].timestampNanos)
@@ -113,14 +117,14 @@ class ShotDetectorTest {
         }
 
         // Simulate a slow-rise muffled audio transient (e.g. distant muzzle blast or speech swell)
-        val slowRiseChunk = ShortArray(256) { i ->
-            (i * 100).coerceAtMost(32000).toShort()
+        val slowRiseChunk = FloatArray(256) { i ->
+            (i * 0.003f).coerceAtMost(0.95f)
         }
 
         val baseNanoTime = 1_000_000_000L
-        detector.processChunk(slowRiseChunk, slowRiseChunk.size, baseNanoTime, 44100)
+        detector.processChunk(slowRiseChunk, slowRiseChunk.size, baseNanoTime, 48000)
 
-        // Max slope between consecutive samples is (100 / 32768) ≈ 0.003, well below 0.12 live-fire threshold
+        // Max slope between consecutive samples is 0.003, well below gradient threshold
         assertEquals(0, events.size)
 
         job.cancel()
@@ -138,7 +142,7 @@ class ShotDetectorTest {
 
         val clickChunk = createDryFireClickChunk()
         val baseNanoTime = 1_000_000_000L
-        detector.processChunk(clickChunk, clickChunk.size, baseNanoTime, 44100)
+        detector.processChunk(clickChunk, clickChunk.size, baseNanoTime, 48000)
 
         assertEquals(1, events.size)
 
@@ -159,12 +163,12 @@ class ShotDetectorTest {
         val shotChunk = createGunshotChunk()
 
         // Audio chunk occurring at t = 200ms (during buzzer blanking)
-        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime + 200_000_000L, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime + 200_000_000L, 48000)
         assertEquals(0, events.size)
 
         // Audio chunk occurring at t = 400ms (after blanking gate)
         val validShotNano = baseNanoTime + 400_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, validShotNano, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, validShotNano, 48000)
         assertEquals(1, events.size)
         assertEquals(validShotNano, events[0].timestampNanos)
 
@@ -183,7 +187,7 @@ class ShotDetectorTest {
 
         // Valid shot at t = 2.0s
         val shot1Nano = baseNanoTime + 2_000_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, shot1Nano, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, shot1Nano, 48000)
         assertEquals(1, events.size)
 
         // Par buzzer at t = 5.0s pauses detection for 450ms (until t = 5.45s)
@@ -192,14 +196,14 @@ class ShotDetectorTest {
 
         // Speaker acoustic sound of par buzzer arriving at microphone at t = 5.35s
         val parBuzzerSoundNano = baseNanoTime + 5_350_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, parBuzzerSoundNano, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, parBuzzerSoundNano, 48000)
 
         // Must be ignored because it is within the par buzzer blanking window
         assertEquals(1, events.size)
 
         // Valid late shot fired at t = 5.6s (after par buzzer blanking)
         val lateShotNano = baseNanoTime + 5_600_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, lateShotNano, 44100)
+        detector.processChunk(shotChunk, shotChunk.size, lateShotNano, 48000)
         assertEquals(2, events.size)
         assertEquals(lateShotNano, events[1].timestampNanos)
 
@@ -214,14 +218,14 @@ class ShotDetectorTest {
         }
 
         // Create chunk where the shockwave peak is located at sample index 128
-        val chunkWithPeakAtIndex128 = ShortArray(256) { i ->
-            if (i >= 128 && (i - 128) % 2 == 0) 32000.toShort()
-            else if (i >= 128) (-32000).toShort()
-            else 200.toShort()
+        val chunkWithPeakAtIndex128 = FloatArray(256) { i ->
+            if (i >= 128 && (i - 128) % 2 == 0) 1.0f
+            else if (i >= 128) -1.0f
+            else 0.01f
         }
 
         val baseNanoTime = 2_000_000_000L
-        val sampleRate = 44100
+        val sampleRate = 48000
         detector.processChunk(chunkWithPeakAtIndex128, chunkWithPeakAtIndex128.size, baseNanoTime, sampleRate)
 
         assertEquals(1, events.size)
@@ -240,7 +244,7 @@ class ShotDetectorTest {
         }
 
         val chunk = createGunshotChunk()
-        detector.processChunk(chunk, chunk.size, 1_000_000_000L, 44100)
+        detector.processChunk(chunk, chunk.size, 1_000_000_000L, 48000)
 
         assertEquals(1, rmsList.size)
         assertTrue(rmsList[0] > 0.80f)

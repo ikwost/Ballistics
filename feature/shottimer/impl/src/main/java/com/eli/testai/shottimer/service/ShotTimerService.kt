@@ -145,7 +145,7 @@ class ShotTimerService : Service() {
                 )
             }
         }
-        return START_NOT_STICKY
+        return START_STICKY
     }
 
     fun startTimerStage(
