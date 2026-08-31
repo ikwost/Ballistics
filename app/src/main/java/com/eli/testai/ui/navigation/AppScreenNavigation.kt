@@ -36,6 +36,7 @@ import com.eli.testai.ui.target.TargetAnalysisUiAction
 import com.eli.testai.ui.target.TargetAnalysisUiState
 import com.eli.testai.ui.target.TargetAnalysisViewModel
 import com.eli.testai.ui.target.util.rememberTargetImageLaunchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
@@ -71,7 +72,6 @@ object AppDestinations {
     }
 }
 
-
 /**
  * Top-Level App Screen Orchestrator leveraging Jetpack Navigation 3
  * with full backstack state management, system back gesture support, and Gmail-style side menu drawer.
@@ -80,6 +80,7 @@ object AppDestinations {
 fun AppScreenNavigation(
     modifier: Modifier = Modifier,
     startDestination: NavKey = AppDestinations.TargetAnalysis,
+    deepLinkEvents: Flow<NavKey>? = null,
     targetViewModel: TargetAnalysisViewModel = koinViewModel(),
     tableViewModel: BallisticTableViewModel = koinViewModel(),
     appSnackbarManager: AppSnackbarManager = koinInject()
@@ -90,6 +91,28 @@ fun AppScreenNavigation(
     val scope = rememberCoroutineScope()
 
     val currentRoute = backStack.lastOrNull() ?: startDestination
+
+    if (deepLinkEvents != null) {
+        androidx.compose.runtime.LaunchedEffect(deepLinkEvents) {
+            deepLinkEvents.collect { dest ->
+                val current = backStack.lastOrNull() ?: startDestination
+                if (current != dest) {
+                    val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
+                    if (idx != -1) {
+                        while (backStack.size > idx + 1) {
+                            backStack.removeAt(backStack.lastIndex)
+                        }
+                    } else {
+                        backStack.clear()
+                        backStack.add(AppDestinations.TargetAnalysis)
+                    }
+                    if (dest != AppDestinations.TargetAnalysis) {
+                        backStack.add(dest)
+                    }
+                }
+            }
+        }
+    }
 
     val targetUiState by targetViewModel.uiState.collectAsStateWithLifecycle()
     val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()

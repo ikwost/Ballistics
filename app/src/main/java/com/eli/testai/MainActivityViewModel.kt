@@ -6,8 +6,11 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import com.eli.testai.core.model.UserSettings
 import com.eli.testai.ui.navigation.AppDestinations
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.stateIn
 
 class MainActivityViewModel(
@@ -21,7 +24,15 @@ class MainActivityViewModel(
             initialValue = UserSettings()
         )
 
+    private val _deepLinkEvents = MutableSharedFlow<NavKey>(extraBufferCapacity = 1)
+    val deepLinkEvents: SharedFlow<NavKey> = _deepLinkEvents.asSharedFlow()
+
     fun resolveDeepLink(intent: Intent?): NavKey {
         return AppDestinations.fromIntent(intent)
+    }
+
+    fun handleNewIntent(intent: Intent?) {
+        val dest = AppDestinations.fromIntent(intent)
+        _deepLinkEvents.tryEmit(dest)
     }
 }

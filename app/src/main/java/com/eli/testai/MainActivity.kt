@@ -1,5 +1,6 @@
 package com.eli.testai
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -34,6 +35,16 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.DARK -> true
             }
 
+            DisposableEffect(viewModel) {
+                val listener: (Intent) -> Unit = { newIntent ->
+                    viewModel.handleNewIntent(newIntent)
+                }
+                this@MainActivity.addOnNewIntentListener(listener)
+                onDispose {
+                    this@MainActivity.removeOnNewIntentListener(listener)
+                }
+            }
+
             DisposableEffect(isDark) {
                 enableEdgeToEdge(
                     statusBarStyle = SystemBarStyle.auto(
@@ -58,9 +69,17 @@ class MainActivity : ComponentActivity() {
 
             TestAiTheme(darkTheme = isDark) {
                 BallisticBackground(modifier = Modifier.fillMaxSize()) {
-                    AppScreenNavigation(startDestination = startDestination)
+                    AppScreenNavigation(
+                        startDestination = startDestination,
+                        deepLinkEvents = viewModel.deepLinkEvents
+                    )
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
     }
 }
