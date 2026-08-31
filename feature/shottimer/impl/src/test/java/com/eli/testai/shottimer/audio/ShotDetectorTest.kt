@@ -236,6 +236,146 @@ class ShotDetectorTest {
     }
 
     @Test
+    fun testSlideRackingMechanicalScrapeIsRejected() = runTest(UnconfinedTestDispatcher()) {
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        // Simulate multi-stage slide racking: 1000-5000us slow rise time with mid-frequency scraping
+        val slideRackChunk = FloatArray(256) { i ->
+            val envelope = (i / 256.0f) * 0.70f
+            (kotlin.math.sin(i * 0.2) * envelope).toFloat()
+        }
+
+        val baseNanoTime = 1_000_000_000L
+        detector.processChunk(slideRackChunk, slideRackChunk.size, baseNanoTime, 48000)
+
+        // Slide racking must be completely rejected in live-fire mode
+        assertEquals(0, events.size)
+
+        job.cancel()
+    }
+
+    @Test
+    fun testWeaponCockingClickIsRejectedInLiveFireMode() = runTest(UnconfinedTestDispatcher()) {
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        // Simulate hammer cocking / slide stop click (0.35 magnitude, no high-SPL clipping)
+        val cockingClickChunk = createDryFireClickChunk()
+        val baseNanoTime = 1_000_000_000L
+        detector.processChunk(cockingClickChunk, cockingClickChunk.size, baseNanoTime, 48000)
+
+        // In LIVE_FIRE mode, subtle cocking clicks must be ignored
+        assertEquals(0, events.size)
+
+        job.cancel()
+    }
+
+    @Test
+    fun testHumanVoiceRangeCommandsAreRejected() = runTest(UnconfinedTestDispatcher()) {
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        // Simulate shouting / range commands ("Shooter ready", "Standby") with 300Hz-1kHz voice harmonics
+        val voiceChunk = FloatArray(256) { i ->
+            (kotlin.math.sin(i * 0.05) * 0.85f).toFloat()
+        }
+
+        val baseNanoTime = 1_000_000_000L
+        detector.processChunk(voiceChunk, voiceChunk.size, baseNanoTime, 48000)
+
+        // Voice must be rejected due to slow rise time gradient and low sharpness
+        assertEquals(0, events.size)
+
+        job.cancel()
+    }
+
+    @Test
+    fun testCFARAutoCalibrationAdaptsToNoisyEnvironment() = runTest(UnconfinedTestDispatcher()) {
+        // Disarmed background noise stream elevates CFAR baseline
+        detector.isArmed = false
+        val noisyBackgroundChunk = FloatArray(256) { (it % 2) * 0.20f }
+        detector.processChunk(noisyBackgroundChunk, noisyBackgroundChunk.size, 500_000_000L, 48000)
+
+        // Arm detection
+        detector.isArmed = true
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        // Genuine gunshot shockwave still triggers reliably
+        val gunshotChunk = createGunshotChunk()
+        val baseNanoTime = 1_000_000_000L
+        detector.processChunk(gunshotChunk, gunshotChunk.size, baseNanoTime, 48000)
+
+        assertEquals(1, events.size)
+        assertEquals(baseNanoTime, events[0].timestampNanos)
+
+        job.cancel()
+    }
+
+    @Test
+    fun testFingerSnapIsRejectedInLiveFireMode() = runTest(UnconfinedTestDispatcher()) {
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        // Simulate a real finger snap in a quiet room:
+        // Sharp 1-sample spike peaking at 0.85, then immediately decaying within 2 samples.
+        // Carries very low integrated burst energy and zero sustained clipping.
+        val fingerSnapChunk = FloatArray(256) { i ->
+            when (i) {
+                10 -> 0.85f
+                11 -> -0.30f
+                12 -> 0.10f
+                13 -> -0.04f
+                else -> 0.005f
+            }
+        }
+
+        val baseNanoTime = 1_000_000_000L
+        detector.processChunk(fingerSnapChunk, fingerSnapChunk.size, baseNanoTime, 48000)
+
+        // Finger snap MUST be 100% rejected in Live Fire mode
+        assertEquals(0, events.size)
+
+        job.cancel()
+    }
+
+    @Test
+    fun testTableTapAndModerateClapRejectedInLiveFireMode() = runTest(UnconfinedTestDispatcher()) {
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        // Simulate moderate ambient impulse (table tap, phone movement, moderate room noise at 0.55 magnitude)
+        val moderateNoiseChunk = FloatArray(256) { i ->
+            if (i in 20..40) {
+                if (i % 2 == 0) 0.55f else -0.55f
+            } else {
+                0.01f
+            }
+        }
+
+        val baseNanoTime = 1_000_000_000L
+        detector.processChunk(moderateNoiseChunk, moderateNoiseChunk.size, baseNanoTime, 48000)
+
+        // Must be rejected in Live Fire mode (which requires >= sensitivityThreshold 0.80)
+        assertEquals(0, events.size)
+
+        job.cancel()
+    }
+
+    @Test
     fun testLiveRmsFlowEmitsEvenWhenDisarmed() = runTest(UnconfinedTestDispatcher()) {
         detector.isArmed = false
         val rmsList = mutableListOf<Float>()
