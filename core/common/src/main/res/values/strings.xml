@@ -555,10 +555,12 @@
     <string name="shot_timer_mode_live_chip">Live Fire</string>
     <string name="shot_timer_mode_dry_chip">Dry Fire</string>
     <string name="shot_timer_delay_random">Random (1.0s – 3.0s)</string>
+    <string name="shot_timer_delay_random_1_4s">IPSC / USPSA Random (1.0s – 4.0s)</string>
     <string name="shot_timer_delay_2s">Fixed 2.0s Delay</string>
     <string name="shot_timer_delay_3s">Fixed 3.0s Delay</string>
     <string name="shot_timer_delay_instant">Instant (0.0s Delay)</string>
     <string name="shot_timer_delay_random_chip">Delay: Rand 1-3s</string>
+    <string name="shot_timer_delay_random_1_4s_chip">Delay: IPSC 1-4s</string>
     <string name="shot_timer_delay_2s_chip">Delay: 2.0s</string>
     <string name="shot_timer_delay_3s_chip">Delay: 3.0s</string>
     <string name="shot_timer_delay_instant_chip">Delay: Instant</string>
@@ -575,9 +577,24 @@
     <string name="shot_timer_col_shot_num">SHOT #</string>
     <string name="shot_timer_col_total_time">TOTAL TIME</string>
     <string name="shot_timer_badge_late">LATE</string>
+    <string name="shot_timer_badge_grace">GRACE</string>
+    <string name="shot_timer_badge_overtime">OVERTIME</string>
     <string name="shot_timer_badge_best">BEST</string>
     <string name="shot_timer_badge_slow">SLOW</string>
     <string name="shot_timer_col_time">TIME</string>
+    <string name="shot_timer_hit_factor_title">Hit Factor Calculator</string>
+    <string name="shot_timer_hit_factor_btn">Hit Factor (HF)</string>
+    <string name="shot_timer_hf_major">Major Power Factor</string>
+    <string name="shot_timer_hf_minor">Minor Power Factor</string>
+    <string name="shot_timer_hf_a_hits">A Zone Hits (5 pts)</string>
+    <string name="shot_timer_hf_c_hits">C Zone Hits</string>
+    <string name="shot_timer_hf_d_hits">D Zone Hits</string>
+    <string name="shot_timer_hf_misses">Misses (-10 pts)</string>
+    <string name="shot_timer_hf_no_shoots">No-Shoots (-10 pts)</string>
+    <string name="shot_timer_hf_procedurals">Procedurals (-10 pts)</string>
+    <string name="shot_timer_hf_points">Total Score: %1$d pts</string>
+    <string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>
+    <string name="shot_timer_steel_challenge_capped">Steel Challenge capped at 30.00s max</string>
 </resources>
 
 

@@ -46,6 +46,7 @@ fun ShotTimerSetupBar(
     }
     val delayValue = when (delayMode) {
         StartDelayMode.RANDOM_1_3S -> "Rand 1-3s"
+        StartDelayMode.RANDOM_1_4S -> "IPSC 1-4s"
         StartDelayMode.FIXED_2S -> "2.0s"
         StartDelayMode.FIXED_3S -> "3.0s"
         StartDelayMode.INSTANT_0S -> "Instant"

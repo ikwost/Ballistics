@@ -431,10 +431,12 @@
     <string name="shot_timer_mode_live_chip">Fuego Real</string>
     <string name="shot_timer_mode_dry_chip">Fuego Seco</string>
     <string name="shot_timer_delay_random">Aleatorio (1.0s – 3.0s)</string>
+    <string name="shot_timer_delay_random_1_4s">Aleatorio IPSC / USPSA (1.0s – 4.0s)</string>
     <string name="shot_timer_delay_2s">Retardo fijo 2.0s</string>
     <string name="shot_timer_delay_3s">Retardo fijo 3.0s</string>
     <string name="shot_timer_delay_instant">Instantáneo (0.0s)</string>
     <string name="shot_timer_delay_random_chip">Ret: Aleat 1-3s</string>
+    <string name="shot_timer_delay_random_1_4s_chip">Ret: IPSC 1-4s</string>
     <string name="shot_timer_delay_2s_chip">Ret: 2.0s</string>
     <string name="shot_timer_delay_3s_chip">Ret: 3.0s</string>
     <string name="shot_timer_delay_instant_chip">Ret: Instantáneo</string>
@@ -451,9 +453,24 @@
     <string name="shot_timer_col_shot_num">DISPARO #</string>
     <string name="shot_timer_col_total_time">TIEMPO TOTAL</string>
     <string name="shot_timer_badge_late">TARDE</string>
+    <string name="shot_timer_badge_grace">GRACIA</string>
+    <string name="shot_timer_badge_overtime">TIEMPO EXTRA</string>
     <string name="shot_timer_badge_best">MEJOR</string>
     <string name="shot_timer_badge_slow">LENTO</string>
     <string name="shot_timer_col_time">TIEMPO</string>
+    <string name="shot_timer_hit_factor_title">Calculadora Hit Factor</string>
+    <string name="shot_timer_hit_factor_btn">Hit Factor (HF)</string>
+    <string name="shot_timer_hf_major">Factor Mayor</string>
+    <string name="shot_timer_hf_minor">Factor Menor</string>
+    <string name="shot_timer_hf_a_hits">Impactos Zona A (5 pts)</string>
+    <string name="shot_timer_hf_c_hits">Impactos Zona C</string>
+    <string name="shot_timer_hf_d_hits">Impactos Zona D</string>
+    <string name="shot_timer_hf_misses">Fallos (-10 pts)</string>
+    <string name="shot_timer_hf_no_shoots">No-Shoots (-10 pts)</string>
+    <string name="shot_timer_hf_procedurals">Procedimentales (-10 pts)</string>
+    <string name="shot_timer_hf_points">Puntuación Total: %1$d pts</string>
+    <string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>
+    <string name="shot_timer_steel_challenge_capped">Steel Challenge limitado a 30.00s máx</string>
 </resources>
 
 

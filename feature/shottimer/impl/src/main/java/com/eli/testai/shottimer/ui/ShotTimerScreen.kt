@@ -191,6 +191,7 @@ fun ShotTimerScreen(
     var showSensDialog by rememberSaveable { mutableStateOf(false) }
     var showLockoutDialog by rememberSaveable { mutableStateOf(false) }
     var showParDialog by rememberSaveable { mutableStateOf(false) }
+    var showHitFactorDialog by rememberSaveable { mutableStateOf(false) }
 
     val shareCd = stringResource(R.string.shot_timer_share_cd)
     val historyCd = stringResource(R.string.shot_timer_history_title)
@@ -286,7 +287,8 @@ fun ShotTimerScreen(
                     onStartClick = onStartClick,
                     onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
                     onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
-                    onSaveClick = { showSaveDialog = true }
+                    onSaveClick = { showSaveDialog = true },
+                    onHitFactorClick = { showHitFactorDialog = true }
                 )
             }
         }
@@ -304,6 +306,7 @@ fun ShotTimerScreen(
         showSensDialog = showSensDialog,
         showLockoutDialog = showLockoutDialog,
         showParDialog = showParDialog,
+        showHitFactorDialog = showHitFactorDialog,
         onDismissProfileDialog = { showProfileDialog = false },
         onDismissDrillDialog = { showDrillDialog = false },
         onDismissSaveDialog = { showSaveDialog = false },
@@ -313,6 +316,7 @@ fun ShotTimerScreen(
         onDismissSensDialog = { showSensDialog = false },
         onDismissLockoutDialog = { showLockoutDialog = false },
         onDismissParDialog = { showParDialog = false },
+        onDismissHitFactorDialog = { showHitFactorDialog = false },
         onAction = onAction,
         onNavigateToFavorites = onNavigateToFavorites
     )

@@ -80,6 +80,8 @@ class ShotDetector {
     @Volatile private var evalIntegratedEnergy: Float = 0.0f
     @Volatile private var evalWindowTotalSamples: Int = 24
 
+    @Volatile private var previousRawSample: Float = 0.0f
+    @Volatile private var previousFilteredSample: Float = 0.0f
     @Volatile private var previousSample: Float = 0.0f
     @Volatile private var prePreviousSample: Float = 0.0f
 
@@ -146,7 +148,13 @@ class ShotDetector {
         val lockoutTotalSamples = (echoLockoutMs * sampleRate) / 1000
 
         for (i in 0 until count) {
-            val currentSample = samples[i]
+            val rawSample = samples[i]
+            // Single-pole IIR DC-Blocker / Sub-50Hz Rumble Rejection Filter
+            // y[n] = x[n] - x[n-1] + 0.995 * y[n-1]
+            val currentSample = (rawSample - previousRawSample + (0.995f * previousFilteredSample)).coerceIn(-1.0f, 1.0f)
+            previousRawSample = rawSample
+            previousFilteredSample = currentSample
+
             val currentMag = abs(currentSample)
             val prevMag = abs(previousSample)
             val delta = currentMag - prevMag
@@ -333,6 +341,8 @@ class ShotDetector {
         evalHighEnergySampleCount = 0
         evalIntegratedEnergy = 0.0f
         evalWindowTotalSamples = 24
+        previousRawSample = 0.0f
+        previousFilteredSample = 0.0f
         previousSample = 0.0f
         prePreviousSample = 0.0f
     }

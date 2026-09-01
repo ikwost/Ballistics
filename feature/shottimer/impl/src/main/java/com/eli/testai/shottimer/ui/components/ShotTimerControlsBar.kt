@@ -31,6 +31,7 @@ fun ShotTimerControlsBar(
     onStopClick: () -> Unit,
     onResetClick: () -> Unit,
     onSaveClick: () -> Unit,
+    onHitFactorClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val isRunning = timerState is TimerState.Recording ||
@@ -41,6 +42,7 @@ fun ShotTimerControlsBar(
     val cdStop = stringResource(R.string.shot_timer_stop)
     val cdSave = stringResource(R.string.btn_save)
     val cdReset = stringResource(R.string.shot_timer_reset)
+    val cdHitFactor = stringResource(R.string.shot_timer_hit_factor_btn)
 
     Row(
         modifier = modifier
@@ -65,6 +67,14 @@ fun ShotTimerControlsBar(
                 onClick = onResetClick,
                 icon = BallisticIcons.Refresh,
                 contentDescription = cdReset,
+                modifier = Modifier.size(56.dp)
+            )
+
+            BallisticSpecIconButton(
+                onClick = onHitFactorClick,
+                icon = BallisticIcons.Balance,
+                contentDescription = cdHitFactor,
+                tint = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.size(56.dp)
             )
 

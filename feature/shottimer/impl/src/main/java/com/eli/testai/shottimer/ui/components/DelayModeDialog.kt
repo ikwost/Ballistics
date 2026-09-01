@@ -24,6 +24,7 @@ fun DelayModeDialog(
 ) {
     val modes = remember { StartDelayMode.entries.toImmutableList() }
     val labelRandom = stringResource(R.string.shot_timer_delay_random)
+    val labelRandom14s = stringResource(R.string.shot_timer_delay_random_1_4s)
     val labelFixed2s = stringResource(R.string.shot_timer_delay_2s)
     val labelFixed3s = stringResource(R.string.shot_timer_delay_3s)
     val labelInstant = stringResource(R.string.shot_timer_delay_instant)
@@ -39,6 +40,7 @@ fun DelayModeDialog(
         itemLabel = { mode ->
             when (mode) {
                 StartDelayMode.RANDOM_1_3S -> labelRandom
+                StartDelayMode.RANDOM_1_4S -> labelRandom14s
                 StartDelayMode.FIXED_2S -> labelFixed2s
                 StartDelayMode.FIXED_3S -> labelFixed3s
                 StartDelayMode.INSTANT_0S -> labelInstant

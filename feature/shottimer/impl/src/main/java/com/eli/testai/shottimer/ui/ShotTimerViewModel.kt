@@ -191,6 +191,7 @@ class ShotTimerViewModel(
                 val currentConfig = configManager.config
                 val delayMs = when (currentConfig.delayMode) {
                     StartDelayMode.RANDOM_1_3S -> Random.nextLong(1000, 3001)
+                    StartDelayMode.RANDOM_1_4S -> Random.nextLong(1000, 4001)
                     StartDelayMode.FIXED_2S -> 2000L
                     StartDelayMode.FIXED_3S -> 3000L
                     StartDelayMode.INSTANT_0S -> 0L

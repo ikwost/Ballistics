@@ -125,7 +125,16 @@ fun ShotSplitTable(
                         .padding(vertical = 16.dp)
                 )
             } else {
+                val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+
+                androidx.compose.runtime.LaunchedEffect(splits.size) {
+                    if (splits.isNotEmpty()) {
+                        listState.animateScrollToItem(splits.size - 1)
+                    }
+                }
+
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     itemsIndexed(
@@ -238,12 +247,29 @@ fun ShotSplitTable(
 
                             val deltaToPar = shot.deltaToParMillis
                             val lateLabel = stringResource(R.string.shot_timer_badge_late)
-                            val totalTimeText = if (shot.isLate && deltaToPar != null) {
-                                String.format(Locale.US, "%.2fs (+%.2fs)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
-                            } else if (shot.isLate) {
-                                String.format(Locale.US, "%.2fs (%s)", shot.absoluteTimeMillis / 1000.0, lateLabel)
-                            } else {
-                                String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
+                            val totalTimeText = when {
+                                shot.isOvertimePenalty && deltaToPar != null -> {
+                                    String.format(Locale.US, "%.2fs (+%.2fs OT)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                }
+                                shot.isWithinGraceWindow && deltaToPar != null -> {
+                                    String.format(Locale.US, "%.2fs (+%.2fs Grace)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                }
+                                shot.isLate && deltaToPar != null -> {
+                                    String.format(Locale.US, "%.2fs (+%.2fs)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                }
+                                shot.isLate -> {
+                                    String.format(Locale.US, "%.2fs (%s)", shot.absoluteTimeMillis / 1000.0, lateLabel)
+                                }
+                                else -> {
+                                    String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
+                                }
+                            }
+
+                            val totalTimeColor = when {
+                                shot.isOvertimePenalty -> MaterialTheme.colorScheme.error
+                                shot.isWithinGraceWindow -> MaterialTheme.colorScheme.tertiary
+                                shot.isLate -> MaterialTheme.colorScheme.error
+                                else -> MaterialTheme.colorScheme.onSurface
                             }
 
                             Text(
@@ -252,8 +278,8 @@ fun ShotSplitTable(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
                                 textAlign = TextAlign.End,
-                                color = if (shot.isLate) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.width(85.dp)
+                                color = totalTimeColor,
+                                modifier = Modifier.width(95.dp)
                             )
                         }
                     }

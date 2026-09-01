@@ -6,6 +6,7 @@ import java.util.UUID
 @Serializable
 enum class StartDelayMode {
     RANDOM_1_3S,
+    RANDOM_1_4S, // Official IPSC / USPSA Rulebook Standard (1.0 to 4.0s)
     FIXED_2S,
     FIXED_3S,
     INSTANT_0S
@@ -36,7 +37,7 @@ enum class DrillPreset(
     EL_PRESIDENTE("El Presidente", "12 shots (6 shots, reload, 6 shots)", 12, 10000L),
     MOZAMBIQUE("Mozambique Drill", "3 shots (2 body, 1 head failure drill)", 3, 2500L),
     FAST_DRILL("FAST Drill", "6 shots (2 head, slide-lock reload, 4 body)", 6, 5000L),
-    STEEL_CHALLENGE("Steel Challenge", "5 shots string on steel plates", 5, 3500L),
+    STEEL_CHALLENGE("Steel Challenge", "5 shots string on steel plates (30s cap)", 5, 3500L),
     DRAW_FIRST_SHOT("Draw & 1st Shot", "1 shot from holster reaction test", 1, 1500L),
     CUSTOM("Custom Drill", "User-defined target drills", null, null)
 }
@@ -81,7 +82,45 @@ data class ShotRecord(
     val peakRms: Float = 1.0f,
     val isLate: Boolean = false,
     val deltaToParMillis: Long? = null
-)
+) {
+    val isWithinGraceWindow: Boolean
+        get() = isLate && deltaToParMillis != null && deltaToParMillis <= 300L
+
+    val isOvertimePenalty: Boolean
+        get() = isLate && deltaToParMillis != null && deltaToParMillis > 300L
+}
+
+@Serializable
+enum class ScoringPowerFactor {
+    MAJOR,
+    MINOR
+}
+
+@Serializable
+data class HitFactorScore(
+    val powerFactor: ScoringPowerFactor = ScoringPowerFactor.MINOR,
+    val aHits: Int = 0,
+    val cHits: Int = 0,
+    val dHits: Int = 0,
+    val misses: Int = 0,
+    val noShoots: Int = 0,
+    val procedurals: Int = 0,
+    val stageTimeSeconds: Double = 0.0
+) {
+    val rawPoints: Int
+        get() {
+            val aPoints = aHits * 5
+            val cPoints = cHits * (if (powerFactor == ScoringPowerFactor.MAJOR) 4 else 3)
+            val dPoints = dHits * (if (powerFactor == ScoringPowerFactor.MAJOR) 2 else 1)
+            val missPenalties = misses * 10
+            val noShootPenalties = noShoots * 10
+            val proceduralPenalties = procedurals * 10
+            return maxOf(0, aPoints + cPoints + dPoints - missPenalties - noShootPenalties - proceduralPenalties)
+        }
+
+    val hitFactor: Double
+        get() = if (stageTimeSeconds > 0.0) rawPoints / stageTimeSeconds else 0.0
+}
 
 @Serializable
 data class ShotTimerSession(
