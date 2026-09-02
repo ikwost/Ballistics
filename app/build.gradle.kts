@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -67,8 +66,8 @@ dependencies {
     implementation(project(":feature:ballistics:impl"))
     implementation(project(":feature:favorites:impl"))
     implementation(project(":feature:settings:impl"))
-    implementation(project(":feature:shottimer:api"))
     implementation(project(":feature:shottimer:impl"))
+    implementation(project(":feature:hitfactor:impl"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -85,7 +84,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.android)

@@ -584,17 +584,44 @@
     <string name="shot_timer_col_time">TIME</string>
     <string name="shot_timer_hit_factor_title">Hit Factor Calculator</string>
     <string name="shot_timer_hit_factor_btn">Hit Factor (HF)</string>
+    <string name="shot_timer_hf_hero_label">HIT FACTOR</string>
     <string name="shot_timer_hf_major">Major Power Factor</string>
     <string name="shot_timer_hf_minor">Minor Power Factor</string>
-    <string name="shot_timer_hf_a_hits">A Zone Hits (5 pts)</string>
-    <string name="shot_timer_hf_c_hits">C Zone Hits</string>
-    <string name="shot_timer_hf_d_hits">D Zone Hits</string>
+    <string name="shot_timer_hf_major_short">Major (5/4/2)</string>
+    <string name="shot_timer_hf_minor_short">Minor (5/3/1)</string>
+    <string name="shot_timer_hf_stage_time_label">Stage Time (seconds)</string>
+    <string name="shot_timer_hf_scoring_section">Target Scoring</string>
+    <string name="shot_timer_hf_penalties_section">Penalties &amp; Procedurals</string>
+    <string name="shot_timer_hf_tactical_section">Tactical Insights (Break-Even)</string>
+    <string name="shot_timer_hf_a_hits">A Zone (%1$d pts)</string>
+    <string name="shot_timer_hf_c_hits">C Zone (%1$d pts)</string>
+    <string name="shot_timer_hf_d_hits">D Zone (%1$d pts)</string>
     <string name="shot_timer_hf_misses">Misses (-10 pts)</string>
     <string name="shot_timer_hf_no_shoots">No-Shoots (-10 pts)</string>
     <string name="shot_timer_hf_procedurals">Procedurals (-10 pts)</string>
     <string name="shot_timer_hf_points">Total Score: %1$d pts</string>
     <string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>
+    <string name="shot_timer_hf_points_summary">Points: %1$d / %2$d (%3$.1f%%)</string>
+    <string name="shot_timer_hf_time_summary">Time: %1$.2fs</string>
+    <string name="shot_timer_hf_accuracy_summary">Accuracy: %1$.1f%%</string>
+    <string name="shot_timer_hf_shots_accounted_format">Accounted: %1$d / %2$d shots</string>
+    <string name="shot_timer_hf_shots_uncounted">Accounted: %1$d / %2$d (%3$d uncounted)</string>
+    <string name="shot_timer_hf_shots_extra">Accounted: %1$d / %2$d (+%3$d extra)</string>
+    <string name="shot_timer_hf_shots_total_format">Total Hits: %1$d</string>
+    <string name="shot_timer_hf_reset_to_timer">Timer (%1$.2fs)</string>
+    <string name="shot_timer_hf_break_even_ca">C→A Upgrade: +%1$.2fs max</string>
+    <string name="shot_timer_hf_break_even_miss">Miss Make-up: +%1$.2fs max</string>
+    <string name="shot_timer_hf_reset_btn">Reset Hits</string>
+    <string name="shot_timer_hf_share_btn">Share Report</string>
+    <string name="shot_timer_hf_inc_cd">Increase %1$s count</string>
+    <string name="shot_timer_hf_dec_cd">Decrease %1$s count</string>
+    <string name="shot_timer_hf_add_time_cd">Add %1$s seconds to stage time</string>
+    <string name="shot_timer_hf_sub_time_cd">Subtract %1$s seconds from stage time</string>
+    <string name="shot_timer_calculate_hf_action">Calculate Hit Factor</string>
     <string name="shot_timer_steel_challenge_capped">Steel Challenge capped at 30.00s max</string>
+    <string name="menu_hit_factor">Hit Factor Scoring</string>
+    <string name="hit_factor_title">Hit Factor Scoring</string>
+    <string name="hit_factor_description">IPSC &amp; USPSA practical shooting scoring &amp; tactical break-even calculator</string>
 </resources>
 
 

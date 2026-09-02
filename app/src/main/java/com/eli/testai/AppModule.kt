@@ -61,6 +61,10 @@ import com.eli.testai.domain.usecase.UpdateUnitPreferencesUseCase
 import com.eli.testai.domain.usecase.UpdateUserSettingsUseCase
 import com.eli.testai.domain.usecase.ValidateAnalysisModeTransitionUseCase
 import com.eli.testai.domain.usecase.validation.ValidateProfileInputUseCase
+import com.eli.testai.domain.usecase.CalculateHitFactorUseCase
+import com.eli.testai.domain.usecase.CalculateTacticalBreakEvenUseCase
+import com.eli.testai.feature.hitfactor.ui.HitFactorUseCases
+import com.eli.testai.feature.hitfactor.ui.HitFactorViewModel
 import com.eli.testai.shottimer.ui.ShotTimerUseCases
 import com.eli.testai.shottimer.ui.ShotTimerViewModel
 import com.eli.testai.shottimer.ui.history.ShotTimerHistoryViewModel
@@ -191,6 +195,9 @@ val appModule = module {
     singleOf(::ObserveLatestShotTimerDraftUseCase)
     singleOf(::ClearShotTimerDraftUseCase)
     singleOf(::CalculateShotSplitsUseCase)
+    singleOf(::CalculateHitFactorUseCase)
+    singleOf(::CalculateTacticalBreakEvenUseCase)
+    singleOf(::HitFactorUseCases)
 
     // Aggregated UseCases
     single {
@@ -289,4 +296,5 @@ val appModule = module {
     viewModelOf(::MainActivityViewModel)
     viewModelOf(::ShotTimerViewModel)
     viewModelOf(::ShotTimerHistoryViewModel)
+    viewModelOf(::HitFactorViewModel)
 }

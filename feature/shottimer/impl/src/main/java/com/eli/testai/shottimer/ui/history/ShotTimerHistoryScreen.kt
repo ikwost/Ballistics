@@ -12,12 +12,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -58,6 +61,7 @@ import java.util.Locale
 fun ShotTimerHistoryRoute(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null,
     viewModel: ShotTimerHistoryViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -66,6 +70,7 @@ fun ShotTimerHistoryRoute(
         uiState = uiState,
         onAction = viewModel::onAction,
         onNavigateBack = onNavigateBack,
+        onNavigateToHitFactor = onNavigateToHitFactor,
         modifier = modifier
     )
 }
@@ -75,7 +80,8 @@ fun ShotTimerHistoryScreen(
     uiState: ShotTimerHistoryUiState,
     onAction: (ShotTimerHistoryUiAction) -> Unit,
     onNavigateBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null
 ) {
     var sessionToDelete by remember { mutableStateOf<ShotTimerSession?>(null) }
 
@@ -124,7 +130,14 @@ fun ShotTimerHistoryScreen(
                                 ) { session ->
                                     ShotHistorySessionCard(
                                         session = session,
-                                        onDeleteClick = { sessionToDelete = session }
+                                        onDeleteClick = { sessionToDelete = session },
+                                        onHitFactorClick = {
+                                            onNavigateToHitFactor?.invoke(
+                                                session.totalTimeMillis / 1000.0,
+                                                session.shotCount,
+                                                session.id
+                                            )
+                                        }
                                     )
                                 }
                             }
@@ -155,7 +168,8 @@ fun ShotTimerHistoryScreen(
 @Composable
 private fun ShotHistorySessionCard(
     session: ShotTimerSession,
-    onDeleteClick: () -> Unit
+    onDeleteClick: () -> Unit,
+    onHitFactorClick: () -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -349,6 +363,21 @@ private fun ShotHistorySessionCard(
                                 modifier = Modifier.width(85.dp)
                             )
                         }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedButton(
+                        onClick = onHitFactorClick,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(
+                            imageVector = BallisticIcons.Balance,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.shot_timer_calculate_hf_action))
                     }
                 }
             }

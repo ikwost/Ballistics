@@ -85,7 +85,7 @@ fun AppNavigationDrawer(
         AppDestinations.Favorites,
         AppDestinations.ShotTimer,
         AppDestinations.Settings
-    )
+    ) || currentRoute is AppDestinations.HitFactor
 
 
     ModalNavigationDrawer(
@@ -273,6 +273,18 @@ fun AppNavigationDrawer(
                         onClick = {
                             if (currentRoute != AppDestinations.ShotTimer) {
                                 onNavigateToRoute(AppDestinations.ShotTimer)
+                            }
+                            scope.launch { drawerState.close() }
+                        }
+                    )
+
+                    BallisticSpecDrawerItem(
+                        label = stringResource(R.string.menu_hit_factor),
+                        icon = BallisticIcons.Balance,
+                        selected = currentRoute is AppDestinations.HitFactor,
+                        onClick = {
+                            if (currentRoute !is AppDestinations.HitFactor) {
+                                onNavigateToRoute(AppDestinations.HitFactor())
                             }
                             scope.launch { drawerState.close() }
                         }

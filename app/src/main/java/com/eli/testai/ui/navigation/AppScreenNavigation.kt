@@ -24,6 +24,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.core.ui.ObserveUserMessages
+import com.eli.testai.feature.hitfactor.ui.HitFactorScreen
 import com.eli.testai.shottimer.ui.ShotTimerRoute
 import com.eli.testai.shottimer.ui.history.ShotTimerHistoryRoute
 import com.eli.testai.ui.ballistics.BallisticTableRoute
@@ -61,11 +62,18 @@ object AppDestinations {
     data object ShotTimer : NavKey
     @Serializable
     data object ShotTimerHistory : NavKey
+    @Serializable
+    data class HitFactor(
+        val initialTimeSeconds: Double = 0.0,
+        val initialShotsCount: Int = 0,
+        val sessionId: String? = null
+    ) : NavKey
 
     fun fromIntent(intent: Intent?): NavKey {
         val data = intent?.dataString ?: return TargetAnalysis
         return when {
             data.contains("ballistics") -> BallisticTable
+            data.contains("hitfactor") || data.contains("scoring") -> HitFactor()
             data.contains("shottimer") || data.contains("timer") -> ShotTimer
             else -> TargetAnalysis
         }
@@ -291,12 +299,41 @@ fun AppScreenNavigation(
                                 },
                                 onNavigateToFavorites = {
                                     backStack.add(AppDestinations.Favorites)
+                                },
+                                onNavigateToHitFactor = { initialTime, initialShots, sessionId ->
+                                    backStack.add(
+                                        AppDestinations.HitFactor(
+                                            initialTimeSeconds = initialTime,
+                                            initialShotsCount = initialShots,
+                                            sessionId = sessionId
+                                        )
+                                    )
                                 }
                             )
                         }
 
                         entry<AppDestinations.ShotTimerHistory> {
                             ShotTimerHistoryRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigateToHitFactor = { initialTime, initialShots, sessionId ->
+                                    backStack.add(
+                                        AppDestinations.HitFactor(
+                                            initialTimeSeconds = initialTime,
+                                            initialShotsCount = initialShots,
+                                            sessionId = sessionId
+                                        )
+                                    )
+                                }
+                            )
+                        }
+
+                        entry<AppDestinations.HitFactor> { navKey ->
+                            HitFactorScreen(
+                                initialTimeSeconds = navKey.initialTimeSeconds,
+                                initialShotsCount = navKey.initialShotsCount,
+                                sessionId = navKey.sessionId,
                                 onNavigateBack = {
                                     backStack.removeLastOrNull()
                                 }

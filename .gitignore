@@ -10,3 +10,4 @@ build/
 local.properties
 powershell
 powershell.exe
+.kotlin/

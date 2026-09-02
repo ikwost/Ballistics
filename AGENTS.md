@@ -69,6 +69,14 @@ intents:
     adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://timer'"
     target_route: "AppDestinations.ShotTimer"
 
+  - id: "intent_deeplink_hitfactor"
+    description: "Deep link directly to Hit Factor practical scoring screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.testai/.MainActivity"
+    data_uri: "app://hitfactor"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://hitfactor'"
+    target_route: "AppDestinations.HitFactor"
+
 
 file_provider_spec:
   authority: "com.eli.testai.fileprovider"
@@ -92,6 +100,7 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 | `ballistic_table_title` | `Ballistic Trajectory Table` | Navigates to `BallisticTable` |
 | `favorites_title` | `Favorites` | Navigates to `Favorites` |
 | `menu_shot_timer` | `Shot Timer` | Navigates to `ShotTimer` |
+| `menu_hit_factor` | `Hit Factor Scoring` | Navigates to `HitFactor` |
 | `toggle_group_row_cd` | `Toggle shot group bar` | Toggles group tab bar visibility |
 
 | `toggle_grid_cd` | `Toggle target grid overlay` | Toggles canvas grid lines |
@@ -318,6 +327,31 @@ Saved drill records, split tables, and stage history.
 
 ---
 
+### 3.9 Screen: Hit Factor Scoring (`HitFactorRoute`)
+Practical shooting scoring (IPSC/USPSA), tactical break-even analysis, and stage calculations.
+
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `back` | `Back` | Pops backstack |
+| `share` | `Share` | Opens Android share intent with formatted score report |
+| `hf_power_factor_minor` | `Minor (5/3/1)` | Selects Minor power factor scoring |
+| `hf_power_factor_major` | `Major (5/4/2)` | Selects Major power factor scoring |
+| `hf_btn_inc_alpha` | `Add Alpha hit` | Increments A count (+5 pts) |
+| `hf_btn_dec_alpha` | `Remove Alpha hit` | Decrements A count |
+| `hf_btn_inc_charlie` | `Add Charlie hit` | Increments C count (+3 / +4 pts) |
+| `hf_btn_dec_charlie` | `Remove Charlie hit` | Decrements C count |
+| `hf_btn_inc_delta` | `Add Delta hit` | Increments D count (+1 / +2 pts) |
+| `hf_btn_dec_delta` | `Remove Delta hit` | Decrements D count |
+| `hf_btn_inc_miss` | `Add Miss penalty` | Increments Miss penalty (-10 pts) |
+| `hf_btn_dec_miss` | `Remove Miss penalty` | Decrements Miss penalty |
+| `hf_btn_inc_noshoot` | `Add No-Shoot penalty` | Increments No-Shoot penalty (-10 pts) |
+| `hf_btn_dec_noshoot` | `Remove No-Shoot penalty` | Decrements No-Shoot penalty |
+| `hf_btn_inc_procedural` | `Add Procedural penalty` | Increments Procedural penalty (-10 pts) |
+| `hf_btn_dec_procedural` | `Remove Procedural penalty` | Decrements Procedural penalty |
+| `hf_btn_reset` | `Reset Hits` | Clears all hits and penalties to 0 |
+
+---
+
 ## 4. Canvas Coordinate & Gesture Protocol
 
 The Target Canvas renders raw graphics via Jetpack Compose `Canvas`. LLM agents interact using normalized touch coordinate mapping.
@@ -526,5 +560,11 @@ states:
     transitions:
       - trigger: "tap(back) | back_press"
         target: "STATE_SHOT_TIMER"
+
+  - id: "STATE_HIT_FACTOR"
+    nav_key: "AppDestinations.HitFactor"
+    transitions:
+      - trigger: "tap(back) | back_press"
+        target: "STATE_TARGET_ANALYSIS"
 
 ```

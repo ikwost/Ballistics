@@ -70,6 +70,7 @@ fun ShotTimerRoute(
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
+    onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null,
     viewModel: ShotTimerViewModel = koinViewModel(),
     appSnackbarManager: AppSnackbarManager = koinInject()
 ) {
@@ -164,6 +165,7 @@ fun ShotTimerRoute(
                 onNavigateBack = onNavigateBack,
                 onNavigateToHistory = onNavigateToHistory,
                 onNavigateToFavorites = onNavigateToFavorites,
+                onNavigateToHitFactor = onNavigateToHitFactor,
                 modifier = modifier
             )
         }
@@ -180,7 +182,8 @@ fun ShotTimerScreen(
     onNavigateBack: () -> Unit,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
-    onNavigateToFavorites: (() -> Unit)? = null
+    onNavigateToFavorites: (() -> Unit)? = null,
+    onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null
 ) {
     var showProfileDialog by rememberSaveable { mutableStateOf(false) }
     var showDrillDialog by rememberSaveable { mutableStateOf(false) }
@@ -191,7 +194,6 @@ fun ShotTimerScreen(
     var showSensDialog by rememberSaveable { mutableStateOf(false) }
     var showLockoutDialog by rememberSaveable { mutableStateOf(false) }
     var showParDialog by rememberSaveable { mutableStateOf(false) }
-    var showHitFactorDialog by rememberSaveable { mutableStateOf(false) }
 
     val shareCd = stringResource(R.string.shot_timer_share_cd)
     val historyCd = stringResource(R.string.shot_timer_history_title)
@@ -204,6 +206,14 @@ fun ShotTimerScreen(
                     title = stringResource(R.string.shot_timer_title),
                     onBackClick = onNavigateBack,
                     actions = {
+                        BallisticSpecIconButton(
+                            icon = BallisticIcons.Balance,
+                            contentDescription = stringResource(R.string.shot_timer_hit_factor_btn),
+                            onClick = {
+                                val totalTimeSec = if (state.splits.isNotEmpty()) state.metrics.totalTimeMs / 1000.0 else 0.0
+                                onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)
+                            }
+                        )
                         if (state.splits.isNotEmpty()) {
                             BallisticSpecIconButton(
                                 icon = BallisticIcons.Share,
@@ -288,7 +298,10 @@ fun ShotTimerScreen(
                     onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
                     onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
                     onSaveClick = { showSaveDialog = true },
-                    onHitFactorClick = { showHitFactorDialog = true }
+                    onHitFactorClick = {
+                        val totalTimeSec = if (state.splits.isNotEmpty()) state.metrics.totalTimeMs / 1000.0 else 0.0
+                        onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)
+                    }
                 )
             }
         }
@@ -306,7 +319,6 @@ fun ShotTimerScreen(
         showSensDialog = showSensDialog,
         showLockoutDialog = showLockoutDialog,
         showParDialog = showParDialog,
-        showHitFactorDialog = showHitFactorDialog,
         onDismissProfileDialog = { showProfileDialog = false },
         onDismissDrillDialog = { showDrillDialog = false },
         onDismissSaveDialog = { showSaveDialog = false },
@@ -316,7 +328,6 @@ fun ShotTimerScreen(
         onDismissSensDialog = { showSensDialog = false },
         onDismissLockoutDialog = { showLockoutDialog = false },
         onDismissParDialog = { showParDialog = false },
-        onDismissHitFactorDialog = { showHitFactorDialog = false },
         onAction = onAction,
         onNavigateToFavorites = onNavigateToFavorites
     )

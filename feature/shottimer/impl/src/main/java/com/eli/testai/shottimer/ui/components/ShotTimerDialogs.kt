@@ -21,7 +21,6 @@ fun ShotTimerDialogs(
     showSensDialog: Boolean,
     showLockoutDialog: Boolean,
     showParDialog: Boolean,
-    showHitFactorDialog: Boolean = false,
     onDismissProfileDialog: () -> Unit,
     onDismissDrillDialog: () -> Unit,
     onDismissSaveDialog: () -> Unit,
@@ -31,7 +30,6 @@ fun ShotTimerDialogs(
     onDismissSensDialog: () -> Unit,
     onDismissLockoutDialog: () -> Unit,
     onDismissParDialog: () -> Unit,
-    onDismissHitFactorDialog: () -> Unit = {},
     onAction: (ShotTimerUiAction) -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null
 ) {
@@ -42,15 +40,6 @@ fun ShotTimerDialogs(
                 onAction(ShotTimerUiAction.SaveSession(title, notes, null))
             },
             onDismiss = onDismissSaveDialog
-        )
-    }
-
-    if (showHitFactorDialog) {
-        val totalTimeSec = state.metrics.totalTimeMs / 1000.0
-        HitFactorDialog(
-            initialTimeSeconds = totalTimeSec,
-            initialShotsCount = state.splits.size,
-            onDismiss = onDismissHitFactorDialog
         )
     }
 
