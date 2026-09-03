@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.os.Build
 import android.os.IBinder
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -19,20 +20,24 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -76,6 +81,8 @@ fun ShotTimerRoute(
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var pendingStartAction by remember { mutableStateOf(false) }
+    var showSensDialogState by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
         val serviceIntent = Intent(context, ShotTimerService::class.java)
@@ -84,6 +91,10 @@ fun ShotTimerRoute(
                 val controller = service as? com.eli.testai.shottimer.service.ShotTimerController
                 if (controller != null) {
                     viewModel.bindController(controller)
+                    if (pendingStartAction) {
+                        viewModel.onAction(ShotTimerUiAction.StartTimer)
+                        pendingStartAction = false
+                    }
                 }
             }
 
@@ -105,7 +116,11 @@ fun ShotTimerRoute(
             action = ShotTimerService.ACTION_START_FOREGROUND
         }
         ContextCompat.startForegroundService(context, serviceIntent)
-        viewModel.onAction(ShotTimerUiAction.StartTimer)
+        if (viewModel.serviceCoordinator.timerController != null) {
+            viewModel.onAction(ShotTimerUiAction.StartTimer)
+        } else {
+            pendingStartAction = true
+        }
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -114,6 +129,16 @@ fun ShotTimerRoute(
         val recordAudioGranted = permissions[Manifest.permission.RECORD_AUDIO] == true
         if (recordAudioGranted) {
             startServiceAndDrill()
+        } else {
+            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.MicPermissionRequired)
+        }
+    }
+
+    val sensPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            showSensDialogState = true
         } else {
             appSnackbarManager.showMessage(AppSnackbar.ShotTimer.MicPermissionRequired)
         }
@@ -146,6 +171,18 @@ fun ShotTimerRoute(
         }
     }
 
+    val onOpenSensClick: () -> Unit = {
+        val hasAudioPermission = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.RECORD_AUDIO
+        ) == PackageManager.PERMISSION_GRANTED
+        if (hasAudioPermission) {
+            showSensDialogState = true
+        } else {
+            sensPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
     when (val state = uiState) {
         is ShotTimerUiState.Ready -> {
             ShotTimerScreen(
@@ -153,6 +190,9 @@ fun ShotTimerRoute(
                 liveRmsFlow = viewModel.liveRmsFlow,
                 onAction = viewModel::onAction,
                 onStartClick = onStartClick,
+                onOpenSensClick = onOpenSensClick,
+                showSensDialog = showSensDialogState,
+                onDismissSensDialog = { showSensDialogState = false },
                 onShareClick = {
                     val shareText = viewModel.generateFormattedShareText(state)
                     val sendIntent = Intent(Intent.ACTION_SEND).apply {
@@ -178,6 +218,9 @@ fun ShotTimerScreen(
     liveRmsFlow: kotlinx.coroutines.flow.StateFlow<Float>,
     onAction: (ShotTimerUiAction) -> Unit,
     onStartClick: () -> Unit,
+    onOpenSensClick: () -> Unit,
+    showSensDialog: Boolean,
+    onDismissSensDialog: () -> Unit,
     onShareClick: () -> Unit,
     onNavigateBack: () -> Unit,
     onNavigateToHistory: () -> Unit,
@@ -191,12 +234,12 @@ fun ShotTimerScreen(
     var showDelayDialog by rememberSaveable { mutableStateOf(false) }
     var showModeDialog by rememberSaveable { mutableStateOf(false) }
     var showEnvDialog by rememberSaveable { mutableStateOf(false) }
-    var showSensDialog by rememberSaveable { mutableStateOf(false) }
     var showLockoutDialog by rememberSaveable { mutableStateOf(false) }
     var showParDialog by rememberSaveable { mutableStateOf(false) }
 
     val shareCd = stringResource(R.string.shot_timer_share_cd)
     val historyCd = stringResource(R.string.shot_timer_history_title)
+    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     BallisticBackground(modifier = modifier) {
         Scaffold(
@@ -230,79 +273,157 @@ fun ShotTimerScreen(
                 )
             }
         ) { innerPadding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .consumeWindowInsets(innerPadding)
-                    .imePadding()
-                    .padding(horizontal = 16.dp)
-            ) {
-                val isSetupVisible = state.timerState is TimerState.Idle || state.timerState is TimerState.Stopped
+            val isSetupVisible = state.timerState is TimerState.Idle || state.timerState is TimerState.Stopped
 
-                AnimatedVisibility(
-                    visible = isSetupVisible,
-                    enter = fadeIn(animationSpec = tween(220)) + expandVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
-                    exit = fadeOut(animationSpec = tween(150)) + shrinkVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
+            if (isLandscape) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .consumeWindowInsets(innerPadding)
+                        .imePadding()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
                 ) {
-                    Column {
-                        ShotTimerRifleCard(
-                            displayRifleName = state.displayRifleName,
-                            displayCaliberName = state.displayCaliberName,
-                            activeProfile = state.activeProfile,
-                            onClick = { showProfileDialog = true }
+                    Column(
+                        modifier = Modifier
+                            .weight(0.45f)
+                            .fillMaxSize()
+                    ) {
+                        ShotTimerLiveDisplay(
+                            timerState = state.timerState,
+                            metrics = state.metrics,
+                            shotCount = state.splits.size,
+                            parTimeMillis = state.parTimeMillis,
+                            highVisHud = state.highVisHud
                         )
 
-                        ShotTimerSetupBar(
-                            drillPreset = state.drillPreset,
-                            operatingMode = state.operatingMode,
-                            delayMode = state.delayMode,
-                            rangeEnvironment = state.rangeEnvironment,
-                            sensitivityThreshold = state.sensitivityThreshold,
-                            echoLockoutMs = state.echoLockoutMs,
-                            parTimeMillis = state.parTimeMillis,
-                            onOpenDrillDialog = { showDrillDialog = true },
-                            onOpenModeDialog = { showModeDialog = true },
-                            onOpenDelayDialog = { showDelayDialog = true },
-                            onOpenEnvDialog = { showEnvDialog = true },
-                            onOpenSensitivityDialog = { showSensDialog = true },
-                            onOpenLockoutDialog = { showLockoutDialog = true },
-                            onOpenParTimeDialog = { showParDialog = true }
+                        Spacer(modifier = Modifier.weight(1f))
+
+                        ShotTimerControlsBar(
+                            timerState = state.timerState,
+                            hasRecordedSplits = state.splits.isNotEmpty(),
+                            onStartClick = onStartClick,
+                            onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
+                            onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
+                            onSaveClick = { showSaveDialog = true },
+                            onHitFactorClick = {
+                                val totalTimeSec = if (state.splits.isNotEmpty()) state.metrics.totalTimeMs / 1000.0 else 0.0
+                                onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)
+                            }
                         )
+                    }
+
+                    Spacer(modifier = Modifier.width(16.dp))
+
+                    Column(
+                        modifier = Modifier
+                            .weight(0.55f)
+                            .fillMaxSize()
+                    ) {
+                        AnimatedVisibility(
+                            visible = isSetupVisible,
+                            enter = fadeIn(animationSpec = tween(220)) + expandVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
+                            exit = fadeOut(animationSpec = tween(150)) + shrinkVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
+                        ) {
+                            ShotTimerSetupBar(
+                                drillPreset = state.drillPreset,
+                                operatingMode = state.operatingMode,
+                                delayMode = state.delayMode,
+                                rangeEnvironment = state.rangeEnvironment,
+                                sensitivityThreshold = state.sensitivityThreshold,
+                                echoLockoutMs = state.echoLockoutMs,
+                                parTimeMillis = state.parTimeMillis,
+                                onOpenDrillDialog = { showDrillDialog = true },
+                                onOpenModeDialog = { showModeDialog = true },
+                                onOpenDelayDialog = { showDelayDialog = true },
+                                onOpenEnvDialog = { showEnvDialog = true },
+                                onOpenSensitivityDialog = onOpenSensClick,
+                                onOpenLockoutDialog = { showLockoutDialog = true },
+                                onOpenParTimeDialog = { showParDialog = true }
+                            )
+                        }
 
                         Spacer(modifier = Modifier.height(8.dp))
+
+                        ShotSplitTable(
+                            splits = state.splits,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .consumeWindowInsets(innerPadding)
+                        .imePadding()
+                        .padding(horizontal = 16.dp)
+                ) {
+                    AnimatedVisibility(
+                        visible = isSetupVisible,
+                        enter = fadeIn(animationSpec = tween(220)) + expandVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
+                        exit = fadeOut(animationSpec = tween(150)) + shrinkVertically(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
+                    ) {
+                        Column {
+                            ShotTimerRifleCard(
+                                displayRifleName = state.displayRifleName,
+                                displayCaliberName = state.displayCaliberName,
+                                activeProfile = state.activeProfile,
+                                onClick = { showProfileDialog = true }
+                            )
 
-                ShotTimerLiveDisplay(
-                    timerState = state.timerState,
-                    metrics = state.metrics,
-                    shotCount = state.splits.size,
-                    parTimeMillis = state.parTimeMillis,
-                    highVisHud = state.highVisHud
-                )
+                            ShotTimerSetupBar(
+                                drillPreset = state.drillPreset,
+                                operatingMode = state.operatingMode,
+                                delayMode = state.delayMode,
+                                rangeEnvironment = state.rangeEnvironment,
+                                sensitivityThreshold = state.sensitivityThreshold,
+                                echoLockoutMs = state.echoLockoutMs,
+                                parTimeMillis = state.parTimeMillis,
+                                onOpenDrillDialog = { showDrillDialog = true },
+                                onOpenModeDialog = { showModeDialog = true },
+                                onOpenDelayDialog = { showDelayDialog = true },
+                                onOpenEnvDialog = { showEnvDialog = true },
+                                onOpenSensitivityDialog = onOpenSensClick,
+                                onOpenLockoutDialog = { showLockoutDialog = true },
+                                onOpenParTimeDialog = { showParDialog = true }
+                            )
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                ShotSplitTable(
-                    splits = state.splits,
-                    modifier = Modifier.weight(1f)
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                ShotTimerControlsBar(
-                    timerState = state.timerState,
-                    hasRecordedSplits = state.splits.isNotEmpty(),
-                    onStartClick = onStartClick,
-                    onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
-                    onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
-                    onSaveClick = { showSaveDialog = true },
-                    onHitFactorClick = {
-                        val totalTimeSec = if (state.splits.isNotEmpty()) state.metrics.totalTimeMs / 1000.0 else 0.0
-                        onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
                     }
-                )
+
+                    ShotTimerLiveDisplay(
+                        timerState = state.timerState,
+                        metrics = state.metrics,
+                        shotCount = state.splits.size,
+                        parTimeMillis = state.parTimeMillis,
+                        highVisHud = state.highVisHud
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    ShotSplitTable(
+                        splits = state.splits,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    ShotTimerControlsBar(
+                        timerState = state.timerState,
+                        hasRecordedSplits = state.splits.isNotEmpty(),
+                        onStartClick = onStartClick,
+                        onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
+                        onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
+                        onSaveClick = { showSaveDialog = true },
+                        onHitFactorClick = {
+                            val totalTimeSec = if (state.splits.isNotEmpty()) state.metrics.totalTimeMs / 1000.0 else 0.0
+                            onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)
+                        }
+                    )
+                }
             }
         }
     }
@@ -319,16 +440,16 @@ fun ShotTimerScreen(
         showSensDialog = showSensDialog,
         showLockoutDialog = showLockoutDialog,
         showParDialog = showParDialog,
+        onAction = onAction,
         onDismissProfileDialog = { showProfileDialog = false },
         onDismissDrillDialog = { showDrillDialog = false },
         onDismissSaveDialog = { showSaveDialog = false },
         onDismissDelayDialog = { showDelayDialog = false },
         onDismissModeDialog = { showModeDialog = false },
         onDismissEnvDialog = { showEnvDialog = false },
-        onDismissSensDialog = { showSensDialog = false },
+        onDismissSensDialog = onDismissSensDialog,
         onDismissLockoutDialog = { showLockoutDialog = false },
         onDismissParDialog = { showParDialog = false },
-        onAction = onAction,
         onNavigateToFavorites = onNavigateToFavorites
     )
 }
@@ -359,6 +480,9 @@ private fun ShotTimerScreenLightPreview() {
             liveRmsFlow = MutableStateFlow(0.1f),
             onAction = {},
             onStartClick = {},
+            onOpenSensClick = {},
+            showSensDialog = false,
+            onDismissSensDialog = {},
             onShareClick = {},
             onNavigateBack = {},
             onNavigateToHistory = {}
@@ -392,6 +516,9 @@ private fun ShotTimerScreenDarkPreview() {
             liveRmsFlow = MutableStateFlow(0.45f),
             onAction = {},
             onStartClick = {},
+            onOpenSensClick = {},
+            showSensDialog = false,
+            onDismissSensDialog = {},
             onShareClick = {},
             onNavigateBack = {},
             onNavigateToHistory = {}

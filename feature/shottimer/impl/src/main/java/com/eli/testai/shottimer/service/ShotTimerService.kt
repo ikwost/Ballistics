@@ -15,10 +15,13 @@ import android.os.PowerManager
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import com.eli.testai.core.common.R
+import com.eli.testai.core.model.DrillPreset
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.ShotRecord
+import com.eli.testai.core.model.ShotTimerSession
 import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.model.TimerState
+import com.eli.testai.domain.repository.ShotTimerRepository
 import com.eli.testai.shottimer.audio.AudioCaptureManager
 import com.eli.testai.shottimer.audio.BuzzerPlayer
 import com.eli.testai.shottimer.audio.ShotDetector
@@ -31,9 +34,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 import java.util.UUID
 
-class ShotTimerService : Service() {
+class ShotTimerService : Service(), KoinComponent {
 
     private val binder = LocalBinder()
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -43,6 +48,7 @@ class ShotTimerService : Service() {
     private val shotDetector = ShotDetector()
     private val audioCaptureManager by lazy { AudioCaptureManager(this, shotDetector) }
     private val buzzerPlayer by lazy { BuzzerPlayer(this) }
+    private val shotTimerRepository: ShotTimerRepository by inject()
 
     val timerState: StateFlow<TimerState>
         field = MutableStateFlow<TimerState>(TimerState.Idle)
@@ -53,6 +59,8 @@ class ShotTimerService : Service() {
     private var startBeepNanoTime = 0L
     private var currentSessionId = UUID.randomUUID().toString()
     private var currentParTimeMs: Long? = null
+    private var currentTargetShots: Int? = null
+    private var currentDrillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
 
     fun startSensitivityMonitoring(sensitivity: Float) {
         shotDetector.sensitivityThreshold = sensitivity
@@ -81,7 +89,9 @@ class ShotTimerService : Service() {
             lockoutMs: Int,
             parTimeMs: Long?,
             rangeEnvironment: RangeEnvironment,
-            operatingMode: TimerOperatingMode
+            operatingMode: TimerOperatingMode,
+            targetShots: Int?,
+            drillPreset: DrillPreset
         ) {
             this@ShotTimerService.startTimerStage(
                 delayMs,
@@ -89,7 +99,9 @@ class ShotTimerService : Service() {
                 lockoutMs,
                 parTimeMs,
                 rangeEnvironment,
-                operatingMode
+                operatingMode,
+                targetShots,
+                drillPreset
             )
         }
 
@@ -117,6 +129,12 @@ class ShotTimerService : Service() {
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
+        audioCaptureManager.onError = { errorMsg ->
+            serviceScope.launch {
+                timerState.value = TimerState.Interrupted(errorMsg)
+                stopTimerStage()
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -132,8 +150,11 @@ class ShotTimerService : Service() {
                 val parTimeMs = if (intent.hasExtra(EXTRA_PAR_TIME_MS)) intent.getLongExtra(EXTRA_PAR_TIME_MS, 0L) else null
                 val envName = intent.getStringExtra(EXTRA_RANGE_ENV) ?: RangeEnvironment.OUTDOOR_FAST.name
                 val modeName = intent.getStringExtra(EXTRA_OPERATING_MODE) ?: TimerOperatingMode.LIVE_FIRE.name
+                val targetShots = if (intent.hasExtra(EXTRA_TARGET_SHOTS)) intent.getIntExtra(EXTRA_TARGET_SHOTS, 0).takeIf { it > 0 } else null
+                val presetName = intent.getStringExtra(EXTRA_DRILL_PRESET) ?: DrillPreset.FREE_PRACTICE.name
                 val rangeEnvironment = try { RangeEnvironment.valueOf(envName) } catch (_: Exception) { RangeEnvironment.OUTDOOR_FAST }
                 val operatingMode = try { TimerOperatingMode.valueOf(modeName) } catch (_: Exception) { TimerOperatingMode.LIVE_FIRE }
+                val drillPreset = try { DrillPreset.valueOf(presetName) } catch (_: Exception) { DrillPreset.FREE_PRACTICE }
 
                 startTimerStage(
                     delayMs = delayMs,
@@ -141,7 +162,9 @@ class ShotTimerService : Service() {
                     lockoutMs = lockoutMs,
                     parTimeMs = parTimeMs,
                     rangeEnvironment = rangeEnvironment,
-                    operatingMode = operatingMode
+                    operatingMode = operatingMode,
+                    targetShots = targetShots,
+                    drillPreset = drillPreset
                 )
             }
         }
@@ -154,7 +177,9 @@ class ShotTimerService : Service() {
         lockoutMs: Int,
         parTimeMs: Long?,
         rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
-        operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE
+        operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE,
+        targetShots: Int? = null,
+        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
     ) {
         stageJob?.cancel()
         shotsList.clear()
@@ -162,6 +187,8 @@ class ShotTimerService : Service() {
         startBeepNanoTime = 0L
         currentSessionId = UUID.randomUUID().toString()
         currentParTimeMs = parTimeMs
+        currentTargetShots = targetShots
+        currentDrillPreset = drillPreset
         acquireWakeLock()
         startForegroundServiceNotification()
 
@@ -191,7 +218,7 @@ class ShotTimerService : Service() {
             // Buzzer Sound & Start Timestamp Baseline
             timerState.value = TimerState.Beep
             val buzzerDurationMs = 200
-            val startBlankingMs = 260L
+            val startBlankingMs = 400L
 
             startBeepNanoTime = SystemClock.elapsedRealtimeNanos()
             shotDetector.reset()
@@ -200,7 +227,8 @@ class ShotTimerService : Service() {
 
             buzzerPlayer.playStartBuzzer(buzzerDurationMs)
 
-            val remainingBlanking = startBlankingMs - buzzerDurationMs
+            val elapsedAfterBeepMs = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
+            val remainingBlanking = maxOf(0L, startBlankingMs - elapsedAfterBeepMs)
             if (remainingBlanking > 0) {
                 delay(remainingBlanking)
             }
@@ -217,9 +245,9 @@ class ShotTimerService : Service() {
                         delay(delayToPar)
                     }
                     if (timerState.value is TimerState.Recording) {
-                        val parBeepStartNano = SystemClock.elapsedRealtimeNanos()
-                        val parBlankingMs = 450L
-                        shotDetector.pauseDetectionUntil(parBeepStartNano + (parBlankingMs * 1_000_000L))
+                        // USPSA 9.2.4 & IPSC 10.2.1: Do NOT engage temporal mic muting gate.
+                        // Gunshot Friedlander gradient (Delta > 0.70) discriminates from 2.2 kHz buzzer,
+                        // capturing shots during par buzzer and within the 0.30s grace window.
                         buzzerPlayer.playParBuzzer(150)
                     }
                 }
@@ -236,11 +264,20 @@ class ShotTimerService : Service() {
                         shotCount = shotsList.size,
                         currentSplits = cachedSplitsSnapshot
                     )
+
+                    // Steel Challenge SCSA Rule 9.4: Strict 30.00s Stage Cap
+                    if (currentDrillPreset == DrillPreset.STEEL_CHALLENGE && currentElapsed >= 30_000L) {
+                        launch {
+                            buzzerPlayer.playParBuzzer(150)
+                        }
+                        stopTimerStage()
+                        break
+                    }
                 }
             }
 
-            // Inactivity Watchdog tracking last recorded activity
-            var lastActivityTime = System.currentTimeMillis()
+            // Inactivity Watchdog tracking last recorded activity with monotonic time
+            var lastActivityTime = SystemClock.elapsedRealtime()
 
             // Collect Shot Events
             val shotCollectorJob = launch {
@@ -269,17 +306,25 @@ class ShotTimerService : Service() {
                     )
                     shotsList.add(record)
                     cachedSplitsSnapshot = shotsList.toList()
-                    lastActivityTime = System.currentTimeMillis()
+                    lastActivityTime = SystemClock.elapsedRealtime()
                     val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
                     timerState.value = TimerState.Recording(currentElapsed, shotsList.size, cachedSplitsSnapshot)
                     updateNotification(shotsList.size, absoluteTimeMs)
+
+                    // Target Shots Auto-Stop for Fixed-Round Drills (e.g., Bill Drill = 6 shots)
+                    if (currentTargetShots != null && shotsList.size >= currentTargetShots!!) {
+                        launch {
+                            buzzerPlayer.playCompletionBuzzer()
+                        }
+                        stopTimerStage()
+                    }
                 }
             }
 
             // Inactivity Watchdog (auto-stops after 3 minutes without shots)
             while (timerState.value is TimerState.Recording) {
                 delay(1000)
-                if (System.currentTimeMillis() - lastActivityTime > 180_000L) {
+                if (SystemClock.elapsedRealtime() - lastActivityTime > 180_000L) {
                     stopTimerStage()
                     break
                 }
@@ -315,7 +360,36 @@ class ShotTimerService : Service() {
                 splits = cachedSplitsSnapshot,
                 isParExceeded = isParExceeded
             )
+
+            // Auto-persist draft to Room DB so splits are never lost on process termination or background kill
+            if (shotsList.isNotEmpty()) {
+                val draftSession = ShotTimerSession(
+                    id = currentSessionId,
+                    title = "${currentDrillPreset.displayName} (${shotsList.size} shots)",
+                    timestampEpochMillis = System.currentTimeMillis(),
+                    totalTimeMillis = totalTime,
+                    shotCount = shotsList.size,
+                    firstShotMillis = shotsList.firstOrNull()?.absoluteTimeMillis ?: 0L,
+                    averageSplitMillis = if (shotsList.size > 1) (totalTime - (shotsList.first().absoluteTimeMillis)) / (shotsList.size - 1) else totalTime,
+                    bestSplitMillis = shotsList.drop(1).minOfOrNull { it.splitTimeMillis } ?: (shotsList.firstOrNull()?.splitTimeMillis ?: 0L),
+                    worstSplitMillis = shotsList.drop(1).maxOfOrNull { it.splitTimeMillis } ?: (shotsList.firstOrNull()?.splitTimeMillis ?: 0L),
+                    parTimeMillis = currentParTimeMs,
+                    sensitivityThreshold = shotDetector.sensitivityThreshold,
+                    echoLockoutMs = shotDetector.echoLockoutMs,
+                    rangeEnvironment = shotDetector.rangeEnvironment,
+                    operatingMode = shotDetector.operatingMode,
+                    drillPreset = currentDrillPreset,
+                    isDraft = true,
+                    shots = cachedSplitsSnapshot
+                )
+                serviceScope.launch(Dispatchers.IO) {
+                    shotTimerRepository.saveDraft(draftSession)
+                }
+            }
         }
+
+        val manager = getSystemService(NotificationManager::class.java)
+        manager?.cancel(NOTIFICATION_ID)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE)
@@ -412,6 +486,8 @@ class ShotTimerService : Service() {
         serviceScope.cancel()
         audioCaptureManager.release()
         releaseWakeLock()
+        val manager = getSystemService(NotificationManager::class.java)
+        manager?.cancel(NOTIFICATION_ID)
     }
 
     companion object {
@@ -427,5 +503,7 @@ class ShotTimerService : Service() {
         const val EXTRA_PAR_TIME_MS = "extra_par_time_ms"
         const val EXTRA_RANGE_ENV = "extra_range_env"
         const val EXTRA_OPERATING_MODE = "extra_operating_mode"
+        const val EXTRA_TARGET_SHOTS = "extra_target_shots"
+        const val EXTRA_DRILL_PRESET = "extra_drill_preset"
     }
 }

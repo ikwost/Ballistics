@@ -23,6 +23,9 @@ interface ShotTimerDao {
     @Query("SELECT * FROM shot_timer_sessions WHERE isDraft = 1 ORDER BY timestampEpochMillis DESC LIMIT 1")
     fun getLatestDraftStream(): Flow<ShotTimerSessionWithShots?>
 
+    @Query("DELETE FROM shot_records WHERE sessionId = :sessionId")
+    suspend fun deleteShotsBySessionId(sessionId: String)
+
     @Upsert
     suspend fun upsertSession(session: ShotTimerSessionEntity)
 
@@ -32,11 +35,18 @@ interface ShotTimerDao {
     @Transaction
     suspend fun upsertSessionWithShots(session: ShotTimerSessionEntity, shots: List<ShotRecordEntity>) {
         upsertSession(session)
+        deleteShotsBySessionId(session.id)
         upsertShots(shots)
     }
 
     @Query("DELETE FROM shot_timer_sessions WHERE id = :id")
     suspend fun deleteSessionById(id: String)
+
+    @Transaction
+    suspend fun deleteSessionWithShots(id: String) {
+        deleteShotsBySessionId(id)
+        deleteSessionById(id)
+    }
 
     @Query("DELETE FROM shot_timer_sessions WHERE isDraft = 1")
     suspend fun clearDraftSessions()

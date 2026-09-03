@@ -6,6 +6,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
+import com.eli.testai.core.model.DrillPreset
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.ShotRecord
 import com.eli.testai.core.model.ShotTimerSession
@@ -48,6 +49,7 @@ data class ShotTimerSessionEntity(
     val echoLockoutMs: Int,
     val rangeEnvironmentName: String,
     val operatingModeName: String,
+    val drillPresetName: String = "FREE_PRACTICE",
     val fkProfileId: String?,
     val profileName: String?,
     val fkTargetAnalysisId: String?,
@@ -135,6 +137,11 @@ fun ShotTimerSessionWithShots.toShotTimerSession(): ShotTimerSession = ShotTimer
     } catch (_: Exception) {
         TimerOperatingMode.LIVE_FIRE
     },
+    drillPreset = try {
+        DrillPreset.valueOf(session.drillPresetName)
+    } catch (_: Exception) {
+        DrillPreset.FREE_PRACTICE
+    },
     fkProfileId = session.fkProfileId,
     profileName = session.profileName,
     fkTargetAnalysisId = session.fkTargetAnalysisId,
@@ -158,6 +165,7 @@ fun ShotTimerSession.toEntity(): ShotTimerSessionEntity = ShotTimerSessionEntity
     echoLockoutMs = echoLockoutMs,
     rangeEnvironmentName = rangeEnvironment.name,
     operatingModeName = operatingMode.name,
+    drillPresetName = drillPreset.name,
     fkProfileId = fkProfileId,
     profileName = profileName,
     fkTargetAnalysisId = fkTargetAnalysisId,

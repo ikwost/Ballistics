@@ -1,5 +1,6 @@
 package com.eli.testai.shottimer.service
 
+import com.eli.testai.core.model.DrillPreset
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.TimerOperatingMode
 import com.eli.testai.core.model.TimerState
@@ -20,7 +21,9 @@ interface ShotTimerController {
         lockoutMs: Int,
         parTimeMs: Long?,
         rangeEnvironment: RangeEnvironment,
-        operatingMode: TimerOperatingMode
+        operatingMode: TimerOperatingMode,
+        targetShots: Int? = null,
+        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
     )
 
     fun stopTimerStage()

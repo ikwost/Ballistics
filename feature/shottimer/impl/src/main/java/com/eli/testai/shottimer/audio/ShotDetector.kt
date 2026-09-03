@@ -61,6 +61,7 @@ class ShotDetector {
     @Volatile private var ambientNoiseFloor: Float = 0.01f
     @Volatile private var lastShotNanoTime: Long = 0L
     @Volatile private var lastPeakMagnitude: Float = 0.0f
+    private var rmsEmissionCounter = 0
 
     // Dual-Window Energy Envelopes
     @Volatile private var shortTermEnergy: Float = 0.0001f
@@ -96,6 +97,12 @@ class ShotDetector {
         currentState = DetectorState.ARMED
         lockoutSamplesRemaining = 0
         evalSamplesRemaining = 0
+        previousRawSample = 0f
+        previousFilteredSample = 0f
+        previousSample = 0f
+        prePreviousSample = 0f
+        shortTermEnergy = 0.0001f
+        dynamicThreshold = maxOf(ambientNoiseFloor, 0.05f)
     }
 
     fun processChunk(samples: FloatArray, count: Int, chunkNanoTime: Long, sampleRate: Int) {
@@ -115,8 +122,10 @@ class ShotDetector {
             sumSquare += (sample * sample)
         }
 
-        val chunkRms = sqrt(sumSquare / count).toFloat()
-        _liveRmsFlow.tryEmit(chunkRms)
+        val chunkRms = if (count > 0) sqrt(sumSquare / count).toFloat() else 0.0f
+        if (rmsEmissionCounter++ % 4 == 0) {
+            _liveRmsFlow.tryEmit(chunkRms)
+        }
 
         if (!isArmed || chunkNanoTime < minShotNanoTime || chunkNanoTime < blankUntilNanoTime) {
             // Update ambient baseline when disarmed
@@ -135,14 +144,17 @@ class ShotDetector {
             lockoutSamplesRemaining = 0
             evalSamplesRemaining = 0
             dynamicThreshold = maxOf(ambientNoiseFloor, 0.01f)
-            previousSample = 0.0f
-            prePreviousSample = 0.0f
+            previousRawSample = 0f
+            previousFilteredSample = 0f
+            previousSample = 0f
+            prePreviousSample = 0f
+            shortTermEnergy = 0f
         }
 
         val decayFactor = when (rangeEnvironment) {
-            RangeEnvironment.OUTDOOR_FAST -> 0.990f
-            RangeEnvironment.INDOOR_REVERB -> 0.998f
-            RangeEnvironment.SUPPRESSED_22LR -> 0.994f
+            RangeEnvironment.OUTDOOR_FAST -> 0.9995f
+            RangeEnvironment.INDOOR_REVERB -> 0.9998f
+            RangeEnvironment.SUPPRESSED_22LR -> 0.9996f
         }
 
         val lockoutTotalSamples = (echoLockoutMs * sampleRate) / 1000
@@ -157,7 +169,9 @@ class ShotDetector {
 
             val currentMag = abs(currentSample)
             val prevMag = abs(previousSample)
-            val delta = currentMag - prevMag
+            val delta1 = currentMag - prevMag
+            val delta2 = currentMag - abs(prePreviousSample)
+            val delta = maxOf(delta1, delta2)
             val sampleEnergy = currentSample * currentSample
 
             // 1. Update Dual-Window Energy Envelopes
@@ -203,7 +217,8 @@ class ShotDetector {
                     evalMaxSharpness = max(evalMaxSharpness, sharpness)
                     evalMaxMagnitude = max(evalMaxMagnitude, currentMag)
                     evalIntegratedEnergy += sampleEnergy
-                    if (currentMag >= 0.94f) evalClippedSampleCount++
+                    val clippingRailThreshold = (sensitivityThreshold * 0.95f).coerceIn(0.75f, 0.96f)
+                    if (currentMag >= clippingRailThreshold) evalClippedSampleCount++
                     if (currentMag >= 0.45f) evalHighEnergySampleCount++
 
                     if (evalSamplesRemaining <= 0) {
@@ -245,7 +260,7 @@ class ShotDetector {
                 DetectorState.ARMED -> {
                     if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
                         // Live Fire: Hard-Clipping Rail & Steep-Gradient Shockwave Analysis
-                        // Gunshot N-wave rises to clipping (>= sensitivityThreshold) in 1-2 samples
+                        // Gunshot N-wave rises to clipping (>= sensitivityThreshold) in 1-3 samples
                         val gradientRequired = (0.75f * sensitivityThreshold).coerceIn(0.55f, 0.90f)
                         val minTriggerMag = sensitivityThreshold.coerceIn(0.70f, 0.98f)
 
@@ -256,7 +271,7 @@ class ShotDetector {
                             val exactShotNanoTime = chunkNanoTime + (i.toLong() * 1_000_000_000L / sampleRate)
                             if (exactShotNanoTime >= minShotNanoTime && exactShotNanoTime >= blankUntilNanoTime) {
                                 candidateShotNanoTime = exactShotNanoTime
-                                candidatePeakMagnitude = maxOf(currentMag, 1.0f)
+                                candidatePeakMagnitude = currentMag.coerceAtMost(1.0f)
                                 evalMaxMagnitude = candidatePeakMagnitude
                                 evalMaxSharpness = sharpness
                                 evalClippedSampleCount = if (currentMag >= 0.94f) 1 else 0
@@ -274,8 +289,8 @@ class ShotDetector {
                         }
                     } else {
                         // Dry Fire Mode: TKEO Mechanical Click Detection
-                        val tkeoFloor = maxOf(ambientNoiseFloor, 0.002f)
-                        val dynamicTkeoThreshold = maxOf(tkeoFloor * (4.0f + 4.0f * sensitivityThreshold), 0.012f * sensitivityThreshold)
+                        val tkeoFloor = maxOf(ambientNoiseFloor, 0.001f)
+                        val dynamicTkeoThreshold = maxOf(tkeoFloor * (2.0f + 2.0f * sensitivityThreshold), 0.006f * sensitivityThreshold)
                         val minDryFireMag = (0.20f * sensitivityThreshold).coerceAtLeast(0.08f)
 
                         if (tkeo > dynamicTkeoThreshold && currentMag >= minDryFireMag && currentMag > dynamicThreshold) {
@@ -287,7 +302,8 @@ class ShotDetector {
                                 candidatePeakMagnitude = maxOf(currentMag, sqrt(abs(tkeo)))
                                 evalMaxMagnitude = candidatePeakMagnitude
                                 evalMaxSharpness = sharpness
-                                evalClippedSampleCount = if (currentMag >= 0.94f) 1 else 0
+                                val clippingRailThreshold = (sensitivityThreshold * 0.95f).coerceIn(0.75f, 0.96f)
+                                evalClippedSampleCount = if (currentMag >= clippingRailThreshold) 1 else 0
                                 evalHighEnergySampleCount = if (currentMag >= 0.45f) 1 else 0
                                 evalIntegratedEnergy = sampleEnergy
                                 evalWindowTotalSamples = (sampleRate * 3 / 10000).coerceIn(8, 20) // ~0.3ms window

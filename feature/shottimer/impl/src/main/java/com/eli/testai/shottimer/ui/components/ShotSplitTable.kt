@@ -106,7 +106,7 @@ fun ShotSplitTable(
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.End,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.width(85.dp)
+                    modifier = Modifier.width(95.dp)
                 )
             }
 
@@ -129,7 +129,7 @@ fun ShotSplitTable(
 
                 androidx.compose.runtime.LaunchedEffect(splits.size) {
                     if (splits.isNotEmpty()) {
-                        listState.animateScrollToItem(splits.size - 1)
+                        listState.scrollToItem(splits.size - 1)
                     }
                 }
 

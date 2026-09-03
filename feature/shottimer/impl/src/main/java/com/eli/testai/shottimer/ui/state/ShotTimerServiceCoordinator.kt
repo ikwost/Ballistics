@@ -1,5 +1,6 @@
 package com.eli.testai.shottimer.ui.state
 
+import com.eli.testai.core.model.DrillPreset
 import com.eli.testai.core.model.RangeEnvironment
 import com.eli.testai.core.model.ShotRecord
 import com.eli.testai.core.model.TimerOperatingMode
@@ -66,6 +67,10 @@ class ShotTimerServiceCoordinator {
         }
     }
 
+    fun restoreTimerState(restoredState: TimerState) {
+        serviceState.update { it.copy(timerState = restoredState) }
+    }
+
     fun unbindController() {
         stateCollectionJob?.cancel()
         rmsCollectionJob?.cancel()
@@ -81,7 +86,9 @@ class ShotTimerServiceCoordinator {
         lockoutMs: Int,
         parTimeMs: Long?,
         rangeEnvironment: RangeEnvironment,
-        operatingMode: TimerOperatingMode
+        operatingMode: TimerOperatingMode,
+        targetShots: Int? = null,
+        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
     ) {
         timerController?.startTimerStage(
             delayMs = delayMs,
@@ -89,7 +96,9 @@ class ShotTimerServiceCoordinator {
             lockoutMs = lockoutMs,
             parTimeMs = parTimeMs,
             rangeEnvironment = rangeEnvironment,
-            operatingMode = operatingMode
+            operatingMode = operatingMode,
+            targetShots = targetShots,
+            drillPreset = drillPreset
         )
     }
 

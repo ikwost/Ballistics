@@ -36,6 +36,7 @@ fun ShotTimerDialogs(
     if (showSaveDialog) {
         SaveSessionDialog(
             shotCount = state.splits.size,
+            drillPreset = state.drillPreset,
             onSave = { title, notes ->
                 onAction(ShotTimerUiAction.SaveSession(title, notes, null))
             },

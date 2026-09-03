@@ -185,6 +185,33 @@ class ShotTimerViewModel(
         )
     )
 
+    init {
+        viewModelScope.launch {
+            useCases.observeLatestDraft().collect { draft ->
+                if (draft != null && draft.shots.isNotEmpty()) {
+                    if (serviceCoordinator.serviceState.value.timerState is TimerState.Idle) {
+                        configManager.setDrillPreset(draft.drillPreset)
+                        configManager.setSensitivity(draft.sensitivityThreshold)
+                        configManager.setLockout(draft.echoLockoutMs)
+                        configManager.setParTime(draft.parTimeMillis)
+                        configManager.setRangeEnvironment(draft.rangeEnvironment)
+                        configManager.setOperatingMode(draft.operatingMode)
+
+                        val par = draft.parTimeMillis
+                        val isParExceeded = par != null && draft.totalTimeMillis > par
+                        val restoredState = TimerState.Stopped(
+                            totalTimeMillis = draft.totalTimeMillis,
+                            shotCount = draft.shots.size,
+                            splits = draft.shots,
+                            isParExceeded = isParExceeded
+                        )
+                        serviceCoordinator.restoreTimerState(restoredState)
+                    }
+                }
+            }
+        }
+    }
+
     fun onAction(action: ShotTimerUiAction) {
         when (action) {
             ShotTimerUiAction.StartTimer -> {
@@ -202,7 +229,9 @@ class ShotTimerViewModel(
                     lockoutMs = currentConfig.echoLockoutMs,
                     parTimeMs = currentConfig.parTimeMillis,
                     rangeEnvironment = currentConfig.rangeEnvironment,
-                    operatingMode = currentConfig.operatingMode
+                    operatingMode = currentConfig.operatingMode,
+                    targetShots = currentConfig.drillPreset.targetShots,
+                    drillPreset = currentConfig.drillPreset
                 )
             }
             ShotTimerUiAction.StopTimer -> {
@@ -225,6 +254,7 @@ class ShotTimerViewModel(
                             echoLockoutMs = currentState.echoLockoutMs,
                             rangeEnvironment = currentState.rangeEnvironment,
                             operatingMode = currentState.operatingMode,
+                            drillPreset = currentState.drillPreset,
                             fkProfileId = if (currentState.isCustomRifle) null else currentState.activeProfile?.id,
                             profileName = currentState.displayRifleName,
                             fkTargetAnalysisId = null,
@@ -279,6 +309,7 @@ class ShotTimerViewModel(
                     echoLockoutMs = currentState.echoLockoutMs,
                     rangeEnvironment = currentState.rangeEnvironment,
                     operatingMode = currentState.operatingMode,
+                    drillPreset = currentState.drillPreset,
                     fkProfileId = if (currentState.isCustomRifle) null else currentState.activeProfile?.id,
                     profileName = currentState.displayRifleName,
                     fkTargetAnalysisId = action.linkTargetAnalysisId,

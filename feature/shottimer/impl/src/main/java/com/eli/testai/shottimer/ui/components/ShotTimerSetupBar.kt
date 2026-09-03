@@ -45,23 +45,23 @@ fun ShotTimerSetupBar(
         stringResource(R.string.shot_timer_mode_dry_chip)
     }
     val delayValue = when (delayMode) {
-        StartDelayMode.RANDOM_1_3S -> "Rand 1-3s"
-        StartDelayMode.RANDOM_1_4S -> "IPSC 1-4s"
+        StartDelayMode.RANDOM_1_3S -> stringResource(R.string.shot_timer_delay_random_chip).removePrefix("Delay: ").removePrefix("Ret: ")
+        StartDelayMode.RANDOM_1_4S -> stringResource(R.string.shot_timer_delay_random_1_4s_chip).removePrefix("Delay: ").removePrefix("Ret: ")
         StartDelayMode.FIXED_2S -> "2.0s"
         StartDelayMode.FIXED_3S -> "3.0s"
-        StartDelayMode.INSTANT_0S -> "Instant"
+        StartDelayMode.INSTANT_0S -> stringResource(R.string.shot_timer_delay_instant_chip).removePrefix("Delay: ").removePrefix("Ret: ")
     }
     val envValue = when (rangeEnvironment) {
-        RangeEnvironment.OUTDOOR_FAST -> "Outdoor"
-        RangeEnvironment.INDOOR_REVERB -> "Indoor"
-        RangeEnvironment.SUPPRESSED_22LR -> ".22LR/Supp"
+        RangeEnvironment.OUTDOOR_FAST -> stringResource(R.string.shot_timer_chip_outdoor)
+        RangeEnvironment.INDOOR_REVERB -> stringResource(R.string.shot_timer_chip_indoor)
+        RangeEnvironment.SUPPRESSED_22LR -> stringResource(R.string.shot_timer_chip_suppressed)
     }
     val sensValue = String.format(Locale.US, "%.2f", sensitivityThreshold)
     val lockoutValue = "${echoLockoutMs}ms"
     val parValue = if (parTimeMillis != null) {
         String.format(Locale.US, "%.2fs", parTimeMillis / 1000.0)
     } else {
-        "Off"
+        stringResource(R.string.shot_timer_chip_off)
     }
 
     Row(
@@ -71,13 +71,13 @@ fun ShotTimerSetupBar(
             .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        BallisticSpecDropdownChip(label = "Drill", value = drillValue, onClick = onOpenDrillDialog)
-        BallisticSpecDropdownChip(label = "Mode", value = modeValue, onClick = onOpenModeDialog)
-        BallisticSpecDropdownChip(label = "Delay", value = delayValue, onClick = onOpenDelayDialog)
-        BallisticSpecDropdownChip(label = "Env", value = envValue, onClick = onOpenEnvDialog)
-        BallisticSpecDropdownChip(label = "Sens", value = sensValue, onClick = onOpenSensitivityDialog)
-        BallisticSpecDropdownChip(label = "Lockout", value = lockoutValue, onClick = onOpenLockoutDialog)
-        BallisticSpecDropdownChip(label = "Par", value = parValue, onClick = onOpenParTimeDialog)
+        BallisticSpecDropdownChip(label = stringResource(R.string.shot_timer_chip_drill), value = drillValue, onClick = onOpenDrillDialog)
+        BallisticSpecDropdownChip(label = stringResource(R.string.shot_timer_chip_mode), value = modeValue, onClick = onOpenModeDialog)
+        BallisticSpecDropdownChip(label = stringResource(R.string.shot_timer_chip_delay), value = delayValue, onClick = onOpenDelayDialog)
+        BallisticSpecDropdownChip(label = stringResource(R.string.shot_timer_chip_env), value = envValue, onClick = onOpenEnvDialog)
+        BallisticSpecDropdownChip(label = stringResource(R.string.shot_timer_chip_sens), value = sensValue, onClick = onOpenSensitivityDialog)
+        BallisticSpecDropdownChip(label = stringResource(R.string.shot_timer_chip_lockout), value = lockoutValue, onClick = onOpenLockoutDialog)
+        BallisticSpecDropdownChip(label = stringResource(R.string.shot_timer_chip_par), value = parValue, onClick = onOpenParTimeDialog)
     }
 }
 

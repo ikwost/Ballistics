@@ -1,5 +1,6 @@
 package com.eli.testai.shottimer.ui.history
 
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -177,6 +179,44 @@ private fun ShotHistorySessionCard(
         SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.getDefault()).format(Date(session.timestampEpochMillis))
     }
 
+    val context = LocalContext.current
+    val onShareClick: () -> Unit = {
+        val sb = StringBuilder()
+        sb.appendLine("🎯 BallisticSpec Shot Timer Report")
+        sb.appendLine("Drill: ${session.title}")
+        if (!session.profileName.isNullOrBlank()) {
+            sb.appendLine("Firearm: ${session.profileName}")
+        }
+        val totalSec = String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0)
+        sb.appendLine("Total Time: $totalSec | Shots: ${session.shotCount}")
+        if (session.firstShotMillis > 0) {
+            sb.appendLine("Draw (1st Shot): ${String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0)}")
+        }
+        if (session.bestSplitMillis > 0) {
+            sb.appendLine("Best Split: ${String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0)} | Avg Split: ${String.format(Locale.US, "%.2fs", session.averageSplitMillis / 1000.0)}")
+        }
+        val par = session.parTimeMillis
+        if (par != null) {
+            sb.appendLine("Par Time: ${String.format(Locale.US, "%.2fs", par / 1000.0)}")
+        }
+        sb.appendLine("\nSplits Breakdown:")
+        session.shots.forEach { shot ->
+            val splitSec = if (shot.shotNumber == 1) {
+                String.format(Locale.US, "%.2fs (1st)", shot.splitTimeMillis / 1000.0)
+            } else {
+                String.format(Locale.US, "+%.2fs", shot.splitTimeMillis / 1000.0)
+            }
+            val totalTime = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
+            val lateTag = if (shot.isLate) " [LATE]" else ""
+            sb.appendLine("Shot #${shot.shotNumber}: $splitSec -> Total: $totalTime$lateTag")
+        }
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            putExtra(Intent.EXTRA_TEXT, sb.toString())
+            type = "text/plain"
+        }
+        context.startActivity(Intent.createChooser(sendIntent, "Share Shot Drill"))
+    }
+
     BallisticSpecCard(
         onClick = { expanded = !expanded },
         modifier = Modifier
@@ -207,13 +247,23 @@ private fun ShotHistorySessionCard(
                     )
                 }
 
-                BallisticSpecIconButton(
-                    icon = BallisticIcons.Delete,
-                    contentDescription = stringResource(R.string.delete),
-                    tint = MaterialTheme.colorScheme.error,
-                    onClick = onDeleteClick,
-                    modifier = Modifier.semantics { contentDescription = "Delete Session" }
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    BallisticSpecIconButton(
+                        icon = BallisticIcons.Share,
+                        contentDescription = stringResource(R.string.shot_timer_share_cd),
+                        tint = MaterialTheme.colorScheme.primary,
+                        onClick = onShareClick,
+                        modifier = Modifier.semantics { contentDescription = "Share Session" }
+                    )
+
+                    BallisticSpecIconButton(
+                        icon = BallisticIcons.Delete,
+                        contentDescription = stringResource(R.string.delete),
+                        tint = MaterialTheme.colorScheme.error,
+                        onClick = onDeleteClick,
+                        modifier = Modifier.semantics { contentDescription = "Delete Session" }
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -292,7 +342,7 @@ private fun ShotHistorySessionCard(
                             fontWeight = FontWeight.Bold,
                             textAlign = androidx.compose.ui.text.style.TextAlign.End,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.width(85.dp)
+                            modifier = Modifier.width(95.dp)
                         )
                     }
 
@@ -354,14 +404,36 @@ private fun ShotHistorySessionCard(
                                 }
                             }
 
-                            Text(
-                                text = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0),
-                                style = MaterialTheme.typography.bodySmall,
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.End,
-                                modifier = Modifier.width(85.dp)
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.End,
+                                modifier = Modifier.width(95.dp)
+                            ) {
+                                if (shot.isLate) {
+                                    Surface(
+                                        shape = androidx.compose.foundation.shape.CircleShape,
+                                        color = MaterialTheme.colorScheme.errorContainer
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.shot_timer_badge_late),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onErrorContainer,
+                                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                }
+
+                                Text(
+                                    text = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontFamily = FontFamily.Monospace,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (shot.isLate) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.End
+                                )
+                            }
                         }
                     }
 

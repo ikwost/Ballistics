@@ -38,11 +38,12 @@ fun ShotTimerControlsBar(
             timerState is TimerState.Delay ||
             timerState is TimerState.Beep
 
+    val canReset = hasRecordedSplits || timerState is TimerState.Stopped
+
     val cdStart = stringResource(R.string.shot_timer_start)
     val cdStop = stringResource(R.string.shot_timer_stop)
     val cdSave = stringResource(R.string.btn_save)
     val cdReset = stringResource(R.string.shot_timer_reset)
-    val cdHitFactor = stringResource(R.string.shot_timer_hit_factor_btn)
 
     Row(
         modifier = modifier
@@ -62,19 +63,11 @@ fun ShotTimerControlsBar(
                     .height(56.dp)
                     .semantics { contentDescription = cdStop }
             )
-        } else if (hasRecordedSplits) {
+        } else if (canReset) {
             BallisticSpecIconButton(
                 onClick = onResetClick,
                 icon = BallisticIcons.Refresh,
                 contentDescription = cdReset,
-                modifier = Modifier.size(56.dp)
-            )
-
-            BallisticSpecIconButton(
-                onClick = onHitFactorClick,
-                icon = BallisticIcons.Balance,
-                contentDescription = cdHitFactor,
-                tint = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.size(56.dp)
             )
 
@@ -88,13 +81,15 @@ fun ShotTimerControlsBar(
                     .semantics { contentDescription = cdStart }
             )
 
-            BallisticSpecIconButton(
-                onClick = onSaveClick,
-                icon = BallisticIcons.Save,
-                contentDescription = cdSave,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(56.dp)
-            )
+            if (hasRecordedSplits) {
+                BallisticSpecIconButton(
+                    onClick = onSaveClick,
+                    icon = BallisticIcons.Save,
+                    contentDescription = cdSave,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(56.dp)
+                )
+            }
         } else {
             BallisticSpecButton(
                 onClick = onStartClick,

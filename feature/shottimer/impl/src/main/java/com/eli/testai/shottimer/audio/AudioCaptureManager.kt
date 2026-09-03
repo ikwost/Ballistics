@@ -41,7 +41,10 @@ class AudioCaptureManager(
     private var readingJob: Job? = null
     private val audioTimestamp = AudioTimestamp()
 
+    var onError: ((String) -> Unit)? = null
+
     private var activeSampleRate: Int = 48000
+    private var isFloatEncoding: Boolean = true
 
     val sampleRate: Int
         get() = activeSampleRate
@@ -63,6 +66,9 @@ class AudioCaptureManager(
         val nativeRateStr = audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
         val preferredRate = nativeRateStr?.toIntOrNull()?.takeIf { it >= 16000 } ?: 48000
 
+        val framesPerBufferStr = audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)
+        val nativeBurstFrames = framesPerBufferStr?.toIntOrNull()?.takeIf { it in 64..1024 } ?: 256
+
         // Probe for UNPROCESSED audio support
         val supportsUnprocessed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             val prop = audioManager?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
@@ -78,44 +84,54 @@ class AudioCaptureManager(
         candidateSources.add(MediaRecorder.AudioSource.DEFAULT)
 
         val candidateSampleRates = listOf(preferredRate, 48000, 44100, 16000).distinct()
+        val candidateEncodings = listOf(AudioFormat.ENCODING_PCM_FLOAT, AudioFormat.ENCODING_PCM_16BIT)
 
         var initializedRecord: AudioRecord? = null
         var chosenRate = preferredRate
+        var chosenEncoding = AudioFormat.ENCODING_PCM_FLOAT
 
-        sourceLoop@ for (source in candidateSources) {
-            for (rate in candidateSampleRates) {
-                val minBufferSize = AudioRecord.getMinBufferSize(
-                    rate,
-                    AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_FLOAT
-                )
-                if (minBufferSize <= 0) continue
-
-                val bufferSize = maxOf(minBufferSize, 2048)
-
-                try {
-                    val record = AudioRecord(
-                        source,
+        sourceLoop@ for (encoding in candidateEncodings) {
+            for (source in candidateSources) {
+                for (rate in candidateSampleRates) {
+                    val minBufferSize = AudioRecord.getMinBufferSize(
                         rate,
                         AudioFormat.CHANNEL_IN_MONO,
-                        AudioFormat.ENCODING_PCM_FLOAT,
-                        bufferSize
+                        encoding
                     )
-                    if (record.state == AudioRecord.STATE_INITIALIZED) {
-                        initializedRecord = record
-                        chosenRate = rate
-                        break@sourceLoop
-                    } else {
-                        record.release()
+                    if (minBufferSize <= 0) continue
+
+                    val bufferSize = maxOf(minBufferSize, nativeBurstFrames * if (encoding == AudioFormat.ENCODING_PCM_FLOAT) 4 else 2 * 2)
+
+                    try {
+                        val record = AudioRecord(
+                            source,
+                            rate,
+                            AudioFormat.CHANNEL_IN_MONO,
+                            encoding,
+                            bufferSize
+                        )
+                        if (record.state == AudioRecord.STATE_INITIALIZED) {
+                            initializedRecord = record
+                            chosenRate = rate
+                            chosenEncoding = encoding
+                            break@sourceLoop
+                        } else {
+                            record.release()
+                        }
+                    } catch (_: Exception) {
+                        // Try next candidate
                     }
-                } catch (_: Exception) {
-                    // Try next candidate
                 }
             }
         }
 
-        val record = initializedRecord ?: return
+        val record = initializedRecord ?: run {
+            onError?.invoke("Failed to initialize audio recording device")
+            stopCapture()
+            return
+        }
         activeSampleRate = chosenRate
+        isFloatEncoding = chosenEncoding == AudioFormat.ENCODING_PCM_FLOAT
 
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && audioManager != null) {
@@ -148,12 +164,24 @@ class AudioCaptureManager(
 
             readingJob = scope.launch(dispatcher) {
                 Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
-                val chunkBuffer = FloatArray(256)
+                val chunkBuffer = FloatArray(nativeBurstFrames)
+                val shortBuffer = if (!isFloatEncoding) ShortArray(nativeBurstFrames) else null
                 var totalFramesRead = 0L
                 val anchorNanoTime = SystemClock.elapsedRealtimeNanos()
 
                 while (isActive && audioRecord?.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
-                    val readCount = record.read(chunkBuffer, 0, chunkBuffer.size, AudioRecord.READ_BLOCKING)
+                    val readCount = if (isFloatEncoding) {
+                        record.read(chunkBuffer, 0, chunkBuffer.size, AudioRecord.READ_BLOCKING)
+                    } else {
+                        val shortsRead = record.read(shortBuffer!!, 0, shortBuffer.size, AudioRecord.READ_BLOCKING)
+                        if (shortsRead > 0) {
+                            for (i in 0 until shortsRead) {
+                                chunkBuffer[i] = shortBuffer[i] / 32768.0f
+                            }
+                        }
+                        shortsRead
+                    }
+
                     if (readCount > 0) {
                         val arrivalNanoTime = SystemClock.elapsedRealtimeNanos()
                         val continuousFrameNano = anchorNanoTime + (totalFramesRead * 1_000_000_000L / sampleRate)
@@ -162,11 +190,7 @@ class AudioCaptureManager(
                             record.getTimestamp(audioTimestamp, AudioTimestamp.TIMEBASE_BOOTTIME) == AudioRecord.SUCCESS
                         ) {
                             val frameDelta = totalFramesRead - audioTimestamp.framePosition
-                            if (frameDelta >= 0) {
-                                audioTimestamp.nanoTime + (frameDelta * 1_000_000_000L / sampleRate)
-                            } else {
-                                continuousFrameNano
-                            }
+                            audioTimestamp.nanoTime + (frameDelta * 1_000_000_000L / sampleRate)
                         } else {
                             if (continuousFrameNano > 0) continuousFrameNano else arrivalNanoTime
                         }
@@ -175,11 +199,13 @@ class AudioCaptureManager(
                         totalFramesRead += readCount
                     } else if (readCount < 0) {
                         // Unrecoverable read error (e.g. mic hijacked, HAL error)
+                        onError?.invoke("Audio capture error: code $readCount")
                         break
                     }
                 }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            onError?.invoke("Audio recording failure: ${e.message}")
             stopCapture()
         }
     }

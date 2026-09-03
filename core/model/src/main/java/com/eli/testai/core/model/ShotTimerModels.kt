@@ -171,6 +171,7 @@ data class ShotTimerSession(
     val echoLockoutMs: Int = 100,
     val rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
     val operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE,
+    val drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
     val fkProfileId: String? = null,
     val profileName: String? = null,
     val fkTargetAnalysisId: String? = null,

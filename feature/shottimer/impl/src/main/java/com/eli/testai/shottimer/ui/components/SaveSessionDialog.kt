@@ -18,6 +18,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.designsystem.ui.theme.TestAiTheme
+import com.eli.testai.core.model.DrillPreset
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -25,10 +26,11 @@ import java.util.Locale
 @Composable
 fun SaveSessionDialog(
     shotCount: Int,
+    drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
     onSave: (title: String, notes: String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val defaultTitle = "Drill ($shotCount shots) - ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}"
+    val defaultTitle = "${drillPreset.displayName} ($shotCount shots) - ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}"
     var title by rememberSaveable { mutableStateOf(defaultTitle) }
     var notes by rememberSaveable { mutableStateOf("") }
 
@@ -54,7 +56,7 @@ fun SaveSessionDialog(
             Spacer(modifier = Modifier.height(12.dp))
             BallisticSpecTextField(
                 value = notes,
-                onValueChange = { notes = it },
+                onValueChange = { if (it.length <= 300) notes = it },
                 label = stringResource(R.string.shot_timer_notes_optional),
                 singleLine = false,
                 maxLines = 3

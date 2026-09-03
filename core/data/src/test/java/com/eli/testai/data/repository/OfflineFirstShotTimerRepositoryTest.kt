@@ -138,10 +138,10 @@ class OfflineFirstShotTimerRepositoryTest {
 
     @Test
     fun testDeleteSessionCallsDao() = runTest(testDispatcher) {
-        coEvery { dao.deleteSessionById("s1") } returns Unit
+        coEvery { dao.deleteSessionWithShots("s1") } returns Unit
 
         val result = repository.deleteSession("s1")
         assertEquals(com.eli.testai.core.model.Result.Success(Unit), result)
-        coVerify { dao.deleteSessionById("s1") }
+        coVerify { dao.deleteSessionWithShots("s1") }
     }
 }

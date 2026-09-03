@@ -66,7 +66,7 @@ class OfflineFirstShotTimerRepository(
     override suspend fun deleteSession(sessionId: String): Result<Unit, DataError.LocalDatabase> {
         return withContext(ioDispatcher) {
             try {
-                shotTimerDao.deleteSessionById(sessionId)
+                shotTimerDao.deleteSessionWithShots(sessionId)
                 Result.Success(Unit)
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)

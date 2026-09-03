@@ -211,6 +211,47 @@ class ShotDetectorTest {
     }
 
     @Test
+    fun testParToneBuzzerSineWaveIsDiscriminatedWithoutBlanking() = runTest(UnconfinedTestDispatcher()) {
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch {
+            detector.shotEvents.collect { events.add(it) }
+        }
+
+        val baseNanoTime = 1_000_000_000L
+        val sampleRate = 48000
+        val parToneFreq = 2200.0
+
+        // Continuous 2.2 kHz sine wave representing high-volume par buzzer (amplitude 0.85)
+        val parToneChunk = FloatArray(256) { i ->
+            (0.85 * kotlin.math.sin(2.0 * Math.PI * parToneFreq * i / sampleRate)).toFloat()
+        }
+
+        // Par buzzer sounds without any blankUntilNanoTime set
+        detector.processChunk(parToneChunk, parToneChunk.size, baseNanoTime, sampleRate)
+
+        // Par tone must NOT trigger false shot detection due to slow rise gradient (< 0.25 vs required > 0.60)
+        assertEquals(0, events.size)
+
+        // Now a real gunshot fires during the 0.30s USPSA grace window
+        // Realistic gunshot waveform with pre-shockwave silence jumping to peak shockwave
+        val gunshotChunk = FloatArray(256) { i ->
+            when (i) {
+                in 0..9 -> 0.01f
+                in 10..30 -> if (i % 2 == 0) 1.0f else -1.0f
+                else -> 0.05f
+            }
+        }
+        val shotNanoTime = baseNanoTime + 100_000_000L
+        detector.processChunk(gunshotChunk, gunshotChunk.size, shotNanoTime, sampleRate)
+
+        // Legitimate shot during par window must be captured!
+        assertEquals(1, events.size)
+        assertEquals(shotNanoTime + (10L * 1_000_000_000L / sampleRate), events[0].timestampNanos)
+
+        job.cancel()
+    }
+
+    @Test
     fun testSubSamplePeakOffsetCalculatesExactNanoseconds() = runTest(UnconfinedTestDispatcher()) {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch {
