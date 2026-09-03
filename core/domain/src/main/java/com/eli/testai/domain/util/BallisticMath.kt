@@ -2,6 +2,7 @@ package com.eli.testai.domain.util
 
 import com.eli.testai.core.model.BulletImpact
 import com.eli.testai.core.model.PointF
+import com.eli.testai.core.model.UnitConverterUtil
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -23,8 +24,8 @@ data class OffsetInches(
  */
 object BallisticMath {
 
-    const val MOA_FACTOR_AT_100_YARDS = 1.04719755f // 1 MOA in inches at 100 yards
-    const val MIL_FACTOR_AT_100_YARDS = 3.6f        // 1 MIL in inches at 100 yards
+    const val MOA_FACTOR_AT_100_YARDS = UnitConverterUtil.MOA_FACTOR_AT_100_YARDS
+    const val MIL_FACTOR_AT_100_YARDS = UnitConverterUtil.MIL_FACTOR_AT_100_YARDS
 
     fun calculateRefPixelsPerInch(
         p1: PointF,

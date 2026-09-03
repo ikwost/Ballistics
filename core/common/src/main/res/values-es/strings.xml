@@ -188,7 +188,7 @@
     <string name="quick_ammo_preset_label">Ajuste Rápido de Munición</string>
     <string name="custom_load_spec">Especificación de Carga Personalizada</string>
     <string name="unit_label">Unidad</string>
-    <string name="optic_zero_distance_format">Distancia de Cero de Óptica (%1$s)</string>
+    <string name="optic_zero_distance_format">Distancia de calibración de óptica</string>
     <string name="target_scale_unit_label">Unidad de Escala de Medición</string>
     <string name="btn_save_changes">Guardar Cambios</string>
     <string name="err_profile_save_failed">Error al guardar el perfil</string>
@@ -349,6 +349,10 @@
     <string name="velocity_unit_override_label">Unidad de velocidad / rapidez</string>
     <string name="menu_shot_timer">Temporizador de disparos</string>
     <string name="shot_timer_title">Temporizador de disparos</string>
+    <string name="notification_channel_shot_timer">Sesión Activa del Temporizador de Disparos</string>
+    <string name="notification_channel_shot_timer_desc">Muestra el estado en vivo y el conteo de disparos del ejercicio activo</string>
+    <string name="notification_shot_timer_title">Temporizador de Disparos Activo</string>
+    <string name="notification_action_stop">Detener</string>
     <string name="shot_timer_history_title">Historial de entrenamientos</string>
     <string name="shot_timer_start">INICIAR</string>
     <string name="shot_timer_stop">DETENER</string>
@@ -508,6 +512,137 @@
     <string name="shot_timer_hf_sub_time_cd">Restar %1$s segundos al tiempo</string>
     <string name="shot_timer_calculate_hf_action">Calcular Hit Factor</string>
     <string name="shot_timer_steel_challenge_capped">Steel Challenge limitado a 30.00s máx</string>
+
+    <!-- Missing target analysis strings -->
+    <string name="label_notes">Notas</string>
+    <string name="calibrated_success_title">Escala fijada: %1$s</string>
+    <string name="calibrated_success_subtitle">Distancia de referencia calibrada. Toca siguiente para fijar el punto de mira.</string>
+    <string name="aim_point_success_title">Punto de mira (POA) fijado</string>
+    <string name="aim_point_success_subtitle">Centro de la diana fijado. Toca siguiente para marcar impactos.</string>
+    <string name="btn_next_aim_point">Siguiente: Punto de Mira</string>
+    <string name="btn_next_mark_shots">Siguiente: Marcar Disparos</string>
+
+    <!-- Error strings -->
+    <string name="err_invalid_velocity">La velocidad inicial debe estar entre 100 y 5000 FPS</string>
+    <string name="err_invalid_velocity_mps">La velocidad inicial debe estar entre 30 y 1524 m/s</string>
+    <string name="err_invalid_bc">El coeficiente balístico debe estar entre 0.001 y 1.500</string>
+    <string name="err_invalid_distance">La distancia debe estar entre 1 y 3000 yardas</string>
+    <string name="err_invalid_distance_meters">La distancia debe estar entre 1 y 2743 metros</string>
+    <string name="err_invalid_zero_distance_yards">La distancia de cero debe estar entre 1 y 3000 yardas</string>
+    <string name="err_invalid_zero_distance_meters">La distancia de cero debe estar entre 1 y 2743 metros</string>
+    <string name="err_invalid_grain">El peso del proyectil debe estar entre 1 y 1000 granos</string>
+    <string name="err_notes_too_long">Las notas no pueden superar los 300 caracteres</string>
+    <string name="err_length_max">La longitud de referencia máxima es 500</string>
+    <string name="err_scanner_crop_failed">Error al recortar la imagen. Por favor, inténtelo de nuevo.</string>
+    <string name="err_target_image_load_failed">No se pudo cargar la foto de la diana. Por favor, elige otra imagen.</string>
+    <string name="err_generic_prefix">Error: %1$s</string>
+
+    <!-- Profile form -->
+    <string name="section_notes">Notas</string>
+    <string name="optic_zero_distance">Distancia de Cero de Óptica</string>
+    <string name="add_remove_columns_subtitle">Activar o desactivar columnas opcionales de la tabla</string>
+    <string name="btn_done">Hecho</string>
+    <string name="btn_got_it">Entendido</string>
+    <string name="discard_changes_title">¿Descartar cambios sin guardar?</string>
+    <string name="discard_changes_message">Tienes ediciones sin guardar en este perfil. ¿Estás seguro de que quieres salir sin guardar?</string>
+
+    <!-- Badge formats -->
+    <string name="badge_zero_distance_format">Cero: %1$d yd</string>
+    <string name="badge_sight_height_format">Alt. %1$.2f\"</string>
+    <string name="badge_velocity_fps_format">%1$s fps</string>
+    <string name="badge_grain_bc_format">%1$s gr (CB %2$.3f)</string>
+    <string name="badge_grain_format">%1$s gr</string>
+    <string name="badge_distance_yds_format">%1$d yd</string>
+    <string name="badge_metric_summary_imperial">%1$s yd · %2$s · %3$s fps</string>
+    <string name="badge_metric_summary_metric">%1$s m · %2$s · %3$s m/s</string>
+
+    <!-- Unit system -->
+    <string name="unit_system_imperial_label">Imperial (yd, in, fps)</string>
+    <string name="unit_system_metric_label">Métrico (m, cm, m/s)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_category_appearance">Apariencia e Idioma</string>
+    <string name="settings_category_units">Sistema de Unidades de Medida</string>
+    <string name="settings_category_top_bar">Accesos Directos de la Barra Superior</string>
+    <string name="settings_category_canvas">Estilo Visual del Lienzo</string>
+    <string name="settings_category_export">Exportar y Compartir</string>
+    <string name="settings_category_system">Sistema y Datos</string>
+    <string name="theme_mode_label">Modo de Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="language_label">Idioma</string>
+    <string name="unit_system_global_label">Sistema de Unidades Global</string>
+    <string name="unit_system_global_desc">Establece las unidades predeterminadas para todas las funciones de análisis</string>
+    <string name="unit_system_imperial_desc">Pulgadas, Yardas, MOA</string>
+    <string name="unit_system_metric_desc">Centímetros, Metros, MIL</string>
+    <string name="scale_unit_override_label">Unidad de Escala de Diana</string>
+    <string name="distance_unit_override_label">Unidad de Distancia de Diana</string>
+    <string name="turret_unit_override_label">Unidad de Clics de Mira</string>
+    <string name="hide_inline_metric_buttons_label">Ocultar Botones de Unidades en Pantalla Principal</string>
+    <string name="hide_inline_metric_buttons_desc">Ocultar los botones de unidades en la barra de parámetros para mantener la pantalla limpia</string>
+    <string name="customize_top_bar_label">Personalizar Accesos de Barra Superior</string>
+    <string name="customize_top_bar_desc">Seleccionar qué iconos de acción aparecen en la barra superior</string>
+    <string name="customize_top_bar_dialog_title">Seleccionar Accesos Directos de Barra Superior</string>
+    <string name="customize_top_bar_dialog_subtitle">Los 3 primeros accesos seleccionados se muestran en la barra; los extras van al menú secundario.</string>
+    <string name="impact_marker_style_label">Estilo Visual del Marcador de Impacto</string>
+    <string name="impact_marker_color_label">Color Principal del Marcador de Impacto</string>
+    <string name="show_impact_numbers_label">Etiquetas de Texto y Números</string>
+    <string name="haptic_feedback_label">Retroalimentación Táctil por Vibración</string>
+    <string name="auto_magnifier_label">Lupa Auto-Ampliadora al Arrastrar</string>
+    <string name="include_export_summary_label">Incluir Tarjeta Resumen en Imágenes Exportadas</string>
+    <string name="include_export_summary_desc">Añadir encabezado con datos del rifle y del grupo al compartir fotos</string>
+    <string name="btn_reset_defaults">Restablecer Ajustes a Valores Predeterminados</string>
+    <string name="reset_defaults_dialog_title">¿Restablecer Todos los Ajustes?</string>
+    <string name="reset_defaults_dialog_msg">Esto restaurará todas las preferencias (tema, unidades, barra superior y opciones de lienzo) a los valores de fábrica.</string>
+    <string name="language_picker_sheet_title">Idioma de la App</string>
+    <string name="language_picker_sheet_subtitle">Selecciona tu idioma preferido para la aplicación</string>
+    <string name="top_bar_reorder_instruction">Mantén pulsado el asa (≡) para arrastrar, toca las flechas ▲▼ o toca los elementos para intercambiarlos.</string>
+    <string name="top_bar_swap_hint">Toca otro elemento para intercambiar posición con \'%1$s\'</string>
+    <string name="top_bar_badge_main">Barra Superior (#%1$d)</string>
+    <string name="top_bar_badge_overflow">Menú Secundario (#%1$d)</string>
+    <string name="configure_count_format">Configurar (%1$d)</string>
+    <string name="calibration_dot_style_title">Estilo del Punto de Calibración</string>
+    <string name="calibration_dot_color_title">Color del Punto de Calibración</string>
+    <string name="aim_dot_style_title">Estilo del Punto de Mira (POA)</string>
+    <string name="aim_dot_color_title">Color del Punto de Mira</string>
+    <string name="shot_dot_style_title">Estilo del Marcador de Impacto</string>
+    <string name="shot_dot_color_title">Color del Marcador de Impacto</string>
+    <string name="moa_dot_style_title">Estilo del Centro MOA (PMI)</string>
+    <string name="moa_dot_color_title">Color del Centro MOA</string>
+    <string name="show_impact_numbers_desc">Mostrar etiquetas de texto y números alrededor de los puntos del lienzo</string>
+    <string name="haptic_feedback_desc">Vibración táctil al tocar el lienzo de la diana</string>
+    <string name="auto_magnifier_desc">Mostrar lupa ampliada al posicionar puntos</string>
+
+    <!-- Target photo -->
+    <string name="target_no_photo_selected">No hay foto de diana seleccionada</string>
+    <string name="target_add_photo_instruction">Añade una foto de diana para calibrar la escala y medir grupos:</string>
+    <string name="btn_target_add_photo">Añadir foto de diana</string>
+    <string name="btn_target_gallery">Galería</string>
+    <string name="btn_target_camera">Cámara</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_ballistics_clear_inspection">Limpiar inspección</string>
+    <string name="cd_settings_move_up">Subir</string>
+    <string name="cd_settings_move_down">Bajar</string>
+    <string name="cd_settings_long_press_reorder">Mantén pulsado y arrastra para reordenar</string>
+    <string name="cd_target_undo_back">Deshacer / Atrás</string>
+    <string name="cd_target_toggle_info">Mostrar/ocultar panel inferior</string>
+    <string name="cd_target_zoom_in">Acercar</string>
+    <string name="cd_target_zoom_out">Alejar</string>
+    <string name="cd_target_rotate_90">Rotar foto 90°</string>
+    <string name="cd_target_manual_crop">Recorte Manual y Perspectiva</string>
+    <string name="cd_target_reset_zoom">Restablecer Zoom</string>
+    <string name="cd_target_discard_scan">Descartar Escaneado</string>
+    <string name="cd_target_approve_scan">Aprobar Escaneado y Recortar</string>
+    <string name="cd_target_add_group">Añadir Grupo</string>
+
+    <!-- Hit Factor -->
+    <string name="menu_hit_factor">Puntuación Hit Factor</string>
+    <string name="hit_factor_title">Puntuación Hit Factor</string>
+    <string name="hit_factor_description">Puntuación práctica IPSC y USPSA y calculadora táctica de umbral de rentabilidad</string>
+
 </resources>
 
 

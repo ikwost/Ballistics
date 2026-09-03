@@ -183,20 +183,8 @@ private val messageManager = UiMessageManager()
 
         when (currentToggles.mode) {
             AnalysisMode.CALIBRATE_SCALE -> {
-                val p1 = currentDomain.calibration.referenceP1
-                val p2 = currentDomain.calibration.referenceP2
-                if (p1 == null) {
-                    updateCalibration { it.copy(referenceP1 = point) }
-                } else if (p2 == null) {
-                    updateCalibration { it.copy(referenceP2 = point) }
-                } else {
-                    val distP1 = hypot((point.x - p1.x).toDouble(), (point.y - p1.y).toDouble())
-                    val distP2 = hypot((point.x - p2.x).toDouble(), (point.y - p2.y).toDouble())
-                    if (distP1 <= distP2) {
-                        updateCalibration { it.copy(referenceP1 = point) }
-                    } else {
-                        updateCalibration { it.copy(referenceP2 = point) }
-                    }
+                updateCalibration { current ->
+                    useCases.placeCalibrationPoint(current, point)
                 }
             }
             AnalysisMode.SET_AIM_POINT -> {

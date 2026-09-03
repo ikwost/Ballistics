@@ -65,6 +65,7 @@ internal class TargetDomainStateHolder(
     private val addTargetGroupUseCase: AddTargetGroupUseCase = AddTargetGroupUseCase(),
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
+    @Volatile
     private var lastAppliedProfile: ShootingProfile? = null
 
     val domainState: StateFlow<TargetDomainState>

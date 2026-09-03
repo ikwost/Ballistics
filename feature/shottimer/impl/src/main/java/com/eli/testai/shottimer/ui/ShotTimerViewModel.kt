@@ -333,39 +333,17 @@ class ShotTimerViewModel(
     }
 
     fun generateFormattedShareText(state: ShotTimerUiState.Ready): String {
-        val sb = StringBuilder()
-        sb.appendLine("🎯 BallisticSpec Shot Timer Report")
-        sb.appendLine("Drill: ${state.drillPreset.displayName}")
-        if (state.displayRifleName != null) {
-            val caliber = state.displayCaliberName?.let { " ($it)" } ?: ""
-            sb.appendLine("Firearm: ${state.displayRifleName}$caliber")
-        }
-        val totalSec = String.format(Locale.US, "%.2fs", state.metrics.totalTimeMs / 1000.0)
-        sb.appendLine("Total Time: $totalSec | Shots: ${state.splits.size}")
-        if (state.metrics.firstShotMs > 0) {
-            val drawSec = String.format(Locale.US, "%.2fs", state.metrics.firstShotMs / 1000.0)
-            sb.appendLine("Draw (1st Shot): $drawSec")
-        }
-        if (state.metrics.bestSplitMs > 0) {
-            val bestSec = String.format(Locale.US, "%.2fs", state.metrics.bestSplitMs / 1000.0)
-            val avgSec = String.format(Locale.US, "%.2fs", state.metrics.avgSplitMs / 1000.0)
-            sb.appendLine("Best Split: $bestSec | Avg Split: $avgSec")
-        }
-        if (state.parTimeMillis != null) {
-            val parSec = String.format(Locale.US, "%.2fs", state.parTimeMillis / 1000.0)
-            sb.appendLine("Par Time: $parSec")
-        }
-        sb.appendLine("\nSplits Breakdown:")
-        state.splits.forEach { shot ->
-            val splitSec = if (shot.shotNumber == 1) {
-                String.format(Locale.US, "%.2fs (1st)", shot.splitTimeMillis / 1000.0)
-            } else {
-                String.format(Locale.US, "+%.2fs", shot.splitTimeMillis / 1000.0)
-            }
-            val totalTime = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
-            val lateTag = if (shot.isLate) " [LATE]" else ""
-            sb.appendLine("Shot #${shot.shotNumber}: $splitSec -> Total: $totalTime$lateTag")
-        }
-        return sb.toString()
+        return useCases.formatShotTimerReport(
+            drillName = state.drillPreset.displayName,
+            displayRifleName = state.displayRifleName,
+            displayCaliberName = state.displayCaliberName,
+            totalTimeMs = state.metrics.totalTimeMs,
+            shotCount = state.splits.size,
+            firstShotMs = state.metrics.firstShotMs,
+            bestSplitMs = state.metrics.bestSplitMs,
+            avgSplitMs = state.metrics.avgSplitMs,
+            parTimeMillis = state.parTimeMillis,
+            splits = state.splits
+        )
     }
 }

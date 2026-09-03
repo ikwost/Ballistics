@@ -26,5 +26,6 @@ data class ShotTimerUseCases(
     val observeActiveProfile: ObserveActiveProfileUseCase,
     val observeUserSettings: ObserveUserSettingsUseCase,
     val observeSessions: ObserveShotTimerSessionsUseCase,
-    val deleteSession: DeleteShotTimerSessionUseCase
+    val deleteSession: DeleteShotTimerSessionUseCase,
+    val formatShotTimerReport: com.eli.testai.domain.usecase.FormatShotTimerReportUseCase = com.eli.testai.domain.usecase.FormatShotTimerReportUseCase()
 )

@@ -84,7 +84,8 @@ fun AppNavigationDrawer(
         AppDestinations.BallisticTable,
         AppDestinations.Favorites,
         AppDestinations.ShotTimer,
-        AppDestinations.Settings
+        AppDestinations.Settings,
+        AppDestinations.SniperMode
     ) || currentRoute is AppDestinations.HitFactor
 
 
@@ -249,6 +250,18 @@ fun AppNavigationDrawer(
                         onClick = {
                             if (currentRoute != AppDestinations.BallisticTable) {
                                 onNavigateToRoute(AppDestinations.BallisticTable)
+                            }
+                            scope.launch { drawerState.close() }
+                        }
+                    )
+
+                    BallisticSpecDrawerItem(
+                        label = "Sniper Mode",
+                        icon = BallisticIcons.Adjust,
+                        selected = currentRoute == AppDestinations.SniperMode,
+                        onClick = {
+                            if (currentRoute != AppDestinations.SniperMode) {
+                                onNavigateToRoute(AppDestinations.SniperMode)
                             }
                             scope.launch { drawerState.close() }
                         }

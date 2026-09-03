@@ -68,6 +68,8 @@ dependencies {
     implementation(project(":feature:settings:impl"))
     implementation(project(":feature:shottimer:impl"))
     implementation(project(":feature:hitfactor:impl"))
+    implementation(project(":feature:sniper:api"))
+    implementation(project(":feature:sniper:impl"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

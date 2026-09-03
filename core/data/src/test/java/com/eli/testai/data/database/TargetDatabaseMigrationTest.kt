@@ -1,0 +1,60 @@
+package com.eli.testai.data.database
+
+import androidx.sqlite.db.SupportSQLiteDatabase
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
+import android.database.Cursor
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+
+class TargetDatabaseMigrationTest {
+
+    @Test
+    fun `migration 8 to 9 adds velocityUnitName column when missing`() {
+        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
+        val cursor = mockk<Cursor>(relaxed = true)
+
+        // Mock cursor where velocityUnitName is NOT present
+        every { db.query("PRAGMA table_info(`target_analyses`)") } returns cursor
+        every { cursor.getColumnIndex("name") } returns 1
+        every { cursor.moveToNext() } returnsMany listOf(true, true, false)
+        every { cursor.getString(1) } returnsMany listOf("id", "title")
+
+        TargetDatabase.MIGRATION_8_9.migrate(db)
+
+        verify(exactly = 1) {
+            db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `velocityUnitName` TEXT NOT NULL DEFAULT 'FEET_PER_SECOND'")
+        }
+        verify(exactly = 1) { cursor.close() }
+    }
+
+    @Test
+    fun `migration 8 to 9 does not alter table when velocityUnitName already exists`() {
+        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
+        val cursor = mockk<Cursor>(relaxed = true)
+
+        // Mock cursor where velocityUnitName IS present
+        every { db.query("PRAGMA table_info(`target_analyses`)") } returns cursor
+        every { cursor.getColumnIndex("name") } returns 1
+        every { cursor.moveToNext() } returnsMany listOf(true, false)
+        every { cursor.getString(1) } returns "velocityUnitName"
+
+        TargetDatabase.MIGRATION_8_9.migrate(db)
+
+        verify(exactly = 0) {
+            db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `velocityUnitName` TEXT NOT NULL DEFAULT 'FEET_PER_SECOND'")
+        }
+        verify(exactly = 1) { cursor.close() }
+    }
+
+    @Test
+    fun `all migrations are registered in database companion`() {
+        assertNotNull(TargetDatabase.MIGRATION_3_4)
+        assertNotNull(TargetDatabase.MIGRATION_4_5)
+        assertNotNull(TargetDatabase.MIGRATION_5_6)
+        assertNotNull(TargetDatabase.MIGRATION_6_7)
+        assertNotNull(TargetDatabase.MIGRATION_7_8)
+        assertNotNull(TargetDatabase.MIGRATION_8_9)
+    }
+}

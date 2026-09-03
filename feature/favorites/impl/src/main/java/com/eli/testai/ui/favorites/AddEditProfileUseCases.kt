@@ -16,5 +16,6 @@ data class AddEditProfileUseCases(
     val getProfileById: GetProfileByIdUseCase,
     val cleanUpTempImage: CleanUpTempImageUseCase,
     val observeActiveCalibration: ObserveActiveCalibrationUseCase,
-    val observeUserSettings: ObserveUserSettingsUseCase
+    val observeUserSettings: ObserveUserSettingsUseCase,
+    val prepareProfileDraft: com.eli.testai.domain.usecase.PrepareProfileDraftUseCase = com.eli.testai.domain.usecase.PrepareProfileDraftUseCase()
 )

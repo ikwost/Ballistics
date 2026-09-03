@@ -103,7 +103,7 @@ object BallisticTrajectoryMath {
         )
         nextDenseDist += denseStepM
 
-        while ((x <= maxDistM + denseStepM + 1.0f) && (t < 4.0f)) {
+        while ((x <= maxDistM + denseStepM + 1.0f) && (t < 12.0f)) {
             val v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
             val dragAcc = dragCoeff * v * v
 
@@ -274,10 +274,10 @@ object BallisticTrajectoryMath {
         zeroDistanceMeters: Float
     ): Float {
         var low = 0.0f
-        var high = 0.05f // ~2.8 degrees max elevation
+        var high = 0.20f // ~11.5 degrees max elevation for extreme distance / subsonic
         var bestAngle = 0.001f
 
-        for (i in 0..25) {
+        for (i in 0..30) {
             val mid = (low + high) / 2f
             val (yAtZero, _, _) = integrateTrajectoryToDistance(zeroDistanceMeters, v0Mps, bcG1, sightHeightMeters, mid)
 
@@ -310,7 +310,7 @@ object BallisticTrajectoryMath {
 
         val dragCoeff = AIR_DENSITY_FACTOR / bcG1.coerceAtLeast(0.01f)
 
-        while (x < xTarget && t < 3.0f) {
+        while (x < xTarget && t < 12.0f && y > -200f) {
             val v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
             val dragAcc = dragCoeff * v * v
 

@@ -473,6 +473,10 @@
     <string name="app_subtitle">Ballistics &amp; Group Analysis</string>
     <string name="menu_shot_timer">Shot Timer</string>
     <string name="shot_timer_title">Shot Timer</string>
+    <string name="notification_channel_shot_timer">Shot Timer Active Session</string>
+    <string name="notification_channel_shot_timer_desc">Shows live status and shot count of active shooting drill</string>
+    <string name="notification_shot_timer_title">Shot Timer Active</string>
+    <string name="notification_action_stop">Stop</string>
     <string name="shot_timer_history_title">Shot Drill History</string>
     <string name="shot_timer_start">START</string>
     <string name="shot_timer_stop">STOP DRILL</string>

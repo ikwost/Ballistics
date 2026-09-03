@@ -88,4 +88,39 @@ class ShootingProfileMapperTest {
         assertEquals("Match load test", entity.notes)
         assertEquals(false, entity.isSession)
     }
+
+    @Test
+    fun `bidirectional mapping preserves advanced sniper parameters`() {
+        val original = ShootingProfile(
+            id = "sniper-prof-1",
+            title = ".338 Lapua Magnum",
+            distanceYards = 1000f,
+            caliberName = "338_LAPUA",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MIL_TENTH",
+            rifleName = "AI AXMC",
+            bulletGrain = "300",
+            velocityFps = "2750",
+            dragModelName = "G7",
+            powderTempSensitivityFpsPerF = 1.25f,
+            zeroTemperatureCelsius = 20.0f,
+            zeroPressureHpa = 1010.0f,
+            barrelTwistInches = 9.35f,
+            bulletLengthInches = 1.62f,
+            trueClickValueRatio = 0.985f,
+            defaultReticleId = "reticle_christmas_tree"
+        )
+
+        val entity = original.toEntity()
+        val mappedBack = entity.toShootingProfile()
+
+        assertEquals("G7", mappedBack.dragModelName)
+        assertEquals(1.25f, mappedBack.powderTempSensitivityFpsPerF)
+        assertEquals(20.0f, mappedBack.zeroTemperatureCelsius)
+        assertEquals(1010.0f, mappedBack.zeroPressureHpa)
+        assertEquals(9.35f, mappedBack.barrelTwistInches)
+        assertEquals(1.62f, mappedBack.bulletLengthInches)
+        assertEquals(0.985f, mappedBack.trueClickValueRatio)
+        assertEquals("reticle_christmas_tree", mappedBack.defaultReticleId)
+    }
 }

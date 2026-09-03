@@ -160,181 +160,65 @@ class AddEditProfileViewModel(
                 } else null
 
                 val isEditing = editingProfile != null
-                val profileTitle = savedDraft?.profileTitle ?: editingProfile?.title ?: ""
-
-                val selectedGunType = when {
-                    savedDraft != null && savedDraft.gunTypeName.isNotBlank() -> GunTypePreset.fromValue(savedDraft.gunTypeName)
-                    editingProfile != null -> GunTypePreset.fromValue(editingProfile.gunTypeName)
-                    activeCalibration != null -> activeCalibration.gunType
-                    else -> GunTypePreset.default()
-                }
-
-                val selectedCaliber = when {
-                    savedDraft != null && savedDraft.caliberName.isNotBlank() -> CaliberPreset.fromValue(savedDraft.caliberName)
-                    editingProfile != null -> CaliberPreset.fromValue(editingProfile.caliberName)
-                    activeCalibration != null -> activeCalibration.caliber
-                    else -> selectedGunType.defaultCaliber
-                }
-
-                val selectedTurret = when {
-                    savedDraft != null && savedDraft.turretName.isNotBlank() -> TurretIncrement.fromString(savedDraft.turretName)
-                    editingProfile != null -> TurretIncrement.fromString(editingProfile.turretIncrementName)
-                    activeCalibration != null -> activeCalibration.turretIncrement
-                    else -> selectedGunType.defaultTurret
-                }
-
-                val selectedRiser = when {
-                    savedDraft != null -> {
-                        RiserPreset.PRESETS.find { abs(it.heightInches - savedDraft.riserHeightInches) < 0.01f }
-                            ?: RiserPreset(savedDraft.riserHeightInches)
-                    }
-                    editingProfile != null -> {
-                        RiserPreset.PRESETS.find { abs(it.heightInches - editingProfile.riserHeightInches) < 0.01f }
-                            ?: RiserPreset(editingProfile.riserHeightInches)
-                    }
-                    activeCalibration != null -> {
-                        RiserPreset.PRESETS.find { abs(it.heightInches - activeCalibration.riserHeightInches) < 0.01f }
-                            ?: RiserPreset(activeCalibration.riserHeightInches)
-                    }
-                    else -> RiserPreset.PRESETS.first()
-                }
-
                 val userSettings = useCases.observeUserSettings().firstOrNull()
-                val isMetric = when {
-                    savedDraft != null -> savedDraft.isMetric
-                    editingProfile != null -> editingProfile.unitSystem.isMetric
-                    activeCalibration != null -> activeCalibration.distanceUnit == DistanceUnit.METERS ||
-                        activeCalibration.unit == MeasurementUnit.CENTIMETERS
-                    else -> userSettings?.unitSystem == MeasurementUnitSystem.METRIC
+
+                val savedDraftData = savedDraft?.let {
+                    com.eli.testai.domain.usecase.ProfileDraftData(
+                        profileTitle = it.profileTitle,
+                        gunTypeName = it.gunTypeName,
+                        caliberName = it.caliberName,
+                        turretName = it.turretName,
+                        riserHeightInches = it.riserHeightInches,
+                        bulletGrain = it.bulletGrain,
+                        ballisticCoefficient = it.ballisticCoefficient,
+                        velocityValue = it.velocityValue,
+                        isVelocityMps = it.isVelocityMps,
+                        isMetric = it.isMetric,
+                        distanceValue = it.distanceValue,
+                        distanceUnitName = it.distanceUnitName,
+                        zeroDistanceValue = it.zeroDistanceValue,
+                        unitSymbol = it.unitSymbol,
+                        notes = it.notes,
+                        selectedImageUri = it.selectedImageUri
+                    )
                 }
 
-                val selectedDistanceUnit = when {
-                    savedDraft != null && savedDraft.distanceUnitName.isNotBlank() -> DistanceUnit.fromValue(savedDraft.distanceUnitName)
-                    editingProfile != null -> DistanceUnit.fromValue(editingProfile.distanceUnitName)
-                    activeCalibration != null -> activeCalibration.distanceUnit
-                    else -> userSettings?.distanceUnit ?: if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
-                }
+                val baseline = useCases.prepareProfileDraft(
+                    editingProfile = editingProfile,
+                    activeCalibration = activeCalibration,
+                    userSettings = userSettings,
+                    draft = null
+                )
 
-                val selectedUnit = when {
-                    savedDraft != null && savedDraft.unitSymbol.isNotBlank() -> MeasurementUnit.fromValue(savedDraft.unitSymbol)
-                    editingProfile != null -> MeasurementUnit.fromValue(editingProfile.unitSymbol)
-                    activeCalibration != null -> activeCalibration.unit
-                    else -> userSettings?.scaleUnit ?: if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
-                }
-
-                val isVelocityMps = when {
-                    savedDraft != null -> savedDraft.isVelocityMps
-                    editingProfile != null -> editingProfile.velocityUnit == VelocityUnit.METERS_PER_SECOND
-                    activeCalibration != null -> activeCalibration.velocityUnit == VelocityUnit.METERS_PER_SECOND
-                    else -> userSettings?.velocityUnit == VelocityUnit.METERS_PER_SECOND || isMetric
-                }
-
-                val matchingAmmoPreset = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == selectedCaliber }
-                    ?: AmmoTrajectoryPreset.default()
-
-                val rawVelocityFps = when {
-                    savedDraft != null -> savedDraft.velocityValue.takeIf { it.isNotBlank() }
-                    editingProfile != null -> editingProfile.velocityFps.takeIf { it.isNotBlank() }
-                    activeCalibration != null -> activeCalibration.metadata.velocityFps.takeIf { it.isNotBlank() }
-                    else -> null
-                }
-                val rawGrain = when {
-                    savedDraft != null -> savedDraft.bulletGrain.takeIf { it.isNotBlank() }
-                    editingProfile != null -> editingProfile.bulletGrain.takeIf { it.isNotBlank() }
-                    activeCalibration != null -> activeCalibration.metadata.bulletGrain.takeIf { it.isNotBlank() }
-                    else -> null
-                }
-
-                val bulletGrain = rawGrain ?: matchingAmmoPreset.defaultGrain.toString()
-                val rawBc = when {
-                    savedDraft != null -> savedDraft.ballisticCoefficient.takeIf { it.isNotBlank() }
-                    editingProfile != null -> editingProfile.ballisticCoefficient.toString().takeIf { it.isNotBlank() }
-                    activeCalibration != null && (activeCalibration.metadata.bulletGrain.isNotBlank() || activeCalibration.metadata.velocityFps.isNotBlank()) && activeCalibration.metadata.ballisticCoefficient > 0.01f -> activeCalibration.metadata.ballisticCoefficient.toString()
-                    else -> null
-                }
-                val ballisticCoefficient = rawBc ?: matchingAmmoPreset.defaultBCG1.toString()
-
-                val velocityValue = if (rawVelocityFps != null) {
-                    rawVelocityFps
-                } else {
-                    if (isVelocityMps) matchingAmmoPreset.defaultMuzzleVelocityMps.roundToInt().toString()
-                    else matchingAmmoPreset.defaultMuzzleVelocityFps.roundToInt().toString()
-                }
-
-                val rawDistanceYards = when {
-                    editingProfile != null -> editingProfile.distanceYards
-                    activeCalibration != null -> activeCalibration.distanceYards
-                    else -> 100f
-                }
-                val rawZeroDistanceYards = when {
-                    editingProfile != null -> editingProfile.zeroDistanceYards
-                    activeCalibration != null -> activeCalibration.zeroDistanceYards
-                    else -> 100f
-                }
-
-                val distanceValue = savedDraft?.distanceValue ?: UnitConverterUtil.formatDistanceValue(rawDistanceYards, selectedDistanceUnit)
-                val zeroDistanceValue = savedDraft?.zeroDistanceValue ?: UnitConverterUtil.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit)
-                val notes = savedDraft?.notes ?: editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: ""
-                val selectedImageUri = savedDraft?.selectedImageUri ?: editingProfile?.imageUri
-
-                val selectedAmmoPreset = if (isEditing || savedDraft != null) {
-                    AmmoTrajectoryPreset.entries.find {
-                        it.defaultCaliber == selectedCaliber &&
-                        it.defaultGrain.toString() == bulletGrain &&
-                        abs(it.defaultBCG1 - (ballisticCoefficient.toFloatOrNull() ?: 0f)) < 0.001f
-                    }
-                } else {
-                    matchingAmmoPreset
-                }
+                val initial = if (savedDraftData != null) {
+                    useCases.prepareProfileDraft(
+                        editingProfile = editingProfile,
+                        activeCalibration = activeCalibration,
+                        userSettings = userSettings,
+                        draft = savedDraftData
+                    )
+                } else baseline
 
                 val baselineState = AddEditProfileUiState(
                     id = editingProfile?.id,
                     isEditing = isEditing,
-                    profileTitle = editingProfile?.title ?: "",
-                    selectedGunType = when {
-                        editingProfile != null -> GunTypePreset.fromValue(editingProfile.gunTypeName)
-                        activeCalibration != null -> activeCalibration.gunType
-                        else -> GunTypePreset.default()
-                    },
-                    selectedCaliber = when {
-                        editingProfile != null -> CaliberPreset.fromValue(editingProfile.caliberName)
-                        activeCalibration != null -> activeCalibration.caliber
-                        else -> selectedGunType.defaultCaliber
-                    },
-                    selectedTurret = when {
-                        editingProfile != null -> TurretIncrement.fromString(editingProfile.turretIncrementName)
-                        activeCalibration != null -> activeCalibration.turretIncrement
-                        else -> selectedGunType.defaultTurret
-                    },
-                    selectedRiser = when {
-                        editingProfile != null -> {
-                            RiserPreset.PRESETS.find { abs(it.heightInches - editingProfile.riserHeightInches) < 0.01f }
-                                ?: RiserPreset(editingProfile.riserHeightInches)
-                        }
-                        activeCalibration != null -> {
-                            RiserPreset.PRESETS.find { abs(it.heightInches - activeCalibration.riserHeightInches) < 0.01f }
-                                ?: RiserPreset(activeCalibration.riserHeightInches)
-                        }
-                        else -> RiserPreset.PRESETS.first()
-                    },
-                    selectedAmmoPreset = if (isEditing) {
-                        AmmoTrajectoryPreset.entries.find {
-                            it.defaultCaliber == selectedCaliber &&
-                            it.defaultGrain.toString() == bulletGrain &&
-                            abs(it.defaultBCG1 - (ballisticCoefficient.toFloatOrNull() ?: 0f)) < 0.001f
-                        }
-                    } else matchingAmmoPreset,
-                    bulletGrain = (if (editingProfile != null) editingProfile.bulletGrain.takeIf { it.isNotBlank() } else activeCalibration?.metadata?.bulletGrain?.takeIf { it.isNotBlank() }) ?: matchingAmmoPreset.defaultGrain.toString(),
-                    velocityValue = (if (editingProfile != null) editingProfile.velocityFps.takeIf { it.isNotBlank() } else activeCalibration?.metadata?.velocityFps?.takeIf { it.isNotBlank() }) ?: (if (isVelocityMps) matchingAmmoPreset.defaultMuzzleVelocityMps.roundToInt().toString() else matchingAmmoPreset.defaultMuzzleVelocityFps.roundToInt().toString()),
-                    isVelocityMps = isVelocityMps,
-                    isMetric = isMetric,
-                    ballisticCoefficient = (if (editingProfile != null) editingProfile.ballisticCoefficient.toString().takeIf { it.isNotBlank() } else activeCalibration?.metadata?.ballisticCoefficient?.toString()?.takeIf { activeCalibration.metadata.ballisticCoefficient > 0.01f }) ?: matchingAmmoPreset.defaultBCG1.toString(),
-                    distanceValue = UnitConverterUtil.formatDistanceValue(rawDistanceYards, selectedDistanceUnit),
-                    selectedDistanceUnit = selectedDistanceUnit,
-                    zeroDistanceValue = UnitConverterUtil.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit),
-                    selectedUnit = selectedUnit,
-                    notes = editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: "",
-                    selectedImageUri = editingProfile?.imageUri
+                    profileTitle = baseline.profileTitle,
+                    selectedGunType = baseline.selectedGunType,
+                    selectedCaliber = baseline.selectedCaliber,
+                    selectedTurret = baseline.selectedTurret,
+                    selectedRiser = baseline.selectedRiser,
+                    selectedAmmoPreset = baseline.selectedAmmoPreset,
+                    bulletGrain = baseline.bulletGrain,
+                    velocityValue = baseline.velocityValue,
+                    isVelocityMps = baseline.isVelocityMps,
+                    isMetric = baseline.isMetric,
+                    ballisticCoefficient = baseline.ballisticCoefficient,
+                    distanceValue = baseline.distanceValue,
+                    selectedDistanceUnit = baseline.selectedDistanceUnit,
+                    zeroDistanceValue = baseline.zeroDistanceValue,
+                    selectedUnit = baseline.selectedUnit,
+                    notes = baseline.notes,
+                    selectedImageUri = baseline.selectedImageUri
                 )
 
                 initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
@@ -342,30 +226,30 @@ class AddEditProfileViewModel(
                 val initialState = AddEditProfileUiState(
                     id = editingProfile?.id,
                     isEditing = isEditing,
-                    profileTitle = profileTitle,
-                    selectedGunType = selectedGunType,
-                    selectedCaliber = selectedCaliber,
-                    selectedTurret = selectedTurret,
-                    selectedRiser = selectedRiser,
-                    selectedAmmoPreset = selectedAmmoPreset,
-                    bulletGrain = bulletGrain,
-                    velocityValue = velocityValue,
-                    isVelocityMps = isVelocityMps,
-                    isMetric = isMetric,
-                    ballisticCoefficient = ballisticCoefficient,
-                    distanceValue = distanceValue,
-                    selectedDistanceUnit = selectedDistanceUnit,
-                    zeroDistanceValue = zeroDistanceValue,
-                    selectedUnit = selectedUnit,
-                    notes = notes,
-                    selectedImageUri = selectedImageUri,
-                    nameErrorResId = if (profileTitle.isBlank()) null else useCases.validateProfileInput.validateTitle(profileTitle).asStringRes(),
-                    grainErrorResId = if (bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(bulletGrain).asStringRes(),
-                    bcErrorResId = useCases.validateProfileInput.validateBc(ballisticCoefficient).asStringRes(),
-                    velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocityValue, isVelocityMps).asStringRes(),
-                    distanceErrorResId = useCases.validateProfileInput.validateDistance(distanceValue, selectedDistanceUnit).asStringRes(),
-                    zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDistanceValue, selectedDistanceUnit).asStringRes(),
-                    notesErrorResId = useCases.validateProfileInput.validateNotes(notes).asStringRes(),
+                    profileTitle = initial.profileTitle,
+                    selectedGunType = initial.selectedGunType,
+                    selectedCaliber = initial.selectedCaliber,
+                    selectedTurret = initial.selectedTurret,
+                    selectedRiser = initial.selectedRiser,
+                    selectedAmmoPreset = initial.selectedAmmoPreset,
+                    bulletGrain = initial.bulletGrain,
+                    velocityValue = initial.velocityValue,
+                    isVelocityMps = initial.isVelocityMps,
+                    isMetric = initial.isMetric,
+                    ballisticCoefficient = initial.ballisticCoefficient,
+                    distanceValue = initial.distanceValue,
+                    selectedDistanceUnit = initial.selectedDistanceUnit,
+                    zeroDistanceValue = initial.zeroDistanceValue,
+                    selectedUnit = initial.selectedUnit,
+                    notes = initial.notes,
+                    selectedImageUri = initial.selectedImageUri,
+                    nameErrorResId = if (initial.profileTitle.isBlank()) null else useCases.validateProfileInput.validateTitle(initial.profileTitle).asStringRes(),
+                    grainErrorResId = if (initial.bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(initial.bulletGrain).asStringRes(),
+                    bcErrorResId = useCases.validateProfileInput.validateBc(initial.ballisticCoefficient).asStringRes(),
+                    velocityErrorResId = useCases.validateProfileInput.validateVelocity(initial.velocityValue, initial.isVelocityMps).asStringRes(),
+                    distanceErrorResId = useCases.validateProfileInput.validateDistance(initial.distanceValue, initial.selectedDistanceUnit).asStringRes(),
+                    zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(initial.zeroDistanceValue, initial.selectedDistanceUnit).asStringRes(),
+                    notesErrorResId = useCases.validateProfileInput.validateNotes(initial.notes).asStringRes(),
                     isModified = savedDraft?.isModified ?: false
                 )
 

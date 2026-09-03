@@ -1,20 +1,7 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in C:\Users\...\AppData\Local\Android\Sdk/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the proguardFiles
-# directive in build.gradle.kts.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
-
-# Jetpack Compose rules
--keep class androidx.compose.animation.** { *; }
--keep class androidx.compose.foundation.** { *; }
--keep class androidx.compose.material3.** { *; }
--keep class androidx.compose.ui.** { *; }
+# BallisticSpec ProGuard rules
 
 # Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
+-keepattributes *Annotation*, InnerClasses, Signature
 -dontnote kotlinx.serialization.SerializationKt
 -keepclassmembers class * {
     *** Companion;
@@ -22,10 +9,40 @@
 -keepclasseswithmembers class * {
     kotlinx.serialization.KSerializer serializer(...);
 }
+-keep @kotlinx.serialization.Serializable class com.eli.testai.** { *; }
 
-# Koin
--keep class io.insert.koin.** { *; }
+# Kotlin Coroutines
+-keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
+-keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
+-keepclassmembers class kotlinx.coroutines.** {
+    volatile <fields>;
+}
 
-# Room
--keep class * extends androidx.room.RoomDatabase
+# Koin - only keep framework registration entry points
+-keepnames class io.insert.koin.core.** { *; }
+-keep class io.insert.koin.android.** { *; }
+
+# Room - keep entities, DAOs, and DB classes
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep @androidx.room.Entity class * { *; }
+-keep @androidx.room.Dao class * { *; }
+-keepclassmembers class * extends androidx.room.RoomDatabase {
+    *** getDatabase(...);
+}
 -dontwarn androidx.room.paging.**
+
+# Navigation3 / Backstack
+-keep class androidx.navigation.** { *; }
+
+# Jetpack Compose - keep Preview annotation methods (R8 handles the rest)
+-keepclassmembers class * {
+    @androidx.compose.ui.tooling.preview.Preview <methods>;
+}
+-dontwarn androidx.compose.animation.tooling.**
+
+# Open-Meteo JSON response DTOs
+-keep class com.eli.testai.core.model.OpenMeteoResponse** { *; }
+-keep class com.eli.testai.core.model.OpenMeteoHourly** { *; }
+
+# Suppress warnings for internal reflection usages
+-dontwarn kotlin.reflect.jvm.internal.**

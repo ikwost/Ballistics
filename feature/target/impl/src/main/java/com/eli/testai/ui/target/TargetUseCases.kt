@@ -54,5 +54,6 @@ data class TargetUseCases(
     val clearTargetImpacts: ClearTargetImpactsUseCase,
     val setTargetAimPoint: SetTargetAimPointUseCase,
     val addTargetGroup: AddTargetGroupUseCase,
-    val importTargetImage: ImportTargetImageUseCase
+    val importTargetImage: ImportTargetImageUseCase,
+    val placeCalibrationPoint: com.eli.testai.domain.usecase.PlaceCalibrationPointUseCase = com.eli.testai.domain.usecase.PlaceCalibrationPointUseCase()
 )

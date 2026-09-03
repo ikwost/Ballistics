@@ -26,6 +26,8 @@ class HitFactorViewModel(
         initialShotsCount: Int = 0,
         sessionId: String? = null
     ) {
+        if (_uiState.value is HitFactorUiState.Ready) return
+
         val normalizedTime = if (initialTimeSeconds > 0.0) roundToTwoDecimals(initialTimeSeconds) else 5.00
         val initialScore = useCases.calculateHitFactor(
             powerFactor = ScoringPowerFactor.MINOR,

@@ -37,15 +37,26 @@ class SaveFavoriteProfileUseCase(
         val isMps = input.velocityUnitName == VelocityUnit.METERS_PER_SECOND.name
         val distanceUnit = DistanceUnit.fromValue(input.distanceUnitName)
 
+        val distanceDisplay = if (distanceUnit == DistanceUnit.METERS) {
+            com.eli.testai.domain.util.UnitConverterUtil.formatDistanceValue(input.distanceYards, DistanceUnit.METERS)
+        } else {
+            input.distanceYards.toString()
+        }
+        val zeroDistanceDisplay = if (distanceUnit == DistanceUnit.METERS) {
+            com.eli.testai.domain.util.UnitConverterUtil.formatDistanceValue(input.zeroDistanceYards, DistanceUnit.METERS)
+        } else {
+            input.zeroDistanceYards.toString()
+        }
+
         val validationResult = validateProfileInput(
             title = trimmedTitle,
             grain = input.bulletGrain,
             bc = input.ballisticCoefficient.toString(),
             velocity = input.velocityFps,
             isMps = isMps,
-            distance = input.distanceYards.toString(),
+            distance = distanceDisplay,
             distanceUnit = distanceUnit,
-            zeroDistance = input.zeroDistanceYards.toString(),
+            zeroDistance = zeroDistanceDisplay,
             notes = input.notes
         )
 

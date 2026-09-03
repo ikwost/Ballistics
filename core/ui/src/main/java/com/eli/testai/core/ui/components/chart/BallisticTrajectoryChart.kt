@@ -166,6 +166,7 @@ fun BallisticTrajectoryChart(
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium
             )
+            val labelLayoutCache = remember(textStyle) { mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>() }
             val losText = stringResource(R.string.line_of_sight_label)
 
             Canvas(
@@ -286,7 +287,9 @@ fun BallisticTrajectoryChart(
                         devVal > 0f -> "+${"%.0f".format(devVal)}"
                         else -> "%.0f".format(devVal)
                     }
-                    val textLayout = textMeasurer.measure(labelText, style = textStyle)
+                    val textLayout = labelLayoutCache.getOrPut(labelText) {
+                        textMeasurer.measure(labelText, style = textStyle)
+                    }
                     drawText(
                         textLayoutResult = textLayout,
                         topLeft = Offset(paddingLeft - textLayout.size.width - 6.dp.toPx(), yPx - textLayout.size.height / 2f)
@@ -307,7 +310,9 @@ fun BallisticTrajectoryChart(
                     )
 
                     val xLabel = "${distVal.toInt()}$distanceSymbol"
-                    val textLayout = textMeasurer.measure(xLabel, style = textStyle)
+                    val textLayout = labelLayoutCache.getOrPut(xLabel) {
+                        textMeasurer.measure(xLabel, style = textStyle)
+                    }
                     drawText(
                         textLayoutResult = textLayout,
                         topLeft = Offset(xPx - textLayout.size.width / 2f, height - paddingBottom + 4.dp.toPx())
@@ -323,7 +328,10 @@ fun BallisticTrajectoryChart(
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 6f), 0f)
                 )
 
-                val losLabelLayout = textMeasurer.measure(losText, style = textStyle.copy(color = lineOfSightColor))
+                val losStyleKey = "los_$losText"
+                val losLabelLayout = labelLayoutCache.getOrPut(losStyleKey) {
+                    textMeasurer.measure(losText, style = textStyle.copy(color = lineOfSightColor))
+                }
                 drawText(
                     textLayoutResult = losLabelLayout,
                     topLeft = Offset(width - paddingRight - losLabelLayout.size.width.toFloat(), yZeroPx - losLabelLayout.size.height.toFloat() - 2.dp.toPx())

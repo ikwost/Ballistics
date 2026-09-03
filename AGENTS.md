@@ -77,6 +77,14 @@ intents:
     adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://hitfactor'"
     target_route: "AppDestinations.HitFactor"
 
+  - id: "intent_deeplink_sniper"
+    description: "Deep link directly to Sniper Mode tactical HUD."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.testai/.MainActivity"
+    data_uri: "app://sniper"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://sniper'"
+    target_route: "AppDestinations.SniperMode"
+
 
 file_provider_spec:
   authority: "com.eli.testai.fileprovider"

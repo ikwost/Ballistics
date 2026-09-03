@@ -22,7 +22,15 @@ fun TargetAnalysisEntity.toShootingProfile(): ShootingProfile = ShootingProfile(
     notes = notes,
     imageUri = imageUri,
     isActive = isActive,
-    timestampEpochMillis = timestampEpochMillis
+    timestampEpochMillis = timestampEpochMillis,
+    dragModelName = dragModelName,
+    powderTempSensitivityFpsPerF = powderTempSensitivityFpsPerF,
+    zeroTemperatureCelsius = zeroTemperatureCelsius,
+    zeroPressureHpa = zeroPressureHpa,
+    barrelTwistInches = barrelTwistInches,
+    bulletLengthInches = bulletLengthInches,
+    trueClickValueRatio = trueClickValueRatio,
+    defaultReticleId = defaultReticleId
 )
 
 fun ShootingProfile.toEntity(): TargetAnalysisEntity = TargetAnalysisEntity(
@@ -50,6 +58,14 @@ fun ShootingProfile.toEntity(): TargetAnalysisEntity = TargetAnalysisEntity(
     notes = notes,
     imageUri = imageUri,
     isActive = isActive,
-    isSession = false
+    isSession = false,
+    dragModelName = dragModelName,
+    powderTempSensitivityFpsPerF = powderTempSensitivityFpsPerF,
+    zeroTemperatureCelsius = zeroTemperatureCelsius,
+    zeroPressureHpa = zeroPressureHpa,
+    barrelTwistInches = barrelTwistInches,
+    bulletLengthInches = bulletLengthInches,
+    trueClickValueRatio = trueClickValueRatio,
+    defaultReticleId = defaultReticleId
 )
 

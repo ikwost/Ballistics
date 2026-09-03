@@ -71,6 +71,9 @@ class AppModuleKoinTest {
 
         val resetActiveCalibration: com.eli.testai.domain.usecase.ResetActiveCalibrationUseCase = koin.get()
         assertNotNull(resetActiveCalibration)
+
+        val sniperViewModel: com.eli.testai.feature.sniper.ui.SniperViewModel = koin.get()
+        assertNotNull(sniperViewModel)
     }
 }
 

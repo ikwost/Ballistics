@@ -18,8 +18,8 @@ import com.eli.testai.data.entity.TargetAnalysisEntity
         ShotTimerSessionEntity::class,
         ShotRecordEntity::class
     ],
-    version = 7,
-    exportSchema = false
+    version = 9,
+    exportSchema = true
 )
 abstract class TargetDatabase : RoomDatabase() {
 
@@ -95,6 +95,37 @@ abstract class TargetDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `dragModelName` TEXT NOT NULL DEFAULT 'G1'")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `powderTempSensitivityFpsPerF` REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroTemperatureCelsius` REAL NOT NULL DEFAULT 15.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroPressureHpa` REAL NOT NULL DEFAULT 1013.25")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `barrelTwistInches` REAL NOT NULL DEFAULT 10.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `bulletLengthInches` REAL NOT NULL DEFAULT 1.25")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `trueClickValueRatio` REAL NOT NULL DEFAULT 1.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `defaultReticleId` TEXT NOT NULL DEFAULT 'mil_dot'")
+            }
+        }
+
+        val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val cursor = db.query("PRAGMA table_info(`target_analyses`)")
+                var hasVelocityUnit = false
+                val nameIndex = cursor.getColumnIndex("name")
+                while (cursor.moveToNext()) {
+                    if (nameIndex != -1 && cursor.getString(nameIndex) == "velocityUnitName") {
+                        hasVelocityUnit = true
+                        break
+                    }
+                }
+                cursor.close()
+                if (!hasVelocityUnit) {
+                    db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `velocityUnitName` TEXT NOT NULL DEFAULT 'FEET_PER_SECOND'")
+                }
+            }
+        }
+
         @Volatile
         private var INSTANCE: TargetDatabase? = null
 
@@ -105,7 +136,7 @@ abstract class TargetDatabase : RoomDatabase() {
                     TargetDatabase::class.java,
                     "target_analysis_database"
                 )
-                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onOpen(db: SupportSQLiteDatabase) {
                         super.onOpen(db)

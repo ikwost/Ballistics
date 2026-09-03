@@ -11,14 +11,22 @@ enum class ThemeMode {
 enum class AppLanguage(val code: String) {
     SYSTEM(""),
     ENGLISH("en"),
-    UKRAINIAN("uk"),
-    GERMAN("de"),
-    FRENCH("fr"),
     SPANISH("es"),
-    ITALIAN("it"),
-    POLISH("pl"),
     PORTUGUESE("pt"),
-    TURKISH("tr")
+    FRENCH("fr"),
+    GERMAN("de"),
+    ITALIAN("it"),
+    RUSSIAN("ru"),
+    JAPANESE("ja"),
+    KOREAN("ko"),
+    CHINESE_SIMPLIFIED("zh-CN"),
+    ARABIC("ar"),
+    HINDI("hi"),
+    INDONESIAN("in"),
+    TURKISH("tr"),
+    VIETNAMESE("vi"),
+    POLISH("pl"),
+    UKRAINIAN("uk")
 }
 
 @Serializable

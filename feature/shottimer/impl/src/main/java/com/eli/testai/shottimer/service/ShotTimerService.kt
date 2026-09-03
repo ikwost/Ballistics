@@ -429,10 +429,10 @@ class ShotTimerService : Service(), KoinComponent {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Shot Timer Active Session",
+                getString(R.string.notification_channel_shot_timer),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Shows live status and shot count of active shooting drill"
+                description = getString(R.string.notification_channel_shot_timer_desc)
             }
             val manager = getSystemService(NotificationManager::class.java)
             manager?.createNotificationChannel(channel)
@@ -472,12 +472,12 @@ class ShotTimerService : Service(), KoinComponent {
         val contentText = "Shots: $shotCount | Time: ${String.format(java.util.Locale.US, "%.2f", seconds)}s"
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Shot Timer Active")
+            .setContentTitle(getString(R.string.notification_shot_timer_title))
             .setContentText(contentText)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentIntent(contentPendingIntent)
             .setOngoing(true)
-            .addAction(R.drawable.ic_launcher_foreground, "Stop", stopPendingIntent)
+            .addAction(R.drawable.ic_launcher_foreground, getString(R.string.notification_action_stop), stopPendingIntent)
             .build()
     }
 

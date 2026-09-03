@@ -29,5 +29,13 @@ data class TargetAnalysisEntity(
     val notes: String = "",
     val imageUri: String? = null,
     val isActive: Boolean = false,
-    val isSession: Boolean = false
+    val isSession: Boolean = false,
+    val dragModelName: String = "G1",
+    val powderTempSensitivityFpsPerF: Float = 0.0f,
+    val zeroTemperatureCelsius: Float = 15.0f,
+    val zeroPressureHpa: Float = 1013.25f,
+    val barrelTwistInches: Float = 10.0f,
+    val bulletLengthInches: Float = 1.25f,
+    val trueClickValueRatio: Float = 1.000f,
+    val defaultReticleId: String = "mil_dot"
 )

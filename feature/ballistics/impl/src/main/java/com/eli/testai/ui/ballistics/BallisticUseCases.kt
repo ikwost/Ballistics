@@ -12,5 +12,6 @@ data class BallisticUseCases(
     val calculateBallisticTrajectory: CalculateBallisticTrajectoryUseCase,
     val observeActiveProfile: ObserveActiveProfileUseCase,
     val observeUserSettings: ObserveUserSettingsUseCase,
-    val observeActiveCalibration: ObserveActiveCalibrationUseCase
+    val observeActiveCalibration: ObserveActiveCalibrationUseCase,
+    val resolveBallisticTrajectoryParams: com.eli.testai.domain.usecase.ResolveBallisticTrajectoryParamsUseCase = com.eli.testai.domain.usecase.ResolveBallisticTrajectoryParamsUseCase()
 )

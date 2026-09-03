@@ -41,6 +41,7 @@ import org.koin.androidx.compose.koinViewModel
 fun BallisticTableRoute(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onNavigateToSniperMode: (() -> Unit)? = null,
     viewModel: BallisticTableViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -59,6 +60,7 @@ fun BallisticTableRoute(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onNavigateBack = onNavigateBack,
+        onNavigateToSniperMode = onNavigateToSniperMode,
         onAction = viewModel::onAction,
         onShareTable = { state ->
             scope.launch {
@@ -76,7 +78,8 @@ fun BallisticTableScreen(
     onNavigateBack: () -> Unit,
     onAction: (BallisticTableUiAction) -> Unit,
     onShareTable: (BallisticTableUiState.Success) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onNavigateToSniperMode: (() -> Unit)? = null
 ) {
     BallisticBackground {
         Scaffold(
@@ -84,6 +87,7 @@ fun BallisticTableScreen(
             topBar = {
                 BallisticTableHeader(
                     onNavigateBack = onNavigateBack,
+                    onNavigateToSniperMode = onNavigateToSniperMode,
                     onShareTable = {
                         if (uiState is BallisticTableUiState.Success) {
                             onShareTable(uiState)

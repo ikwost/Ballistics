@@ -25,6 +25,10 @@ object UnitConverterUtil {
 
     fun convertMetersToYards(meters: Float): Float = meters * YARDS_PER_METER
 
+    fun yardsToMeters(yards: Float): Float = convertYardsToMeters(yards)
+
+    fun metersToYards(meters: Float): Float = convertMetersToYards(meters)
+
     fun inchesToCm(inches: Float): Float = inches * CM_PER_INCH
 
     fun cmToInches(cm: Float): Float = cm * INCHES_PER_CM

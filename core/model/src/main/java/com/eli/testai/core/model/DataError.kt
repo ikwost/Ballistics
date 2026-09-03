@@ -6,4 +6,11 @@ sealed interface DataError {
         WRITE_FAILED,
         NOT_FOUND
     }
+
+    enum class Network : DataError {
+        NO_INTERNET,
+        TIMEOUT,
+        SERVER_ERROR,
+        UNKNOWN
+    }
 }

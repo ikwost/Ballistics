@@ -23,7 +23,15 @@ data class ShootingProfile(
     val notes: String = "",
     val imageUri: String? = null,
     val isActive: Boolean = false,
-    val timestampEpochMillis: Long = System.currentTimeMillis()
+    val timestampEpochMillis: Long = System.currentTimeMillis(),
+    val dragModelName: String = "G1",
+    val powderTempSensitivityFpsPerF: Float = 0.0f,
+    val zeroTemperatureCelsius: Float = 15.0f,
+    val zeroPressureHpa: Float = 1013.25f,
+    val barrelTwistInches: Float = 10.0f,
+    val bulletLengthInches: Float = 1.25f,
+    val trueClickValueRatio: Float = 1.000f,
+    val defaultReticleId: String = "mil_dot"
 )
 
 val ShootingProfile.velocityUnit: VelocityUnit
@@ -51,5 +59,8 @@ val ShootingProfile.unitPreferences: UnitPreferences
 
 val ShootingProfile.unitSystem: MeasurementUnitSystem
     get() = unitPreferences.systemPreset
+
+val ShootingProfile.dragModel: DragModel
+    get() = runCatching { DragModel.valueOf(dragModelName) }.getOrDefault(DragModel.G1)
 
 

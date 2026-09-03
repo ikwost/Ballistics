@@ -38,8 +38,10 @@ class UpdateUnitPreferencesUseCase(
                 turretIncrementName = newUnits.turretIncrement.name,
                 velocityUnitName = newUnits.velocityUnit.name
             )
-            targetRepository.saveShootingProfile(updatedProfile)
-            targetRepository.setActiveShootingProfile(updatedProfile)
+            val saveResult = targetRepository.saveShootingProfile(updatedProfile)
+            if (saveResult is com.eli.testai.core.model.Result.Error) {
+                return
+            }
         }
 
         userSettingsRepository.updateSettings { current ->

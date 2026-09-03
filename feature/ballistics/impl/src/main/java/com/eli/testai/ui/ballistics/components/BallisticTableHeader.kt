@@ -16,12 +16,20 @@ import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 fun BallisticTableHeader(
     onNavigateBack: () -> Unit,
     onShareTable: () -> Unit,
+    onNavigateToSniperMode: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     BallisticSpecTopAppBar(
         title = stringResource(R.string.ballistic_table_title),
         onBackClick = onNavigateBack,
         actions = {
+            if (onNavigateToSniperMode != null) {
+                BallisticSpecIconButton(
+                    icon = BallisticIcons.Adjust,
+                    contentDescription = "Sniper Mode",
+                    onClick = onNavigateToSniperMode
+                )
+            }
             BallisticSpecIconButton(
                 icon = BallisticIcons.Share,
                 contentDescription = stringResource(R.string.share_table),

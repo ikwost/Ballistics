@@ -25,6 +25,7 @@ import com.eli.testai.core.designsystem.ui.theme.BallisticMotion
 import com.eli.testai.core.ui.AppSnackbarManager
 import com.eli.testai.core.ui.ObserveUserMessages
 import com.eli.testai.feature.hitfactor.ui.HitFactorScreen
+import com.eli.testai.feature.sniper.ui.SniperHudRoute
 import com.eli.testai.shottimer.ui.ShotTimerRoute
 import com.eli.testai.shottimer.ui.history.ShotTimerHistoryRoute
 import com.eli.testai.ui.ballistics.BallisticTableRoute
@@ -68,6 +69,8 @@ object AppDestinations {
         val initialShotsCount: Int = 0,
         val sessionId: String? = null
     ) : NavKey
+    @Serializable
+    data object SniperMode : NavKey
 
     fun fromIntent(intent: Intent?): NavKey {
         val data = intent?.dataString ?: return TargetAnalysis
@@ -75,6 +78,7 @@ object AppDestinations {
             data.contains("ballistics") -> BallisticTable
             data.contains("hitfactor") || data.contains("scoring") -> HitFactor()
             data.contains("shottimer") || data.contains("timer") -> ShotTimer
+            data.contains("sniper") -> SniperMode
             else -> TargetAnalysis
         }
     }
@@ -238,6 +242,9 @@ fun AppScreenNavigation(
                                 onNavigateBack = {
                                     backStack.removeLastOrNull()
                                 },
+                                onNavigateToSniperMode = {
+                                    backStack.add(AppDestinations.SniperMode)
+                                },
                                 viewModel = tableViewModel
                             )
                         }
@@ -336,6 +343,17 @@ fun AppScreenNavigation(
                                 sessionId = navKey.sessionId,
                                 onNavigateBack = {
                                     backStack.removeLastOrNull()
+                                }
+                            )
+                        }
+
+                        entry<AppDestinations.SniperMode> {
+                            SniperHudRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onOpenDrawer = {
+                                    scope.launch { drawerState.open() }
                                 }
                             )
                         }
