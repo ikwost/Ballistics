@@ -1,6 +1,8 @@
 package com.eli.testai.ui.target.util
 
+import android.Manifest
 import android.app.Activity
+import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -155,10 +157,37 @@ fun rememberTargetImageLaunchers(
         }
     }
 
+    val launchCamera: () -> Unit = {
+        try {
+            with(context) { TargetImageFileHelper.createCameraTempUri() }?.let { (photoFile, photoUri) ->
+                tempCameraUri = Uri.fromFile(photoFile)
+                cameraLauncher.launch(photoUri)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            notifyUser(AppSnackbar.Target.CameraPermissionRequired)
+        }
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted: Boolean ->
+        if (isGranted) {
+            launchCamera()
+        } else {
+            notifyUser(AppSnackbar.Target.CameraPermissionRequired)
+        }
+    }
+
     val onTakeCameraPhoto: () -> Unit = {
-        with(context) { TargetImageFileHelper.createCameraTempUri() }?.let { (photoFile, photoUri) ->
-            tempCameraUri = Uri.fromFile(photoFile)
-            cameraLauncher.launch(photoUri)
+        val hasCameraPermission = context.checkSelfPermission(
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (hasCameraPermission) {
+            launchCamera()
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
     }
 

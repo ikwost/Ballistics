@@ -412,6 +412,8 @@
     
     <string name="language_picker_sheet_title">App Language</string>
     <string name="language_picker_sheet_subtitle">Select your preferred application language</string>
+    <string name="language_search_hint">Search language, country, or code…</string>
+    <string name="language_search_empty">No matching languages found</string>
     <string name="top_bar_reorder_instruction">Press &amp; hold handle (≡) to drag, tap ▲▼ arrows, or tap items to swap order.</string>
     <string name="top_bar_swap_hint">Tap another item to swap position with \'%1$s\'</string>
     <string name="top_bar_badge_main">Top Bar (#%1$d)</string>
@@ -571,6 +573,7 @@
     <string name="shot_timer_drill_prefix">Drill: %1$s</string>
     <string name="shot_timer_share_cd">Share</string>
     <string name="shot_timer_permission_mic_required">Microphone permission is required for gunshot detection</string>
+    <string name="camera_permission_required">Camera permission is required to take photos</string>
     <string name="shot_timer_custom_notes_label">Custom Rifle Name / Notes (Optional)</string>
     <string name="shot_timer_start_new_confirm_title">Start New Drill?</string>
     <string name="shot_timer_start_new_confirm_desc">Current recorded splits will be cleared. Do you want to continue?</string>

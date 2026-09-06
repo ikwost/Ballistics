@@ -26,7 +26,21 @@ enum class AppLanguage(val code: String) {
     TURKISH("tr"),
     VIETNAMESE("vi"),
     POLISH("pl"),
-    UKRAINIAN("uk")
+    UKRAINIAN("uk"),
+    HEBREW("he");
+
+    companion object {
+        fun fromCode(code: String): AppLanguage {
+            val normalized = code.trim().lowercase()
+            val base = normalized.substringBefore("-").substringBefore("_")
+            return entries.firstOrNull {
+                it.code.equals(normalized, ignoreCase = true) ||
+                (it.code.isNotBlank() && it.code.equals(base, ignoreCase = true)) ||
+                (it == HEBREW && (base == "iw" || base == "he")) ||
+                (it == INDONESIAN && (base == "in" || base == "id"))
+            } ?: SYSTEM
+        }
+    }
 }
 
 @Serializable

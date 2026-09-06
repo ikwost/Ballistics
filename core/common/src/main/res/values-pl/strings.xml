@@ -408,8 +408,10 @@
     <string name="reset_defaults_dialog_title">ZresetowaÄ‡ wszystkie ustawienia?</string>
     <string name="reset_defaults_dialog_msg">Spowoduje to przywrÃ³cenie wszystkich preferencji (motyw, jednostki, pasek gÃ³rny i opcje pÅ‚Ã³tna) do wartoÅ›ci domyÅ›lnych.</string>
     
-    <string name="language_picker_sheet_title">JÄ™zyk aplikacji</string>
-    <string name="language_picker_sheet_subtitle">Wybierz preferowany jÄ™zyk aplikacji</string>
+    <string name="language_picker_sheet_title">Język aplikacji</string>
+    <string name="language_picker_sheet_subtitle">Wybierz preferowany język aplikacji</string>
+    <string name="language_search_hint">Szukaj języka, kraju lub kodu…</string>
+    <string name="language_search_empty">Nie znaleziono pasujących języków</string>
     <string name="top_bar_reorder_instruction">NaciÅ›nij i przytrzymaj uchwyt (â‰¡), aby przeciÄ…gnÄ…Ä‡, dotknij strzaÅ‚ek â–²â–¼ lub dotknij elementÃ³w, aby zamieniÄ‡ kolejnoÅ›Ä‡.</string>
     <string name="top_bar_swap_hint">Dotknij innego elementu, aby zamieniÄ‡ miejscami z \'%1$s\'</string>
     <string name="top_bar_badge_main">Pasek gÅ‚Ã³wny (#%1$d)</string>

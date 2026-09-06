@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BallisticSpec</string>
     <string name="app_title">BallisticSpec</string>
@@ -413,6 +413,8 @@
     
     <string name="language_picker_sheet_title">لغة التطبيق</string>
     <string name="language_picker_sheet_subtitle">حدد لغة التطبيق المفضلة لديك</string>
+    <string name="language_search_hint">البحث عن اللغة أو الدولة أو الرمز…</string>
+    <string name="language_search_empty">لم يتم العثور على لغات مطابقة</string>
     <string name="top_bar_reorder_instruction">اضغط مع الاستمرار على المقبض (≡) للسحب، أو انقر فوق أسهم ▲▼، أو انقر فوق العناصر لتبديل الترتيب.</string>
     <string name="top_bar_swap_hint">انقر فوق عنصر آخر لتبديل الموضع مع \'%1$s\'</string>
     <string name="top_bar_badge_main">الشريط العلوي (#%1$d)</string>

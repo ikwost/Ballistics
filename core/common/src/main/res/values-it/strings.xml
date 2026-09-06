@@ -412,6 +412,8 @@
     
     <string name="language_picker_sheet_title">Lingua App</string>
     <string name="language_picker_sheet_subtitle">Seleziona la tua lingua preferita per l\'applicazione</string>
+    <string name="language_search_hint">Cerca lingua, paese o codice…</string>
+    <string name="language_search_empty">Nessuna lingua corrispondente trovata</string>
     <string name="top_bar_reorder_instruction">Tieni premuto la maniglia (≡) per trascinare, tocca le frecce ▲▼, o tocca gli elementi per scambiare l\'ordine.</string>
     <string name="top_bar_swap_hint">Tocca un altro elemento per scambiare posizione con \'%1$s\'</string>
     <string name="top_bar_badge_main">Barra Superiore (#%1$d)</string>

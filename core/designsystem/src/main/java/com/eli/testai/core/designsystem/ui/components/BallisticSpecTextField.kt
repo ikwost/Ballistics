@@ -73,6 +73,7 @@ fun BallisticSpecTextField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    textFieldModifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
     unit: String? = null,
@@ -192,7 +193,9 @@ fun BallisticSpecTextField(
         OutlinedTextField(
             value = value,
             onValueChange = handleValueChange,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(textFieldModifier),
             enabled = enabled,
             readOnly = readOnly,
             singleLine = singleLine,

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.testai.core.designsystem.ui.theme.BallisticBackground
@@ -28,7 +29,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val viewModel: MainActivityViewModel = koinViewModel()
-            val userSettings by viewModel.userSettings.collectAsStateWithLifecycle()
+            val userSettingsNullable by viewModel.userSettings.collectAsStateWithLifecycle()
+            val userSettings = userSettingsNullable ?: return@setContent
             val isDark = when (userSettings.themeMode) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
@@ -65,7 +67,7 @@ class MainActivity : ComponentActivity() {
                 AppLanguageManager.applyLanguage(this@MainActivity, userSettings.language)
             }
 
-            val startDestination = viewModel.resolveDeepLink(intent)
+            val startDestination = remember { viewModel.resolveDeepLink(intent) }
 
             TestAiTheme(darkTheme = isDark) {
                 BallisticBackground(modifier = Modifier.fillMaxSize()) {

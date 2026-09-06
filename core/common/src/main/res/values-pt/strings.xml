@@ -414,6 +414,8 @@
 
     <string name="language_picker_sheet_title">Idioma do Aplicativo</string>
     <string name="language_picker_sheet_subtitle">Selecione o idioma de sua preferência para o aplicativo</string>
+    <string name="language_search_hint">Buscar idioma, país ou código…</string>
+    <string name="language_search_empty">Nenhum idioma correspondente encontrado</string>
     <string name="top_bar_reorder_instruction">Pressione &amp; segure a alça (≡) para arrastar, toque nas setas ▲▼ ou toque nos itens para trocar a ordem.</string>
     <string name="top_bar_swap_hint">Toque em outro item para trocar de posição com \'%1$s\'</string>
     <string name="top_bar_badge_main">Barra Superior (#%1$d)</string>

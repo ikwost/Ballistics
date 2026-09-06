@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
@@ -85,6 +86,7 @@ object BallisticIcons {
     val AspectRatio = Icons.Default.AspectRatio
     val ZoomOutMap = Icons.Default.ZoomOutMap
     val Share = Icons.Default.Share
+    val Search = Icons.Default.Search
 
     // Core Domain Features
     val Analytics = Icons.Default.Analytics

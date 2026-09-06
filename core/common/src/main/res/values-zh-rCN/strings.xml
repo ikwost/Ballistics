@@ -413,6 +413,8 @@
     
     <string name="language_picker_sheet_title">应用语言</string>
     <string name="language_picker_sheet_subtitle">选择您偏好的应用语言</string>
+    <string name="language_search_hint">搜索语言、国家或代码…</string>
+    <string name="language_search_empty">未找到匹配的语言</string>
     <string name="top_bar_reorder_instruction">长按拖动手柄 (≡) 拖动，点击 ▲▼ 箭头，或点击项目以交换顺序。</string>
     <string name="top_bar_swap_hint">点击另一项目以与 \'%1$s\' 交换位置</string>
     <string name="top_bar_badge_main">顶栏 (#%1$d)</string>

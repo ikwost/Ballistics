@@ -412,6 +412,8 @@
     
     <string name="language_picker_sheet_title">Язык Приложения</string>
     <string name="language_picker_sheet_subtitle">Выберите предпочитаемый язык приложения</string>
+    <string name="language_search_hint">Поиск языка, страны или кода…</string>
+    <string name="language_search_empty">Языки не найдены</string>
     <string name="top_bar_reorder_instruction">Нажмите и удерживайте маркер (≡) для перетаскивания, используйте стрелки ▲▼ или коснитесь элементов для изменения порядка.</string>
     <string name="top_bar_swap_hint">Коснитесь другого элемента, чтобы поменять местами с \'%1$s\'</string>
     <string name="top_bar_badge_main">Верхняя Панель (#%1$d)</string>

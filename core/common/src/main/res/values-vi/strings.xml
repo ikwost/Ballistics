@@ -410,8 +410,10 @@
     <string name="reset_defaults_dialog_title">Reset All Settings?</string>
     <string name="reset_defaults_dialog_msg">This will restore all preferences (theme, units, top bar items, and canvas options) to factory defaults.</string>
     
-    <string name="language_picker_sheet_title">App Language</string>
-    <string name="language_picker_sheet_subtitle">Select your preferred application language</string>
+    <string name="language_picker_sheet_title">Ngôn ngữ ứng dụng</string>
+    <string name="language_picker_sheet_subtitle">Chọn ngôn ngữ ứng dụng ưa thích của bạn</string>
+    <string name="language_search_hint">Tìm ngôn ngữ, quốc gia hoặc mã…</string>
+    <string name="language_search_empty">Không tìm thấy ngôn ngữ phù hợp</string>
     <string name="top_bar_reorder_instruction">Press &amp; hold handle (≡) to drag, tap ▲▼ arrows, or tap items to swap order.</string>
     <string name="top_bar_swap_hint">Tap another item to swap position with \'%1$s\'</string>
     <string name="top_bar_badge_main">Top Bar (#%1$d)</string>

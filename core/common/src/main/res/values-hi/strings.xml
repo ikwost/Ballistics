@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BallisticSpec</string>
     <string name="app_title">BallisticSpec</string>
@@ -371,8 +371,10 @@
     <string name="btn_reset_defaults">Reset All सेटिंग्स to Defaults</string>
     <string name="reset_defaults_dialog_title">Reset All सेटिंग्स?</string>
     <string name="reset_defaults_dialog_msg">This will restore all preferences (theme, units, top bar items, and canvas विकल्प) to factory defaults.</string>
-    <string name="language_picker_sheet_title">App Language</string>
-    <string name="language_picker_sheet_subtitle">चुनें your preferred application language</string>
+    <string name="language_picker_sheet_title">ऐप की भाषा</string>
+    <string name="language_picker_sheet_subtitle">अपनी पसंदीदा एप्लिकेशन भाषा चुनें</string>
+    <string name="language_search_hint">भाषा, देश या कोड खोजें…</string>
+    <string name="language_search_empty">कोई मेल खाती भाषा नहीं मिली</string>
     <string name="top_bar_reorder_instruction">Press &amp; hold handle (â‰¡) to drag, tap â–²â–¼ arrows, or tap items to swap order.</string>
     <string name="top_bar_swap_hint">Tap another item to swap position with \'%1$s\'</string>
     <string name="top_bar_badge_main">Top Bar (#%1$d)</string>

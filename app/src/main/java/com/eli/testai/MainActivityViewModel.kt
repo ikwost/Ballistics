@@ -17,11 +17,11 @@ class MainActivityViewModel(
     useCases: MainActivityUseCases
 ) : ViewModel() {
 
-    val userSettings: StateFlow<UserSettings> = useCases.observeUserSettings()
+    val userSettings: StateFlow<UserSettings?> = useCases.observeUserSettings()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = UserSettings()
+            initialValue = null
         )
 
     private val _deepLinkEvents = MutableSharedFlow<NavKey>(extraBufferCapacity = 1)
@@ -32,7 +32,7 @@ class MainActivityViewModel(
     }
 
     fun handleNewIntent(intent: Intent?) {
-        val dest = AppDestinations.fromIntent(intent)
+        val dest = AppDestinations.fromIntentOrNull(intent) ?: return
         _deepLinkEvents.tryEmit(dest)
     }
 }

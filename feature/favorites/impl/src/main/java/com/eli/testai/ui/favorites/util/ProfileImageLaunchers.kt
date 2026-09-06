@@ -1,6 +1,9 @@
 package com.eli.testai.ui.favorites.util
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.eli.testai.core.common.R
 import com.eli.testai.data.util.TargetImageFileHelper
 import com.eli.testai.ui.favorites.AddEditProfileUiAction
 import kotlinx.coroutines.launch
@@ -60,12 +64,47 @@ fun rememberProfileImageLaunchers(
         }
     }
 
+    val launchCamera: () -> Unit = {
+        try {
+            val tempPair = with(context) { TargetImageFileHelper.createCameraTempUri() }
+            if (tempPair != null) {
+                val (photoFile, photoUri) = tempPair
+                tempCameraUri = Uri.fromFile(photoFile)
+                cameraLauncher.launch(photoUri)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Toast.makeText(
+                context,
+                context.getString(R.string.camera_permission_required),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted: Boolean ->
+        if (isGranted) {
+            launchCamera()
+        } else {
+            Toast.makeText(
+                context,
+                context.getString(R.string.camera_permission_required),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
     val onTakeCameraPhoto: () -> Unit = {
-        val tempPair = with(context) { TargetImageFileHelper.createCameraTempUri() }
-        if (tempPair != null) {
-            val (photoFile, photoUri) = tempPair
-            tempCameraUri = Uri.fromFile(photoFile)
-            cameraLauncher.launch(photoUri)
+        val hasCameraPermission = context.checkSelfPermission(
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (hasCameraPermission) {
+            launchCamera()
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
     }
 

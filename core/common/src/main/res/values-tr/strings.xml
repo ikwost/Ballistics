@@ -413,6 +413,8 @@
     
     <string name="language_picker_sheet_title">Uygulama Dili</string>
     <string name="language_picker_sheet_subtitle">Tercih ettiğiniz uygulama dilini seçin</string>
+    <string name="language_search_hint">Dil, ülke veya kod ara…</string>
+    <string name="language_search_empty">Eşleşen dil bulunamadı</string>
     <string name="top_bar_reorder_instruction">Sürüklemek için tutamaca (≡) basılı tutun, sıralamayı değiştirmek için ▲▼ oklarına veya öğelere dokunun.</string>
     <string name="top_bar_swap_hint">Konumunu \'%1$s\' ile değiştirmek için başka bir öğeye dokunun</string>
     <string name="top_bar_badge_main">Üst Çubuk (#%1$d)</string>

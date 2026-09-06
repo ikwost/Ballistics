@@ -1,5 +1,8 @@
 package com.eli.testai.core.designsystem.ui.components
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -71,6 +74,12 @@ fun BallisticSpecBottomSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(maxHeightModifier)
+                .animateContentSize(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioNoBouncy,
+                        stiffness = Spring.StiffnessMediumLow
+                    )
+                )
                 .padding(horizontal = 20.dp)
                 .padding(top = 8.dp, bottom = 28.dp)
         ) {

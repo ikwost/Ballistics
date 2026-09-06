@@ -415,6 +415,8 @@
     
     <string name="language_picker_sheet_title">Мова застосунку</string>
     <string name="language_picker_sheet_subtitle">Виберіть бажану мову застосунку</string>
+    <string name="language_search_hint">Пошук мови, країни чи коду…</string>
+    <string name="language_search_empty">Мов не знайдено</string>
     <string name="top_bar_reorder_instruction">Натисніть і утримуйте маркер (≡) для перетягування, торкайтеся стрілок ▲▼, або натисніть на елементи для зміни порядку.</string>
     <string name="top_bar_swap_hint">Торкніться іншого елемента, щоб помінятися місцями з \'%1$s\'</string>
     <string name="top_bar_badge_main">Верхня панель (#%1$d)</string>

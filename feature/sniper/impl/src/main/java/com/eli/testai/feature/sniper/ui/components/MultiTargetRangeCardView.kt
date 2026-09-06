@@ -1,36 +1,28 @@
 package com.eli.testai.feature.sniper.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.GpsFixed
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,11 +30,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecDialog
+import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
+import com.eli.testai.core.designsystem.ui.theme.withTabularDigits
 import com.eli.testai.core.model.RangeCardTarget
 import com.eli.testai.domain.util.UnitConverterUtil
 import kotlin.math.roundToInt
@@ -50,6 +46,9 @@ import kotlin.math.roundToInt
 /**
  * Multi-Target Engagement Matrix / DOPE Range Card.
  * Displays up to 10 sequential targets with immediate 1-tap elevation/wind dialing solutions.
+ * 2-Row card structure:
+ * - Row 1: Target Name, Distance & Incline badge, and Delete action.
+ * - Row 2: Prominent Elevation callout pill & Wind callout pill side-by-side.
  */
 @Composable
 fun MultiTargetRangeCardView(
@@ -67,7 +66,7 @@ fun MultiTargetRangeCardView(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+                .padding(horizontal = 4.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -78,26 +77,27 @@ fun MultiTargetRangeCardView(
                 color = MaterialTheme.colorScheme.primary
             )
 
-            FilledTonalButton(
+            BallisticSpecButton(
+                text = "Add Target",
                 onClick = { showAddDialog = true },
-                enabled = targets.size < 10
-            ) {
-                Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text("Add Target", style = MaterialTheme.typography.labelSmall)
-            }
+                icon = Icons.Default.Add,
+                variant = BallisticSpecButtonVariant.TONAL,
+                enabled = targets.size < 10,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+            )
         }
 
         if (targets.isEmpty()) {
-            Surface(
+            BallisticSpecCard(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    .padding(vertical = 8.dp),
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
             ) {
                 Column(
-                    modifier = Modifier.padding(24.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Icon(
@@ -110,6 +110,7 @@ fun MultiTargetRangeCardView(
                     Text(
                         text = "No targets programmed",
                         style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
@@ -133,29 +134,46 @@ fun MultiTargetRangeCardView(
                     }
 
                     val sol = target.solution
-                    val elevText = if (sol != null) "${"%.1f".format(sol.elevationMil)} MIL (${sol.dialClicksElevation} clk)" else "---"
-                    val windText = if (sol != null) "${"%.1f".format(sol.windageMilAvg)} MIL" else "---"
+                    val elevText = if (sol != null) {
+                        "${"%.1f".format(sol.elevationMil)} MIL (${sol.dialClicksElevation} clk)"
+                    } else {
+                        "---"
+                    }
+                    val windText = if (sol != null) {
+                        "${"%.1f".format(sol.windageMilAvg)} MIL"
+                    } else {
+                        "---"
+                    }
 
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelectTarget(target.id) },
-                        shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
-                            else MaterialTheme.colorScheme.surfaceContainer
-                        ),
-                        border = if (isActive) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null
+                    BallisticSpecCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { onSelectTarget(target.id) },
+                        containerColor = if (isActive) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.22f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainer
+                        },
+                        border = if (isActive) {
+                            BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
+                        } else {
+                            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                        }
                     ) {
-                        Row(
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(12.dp)
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
+                            // Row 1: Target Identity + Distance Badge + Delete Action
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                ) {
                                     Text(
                                         text = target.name,
                                         style = MaterialTheme.typography.titleMedium,
@@ -163,47 +181,107 @@ fun MultiTargetRangeCardView(
                                         color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = distLabel,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = if (isActive) {
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                                        } else {
+                                            MaterialTheme.colorScheme.surfaceContainerHigh
+                                        }
+                                    ) {
+                                        Text(
+                                            text = distLabel,
+                                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                        )
+                                    }
                                     if (target.lookAngleDegrees != 0f) {
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
                                             text = "(${target.lookAngleDegrees.toInt()}°)",
-                                            style = MaterialTheme.typography.labelSmall,
+                                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
                                             color = MaterialTheme.colorScheme.outline
                                         )
                                     }
                                 }
+
+                                IconButton(
+                                    onClick = { onDeleteTarget(target.id) },
+                                    modifier = Modifier.size(28.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = "Delete target",
+                                        tint = MaterialTheme.colorScheme.outline,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
                             }
 
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(
-                                    text = "ELEV: $elevText",
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = "WIND: $windText",
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 12.sp,
-                                    color = Color(0xFF0288D1)
-                                )
-                            }
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                            IconButton(onClick = { onDeleteTarget(target.id) }) {
-                                Icon(
-                                    imageVector = Icons.Default.Delete,
-                                    contentDescription = "Delete target",
-                                    tint = MaterialTheme.colorScheme.outline,
-                                    modifier = Modifier.size(18.dp)
-                                )
+                            // Row 2: 2-Pill DOPE Callouts (Elevation & Windage)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                // Elevation Pill
+                                Surface(
+                                    modifier = Modifier.weight(1f),
+                                    shape = MaterialTheme.shapes.small,
+                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            text = "ELEV",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                        Text(
+                                            text = elevText,
+                                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                                            fontFamily = FontFamily.Monospace,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    }
+                                }
+
+                                // Windage Pill
+                                Surface(
+                                    modifier = Modifier.weight(1f),
+                                    shape = MaterialTheme.shapes.small,
+                                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.35f),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.3f))
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            text = "WIND",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.tertiary
+                                        )
+                                        Text(
+                                            text = windText,
+                                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                                            fontFamily = FontFamily.Monospace,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -217,51 +295,51 @@ fun MultiTargetRangeCardView(
         var distInput by remember { mutableStateOf("500") }
         var angleInput by remember { mutableStateOf("0") }
 
-        AlertDialog(
+        BallisticSpecDialog(
             onDismissRequest = { showAddDialog = false },
-            title = { Text("Add Target Stage") },
-            text = {
-                Column {
-                    OutlinedTextField(
-                        value = nameInput,
-                        onValueChange = { nameInput = it },
-                        label = { Text("Target Name (e.g. T1, Alpha Plate)") },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = distInput,
-                        onValueChange = { distInput = it },
-                        label = { Text("Distance (${if (isMetric) "meters" else "yards"})") },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = angleInput,
-                        onValueChange = { angleInput = it },
-                        label = { Text("Look Angle / Incline (degrees)") },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+            title = "Add Target Stage",
+            icon = BallisticIcons.Target,
+            confirmText = "Add",
+            onConfirm = {
+                val rawDist = distInput.toFloatOrNull() ?: 500f
+                val distMeters = if (isMetric) rawDist else UnitConverterUtil.convertYardsToMeters(rawDist)
+                val angle = angleInput.toFloatOrNull() ?: 0f
+                onAddTarget(nameInput, distMeters, angle)
+                showAddDialog = false
             },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val rawDist = distInput.toFloatOrNull() ?: 500f
-                        val distMeters = if (isMetric) rawDist else UnitConverterUtil.convertYardsToMeters(rawDist)
-                        val angle = angleInput.toFloatOrNull() ?: 0f
-                        onAddTarget(nameInput, distMeters, angle)
-                        showAddDialog = false
-                    }
-                ) {
-                    Text("Add")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showAddDialog = false }) {
-                    Text("Cancel")
-                }
+            dismissText = "Cancel",
+            onDismiss = { showAddDialog = false }
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .imePadding()
+            ) {
+                OutlinedTextField(
+                    value = nameInput,
+                    onValueChange = { nameInput = it },
+                    label = { Text("Target Name (e.g. T1, Alpha)") },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = distInput,
+                    onValueChange = { distInput = it },
+                    label = { Text("Distance (${if (isMetric) "meters" else "yards"})") },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = angleInput,
+                    onValueChange = { angleInput = it },
+                    label = { Text("Look Angle / Incline (degrees)") },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
-        )
+        }
     }
 }
+

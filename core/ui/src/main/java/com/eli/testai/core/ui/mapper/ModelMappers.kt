@@ -51,6 +51,7 @@ val AppLanguage.displayName: String
         AppLanguage.VIETNAMESE -> "Vietnamese"
         AppLanguage.POLISH -> "Polish"
         AppLanguage.UKRAINIAN -> "Ukrainian"
+        AppLanguage.HEBREW -> "Hebrew"
     }
 
 val AppLanguage.nativeName: String
@@ -73,6 +74,7 @@ val AppLanguage.nativeName: String
         AppLanguage.VIETNAMESE -> "Tiếng Việt"
         AppLanguage.POLISH -> "Polski"
         AppLanguage.UKRAINIAN -> "Українська"
+        AppLanguage.HEBREW -> "עברית"
     }
 
 val AppLanguage.flagEmoji: String
@@ -95,6 +97,7 @@ val AppLanguage.flagEmoji: String
         AppLanguage.VIETNAMESE -> "🇻🇳"
         AppLanguage.POLISH -> "🇵🇱"
         AppLanguage.UKRAINIAN -> "🇺🇦"
+        AppLanguage.HEBREW -> "🇮🇱"
     }
 
 val MeasurementUnitSystem.displayName: String

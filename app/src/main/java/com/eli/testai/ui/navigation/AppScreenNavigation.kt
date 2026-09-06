@@ -73,13 +73,20 @@ object AppDestinations {
     data object SniperMode : NavKey
 
     fun fromIntent(intent: Intent?): NavKey {
-        val data = intent?.dataString ?: return TargetAnalysis
+        return fromIntentOrNull(intent) ?: TargetAnalysis
+    }
+
+    fun fromIntentOrNull(intent: Intent?): NavKey? {
+        val data = intent?.dataString?.takeIf { it.isNotBlank() } ?: return null
         return when {
             data.contains("ballistics") -> BallisticTable
             data.contains("hitfactor") || data.contains("scoring") -> HitFactor()
             data.contains("shottimer") || data.contains("timer") -> ShotTimer
             data.contains("sniper") -> SniperMode
-            else -> TargetAnalysis
+            data.contains("favorites") || data.contains("profiles") -> Favorites
+            data.contains("settings") -> Settings
+            data.contains("target") -> TargetAnalysis
+            else -> null
         }
     }
 }

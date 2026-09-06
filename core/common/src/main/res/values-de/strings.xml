@@ -404,6 +404,8 @@
     
     <string name="language_picker_sheet_title">App-Sprache</string>
     <string name="language_picker_sheet_subtitle">Wählen Sie Ihre bevorzugte Sprache aus</string>
+    <string name="language_search_hint">Sprache, Land oder Code suchen…</string>
+    <string name="language_search_empty">Keine passenden Sprachen gefunden</string>
     <string name="top_bar_reorder_instruction">Griff (≡) gedrückt halten zum Ziehen, ▲▼ antippen oder Elemente antippen, um Reihenfolge zu tauschen.</string>
     <string name="top_bar_swap_hint">Anderes Element antippen, um Position mit \'%1$s\' zu tauschen</string>
     <string name="top_bar_badge_main">Obere Leiste (#%1$d)</string>

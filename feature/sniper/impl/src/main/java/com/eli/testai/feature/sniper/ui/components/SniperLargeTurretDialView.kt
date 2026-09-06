@@ -5,7 +5,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,20 +16,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import com.eli.testai.core.ui.mapper.displayName
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,6 +41,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.theme.withTabularDigits
 import com.eli.testai.core.model.SniperFiringSolution
 import kotlin.math.PI
 import kotlin.math.abs
@@ -51,7 +53,7 @@ import kotlin.math.sin
 
 /**
  * High-Visibility Tactical Turret Dial View for physical scope adjustments.
- * Ideal for chassis-mounted or benchrest devices where the shooter dials physical scope turrets.
+ * Responsive knob scaling for middle to large screens, chassis-mounted or benchrest use.
  */
 @Composable
 fun SniperLargeTurretDialView(
@@ -81,29 +83,26 @@ fun SniperLargeTurretDialView(
     val windGustClicks = solution?.dialClicksWindageGust ?: 0
     val windGustAngle = if (isMil) (solution?.windageMilGust ?: 0f) else (solution?.windageMoaGust ?: 0f)
 
-    Card(
+    val turretLabel = when (solution?.turretIncrement) {
+        com.eli.testai.core.model.TurretIncrement.MOA_QUARTER -> "1/4 MOA"
+        com.eli.testai.core.model.TurretIncrement.MOA_HALF -> "1/2 MOA"
+        com.eli.testai.core.model.TurretIncrement.MOA_EIGHTH -> "1/8 MOA"
+        com.eli.testai.core.model.TurretIncrement.MIL_TENTH -> "0.1 MIL"
+        com.eli.testai.core.model.TurretIncrement.MIL_HALF_TENTH -> "0.05 MIL"
+        else -> if (isMil) "0.1 MIL" else "1/4 MOA"
+    }
+
+    BallisticSpecCard(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-        ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+        containerColor = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Header
-            val turretLabel = when (solution?.turretIncrement) {
-                com.eli.testai.core.model.TurretIncrement.MOA_QUARTER -> "1/4 MOA"
-                com.eli.testai.core.model.TurretIncrement.MOA_HALF -> "1/2 MOA"
-                com.eli.testai.core.model.TurretIncrement.MOA_EIGHTH -> "1/8 MOA"
-                com.eli.testai.core.model.TurretIncrement.MIL_TENTH -> "0.1 MIL"
-                com.eli.testai.core.model.TurretIncrement.MIL_HALF_TENTH -> "0.05 MIL"
-                else -> if (isMil) "0.1 MIL" else "1/4 MOA"
-            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -115,11 +114,17 @@ fun SniperLargeTurretDialView(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Text(
-                    text = "$turretLabel Clicks",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                ) {
+                    Text(
+                        text = "$turretLabel Clicks",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -127,7 +132,7 @@ fun SniperLargeTurretDialView(
             // Dual Turret Dials: Elevation (Primary) and Windage (Secondary)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 // Elevation Turret Knob
                 TurretKnobCard(
@@ -169,18 +174,22 @@ fun SniperLargeTurretDialView(
             }
 
             Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
-            Spacer(modifier = Modifier.height(8.dp))
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+                thickness = 1.dp
+            )
+            Spacer(modifier = Modifier.height(10.dp))
 
-            // Zero Reset / Status Bar
+            // Status Bar & Quick Reset
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    val statusIcon = if (isElevationDialed && isWindageDialed) Icons.Default.CheckCircle else Icons.Default.RestartAlt
-                    val statusTint = if (isElevationDialed && isWindageDialed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                    val allDialed = isElevationDialed && isWindageDialed
+                    val statusIcon = if (allDialed) Icons.Default.CheckCircle else Icons.Default.RestartAlt
+                    val statusTint = if (allDialed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
                     Icon(
                         imageVector = statusIcon,
                         contentDescription = null,
@@ -189,7 +198,7 @@ fun SniperLargeTurretDialView(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (isElevationDialed && isWindageDialed) "All Turrets Dialed" else "Ready to Dial",
+                        text = if (allDialed) "All Turrets Dialed" else "Ready to Dial",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = statusTint
@@ -204,9 +213,9 @@ fun SniperLargeTurretDialView(
                             view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
                         },
                         colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                         ),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Text("Reset Turrets", style = MaterialTheme.typography.labelSmall)
                     }
@@ -229,17 +238,25 @@ private fun TurretKnobCard(
     onToggleDialed: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val borderColor = if (isDialed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
-    val bgColor = if (isDialed) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainer
+    val borderColor = if (isDialed) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
+    }
+    val bgColor = if (isDialed) {
+        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f)
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    }
 
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = bgColor,
-        border = BorderStroke(1.5.dp, borderColor)
+        border = BorderStroke(1.dp, borderColor)
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -249,87 +266,93 @@ private fun TurretKnobCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
-            // Stylized Tactical Knob Ring
-            Box(
-                modifier = Modifier.size(90.dp),
+            // Responsive Tactical Knob Ring
+            BoxWithConstraints(
+                modifier = Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
+                val knobDiameter = (maxWidth * 0.65f).coerceIn(70.dp, 88.dp)
                 val primaryColor = MaterialTheme.colorScheme.primary
                 val outlineColor = MaterialTheme.colorScheme.outlineVariant
 
-                Canvas(modifier = Modifier.size(90.dp)) {
-                    val center = Offset(size.width / 2f, size.height / 2f)
-                    val radius = size.minDimension / 2f - 4.dp.toPx()
+                Box(
+                    modifier = Modifier.size(knobDiameter),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Canvas(modifier = Modifier.size(knobDiameter)) {
+                        val center = Offset(size.width / 2f, size.height / 2f)
+                        val radius = size.minDimension / 2f - 3.dp.toPx()
 
-                    // Outer dial body
-                    drawCircle(
-                        color = outlineColor.copy(alpha = 0.4f),
-                        radius = radius,
-                        center = center,
-                        style = Stroke(width = 3.dp.toPx())
-                    )
+                        // Outer dial body
+                        drawCircle(
+                            color = outlineColor.copy(alpha = 0.35f),
+                            radius = radius,
+                            center = center,
+                            style = Stroke(width = 2.5.dp.toPx())
+                        )
 
-                    // 12 Knurled Gripping Grooves
-                    for (i in 0 until 12) {
-                        val angle = (i * 30.0 - 90.0) * (PI / 180.0)
-                        val outerX = center.x + radius * cos(angle).toFloat()
-                        val outerY = center.y + radius * sin(angle).toFloat()
-                        val innerX = center.x + (radius - 5.dp.toPx()) * cos(angle).toFloat()
-                        val innerY = center.y + (radius - 5.dp.toPx()) * sin(angle).toFloat()
+                        // 12 Knurled Gripping Grooves
+                        for (i in 0 until 12) {
+                            val angle = (i * 30.0 - 90.0) * (PI / 180.0)
+                            val outerX = center.x + radius * cos(angle).toFloat()
+                            val outerY = center.y + radius * sin(angle).toFloat()
+                            val innerX = center.x + (radius - 4.dp.toPx()) * cos(angle).toFloat()
+                            val innerY = center.y + (radius - 4.dp.toPx()) * sin(angle).toFloat()
 
-                        drawLine(
-                            color = outlineColor,
-                            start = Offset(innerX, innerY),
-                            end = Offset(outerX, outerY),
-                            strokeWidth = 1.5.dp.toPx(),
-                            cap = StrokeCap.Round
+                            drawLine(
+                                color = outlineColor.copy(alpha = 0.7f),
+                                start = Offset(innerX, innerY),
+                                end = Offset(outerX, outerY),
+                                strokeWidth = 1.5.dp.toPx(),
+                                cap = StrokeCap.Round
+                            )
+                        }
+
+                        // Progress arc indicating fraction of revolution
+                        val fraction = (clicks % 100) / 100f
+                        drawArc(
+                            color = primaryColor,
+                            startAngle = -90f,
+                            sweepAngle = fraction * 360f,
+                            useCenter = false,
+                            topLeft = Offset(center.x - radius, center.y - radius),
+                            size = androidx.compose.ui.geometry.Size(radius * 2f, radius * 2f),
+                            style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round)
                         )
                     }
 
-                    // Progress arc indicating fraction of revolution
-                    val fraction = (clicks % 100) / 100f
-                    drawArc(
-                        color = primaryColor,
-                        startAngle = -90f,
-                        sweepAngle = fraction * 360f,
-                        useCenter = false,
-                        topLeft = Offset(center.x - radius, center.y - radius),
-                        size = androidx.compose.ui.geometry.Size(radius * 2f, radius * 2f),
-                        style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round)
-                    )
-                }
-
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        text = direction,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Black,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "$clicks",
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Black,
-                        fontFamily = FontFamily.Monospace,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = "CLK",
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = direction,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Black,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = "$clicks",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Black,
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "CLK",
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
-            // Angle representation
+            // Angle representation with tabular digits
             Text(
                 text = "${"%.1f".format(angularValue)} $angularUnit",
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleSmall.withTabularDigits(),
                 fontWeight = FontWeight.ExtraBold,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.primary
@@ -337,35 +360,28 @@ private fun TurretKnobCard(
 
             Text(
                 text = revLabel,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmall.withTabularDigits(),
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Text(
                 text = subLabel,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmall.withTabularDigits(),
                 color = MaterialTheme.colorScheme.outline
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             // "Dialed" Toggle Button
-            FilledTonalButton(
+            BallisticSpecButton(
+                text = if (isDialed) "DIALED ✓" else "TAP DIALED",
                 onClick = onToggleDialed,
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = if (isDialed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                ),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                variant = if (isDialed) BallisticSpecButtonVariant.PRIMARY else BallisticSpecButtonVariant.TONAL,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                 shape = CircleShape
-            ) {
-                Text(
-                    text = if (isDialed) "DIALED ✓" else "TAP DIALED",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isDialed) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            )
         }
     }
 }
+

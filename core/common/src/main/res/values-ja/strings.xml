@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BallisticSpec</string>
     <string name="app_title">BallisticSpec</string>
@@ -405,17 +405,16 @@
     
     <string name="include_export_summary_label">ã‚¨ã‚¯ã‚¹ãƒãƒ¼ãƒˆç”»åƒã«ã‚µãƒžãƒªãƒ¼ã‚«ãƒ¼ãƒ‰ã‚’å«ã‚ã‚‹</string>
     <string name="include_export_summary_desc">å…±æœ‰ã•ã‚Œã‚‹ã‚¿ãƒ¼ã‚²ãƒƒãƒˆå†™çœŸã®ä¸Šéƒ¨ã«ã€ãƒ©ã‚¤ãƒ•ãƒ«ã¨ã‚°ãƒ«ãƒ¼ãƒ—ã®ã‚µãƒžãƒªãƒ¼ãƒ˜ãƒƒãƒ€ãƒ¼ã‚’æ·»ä»˜ã—ã¾ã™</string>
+
     
-    <string name="btn_reset_defaults">ã™ã¹ã¦ã®è¨­å®šã‚’ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã«ãƒªã‚»ãƒƒãƒˆ</string>
-    <string name="reset_defaults_dialog_title">ã™ã¹ã¦ã®è¨­å®šã‚’ãƒªã‚»ãƒƒãƒˆã—ã¾ã™ã‹ï¼Ÿ</string>
-    <string name="reset_defaults_dialog_msg">ã“ã‚Œã«ã‚ˆã‚Šã€ã™ã¹ã¦ã®è¨­å®šï¼ˆãƒ†ãƒ¼ãƒžã€å˜ä½ã€ãƒˆãƒƒãƒ—ãƒãƒ¼ã®ã‚¢ã‚¤ãƒ†ãƒ ã€ã‚­ãƒ£ãƒ³ãƒã‚¹ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ï¼‰ãŒåˆæœŸè¨­å®šã«å¾©å…ƒã•ã‚Œã¾ã™ã€‚</string>
-    
-    <string name="language_picker_sheet_title">ã‚¢ãƒ—ãƒªã®è¨€èªž</string>
-    <string name="language_picker_sheet_subtitle">å¸Œæœ›ã™ã‚‹ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³è¨€èªžã‚’é¸æŠžã—ã¦ãã ã•ã„</string>
-    <string name="top_bar_reorder_instruction">ãƒãƒ³ãƒ‰ãƒ« (â‰¡) ã‚’é•·æŠ¼ã—ã—ã¦ãƒ‰ãƒ©ãƒƒã‚°ã™ã‚‹ã‹ã€â–²â–¼çŸ¢å°ã‚’ã‚¿ãƒƒãƒ—ã™ã‚‹ã‹ã€ã‚¢ã‚¤ãƒ†ãƒ ã‚’ã‚¿ãƒƒãƒ—ã—ã¦é †åºã‚’å…¥ã‚Œæ›¿ãˆã¾ã™ã€‚</string>
-    <string name="top_bar_swap_hint">åˆ¥ã®ã‚¢ã‚¤ãƒ†ãƒ ã‚’ã‚¿ãƒƒãƒ—ã—ã¦ \'%1$s\' ã¨ä½ç½®ã‚’å…¥ã‚Œæ›¿ãˆã¾ã™</string>
-    <string name="top_bar_badge_main">ãƒˆãƒƒãƒ—ãƒãƒ¼ (#%1$d)</string>
-    <string name="top_bar_badge_overflow">ã‚ªãƒ¼ãƒãƒ¼ãƒ•ãƒ­ãƒ¼ãƒ¡ãƒ‹ãƒ¥ãƒ¼ (#%1$d)</string>
+    <string name="language_picker_sheet_title">アプリの言語</string>
+    <string name="language_picker_sheet_subtitle">希望するアプリケーション言語を選択してください</string>
+    <string name="language_search_hint">言語、国、またはコードを検索…</string>
+    <string name="language_search_empty">一致する言語が見つかりません</string>
+    <string name="top_bar_reorder_instruction">ãƒ ãƒ³ãƒ‰ãƒ« (â‰¡) ã‚’é•·æŠ¼ã —ã —ã ¦ãƒ‰ãƒ©ãƒƒã‚°ã ™ã‚‹ã ‹ã€ â–²â–¼çŸ¢å °ã‚’ã‚¿ãƒƒãƒ—ã ™ã‚‹ã ‹ã€ ã‚¢ã‚¤ãƒ†ãƒ ã‚’ã‚¿ãƒƒãƒ—ã —ã ¦é †åº ã‚’å…¥ã‚Œæ›¿ã ˆã ¾ã ™ã€‚</string>
+    <string name="top_bar_swap_hint">åˆ¥ã ®ã‚¢ã‚¤ãƒ†ãƒ ã‚’ã‚¿ãƒƒãƒ—ã —ã ¦ \'%1$s\' ã ¨ä½ ç½®ã‚’å…¥ã‚Œæ›¿ã ˆã ¾ã ™</string>
+    <string name="top_bar_badge_main">ãƒˆãƒƒãƒ—ãƒ ãƒ¼ (#%1$d)</string>
+    <string name="top_bar_badge_overflow">ã‚ªãƒ¼ãƒ ãƒ¼ãƒ•ãƒ­ãƒ¼ãƒ¡ãƒ‹ãƒ¥ãƒ¼ (#%1$d)</string>
     <string name="configure_count_format">è¨­å®š (%1$d)</string>
     <string name="calibration_dot_style_title">ã‚­ãƒ£ãƒªãƒ–ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‰ãƒƒãƒˆã®ã‚¹ã‚¿ã‚¤ãƒ«</string>
     <string name="calibration_dot_color_title">ã‚­ãƒ£ãƒªãƒ–ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‰ãƒƒãƒˆã®è‰²</string>

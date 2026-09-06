@@ -135,6 +135,11 @@ sealed interface AppSnackbar {
             formatArgs = arrayOf(details),
             visualType = SnackbarVisualType.ERROR
         ), Target
+
+        data object CameraPermissionRequired : UiSnackbar(
+            resId = R.string.camera_permission_required,
+            visualType = SnackbarVisualType.WARNING
+        ), Target
     }
 
     // 🎯 Ballistics Feature
@@ -172,6 +177,11 @@ sealed interface AppSnackbar {
             resId = R.string.msg_profile_applied,
             formatArgs = arrayOf(profileName),
             visualType = SnackbarVisualType.SUCCESS
+        ), Favorites
+
+        data object CameraPermissionRequired : UiSnackbar(
+            resId = R.string.camera_permission_required,
+            visualType = SnackbarVisualType.WARNING
         ), Favorites
     }
 
@@ -221,6 +231,11 @@ sealed interface AppSnackbar {
         data class ActionFailed(val reason: String) : UiSnackbar(
             message = reason,
             visualType = SnackbarVisualType.ERROR
+        ), Common
+
+        data object CameraPermissionRequired : UiSnackbar(
+            resId = R.string.camera_permission_required,
+            visualType = SnackbarVisualType.WARNING
         ), Common
     }
 }

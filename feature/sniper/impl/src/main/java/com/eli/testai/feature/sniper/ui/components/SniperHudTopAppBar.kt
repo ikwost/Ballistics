@@ -1,0 +1,108 @@
+package com.eli.testai.feature.sniper.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.Sensors
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+/**
+ * Top app bar for Sniper Tactical HUD with profile information and quick-access utility toggles.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SniperHudTopAppBar(
+    activeProfileTitle: String,
+    isNightVisionMode: Boolean,
+    isSensorLocked: Boolean,
+    onNavigateBack: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
+    onToggleNightVision: () -> Unit,
+    onOpenAtmosphereSheet: () -> Unit,
+    onOpenTacticalToolsSheet: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    TopAppBar(
+        modifier = modifier,
+        title = {
+            Column {
+                Text(
+                    text = "Sniper Tactical HUD",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = activeProfileTitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        navigationIcon = {
+            if (onOpenDrawer != null) {
+                IconButton(onClick = onOpenDrawer) {
+                    Icon(imageVector = Icons.Default.Menu, contentDescription = "Navigation Menu")
+                }
+            } else {
+                IconButton(onClick = onNavigateBack) {
+                    Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                }
+            }
+        },
+        actions = {
+            // 1. Night Vision Mode 1-Tap Toggle
+            IconButton(onClick = onToggleNightVision) {
+                Icon(
+                    imageVector = if (isNightVisionMode) Icons.Default.NightsStay else Icons.Default.LightMode,
+                    contentDescription = "Toggle Night Vision Mode",
+                    tint = if (isNightVisionMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                )
+            }
+
+            // 2. Atmosphere & Sensor Controls Button with Status Dot
+            IconButton(onClick = onOpenAtmosphereSheet) {
+                Box(contentAlignment = Alignment.TopEnd) {
+                    Icon(imageVector = Icons.Default.Sensors, contentDescription = "Sensors & Weather")
+                    val dotColor = if (isSensorLocked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(dotColor)
+                    )
+                }
+            }
+
+            // 3. Consolidated Tactical Mission Tools Action Sheet
+            IconButton(onClick = onOpenTacticalToolsSheet) {
+                Icon(
+                    imageVector = Icons.Default.Widgets,
+                    contentDescription = "Tactical Mission Tools"
+                )
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        )
+    )
+}

@@ -1,8 +1,5 @@
 package com.eli.testai.feature.sniper.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,18 +9,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecBottomSheet
+import com.eli.testai.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.testai.core.designsystem.ui.theme.withTabularDigits
 
 data class MirageCard(
     val title: String,
@@ -33,6 +32,7 @@ data class MirageCard(
     val foliageIndicator: String
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MirageWindGuideDialog(
     onDismissRequest: () -> Unit,
@@ -77,33 +77,30 @@ fun MirageWindGuideDialog(
         )
     )
 
-    AlertDialog(
+    BallisticSpecBottomSheet(
         onDismissRequest = onDismissRequest,
-        title = {
-            Text(
-                text = "Mirage & Foliage Wind Guide",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            LazyColumn(
-                modifier = modifier
-                    .fillMaxWidth()
-                    .height(380.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(cards) { card ->
+        title = "Mirage & Foliage Wind Guide",
+        modifier = modifier
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(cards) { card ->
+                BallisticSpecCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        onSelectWindSpeedMps(card.representativeMps)
+                        onDismissRequest()
+                    },
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
-                            .clickable {
-                                onSelectWindSpeedMps(card.representativeMps)
-                                onDismissRequest()
-                            }
                             .padding(12.dp)
                     ) {
                         Row(
@@ -117,15 +114,21 @@ fun MirageWindGuideDialog(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
                             )
-                            Text(
-                                text = card.speedMphRange,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.secondary
-                            )
+                            Surface(
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                            ) {
+                                Text(
+                                    text = card.speedMphRange,
+                                    style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                )
+                            }
                         }
 
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
 
                         Text(
                             text = "Optical: ${card.visualCue}",
@@ -144,12 +147,7 @@ fun MirageWindGuideDialog(
                     }
                 }
             }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismissRequest) {
-                Text("Close")
-            }
         }
-    )
+    }
 }
+

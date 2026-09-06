@@ -447,6 +447,7 @@
     <string name="shot_timer_drill_prefix">Ejercicio: %1$s</string>
     <string name="shot_timer_share_cd">Compartir</string>
     <string name="shot_timer_permission_mic_required">Se requiere permiso de micrófono para detectar disparos</string>
+    <string name="camera_permission_required">Se requiere permiso de cámara para tomar fotos</string>
     <string name="shot_timer_custom_notes_label">Nombre de rifle / Notas (Opcional)</string>
     <string name="shot_timer_start_new_confirm_title">¿Iniciar nuevo ejercicio?</string>
     <string name="shot_timer_start_new_confirm_desc">Se borrarán los tiempos registrados actuales. ¿Deseas continuar?</string>
@@ -598,6 +599,8 @@
     <string name="reset_defaults_dialog_msg">Esto restaurará todas las preferencias (tema, unidades, barra superior y opciones de lienzo) a los valores de fábrica.</string>
     <string name="language_picker_sheet_title">Idioma de la App</string>
     <string name="language_picker_sheet_subtitle">Selecciona tu idioma preferido para la aplicación</string>
+    <string name="language_search_hint">Buscar idioma, país o código…</string>
+    <string name="language_search_empty">No se encontraron idiomas coincidentes</string>
     <string name="top_bar_reorder_instruction">Mantén pulsado el asa (≡) para arrastrar, toca las flechas ▲▼ o toca los elementos para intercambiarlos.</string>
     <string name="top_bar_swap_hint">Toca otro elemento para intercambiar posición con \'%1$s\'</string>
     <string name="top_bar_badge_main">Barra Superior (#%1$d)</string>
