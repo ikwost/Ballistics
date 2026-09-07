@@ -33,31 +33,24 @@ fun BallisticUnitTextField(
     label: String? = null,
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
-    // The raw text displayed in the text field
-    var textInput by remember { mutableStateOf("") }
+    val initialDisplayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
+    // The raw text displayed in the text field initialized with formatted canonical value
+    var textInput by remember(externalResetKey) { mutableStateOf(formatDisplay(initialDisplayVal)) }
     
     // Tracking state to distinguish between user typing and external data changes
-    var lastEmittedCanonical by remember { mutableStateOf<Float?>(null) }
-    var lastIsMetric by remember { mutableStateOf(isMetric) }
-    var lastResetKey by remember { mutableStateOf(externalResetKey) }
+    var lastEmittedCanonical by remember(externalResetKey) { mutableStateOf<Float?>(canonicalValue) }
+    var lastIsMetric by remember(externalResetKey) { mutableStateOf(isMetric) }
 
-    // Synchronously sync external changes to internal text state
-    // By using a remember block keyed to our dependencies, it evaluates immediately during recomposition.
-    remember(canonicalValue, isMetric, externalResetKey) {
-        val externalValueChanged = canonicalValue != lastEmittedCanonical
-        val metricChanged = isMetric != lastIsMetric
-        val resetKeyChanged = externalResetKey != lastResetKey
-        
-        // If the data changed from outside, or unit changed, force an overwrite of the text field
-        if (externalValueChanged || metricChanged || resetKeyChanged) {
-            val displayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
-            textInput = formatDisplay(displayVal)
-            
-            lastEmittedCanonical = canonicalValue
-            lastIsMetric = isMetric
-            lastResetKey = externalResetKey
-        }
-        true
+    // Synchronously sync external changes to internal text state when unit changes or canonical value is externally updated
+    if (isMetric != lastIsMetric) {
+        lastIsMetric = isMetric
+        lastEmittedCanonical = canonicalValue
+        val displayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
+        textInput = formatDisplay(displayVal)
+    } else if (canonicalValue != lastEmittedCanonical) {
+        lastEmittedCanonical = canonicalValue
+        val displayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
+        textInput = formatDisplay(displayVal)
     }
 
     // Validation always uses the synchronously updated textInput and isMetric

@@ -1,5 +1,7 @@
 package com.eli.testai.ui.ballistics.components
 
+import java.util.Locale
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -196,13 +198,13 @@ fun BallisticTableSetupCard(
                         val focusManager = LocalFocusManager.current
 
                         var bcInput by remember(state.params.ammoPreset, state.params.ballisticCoefficientG1, isMetric) {
-                            mutableStateOf("%.3f".format(state.params.ballisticCoefficientG1))
+                            mutableStateOf(String.format(Locale.US, "%.3f", state.params.ballisticCoefficientG1))
                         }
 
                         val errReq = stringResource(R.string.err_required)
                         val errInv = stringResource(R.string.err_invalid)
-                        val errMinVel = stringResource(R.string.err_min_velocity)
-                        val errMaxVel = stringResource(R.string.err_max_velocity)
+                        val errVelMps = stringResource(R.string.err_invalid_velocity_mps)
+                        val errVelFps = stringResource(R.string.err_invalid_velocity)
 
                         BallisticUnitTextField(
                             canonicalValue = state.params.muzzleVelocityMps,
@@ -212,15 +214,14 @@ fun BallisticTableSetupCard(
                             imperialUnitBadge = "fps",
                             metricToImperial = { UnitConverterUtil.mpsToFps(it) },
                             imperialToMetric = { UnitConverterUtil.fpsToMps(it) },
-                            formatDisplay = { "%.0f".format(it) },
+                            formatDisplay = { String.format(Locale.US, "%.0f", it) },
                             validateDisplay = { raw, v, metric ->
-                                val min = if (metric) 50f else UnitConverterUtil.mpsToFps(50f)
-                                val max = if (metric) 2000f else UnitConverterUtil.mpsToFps(2000f)
+                                val (min, max) = if (metric) 30f to 1524f else 100f to 5000f
+                                val rangeErr = if (metric) errVelMps else errVelFps
                                 when {
                                     raw.isBlank() -> errReq
                                     v == null || v.isNaN() || v.isInfinite() -> errInv
-                                    v < min -> errMinVel
-                                    v > max -> errMaxVel
+                                    v < min || v > max -> rangeErr
                                     else -> null
                                 }
                             },

@@ -7,7 +7,9 @@ import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.ProfileOverride
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TargetCalibration
+import com.eli.testai.core.model.UnitConverterUtil
 import com.eli.testai.core.model.UserSettings
+import com.eli.testai.core.model.VelocityUnit
 import com.eli.testai.core.model.unitSystem
 import com.eli.testai.core.model.velocityMps
 
@@ -54,7 +56,7 @@ class ResolveBallisticTrajectoryParamsUseCase {
         val gunType = GunTypePreset.fromValue(profile.gunTypeName)
         val totalSightHeight = gunType.baseSightHeightInches
 
-        val profileVelocityMps = profile.velocityMps?.takeIf { it > 0f }
+        val profileVelocityMps = profile.velocityMps?.takeIf { it in 30f..1524f }
             ?: matchedPreset.defaultMuzzleVelocityMps
 
         val zeroDistanceDisplay = profile.zeroDistanceYards
@@ -83,9 +85,14 @@ class ResolveBallisticTrajectoryParamsUseCase {
         } ?: currentParams.ammoPreset
 
         val totalSightHeight = calibration.gunType.baseSightHeightInches
-        val velFps = calibration.metadata.velocityFps.toFloatOrNull()
-        val muzzleVelMps = if (velFps != null && velFps > 0f) {
-            velFps * 0.3048f
+        val velNum = calibration.metadata.velocityFps.toFloatOrNull()
+        val muzzleVelMps = if (velNum != null && velNum > 0f) {
+            val mps = if (calibration.velocityUnit == VelocityUnit.METERS_PER_SECOND) {
+                velNum
+            } else {
+                UnitConverterUtil.fpsToMps(velNum)
+            }
+            if (mps in 30f..1524f) mps else matchedPreset.defaultMuzzleVelocityMps
         } else {
             matchedPreset.defaultMuzzleVelocityMps
         }

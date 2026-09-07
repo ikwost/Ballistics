@@ -110,4 +110,62 @@ class ResolveBallisticTrajectoryParamsUseCaseTest {
         assertEquals(250f, resolved.zeroDistance)
         assertEquals(GunTypePreset.BOLT_ACTION.baseSightHeightInches, resolved.sightHeightInches)
     }
+
+    @Test
+    fun `respects calibration meters per second velocity without conversion`() {
+        val manual = BallisticTrajectoryParams()
+        val calibration = TargetCalibration(
+            velocityUnit = com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND,
+            metadata = com.eli.testai.core.model.TargetMetadata(velocityFps = "850")
+        )
+
+        val resolved = useCase(
+            manualParams = manual,
+            overrides = emptySet(),
+            activeProfile = null,
+            calibration = calibration,
+            userSettings = UserSettings()
+        )
+
+        assertEquals(850f, resolved.muzzleVelocityMps, 0.01f)
+    }
+
+    @Test
+    fun `converts calibration feet per second velocity to meters per second`() {
+        val manual = BallisticTrajectoryParams()
+        val calibration = TargetCalibration(
+            velocityUnit = com.eli.testai.core.model.VelocityUnit.FEET_PER_SECOND,
+            metadata = com.eli.testai.core.model.TargetMetadata(velocityFps = "2750")
+        )
+
+        val resolved = useCase(
+            manualParams = manual,
+            overrides = emptySet(),
+            activeProfile = null,
+            calibration = calibration,
+            userSettings = UserSettings()
+        )
+
+        val expectedMps = com.eli.testai.core.model.UnitConverterUtil.fpsToMps(2750f)
+        assertEquals(expectedMps, resolved.muzzleVelocityMps, 0.01f)
+    }
+
+    @Test
+    fun `falls back to preset default velocity when calibration velocity is out of bounds`() {
+        val manual = BallisticTrajectoryParams()
+        val calibration = TargetCalibration(
+            velocityUnit = com.eli.testai.core.model.VelocityUnit.METERS_PER_SECOND,
+            metadata = com.eli.testai.core.model.TargetMetadata(velocityFps = "10") // below 30 m/s minimum
+        )
+
+        val resolved = useCase(
+            manualParams = manual,
+            overrides = emptySet(),
+            activeProfile = null,
+            calibration = calibration,
+            userSettings = UserSettings()
+        )
+
+        assertEquals(AmmoTrajectoryPreset.default().defaultMuzzleVelocityMps, resolved.muzzleVelocityMps, 0.01f)
+    }
 }
