@@ -43,9 +43,22 @@ Prior challenges addressed:
 ### 5. Main-Thread Safety
 - Trajectory calculations are encapsulated in [`CalculateBallisticTrajectoryUseCase`](../../core/domain/src/main/java/com/eli/testai/domain/usecase/CalculateBallisticTrajectoryUseCase.kt) and MUST execute with `withContext(defaultDispatcher)` on `Dispatchers.Default`.
 
+### 6. Trajectory Parameter Resolution & Precedence Architecture
+Calculation parameters are dynamically assembled in [`ResolveBallisticTrajectoryParamsUseCase`](../../core/domain/src/main/java/com/eli/testai/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt) according to strict precedence rules:
+1. **Manual User Overrides (`ProfileOverride`)**: User-driven parameter tweaks take highest precedence.
+2. **Active Profile (`ShootingProfile`)**: Injects saved rifle zero, velocity, and ballistic coefficient.
+3. **Target Analysis Calibration (`TargetCalibration`)**: Injects zero distance, optic height, and metadata velocity when navigating from target analysis without an active profile.
+4. **Trajectory Preset Defaults (`AmmoTrajectoryPreset.default()`)**: Guaranteed fallback baseline.
+
+### 7. Velocity Unit Mapping & Bounds Protection
+- **Unit Respect**: Calibration metadata velocity MUST be evaluated against `calibration.velocityUnit`. Values in meters per second are preserved directly without conversion; values in feet per second are converted via `UnitConverterUtil.fpsToMps`.
+- **Bounds Fallback**: Any resolved muzzle velocity outside $[30.0, 1524.0]\text{ m/s}$ (or $[100, 5000]\text{ fps}$) is discarded as corrupted/out-of-bounds and safely falls back to the preset default (`defaultMuzzleVelocityMps`), preventing downstream simulation errors or initial UI validation crashes.
+
 ---
 
 ## Consequences & Verification
 
 - **Real-Time Responsiveness**: Continuous simulation computes 100+ dense trajectory points and discrete distance points in $< 2\text{ ms}$.
 - **Mathematical Accuracy**: Trajectories verified against standard ballistic tables via [`CalculateBallisticTrajectoryUseCaseTest.kt`](../../core/domain/src/test/java/com/eli/testai/domain/usecase/CalculateBallisticTrajectoryUseCaseTest.kt) and [`CalculateRiserSightHeightUseCaseTest.kt`](../../core/domain/src/test/java/com/eli/testai/domain/usecase/CalculateRiserSightHeightUseCaseTest.kt).
+- **Integration Stability**: Verified through multi-source parameter resolution tests in [`ResolveBallisticTrajectoryParamsUseCaseTest.kt`](../../core/domain/src/test/java/com/eli/testai/domain/usecase/ResolveBallisticTrajectoryParamsUseCaseTest.kt).
+

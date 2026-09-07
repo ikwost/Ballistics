@@ -24,7 +24,8 @@ adb_commands:
   grant_camera_permission: "adb shell pm grant com.eli.testai android.permission.CAMERA"
   dismiss_ime: "adb shell input keyevent 111"
   send_system_back: "adb shell input keyevent 4"
-  dump_ui_hierarchy: "adb exec-out uiautomator dump /dev/tty"
+  dump_ui_hierarchy: "& .\\scripts\\agent\\dump_ui.ps1"
+  dump_ui_filtered: "& .\\scripts\\agent\\dump_ui.ps1 -Filter '%s'"
   capture_screenshot: "adb exec-out screencap -p > screenshot.png"
   input_text: "adb shell input text '%s'"
   tap_coordinates: "adb shell input tap %d %d"
@@ -205,15 +206,15 @@ Full exterior ballistics simulation engine and distance drop table.
 | `share_table` | `Share Table` | Generates formatted trajectory image/text share intent |
 
 #### Setup Card (`BallisticTableSetupCard`)
-| Machine Identifier / Resource Key | Semantic Context | Input Mechanism |
-| :--- | :--- | :--- |
-| `unit_system` | `Unit System` | Segmented toggle: `Imperial` vs `Metric` |
-| `zero_distance` | `Zero Distance` | Wheel/Dropdown picker (e.g., 50 yd, 100 yd) |
-| `ammo_preset` | `Ammunition Preset` | Dropdown selector (10+ ballistic presets) |
-| `riser_height` | `Scope Riser Height` | Dropdown selector (Mount height offsets) |
-| `advanced_parameters` | `Advanced Parameters` | Collapsible section for Velocity and G1 BC overrides |
-| `muzzle_velocity` | `Muzzle Velocity` | Number input field (FPS or m/s) |
-| `ballistic_coefficient` | `Ballistic Coefficient` | Decimal input field (0.001 - 1.500) |
+| Machine Identifier / Resource Key | Semantic Context | Input Mechanism / Backing Field | Format / Constraints | Error String Res |
+| :--- | :--- | :--- | :--- | :--- |
+| `unit_system` | `Unit System` | Segmented toggle (`state.params.unitSystem`) | `Imperial (yd, in, fps)` vs `Metric (m, cm, m/s)` | N/A |
+| `zero_distance` | `Zero Distance` | Wheel/Dropdown picker (`state.params.zeroDistance`) | 10 to 3000 (yd or m) | `err_invalid_zero_distance_yards` / `err_invalid_zero_distance_meters` |
+| `ammo_preset` | `Ammunition Preset` | Dropdown selector (`state.params.ammoPreset`) | 10+ standard trajectory presets | N/A |
+| `riser_height` | `Scope Riser Height` | Dropdown selector (`state.params.riserHeightInches`) | Mount height offset presets | N/A |
+| `advanced_parameters` | `Advanced Parameters` | Collapsible section toggle | Velocity & G1 BC overrides | N/A |
+| `muzzle_velocity` | `Muzzle Velocity` | `BallisticUnitTextField` (`state.params.muzzleVelocityMps`) | `Locale.US`, 0 decimals<br>Metric: 30–1524 m/s<br>Imperial: 100–5000 fps | `err_invalid_velocity_mps`<br>`err_invalid_velocity` |
+| `ballistic_coefficient` | `Ballistic Coefficient` | `BallisticSpecTextField` (`state.params.ballisticCoefficientG1`) | `Locale.US`, 3 decimals<br>Range: 0.001–1.500 G1 | `err_invalid_bc` |
 
 #### Custom Distance Controls (`BallisticCustomDistanceSection`)
 | Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
@@ -463,6 +464,29 @@ validation_schemas:
       min: 1
       max: 2000
       error_message_res: "invalid_distance_error"
+
+  ballistic_table:
+    muzzle_velocity_mps:
+      type: "float"
+      required: true
+      min: 30.0
+      max: 1524.0
+      unit: "m/s"
+      error_message_res: "err_invalid_velocity_mps"
+    muzzle_velocity_fps:
+      type: "float"
+      required: true
+      min: 100.0
+      max: 5000.0
+      unit: "fps"
+      error_message_res: "err_invalid_velocity"
+    ballistic_coefficient_g1:
+      type: "float"
+      required: true
+      min: 0.001
+      max: 1.500
+      unit: "G1"
+      error_message_res: "err_invalid_bc"
 ```
 
 ---
@@ -576,3 +600,66 @@ states:
         target: "STATE_TARGET_ANALYSIS"
 
 ```
+
+---
+
+## 7. Exterior Ballistics Data Flow & Parameter Precedence Architecture
+
+The Ballistic Trajectory Table resolves its effective calculation parameters (`BallisticTrajectoryParams`) via [`ResolveBallisticTrajectoryParamsUseCase`](core/domain/src/main/java/com/eli/testai/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt) coordinated by [`BallisticTrajectoryCoordinator`](feature/ballistics/impl/src/main/java/com/eli/testai/ui/ballistics/BallisticTrajectoryCoordinator.kt).
+
+### 7.1 Parameter Source Precedence Order
+When assembling effective parameters, the following strict hierarchy MUST be preserved:
+1. **Manual User Overrides (`overrides: Set<ProfileOverride>`)**:
+   - Any manual user interaction on the screen (preset selection, zero slider, velocity text edit, BC text edit, sight height, unit toggle) registers an explicit `ProfileOverride`. Overridden values ALWAYS take precedence over lower layers.
+2. **Active Shooting Profile (`activeProfile: ShootingProfile?`)**:
+   - If an active profile is selected and an attribute is NOT overridden, profile values take precedence.
+   - Profile velocity conversion: `profile.velocityMps` respects `profile.velocityUnit` (direct m/s if `METERS_PER_SECOND`, converted via `UnitConverterUtil.fpsToMps` if `FEET_PER_SECOND`). If missing, <= 0, or outside `30..1524 m/s`, safely falls back to the matched preset default.
+3. **Target Analysis Calibration (`calibration: TargetCalibration`)**:
+   - When navigating from Target Analysis without an active profile, calibration data provides zero distance, caliber, riser height, and optic sight height.
+   - Calibration velocity conversion: `calibration.metadata.velocityFps` MUST be interpreted according to `calibration.velocityUnit`. If `METERS_PER_SECOND`, value is in m/s directly; if `FEET_PER_SECOND`, convert via `UnitConverterUtil.fpsToMps`. If missing or outside `30..1524 m/s`, safely falls back to the matched preset default.
+4. **Ammunition Trajectory Preset Defaults (`AmmoTrajectoryPreset.default()`)**:
+   - Fallback baseline for all unconfigured or corrupted parameters.
+
+---
+
+## 8. Jetpack Compose Design System & Locale Invariants
+
+### 8.1 Bidirectional State Synchronization (`BallisticUnitTextField`)
+[`BallisticUnitTextField`](core/designsystem/src/main/java/com/eli/testai/core/designsystem/ui/components/BallisticUnitTextField.kt) manages bidirectional synchronization between an external canonical float (`canonicalValue`, typically SI/metric) and internal display text (`textInput`).
+- **Initialization Invariant**: `textInput`, `lastEmittedCanonical`, and `lastIsMetric` MUST be initialized directly with the formatted value during initial composition:
+  `var textInput by remember(externalResetKey) { mutableStateOf(formatDisplay(initialDisplayVal)) }`
+  **NEVER** initialize with `""` and mutate state inside a `remember` block, as this triggers snapshot race conditions and renders error states on first frame.
+- **External State Reconciliation**: Prop changes (`isMetric != lastIsMetric` or `canonicalValue != lastEmittedCanonical`) are reconciled synchronously in the composable body, avoiding asynchronous 1-frame flickers.
+- **User Typing Protection**: When the user types into the field, `lastEmittedCanonical` stores the emitted canonical float. ViewModel echo updates (`canonicalValue == lastEmittedCanonical`) MUST NOT overwrite the user's active cursor or trailing decimal point.
+
+### 8.2 Locale.US Enforcement for Numeric Inputs
+- **Invariant**: All formatters for editable numerical inputs (`formatDisplay`, `bcInput`, velocity fields, grain fields) MUST explicitly specify `Locale.US` (`String.format(Locale.US, "%.0f", it)`).
+- **Prohibition**: NEVER use `%.0f.format(it)` or `String.format("%.0f", it)` with default device locale. In locales with non-Latin numerals (e.g., Arabic `ar`, Persian `fa`), default formatting emits Eastern Arabic digits (`٣٠٥١`), which causes Kotlin's standard `toFloatOrNull()` to fail with `null` and immediately marks fields as invalid on start.
+
+---
+
+## 9. Agent Operational Best Practices & Token Efficiency Invariants
+
+To prevent token waste, context window pollution, and compaction amnesia, all agents executing tasks in this codebase MUST strictly adhere to the following operational invariants:
+
+### 9.1 Gradle Command Silencing & Targeted Execution
+- **Quiet Mode**: When executing routine build or test tasks, agents MUST append `-q` (`--quiet`):
+  `.\gradlew.bat <task> -q`
+- **Targeted Test Classes**: Agents MUST NOT run entire test tasks across all modules when verifying a targeted change. Always specify the exact test class:
+  `.\gradlew.bat :feature:ballistics:impl:testDebugUnitTest --tests "com.eli.testai.ui.ballistics.BallisticTableScreenTest" -q`
+- **Test Failure Logging**: Root `build.gradle.kts` is pre-configured with `testLogging { events("failed", "standard_error"); exceptionFormat = FULL }`. When a test fails, the exact class, line, and assertion message are printed to console even with `-q`. Agents MUST NOT search for or read HTML test reports from disk.
+
+### 9.2 Compact ADB UI Hierarchy Inspection
+- **Prohibition**: Agents MUST NOT execute `adb exec-out uiautomator dump /dev/tty` or read raw UIAutomator XML files directly into context. Raw dumps contain 35–45 KB of layout wrappers and consume ~11,000 tokens per dump.
+- **Enforced Helper**: Agents MUST execute the compact extraction script:
+  `& .\scripts\agent\dump_ui.ps1`
+  Or filter by pattern to consume < 30 tokens:
+  `& .\scripts\agent\dump_ui.ps1 -Filter "Velocity"`
+
+### 9.3 File Slicing Rule
+- **Rule**: When inspecting code, agents MUST NOT view entire source files (>80 lines) into context if line numbers can be localized.
+- **Workflow**: Run `grep_search(MatchPerLine=true)` to locate symbols, then call `view_file` with explicit `StartLine` and `EndLine` windows (<= 60 lines).
+
+### 9.4 Subagent Research Isolation Gate
+- **Rule**: When exploring unfamiliar architectural subsystems spanning >3 packages or >5 files, agents MUST invoke a `research` subagent via `invoke_subagent`.
+- **Rationale**: The research subagent's temporary context absorbs the exploratory reading of dozens of files and returns a high-density 10-line architectural summary, preventing context compactions and preserving the primary conversation's token budget.
