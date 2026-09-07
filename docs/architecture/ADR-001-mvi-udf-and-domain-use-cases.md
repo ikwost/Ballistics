@@ -34,8 +34,20 @@ Every screen or feature must adhere to strict MVI principles:
 - **Aggregated Feature Use Cases**: Related use cases are bundled into an immutable holder class per feature (e.g. `SettingsUseCases`, `BallisticUseCases`, `TargetUseCases`) to simplify constructor injection and testing.
 - **Result Monad Error Handling**: Operations that can fail return `Result<T, DataError>` rather than throwing uncaught exceptions.
 
+### 4. Bidirectional Compose State Synchronization Pattern (`BallisticUnitTextField`)
+For user-editable numerical inputs bound to canonical domain state (e.g. muzzle velocity, ballistic coefficient, reference length):
+- **Direct Initialization Invariant**: Local mutable text state, tracking keys, and last emitted canonical values MUST be initialized synchronously at composition time:
+  ```kotlin
+  var textInput by remember(externalResetKey) { mutableStateOf(formatDisplay(initialCanonicalVal)) }
+  var lastEmittedCanonical by remember(externalResetKey) { mutableStateOf(initialCanonicalVal) }
+  ```
+- **Prohibition on Empty Mutation**: NEVER initialize with empty string `""` and mutate state inside a `remember` block. Doing so triggers snapshot race conditions, double recompositions, and renders false validation error states on the first frame.
+- **Synchronous Prop Reconciliation**: When external canonical state changes from outside typing (`canonicalValue != lastEmittedCanonical`), reconcile synchronously in the composable body before rendering child components.
+- **User Typing Cursor Protection**: When the user actively edits the field, preserve trailing decimal points and active cursor positions by suppressing updates if `canonicalValue == lastEmittedCanonical`.
+
 ---
 
 ## Consequences & Verification
 - **Testability**: Presentation layers and domain logic are 100% testable via MockK/Fakes and Turbine `test { ... }` without Android runtime dependencies.
 - **Predictability**: UI state transitions are deterministic and replayable.
+- **Zero-Flicker Inputs**: Input fields render valid initial values on frame 1 without transient error flashes.

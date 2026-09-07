@@ -98,11 +98,16 @@ flowchart TD
         B1["Local Unit Toggle (Isolated)"]
     end
 
+    subgraph S5["Sniper Mode Tactical HUD"]
+        SN1["Passive Unit Observation (isMetricDistance, TurretIncrement)"]
+    end
+
     U1 & U2 & U3 & U4 & U5 & U6 --> UUP["UpdateUnitPreferencesUseCase"]
     T1 & T2 & T3 --> UUP
     F1 --> SAP["SelectActiveProfileUseCase"] --> UUP
     UUP --> SSOT["SSOT Triad Synchronized"]
     SSOT --> TDSH["TargetDomainStateHolder (Reactive Stream)"]
+    SSOT --> SN1
     TDSH --> T5
     B1 -.->|"Isolated Override (No Global Side Effects)"| BTO["BallisticTransientState"]
 ```
@@ -153,6 +158,21 @@ flowchart TD
    - **Local Only:** Changes in `BallisticTableViewModel` are stored in `BallisticTransientState` and tracked via `ProfileOverride.UNIT_SYSTEM`.
    - **Zero Side Effects:** The Ballistics Table **MUST NEVER** call `UpdateUnitPreferencesUseCase`, `UserSettingsRepository.updateSettings`, or `ActiveSessionRepository`.
    - Navigating back to the Target screen or Settings screen leaves global units completely unchanged.
+
+---
+
+### Case 5: Observing Units in Sniper Mode Tactical HUD
+1. **User Action:**
+   - User navigates to **Sniper Mode**.
+2. **Execution Flow:**
+   - `SniperViewModel` observes `UserSettingsRepository.userSettings` directly:
+     `_uiState.update { it.copy(isMetric = settings.unitPreferences.isMetricDistance) }`
+   - Simultaneously observes `observeActiveProfileUseCase()` to extract `turretIncrement` (`1/4 MOA`, `0.1 MIL`), zero distance (converting yards to meters when needed), and velocity.
+3. **Sniper HUD Reactivity:**
+   - Distance readouts, slider bounds, and quick steppers dynamically render in meters (`m`) or yards (`yd`).
+   - Turret click indicators reflect active profile's `TurretIncrement`.
+   - Atmospheric temperature and barometric pressure adapt to selected metric/imperial scale (`°C` vs `°F`, `hPa` vs `inHg`).
+   - Sniper Mode acts as a pure passive consumer—it **NEVER** dispatches mutations to the global unit system, ensuring zero unintended side effects.
 
 ---
 

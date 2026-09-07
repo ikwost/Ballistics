@@ -20,9 +20,11 @@ The data layer divides data storage into three distinct tiers:
 │ 1. Persistent User Preferences (Proto DataStore)                       │
 │    UserSettingsRepository: Theme, default units, dot styles, colors    │
 ├────────────────────────────────────────────────────────────────────────┤
-│ 2. Persistent Database Records (Room DB)                              │
-│    TargetRepository: Saved shooting profiles, finalized sessions,     │
-│    persisted shot groups, ballistic coefficients                       │
+│ 2. Persistent Database Records (Room DB - target_analysis_database v9) │
+│    • TargetRepository: Saved shooting profiles, finalized target       │
+│      analyses (target_analyses), persisted shot groups, calibration    │
+│    • ShotTimerRepository: Persisted drill sessions                     │
+│      (shot_timer_sessions) and individual shot splits (shot_records)   │
 ├────────────────────────────────────────────────────────────────────────┤
 │ 3. In-Memory Active Session (StateFlow Lifecycle)                      │
 │    ActiveSessionRepository: TargetCalibration, temporary reference    │
@@ -36,9 +38,10 @@ The data layer divides data storage into three distinct tiers:
 - Calling `ResetActiveCalibrationUseCase` or completing `SaveTargetSessionUseCase` safely resets the active calibration state.
 
 ### 3. Repository Interfaces in `:core:domain`, Implementations in `:core:data`
-- All repository interfaces (`UserSettingsRepository`, `TargetRepository`, `ActiveSessionRepository`) are declared in `:core:domain`.
-- All implementations (`OfflineFirstUserSettingsRepository`, `DefaultTargetRepository`, `DefaultActiveSessionRepository`) live in `:core:data`.
+- All repository interfaces (`UserSettingsRepository`, `TargetRepository`, `ActiveSessionRepository`, `ShotTimerRepository`) are declared in `:core:domain`.
+- All implementations (`OfflineFirstUserSettingsRepository`, `DefaultTargetRepository`, `DefaultActiveSessionRepository`, `OfflineFirstShotTimerRepository`) live in `:core:data`.
 - This ensures domain use cases and ViewModels remain completely decoupled from Room, Proto DataStore, or Android framework APIs.
+
 
 ---
 

@@ -15,6 +15,8 @@ This directory documents the core architectural decisions, design patterns, and 
 | [**ADR-006**](ADR-006-exterior-ballistics-simulation-and-sight-geometry.md) | G1 Exterior Ballistics Simulation Engine and Optical Sight Height Geometry | Accepted | 2026-08-27 |
 | [**ADR-007**](ADR-007-navigation3-type-safe-scenes-and-deep-links.md) | Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts | Accepted | 2026-08-27 |
 | [**ADR-008**](ADR-008-acoustic-shot-timer-and-dsp-engine.md) | Acoustic Gunshot Detection DSP Pipeline, HAL Hardware Timing, and Android 14 FGS | Accepted | 2026-08-31 |
+| [**ADR-009**](ADR-009-hit-factor-scoring-and-tactical-analytics.md) | Practical Shooting Hit Factor Scoring and Tactical Analytics Engine | Accepted | 2026-09-07 |
+| [**ADR-010**](ADR-010-sniper-mode-hud-reticle-and-environmental-physics.md) | Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics | Accepted | 2026-09-07 |
 
 ---
 

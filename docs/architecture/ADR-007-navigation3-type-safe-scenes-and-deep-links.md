@@ -24,10 +24,15 @@ The application requires a robust navigation system that supports:
   - `AppDestinations.Favorites`
   - `AppDestinations.AddProfile(profileId: String? = null)`
   - `AppDestinations.Settings`
+  - `AppDestinations.ShotTimer`
+  - `AppDestinations.ShotTimerHistory`
+  - `AppDestinations.HitFactor(initialTimeSeconds: Double = 0.0, initialShotsCount: Int = 0, sessionId: String? = null)`
+  - `AppDestinations.SniperMode`
 
 ### 2. Feature API Contract Decoupling
-- Top-level destinations and screen routes are exposed via `:feature:<name>:api` modules ([`TargetAnalysisRoute.kt`](../../feature/target/api/src/main/java/com/eli/testai/feature/target/api/TargetAnalysisRoute.kt), [`BallisticsRoute.kt`](../../feature/ballistics/api/src/main/java/com/eli/testai/feature/ballistics/api/BallisticsRoute.kt), [`FavoritesRoute.kt`](../../feature/favorites/api/src/main/java/com/eli/testai/feature/favorites/api/FavoritesRoute.kt), [`SettingsRoute.kt`](../../feature/settings/api/src/main/java/com/eli/testai/feature/settings/api/SettingsRoute.kt)).
+- Top-level destinations and screen routes are exposed via `:feature:<name>:api` modules ([`TargetAnalysisRoute.kt`](../../feature/target/api/src/main/java/com/eli/testai/feature/target/api/TargetAnalysisRoute.kt), [`BallisticsRoute.kt`](../../feature/ballistics/api/src/main/java/com/eli/testai/feature/ballistics/api/BallisticsRoute.kt), [`FavoritesRoute.kt`](../../feature/favorites/api/src/main/java/com/eli/testai/feature/favorites/api/FavoritesRoute.kt), [`SettingsRoute.kt`](../../feature/settings/api/src/main/java/com/eli/testai/feature/settings/api/SettingsRoute.kt), [`ShotTimerRoute.kt`](../../feature/shottimer/api/src/main/java/com/eli/testai/feature/shottimer/api/ShotTimerRoute.kt), [`HitFactorRoute.kt`](../../feature/hitfactor/api/src/main/java/com/eli/testai/feature/hitfactor/api/HitFactorRoute.kt), [`SniperNavigationContract.kt`](../../feature/sniper/api/src/main/java/com/eli/testai/feature/sniper/api/SniperNavigationContract.kt)).
 - Features never reference other feature `:impl` packages; all navigation transitions route via callbacks passed from `:app`.
+
 
 ### 3. Type-Safe Deep Link Resolution
 - External Intents (e.g. `app://ballistics`, `app://target`, or ADB launcher commands) are resolved before Composable composition via [`AppDestinations.fromIntent(intent)`](../../app/src/main/java/com/eli/testai/ui/navigation/AppScreenNavigation.kt):

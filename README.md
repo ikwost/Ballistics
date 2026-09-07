@@ -36,7 +36,18 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
 * **Screen-Off Range Operation**: Android 14/15/16 Foreground Service (`FOREGROUND_SERVICE_TYPE_MICROPHONE`), `START_STICKY`, and `PARTIAL_WAKE_LOCK` for continuous pocket and belt usage.
 
-### 5. Profiles & Preferences
+### 5. Practical Shooting Hit Factor Scoring
+* **IPSC / USPSA Stage Scoring**: Calculates gross score minus penalties divided by stage elapsed time to determine exact Hit Factor ($HF = \text{Points} / \text{Time}$).
+* **Major vs Minor Power Factor**: Dynamic point valuation across Alpha ($5/5$), Charlie ($4/3$), Delta ($2/1$), and Miss/No-Shoot/Procedural penalties ($-10$).
+* **Tactical Break-Even Analytics**: Real-time calculus determining exact split time margins required to justify make-up shots on misses or extra aim time for Alpha vs Charlie hits.
+
+### 6. Sniper Mode Tactical HUD & Vector Reticle
+* **High-Precision 3DOF Ballistics**: Full 3-degree-of-freedom point-mass solver incorporating station pressure, moist air density, powder temperature sensitivity, rifle cant tilt correction, and transonic boundary determination ($0.9 \le \text{Mach} < 1.2$).
+* **Interactive Reticle Canvas**: Hardware-accelerated vector reticle rendering (MIL / MOA stadia lines, Christmas tree wind hold dots, dynamic Point of Aim holdover indicator).
+* **Weapon Employment Zone (WEZ) Simulation**: Monte Carlo stochastic simulation ($N=1000$ iterations) perturbing muzzle velocity, wind, range estimation, and rifle dispersion to compute true hit probability percentage against target silhouettes.
+* **Trajectory Truing & Target Milling**: Empirical muzzle velocity / BC calibration at transonic distance, and stadiametric range calculation from subtended reticle MIL measurements.
+
+### 7. Profiles & Preferences
 * **Firearm & Ammo Profiles**: Save custom rifles, calibers, bullet weights (grains), ballistic coefficients (G1), and muzzle velocities.
 * **Granular Unit Orthogonality**: Independent 4-dimensional unit controls (`scaleUnit`, `distanceUnit`, `turretIncrement`, `velocityUnit`) with Single Source of Truth (SSOT) atomic synchronization.
 
@@ -63,32 +74,45 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
                                     │     :app     │
                                     └──────┬───────┘
                                            │
-         ┌───────────────────┬─────────────┼─────────────┬───────────────────┬───────────────────┐
-         ▼                   ▼             ▼             ▼                   ▼                   ▼
-┌──────────────────┐┌──────────────────┐┌──────────────────┐┌──────────────────┐┌──────────────────┐
-│ :feature:target  ││:feature:ballistics││:feature:shottimer││:feature:favorites││:feature:settings │
-│   :api / :impl   ││   :api / :impl   ││   :api / :impl   ││   :api / :impl   ││   :api / :impl   │
-└────────┬─────────┘└────────┬─────────┘└────────┬─────────┘└────────┬─────────┘└────────┬─────────┘
-         │                   │                   │                   │                   │
-         └───────────────────┴─────────────┬─────┴───────────────────┴───────────────────┘
-                                           ▼
-                         ┌───────────────────────────────────┐
-                         │            :core Layer            │
-                         │ :model, :domain, :data, :ui,      │
-                         │ :designsystem, :common, :navigation│
-                         └───────────────────────────────────┘
+         ┌───────────────┬─────────────────┼─────────────────┬───────────────┐
+         ▼               ▼                 ▼                 ▼               ▼
+┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐
+│ :feature:target ││:feature:ballistics││:feature:favorites││:feature:settings││:feature:shottimer│
+│  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   │
+└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘
+         │                  │                  │                  │                  │
+         │                  ▼                  ▼                  │                  │
+         │         ┌─────────────────┐┌─────────────────┐         │                  │
+         │         │:feature:hitfactor││ :feature:sniper │         │                  │
+         │         │  :api / :impl   ││  :api / :impl   │         │                  │
+         │         └────────┬────────┘└────────┬────────┘         │                  │
+         │                  │                  │                  │                  │
+         └──────────────────┴─────────┬────────┴──────────────────┴──────────────────┘
+                                      ▼
+                    ┌───────────────────────────────────┐
+                    │            :core Layer            │
+                    │ :model, :domain, :data, :ui,      │
+                    │ :designsystem, :common, :navigation│
+                    └───────────────────────────────────┘
 ```
 
 | Module | Responsibility |
 | :--- | :--- |
 | **`:app`** | Application orchestrator, top-level Koin DI assembly (`AppModule.kt`), and `MainActivity`. |
 | **`:core:model`** | Pure Kotlin data models, enums (`UnitPreferences`, `ShootingProfile`), and domain errors (`Result`, `DataError`). Zero Android dependencies. |
-| **`:core:domain`** | Business rules, trajectory math, grouping geometry, and repository contracts. |
-| **`:core:data`** | Room DB implementation, Proto DataStore serializers, and repository implementations. |
-| **`:core:ui` / `:core:designsystem`** | Shared Compose components, theme typography, colors, and canvas drawing utilities. |
-| **`:core:navigation`** | Navigation composition locals and `AppNavigator` interface. |
-| **`:feature:<name>:api`** | Public contract interfaces and navigation destinations. |
-| **`:feature:<name>:impl`** | Feature UI screens, ViewModels, and private components. Direct cross-`:impl` dependencies are strictly prohibited. |
+| **`:core:common`** | Common coroutine dispatchers, math functions, extensions, and string resources. |
+| **`:core:domain`** | Pure business rules, 3DOF trajectory math, grouping geometry, and repository contracts. |
+| **`:core:data`** | Room DB implementation (`target_analysis_database` v9), Proto DataStore, and repository implementations. |
+| **`:core:designsystem`** | Material 3 theme tokens, typography, colors, and reusable atomic UI widgets. |
+| **`:core:ui`** | Shared Compose components, canvas touch coordinate math, loupe magnifier overlay, and dialogs. |
+| **`:core:navigation`** | Centralized Navigation3 contracts, `NavKey` base definitions, and `AppNavigator` interface. |
+| **`:feature:target:api` / `:impl`** | Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics. |
+| **`:feature:ballistics:api` / `:impl`** | G1 exterior ballistics drop table, trajectory simulation, and custom distance calculations. |
+| **`:feature:favorites:api` / `:impl`** | Firearm and ammunition profile management and active configuration selection. |
+| **`:feature:shottimer:api` / `:impl`** | Real-time acoustic shot timer, bimodal DSP detection, split analytics, and foreground service. |
+| **`:feature:hitfactor:api` / `:impl`** | Practical shooting scoring (IPSC/USPSA), Major/Minor power factors, and tactical break-even trade-offs. |
+| **`:feature:sniper:api` / `:impl`** | Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing. |
+| **`:feature:settings:api` / `:impl`** | Global unit preferences SSOT, top bar customization, visual canvas styles, and locale settings. |
 
 ---
 
@@ -107,6 +131,8 @@ Core architectural decisions and system invariants are documented in [`docs/arch
 | [**ADR-006**](docs/architecture/ADR-006-exterior-ballistics-simulation-and-sight-geometry.md) | G1 Exterior Ballistics Simulation Engine & Optical Sight Height Geometry | Aerodynamics Math & Sight Physics |
 | [**ADR-007**](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md) | Jetpack Navigation 3 Type-Safe Scene Architecture & Deep Link Contracts | Navigation 3 Routes & Deep Linking |
 | [**ADR-008**](docs/architecture/ADR-008-acoustic-shot-timer-and-dsp-engine.md) | Acoustic Shot Timer and Bimodal DSP Engine | Real-Time Time-Domain DSP, MMAP Fast Path & FGS |
+| [**ADR-009**](docs/architecture/ADR-009-hit-factor-scoring-and-tactical-analytics.md) | Practical Shooting Hit Factor Scoring and Tactical Analytics Engine | Competitive Scoring & Break-Even Calculus |
+| [**ADR-010**](docs/architecture/ADR-010-sniper-mode-hud-reticle-and-environmental-physics.md) | Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics | 3DOF Physics, Monte Carlo WEZ & Reticle Canvas |
 
 ---
 
@@ -162,4 +188,16 @@ adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://target'
 
 # Deep link directly to Shot Timer
 adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://timer'
+
+# Deep link directly to Hit Factor Scoring
+adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://hitfactor'
+
+# Deep link directly to Sniper Mode HUD
+adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://sniper'
+
+# Deep link directly to Favorites / Profiles
+adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://favorites'
+
+# Deep link directly to Settings
+adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://settings'
 ```

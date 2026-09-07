@@ -1,34 +1,55 @@
 # BallisticSpec
 
-> BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, and G1 exterior ballistics simulation. It provides homography perspective scanning, scale calibration, multi-group impact marking, Point of Aim (POA) vs Mean Point of Impact (MPI) zeroing calculations, and scope turret click adjustments in MOA and MIL. Built with Jetpack Compose, Material 3, Navigation3, Room DB, Proto DataStore, and strict MVI architecture with isolated domain use cases.
+> BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room DB v9, Proto DataStore, and strict MVI architecture with isolated domain use cases.
 
 encoding: UTF-8
 ai-crawl: allow
 ai-summary: allowed
 content-license: Apache-2.0
-last-updated: 2026-08-27
-system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow (UDF), 2-tier StateFlow streams using Kotlin explicit backing fields, Single Source of Truth (SSOT) unit preferences triad synchronized atomically via UpdateUnitPreferencesUseCase, zero cross-feature :impl coupling, and complete offline shooting range independence.
+last-updated: 2026-09-07
+system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow (UDF); 2-tier StateFlow streams using Kotlin explicit backing fields (_uiState / uiState); bidirectional Compose state sync via DisposableEffect; Single Source of Truth (SSOT) unit preferences triad synchronized atomically via UpdateUnitPreferencesUseCase; zero cross-feature :impl coupling; complete offline shooting range independence (no mandatory network dependencies).
 
 ## Architecture & Governance
 - [Project Overview (README.md)](README.md): Primary project overview, feature matrix, tech stack, and build instructions.
 - [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
-- [ADR-001: MVI, UDF, and Domain Use Cases](docs/architecture/ADR-001-mvi-udf-and-domain-use-cases.md): Invariants for MVI state encapsulation, single onAction entry points, and domain use case orchestration.
-- [ADR-002: Modularization and Dependency Rules](docs/architecture/ADR-002-modularization-and-dependency-rules.md): Structural boundary guidelines enforcing API/Impl isolation and prohibiting inter-feature coupling.
-- [ADR-003: Offline-First Data Layer and Session Lifecycle](docs/architecture/ADR-003-offline-first-data-layer-and-active-session.md): Three-tier persistence model spanning Proto DataStore, Room DB, and in-memory ActiveSessionRepository.
+- [ADR-001: MVI, UDF, and Domain Use Cases](docs/architecture/ADR-001-mvi-udf-and-domain-use-cases.md): Invariants for MVI state encapsulation, single onAction entry points, domain use case orchestration, and bidirectional Compose state synchronization.
+- [ADR-002: Modularization and Dependency Rules](docs/architecture/ADR-002-modularization-and-dependency-rules.md): Structural boundary guidelines enforcing API/Impl isolation across all 22 modules and prohibiting inter-feature coupling.
+- [ADR-003: Offline-First Data Layer and Session Lifecycle](docs/architecture/ADR-003-offline-first-data-layer-and-active-session.md): Three-tier persistence model spanning Proto DataStore, Room DB v9 (target_analyses, shot_timer_sessions, shot_records), and in-memory ActiveSessionRepository.
 - [ADR-004: Unit System SSOT and Granular Toggles](docs/architecture/ADR-004-unit-system-ssot-and-granular-toggles.md): Four-dimensional unit preferences architecture and atomic SSOT triad synchronization rules.
 - [Unit System Specification](docs/architecture/unit-system-specification.md): Complete operational specification and behavioral guide for the 4D orthogonal unit system across all screens.
 - [ADR-005: Target Canvas Coordinates and Homography](docs/architecture/ADR-005-target-canvas-coordinates-gestures-and-homography.md): Normalized [0.0, 1.0] coordinate system, dynamic loupe magnifier, and strictly convex perspective scanning.
 - [ADR-006: Exterior Ballistics Simulation and Sight Geometry](docs/architecture/ADR-006-exterior-ballistics-simulation-and-sight-geometry.md): G1 drag model, numerical step integration, sight-to-bore riser offsets, and angular turret click calculations.
-- [ADR-007: Navigation 3 Scenes and Deep Links](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md): Jetpack Navigation 3 type-safe backstack scenes, modal overlay transitions, and deep link contracts.
+- [ADR-007: Navigation 3 Scenes and Deep Links](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md): Jetpack Navigation 3 type-safe backstack scenes, 9 sealed NavKey destinations, modal overlay transitions, and deep link contracts.
 - [ADR-008: Acoustic Shot Timer and DSP Engine](docs/architecture/ADR-008-acoustic-shot-timer-and-dsp-engine.md): Acoustic gunshot shockwave detection, sub-sample hardware timestamp synchronization, and Android 14 FGS compliance.
+- [ADR-009: Hit Factor Scoring and Tactical Analytics](docs/architecture/ADR-009-hit-factor-scoring-and-tactical-analytics.md): Practical shooting scoring engine (IPSC/USPSA), Major/Minor power factor valuation, and tactical break-even analysis.
+- [ADR-010: Sniper Mode HUD, Reticle Engine, and Environmental Physics](docs/architecture/ADR-010-sniper-mode-hud-reticle-and-environmental-physics.md): 3DOF exterior ballistics solver, G1/G7 drag functions, moist air density, cant angle tilt correction, WEZ Monte Carlo stochastic simulation, and vector reticle canvas rendering.
+
+## Multi-Module System Registry (22 Modules)
+- `:app`: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler.
+- **Core Modules (7)**:
+  - `:core:model`: Fundamental domain entities, enums, value objects, and Result monads.
+  - `:core:common`: Shared utilities, math functions, extensions, and dispatchers.
+  - `:core:domain`: Pure business logic, exterior ballistics solvers, and domain use cases.
+  - `:core:data`: Room DB v9 entities/DAOs, Proto DataStore, and repository implementations.
+  - `:core:designsystem`: Material 3 theme tokens, typography, colors, and atomic UI components.
+  - `:core:ui`: Shared composable widgets, canvas math, loupe magnifier, and dialogs.
+  - `:core:navigation`: Centralized Navigation3 contracts, NavKey definitions, and navigator interfaces.
+- **Feature Modules (14: 7 API + 7 Impl pairs)**:
+  - `:feature:target:api` / `:feature:target:impl`: Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+  - `:feature:ballistics:api` / `:feature:ballistics:impl`: Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+  - `:feature:favorites:api` / `:feature:favorites:impl`: Firearm and ammunition profile management and active configuration selection.
+  - `:feature:shottimer:api` / `:feature:shottimer:impl`: Real-time acoustic shot timer, split analytics, and drill history.
+  - `:feature:hitfactor:api` / `:feature:hitfactor:impl`: Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+  - `:feature:sniper:api` / `:feature:sniper:impl`: Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+  - `:feature:settings:api` / `:feature:settings:impl`: Global unit preferences, top bar customization, visual canvas styles, and locale settings.
 
 ## Machine-Readable Operational Manuals
-- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, and Window Transition Graph (WTG).
+- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, Window Transition Graph (WTG), and anti-pattern trap registry.
 
-## Project Modules & Build Configuration
+## Project Build Configuration
 - [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition defining core and feature modules.
 - [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Jetpack Compose, Navigation3, Room, Koin, ML Kit, and test harnesses.
 
-## Optional
+## Optional & Attributions
 - [Agent Skills Catalog](skills/README.md): Reusable agent skill definitions and tool integration patterns for LLM workflows.
 - [Third-Party Notices](skills/THIRD_PARTY_NOTICES.md): Open-source license attributions and third-party notices.

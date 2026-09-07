@@ -30,6 +30,9 @@ adb_commands:
   input_text: "adb shell input text '%s'"
   tap_coordinates: "adb shell input tap %d %d"
   drag_coordinates: "adb shell input draganddrop %d %d %d %d %d"
+  query_db: "& .\\scripts\\agent\\query_db.ps1 -Query '%s'"
+  run_test: "& .\\scripts\\agent\\run_test.ps1 -Class '%s'"
+  verify_docs: "& .\\scripts\\agent\\verify_docs.ps1"
 ```
 
 ---
@@ -86,6 +89,22 @@ intents:
     adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://sniper'"
     target_route: "AppDestinations.SniperMode"
 
+  - id: "intent_deeplink_favorites"
+    description: "Deep link directly to Favorites / Profiles screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.testai/.MainActivity"
+    data_uri: "app://favorites"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://favorites'"
+    target_route: "AppDestinations.Favorites"
+
+  - id: "intent_deeplink_settings"
+    description: "Deep link directly to Settings screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.testai/.MainActivity"
+    data_uri: "app://settings"
+    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://settings'"
+    target_route: "AppDestinations.Settings"
+
 
 file_provider_spec:
   authority: "com.eli.testai.fileprovider"
@@ -107,6 +126,7 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 | `active_profile_card` | `Active Profile: {ProfileName}` | Navigates to `Favorites` |
 | `menu_target_analysis` | `Target Analysis` | Navigates to `TargetAnalysis` |
 | `ballistic_table_title` | `Ballistic Trajectory Table` | Navigates to `BallisticTable` |
+| `menu_sniper_mode` | `Sniper Mode` (literal label) | Navigates to `SniperMode` |
 | `favorites_title` | `Favorites` | Navigates to `Favorites` |
 | `menu_shot_timer` | `Shot Timer` | Navigates to `ShotTimer` |
 | `menu_hit_factor` | `Hit Factor Scoring` | Navigates to `HitFactor` |
@@ -361,6 +381,48 @@ Practical shooting scoring (IPSC/USPSA), tactical break-even analysis, and stage
 
 ---
 
+### 3.10 Screen: Sniper Mode Tactical HUD (`SniperHudRoute`)
+Real-time 3DOF tactical ballistics HUD, dynamic vector reticle rendering, environmental sensors, WEZ Monte Carlo simulation, and trajectory truing.
+
+#### Top App Bar (`SniperHudTopAppBar`)
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `menu_navigation` | `Navigation Menu` / `Back` | Opens Navigation Drawer or pops backstack |
+| `toggle_night_vision` | `Toggle Night Vision Mode` | Toggles red-monochrome night vision palette |
+| `open_sensors` | `Sensors & Weather` | Opens AtmosphericSensorSheet (shows sensor lock dot) |
+| `tactical_tools` | `Tactical Mission Tools` | Opens TacticalToolsBottomSheet |
+
+#### Sticky Tactical Header (`StickyTacticalHudHeader`)
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `stage_timer_toggle` | `Start Stage Timer` / `Pause Stage Timer` | Starts or pauses PRS match countdown timer |
+| `stage_timer_reset` | `Reset Stage Timer` | Resets stage countdown timer to default (90s) |
+| `stage_target_chip_{id}` | `{Target Name}` | Switches active stage target card |
+
+#### Tactical HUD Controls & Dials
+| Component / Identifier | Semantic Context | Action / Behavior |
+| :--- | :--- | :--- |
+| `mode_scope_reticle` | `Scope Reticle` | Switches main view to vector reticle canvas |
+| `mode_range_card` | `Range Card` | Switches main view to multi-target range card |
+| `engagement_range_card` | `Engagement Distance` | Slider (25–2000m) and micro-steppers `[-10, -1, +1, +10]`. Tap opens `RangeInputBottomSheet` |
+| `wind_rose_dial` | `Wind Direction & Velocity` | Touch dial for wind direction (0–359°) and speed slider (0–20 m/s) |
+| `turret_elevation_readout` | `Elevation Correction` | Scope adjustment in MIL/MOA and turret clicks |
+| `turret_windage_readout` | `Windage Correction` | Scope adjustment in MIL/MOA and turret clicks |
+| `reticle_canvas_view` | `Scope Reticle Canvas` | Interactive vector reticle with dynamic POA holdover dot and cant indicator |
+
+#### Bottom Sheets & Tactical Dialogs
+| Identifier | Description | Key Controls / Actions |
+| :--- | :--- | :--- |
+| `AtmosphericSensorSheet` | Environmental & sensor overrides | Sensor lock toggle, barometric pressure slider, temperature, humidity, and "Fetch Online Weather" |
+| `TacticalToolsBottomSheet` | Mission utility selector | Launch WEZ sheet, Milling dialog, Truing dialog, Mirage guide, Reticle chooser, Cycle illumination, and Shot TOF simulation |
+| `WezSimulationSheet` | Weapon Employment Zone Monte Carlo | Target silhouette chooser, dispersion standard deviations, "Run 1,000 Sim Runs", hit probability % |
+| `TrajectoryTruingDialog` | Empirical muzzle velocity / BC calibration | Transonic range input, observed drop deviation, "Calibrate Trajectory" |
+| `TargetMillingDialog` | Stadiametric target distance calculation | Subtended MIL measurement, target height/width, "Apply Distance" |
+| `MirageWindGuideDialog` | Visual mirage wind speed estimator | Mirage angle diagrams (0–3 mph, 3–5 mph, 5–8 mph, 8–12 mph) |
+| `RangeInputBottomSheet` | Direct keypad distance entry | Numeric keypad, steppers `[-50, -10, -1, +1, +10, +50]`, "Apply Distance" (validates 10–3000m/yd) |
+
+---
+
 ## 4. Canvas Coordinate & Gesture Protocol
 
 The Target Canvas renders raw graphics via Jetpack Compose `Canvas`. LLM agents interact using normalized touch coordinate mapping.
@@ -487,6 +549,77 @@ validation_schemas:
       max: 1.500
       unit: "G1"
       error_message_res: "err_invalid_bc"
+
+  shot_timer:
+    sensitivity:
+      type: "float"
+      min: 0.20
+      max: 0.99
+      default: 0.80
+    lockout_ms:
+      type: "int"
+      allowed_values: [50, 80, 100, 120, 150, 200]
+      unit: "ms"
+      default: 100
+    par_time_seconds:
+      type: "float"
+      min: 0.1
+      max: 99.9
+      unit: "s"
+
+  hit_factor:
+    stage_time_seconds:
+      type: "float"
+      required: true
+      min: 0.01
+      max: 999.99
+      unit: "s"
+    hit_counts:
+      type: "int"
+      min: 0
+      fields: ["alphas", "charlies", "deltas", "misses", "no_shoots", "procedurals"]
+
+  sniper_hud:
+    target_range_meters:
+      type: "float"
+      min: 10.0
+      max: 3000.0
+      unit: "m"
+    target_range_yards:
+      type: "float"
+      min: 10.0
+      max: 3280.0
+      unit: "yd"
+    wind_speed:
+      type: "float"
+      min: 0.0
+      max: 20.0
+      unit: "m/s"
+    wind_angle_degrees:
+      type: "int"
+      min: 0
+      max: 359
+      unit: "deg"
+    temperature_celsius:
+      type: "float"
+      min: -40.0
+      max: 60.0
+      unit: "°C"
+    pressure_hpa:
+      type: "float"
+      min: 500.0
+      max: 1100.0
+      unit: "hPa"
+    humidity_percent:
+      type: "float"
+      min: 0.0
+      max: 100.0
+      unit: "%"
+    cant_angle_degrees:
+      type: "float"
+      min: -45.0
+      max: 45.0
+      unit: "deg"
 ```
 
 ---
@@ -599,6 +732,76 @@ states:
       - trigger: "tap(back) | back_press"
         target: "STATE_TARGET_ANALYSIS"
 
+  - id: "STATE_SNIPER_HUD"
+    nav_key: "AppDestinations.SniperMode"
+    transitions:
+      - trigger: "tap(back) | back_press"
+        target: "STATE_TARGET_ANALYSIS"
+      - trigger: "tap(open_sensors)"
+        target: "SHEET_ATMOSPHERIC_SENSORS"
+      - trigger: "tap(tactical_tools)"
+        target: "SHEET_TACTICAL_TOOLS"
+      - trigger: "tap(engagement_range_card)"
+        target: "SHEET_RANGE_INPUT"
+
+  - id: "SHEET_ATMOSPHERIC_SENSORS"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(scrim) | back_press"
+        target: "STATE_SNIPER_HUD"
+
+  - id: "SHEET_TACTICAL_TOOLS"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(scrim) | back_press"
+        target: "STATE_SNIPER_HUD"
+      - trigger: "tap(open_wez)"
+        target: "SHEET_WEZ_SIMULATION"
+      - trigger: "tap(open_milling)"
+        target: "DIALOG_TARGET_MILLING"
+      - trigger: "tap(open_truing)"
+        target: "DIALOG_TRAJECTORY_TRUING"
+      - trigger: "tap(open_mirage)"
+        target: "DIALOG_MIRAGE_GUIDE"
+      - trigger: "tap(open_reticle_picker)"
+        target: "DIALOG_RETICLE_CHOOSER"
+
+  - id: "SHEET_WEZ_SIMULATION"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(scrim) | back_press"
+        target: "STATE_SNIPER_HUD"
+
+  - id: "SHEET_RANGE_INPUT"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(btn_apply_distance) | tap(scrim) | back_press"
+        target: "STATE_SNIPER_HUD"
+
+  - id: "DIALOG_RETICLE_CHOOSER"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(reticle_item) | back_press"
+        target: "STATE_SNIPER_HUD"
+
+  - id: "DIALOG_TARGET_MILLING"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(btn_apply_distance) | back_press"
+        target: "STATE_SNIPER_HUD"
+
+  - id: "DIALOG_TRAJECTORY_TRUING"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(btn_apply_calibration) | back_press"
+        target: "STATE_SNIPER_HUD"
+
+  - id: "DIALOG_MIRAGE_GUIDE"
+    parent: "STATE_SNIPER_HUD"
+    transitions:
+      - trigger: "tap(btn_dismiss) | back_press"
+        target: "STATE_SNIPER_HUD"
+
 ```
 
 ---
@@ -663,3 +866,40 @@ To prevent token waste, context window pollution, and compaction amnesia, all ag
 ### 9.4 Subagent Research Isolation Gate
 - **Rule**: When exploring unfamiliar architectural subsystems spanning >3 packages or >5 files, agents MUST invoke a `research` subagent via `invoke_subagent`.
 - **Rationale**: The research subagent's temporary context absorbs the exploratory reading of dozens of files and returns a high-density 10-line architectural summary, preventing context compactions and preserving the primary conversation's token budget.
+
+---
+
+## 10. Task-to-Component Architecture Code Map
+
+Direct reference for agents to immediately locate authoritative files without broad codebase search:
+
+| Subsystem / Feature | Module Boundaries | Primary UI / ViewModel | Domain Use Cases & Utilities | Data & Persistence Entities |
+| :--- | :--- | :--- | :--- | :--- |
+| **Target Analysis & Photo Calibration** | `:feature:target:api`<br>`:feature:target:impl` | `TargetAnalysisScreen.kt`<br>`TargetCanvasOverlay.kt`<br>`TargetPerspectiveCropView.kt`<br>`TargetViewModel.kt` | `CalculateGroupDispersionUseCase.kt`<br>`ComputePerspectiveTransformUseCase.kt`<br>`CalculateOpticAdjustmentsUseCase.kt` | `TargetRepository.kt`<br>`TargetAnalysisEntity.kt`<br>`TargetGroupEntity.kt` |
+| **Ballistic Trajectory Table** | `:feature:ballistics:api`<br>`:feature:ballistics:impl` | `BallisticTableScreen.kt`<br>`BallisticDataGrid.kt`<br>`BallisticTableViewModel.kt` | `CalculateBallisticTrajectoryUseCase.kt`<br>`ResolveBallisticTrajectoryParamsUseCase.kt` | `ActiveSessionRepository.kt`<br>`AmmoPresetRepository.kt` |
+| **Profiles & Firearms (Favorites)** | `:feature:favorites:api`<br>`:feature:favorites:impl` | `FavoritesScreen.kt`<br>`AddProfileScreen.kt`<br>`FavoritesViewModel.kt` | `ObserveActiveProfileUseCase.kt`<br>`SaveShootingProfileUseCase.kt`<br>`DeleteShootingProfileUseCase.kt` | `ProfileRepository.kt`<br>`ShootingProfileEntity.kt` |
+| **Shot Timer & Acoustic DSP** | `:feature:shottimer:api`<br>`:feature:shottimer:impl` | `ShotTimerScreen.kt`<br>`ShotTimerHistoryScreen.kt`<br>`ShotTimerViewModel.kt` | `StartAcousticDetectionUseCase.kt`<br>`ProcessAcousticBufferUseCase.kt`<br>`AcousticShotDetector.kt` | `ShotTimerRepository.kt`<br>`ShotTimerSessionEntity.kt`<br>`ShotRecordEntity.kt` |
+| **Hit Factor Scoring** | `:feature:hitfactor:api`<br>`:feature:hitfactor:impl` | `HitFactorScreen.kt`<br>`HitFactorBreakEvenCard.kt`<br>`HitFactorViewModel.kt` | `CalculateHitFactorUseCase.kt`<br>`AnalyzeTacticalBreakEvenUseCase.kt` | In-memory session state |
+| **Sniper Mode Tactical HUD** | `:feature:sniper:api`<br>`:feature:sniper:impl` | `SniperHudScreen.kt`<br>`ReticleCanvasView.kt`<br>`SniperHudLayouts.kt`<br>`SniperViewModel.kt` | `SniperBallisticsSolver.kt`<br>`SimulateWezHitProbabilityUseCase.kt`<br>`ValidateTrajectoryTruingUseCase.kt`<br>`CalculateSniperSolutionUseCase.kt` | `DeviceSensorRepository.kt`<br>`ActiveSessionRepository.kt` |
+| **Settings & Global Preferences** | `:feature:settings:api`<br>`:feature:settings:impl` | `SettingsScreen.kt`<br>`SettingsViewModel.kt` | `UpdateUnitPreferencesUseCase.kt`<br>`GetUnitPreferencesUseCase.kt` | `UserSettingsRepository.kt`<br>Proto DataStore (`user_preferences.pb`) |
+| **Core Shared Foundations** | `:core:common`<br>`:core:model`<br>`:core:domain`<br>`:core:data`<br>`:core:designsystem`<br>`:core:ui`<br>`:core:navigation` | Design system tokens, `BallisticUnitTextField.kt`, `BallisticSpecDialog.kt`, canvas math | 3DOF physics math, use cases, Result monads, repository interfaces | Room Database v9 (`target_analysis_database`), Proto DataStore, entity DAOs |
+| **Application Host & DI Root** | `:app` | `MainActivity.kt`, `AppScreenNavigation.kt`, `AppNavigationDrawer.kt` | Top-level Koin DI assembly (`AppModule.kt`), intent deep link resolution | Navigation3 backstack scenes, Window insets, edge-to-edge |
+
+
+---
+
+## 11. Anti-Pattern & Trap Registry
+
+Authoritative catalog of known environment, runtime, and architecture traps identified during operational audits:
+
+| # | Trap / Anti-Pattern Name | Failure Mode & Symptoms | Correct Pattern / Operational Remedy |
+| :-: | :--- | :--- | :--- |
+| **1** | **PowerShell Binary Redirection Corruption** | `adb exec-out ... > temp.db` pipes standard output as text (UTF-16/UTF-8), corrupting binary SQLite file headers (`Error: file is not a database`). | Execute `& .\scripts\agent\query_db.ps1 -Query "..."` which uses `.NET ProcessStartInfo` and `BaseStream.CopyTo` to preserve raw binary stream integrity. |
+| **2** | **Target Device SQLite3 Binary Absence** | `adb shell sqlite3` fails with `sqlite3: inaccessible or not found` on Google Play / production Android images. | Never call `sqlite3` inside the device shell. `query_db.ps1` pulls the database to a host scratch directory and queries it via host `platform-tools\sqlite3.exe`. |
+| **3** | **Unfiltered Gradle Build/Test Flooding** | Running `.\gradlew test` emits thousands of build log lines, polluting context window (~10k tokens) and causing compaction amnesia. | Always use `& .\scripts\agent\run_test.ps1 -Class <ClassName> -q`. Test failures still print exact failed assertions. |
+| **4** | **Unfiltered UIAutomator Dumps** | Running `adb exec-out uiautomator dump` or reading raw XML into context burns 11,000+ tokens per dump. | Always use `& .\scripts\agent\dump_ui.ps1 -Filter "<Keyword>"`. |
+| **5** | **Direct Source Code Modification During Docs Phase** | Modifying `.kt` files during documentation auditing risks compilation regressions and violates task boundaries. | Enforce strict read-only mode on application source code during documentation/audit tasks. Only modify documentation and agent tooling scripts. |
+| **6** | **Non-US Locale Numeric Formatting Crash** | `String.format("%.0f", x)` without `Locale.US` outputs Eastern Arabic digits (`٣٠٥١`) or commas in non-Latin locales, causing `toFloatOrNull()` to crash or return `null`. | Always enforce `Locale.US` in all editable numerical formatters: `String.format(Locale.US, "%.0f", it)`. |
+| **7** | **Non-Convex Quadrilateral Perspective Crop** | Approving perspective crop with crossing/concave handles causes matrix inversion singularity or distorted images. | Validate that `quadrilateral.isConvex == true` before executing homography transformation. |
+| **8** | **Bidirectional TextField Mutex Violation** | Mutating internal text inside `remember` blocks causes infinite composition loops or cursor jump bugs. | Initialize text input synchronously in `remember(key)` directly with canonical value; reconcile external changes without resetting cursor. |
+
