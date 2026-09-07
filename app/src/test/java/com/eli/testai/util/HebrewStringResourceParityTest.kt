@@ -65,9 +65,9 @@ class HebrewStringResourceParityTest {
         val hebrewStrings = parseStringXml(hebrewFile)
         val legacyStrings = parseStringXml(legacyHebrewFile)
 
-        assertEquals("Base strings count should be 601", 601, baseStrings.size)
-        assertEquals("Hebrew strings count should match base count of 601", 601, hebrewStrings.size)
-        assertEquals("Legacy Hebrew strings count should match base count of 601", 601, legacyStrings.size)
+        val expectedCount = baseStrings.size
+        assertEquals("Hebrew strings count should match base count of $expectedCount", expectedCount, hebrewStrings.size)
+        assertEquals("Legacy Hebrew strings count should match base count of $expectedCount", expectedCount, legacyStrings.size)
 
         val missingInHebrew = baseStrings.keys - hebrewStrings.keys
         val extraInHebrew = hebrewStrings.keys - baseStrings.keys

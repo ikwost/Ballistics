@@ -264,11 +264,23 @@ data class ShotGroupResult(
     val shotCount: Int,
     val furthestShotIndexA: Int,
     val furthestShotIndexB: Int,
-    val expectedTrajectoryOffsetInches: Float = 0f
+    val expectedTrajectoryOffsetInches: Float = 0f,
+    val meanRadiusInches: Float = 0f,
+    val horizontalSpreadInches: Float = 0f,
+    val verticalSpreadInches: Float = 0f
 ) {
     val extremeSpreadCm: Float
         get() = extremeSpreadInches * 2.54f
 
     val expectedTrajectoryOffsetCm: Float
         get() = expectedTrajectoryOffsetInches * 2.54f
+
+    val meanRadiusCm: Float
+        get() = meanRadiusInches * 2.54f
+
+    val horizontalSpreadCm: Float
+        get() = horizontalSpreadInches * 2.54f
+
+    val verticalSpreadCm: Float
+        get() = verticalSpreadInches * 2.54f
 }

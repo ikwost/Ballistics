@@ -89,4 +89,30 @@ class CalculateBallisticTrajectoryUseCaseTest {
         assertNotNull("Custom 175m distance point should be present", customPoint)
         assertTrue("175m point should be marked as custom", customPoint!!.isCustomDistance)
     }
+
+    @Test
+    fun `invoke calculates trajectory accurately in Imperial mode without distance truncation`() = runTest {
+        val params = BallisticTrajectoryParams(
+            ammoPreset = AmmoTrajectoryPreset.NATO_556_M855,
+            zeroDistance = 100f,
+            unitSystem = MeasurementUnitSystem.IMPERIAL,
+            customDistances = listOf(175f)
+        )
+
+        val result = useCase(params)
+        assertTrue(result is Result.Success)
+
+        val trajectory = (result as Result.Success).data
+        val distances = trajectory.points.map { it.distance }
+        // Verify exact yard distances: 25, 50, 100, 175, 200, 300 (not 24, 49, 99, 174, 199, 299)
+        assertEquals(listOf(25f, 50f, 100f, 175f, 200f, 300f), distances)
+        assertEquals(100f, trajectory.farZeroDistance, 0.001f)
+
+        val zeroPoint = trajectory.points.first { it.distance == 100f }
+        assertTrue(zeroPoint.isZeroDistance)
+        assertEquals(0f, zeroPoint.deviationInches, 0.5f)
+
+        val customPoint = trajectory.points.first { it.distance == 175f }
+        assertTrue(customPoint.isCustomDistance)
+    }
 }

@@ -40,6 +40,7 @@ import com.eli.testai.core.model.AngularCorrectionUnit
 import com.eli.testai.core.model.BallisticColumn
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.TrajectoryPoint
+import com.eli.testai.core.model.UnitConverterUtil
 import com.eli.testai.core.model.deviationUnitSymbol
 import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.model.isMetric
@@ -51,6 +52,7 @@ import com.eli.testai.core.ui.mapper.title
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toImmutableList
+import kotlin.math.roundToInt
 
 /**
  * Universal tabular exterior ballistics data grid with sticky leading distance column,
@@ -250,7 +252,7 @@ private fun TrajectoryRowItem(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "${pt.distance.toInt()} ${unitSystem.distanceUnitSymbol}",
+                        text = "${UnitConverterUtil.formatWholeOrDecimal(pt.distance)} ${unitSystem.distanceUnitSymbol}",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (pt.isZeroDistance) FontWeight.Bold else FontWeight.Normal
                     )
@@ -321,7 +323,7 @@ private fun TrajectoryRowItem(
                             }
                             BallisticColumn.FLIGHT_TIME -> {
                                 Text(
-                                    text = "${pt.flightTimeMs.toInt()} ms",
+                                    text = "${pt.flightTimeMs.roundToInt()} ms",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

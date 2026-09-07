@@ -24,6 +24,7 @@ import com.eli.testai.core.model.TrajectoryPoint
 import com.eli.testai.core.model.TurretIncrement
 import com.eli.testai.core.model.deviationUnitSymbol
 import com.eli.testai.core.model.isMetric
+import kotlin.math.roundToInt
 
 val AppLanguage.displayNameResId: Int
     @StringRes get() = when (this) {
@@ -301,18 +302,18 @@ fun TrajectoryPoint.displayCorrection(unit: AngularCorrectionUnit): String = whe
 
 fun TrajectoryPoint.displayVelocity(isMetric: Boolean): String {
     return if (isMetric) {
-        "${remainingVelocityMps.toInt()} m/s"
+        "${remainingVelocityMps.roundToInt()} m/s"
     } else {
-        "${remainingVelocityFps.toInt()} fps"
+        "${remainingVelocityFps.roundToInt()} fps"
     }
 }
 
 fun TrajectoryPoint.displayEnergy(isMetric: Boolean): String {
     return if (isMetric) {
-        "${energyJoules.toInt()} J"
+        "${energyJoules.roundToInt()} J"
     } else {
         val ftLbs = energyJoules * 0.737562f
-        "${ftLbs.toInt()} ft-lbs"
+        "${ftLbs.roundToInt()} ft-lbs"
     }
 }
 

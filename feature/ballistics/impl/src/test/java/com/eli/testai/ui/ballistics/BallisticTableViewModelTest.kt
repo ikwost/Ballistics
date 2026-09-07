@@ -162,6 +162,34 @@ class BallisticTableViewModelTest {
         val imperialState = viewModel.uiState.value as BallisticTableUiState.Success
         assertEquals(MeasurementUnitSystem.IMPERIAL, imperialState.params.unitSystem)
         assertEquals(initialVelocity, imperialState.params.muzzleVelocityMps, 0.01f)
+        assertEquals(listOf(25f, 50f, 100f, 200f, 300f), imperialState.result.points.map { it.distance })
+        assertEquals(100f, imperialState.result.farZeroDistance, 0.001f)
+    }
+
+    @Test
+    fun `RemoveCustomDistance removes distance cleanly in Imperial mode`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.IMPERIAL))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.onAction(BallisticTableUiAction.UpdateCustomDistanceInput("175"))
+        viewModel.onAction(BallisticTableUiAction.AddCustomDistance)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        var state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertTrue(state.params.customDistances.contains(175f))
+        val customPoint = state.result.points.first { it.distance == 175f }
+        assertTrue(customPoint.isCustomDistance)
+
+        // Remove custom distance using point's distance
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(customPoint.distance))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value as BallisticTableUiState.Success
+        assertFalse(state.params.customDistances.contains(175f))
+        assertFalse(state.result.points.any { it.distance == 175f })
     }
 
     @Test

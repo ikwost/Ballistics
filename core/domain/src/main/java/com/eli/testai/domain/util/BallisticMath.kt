@@ -108,6 +108,45 @@ object BallisticMath {
         return OffsetInches(xInches = windageInches, yInches = elevationInches)
     }
 
+    fun calculateMeanRadius(
+        impacts: List<BulletImpact>,
+        pixelsPerInch: Float
+    ): Float {
+        if (impacts.isEmpty() || pixelsPerInch <= 0f) return 0f
+        val sumX = impacts.sumOf { it.offset.x.toDouble() }.toFloat()
+        val sumY = impacts.sumOf { it.offset.y.toDouble() }.toFloat()
+        val mpiX = sumX / impacts.size
+        val mpiY = sumY / impacts.size
+
+        val totalDistPixels = impacts.sumOf { imp ->
+            hypot((imp.offset.x - mpiX).toDouble(), (imp.offset.y - mpiY).toDouble())
+        }.toFloat()
+
+        return (totalDistPixels / impacts.size) / pixelsPerInch
+    }
+
+    fun calculateSpreadDimensions(
+        impacts: List<BulletImpact>,
+        pixelsPerInch: Float
+    ): Pair<Float, Float> {
+        if (impacts.isEmpty() || pixelsPerInch <= 0f) return Pair(0f, 0f)
+        var minX = Float.MAX_VALUE
+        var maxX = -Float.MAX_VALUE
+        var minY = Float.MAX_VALUE
+        var maxY = -Float.MAX_VALUE
+
+        for (imp in impacts) {
+            if (imp.offset.x < minX) minX = imp.offset.x
+            if (imp.offset.x > maxX) maxX = imp.offset.x
+            if (imp.offset.y < minY) minY = imp.offset.y
+            if (imp.offset.y > maxY) maxY = imp.offset.y
+        }
+
+        val widthInches = (maxX - minX).coerceAtLeast(0f) / pixelsPerInch
+        val heightInches = (maxY - minY).coerceAtLeast(0f) / pixelsPerInch
+        return Pair(widthInches, heightInches)
+    }
+
     fun calculateExpectedTrajectoryOffset(
         distanceYards: Float,
         zeroDistanceYards: Float,

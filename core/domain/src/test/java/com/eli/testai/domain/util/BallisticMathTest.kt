@@ -86,4 +86,27 @@ class BallisticMathTest {
         val clicks = BallisticMath.calculateTurretClicks(moa = 1.0f, stepMOA = 0.25f)
         assertEquals(4, clicks)
     }
+
+    @Test
+    fun calculateMeanRadius_withEquidistantImpacts_returnsAccurateAverageRadius() {
+        val impacts = listOf(
+            BulletImpact("1", PointF(100f, 0f)),
+            BulletImpact("2", PointF(-100f, 0f)),
+            BulletImpact("3", PointF(0f, 100f)),
+            BulletImpact("4", PointF(0f, -100f))
+        )
+        val meanRadius = BallisticMath.calculateMeanRadius(impacts, pixelsPerInch = 100f)
+        assertEquals(1.0f, meanRadius, 0.001f)
+    }
+
+    @Test
+    fun calculateSpreadDimensions_withRectangularGroup_returnsCorrectWidthAndHeight() {
+        val impacts = listOf(
+            BulletImpact("1", PointF(-50f, -100f)),
+            BulletImpact("2", PointF(50f, 100f))
+        )
+        val (w, h) = BallisticMath.calculateSpreadDimensions(impacts, pixelsPerInch = 100f)
+        assertEquals(1.0f, w, 0.001f)
+        assertEquals(2.0f, h, 0.001f)
+    }
 }

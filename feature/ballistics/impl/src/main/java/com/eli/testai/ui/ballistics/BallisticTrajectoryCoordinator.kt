@@ -3,16 +3,12 @@ package com.eli.testai.ui.ballistics
 import com.eli.testai.core.model.AmmoTrajectoryPreset
 import com.eli.testai.core.model.BallisticTrajectoryParams
 import com.eli.testai.core.model.BallisticTrajectoryResult
-import com.eli.testai.core.model.CaliberPreset
-import com.eli.testai.core.model.GunTypePreset
 import com.eli.testai.core.model.MeasurementUnitSystem
 import com.eli.testai.core.model.ProfileOverride
 import com.eli.testai.core.model.Result
 import com.eli.testai.core.model.ShootingProfile
 import com.eli.testai.core.model.TargetCalibration
 import com.eli.testai.core.model.UserSettings
-import com.eli.testai.core.model.unitSystem
-import com.eli.testai.core.model.velocityMps
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -129,7 +125,7 @@ class BallisticTrajectoryCoordinator(
     }
 
     fun removeCustomDistance(distance: Float) {
-        val updated = manualParamsFlow.value.customDistances.filterNot { it == distance }
+        val updated = manualParamsFlow.value.customDistances.filterNot { kotlin.math.abs(it - distance) < 0.05f }
         manualParamsFlow.value = manualParamsFlow.value.copy(customDistances = updated)
     }
 

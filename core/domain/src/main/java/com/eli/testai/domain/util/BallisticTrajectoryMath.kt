@@ -48,22 +48,30 @@ object BallisticTrajectoryMath {
         val thetaBore = solveBoreAngle(v0Mps, bcG1, sightHeightMeters, zeroDistanceMeters)
 
         // 2. Determine distance points to calculate
-        val defaultDistancesMeters = if (isMetric) {
-            listOf(25f, 50f, 100f, 200f, 300f)
-        } else {
-            listOf(25f, 50f, 100f, 200f, 300f).map { UnitConverterUtil.convertYardsToMeters(it) }
-        }
-
-        val customDistancesMeters = params.customDistances.map { dist ->
-            if (isMetric) dist else UnitConverterUtil.convertYardsToMeters(dist)
-        }
-
-        val allDistancesMeters = (defaultDistancesMeters + customDistancesMeters + zeroDistanceMeters)
+        val defaultDistances = listOf(25f, 50f, 100f, 200f, 300f)
+        val allUserDistances = (defaultDistances + params.customDistances + params.zeroDistance)
             .filter { it > 0f }
             .distinct()
             .sorted()
 
-        val maxDistM = (allDistancesMeters.maxOrNull() ?: 300f).coerceAtLeast(100f)
+        data class TargetSpec(
+            val distanceMeters: Float,
+            val displayDistance: Float,
+            val isZeroDistance: Boolean,
+            val isCustomDistance: Boolean
+        )
+
+        val targetSpecs = allUserDistances.map { userDist ->
+            val distM = if (isMetric) userDist else UnitConverterUtil.convertYardsToMeters(userDist)
+            TargetSpec(
+                distanceMeters = distM,
+                displayDistance = userDist,
+                isZeroDistance = abs(userDist - params.zeroDistance) < 0.05f,
+                isCustomDistance = params.customDistances.any { abs(it - userDist) < 0.05f }
+            )
+        }
+
+        val maxDistM = (targetSpecs.maxOfOrNull { it.distanceMeters } ?: 300f).coerceAtLeast(100f)
         val denseStepM = (maxDistM / 120f).coerceIn(0.5f, 5f)
 
         // 3. Single-pass Continuous Simulation
@@ -136,9 +144,10 @@ object BallisticTrajectoryMath {
             }
 
             // Interpolate and record discrete target distances
-            while (targetDistIdx < allDistancesMeters.size && allDistancesMeters[targetDistIdx] <= x) {
-                val targetD = allDistancesMeters[targetDistIdx]
-                val alpha = if (x > prevX) ((targetD - prevX) / (x - prevX)).coerceIn(0f, 1f) else 0f
+            while (targetDistIdx < targetSpecs.size && targetSpecs[targetDistIdx].distanceMeters <= x) {
+                val spec = targetSpecs[targetDistIdx]
+                val targetM = spec.distanceMeters
+                val alpha = if (x > prevX) ((targetM - prevX) / (x - prevX)).coerceIn(0f, 1f) else 0f
                 val interpY = prevY + alpha * (y - prevY)
                 val interpV = prevV + alpha * (currV - prevV)
                 val interpT = prevT + alpha * (t - prevT)
@@ -146,7 +155,7 @@ object BallisticTrajectoryMath {
                 val devCm = interpY * 100f
                 val devIn = UnitConverterUtil.cmToInches(devCm)
 
-                val angleRad = if (targetD > 0.001f) atan2(-interpY.toDouble(), targetD.toDouble()).toFloat() else 0f
+                val angleRad = if (targetM > 0.001f) atan2(-interpY.toDouble(), targetM.toDouble()).toFloat() else 0f
                 val elevationMOA = Math.toDegrees(angleRad.toDouble()).toFloat() * 60f
                 val elevationMIL = angleRad * 1000f
 
@@ -155,16 +164,9 @@ object BallisticTrajectoryMath {
 
                 val energyJoules = 0.5f * bulletMassKg * interpV * interpV
 
-                val displayDistance = if (isMetric) targetD else UnitConverterUtil.convertMetersToYards(targetD)
-                val isZero = abs(targetD - zeroDistanceMeters) < 0.5f
-                val isCustom = params.customDistances.any { customDist ->
-                    val customM = if (isMetric) customDist else UnitConverterUtil.convertYardsToMeters(customDist)
-                    abs(customM - targetD) < 0.5f
-                }
-
                 discretePoints.add(
                     TrajectoryPoint(
-                        distance = displayDistance,
+                        distance = spec.displayDistance,
                         deviationCm = devCm,
                         deviationInches = devIn,
                         elevationMOA = elevationMOA,
@@ -175,8 +177,8 @@ object BallisticTrajectoryMath {
                         remainingVelocityFps = UnitConverterUtil.mpsToFps(interpV),
                         energyJoules = energyJoules,
                         flightTimeMs = interpT * 1000f,
-                        isZeroDistance = isZero,
-                        isCustomDistance = isCustom
+                        isZeroDistance = spec.isZeroDistance,
+                        isCustomDistance = spec.isCustomDistance
                     )
                 )
                 targetDistIdx++
@@ -213,18 +215,19 @@ object BallisticTrajectoryMath {
         }
 
         // Fallback for any remaining un-evaluated discrete points
-        while (targetDistIdx < allDistancesMeters.size) {
-            val targetD = allDistancesMeters[targetDistIdx]
+        while (targetDistIdx < targetSpecs.size) {
+            val spec = targetSpecs[targetDistIdx]
+            val targetM = spec.distanceMeters
             val devCm = y * 100f
             val devIn = UnitConverterUtil.cmToInches(devCm)
-            val angleRad = if (targetD > 0.001f) atan2(-y.toDouble(), targetD.toDouble()).toFloat() else 0f
+            val angleRad = if (targetM > 0.001f) atan2(-y.toDouble(), targetM.toDouble()).toFloat() else 0f
             val elevationMOA = Math.toDegrees(angleRad.toDouble()).toFloat() * 60f
             val elevationMIL = angleRad * 1000f
             val currV = hypot(vx.toDouble(), vy.toDouble()).toFloat()
 
             discretePoints.add(
                 TrajectoryPoint(
-                    distance = if (isMetric) targetD else UnitConverterUtil.convertMetersToYards(targetD),
+                    distance = spec.displayDistance,
                     deviationCm = devCm,
                     deviationInches = devIn,
                     elevationMOA = elevationMOA,
@@ -235,11 +238,8 @@ object BallisticTrajectoryMath {
                     remainingVelocityFps = UnitConverterUtil.mpsToFps(currV),
                     energyJoules = 0.5f * bulletMassKg * currV * currV,
                     flightTimeMs = t * 1000f,
-                    isZeroDistance = abs(targetD - zeroDistanceMeters) < 0.5f,
-                    isCustomDistance = params.customDistances.any { customDist ->
-                        val customM = if (isMetric) customDist else UnitConverterUtil.convertYardsToMeters(customDist)
-                        abs(customM - targetD) < 0.5f
-                    }
+                    isZeroDistance = spec.isZeroDistance,
+                    isCustomDistance = spec.isCustomDistance
                 )
             )
             targetDistIdx++
@@ -258,7 +258,7 @@ object BallisticTrajectoryMath {
             points = discretePoints,
             denseCurvePoints = denseCurvePoints,
             nearZeroDistance = nearZeroMeters?.let { toDisplayDistance(it) },
-            farZeroDistance = toDisplayDistance(zeroDistanceMeters),
+            farZeroDistance = params.zeroDistance,
             apexDistance = toDisplayDistance(apexDistMeters),
             apexHeightDeviation = toDisplayDeviation(maxDevMeters)
         )

@@ -103,6 +103,9 @@ class CalculateShotGroupUseCase (
             (elevationMOA / 1.25f).roundToInt()
         } else null
 
+        val meanRadiusInches = BallisticMath.calculateMeanRadius(bitmapImpacts, pixelsPerInch)
+        val (horizontalSpreadInches, verticalSpreadInches) = BallisticMath.calculateSpreadDimensions(bitmapImpacts, pixelsPerInch)
+
         val result = ShotGroupResult(
             extremeSpreadInches = spreadResult.extremeSpreadInches,
             extremeSpreadMOA = spreadResult.extremeSpreadMOA,
@@ -118,7 +121,10 @@ class CalculateShotGroupUseCase (
             shotCount = impacts.size,
             furthestShotIndexA = spreadResult.indexA,
             furthestShotIndexB = spreadResult.indexB,
-            expectedTrajectoryOffsetInches = expectedTrajectoryOffsetInches
+            expectedTrajectoryOffsetInches = expectedTrajectoryOffsetInches,
+            meanRadiusInches = meanRadiusInches,
+            horizontalSpreadInches = horizontalSpreadInches,
+            verticalSpreadInches = verticalSpreadInches
         )
 
         Result.Success(result)

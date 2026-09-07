@@ -19,6 +19,7 @@ import com.eli.testai.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.testai.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.testai.core.designsystem.ui.icon.BallisticIcons
 import com.eli.testai.core.model.BallisticColumn
+import com.eli.testai.core.model.UnitConverterUtil
 import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.ui.components.picker.BallisticMultiSelectBottomSheet
 import com.eli.testai.core.ui.components.picker.BallisticPickerBottomSheet
@@ -100,9 +101,9 @@ fun BallisticCustomDistanceSection(
             title = stringResource(R.string.add_distance),
             items = PresetDistances,
             selectedItem = PresetDistances[3],
-            itemLabel = { "${it.toInt()} $distanceSymbol" },
+            itemLabel = { "${UnitConverterUtil.formatWholeOrDecimal(it)} $distanceSymbol" },
             onOptionSelected = { dist ->
-                onAction(BallisticTableUiAction.UpdateCustomDistanceInput(dist.toInt().toString()))
+                onAction(BallisticTableUiAction.UpdateCustomDistanceInput(UnitConverterUtil.formatWholeOrDecimal(dist)))
                 onAction(BallisticTableUiAction.AddCustomDistance)
             },
             onDismiss = { showAddDistanceSheet = false },
@@ -112,7 +113,7 @@ fun BallisticCustomDistanceSection(
                     currentValue = "",
                     onDismiss = onDismissSheet,
                     onApply = { dist ->
-                        onAction(BallisticTableUiAction.UpdateCustomDistanceInput(dist.toInt().toString()))
+                        onAction(BallisticTableUiAction.UpdateCustomDistanceInput(UnitConverterUtil.formatWholeOrDecimal(dist)))
                         onAction(BallisticTableUiAction.AddCustomDistance)
                     },
                     validate = { value ->

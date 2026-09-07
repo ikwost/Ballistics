@@ -114,13 +114,13 @@ fun BallisticTableSetupCard(
 
             BallisticSpecPickerField(
                 label = stringResource(R.string.zero_distance),
-                selectedValueText = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}",
+                selectedValueText = "${UnitConverterUtil.formatWholeOrDecimal(state.params.zeroDistance)} ${state.unitSystem.distanceUnitSymbol}",
                 options = ZeroDistances,
                 selectedItem = ZeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
-                optionLabel = { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" },
+                optionLabel = { "${UnitConverterUtil.formatWholeOrDecimal(it)} ${state.unitSystem.distanceUnitSymbol}" },
                 onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
                 customInputLabel = stringResource(R.string.zero_distance_format, state.unitSystem.distanceUnitSymbol),
-                customCurrentValue = state.params.zeroDistance.toInt().toString(),
+                customCurrentValue = UnitConverterUtil.formatWholeOrDecimal(state.params.zeroDistance),
                 onApplyCustom = { value -> onAction(BallisticTableUiAction.UpdateZeroDistance(value)) },
                 customValidate = { value ->
                     when {

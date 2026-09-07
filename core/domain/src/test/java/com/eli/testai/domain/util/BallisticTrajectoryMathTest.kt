@@ -45,15 +45,26 @@ class BallisticTrajectoryMathTest {
             ballisticCoefficientG1 = 0.450f,
             sightHeightInches = 1.5f,
             zeroDistance = 100f, // 100 yards
-            unitSystem = MeasurementUnitSystem.IMPERIAL
+            unitSystem = MeasurementUnitSystem.IMPERIAL,
+            customDistances = listOf(150f)
         )
 
         val result = BallisticTrajectoryMath.calculateTrajectory(params)
 
         assertNotNull(result)
-        val pointAt100Yards = result.points.firstOrNull { kotlin.math.abs(it.distance - 100f) < 1f }
-        assertNotNull("Should contain point around 100 yards", pointAt100Yards)
-        assertEquals(0f, pointAt100Yards!!.deviationInches, 1.0f)
+        // Verify exact yard values without floating-point distortion (25, 50, 100, 150, 200, 300)
+        val distances = result.points.map { it.distance }
+        assertEquals(listOf(25f, 50f, 100f, 150f, 200f, 300f), distances)
+
+        // Far zero should be exactly 100 yards
+        assertEquals(100f, result.farZeroDistance, 0.001f)
+
+        val pointAt100Yards = result.points.first { it.distance == 100f }
+        assertTrue("Point at 100yd should be marked as zero", pointAt100Yards.isZeroDistance)
+        assertEquals(0f, pointAt100Yards.deviationInches, 1.0f)
+
+        val pointAt150Yards = result.points.first { it.distance == 150f }
+        assertTrue("Point at 150yd should be marked as custom", pointAt150Yards.isCustomDistance)
     }
 
     @Test

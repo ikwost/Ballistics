@@ -11,6 +11,7 @@ import android.graphics.Typeface
 import androidx.core.content.FileProvider
 import com.eli.testai.core.common.R
 import com.eli.testai.core.model.BallisticColumn
+import com.eli.testai.core.model.UnitConverterUtil
 import com.eli.testai.core.model.deviationUnitSymbol
 import com.eli.testai.core.model.distanceUnitSymbol
 import com.eli.testai.core.ui.mapper.displayCorrection
@@ -21,6 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import kotlin.math.roundToInt
 
 private object ExportColorPalette {
     val Background = Color.parseColor("#12141C")
@@ -206,8 +208,8 @@ object BallisticTableExporter {
         canvas.drawText("System: $unitText", col2X, row1Y, valuePaint)
 
         // Row 2 Left & Right
-        val zeroStr = "${state.params.zeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}"
-        val velVal = if (state.isMetric) "${state.params.muzzleVelocityMps.toInt()} m/s" else "${state.params.muzzleVelocityFps.toInt()} fps"
+        val zeroStr = "${UnitConverterUtil.formatWholeOrDecimal(state.params.zeroDistance)} ${state.unitSystem.distanceUnitSymbol}"
+        val velVal = if (state.isMetric) "${state.params.muzzleVelocityMps.roundToInt()} m/s" else "${state.params.muzzleVelocityFps.roundToInt()} fps"
         val velStr = "$velVal | BC: ${"%.3f".format(state.params.ballisticCoefficientG1)}"
         canvas.drawText("Zero: $zeroStr  ·  V0: $velStr", col1X, row2Y, valuePaint)
 
@@ -279,7 +281,7 @@ object BallisticTableExporter {
 
                 when (col) {
                     BallisticColumn.DISTANCE -> {
-                        val distStr = "${pt.distance.toInt()} ${state.unitSystem.distanceUnitSymbol}"
+                        val distStr = "${UnitConverterUtil.formatWholeOrDecimal(pt.distance)} ${state.unitSystem.distanceUnitSymbol}"
                         val p = if (pt.isZeroDistance) valuePaint else cellTextPaint
                         canvas.drawText(distStr, cellX + 16f, rowY + 38f, p)
                     }
@@ -311,7 +313,7 @@ object BallisticTableExporter {
                         canvas.drawText(pt.displayEnergy(state.isMetric), cellX + 16f, rowY + 38f, cellTextPaint)
                     }
                     BallisticColumn.FLIGHT_TIME -> {
-                        canvas.drawText("${pt.flightTimeMs.toInt()} ms", cellX + 16f, rowY + 38f, cellTextPaint)
+                        canvas.drawText("${pt.flightTimeMs.roundToInt()} ms", cellX + 16f, rowY + 38f, cellTextPaint)
                     }
                 }
 
@@ -344,19 +346,19 @@ object BallisticTableExporter {
         // Summary Col 1: Near Zero
         val sum1X = padding + 24f
         canvas.drawText(context.getString(R.string.near_zero), sum1X, currentY + 42f, labelPaint)
-        val nearStr = res.nearZeroDistance?.let { "${it.toInt()} ${state.unitSystem.distanceUnitSymbol}" } ?: "N/A"
+        val nearStr = res.nearZeroDistance?.let { "${UnitConverterUtil.formatWholeOrDecimal(it)} ${state.unitSystem.distanceUnitSymbol}" } ?: "N/A"
         canvas.drawText(nearStr, sum1X, currentY + 88f, valuePaint)
 
         // Summary Col 2: Far Zero
         val sum2X = padding + sumColWidth + 24f
         canvas.drawText(context.getString(R.string.far_zero), sum2X, currentY + 42f, labelPaint)
-        val farStr = "${res.farZeroDistance.toInt()} ${state.unitSystem.distanceUnitSymbol}"
+        val farStr = "${UnitConverterUtil.formatWholeOrDecimal(res.farZeroDistance)} ${state.unitSystem.distanceUnitSymbol}"
         canvas.drawText(farStr, sum2X, currentY + 88f, sectionTitlePaint)
 
         // Summary Col 3: Peak Apex
         val sum3X = padding + (sumColWidth * 2f) + 24f
         canvas.drawText(context.getString(R.string.peak_apex), sum3X, currentY + 42f, labelPaint)
-        val apexStr = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol} @ ${res.apexDistance.toInt()}${state.unitSystem.distanceUnitSymbol}"
+        val apexStr = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol} @ ${UnitConverterUtil.formatWholeOrDecimal(res.apexDistance)}${state.unitSystem.distanceUnitSymbol}"
         canvas.drawText(apexStr, sum3X, currentY + 88f, greenTextPaint)
 
         currentY += summaryCardHeight + 28f

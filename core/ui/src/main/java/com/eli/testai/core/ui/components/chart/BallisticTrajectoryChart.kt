@@ -309,7 +309,7 @@ fun BallisticTrajectoryChart(
                         strokeWidth = 1.dp.toPx()
                     )
 
-                    val xLabel = "${distVal.toInt()}$distanceSymbol"
+                    val xLabel = "${distVal.roundToInt()}$distanceSymbol"
                     val textLayout = labelLayoutCache.getOrPut(xLabel) {
                         textMeasurer.measure(xLabel, style = textStyle)
                     }
@@ -548,7 +548,7 @@ private fun TrajectoryChartHeader(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            val maxDistInt = densePoints.lastOrNull()?.distance?.toInt() ?: 300
+            val maxDistInt = densePoints.lastOrNull()?.distance?.roundToInt() ?: 300
             Text(
                 text = stringResource(R.string.chart_subtitle_format, distanceSymbol, maxDistInt, distanceSymbol),
                 style = MaterialTheme.typography.bodySmall,
@@ -614,7 +614,7 @@ private fun TrajectoryInspectorCard(
         AngularCorrectionUnit.CLICKS_MIL -> "${(point.elevationMIL / 0.10f).roundToInt()} clk"
     }
 
-    val velocityStr = if (isMetric) "${point.remainingVelocityMps.toInt()} m/s" else "${point.remainingVelocityFps.toInt()} fps"
+    val velocityStr = if (isMetric) "${point.remainingVelocityMps.roundToInt()} m/s" else "${point.remainingVelocityFps.roundToInt()} fps"
 
     Surface(
         shape = MaterialTheme.shapes.small,
@@ -631,7 +631,7 @@ private fun TrajectoryInspectorCard(
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "${point.distance.toInt()} $distanceSymbol",
+                        text = "${point.distance.roundToInt()} $distanceSymbol",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -653,7 +653,7 @@ private fun TrajectoryInspectorCard(
                         variant = BallisticSpecTagVariant.PRIMARY
                     )
                     Text(
-                        text = "$velocityStr • ${point.flightTimeMs.toInt()}ms",
+                        text = "$velocityStr • ${point.flightTimeMs.roundToInt()}ms",
                         style = MaterialTheme.typography.bodySmall,
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
