@@ -142,15 +142,13 @@ To prevent token waste and context pollution, agents MUST adhere to:
 4. **Subagent Research Gates**: Use invoke_subagent to explore unfamiliar architectural subsystems spanning >3 packages.
 
 ---
-
 ## 5. Global Hard Constraints
 
-`yaml
+```yaml
 DO:
   - "Enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it) to prevent parsing crashes."
   - "Initialize text input synchronously in remember(key) directly with canonical value to prevent infinite composition loops."
   - "Enforce strict read-only mode on application source code during documentation/audit tasks."
 NEVER:
   - "Modify .kt files during documentation auditing."
-`
-
+```
