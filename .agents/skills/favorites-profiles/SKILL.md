@@ -13,19 +13,16 @@ metadata:
   modules: [":feature:favorites:api", ":feature:favorites:impl"]
   package: "com.eli.testai.feature.favorites"
   scope: "UI | DATA"
-  primary_adr: "ADR-003"
 ```
 
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Divide data storage into three distinct tiers: Persistent User Preferences (Proto DataStore), Persistent Database Records (Room DB), and In-Memory Active Session (StateFlow Lifecycle)."
-  - "Use ActiveSessionRepository to hold activeCalibration as a singleton in-memory source of truth for the current live session."
-  - "Reset the active calibration state only when calling ResetActiveCalibrationUseCase or completing SaveTargetSessionUseCase."
-  - "Declare all repository interfaces in :core:domain and implementations in :core:data."
+  - "Require unique profile names and enforce required-field validation before saving."
+  - "Prompt user with a discard-unsaved-changes dialog when navigating away with dirty state."
+  - "Apply selected profile to active session when a profile card is tapped."
 NEVER:
-  - "Prematurely write unfinalized sessions to disk during active range sessions."
-  - "Couple domain use cases or ViewModels to Room, Proto DataStore, or Android framework APIs."
+  - "Navigate back without prompting if there are unsaved changes in the profile form."
 ```
 
 ## STATE SHAPE

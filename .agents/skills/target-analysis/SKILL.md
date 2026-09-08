@@ -1,4 +1,4 @@
----
+﻿---
 name: target-analysis
 description: >-
   Use when implementing, debugging, or modifying the Target Analysis
@@ -84,7 +84,7 @@ states:
 | `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
 | `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
 | `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
-| `cd_target_rotate_90` | `Rotate Photo 90°` | Rotates target image 90 degrees clockwise |
+| `cd_target_rotate_90` | `Rotate Photo 90Â°` | Rotates target image 90 degrees clockwise |
 | `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
 | `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
 | `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |
@@ -111,16 +111,9 @@ calibration:
 ## FORBIDDEN PATTERNS
 ```yaml
 traps:
-  - id: "TRAP_001"
-    trigger: "PowerShell Binary Redirection Corruption"
-    symptom: "adb exec-out ... > temp.db pipes standard output as text (UTF-16/UTF-8), corrupting binary SQLite file headers"
-    remedy: "Execute & .\scripts\agent\query_db.ps1 -Query '...' which uses .NET ProcessStartInfo and BaseStream.CopyTo to preserve raw binary stream integrity."
-  - id: "TRAP_002"
-    trigger: "Target Device SQLite3 Binary Absence"
-    symptom: "adb shell sqlite3 fails with sqlite3: inaccessible or not found"
-    remedy: "Never call sqlite3 inside the device shell. query_db.ps1 pulls the database to a host scratch directory and queries it via host sqlite3.exe."
   - id: "TRAP_007"
     trigger: "Non-Convex Quadrilateral Perspective Crop"
     symptom: "Approving perspective crop with crossing/concave handles causes matrix inversion singularity or distorted images."
     remedy: "Validate that quadrilateral.isConvex == true before executing homography transformation."
 ```
+

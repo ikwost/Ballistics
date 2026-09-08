@@ -1,8 +1,9 @@
----
+﻿---
 name: mvi-architecture
 description: >-
   Use when implementing, debugging, or modifying MVI architecture,
-  Unidirectional Data Flow (UDF), StateFlow management, or Domain Use Cases.
+  Unidirectional Data Flow (UDF), StateFlow management, Domain Use Cases,
+  multi-module architecture, or dependency boundaries.
 ---
 
 # MVI Architecture
@@ -18,12 +19,17 @@ metadata:
 ## HARD CONSTRAINTS
 ```yaml
 DO:
+  - "Expose public interfaces and navigation destinations via :feature:<name>:api modules."
+  - "Place internal implementation, Compose screens, ViewModels, and private UI components in :feature:<name>:impl modules."
+  - "Route cross-feature communication via :api contracts or domain use cases."
   - "Adhere to strict MVI principles: a single immutable data class representing the entire UI state, and a sealed interface representing all possible user actions."
   - "Expose a single onAction(action: UiAction) method in ViewModels for UI dispatch."
   - "Expose UI state via StateFlow<UiState> using Kotlin explicit backing fields."
   - "Isolate business rules and repository orchestrations into Single-Responsibility Use Cases."
   - "Return Result<T, DataError> for operations that can fail, rather than throwing uncaught exceptions."
 NEVER:
+  - "Introduce direct dependencies between two :feature:*:impl modules."
+  - "Reference other feature :impl packages directly from a feature module."
   - "Fragment mutable state across multiple variables in ViewModels."
   - "Leak business logic and repository coordination into presentation layers (ViewModels and Composables)."
 ```
@@ -36,3 +42,4 @@ components:
   - id: "Aggregated Feature Use Cases"
     description: "Related use cases are bundled into an immutable holder class per feature to simplify constructor injection and testing."
 ```
+
