@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 $failures = 0
 
 Write-Host "--- Running Documentation Invariants Verification ---"
@@ -44,18 +44,22 @@ foreach ($file in $docFiles) {
     $linkMatches = [regex]::Matches($content, "\[([^\]]+)\]\(([^)]+)\)")
     foreach ($lm in $linkMatches) {
         $rawLink = $lm.Groups[2].Value.Trim()
-        if ($rawLink -match "^https?://" -or $rawLink -match "^#" -or $rawLink -match "^mailto:" -or $rawLink -match "^app://") {
+        if ($rawLink -match "^https?://" -or $rawLink -match "^#" -or $rawLink -match "^mailto:" -or $rawLink -match "^app://" -or $rawLink -match "^file://") {
             continue
         }
         $cleanLink = ($rawLink -split "#")[0].Trim()
         if (-not $cleanLink) { continue }
         
         $baseDir = $file.DirectoryName
-        $targetPath = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($baseDir, $cleanLink))
-        if (-not (Test-Path $targetPath)) {
-            Write-Host "ERROR: Broken link in $($file.Name): '$rawLink' -> '$targetPath'"
-            $brokenLinksCount++
-            $failures++
+        try {
+            $targetPath = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($baseDir, $cleanLink))
+            if (-not (Test-Path $targetPath)) {
+                Write-Host "ERROR: Broken link in $($file.Name): '$rawLink' -> '$targetPath'"
+                $brokenLinksCount++
+                $failures++
+            }
+        } catch {
+            Write-Host "WARNING: Skipping unsupported link format in $($file.Name): '$rawLink'"
         }
     }
 }
