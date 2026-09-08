@@ -1,4 +1,4 @@
-# BallisticSpec
+﻿# BallisticSpec
 
 > BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room DB v9, Proto DataStore, and strict MVI architecture with isolated domain use cases.
 
@@ -12,20 +12,21 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
 ## Architecture & Governance
 - [Project Overview (README.md)](README.md): Primary project overview, feature matrix, tech stack, and build instructions.
 - [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
-- [ADR-001: MVI, UDF, and Domain Use Cases](docs/architecture/ADR-001-mvi-udf-and-domain-use-cases.md): Invariants for MVI state encapsulation, single onAction entry points, domain use case orchestration, and bidirectional Compose state synchronization.
-- [ADR-002: Modularization and Dependency Rules](docs/architecture/ADR-002-modularization-and-dependency-rules.md): Structural boundary guidelines enforcing API/Impl isolation across all 22 modules and prohibiting inter-feature coupling.
-- [ADR-003: Offline-First Data Layer and Session Lifecycle](docs/architecture/ADR-003-offline-first-data-layer-and-active-session.md): Three-tier persistence model spanning Proto DataStore, Room DB v9 (target_analyses, shot_timer_sessions, shot_records), and in-memory ActiveSessionRepository.
-- [ADR-004: Unit System SSOT and Granular Toggles](docs/architecture/ADR-004-unit-system-ssot-and-granular-toggles.md): Four-dimensional unit preferences architecture and atomic SSOT triad synchronization rules.
-- [Unit System Specification](docs/architecture/unit-system-specification.md): Complete operational specification and behavioral guide for the 4D orthogonal unit system across all screens.
-- [ADR-005: Target Canvas Coordinates and Homography](docs/architecture/ADR-005-target-canvas-coordinates-gestures-and-homography.md): Normalized [0.0, 1.0] coordinate system, dynamic loupe magnifier, and strictly convex perspective scanning.
-- [ADR-006: Exterior Ballistics Simulation and Sight Geometry](docs/architecture/ADR-006-exterior-ballistics-simulation-and-sight-geometry.md): G1 drag model, numerical step integration, sight-to-bore riser offsets, and angular turret click calculations.
-- [ADR-007: Navigation 3 Scenes and Deep Links](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md): Jetpack Navigation 3 type-safe backstack scenes, 9 sealed NavKey destinations, modal overlay transitions, and deep link contracts.
-- [ADR-008: Acoustic Shot Timer and DSP Engine](docs/architecture/ADR-008-acoustic-shot-timer-and-dsp-engine.md): Acoustic gunshot shockwave detection, sub-sample hardware timestamp synchronization, and Android 14 FGS compliance.
-- [ADR-009: Hit Factor Scoring and Tactical Analytics](docs/architecture/ADR-009-hit-factor-scoring-and-tactical-analytics.md): Practical shooting scoring engine (IPSC/USPSA), Major/Minor power factor valuation, and tactical break-even analysis.
-- [ADR-010: Sniper Mode HUD, Reticle Engine, and Environmental Physics](docs/architecture/ADR-010-sniper-mode-hud-reticle-and-environmental-physics.md): 3DOF exterior ballistics solver, G1/G7 drag functions, moist air density, cant angle tilt correction, WEZ Monte Carlo stochastic simulation, and vector reticle canvas rendering.
+- [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
+- [Target Analysis & Photo Calibration](.agents/skills/target-analysis/SKILL.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+- [Ballistic Table](.agents/skills/ballistic-table/SKILL.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+- [Shot Timer & Acoustic DSP](.agents/skills/shot-timer/SKILL.md): Real-time acoustic shot timer, split analytics, and drill history.
+- [Hit Factor Scoring](.agents/skills/hit-factor/SKILL.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Sniper Mode HUD & WEZ](.agents/skills/sniper-mode/SKILL.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+- [Favorites & Profiles](.agents/skills/favorites-profiles/SKILL.md): Firearm and ammunition profile management and active configuration selection.
+- [Settings & Unit System](.agents/skills/settings-prefs/SKILL.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [UI Navigation & Deep Links](.agents/skills/ui-navigation/SKILL.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
+- [Design System & UI Components](.agents/skills/design-system/SKILL.md): Material 3 theme tokens, typography, atomic UI components, and bidirectional state sync.
+- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, Proto DataStore, and ActiveSessionRepository.
+- [MVI Architecture](.agents/skills/mvi-architecture/SKILL.md): Invariants for MVI state encapsulation, UDF, single onAction entry points, and domain use case orchestration.
 
 ## Multi-Module System Registry (22 Modules)
-- `:app`: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler.
+- :app: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler.
 - **Core Modules (7)**:
   - `:core:model`: Fundamental domain entities, enums, value objects, and Result monads.
   - `:core:common`: Shared utilities, math functions, extensions, and dispatchers.

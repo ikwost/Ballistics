@@ -1,0 +1,38 @@
+---
+name: mvi-architecture
+description: >-
+  Use when implementing, debugging, or modifying MVI architecture,
+  Unidirectional Data Flow (UDF), StateFlow management, or Domain Use Cases.
+---
+
+# MVI Architecture
+
+```yaml
+metadata:
+  modules: [":core:ui", ":core:domain"]
+  package: "com.eli.testai"
+  scope: "UI | DOMAIN"
+  primary_adr: "ADR-001"
+```
+
+## HARD CONSTRAINTS
+```yaml
+DO:
+  - "Adhere to strict MVI principles: a single immutable data class representing the entire UI state, and a sealed interface representing all possible user actions."
+  - "Expose a single onAction(action: UiAction) method in ViewModels for UI dispatch."
+  - "Expose UI state via StateFlow<UiState> using Kotlin explicit backing fields."
+  - "Isolate business rules and repository orchestrations into Single-Responsibility Use Cases."
+  - "Return Result<T, DataError> for operations that can fail, rather than throwing uncaught exceptions."
+NEVER:
+  - "Fragment mutable state across multiple variables in ViewModels."
+  - "Leak business logic and repository coordination into presentation layers (ViewModels and Composables)."
+```
+
+## COMPONENTS
+```yaml
+components:
+  - id: "StateFlow"
+    description: "Two-tier reactive streams combine long-lived repository flows with user actions via combine, map, and stateIn."
+  - id: "Aggregated Feature Use Cases"
+    description: "Related use cases are bundled into an immutable holder class per feature to simplify constructor injection and testing."
+```

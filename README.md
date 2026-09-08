@@ -1,4 +1,4 @@
-# BallisticSpec
+﻿# BallisticSpec
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0+-7F52FF.svg?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/jetpack/compose)
@@ -11,7 +11,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ---
 
-## 🎯 Key Features
+## ðŸŽ¯ Key Features
 
 ### 1. Target Photo Analysis & Homography Scanning
 * **Document Perspective Scanning**: Powered by Google ML Kit and custom homography quadrilateral correction to automatically rectify skewed or angled target photos.
@@ -30,7 +30,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
 ### 4. Acoustic Shot Timer & Bimodal DSP Engine
-* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1–3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1â€“3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
 * **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
 * **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
 * **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
@@ -53,12 +53,18 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ---
 
-## 🏗️ Architecture & Design Patterns
+## ðŸ—ï¸ Architecture & Design Patterns
 
 BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
 
 * **Model-View-Intent (MVI) & Unidirectional Data Flow (UDF)**: ViewModels expose a single `uiState: StateFlow<UiState>` and dispatch user actions via a single `onAction(action: UiAction)` entry point.
 * **Mandatory Domain Layer**: Business logic and math algorithms live exclusively in isolated, single-responsibility Use Cases in `:core:domain`.
+
+## AI & Agent Instructions
+BallisticSpec features a strict token-optimized multi-agent architecture.
+Documentation, view hierarchies, and constraints have been refactored into modular skills located in .agents/skills.
+**Primary Agent Entry Point:** .agents/skills/SKILL_TEMPLATE.md
+
 * **Three-Tier Persistence Architecture**:
   1. **User Preferences**: Proto DataStore (`OfflineFirstUserSettingsRepository`).
   2. **Relational Records**: Room SQLite DB (`DefaultTargetRepository`).
@@ -67,33 +73,33 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
 
 ---
 
-## 📦 Multi-Module Project Structure
+## ðŸ“¦ Multi-Module Project Structure
 
 ```
-                                    ┌──────────────┐
-                                    │     :app     │
-                                    └──────┬───────┘
-                                           │
-         ┌───────────────┬─────────────────┼─────────────────┬───────────────┐
-         ▼               ▼                 ▼                 ▼               ▼
-┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐
-│ :feature:target ││:feature:ballistics││:feature:favorites││:feature:settings││:feature:shottimer│
-│  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   │
-└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘
-         │                  │                  │                  │                  │
-         │                  ▼                  ▼                  │                  │
-         │         ┌─────────────────┐┌─────────────────┐         │                  │
-         │         │:feature:hitfactor││ :feature:sniper │         │                  │
-         │         │  :api / :impl   ││  :api / :impl   │         │                  │
-         │         └────────┬────────┘└────────┬────────┘         │                  │
-         │                  │                  │                  │                  │
-         └──────────────────┴─────────┬────────┴──────────────────┴──────────────────┘
-                                      ▼
-                    ┌───────────────────────────────────┐
-                    │            :core Layer            │
-                    │ :model, :domain, :data, :ui,      │
-                    │ :designsystem, :common, :navigation│
-                    └───────────────────────────────────┘
+                                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                                    â”‚     :app     â”‚
+                                    â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”˜
+                                           â”‚
+         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+         â–¼               â–¼                 â–¼                 â–¼               â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ :feature:target â”‚â”‚:feature:ballisticsâ”‚â”‚:feature:favoritesâ”‚â”‚:feature:settingsâ”‚â”‚:feature:shottimerâ”‚
+â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+         â”‚                  â”‚                  â”‚                  â”‚                  â”‚
+         â”‚                  â–¼                  â–¼                  â”‚                  â”‚
+         â”‚         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”         â”‚                  â”‚
+         â”‚         â”‚:feature:hitfactorâ”‚â”‚ :feature:sniper â”‚         â”‚                  â”‚
+         â”‚         â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚         â”‚                  â”‚
+         â”‚         â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜         â”‚                  â”‚
+         â”‚                  â”‚                  â”‚                  â”‚                  â”‚
+         â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                      â–¼
+                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                    â”‚            :core Layer            â”‚
+                    â”‚ :model, :domain, :data, :ui,      â”‚
+                    â”‚ :designsystem, :common, :navigationâ”‚
+                    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 | Module | Responsibility |
@@ -116,27 +122,25 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
 
 ---
 
-## 📜 Architecture Decision Records (ADRs)
+## ðŸ“œ Architecture Decision Records (ADRs)
+## dY"o Architecture Skills
 
-Core architectural decisions and system invariants are documented in [`docs/architecture/`](docs/architecture/README.md):
-
-| ADR | Title | Scope |
-| :--- | :--- | :--- |
-| [**ADR-001**](docs/architecture/ADR-001-mvi-udf-and-domain-use-cases.md) | MVI Architecture, Unidirectional Data Flow, and Mandatory Domain Layer | Presentation & Domain Layer |
-| [**ADR-002**](docs/architecture/ADR-002-modularization-and-dependency-rules.md) | Multi-Module Architecture and Dependency Boundaries | Module Isolation & API/Impl Rules |
-| [**ADR-003**](docs/architecture/ADR-003-offline-first-data-layer-and-active-session.md) | Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle | Proto DataStore, Room DB & Session State |
-| [**ADR-004**](docs/architecture/ADR-004-unit-system-ssot-and-granular-toggles.md) | Unit System SSOT, Granular Dimension Toggles, and Local Isolation | 4D `UnitPreferences` & Transient Isolation |
-| [**Spec: Unit System**](docs/architecture/unit-system-specification.md) | Unit System Specification & Multi-Dimension Operational Guide | Full App Behavior, SSOT Triad & Checklists |
-| [**ADR-005**](docs/architecture/ADR-005-target-canvas-coordinates-gestures-and-homography.md) | Target Canvas Normalized Coordinates, Gesture Transformation & Homography | Canvas Coordinate Math & Scanner |
-| [**ADR-006**](docs/architecture/ADR-006-exterior-ballistics-simulation-and-sight-geometry.md) | G1 Exterior Ballistics Simulation Engine & Optical Sight Height Geometry | Aerodynamics Math & Sight Physics |
-| [**ADR-007**](docs/architecture/ADR-007-navigation3-type-safe-scenes-and-deep-links.md) | Jetpack Navigation 3 Type-Safe Scene Architecture & Deep Link Contracts | Navigation 3 Routes & Deep Linking |
-| [**ADR-008**](docs/architecture/ADR-008-acoustic-shot-timer-and-dsp-engine.md) | Acoustic Shot Timer and Bimodal DSP Engine | Real-Time Time-Domain DSP, MMAP Fast Path & FGS |
-| [**ADR-009**](docs/architecture/ADR-009-hit-factor-scoring-and-tactical-analytics.md) | Practical Shooting Hit Factor Scoring and Tactical Analytics Engine | Competitive Scoring & Break-Even Calculus |
-| [**ADR-010**](docs/architecture/ADR-010-sniper-mode-hud-reticle-and-environmental-physics.md) | Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics | 3DOF Physics, Monte Carlo WEZ & Reticle Canvas |
-
+Core architectural decisions, system invariants, and state machines are documented as distinct skills in .agents/skills/:
+- [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
+- [Target Analysis & Photo Calibration](.agents/skills/target-analysis/SKILL.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+- [Ballistic Table](.agents/skills/ballistic-table/SKILL.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+- [Shot Timer & Acoustic DSP](.agents/skills/shot-timer/SKILL.md): Real-time acoustic shot timer, split analytics, and drill history.
+- [Hit Factor Scoring](.agents/skills/hit-factor/SKILL.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Sniper Mode HUD & WEZ](.agents/skills/sniper-mode/SKILL.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+- [Favorites & Profiles](.agents/skills/favorites-profiles/SKILL.md): Firearm and ammunition profile management and active configuration selection.
+- [Settings & Unit System](.agents/skills/settings-prefs/SKILL.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [UI Navigation & Deep Links](.agents/skills/ui-navigation/SKILL.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
+- [Design System & UI Components](.agents/skills/design-system/SKILL.md): Material 3 theme tokens, typography, atomic UI components, and bidirectional state sync.
+- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, Proto DataStore, and ActiveSessionRepository.
+- [MVI Architecture](.agents/skills/mvi-architecture/SKILL.md): Invariants for MVI state encapsulation, UDF, single onAction entry points, and domain use case orchestration.
 ---
 
-## 🤖 Machine-Readable Operational Manuals
+## ðŸ¤– Machine-Readable Operational Manuals
 
 For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 * [**`AGENTS.md`**](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, and the Window Transition Graph (WTG).
@@ -144,7 +148,7 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
+## ðŸ› ï¸ Tech Stack & Dependencies
 
 * **Language**: Kotlin 2.0+
 * **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)
@@ -158,7 +162,7 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 ---
 
-## 🚀 Building & Running
+## ðŸš€ Building & Running
 
 ### Prerequisites
 * Android Studio Ladybug (2024.2.1+) or newer

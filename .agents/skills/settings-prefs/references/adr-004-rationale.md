@@ -1,0 +1,3 @@
+BallisticSpec heavily relies on precise measurements across four independent dimensions: Target Scale (inches vs cm), Target Range (yards vs meters), Optical Turret Increment (MOA vs MIL), and Projectile Velocity (fps vs m/s). Users demand the ability to flip a global macro switch (Imperial vs Metric) while retaining the granular capability to mix and match units (e.g. measuring distance in meters but adjusting optics in MOA).
+
+Prior bugs included infinite recomposition loops when switching units, database mismatches where profiles saved under one unit system failed to display correctly in another, and fragmented state where updating a unit in the Settings screen did not propagate to the active Target Analysis session.
