@@ -13,7 +13,7 @@ metadata:
   modules: [":core:ui", ":core:domain"]
   package: "com.eli.testai"
   scope: "UI | DOMAIN"
-  primary_adr: "ADR-001"
+  primary_adr: ["ADR-001", "ADR-002"]
 
 ```
 

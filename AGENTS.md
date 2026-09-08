@@ -138,7 +138,7 @@ Agent MUST read the corresponding SKILL.md when interacting with these features:
 To prevent token waste and context pollution, agents MUST adhere to:
 1. **Targeted Gradle Testing**: Use & .\scripts\agent\run_test.ps1 -Class <ClassName> -q. Never run unfiltered .\gradlew test (burns ~10k tokens).
 2. **Compact UI Inspection**: Use & .\scripts\agent\dump_ui.ps1 -Filter "<Keyword>". Never run raw uiautomator dump (burns ~11k tokens).
-3. **File Slicing**: Run grep_search(MatchPerLine=true) to locate symbols, then call iew_file with explicit 60-line windows.
+3. **File Slicing**: Run grep_search(MatchPerLine=true) to locate symbols, then call view_file with explicit 60-line windows.
 4. **Subagent Research Gates**: Use invoke_subagent to explore unfamiliar architectural subsystems spanning >3 packages.
 
 ---
