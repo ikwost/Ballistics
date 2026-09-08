@@ -1,8 +1,7 @@
----
+﻿---
 name: data-layer
 description: >-
-  Use when implementing, debugging, or modifying the multi-module architecture,
-  dependency boundaries, persistence tiers, Room DB, or Proto DataStore.
+  Use when implementing, debugging, or modifying persistence tiers, Room DB, or Proto DataStore.
 ---
 
 # Data Layer
@@ -41,3 +40,4 @@ modules:
   - id: ":core:data"
     description: "Persistence implementations, Room DAOs, DataStore serializers."
 ```
+
