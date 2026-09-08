@@ -14,6 +14,7 @@ metadata:
   package: "com.eli.testai.feature.settings"
   scope: "UI | DOMAIN | DATA"
   primary_adr: "ADR-004"
+
 ```
 
 ## HARD CONSTRAINTS

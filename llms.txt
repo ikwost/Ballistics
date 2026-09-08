@@ -1,4 +1,4 @@
-﻿﻿# BallisticSpec
+﻿# BallisticSpec
 
 > BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room DB v9, Proto DataStore, and strict MVI architecture with isolated domain use cases.
 

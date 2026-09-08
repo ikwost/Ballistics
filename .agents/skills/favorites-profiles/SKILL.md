@@ -1,4 +1,4 @@
-﻿---
+---
 name: favorites-profiles
 description: >-
   Use when implementing, debugging, or modifying the Favorites / Profiles screen,

@@ -1,4 +1,4 @@
-﻿﻿---
+---
 name: data-layer
 description: >-
   Use when implementing, debugging, or modifying persistence tiers, Room DB, or Proto DataStore.
@@ -12,6 +12,7 @@ metadata:
   package: "com.eli.testai.core.data"
   scope: "DATA | DOMAIN"
   primary_adr: "ADR-003"
+
 ```
 
 ## HARD CONSTRAINTS

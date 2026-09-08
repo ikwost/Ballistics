@@ -14,6 +14,7 @@ metadata:
   package: "com.eli.testai.feature.ballistics"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-006"
+
 ```
 
 ## HARD CONSTRAINTS

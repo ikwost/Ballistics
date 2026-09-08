@@ -1,4 +1,4 @@
-﻿﻿---
+---
 name: target-analysis
 description: >-
   Use when implementing, debugging, or modifying the Target Analysis
@@ -14,6 +14,7 @@ metadata:
   package: "com.eli.testai.feature.target"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-005"
+
 ```
 
 ## HARD CONSTRAINTS

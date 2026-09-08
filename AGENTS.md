@@ -1,4 +1,4 @@
-﻿﻿# AGENTS.md: Machine-Readable Operational Manual for BallisticSpec
+# AGENTS.md: Machine-Readable Operational Manual for BallisticSpec
 
 ```yaml
 schema_version: "1.0.0"
@@ -147,7 +147,7 @@ To prevent token waste and context pollution, agents MUST adhere to:
 ```yaml
 DO:
   - "Enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it) to prevent parsing crashes."
-  - "Initialize text input synchronously in remember(key) directly with canonical value to prevent infinite composition loops."
+  - "Use androidx.compose.foundation.text.input.TextFieldState for complex text inputs to eliminate async composition loops and cursor jumps."
   - "Enforce strict read-only mode on application source code during documentation/audit tasks."
 NEVER:
   - "Modify .kt files during documentation auditing."

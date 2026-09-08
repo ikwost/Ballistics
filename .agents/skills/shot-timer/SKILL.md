@@ -13,6 +13,7 @@ metadata:
   package: "com.eli.testai.feature.shottimer"
   scope: "UI | DOMAIN | DSP"
   primary_adr: "ADR-008"
+
 ```
 
 ## HARD CONSTRAINTS

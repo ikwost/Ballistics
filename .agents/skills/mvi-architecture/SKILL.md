@@ -1,4 +1,4 @@
-﻿﻿---
+---
 name: mvi-architecture
 description: >-
   Use when implementing, debugging, or modifying MVI architecture,
@@ -14,6 +14,7 @@ metadata:
   package: "com.eli.testai"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-001"
+
 ```
 
 ## HARD CONSTRAINTS

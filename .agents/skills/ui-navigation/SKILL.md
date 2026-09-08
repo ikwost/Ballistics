@@ -13,6 +13,7 @@ metadata:
   package: "com.eli.testai.ui.navigation"
   scope: "UI"
   primary_adr: "ADR-007"
+
 ```
 
 ## HARD CONSTRAINTS

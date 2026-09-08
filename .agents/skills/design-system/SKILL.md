@@ -12,19 +12,17 @@ metadata:
   modules: [":core:designsystem", ":core:ui", ":core:common"]
   package: "com.eli.testai.core.designsystem"
   scope: "UI"
-  primary_adr: "ADR-001"
+
 ```
 
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Initialize text input synchronously in remember(key) directly with canonical value."
-  - "Reconcile external changes synchronously in the composable body before rendering child components."
-  - "Preserve trailing decimal points and active cursor positions when the user actively edits the field by suppressing updates if canonicalValue == lastEmittedCanonical."
+  - "Use androidx.compose.foundation.text.input.TextFieldState for all text input components to eliminate async composition cursor jump bugs."
+  - "Pass TextFieldState down to UI components rather than hoisting primitive Strings for complex editable forms."
   - "Always enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it)."
 NEVER:
-  - "Initialize with empty string \"\" and mutate state inside a remember block (causes snapshot race conditions and double recompositions)."
-  - "Mutate internal text inside remember blocks (causes infinite composition loops or cursor jump bugs)."
+  - "Use legacy String-based value/onValueChange pairs with remember(key) synchronization workarounds for formatting-heavy numerical inputs."
   - "Use String.format() without Locale.US for numerical formatting (crashes on non-US locales)."
 ```
 

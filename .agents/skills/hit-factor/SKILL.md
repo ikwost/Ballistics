@@ -13,6 +13,7 @@ metadata:
   package: "com.eli.testai.feature.hitfactor"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-009"
+
 ```
 
 ## HARD CONSTRAINTS
