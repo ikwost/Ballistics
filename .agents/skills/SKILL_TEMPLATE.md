@@ -1,4 +1,4 @@
-﻿---
+﻿﻿---
 name: <skill-name>
 description: >-
   <Specific, keyword-rich description of WHEN to activate this skill.

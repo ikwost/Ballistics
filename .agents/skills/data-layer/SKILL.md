@@ -1,4 +1,4 @@
-﻿---
+﻿﻿---
 name: data-layer
 description: >-
   Use when implementing, debugging, or modifying persistence tiers, Room DB, or Proto DataStore.

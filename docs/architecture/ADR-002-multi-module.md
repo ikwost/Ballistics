@@ -1,4 +1,4 @@
-﻿# ADR-002: Multi-Module Architecture and Dependency Boundaries
+﻿﻿# ADR-002: Multi-Module Architecture and Dependency Boundaries
 
 ## Status
 **ACCEPTED** (2026-08-25)

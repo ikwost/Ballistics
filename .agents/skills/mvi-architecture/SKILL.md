@@ -1,4 +1,4 @@
-﻿---
+﻿﻿---
 name: mvi-architecture
 description: >-
   Use when implementing, debugging, or modifying MVI architecture,

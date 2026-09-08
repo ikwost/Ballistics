@@ -1,4 +1,4 @@
----
+﻿---
 name: favorites-profiles
 description: >-
   Use when implementing, debugging, or modifying the Favorites / Profiles screen,
@@ -133,3 +133,4 @@ profile:
     type: "string"
     max_length: 300
 ```
+

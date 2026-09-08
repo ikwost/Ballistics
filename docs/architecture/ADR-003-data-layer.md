@@ -1,4 +1,4 @@
-﻿# ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle
+﻿﻿# ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle
 
 ## Status
 **ACCEPTED** (2026-08-25)

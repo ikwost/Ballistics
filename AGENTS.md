@@ -1,4 +1,4 @@
-﻿# AGENTS.md: Machine-Readable Operational Manual for BallisticSpec
+﻿﻿# AGENTS.md: Machine-Readable Operational Manual for BallisticSpec
 
 ```yaml
 schema_version: "1.0.0"
