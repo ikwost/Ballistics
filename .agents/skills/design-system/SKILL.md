@@ -12,7 +12,7 @@ metadata:
   modules: [":core:designsystem", ":core:ui", ":core:common"]
   package: "com.eli.testai.core.designsystem"
   scope: "UI"
-
+  related_adr: "ADR-001"
 ```
 
 ## HARD CONSTRAINTS
@@ -20,10 +20,8 @@ metadata:
 DO:
   - "Use androidx.compose.foundation.text.input.TextFieldState for all text input components to eliminate async composition cursor jump bugs."
   - "Pass TextFieldState down to UI components rather than hoisting primitive Strings for complex editable forms."
-  - "Always enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it)."
 NEVER:
   - "Use legacy String-based value/onValueChange pairs with remember(key) synchronization workarounds for formatting-heavy numerical inputs."
-  - "Use String.format() without Locale.US for numerical formatting (crashes on non-US locales)."
 ```
 
 ## COMPONENTS

@@ -21,7 +21,6 @@ DO:
   - "Divide data storage into three distinct tiers: Persistent User Preferences (Proto DataStore), Persistent Database Records (Room DB), and In-Memory Active Session (StateFlow Lifecycle)."
   - "Use ActiveSessionRepository to hold activeCalibration as a singleton in-memory source of truth for the current live session."
   - "Reset the active calibration state only when calling ResetActiveCalibrationUseCase or completing SaveTargetSessionUseCase."
-  - "Declare all repository interfaces in :core:domain and implementations in :core:data."
   - "Execute `& .\\scripts\\agent\\query_db.ps1 -Query \"...\"` to query SQLite databases without corrupting binary headers."
 NEVER:
   - "Prematurely write unfinalized sessions to disk during active range sessions."

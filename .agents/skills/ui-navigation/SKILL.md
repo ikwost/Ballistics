@@ -24,8 +24,6 @@ DO:
   - "Expose top-level destinations and screen routes via :feature:<name>:api modules."
   - "Resolve external deep links (app://ballistics, app://target) before Composable composition via AppDestinations.fromIntent(intent)."
   - "Use centralized motion specs from BallisticMotion for screen transitions (e.g. slideForward/slideBack, slideUpOverlay)."
-NEVER:
-  - "Reference other feature :impl packages directly from a feature module (all transitions must route via callbacks passed from :app)."
 ```
 
 ## VIEW HIERARCHY

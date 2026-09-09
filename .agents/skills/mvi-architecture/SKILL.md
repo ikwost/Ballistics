@@ -20,6 +20,7 @@ metadata:
 ## HARD CONSTRAINTS
 ```yaml
 DO:
+  - "Declare all repository interfaces in :core:domain and implementations in :core:data."
   - "Expose public interfaces and navigation destinations via :feature:<name>:api modules."
   - "Place internal implementation, Compose screens, ViewModels, and private UI components in :feature:<name>:impl modules."
   - "Route cross-feature communication via :api contracts or domain use cases."

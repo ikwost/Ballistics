@@ -1,0 +1,17 @@
+name: Verify Documentation
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Documentation Invariants Verification
+        shell: pwsh
+        run: ./scripts/agent/verify_docs.ps1

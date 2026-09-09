@@ -96,7 +96,7 @@ ballistic_table:
     min: 100.0
     max: 5000.0
     unit: "fps"
-    error_message_res: "err_invalid_velocity"
+    error_message_res: "err_invalid_velocity_fps"
   ballistic_coefficient_g1:
     type: "float"
     required: true
