@@ -10,7 +10,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":core:designsystem", ":core:ui", ":core:common"]
-  package: "com.eli.testai.core.designsystem"
+  package: "com.eli.ballisticspec.core.designsystem"
   scope: "UI"
   related_adr: "ADR-001"
 ```

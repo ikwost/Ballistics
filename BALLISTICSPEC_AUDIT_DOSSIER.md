@@ -2,8 +2,8 @@
 
 > **Single-File Consolidated Architecture & Specification Audit Document**
 > 
-> - **Application**: `BallisticSpec` (`com.eli.testai`)
-> - **Generated At**: 2026-09-08 23:50:31 +03:00
+> - **Application**: `BallisticSpec` (`com.eli.ballisticspec`)
+> - **Generated At**: 2026-09-09 14:02:13 +03:00
 > - **Git Revision**: `unknown`
 > - **Total Included Documents**: 25 authoritative files
 > - **Target Platform**: Android (SDK 35), Jetpack Compose, Material 3, Navigation 3, Room v9, Proto DataStore, Koin DI
@@ -90,7 +90,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
 ### 4. Acoustic Shot Timer & Bimodal DSP Engine
-* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1–3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1â€“3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
 * **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
 * **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
 * **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
@@ -113,7 +113,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ---
 
-## 🏗️ Architecture & Design Patterns
+## ðŸ—ï¸ Architecture & Design Patterns
 
 BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
 
@@ -130,30 +130,30 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
 ## Multi-Module Project Structure
 
 ```
-                                    ┌──────────────┐
-                                    │     :app     │
-                                    └──────┬───────┘
-                                           │
-         ┌───────────────┬─────────────────┼─────────────────┬───────────────┐
-         ▼               ▼                 ▼                 ▼               ▼
-┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐
-│ :feature:target ││:feature:ballistics││:feature:favorites││:feature:settings││:feature:shottimer│
-│  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   │
-└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘
-         │                  │                  │                  │                  │
-         │                  ▼                  ▼                  │                  │
-         │         ┌─────────────────┐┌─────────────────┐         │                  │
-         │         │:feature:hitfactor││ :feature:sniper │         │                  │
-         │         │  :api / :impl   ││  :api / :impl   │         │                  │
-         │         └────────┬────────┘└────────┬────────┘         │                  │
-         │                  │                  │                  │                  │
-         └──────────────────┴─────────┬────────┴──────────────────┴──────────────────┘
-                                      ▼
-                    ┌───────────────────────────────────┐
-                    │            :core Layer            │
-                    │ :model, :domain, :data, :ui,      │
-                    │ :designsystem, :common, :navigation│
-                    └───────────────────────────────────┘
+                                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                                    â”‚     :app     â”‚
+                                    â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”˜
+                                           â”‚
+         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+         â–¼               â–¼                 â–¼                 â–¼               â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ :feature:target â”‚â”‚:feature:ballisticsâ”‚â”‚:feature:favoritesâ”‚â”‚:feature:settingsâ”‚â”‚:feature:shottimerâ”‚
+â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+         â”‚                  â”‚                  â”‚                  â”‚                  â”‚
+         â”‚                  â–¼                  â–¼                  â”‚                  â”‚
+         â”‚         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”         â”‚                  â”‚
+         â”‚         â”‚:feature:hitfactorâ”‚â”‚ :feature:sniper â”‚         â”‚                  â”‚
+         â”‚         â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚         â”‚                  â”‚
+         â”‚         â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜         â”‚                  â”‚
+         â”‚                  â”‚                  â”‚                  â”‚                  â”‚
+         â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                      â–¼
+                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                    â”‚            :core Layer            â”‚
+                    â”‚ :model, :domain, :data, :ui,      â”‚
+                    â”‚ :designsystem, :common, :navigationâ”‚
+                    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 | Module | Responsibility |
@@ -207,7 +207,7 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
+## ðŸ› ï¸ Tech Stack & Dependencies
 
 * **Language**: Kotlin 2.0+
 * **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)
@@ -238,31 +238,31 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 # Install and launch via ADB
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -S -n com.eli.testai/.MainActivity
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity
 ```
 
 ### Deep Link Launching
 ```bash
 # Deep link directly to Ballistic Table
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://ballistics'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'
 
 # Deep link directly to Target Analysis
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://target'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://target'
 
 # Deep link directly to Shot Timer
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://timer'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://timer'
 
 # Deep link directly to Hit Factor Scoring
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://hitfactor'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://hitfactor'
 
 # Deep link directly to Sniper Mode HUD
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://sniper'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://sniper'
 
 # Deep link directly to Favorites / Profiles
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://favorites'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites'
 
 # Deep link directly to Settings
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://settings'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'
 ```
 
 ---
@@ -271,7 +271,7 @@ adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://settings'
 ## Section 2: llms.txt - System Registry & Architecture Invariants
 
 > **Source Path**: `llms.txt`  
-> **File Size**: 5.64 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 5.41 KB | **Last Modified**: 2026-09-09 13:28:05
 
 ---
 
@@ -328,8 +328,6 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
 - [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Jetpack Compose, Navigation3, Room, Koin, ML Kit, and test harnesses.
 
 ## Optional & Attributions
-- [Agent Skills Catalog](skills/README.md): Reusable agent skill definitions and tool integration patterns for LLM workflows.
-- [Third-Party Notices](skills/THIRD_PARTY_NOTICES.md): Open-source license attributions and third-party notices.
 
 ---
 
@@ -641,7 +639,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:target:api", ":feature:target:impl"]
-  package: "com.eli.testai.feature.target"
+  package: "com.eli.ballisticspec.feature.target"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-005"
 
@@ -715,7 +713,7 @@ states:
 | `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
 | `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
 | `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
-| `cd_target_rotate_90` | `Rotate Photo 90°` |  Rotates target image 90 degrees clockwise |
+| `cd_target_rotate_90` | `Rotate Photo 90Â°` |  Rotates target image 90 degrees clockwise |
 | `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
 | `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
 | `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |
@@ -771,7 +769,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:ballistics:api", ":feature:ballistics:impl"]
-  package: "com.eli.testai.feature.ballistics"
+  package: "com.eli.ballisticspec.feature.ballistics"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-006"
 
@@ -912,7 +910,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:shottimer:api", ":feature:shottimer:impl"]
-  package: "com.eli.testai.feature.shottimer"
+  package: "com.eli.ballisticspec.feature.shottimer"
   scope: "UI | DOMAIN | DSP"
   primary_adr: "ADR-008"
 
@@ -1032,7 +1030,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:hitfactor:api", ":feature:hitfactor:impl"]
-  package: "com.eli.testai.feature.hitfactor"
+  package: "com.eli.ballisticspec.feature.hitfactor"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-009"
 
@@ -1136,7 +1134,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:sniper:api", ":feature:sniper:impl"]
-  package: "com.eli.testai.feature.sniper"
+  package: "com.eli.ballisticspec.feature.sniper"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-010"
 
@@ -1287,7 +1285,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:favorites:api", ":feature:favorites:impl"]
-  package: "com.eli.testai.feature.favorites"
+  package: "com.eli.ballisticspec.feature.favorites"
   scope: "UI | DATA"
 ```
 
@@ -1433,7 +1431,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:settings:api", ":feature:settings:impl"]
-  package: "com.eli.testai.feature.settings"
+  package: "com.eli.ballisticspec.feature.settings"
   scope: "UI | DOMAIN | DATA"
   primary_adr: "ADR-004"
 
@@ -1515,7 +1513,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":app", ":core:designsystem", ":core:navigation"]
-  package: "com.eli.testai.ui.navigation"
+  package: "com.eli.ballisticspec.ui.navigation"
   scope: "UI"
   primary_adr: "ADR-007"
 
@@ -1560,7 +1558,7 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 ## Section 22: Design System, Tokens & Canvas UI Specification
 
 > **Source Path**: `.agents/skills/design-system/SKILL.md`  
-> **File Size**: 1.24 KB | **Last Modified**: 2026-09-08 23:39:01
+> **File Size**: 1.04 KB | **Last Modified**: 2026-09-09 13:18:43
 
 ---
 
@@ -1576,7 +1574,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":core:designsystem", ":core:ui", ":core:common"]
-  package: "com.eli.testai.core.designsystem"
+  package: "com.eli.ballisticspec.core.designsystem"
   scope: "UI"
   related_adr: "ADR-001"
 ```
@@ -1586,10 +1584,8 @@ metadata:
 DO:
   - "Use androidx.compose.foundation.text.input.TextFieldState for all text input components to eliminate async composition cursor jump bugs."
   - "Pass TextFieldState down to UI components rather than hoisting primitive Strings for complex editable forms."
-  - "Always enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it)."
 NEVER:
   - "Use legacy String-based value/onValueChange pairs with remember(key) synchronization workarounds for formatting-heavy numerical inputs."
-  - "Use String.format() without Locale.US for numerical formatting (crashes on non-US locales)."
 ```
 
 ## COMPONENTS
@@ -1622,7 +1618,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":core:data", ":core:domain", ":core:model"]
-  package: "com.eli.testai.core.data"
+  package: "com.eli.ballisticspec.core.data"
   scope: "DATA | DOMAIN"
   primary_adr: "ADR-003"
 
@@ -1677,7 +1673,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":core:ui", ":core:domain"]
-  package: "com.eli.testai"
+  package: "com.eli.ballisticspec"
   scope: "UI | DOMAIN"
   primary_adr: ["ADR-001", "ADR-002"]
 
@@ -1719,7 +1715,7 @@ components:
 ## Section 25: AGENTS.md - Machine-Readable Operational Manual & Trap Registry
 
 > **Source Path**: `AGENTS.md`  
-> **File Size**: 6.48 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 6.34 KB | **Last Modified**: 2026-09-09 13:17:18
 
 ---
 
@@ -1728,9 +1724,9 @@ components:
 ```yaml
 schema_version: "1.0.0"
 app_name: "BallisticSpec"
-package_name: "com.eli.testai"
-main_activity: "com.eli.testai.MainActivity"
-file_provider_authority: "com.eli.testai.fileprovider"
+package_name: "com.eli.ballisticspec"
+main_activity: "com.eli.ballisticspec.MainActivity"
+file_provider_authority: "com.eli.ballisticspec.fileprovider"
 default_locale: "en"
 ui_toolkit: "Jetpack Compose (Material3 + Navigation3)"
 ```
@@ -1743,10 +1739,10 @@ For project architecture, API boundaries, and documentation links, please consul
 
 ```yaml
 adb_commands:
-  launch_app: "adb shell am start -S -n com.eli.testai/.MainActivity"
-  stop_app: "adb shell am force-stop com.eli.testai"
-  clear_storage: "adb shell pm clear com.eli.testai"
-  grant_camera_permission: "adb shell pm grant com.eli.testai android.permission.CAMERA"
+  launch_app: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity"
+  stop_app: "adb shell am force-stop com.eli.ballisticspec"
+  clear_storage: "adb shell pm clear com.eli.ballisticspec"
+  grant_camera_permission: "adb shell pm grant com.eli.ballisticspec android.permission.CAMERA"
   dismiss_ime: "adb shell input keyevent 111"
   send_system_back: "adb shell input keyevent 4"
   dump_ui_hierarchy: "& .\\scripts\\agent\\dump_ui.ps1"
@@ -1770,69 +1766,69 @@ intents:
     description: "Launches default main entry route (Target Analysis)."
     action: "android.intent.action.MAIN"
     category: "android.intent.category.LAUNCHER"
-    component: "com.eli.testai/.MainActivity"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity"
     target_route: "AppDestinations.TargetAnalysis"
 
   - id: "intent_deeplink_ballistics"
     description: "Deep link directly bypassing GUI to open Ballistic Trajectory Table."
     action: "android.intent.action.VIEW"
-    component: "com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://ballistics"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://ballistics'"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'"
     target_route: "AppDestinations.BallisticTable"
 
   - id: "intent_deeplink_target"
     description: "Deep link directly to Target Analysis screen."
     action: "android.intent.action.VIEW"
-    component: "com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://target"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://target'"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://target'"
     target_route: "AppDestinations.TargetAnalysis"
 
   - id: "intent_deeplink_shottimer"
     description: "Deep link directly to Shot Timer screen."
     action: "android.intent.action.VIEW"
-    component: "com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://timer"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://timer'"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://timer'"
     target_route: "AppDestinations.ShotTimer"
 
   - id: "intent_deeplink_hitfactor"
     description: "Deep link directly to Hit Factor practical scoring screen."
     action: "android.intent.action.VIEW"
-    component: "com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://hitfactor"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://hitfactor'"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://hitfactor'"
     target_route: "AppDestinations.HitFactor"
 
   - id: "intent_deeplink_sniper"
     description: "Deep link directly to Sniper Mode tactical HUD."
     action: "android.intent.action.VIEW"
-    component: "com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://sniper"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://sniper'"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://sniper'"
     target_route: "AppDestinations.SniperMode"
 
   - id: "intent_deeplink_favorites"
     description: "Deep link directly to Favorites / Profiles screen."
     action: "android.intent.action.VIEW"
-    component: "com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://favorites"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://favorites'"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites'"
     target_route: "AppDestinations.Favorites"
 
   - id: "intent_deeplink_settings"
     description: "Deep link directly to Settings screen."
     action: "android.intent.action.VIEW"
-    component: "com.eli.testai/.MainActivity"
+    component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://settings"
-    adb_command: "adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://settings'"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'"
     target_route: "AppDestinations.Settings"
 
 
 file_provider_spec:
-  authority: "com.eli.testai.fileprovider"
+  authority: "com.eli.ballisticspec.fileprovider"
   paths:
     - path_name: "temp_images"
       relative_dir: "cache/temp_images/"
@@ -1872,7 +1868,6 @@ To prevent token waste and context pollution, agents MUST adhere to:
 ```yaml
 DO:
   - "Enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it) to prevent parsing crashes."
-  - "Use androidx.compose.foundation.text.input.TextFieldState for complex text inputs to eliminate async composition loops and cursor jumps."
   - "Enforce strict read-only mode on application source code during documentation/audit tasks."
 NEVER:
   - "Modify .kt files during documentation auditing."

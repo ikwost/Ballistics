@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai.feature.favorites.api"
+    namespace = "com.eli.ballisticspec.feature.favorites.api"
     compileSdk = 37
 
     defaultConfig {

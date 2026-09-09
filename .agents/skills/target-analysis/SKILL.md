@@ -11,7 +11,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:target:api", ":feature:target:impl"]
-  package: "com.eli.testai.feature.target"
+  package: "com.eli.ballisticspec.feature.target"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-005"
 
@@ -85,7 +85,7 @@ states:
 | `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
 | `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
 | `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
-| `cd_target_rotate_90` | `Rotate Photo 90°` |  Rotates target image 90 degrees clockwise |
+| `cd_target_rotate_90` | `Rotate Photo 90Â°` |  Rotates target image 90 degrees clockwise |
 | `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
 | `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
 | `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |

@@ -46,7 +46,7 @@
         </activity>
 
         <service
-            android:name="com.eli.testai.shottimer.service.ShotTimerService"
+            android:name="com.eli.ballisticspec.shottimer.service.ShotTimerService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="microphone" />

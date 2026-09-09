@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai.feature.hitfactor.api"
+    namespace = "com.eli.ballisticspec.feature.hitfactor.api"
     compileSdk = 37
 
     defaultConfig {

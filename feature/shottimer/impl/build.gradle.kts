@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai.feature.shottimer.impl"
+    namespace = "com.eli.ballisticspec.feature.shottimer.impl"
     compileSdk = 37
 
     defaultConfig {

@@ -11,7 +11,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:sniper:api", ":feature:sniper:impl"]
-  package: "com.eli.testai.feature.sniper"
+  package: "com.eli.ballisticspec.feature.sniper"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-010"
 

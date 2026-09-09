@@ -1,0 +1,562 @@
+package com.eli.ballisticspec.ui.favorites
+
+import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
+import com.eli.ballisticspec.core.model.CaliberPreset
+import com.eli.ballisticspec.core.model.DataError
+import com.eli.ballisticspec.core.model.DistanceUnit
+import com.eli.ballisticspec.core.model.Result
+import com.eli.ballisticspec.core.model.ShootingProfile
+import com.eli.ballisticspec.core.model.ShotGroup
+import com.eli.ballisticspec.core.model.ShotGroupResult
+import com.eli.ballisticspec.core.model.TargetCalibration
+import com.eli.ballisticspec.domain.repository.TargetRepository
+import com.eli.ballisticspec.domain.usecase.CleanUpTempImageUseCase
+import com.eli.ballisticspec.domain.usecase.GetProfileByIdUseCase
+import com.eli.ballisticspec.domain.usecase.SaveFavoriteProfileUseCase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+private class FakeTargetRepository : TargetRepository {
+    val items = mutableListOf<ShootingProfile>(); fun addSync(p: ShootingProfile) { items.add(p); flow.value = items.toList() }
+    private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
+    private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
+    override val activeProfile: Flow<ShootingProfile?> = _activeProfile
+
+    override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
+        _activeProfile.value = profile
+    }
+
+    override fun getShootingProfiles(): Flow<List<ShootingProfile>> = flow
+
+    override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        items.removeAll { it.id == profile.id }
+        items.add(profile)
+        flow.value = items.toList()
+        _activeProfile.value = profile
+        return Result.Success(Unit)
+    }
+
+    override suspend fun saveTargetSession(
+        calibration: TargetCalibration,
+        activeResult: ShotGroupResult?,
+        groups: List<ShotGroup>
+    ): Result<Unit, DataError.LocalDatabase> {
+        return Result.Success(Unit)
+    }
+
+    override suspend fun deleteShootingProfile(id: String): Result<Unit, DataError.LocalDatabase> {
+        items.removeAll { it.id == id }
+        flow.value = items.toList()
+        if (_activeProfile.value?.id == id) {
+            _activeProfile.value = null
+        }
+        return Result.Success(Unit)
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+@OptIn(ExperimentalCoroutinesApi::class)
+class AddEditProfileViewModelTest {
+
+    private val testDispatcher = StandardTestDispatcher()
+    private lateinit var repository: FakeTargetRepository
+    private lateinit var activeSessionRepository: com.eli.ballisticspec.domain.repository.ActiveSessionRepository
+    private lateinit var saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase
+    private lateinit var viewModel: AddEditProfileViewModel
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(testDispatcher)
+        repository = FakeTargetRepository()
+        activeSessionRepository = com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository()
+        val fakeUserSettingsRepo = object : com.eli.ballisticspec.domain.repository.UserSettingsRepository {
+            private val flow = MutableStateFlow(com.eli.ballisticspec.core.model.UserSettings())
+            override val userSettings: Flow<com.eli.ballisticspec.core.model.UserSettings> = flow
+            override suspend fun updateSettings(transform: (com.eli.ballisticspec.core.model.UserSettings) -> com.eli.ballisticspec.core.model.UserSettings) {
+                flow.value = transform(flow.value)
+            }
+            override suspend fun resetToDefaults() {
+                flow.value = com.eli.ballisticspec.core.model.UserSettings()
+            }
+        }
+        val selectActiveProfileUseCase = com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCase(repository, fakeUserSettingsRepo, activeSessionRepository)
+        val validateUseCase = com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCase()
+        saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository, selectActiveProfileUseCase, validateUseCase)
+        val observeActiveCalibration = com.eli.ballisticspec.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
+        val observeUserSettings = com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase(fakeUserSettingsRepo)
+        viewModel = AddEditProfileViewModel(
+            useCases = AddEditProfileUseCases(
+                saveFavoriteProfile = saveFavoriteProfileUseCase,
+                validateProfileInput = validateUseCase,
+                getProfileById = GetProfileByIdUseCase(repository),
+                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.ballisticspec.data.repository.AndroidImageFileRepository(androidx.test.core.app.ApplicationProvider.getApplicationContext(), testDispatcher)),
+                observeActiveCalibration = observeActiveCalibration,
+                observeUserSettings = observeUserSettings
+            ),
+            savedStateHandle = androidx.lifecycle.SavedStateHandle()
+        )
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun `initWithProfile populates state correctly from editing profile`() {
+        val sampleProfile = ShootingProfile(
+            id = "profile_123",
+            title = "Custom AR-15",
+            distanceYards = 200f,
+            caliberName = ".223 Remington",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Custom AR-15",
+            bulletGrain = "55",
+            velocityFps = "3250",
+            gunTypeName = "AR15_FLAT_TOP",
+            riserHeightInches = 0.36f,
+            zeroDistanceYards = 100f,
+            ballisticCoefficient = 0.243f,
+            notes = "Test notes",
+            imageUri = "file:///test/image.jpg",
+            isActive = true,
+            timestampEpochMillis = 1000L
+        )
+
+        repository.items.add(sampleProfile)
+        repository.addSync(sampleProfile)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals("profile_123", state.id)
+        assertTrue(state.isEditing)
+        assertEquals("Custom AR-15", state.profileTitle)
+        assertEquals("55", state.bulletGrain)
+        assertEquals("3250", state.velocityValue)
+        assertEquals("Test notes", state.notes)
+        assertFalse(state.isModified)
+    }
+
+    @Test
+    fun `onTitleChanged updates title and sets isModified to true`() {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Range Rifle"))
+        val state = viewModel.uiState.value
+
+        assertEquals("Range Rifle", state.profileTitle)
+        assertTrue(state.isModified)
+        assertNull(state.nameErrorResId)
+    }
+
+    @Test
+    fun `onVelocityUnitToggled converts velocity value between fps and mps`() {
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3000"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(true))
+
+        val mpsState = viewModel.uiState.value
+        assertTrue(mpsState.isVelocityMps)
+        // 3000 fps â‰ˆ 914 m/s
+        assertEquals("914", mpsState.velocityValue)
+        assertNull(mpsState.velocityErrorResId)
+
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(false))
+        val fpsState = viewModel.uiState.value
+        assertFalse(fpsState.isVelocityMps)
+        // 914 m/s â‰ˆ 3000 fps (rounded to nearest 10)
+        assertEquals("3000", fpsState.velocityValue)
+        assertNull(fpsState.velocityErrorResId)
+    }
+
+    @Test
+    fun `onAmmoPresetSelected auto fills caliber velocity BC and grain`() {
+        val preset = AmmoTrajectoryPreset.NATO_556_M193
+        viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(preset))
+
+        val state = viewModel.uiState.value
+        assertEquals(CaliberPreset.CAL_223_REM, state.selectedCaliber)
+        assertEquals(kotlin.math.round(preset.defaultMuzzleVelocityFps).toInt().toString(), state.velocityValue)
+        assertEquals("0.243", state.ballisticCoefficient)
+        assertEquals("55", state.bulletGrain)
+        assertTrue(state.isModified)
+    }
+
+    @Test
+    fun `editing velocity resets selectedAmmoPreset to custom load spec`() {
+        val preset = AmmoTrajectoryPreset.NATO_556_M193
+        viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(preset))
+        assertEquals(preset, viewModel.uiState.value.selectedAmmoPreset)
+
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3100"))
+        assertNull(viewModel.uiState.value.selectedAmmoPreset)
+    }
+
+    @Test
+    fun `onDistanceUnitChanged changes distance unit while preserving nominal distance value`() {
+        viewModel.onAction(AddEditProfileUiAction.DistanceChanged("100"))
+        viewModel.onAction(AddEditProfileUiAction.DistanceUnitChanged(DistanceUnit.METERS))
+
+        val metersState = viewModel.uiState.value
+        assertEquals(DistanceUnit.METERS, metersState.selectedDistanceUnit)
+        assertEquals("100", metersState.distanceValue)
+
+        viewModel.onAction(AddEditProfileUiAction.DistanceUnitChanged(DistanceUnit.YARDS))
+        val yardsState = viewModel.uiState.value
+        assertEquals(DistanceUnit.YARDS, yardsState.selectedDistanceUnit)
+        assertEquals("100", yardsState.distanceValue)
+    }
+
+    @Test
+    fun `live textfield validation sets error res id immediately`() {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("My Rifle"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("99999")) // Out of range
+
+        val state = viewModel.uiState.value
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_velocity, state.velocityErrorResId)
+        assertFalse(state.isSaveEnabled)
+    }
+
+    @Test
+    fun `saveProfile with invalid grain sets grainErrorResId`() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Test Rifle"))
+        viewModel.onAction(AddEditProfileUiAction.GrainChanged("5000")) // Out of 1..1000 range
+
+        val state = viewModel.uiState.value
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_grain, state.grainErrorResId)
+        assertFalse(state.isSaveEnabled)
+    }
+
+    @Test
+    fun `saveProfile when successful sets saveSuccess state and saves entity`() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("My Rifle"))
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(1, repository.items.size)
+        assertEquals("My Rifle", repository.items[0].title)
+        assertFalse(viewModel.uiState.value.isModified)
+        assertTrue(viewModel.uiState.value.saveSuccess)
+
+        viewModel.onAction(AddEditProfileUiAction.SaveSuccessConsumed)
+        assertFalse(viewModel.uiState.value.saveSuccess)
+    }
+
+    @Test
+    fun `onNotesChanged truncates notes to 300 characters max`() {
+        val longNotes = "A".repeat(350)
+        viewModel.onAction(AddEditProfileUiAction.NotesChanged(longNotes))
+
+        val state = viewModel.uiState.value
+        assertEquals(300, state.notes.length)
+        assertEquals("A".repeat(300), state.notes)
+        assertNull(state.notesErrorResId)
+    }
+
+    @Test
+    fun `initWithProfile with notes exceeding 300 characters sets notesErrorResId and disables save`() {
+        val sampleProfile = ShootingProfile(
+            id = "profile_long_notes",
+            title = "Long Notes Rifle",
+            distanceYards = 100f,
+            caliberName = ".223 Remington",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Long Notes Rifle",
+            bulletGrain = "55",
+            velocityFps = "3000",
+            gunTypeName = "AR15_FLAT_TOP",
+            riserHeightInches = 0f,
+            zeroDistanceYards = 100f,
+            ballisticCoefficient = 0.243f,
+            notes = "B".repeat(350),
+            imageUri = null,
+            isActive = false,
+            timestampEpochMillis = 1000L
+        )
+
+        repository.items.add(sampleProfile)
+        repository.addSync(sampleProfile)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(sampleProfile.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(350, state.notes.length)
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_notes_too_long, state.notesErrorResId)
+        assertFalse(state.isSaveEnabled)
+    }
+
+    @Test
+    fun `showSectionInfo and dismissSectionInfo update activeSectionInfo state`() {
+        assertNull(viewModel.uiState.value.activeSectionInfo)
+
+        viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING))
+        assertEquals(ProfileSectionInfo.OPTICS_MOUNTING, viewModel.uiState.value.activeSectionInfo)
+
+        viewModel.onAction(AddEditProfileUiAction.DismissSectionInfo)
+        assertNull(viewModel.uiState.value.activeSectionInfo)
+    }
+
+    @Test
+    fun `initWithProfile pre-fills velocity and ammo preset when adding new profile from target calibration with empty metadata`() {
+        val calibration = TargetCalibration(
+            referenceP1 = null,
+            referenceP2 = null,
+            gunType = com.eli.ballisticspec.core.model.GunTypePreset.AR15,
+            caliber = CaliberPreset.CAL_223_REM,
+            metadata = com.eli.ballisticspec.core.model.TargetMetadata(
+                rifleName = "",
+                bulletGrain = "",
+                velocityFps = ""
+            )
+        )
+        activeSessionRepository.updateCalibration(calibration)
+
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertFalse(state.isEditing)
+        assertEquals(AmmoTrajectoryPreset.NATO_556_M855, state.selectedAmmoPreset)
+        assertEquals("62", state.bulletGrain)
+        assertEquals("0.304", state.ballisticCoefficient)
+        assertEquals(kotlin.math.round(AmmoTrajectoryPreset.NATO_556_M855.defaultMuzzleVelocityFps).toInt().toString(), state.velocityValue)
+        assertNull(state.velocityErrorResId)
+    }
+
+    @Test
+    fun `initWithProfile pre-fills AR10 gun type when changed on target screen`() {
+        val calibrationAR10 = TargetCalibration(
+            referenceP1 = null,
+            referenceP2 = null,
+            gunType = com.eli.ballisticspec.core.model.GunTypePreset.AR10,
+            caliber = CaliberPreset.CAL_308_WIN,
+            turretIncrement = com.eli.ballisticspec.core.model.TurretIncrement.MOA_QUARTER,
+            metadata = com.eli.ballisticspec.core.model.TargetMetadata()
+        )
+        activeSessionRepository.updateCalibration(calibrationAR10)
+
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(com.eli.ballisticspec.core.model.GunTypePreset.AR10, state.selectedGunType)
+        assertEquals(CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(com.eli.ballisticspec.core.model.TurretIncrement.MOA_QUARTER, state.selectedTurret)
+        assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.selectedAmmoPreset)
+        assertEquals("175", state.bulletGrain)
+        assertEquals("0.496", state.ballisticCoefficient)
+    }
+
+    @Test
+    fun `onCaliberSelected updates ammo preset velocity BC and grain to match selected caliber`() {
+        viewModel.onAction(AddEditProfileUiAction.CaliberSelected(CaliberPreset.CAL_308_WIN))
+        val state = viewModel.uiState.value
+
+        assertEquals(CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.selectedAmmoPreset)
+        assertEquals("175", state.bulletGrain)
+        assertEquals("0.496", state.ballisticCoefficient)
+        assertEquals(kotlin.math.round(AmmoTrajectoryPreset.WIN_308_M118LR.defaultMuzzleVelocityFps).toInt().toString(), state.velocityValue)
+        assertNull(state.velocityErrorResId)
+    }
+
+    @Test
+    fun `toggleMetricSystem toggles system and converts velocity value`() {
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("1000"))
+        viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
+
+        val metricState = viewModel.uiState.value
+        assertTrue(metricState.isMetric)
+        assertTrue(metricState.isVelocityMps)
+        // 1000 fps â‰ˆ 305 m/s
+        assertEquals("305", metricState.velocityValue)
+        assertNull(metricState.velocityErrorResId)
+
+        viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
+        val imperialState = viewModel.uiState.value
+        assertFalse(imperialState.isMetric)
+        assertFalse(imperialState.isVelocityMps)
+        // 305 m/s â‰ˆ 1000 fps (rounded to nearest 10)
+        assertEquals("1000", imperialState.velocityValue)
+        assertNull(imperialState.velocityErrorResId)
+    }
+
+    @Test
+    fun `switching from editing profile to adding profile opens fresh empty form`() {
+        val sampleProfile = ShootingProfile(
+            id = "profile_existing",
+            title = "Existing Hunting Rifle",
+            distanceYards = 300f,
+            caliberName = ".308 Winchester",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Existing Hunting Rifle",
+            bulletGrain = "175",
+            velocityFps = "2600",
+            gunTypeName = "BOLT_ACTION",
+            riserHeightInches = 0.0f,
+            zeroDistanceYards = 200f,
+            ballisticCoefficient = 0.496f,
+            notes = "Hunting load",
+            imageUri = null,
+            isActive = true,
+            timestampEpochMillis = 1000L
+        )
+        repository.items.add(sampleProfile)
+        repository.addSync(sampleProfile)
+
+        // 1. First open in Edit mode
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile("profile_existing"))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        var state = viewModel.uiState.value
+        assertTrue(state.isEditing)
+        assertEquals("profile_existing", state.id)
+        assertEquals("Existing Hunting Rifle", state.profileTitle)
+
+        // 2. Now open in Add mode (profileId = null)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        state = viewModel.uiState.value
+        assertFalse(state.isEditing)
+        assertNull(state.id)
+        assertEquals("", state.profileTitle)
+        assertEquals(AmmoTrajectoryPreset.NATO_556_M855, state.selectedAmmoPreset)
+        assertEquals("62", state.bulletGrain)
+        assertEquals("0.304", state.ballisticCoefficient)
+        assertFalse(state.isModified)
+    }
+
+    @Test
+    fun `initWithProfile with null profileId pre-fills form from ActiveSessionRepository`() {
+        val customCalibration = TargetCalibration(
+            referenceP1 = null,
+            referenceP2 = null,
+            gunType = com.eli.ballisticspec.core.model.GunTypePreset.AR10,
+            caliber = com.eli.ballisticspec.core.model.CaliberPreset.CAL_308_WIN,
+            turretIncrement = com.eli.ballisticspec.core.model.TurretIncrement.MOA_QUARTER,
+            riserHeightInches = 0.5f,
+            distanceValue = 250f,
+            zeroDistanceValue = 200f,
+            distanceUnit = DistanceUnit.YARDS,
+            metadata = com.eli.ballisticspec.core.model.TargetMetadata(
+                rifleName = "Range AR-10",
+                bulletGrain = "175",
+                velocityFps = "2600",
+                ballisticCoefficient = 0.496f,
+                weatherNotes = "Sunny range session"
+            )
+        )
+        activeSessionRepository.updateCalibration(customCalibration)
+
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertFalse(state.isEditing)
+        assertNull(state.id)
+        assertEquals(com.eli.ballisticspec.core.model.GunTypePreset.AR10, state.selectedGunType)
+        assertEquals(com.eli.ballisticspec.core.model.CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(com.eli.ballisticspec.core.model.TurretIncrement.MOA_QUARTER, state.selectedTurret)
+        assertEquals(0.5f, state.selectedRiser.heightInches, 0.01f)
+        assertEquals("250", state.distanceValue)
+        assertEquals("200", state.zeroDistanceValue)
+        assertEquals("175", state.bulletGrain)
+        assertEquals("2600", state.velocityValue)
+        assertEquals("0.496", state.ballisticCoefficient)
+        assertEquals("Sunny range session", state.notes)
+    }
+
+    @Test
+    fun `ResetForm resets all state to default empty form`() {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Dirty Title"))
+        assertTrue(viewModel.uiState.value.isModified)
+
+        viewModel.onAction(AddEditProfileUiAction.ResetForm)
+        val state = viewModel.uiState.value
+
+        assertEquals("", state.profileTitle)
+        assertFalse(state.isModified)
+        assertFalse(state.isEditing)
+        assertNull(state.id)
+    }
+
+    @Test
+    fun `process death restoration reconstructs form draft accurately`() {
+        val handle = androidx.lifecycle.SavedStateHandle()
+        val draft = ProfileFormDraft(
+            profileId = "profile_123",
+            profileTitle = "Restored Precision",
+            gunTypeName = com.eli.ballisticspec.core.model.GunTypePreset.AR15.name,
+            caliberName = CaliberPreset.CAL_223_REM.name,
+            bulletGrain = "77",
+            velocityValue = "2750",
+            ballisticCoefficient = "0.372",
+            isModified = true
+        )
+        handle["profile_form_draft"] = com.eli.ballisticspec.core.ui.savedStateJson.encodeToString(draft)
+
+        val validateUseCase = com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCase()
+        val fakeUserSettingsRepo = object : com.eli.ballisticspec.domain.repository.UserSettingsRepository {
+            private val flow = MutableStateFlow(com.eli.ballisticspec.core.model.UserSettings())
+            override val userSettings: Flow<com.eli.ballisticspec.core.model.UserSettings> = flow
+            override suspend fun updateSettings(transform: (com.eli.ballisticspec.core.model.UserSettings) -> com.eli.ballisticspec.core.model.UserSettings) {
+                flow.value = transform(flow.value)
+            }
+            override suspend fun resetToDefaults() {
+                flow.value = com.eli.ballisticspec.core.model.UserSettings()
+            }
+        }
+        val restoredVm = AddEditProfileViewModel(
+            useCases = AddEditProfileUseCases(
+                saveFavoriteProfile = saveFavoriteProfileUseCase,
+                validateProfileInput = validateUseCase,
+                getProfileById = GetProfileByIdUseCase(repository),
+                cleanUpTempImage = CleanUpTempImageUseCase(com.eli.ballisticspec.data.repository.AndroidImageFileRepository(androidx.test.core.app.ApplicationProvider.getApplicationContext(), testDispatcher)),
+                observeActiveCalibration = com.eli.ballisticspec.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository),
+                observeUserSettings = com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase(fakeUserSettingsRepo)
+            ),
+            savedStateHandle = handle
+        )
+
+        restoredVm.onAction(AddEditProfileUiAction.InitWithProfile("profile_123"))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = restoredVm.uiState.value
+        assertEquals("Restored Precision", state.profileTitle)
+        assertEquals("77", state.bulletGrain)
+        assertEquals("2750", state.velocityValue)
+        assertEquals("0.372", state.ballisticCoefficient)
+        assertTrue(state.isModified)
+    }
+
+    @Test
+    fun `DiscardDraft clears modified state and resets form`() {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Unsaved Work"))
+        assertTrue(viewModel.uiState.value.isModified)
+
+        viewModel.onAction(AddEditProfileUiAction.DiscardDraft)
+        val state = viewModel.uiState.value
+
+        assertEquals("", state.profileTitle)
+        assertFalse(state.isModified)
+    }
+}

@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 android {
-    namespace = "com.eli.testai.core.ui"
+    namespace = "com.eli.ballisticspec.core.ui"
     compileSdk = 37
     defaultConfig { minSdk = 26 }
     compileOptions {

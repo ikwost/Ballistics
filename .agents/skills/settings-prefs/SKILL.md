@@ -11,7 +11,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:settings:api", ":feature:settings:impl"]
-  package: "com.eli.testai.feature.settings"
+  package: "com.eli.ballisticspec.feature.settings"
   scope: "UI | DOMAIN | DATA"
   primary_adr: "ADR-004"
 

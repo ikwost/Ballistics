@@ -10,7 +10,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:shottimer:api", ":feature:shottimer:impl"]
-  package: "com.eli.testai.feature.shottimer"
+  package: "com.eli.ballisticspec.feature.shottimer"
   scope: "UI | DOMAIN | DSP"
   primary_adr: "ADR-008"
 

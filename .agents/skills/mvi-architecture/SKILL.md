@@ -11,7 +11,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":core:ui", ":core:domain"]
-  package: "com.eli.testai"
+  package: "com.eli.ballisticspec"
   scope: "UI | DOMAIN"
   primary_adr: ["ADR-001", "ADR-002"]
 

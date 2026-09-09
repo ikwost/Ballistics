@@ -10,7 +10,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:hitfactor:api", ":feature:hitfactor:impl"]
-  package: "com.eli.testai.feature.hitfactor"
+  package: "com.eli.ballisticspec.feature.hitfactor"
   scope: "UI | DOMAIN"
   primary_adr: "ADR-009"
 

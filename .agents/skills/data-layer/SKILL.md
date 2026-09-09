@@ -9,7 +9,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":core:data", ":core:domain", ":core:model"]
-  package: "com.eli.testai.core.data"
+  package: "com.eli.ballisticspec.core.data"
   scope: "DATA | DOMAIN"
   primary_adr: "ADR-003"
 

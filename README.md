@@ -30,7 +30,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
 ### 4. Acoustic Shot Timer & Bimodal DSP Engine
-* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1–3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1â€“3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
 * **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
 * **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
 * **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
@@ -53,7 +53,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ---
 
-## 🏗️ Architecture & Design Patterns
+## ðŸ—ï¸ Architecture & Design Patterns
 
 BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
 
@@ -70,30 +70,30 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
 ## Multi-Module Project Structure
 
 ```
-                                    ┌──────────────┐
-                                    │     :app     │
-                                    └──────┬───────┘
-                                           │
-         ┌───────────────┬─────────────────┼─────────────────┬───────────────┐
-         ▼               ▼                 ▼                 ▼               ▼
-┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐
-│ :feature:target ││:feature:ballistics││:feature:favorites││:feature:settings││:feature:shottimer│
-│  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   │
-└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘
-         │                  │                  │                  │                  │
-         │                  ▼                  ▼                  │                  │
-         │         ┌─────────────────┐┌─────────────────┐         │                  │
-         │         │:feature:hitfactor││ :feature:sniper │         │                  │
-         │         │  :api / :impl   ││  :api / :impl   │         │                  │
-         │         └────────┬────────┘└────────┬────────┘         │                  │
-         │                  │                  │                  │                  │
-         └──────────────────┴─────────┬────────┴──────────────────┴──────────────────┘
-                                      ▼
-                    ┌───────────────────────────────────┐
-                    │            :core Layer            │
-                    │ :model, :domain, :data, :ui,      │
-                    │ :designsystem, :common, :navigation│
-                    └───────────────────────────────────┘
+                                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                                    â”‚     :app     â”‚
+                                    â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”˜
+                                           â”‚
+         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+         â–¼               â–¼                 â–¼                 â–¼               â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ :feature:target â”‚â”‚:feature:ballisticsâ”‚â”‚:feature:favoritesâ”‚â”‚:feature:settingsâ”‚â”‚:feature:shottimerâ”‚
+â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+         â”‚                  â”‚                  â”‚                  â”‚                  â”‚
+         â”‚                  â–¼                  â–¼                  â”‚                  â”‚
+         â”‚         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”         â”‚                  â”‚
+         â”‚         â”‚:feature:hitfactorâ”‚â”‚ :feature:sniper â”‚         â”‚                  â”‚
+         â”‚         â”‚  :api / :impl   â”‚â”‚  :api / :impl   â”‚         â”‚                  â”‚
+         â”‚         â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜         â”‚                  â”‚
+         â”‚                  â”‚                  â”‚                  â”‚                  â”‚
+         â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                      â–¼
+                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                    â”‚            :core Layer            â”‚
+                    â”‚ :model, :domain, :data, :ui,      â”‚
+                    â”‚ :designsystem, :common, :navigationâ”‚
+                    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 | Module | Responsibility |
@@ -147,7 +147,7 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
+## ðŸ› ï¸ Tech Stack & Dependencies
 
 * **Language**: Kotlin 2.0+
 * **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)
@@ -178,29 +178,29 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 # Install and launch via ADB
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -S -n com.eli.testai/.MainActivity
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity
 ```
 
 ### Deep Link Launching
 ```bash
 # Deep link directly to Ballistic Table
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://ballistics'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'
 
 # Deep link directly to Target Analysis
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://target'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://target'
 
 # Deep link directly to Shot Timer
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://timer'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://timer'
 
 # Deep link directly to Hit Factor Scoring
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://hitfactor'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://hitfactor'
 
 # Deep link directly to Sniper Mode HUD
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://sniper'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://sniper'
 
 # Deep link directly to Favorites / Profiles
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://favorites'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites'
 
 # Deep link directly to Settings
-adb shell am start -S -n com.eli.testai/.MainActivity -d 'app://settings'
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'
 ```

@@ -1,0 +1,14 @@
+package com.eli.ballisticspec.core.model
+
+enum class ProfileValidationError {
+    EMPTY_TITLE,
+    INVALID_GRAIN,
+    INVALID_BC,
+    INVALID_VELOCITY_FPS,
+    INVALID_VELOCITY_MPS,
+    INVALID_DISTANCE_METERS,
+    INVALID_DISTANCE_YARDS,
+    INVALID_ZERO_DISTANCE_METERS,
+    INVALID_ZERO_DISTANCE_YARDS,
+    NOTES_TOO_LONG
+}

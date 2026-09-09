@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai.feature.shottimer.api"
+    namespace = "com.eli.ballisticspec.feature.shottimer.api"
     compileSdk = 37
 
     defaultConfig {

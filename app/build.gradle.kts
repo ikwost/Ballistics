@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai"
+    namespace = "com.eli.ballisticspec"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.eli.testai"
+        applicationId = "com.eli.ballisticspec"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

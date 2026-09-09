@@ -1,0 +1,379 @@
+package com.eli.ballisticspec.ui.navigation
+
+import android.content.Intent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.metadata
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarHost
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
+import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.core.ui.ObserveUserMessages
+import com.eli.ballisticspec.feature.hitfactor.ui.HitFactorScreen
+import com.eli.ballisticspec.feature.sniper.ui.SniperHudRoute
+import com.eli.ballisticspec.shottimer.ui.ShotTimerRoute
+import com.eli.ballisticspec.shottimer.ui.history.ShotTimerHistoryRoute
+import com.eli.ballisticspec.ui.ballistics.BallisticTableRoute
+import com.eli.ballisticspec.ui.ballistics.BallisticTableViewModel
+import com.eli.ballisticspec.ui.components.navigation.AppNavigationDrawer
+import com.eli.ballisticspec.ui.favorites.AddProfileScreen
+import com.eli.ballisticspec.ui.favorites.FavoritesRoute
+import com.eli.ballisticspec.ui.settings.SettingsRoute
+import com.eli.ballisticspec.ui.target.TargetAnalysisUiAction
+import com.eli.ballisticspec.ui.target.TargetAnalysisUiState
+import com.eli.ballisticspec.ui.target.TargetAnalysisViewModel
+import com.eli.ballisticspec.ui.target.util.rememberTargetImageLaunchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
+import com.eli.ballisticspec.ui.target.TargetAnalysisRoute as TargetAnalysisScreenRoute
+
+/**
+ * App Navigation Route Destinations and Deep-Link Intent Resolver.
+ */
+object AppDestinations {
+    @Serializable
+    data object TargetAnalysis : NavKey
+    @Serializable
+    data object BallisticTable : NavKey
+    @Serializable
+    data object Favorites : NavKey
+    @Serializable
+    data class AddProfile(val profileId: String? = null) : NavKey
+    @Serializable
+    data object Settings : NavKey
+    @Serializable
+    data object ShotTimer : NavKey
+    @Serializable
+    data object ShotTimerHistory : NavKey
+    @Serializable
+    data class HitFactor(
+        val initialTimeSeconds: Double = 0.0,
+        val initialShotsCount: Int = 0,
+        val sessionId: String? = null
+    ) : NavKey
+    @Serializable
+    data object SniperMode : NavKey
+
+    fun fromIntent(intent: Intent?): NavKey {
+        return fromIntentOrNull(intent) ?: TargetAnalysis
+    }
+
+    fun fromIntentOrNull(intent: Intent?): NavKey? {
+        val data = intent?.dataString?.takeIf { it.isNotBlank() } ?: return null
+        return when {
+            data.contains("ballistics") -> BallisticTable
+            data.contains("hitfactor") || data.contains("scoring") -> HitFactor()
+            data.contains("shottimer") || data.contains("timer") -> ShotTimer
+            data.contains("sniper") -> SniperMode
+            data.contains("favorites") || data.contains("profiles") -> Favorites
+            data.contains("settings") -> Settings
+            data.contains("target") -> TargetAnalysis
+            else -> null
+        }
+    }
+}
+
+/**
+ * Top-Level App Screen Orchestrator leveraging Jetpack Navigation 3
+ * with full backstack state management, system back gesture support, and Gmail-style side menu drawer.
+ */
+@Composable
+fun AppScreenNavigation(
+    modifier: Modifier = Modifier,
+    startDestination: NavKey = AppDestinations.TargetAnalysis,
+    deepLinkEvents: Flow<NavKey>? = null,
+    targetViewModel: TargetAnalysisViewModel = koinViewModel(),
+    tableViewModel: BallisticTableViewModel = koinViewModel(),
+    appSnackbarManager: AppSnackbarManager = koinInject()
+) {
+    val backStack = rememberNavBackStack(startDestination)
+
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+
+    val currentRoute = backStack.lastOrNull() ?: startDestination
+
+    if (deepLinkEvents != null) {
+        androidx.compose.runtime.LaunchedEffect(deepLinkEvents) {
+            deepLinkEvents.collect { dest ->
+                val current = backStack.lastOrNull() ?: startDestination
+                if (current != dest) {
+                    val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
+                    if (idx != -1) {
+                        while (backStack.size > idx + 1) {
+                            backStack.removeAt(backStack.lastIndex)
+                        }
+                    } else {
+                        backStack.clear()
+                        backStack.add(AppDestinations.TargetAnalysis)
+                    }
+                    if (dest != AppDestinations.TargetAnalysis) {
+                        backStack.add(dest)
+                    }
+                }
+            }
+        }
+    }
+
+    val targetUiState by targetViewModel.uiState.collectAsStateWithLifecycle()
+    val activeProfile by targetViewModel.activeProfile.collectAsStateWithLifecycle()
+
+    val globalMessages by appSnackbarManager.messages.collectAsStateWithLifecycle()
+    val globalSnackbarHostState = remember { SnackbarHostState() }
+
+    ObserveUserMessages(
+        messages = globalMessages,
+        snackbarHostState = globalSnackbarHostState,
+        onMessageConsumed = appSnackbarManager::onMessageConsumed
+    )
+
+    val successTargetState = targetUiState as? TargetAnalysisUiState.Success
+    val targetImageUri = successTargetState?.targetImageUri
+    val showGroupRow = successTargetState?.showGroupRow ?: false
+    val showTargetGrid = successTargetState?.showTargetGrid ?: false
+
+    val launcherHolder = rememberTargetImageLaunchers(
+        onAction = targetViewModel::onAction,
+        appSnackbarManager = appSnackbarManager
+    )
+
+    AppNavigationDrawer(
+        drawerState = drawerState,
+        currentRoute = currentRoute,
+        activeProfile = activeProfile,
+        targetImageUri = targetImageUri,
+        showGroupRow = showGroupRow,
+        showTargetGrid = showTargetGrid,
+        onToggleGroupRow = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleGroupRow) },
+        onToggleTargetGrid = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
+        onNavigateToRoute = { destinationRoute ->
+            if (currentRoute != destinationRoute) {
+                // Clear backstack back to start destination if it's not the current
+                val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
+                if (idx != -1) {
+                    while (backStack.size > idx + 1) {
+                        backStack.removeAt(backStack.lastIndex)
+                    }
+                } else {
+                    backStack.clear()
+                    backStack.add(AppDestinations.TargetAnalysis)
+                }
+                
+                if (destinationRoute != AppDestinations.TargetAnalysis) {
+                    backStack.add(destinationRoute as NavKey)
+                }
+            }
+        },
+        onTakeCameraPhoto = {
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
+            }
+            launcherHolder.onTakeCameraPhoto()
+        },
+        onPickGalleryPhoto = {
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
+            }
+            launcherHolder.onPickGalleryPhoto()
+        },
+        onLaunchMlKitScanner = {
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
+            }
+            launcherHolder.onLaunchMlKitScanner()
+        },
+        onClearTargetImage = {
+            targetViewModel.onAction(TargetAnalysisUiAction.ClearTargetImage)
+        },
+        onResetCalibration = {
+            targetViewModel.onAction(TargetAnalysisUiAction.ResetCalibration)
+            if (currentRoute != AppDestinations.TargetAnalysis) {
+                backStack.add(AppDestinations.TargetAnalysis)
+            }
+        }
+    ) {
+        Box(modifier = modifier.fillMaxSize()) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                NavDisplay(
+                    backStack = backStack,
+                    onBack = {
+                        backStack.removeLastOrNull()
+                    },
+                    transitionSpec = { BallisticMotion.slideForward() },
+                    popTransitionSpec = { BallisticMotion.slideBack() },
+                    predictivePopTransitionSpec = { BallisticMotion.slideBack() },
+                    entryProvider = entryProvider {
+                        entry<AppDestinations.TargetAnalysis> {
+                            TargetAnalysisScreenRoute(
+                                onOpenDrawer = {
+                                    scope.launch { drawerState.open() }
+                                },
+                                onNavigateToFavorites = {
+                                    backStack.add(AppDestinations.Favorites)
+                                },
+                                onNavigateToAddProfile = {
+                                    backStack.add(AppDestinations.AddProfile())
+                                },
+                                onNavigateToBallisticTable = {
+                                    backStack.add(AppDestinations.BallisticTable)
+                                },
+                                onNavigateToShotTimer = {
+                                    backStack.add(AppDestinations.ShotTimer)
+                                },
+                                viewModel = targetViewModel
+                            )
+                        }
+                        entry<AppDestinations.BallisticTable> {
+                            BallisticTableRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigateToSniperMode = {
+                                    backStack.add(AppDestinations.SniperMode)
+                                },
+                                viewModel = tableViewModel
+                            )
+                        }
+                        entry<AppDestinations.Favorites> {
+                            FavoritesRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigateToAddProfile = {
+                                    backStack.add(AppDestinations.AddProfile())
+                                },
+                                onNavigateToEditProfile = { profile ->
+                                    backStack.add(AppDestinations.AddProfile(profileId = profile.id))
+                                },
+                                onProfileApplied = {
+                                    while (backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
+                                        backStack.removeLastOrNull()
+                                    }
+                                }
+                            )
+                        }
+                        entry<AppDestinations.AddProfile>(
+                            metadata = metadata {
+                                put(NavDisplay.TransitionKey) {
+                                    BallisticMotion.slideUpOverlay()
+                                }
+                                put(NavDisplay.PopTransitionKey) {
+                                    BallisticMotion.slideDownOverlay()
+                                }
+                                put(NavDisplay.PredictivePopTransitionKey) {
+                                    BallisticMotion.slideDownOverlay()
+                                }
+                            }
+                        ) { navKey ->
+                            AddProfileScreen(
+                                profileId = navKey.profileId,
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onProfileSaved = {
+                                    backStack.removeLastOrNull()
+                                }
+                            )
+                        }
+                        entry<AppDestinations.Settings> {
+                            SettingsRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                }
+                            )
+                        }
+                        entry<AppDestinations.ShotTimer> {
+                            ShotTimerRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigateToHistory = {
+                                    backStack.add(AppDestinations.ShotTimerHistory)
+                                },
+                                onNavigateToFavorites = {
+                                    backStack.add(AppDestinations.Favorites)
+                                },
+                                onNavigateToHitFactor = { initialTime, initialShots, sessionId ->
+                                    backStack.add(
+                                        AppDestinations.HitFactor(
+                                            initialTimeSeconds = initialTime,
+                                            initialShotsCount = initialShots,
+                                            sessionId = sessionId
+                                        )
+                                    )
+                                }
+                            )
+                        }
+
+                        entry<AppDestinations.ShotTimerHistory> {
+                            ShotTimerHistoryRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigateToHitFactor = { initialTime, initialShots, sessionId ->
+                                    backStack.add(
+                                        AppDestinations.HitFactor(
+                                            initialTimeSeconds = initialTime,
+                                            initialShotsCount = initialShots,
+                                            sessionId = sessionId
+                                        )
+                                    )
+                                }
+                            )
+                        }
+
+                        entry<AppDestinations.HitFactor> { navKey ->
+                            HitFactorScreen(
+                                initialTimeSeconds = navKey.initialTimeSeconds,
+                                initialShotsCount = navKey.initialShotsCount,
+                                sessionId = navKey.sessionId,
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                }
+                            )
+                        }
+
+                        entry<AppDestinations.SniperMode> {
+                            SniperHudRoute(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onOpenDrawer = {
+                                    scope.launch { drawerState.open() }
+                                }
+                            )
+                        }
+
+                    }
+                )
+            }
+        BallisticSnackbarHost(
+            hostState = globalSnackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
+    }
+}
+}
+
+

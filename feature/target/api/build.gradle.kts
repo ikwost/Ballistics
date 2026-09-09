@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai.feature.target.api"
+    namespace = "com.eli.ballisticspec.feature.target.api"
     compileSdk = 37
 
     defaultConfig {

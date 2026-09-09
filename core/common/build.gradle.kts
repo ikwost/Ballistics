@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.library)
 }
 android {
-    namespace = "com.eli.testai.core.common"
+    namespace = "com.eli.ballisticspec.core.common"
     compileSdk = 37
     defaultConfig { minSdk = 26 }
     compileOptions {

@@ -11,7 +11,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:favorites:api", ":feature:favorites:impl"]
-  package: "com.eli.testai.feature.favorites"
+  package: "com.eli.ballisticspec.feature.favorites"
   scope: "UI | DATA"
 ```
 

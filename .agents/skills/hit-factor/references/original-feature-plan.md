@@ -3,7 +3,7 @@
 ```yaml
 schema_version: "1.0.0"
 feature_name: "Hit Factor Practical Scoring & Tactical Analytics Engine"
-target_package: "com.eli.testai.feature.shottimer"
+target_package: "com.eli.ballisticspec.feature.shottimer"
 architecture_standard: "MVI + UDF + Clean Architecture (ADR-001 - ADR-008)"
 supported_rulebooks: ["IPSC Handgun/Rifle/PCC", "USPSA Handgun/Hit Factor", "IDPA", "Steel Challenge"]
 last_updated: "2026-09-01"

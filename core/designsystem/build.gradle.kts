@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai.core.designsystem"
+    namespace = "com.eli.ballisticspec.core.designsystem"
     compileSdk = 37
 
     defaultConfig {

@@ -13,7 +13,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":feature:<name>:api", ":feature:<name>:impl"]
-  package: "com.eli.testai.feature.<name>"
+  package: "com.eli.ballisticspec.feature.<name>"
   scope: "<UI | DOMAIN | DATA | DSP>"
   primary_adr: "ADR-0XX"
 ```

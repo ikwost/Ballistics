@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eli.testai.core.navigation"
+    namespace = "com.eli.ballisticspec.core.navigation"
     compileSdk = 37
 
     defaultConfig {

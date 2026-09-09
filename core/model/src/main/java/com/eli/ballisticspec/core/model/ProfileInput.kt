@@ -1,0 +1,24 @@
+package com.eli.ballisticspec.core.model
+
+/**
+ * Data holder encapsulating all input parameters for creating or updating a Target Analysis Profile.
+ */
+data class ProfileInput(
+    val id: String? = null,
+    val title: String,
+    val distanceYards: Float,
+    val caliberName: String,
+    val unitSymbol: String,
+    val turretIncrementName: String,
+    val rifleName: String,
+    val bulletGrain: String,
+    val velocityFps: String,
+    val gunTypeName: String = "AR15",
+    val riserHeightInches: Float = 0.0f,
+    val zeroDistanceYards: Float = 100.0f,
+    val ballisticCoefficient: Float = 0.243f,
+    val distanceUnitName: String = DistanceUnit.YARDS.name,
+    val velocityUnitName: String = VelocityUnit.FEET_PER_SECOND.name,
+    val notes: String = "",
+    val imageUri: String? = null
+)

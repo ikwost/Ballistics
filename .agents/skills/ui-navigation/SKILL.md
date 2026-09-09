@@ -10,7 +10,7 @@ description: >-
 ```yaml
 metadata:
   modules: [":app", ":core:designsystem", ":core:navigation"]
-  package: "com.eli.testai.ui.navigation"
+  package: "com.eli.ballisticspec.ui.navigation"
   scope: "UI"
   primary_adr: "ADR-007"
 
