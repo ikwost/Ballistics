@@ -2,8 +2,8 @@
 
 > **Single-File Consolidated Architecture & Specification Audit Document**
 > 
-> - **Application**: `BallisticSpec` (`com.eli.ballisticspec`)
-> - **Generated At**: 2026-09-09 14:02:13 +03:00
+> - **Application**: `BallisticSpec` (`com.eli.testai`)
+> - **Generated At**: 2026-09-09 14:24:06 +03:00
 > - **Git Revision**: `unknown`
 > - **Total Included Documents**: 25 authoritative files
 > - **Target Platform**: Android (SDK 35), Jetpack Compose, Material 3, Navigation 3, Room v9, Proto DataStore, Koin DI
@@ -42,9 +42,9 @@
 - [Design System, Tokens & Canvas UI Specification](#part-3-9) (`.agents/skills/design-system/SKILL.md`)
 - [Data Layer & Persistence Architecture Specification](#part-3-10) (`.agents/skills/data-layer/SKILL.md`)
 - [MVI Architecture & Use Case Flow Specification](#part-3-11) (`.agents/skills/mvi-architecture/SKILL.md`)
-### Part IV: Operational Manual, Testing & Trap Invariants
+### Part IV: Operational Manual, Testing & Invariants
 
-- [AGENTS.md - Machine-Readable Operational Manual & Trap Registry](#part-4-1) (`AGENTS.md`)
+- [AGENTS.md - Machine-Readable Operational Manual](#part-4-1) (`AGENTS.md`)
 
 ---
 
@@ -54,7 +54,7 @@
 ## Section 1: README.md - Project Overview & Tech Stack
 
 > **Source Path**: `README.md`  
-> **File Size**: 15.9 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 18.74 KB | **Last Modified**: 2026-09-09 14:23:49
 
 ---
 
@@ -90,7 +90,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
 ### 4. Acoustic Shot Timer & Bimodal DSP Engine
-* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1â€“3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1–3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
 * **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
 * **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
 * **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
@@ -113,7 +113,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ---
 
-## ðŸ—ï¸ Architecture & Design Patterns
+## 🏗️ Architecture & Design Patterns
 
 BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
 
@@ -202,12 +202,12 @@ Core architectural decisions, system invariants, and state machines are document
 ## Machine-Readable Operational Manuals
 
 For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
-* [**`AGENTS.md`**](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, and the Window Transition Graph (WTG).
+* [**`AGENTS.md`**](AGENTS.md): Machine-readable harness containing ADB execution recipes, intent registry, subsystem-reference pointer list, best practices, and Global Hard Constraints.
 * [**`llms.txt`**](llms.txt): LLM index file describing system invariants, API boundaries, and architecture entry points.
 
 ---
 
-## ðŸ› ï¸ Tech Stack & Dependencies
+## 🛠️ Tech Stack & Dependencies
 
 * **Language**: Kotlin 2.0+
 * **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)
@@ -271,7 +271,7 @@ adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'
 ## Section 2: llms.txt - System Registry & Architecture Invariants
 
 > **Source Path**: `llms.txt`  
-> **File Size**: 5.41 KB | **Last Modified**: 2026-09-09 13:28:05
+> **File Size**: 5.33 KB | **Last Modified**: 2026-09-09 14:11:18
 
 ---
 
@@ -321,13 +321,11 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
   - `:feature:settings:api` / `:feature:settings:impl`: Global unit preferences, top bar customization, visual canvas styles, and locale settings.
 
 ## Machine-Readable Operational Manuals
-- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, Window Transition Graph (WTG), and anti-pattern trap registry.
+- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, intent registry, subsystem-reference pointer list, best practices, and Global Hard Constraints.
 
 ## Project Build Configuration
 - [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition defining core and feature modules.
 - [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Jetpack Compose, Navigation3, Room, Koin, ML Kit, and test harnesses.
-
-## Optional & Attributions
 
 ---
 
@@ -622,7 +620,7 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
 ## Section 14: Target Analysis & Photo Calibration Specification
 
 > **Source Path**: `.agents/skills/target-analysis/SKILL.md`  
-> **File Size**: 5.19 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 5.2 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -752,7 +750,7 @@ traps:
 ## Section 15: Ballistic Trajectory Table Specification
 
 > **Source Path**: `.agents/skills/ballistic-table/SKILL.md`  
-> **File Size**: 5.27 KB | **Last Modified**: 2026-09-08 23:38:41
+> **File Size**: 5.28 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -894,7 +892,7 @@ flow:
 ## Section 16: Shot Timer & Acoustic DSP Specification
 
 > **Source Path**: `.agents/skills/shot-timer/SKILL.md`  
-> **File Size**: 4.28 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 4.29 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1014,7 +1012,7 @@ equations:
 ## Section 17: Hit Factor Practical Scoring Specification
 
 > **Source Path**: `.agents/skills/hit-factor/SKILL.md`  
-> **File Size**: 3.42 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 3.42 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1117,7 +1115,7 @@ equations:
 ## Section 18: Sniper Mode Tactical HUD & WEZ Monte Carlo Specification
 
 > **Source Path**: `.agents/skills/sniper-mode/SKILL.md`  
-> **File Size**: 5.24 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 5.25 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1268,7 +1266,7 @@ equations:
 ## Section 19: Favorites & Firearms Profiles Specification
 
 > **Source Path**: `.agents/skills/favorites-profiles/SKILL.md`  
-> **File Size**: 4.7 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 4.71 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1414,7 +1412,7 @@ profile:
 ## Section 20: Settings & Preferences Specification
 
 > **Source Path**: `.agents/skills/settings-prefs/SKILL.md`  
-> **File Size**: 3.8 KB | **Last Modified**: 2026-09-08 23:36:01
+> **File Size**: 3.8 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1497,7 +1495,7 @@ states:
 ## Section 21: UI Navigation & Deep Link Specification
 
 > **Source Path**: `.agents/skills/ui-navigation/SKILL.md`  
-> **File Size**: 2.47 KB | **Last Modified**: 2026-09-08 23:38:32
+> **File Size**: 2.48 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1558,7 +1556,7 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 ## Section 22: Design System, Tokens & Canvas UI Specification
 
 > **Source Path**: `.agents/skills/design-system/SKILL.md`  
-> **File Size**: 1.04 KB | **Last Modified**: 2026-09-09 13:18:43
+> **File Size**: 1.05 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1603,7 +1601,7 @@ components:
 ## Section 23: Data Layer & Persistence Architecture Specification
 
 > **Source Path**: `.agents/skills/data-layer/SKILL.md`  
-> **File Size**: 1.66 KB | **Last Modified**: 2026-09-08 23:38:11
+> **File Size**: 1.66 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1656,7 +1654,7 @@ modules:
 ## Section 24: MVI Architecture & Use Case Flow Specification
 
 > **Source Path**: `.agents/skills/mvi-architecture/SKILL.md`  
-> **File Size**: 2.04 KB | **Last Modified**: 2026-09-08 23:38:17
+> **File Size**: 2.04 KB | **Last Modified**: 2026-09-09 14:05:54
 
 ---
 
@@ -1709,13 +1707,13 @@ components:
 
 ---
 
-# Part IV: Operational Manual, Testing & Trap Invariants
+# Part IV: Operational Manual, Testing & Invariants
 
 <a id="part-4-1"></a>
-## Section 25: AGENTS.md - Machine-Readable Operational Manual & Trap Registry
+## Section 25: AGENTS.md - Machine-Readable Operational Manual
 
 > **Source Path**: `AGENTS.md`  
-> **File Size**: 6.34 KB | **Last Modified**: 2026-09-09 13:17:18
+> **File Size**: 6.51 KB | **Last Modified**: 2026-09-09 14:05:55
 
 ---
 

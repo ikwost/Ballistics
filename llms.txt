@@ -44,10 +44,8 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
   - `:feature:settings:api` / `:feature:settings:impl`: Global unit preferences, top bar customization, visual canvas styles, and locale settings.
 
 ## Machine-Readable Operational Manuals
-- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, Window Transition Graph (WTG), and anti-pattern trap registry.
+- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, intent registry, subsystem-reference pointer list, best practices, and Global Hard Constraints.
 
 ## Project Build Configuration
 - [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition defining core and feature modules.
 - [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Jetpack Compose, Navigation3, Room, Koin, ML Kit, and test harnesses.
-
-## Optional & Attributions

@@ -30,7 +30,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
 ### 4. Acoustic Shot Timer & Bimodal DSP Engine
-* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1â€“3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1–3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
 * **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
 * **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
 * **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
@@ -53,7 +53,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ---
 
-## ðŸ—ï¸ Architecture & Design Patterns
+## 🏗️ Architecture & Design Patterns
 
 BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
 
@@ -142,12 +142,12 @@ Core architectural decisions, system invariants, and state machines are document
 ## Machine-Readable Operational Manuals
 
 For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
-* [**`AGENTS.md`**](AGENTS.md): Machine-readable harness containing ADB execution recipes, view hierarchy semantic IDs, canvas touch coordinate formulas, validation schemas, and the Window Transition Graph (WTG).
+* [**`AGENTS.md`**](AGENTS.md): Machine-readable harness containing ADB execution recipes, intent registry, subsystem-reference pointer list, best practices, and Global Hard Constraints.
 * [**`llms.txt`**](llms.txt): LLM index file describing system invariants, API boundaries, and architecture entry points.
 
 ---
 
-## ðŸ› ï¸ Tech Stack & Dependencies
+## 🛠️ Tech Stack & Dependencies
 
 * **Language**: Kotlin 2.0+
 * **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)

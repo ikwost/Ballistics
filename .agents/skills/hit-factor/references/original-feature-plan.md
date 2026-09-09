@@ -20,9 +20,9 @@ $$\text{Hit Factor} = \frac{\text{Points Earned}}{\text{Time Elapsed (seconds)}}
 In competitive shooting, Hit Factor is the ultimate metric of shooting efficiency. A competitor who shoots all Alpha hits very slowly may achieve a lower Hit Factor than a competitor who shoots slightly faster with a few Charlie hits. Conversely, shooting excessively fast and dropping into Delta or incurring Misses (Mikes) or No-Shoot penalties degrades the Hit Factor catastrophically.
 
 ### 1.2 Current State in BallisticSpec
-- **Model Layer**: Basic immutable data class [`HitFactorScore`](../../../../core/model/src/main/java/com/eli/testai/core/model/ShotTimerModels.kt#L100-L156) with Minor/Major scoring, hit tallies (A, C, D), penalties (Miss, No-Shoot, Procedural), gross/raw points, accuracy percentage, and elementary break-even time formulas.
+- **Model Layer**: Basic immutable data class [`HitFactorScore`](../../../../core/model/src/main/java/com/eli/ballisticspec/core/model/ShotTimerModels.kt#L100-L156) with Minor/Major scoring, hit tallies (A, C, D), penalties (Miss, No-Shoot, Procedural), gross/raw points, accuracy percentage, and elementary break-even time formulas.
 - **UI Layer**: Basic bottom sheet `HitFactorDialog` providing manual steppers for A/C/D hits and penalties, time adjustments, and basic text-intent sharing.
-- **Persistence Gap**: Hit Factor results are strictly ephemeral and are not persisted in Room DB or relationally linked to [`ShotTimerSessionEntity`](../../../../core/data/src/main/java/com/eli/testai/data/entity/ShotTimerEntities.kt#L36-L56) or [`TargetAnalysisEntity`](../../../../core/data/src/main/java/com/eli/testai/data/entity/TargetAnalysisEntity.kt#L6-L33).
+- **Persistence Gap**: Hit Factor results are strictly ephemeral and are not persisted in Room DB or relationally linked to [`ShotTimerSessionEntity`](../../../../core/data/src/main/java/com/eli/ballisticspec/data/entity/ShotTimerEntities.kt#L36-L56) or [`TargetAnalysisEntity`](../../../../core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt#L6-L33).
 - **Target Integration Gap**: Marked bullet impacts on the Target Canvas are not mapped to IPSC/USPSA target zones (A-Zone, C-Zone, D-Zone, No-Shoot).
 
 ### 1.3 Target Vision & Goals
@@ -203,10 +203,10 @@ Following **ADR-002 (Modularization)** and **ADR-001 (MVI & UDF)**:
 ```
 feature/shottimer/
 +-- api/
-|   +-- src/main/java/com/eli/testai/shottimer/api/
+|   +-- src/main/java/com/eli/ballisticspec/shottimer/api/
 |       +-- ShotTimerNavigation.kt          // Type-safe Navigation 3 routes
 +-- impl/
-    +-- src/main/java/com/eli/testai/shottimer/
+    +-- src/main/java/com/eli/ballisticspec/shottimer/
         +-- data/
         |   +-- dao/HitFactorDao.kt         // Room DAO for HitFactor scores & matches
         |   +-- repository/OfflineFirstHitFactorRepository.kt
@@ -500,7 +500,7 @@ graph TD
 
 ### Phase 1: Core Domain & Data Layer Persistence (Target: Sprint 1)
 - [ ] Implement `HitFactorEntity`, `HitFactorMatchEntity`, `HitFactorStageEntity` in `core:data`.
-- [ ] Implement Room `MIGRATION_6_7` in [`TargetDatabase.kt`](../../../../core/data/src/main/java/com/eli/testai/data/database/TargetDatabase.kt) with unit test coverage via `MigrationTestHelper`.
+- [ ] Implement Room `MIGRATION_6_7` in [`TargetDatabase.kt`](../../../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt) with unit test coverage via `MigrationTestHelper`.
 - [ ] Implement `HitFactorDao` and `OfflineFirstHitFactorRepository`.
 - [ ] Implement domain use cases: `CalculateHitFactorUseCase`, `CalculateTacticalBreakEvenUseCase`, `SaveHitFactorScoreUseCase`.
 - [ ] Expand unit test suite in `HitFactorScoreTest.kt`.
@@ -508,9 +508,9 @@ graph TD
 ### Phase 2: Enhanced UI, Direct Timer Integration & Tactical Visualizer (Target: Sprint 2)
 - [ ] Upgrade `HitFactorDialog.kt` to full MVI state pattern with `HitFactorViewModel`.
 - [ ] Implement `HitFactorTacticalGraph` Canvas component with live trade-off curve plotting.
-- [ ] Wire `HitFactorScore` auto-population directly upon `TimerState.Stopped` in [`ShotTimerScreen.kt`](../../../../feature/shottimer/impl/src/main/java/com/eli/testai/shottimer/ui/ShotTimerScreen.kt).
+- [ ] Wire `HitFactorScore` auto-population directly upon `TimerState.Stopped` in [`ShotTimerScreen.kt`](../../../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt).
 - [ ] Add Save button committing the score to Room DB associated with the active session.
-- [ ] Add Hit Factor badge to [`ShotTimerHistoryScreen.kt`](../../../../feature/shottimer/impl/src/main/java/com/eli/testai/shottimer/ui/history/ShotTimerHistoryScreen.kt).
+- [ ] Add Hit Factor badge to [`ShotTimerHistoryScreen.kt`](../../../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt).
 
 ### Phase 3: Target Canvas IPSC/USPSA Zone Scoring & CV (Target: Sprint 3)
 - [ ] Define standardized IPSC Metric & USPSA Classic target polygon geometries in normalized $[0.0, 1.0]$ coordinate space.

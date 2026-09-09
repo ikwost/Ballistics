@@ -38,8 +38,8 @@ $manifest = @(
     @{ Part = "Part III: Subsystem Domain & Technical Specifications"; Id = "part-3-10"; Title = "Data Layer & Persistence Architecture Specification"; Path = ".agents/skills/data-layer/SKILL.md" },
     @{ Part = "Part III: Subsystem Domain & Technical Specifications"; Id = "part-3-11"; Title = "MVI Architecture & Use Case Flow Specification"; Path = ".agents/skills/mvi-architecture/SKILL.md" },
 
-    # Part 4: Operational Manual & Anti-Patterns
-    @{ Part = "Part IV: Operational Manual, Testing & Trap Invariants"; Id = "part-4-1"; Title = "AGENTS.md - Machine-Readable Operational Manual & Trap Registry"; Path = "AGENTS.md" }
+    # Part 4: Operational Manual & Invariants
+    @{ Part = "Part IV: Operational Manual, Testing & Invariants"; Id = "part-4-1"; Title = "AGENTS.md - Machine-Readable Operational Manual"; Path = "AGENTS.md" }
 )
 
 $gitHash = "unknown"
