@@ -407,6 +407,7 @@
     <string name="theme_dark">Dark</string>
     
     <string name="language_label">Language</string>
+    <string name="cd_select_language">Select application language</string>
     
     <string name="unit_system_global_label">Global Unit System</string>
     <string name="unit_system_global_desc">Set default unit presets across all target analysis functions</string>

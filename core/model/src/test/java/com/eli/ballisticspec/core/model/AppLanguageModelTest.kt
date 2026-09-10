@@ -17,10 +17,22 @@ class AppLanguageModelTest {
     }
 
     @Test
-    fun `AppLanguage fromCode parses other major languages and region sub-tags`() {
-        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromCode("en"))
-        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromCode("en-US"))
-        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromCode("en_GB"))
+    fun `AppLanguage fromCode parses US and UK English distinct regional dialects`() {
+        assertEquals(AppLanguage.ENGLISH_US, AppLanguage.fromCode("en"))
+        assertEquals(AppLanguage.ENGLISH_US, AppLanguage.fromCode("en-US"))
+        assertEquals(AppLanguage.ENGLISH_US, AppLanguage.fromCode("en_US"))
+        assertEquals(AppLanguage.ENGLISH_US, AppLanguage.fromCode("EN-US"))
+        @Suppress("DEPRECATION")
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.ENGLISH_US)
+
+        assertEquals(AppLanguage.ENGLISH_UK, AppLanguage.fromCode("en-GB"))
+        assertEquals(AppLanguage.ENGLISH_UK, AppLanguage.fromCode("en_GB"))
+        assertEquals(AppLanguage.ENGLISH_UK, AppLanguage.fromCode("en-UK"))
+        assertEquals(AppLanguage.ENGLISH_UK, AppLanguage.fromCode("en_uk"))
+    }
+
+    @Test
+    fun `AppLanguage fromCode parses major languages and region sub-tags`() {
         assertEquals(AppLanguage.SPANISH, AppLanguage.fromCode("es"))
         assertEquals(AppLanguage.SPANISH, AppLanguage.fromCode("es-ES"))
         assertEquals(AppLanguage.RUSSIAN, AppLanguage.fromCode("ru"))
@@ -34,6 +46,29 @@ class AppLanguageModelTest {
     }
 
     @Test
+    fun `AppLanguage fromCode parses 15 new languages and regional aliases`() {
+        assertEquals(AppLanguage.DUTCH, AppLanguage.fromCode("nl"))
+        assertEquals(AppLanguage.DUTCH, AppLanguage.fromCode("nl-NL"))
+        assertEquals(AppLanguage.THAI, AppLanguage.fromCode("th"))
+        assertEquals(AppLanguage.CHINESE_TRADITIONAL, AppLanguage.fromCode("zh-TW"))
+        assertEquals(AppLanguage.CHINESE_TRADITIONAL, AppLanguage.fromCode("zh-HK"))
+        assertEquals(AppLanguage.SWEDISH, AppLanguage.fromCode("sv"))
+        assertEquals(AppLanguage.NORWEGIAN, AppLanguage.fromCode("nb"))
+        assertEquals(AppLanguage.NORWEGIAN, AppLanguage.fromCode("no"))
+        assertEquals(AppLanguage.DANISH, AppLanguage.fromCode("da"))
+        assertEquals(AppLanguage.FINNISH, AppLanguage.fromCode("fi"))
+        assertEquals(AppLanguage.CZECH, AppLanguage.fromCode("cs"))
+        assertEquals(AppLanguage.GREEK, AppLanguage.fromCode("el"))
+        assertEquals(AppLanguage.ROMANIAN, AppLanguage.fromCode("ro"))
+        assertEquals(AppLanguage.HUNGARIAN, AppLanguage.fromCode("hu"))
+        assertEquals(AppLanguage.MALAY, AppLanguage.fromCode("ms"))
+        assertEquals(AppLanguage.FILIPINO, AppLanguage.fromCode("fil"))
+        assertEquals(AppLanguage.FILIPINO, AppLanguage.fromCode("tl"))
+        assertEquals(AppLanguage.BENGALI, AppLanguage.fromCode("bn"))
+        assertEquals(AppLanguage.PERSIAN, AppLanguage.fromCode("fa"))
+    }
+
+    @Test
     fun `AppLanguage fromCode falls back to SYSTEM for blank or unrecognized codes`() {
         assertEquals(AppLanguage.SYSTEM, AppLanguage.fromCode(""))
         assertEquals(AppLanguage.SYSTEM, AppLanguage.fromCode("   "))
@@ -42,11 +77,15 @@ class AppLanguageModelTest {
     }
 
     @Test
-    fun `AppLanguage codes are distinct and Hebrew has standard code`() {
+    fun `AppLanguage codes are distinct and counts are complete`() {
         assertEquals("he", AppLanguage.HEBREW.code)
+        assertEquals("en-US", AppLanguage.ENGLISH_US.code)
+        assertEquals("en-GB", AppLanguage.ENGLISH_UK.code)
 
         val nonSystemLanguages = AppLanguage.entries.filter { it != AppLanguage.SYSTEM }
         val distinctCodes = nonSystemLanguages.map { it.code }.toSet()
         assertEquals(nonSystemLanguages.size, distinctCodes.size)
+        // 1 (System) + 2 (en-US, en-GB) + 17 (other existing) + 15 (new) = 35 entries
+        assertEquals(35, AppLanguage.entries.size)
     }
 }

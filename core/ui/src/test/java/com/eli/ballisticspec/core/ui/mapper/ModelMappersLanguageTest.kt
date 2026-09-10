@@ -10,8 +10,8 @@ class ModelMappersLanguageTest {
     @Test
     fun `AppLanguage HEBREW metadata maps to correct Hebrew display and native names`() {
         assertEquals("Hebrew", AppLanguage.HEBREW.displayName)
-        assertEquals("×¢×‘×¨×™×ª", AppLanguage.HEBREW.nativeName)
-        assertEquals("ðŸ‡®ðŸ‡±", AppLanguage.HEBREW.flagEmoji)
+        assertEquals("עברית", AppLanguage.HEBREW.nativeName)
+        assertEquals("🇮🇱", AppLanguage.HEBREW.flagEmoji)
     }
 
     @Test
@@ -25,16 +25,28 @@ class ModelMappersLanguageTest {
 
     @Test
     fun `common languages map to expected display and native names`() {
-        assertEquals("English", AppLanguage.ENGLISH.displayName)
-        assertEquals("English", AppLanguage.ENGLISH.nativeName)
-        assertEquals("ðŸ‡ºðŸ‡¸", AppLanguage.ENGLISH.flagEmoji)
+        assertEquals("English (US)", AppLanguage.ENGLISH_US.displayName)
+        assertEquals("English (US)", AppLanguage.ENGLISH_US.nativeName)
+        assertEquals("🇺🇸", AppLanguage.ENGLISH_US.flagEmoji)
+
+        assertEquals("English (UK)", AppLanguage.ENGLISH_UK.displayName)
+        assertEquals("English (UK)", AppLanguage.ENGLISH_UK.nativeName)
+        assertEquals("🇬🇧", AppLanguage.ENGLISH_UK.flagEmoji)
 
         assertEquals("Spanish", AppLanguage.SPANISH.displayName)
-        assertEquals("EspaÃ±ol", AppLanguage.SPANISH.nativeName)
-        assertEquals("ðŸ‡ªðŸ‡¸", AppLanguage.SPANISH.flagEmoji)
+        assertEquals("Español", AppLanguage.SPANISH.nativeName)
+        assertEquals("🇪🇸", AppLanguage.SPANISH.flagEmoji)
 
         assertEquals("Russian", AppLanguage.RUSSIAN.displayName)
-        assertEquals("Ð ÑƒÑÑÐºÐ¸Ð¹", AppLanguage.RUSSIAN.nativeName)
-        assertEquals("ðŸ‡·ðŸ‡º", AppLanguage.RUSSIAN.flagEmoji)
+        assertEquals("Русский", AppLanguage.RUSSIAN.nativeName)
+        assertEquals("🇷🇺", AppLanguage.RUSSIAN.flagEmoji)
+
+        assertEquals("Dutch", AppLanguage.DUTCH.displayName)
+        assertEquals("Nederlands", AppLanguage.DUTCH.nativeName)
+        assertEquals("🇳🇱", AppLanguage.DUTCH.flagEmoji)
+
+        assertEquals("Chinese (Traditional)", AppLanguage.CHINESE_TRADITIONAL.displayName)
+        assertEquals("繁體中文", AppLanguage.CHINESE_TRADITIONAL.nativeName)
+        assertEquals("🇹🇼", AppLanguage.CHINESE_TRADITIONAL.flagEmoji)
     }
 }

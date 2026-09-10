@@ -17,204 +17,158 @@ fun String.stripDiacritics(): String {
  * 1. Countries associated with the language in English (e.g. "United States", "Spain", "Germany", "Ukraine", "Israel", "Brazil", "France", etc.)
  * 2. Country code letters (ISO 3166-1 alpha-2 and alpha-3, e.g. US, USA, ES, ESP, DE, DEU, UA, UKR, IL, ISR, BR, BRA, FR, FRA, etc.)
  * 3. Language code letters (ISO 639-1 / 639-2, e.g. en, eng, es, spa, de, deu, etc.)
- * 4. Native language and country name synonyms (e.g. EspaÃ±a, Deutschland, Brasil, Ã–sterreich, Ð£ÐºÑ€Ð°Ñ—Ð½Ð°, Ð Ð¾ÑÑÐ¸Ñ, æ—¥æœ¬, í•œêµ­, etc.)
+ * 4. Native language and country name synonyms (e.g. España, Deutschland, Brasil, Österreich, Україна, Россия, 日本, 한국, etc.)
  */
 val AppLanguage.searchKeywords: List<String>
     get() = when (this) {
         AppLanguage.SYSTEM -> listOf(
             "system", "default", "system default", "auto", "automatic", "device", "device default"
         )
-        AppLanguage.ENGLISH -> listOf(
-            // English language names & codes
-            "English", "en", "eng",
-            // Countries in English
-            "United States", "United States of America", "USA", "America", "US",
+        AppLanguage.ENGLISH_US -> listOf(
+            "English", "English (US)", "American English", "en", "eng", "en-us", "us-en",
+            "United States", "United States of America", "USA", "America", "US"
+        )
+        AppLanguage.ENGLISH_UK -> listOf(
+            "English", "English (UK)", "British English", "en", "eng", "en-gb", "gb-en", "uk-en",
             "United Kingdom", "UK", "Great Britain", "Britain", "England", "Scotland", "Wales", "Northern Ireland",
-            "Canada", "Australia", "New Zealand", "Ireland", "South Africa", "Singapore",
-            // Country codes
-            "US", "USA", "GB", "GBR", "UK", "CA", "CAN", "AU", "AUS", "NZ", "NZL", "IE", "IRL", "ZA", "ZAF", "SG", "SGP"
+            "GB", "GBR"
         )
         AppLanguage.SPANISH -> listOf(
-            // Native names & language codes
-            "EspaÃ±ol", "Espanol", "Castellano", "Spanish", "es", "spa", "es-es", "es-mx",
-            // Native country names
-            "EspaÃ±a", "Espana", "MÃ©xico", "Mexico",
-            // Countries in English
-            "Spain", "Mexico", "Argentina", "Colombia", "Chile", "Peru", "Venezuela",
-            "Ecuador", "Guatemala", "Cuba", "Dominican Republic", "Bolivia", "Honduras",
-            "Paraguay", "El Salvador", "Nicaragua", "Costa Rica", "Panama", "Uruguay", "Puerto Rico",
-            // Country codes
-            "ES", "ESP", "MX", "MEX", "AR", "ARG", "CO", "COL", "CL", "CHL", "PE", "PER",
-            "VE", "VEN", "EC", "ECU", "GT", "GTM", "CU", "CUB", "DO", "DOM", "BO", "BOL",
-            "HN", "HND", "PY", "PRY", "SV", "SLV", "NI", "NIC", "CR", "CRI", "PA", "PAN",
-            "UY", "URY", "PR", "PRI"
+            "Español", "Espanol", "Castellano", "Spanish", "es", "spa", "es-es", "es-mx",
+            "España", "Espana", "México", "Mexico", "Spain", "Argentina", "Colombia", "Chile", "Peru",
+            "ES", "ESP", "MX", "MEX", "AR", "ARG", "CO", "COL", "CL", "CHL", "PE", "PER"
         )
         AppLanguage.PORTUGUESE -> listOf(
-            // Native names & language codes
-            "PortuguÃªs", "Portugues", "Portuguese", "pt", "por", "pt-br", "pt-pt",
-            // Native country names
-            "Brasil", "Portugal",
-            // Countries in English
-            "Brazil", "Portugal", "Angola", "Mozambique", "Cape Verde", "Guinea-Bissau",
-            // Country codes
-            "BR", "BRA", "PT", "PRT", "AO", "AGO", "MZ", "MOZ", "CV", "CPV", "GW", "GNB"
+            "Português", "Portugues", "Portuguese", "pt", "por", "pt-br", "pt-pt",
+            "Brasil", "Portugal", "Brazil", "Angola", "Mozambique",
+            "BR", "BRA", "PT", "PRT", "AO", "AGO", "MZ", "MOZ"
         )
         AppLanguage.FRENCH -> listOf(
-            // Native names & language codes
-            "FranÃ§ais", "Francais", "French", "fr", "fra", "fre", "fr-fr", "fr-ca",
-            // Native country names
-            "France", "Belgique", "Suisse",
-            // Countries in English
-            "France", "Canada", "Belgium", "Switzerland", "Monaco", "Senegal", "Ivory Coast",
-            "Cote d'Ivoire", "Cameroon", "Madagascar", "Haiti", "Luxembourg", "Congo",
-            // Country codes
-            "FR", "FRA", "BE", "BEL", "CH", "CHE", "MC", "MCO", "SN", "SEN", "CI", "CIV",
-            "CM", "CMR", "MG", "MDG", "HT", "HTI", "LU", "LUX"
+            "Français", "Francais", "French", "fr", "fra", "fre", "fr-fr", "fr-ca",
+            "France", "Belgique", "Suisse", "Belgium", "Switzerland", "Canada",
+            "FR", "FRA", "BE", "BEL", "CH", "CHE", "CA", "CAN"
         )
         AppLanguage.GERMAN -> listOf(
-            // Native names & language codes
             "Deutsch", "German", "de", "deu", "ger", "de-de", "de-at", "de-ch",
-            // Native country names
-            "Deutschland", "Ã–sterreich", "Oesterreich", "Schweiz",
-            // Countries in English
-            "Germany", "Austria", "Switzerland", "Liechtenstein", "Luxembourg",
-            // Country codes
-            "DE", "DEU", "GER", "AT", "AUT", "CH", "CHE", "LI", "LIE", "LU", "LUX"
+            "Deutschland", "Österreich", "Oesterreich", "Schweiz", "Germany", "Austria", "Switzerland",
+            "DE", "DEU", "GER", "AT", "AUT", "CH", "CHE"
         )
         AppLanguage.ITALIAN -> listOf(
-            // Native names & language codes
             "Italiano", "Italian", "it", "ita", "it-it",
-            // Native country names
-            "Italia", "Svizzera",
-            // Countries in English
-            "Italy", "Switzerland", "San Marino", "Vatican", "Vatican City",
-            // Country codes
-            "IT", "ITA", "SM", "SMR", "VA", "VAT", "CH", "CHE"
+            "Italia", "Italy", "Svizzera", "Switzerland", "San Marino",
+            "IT", "ITA", "SM", "SMR", "CH", "CHE"
         )
         AppLanguage.RUSSIAN -> listOf(
-            // Native names & language codes
-            "Ð ÑƒÑÑÐºÐ¸Ð¹", "Russian", "russkiy", "russki", "ru", "rus", "ru-ru",
-            // Native country names
-            "Ð Ð¾ÑÑÐ¸Ñ", "Ð‘ÐµÐ»Ð°Ñ€ÑƒÑÑŒ", "ÐšÐ°Ð·Ð°Ñ…ÑÑ‚Ð°Ð½",
-            // Countries in English
-            "Russia", "Russian Federation", "Belarus", "Kazakhstan", "Kyrgyzstan",
-            // Country codes
-            "RU", "RUS", "BY", "BLR", "KZ", "KAZ", "KG", "KGZ"
+            "Русский", "Russian", "russkiy", "russki", "ru", "rus", "ru-ru",
+            "Россия", "Беларусь", "Казахстан", "Russia", "Belarus", "Kazakhstan",
+            "RU", "RUS", "BY", "BLR", "KZ", "KAZ"
         )
         AppLanguage.JAPANESE -> listOf(
-            // Native names & language codes
-            "æ—¥æœ¬èªž", "Japanese", "nihon", "nippon", "nihongo", "ja", "jpn", "ja-jp",
-            // Native country names
-            "æ—¥æœ¬",
-            // Countries in English
-            "Japan",
-            // Country codes
-            "JP", "JPN"
+            "日本語", "Japanese", "nihon", "nippon", "nihongo", "ja", "jpn", "ja-jp",
+            "日本", "Japan", "JP", "JPN"
         )
         AppLanguage.KOREAN -> listOf(
-            // Native names & language codes
-            "í•œêµ­ì–´", "Korean", "hanguk", "hangugeo", "hangul", "ko", "kor", "ko-kr",
-            // Native country names
-            "í•œêµ­", "ëŒ€í•œë¯¼êµ­",
-            // Countries in English
-            "South Korea", "Korea", "Republic of Korea", "North Korea",
-            // Country codes
-            "KR", "KOR", "KP", "PRK"
+            "한국어", "Korean", "hanguk", "hangugeo", "hangul", "ko", "kor", "ko-kr",
+            "한국", "대한민국", "South Korea", "Korea", "KR", "KOR"
         )
         AppLanguage.CHINESE_SIMPLIFIED -> listOf(
-            // Native names & language codes
-            "ç®€ä½“ä¸­æ–‡", "ä¸­æ–‡", "Chinese", "Chinese Simplified", "Mandarin",
+            "简体中文", "中文", "Chinese", "Chinese Simplified", "Mandarin",
             "zhongwen", "hanyu", "putonghua", "zh", "zho", "chi", "zh-cn", "zh-hans",
-            // Native country names
-            "ä¸­å›½", "æ–°åŠ å¡",
-            // Countries in English
-            "China", "People's Republic of China", "Singapore", "Taiwan", "Hong Kong",
-            // Country codes
-            "CN", "CHN", "SG", "SGP", "TW", "TWN", "HK", "HKG"
+            "中国", "China", "CN", "CHN", "Singapore", "SG", "SGP"
+        )
+        AppLanguage.CHINESE_TRADITIONAL -> listOf(
+            "繁體中文", "正體中文", "中文", "Chinese", "Chinese Traditional",
+            "zh", "zho", "chi", "zh-tw", "zh-hk", "zh-hant",
+            "台灣", "臺灣", "香港", "Taiwan", "Hong Kong", "TW", "TWN", "HK", "HKG"
         )
         AppLanguage.ARABIC -> listOf(
-            // Native names & language codes
-            "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©", "Ø¹Ø±Ø¨ÙŠ", "Arabic", "arabi", "arab", "ar", "ara", "ar-sa", "ar-ae",
-            // Native country names
-            "Ø§Ù„Ø³Ø¹ÙˆØ¯ÙŠØ©", "Ø§Ù„Ø¥Ù…Ø§Ø±Ø§Øª", "Ù…ØµØ±",
-            // Countries in English
-            "Saudi Arabia", "United Arab Emirates", "UAE", "Egypt", "Iraq", "Morocco",
-            "Algeria", "Jordan", "Kuwait", "Qatar", "Oman", "Bahrain", "Lebanon",
-            "Tunisia", "Libya", "Sudan", "Yemen", "Syria", "Palestine",
-            // Country codes
-            "SA", "SAU", "AE", "ARE", "EG", "EGY", "IQ", "IRQ", "MA", "MAR", "DZ", "DZA",
-            "JO", "JOR", "KW", "KWT", "QA", "QAT", "OM", "OMN", "BH", "BHR", "LB", "LBN",
-            "TN", "TUN", "LY", "LBY", "SD", "SDN", "YE", "YEM", "SY", "SYR", "PS", "PSE"
+            "العربية", "عربي", "Arabic", "arabi", "arab", "ar", "ara", "ar-sa", "ar-ae",
+            "السعودية", "الإمارات", "مصر", "Saudi Arabia", "United Arab Emirates", "UAE", "Egypt",
+            "SA", "SAU", "AE", "ARE", "EG", "EGY"
         )
         AppLanguage.HINDI -> listOf(
-            // Native names & language codes
-            "à¤¹à¤¿à¤¨à¥à¤¦à¥€", "à¤¹à¤¿à¤‚à¤¦à¥€", "Hindi", "hindi", "hi", "hin", "hi-in",
-            // Native country names
-            "à¤­à¤¾à¤°à¤¤", "bharat", "hindustan",
-            // Countries in English
-            "India",
-            // Country codes
-            "IN", "IND"
+            "हिन्दी", "हिंदी", "Hindi", "hi", "hin", "hi-in",
+            "भारत", "bharat", "hindustan", "India", "IN", "IND"
         )
         AppLanguage.INDONESIAN -> listOf(
-            // Native names & language codes
             "Bahasa Indonesia", "Indonesian", "bahasa", "indonesia", "in", "id", "ind", "id-id", "in-id",
-            // Native country names
-            "Indonesia",
-            // Countries in English
-            "Indonesia",
-            // Country codes
-            "ID", "IDN", "IN"
+            "Indonesia", "ID", "IDN", "IN"
         )
         AppLanguage.TURKISH -> listOf(
-            // Native names & language codes
-            "TÃ¼rkÃ§e", "Turkce", "Turkish", "tr", "tur", "tr-tr",
-            // Native country names
-            "TÃ¼rkiye", "Turkiye",
-            // Countries in English
-            "Turkey", "Turkiye", "Cyprus", "Northern Cyprus", "Azerbaijan",
-            // Country codes
-            "TR", "TUR", "CY", "CYP", "AZ", "AZE"
+            "Türkçe", "Turkce", "Turkish", "tr", "tur", "tr-tr",
+            "Türkiye", "Turkiye", "Turkey", "TR", "TUR"
         )
         AppLanguage.VIETNAMESE -> listOf(
-            // Native names & language codes
-            "Tiáº¿ng Viá»‡t", "Tieng Viet", "Vietnamese", "vi", "vie", "vi-vn",
-            // Native country names
-            "Viá»‡t Nam", "Viet Nam",
-            // Countries in English
-            "Vietnam", "Viet Nam",
-            // Country codes
-            "VN", "VNM", "VI"
+            "Tiếng Việt", "Tieng Viet", "Vietnamese", "vi", "vie", "vi-vn",
+            "Việt Nam", "Viet Nam", "Vietnam", "VN", "VNM"
         )
         AppLanguage.POLISH -> listOf(
-            // Native names & language codes
             "Polski", "Polish", "polszczyzna", "pl", "pol", "pl-pl",
-            // Native country names
-            "Polska",
-            // Countries in English
-            "Poland",
-            // Country codes
-            "PL", "POL"
+            "Polska", "Poland", "PL", "POL"
         )
         AppLanguage.UKRAINIAN -> listOf(
-            // Native names & language codes
-            "Ð£ÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ°", "Ukrainian", "ukrayinska", "ukrayina", "uk", "ukr", "uk-ua",
-            // Native country names
-            "Ð£ÐºÑ€Ð°Ñ—Ð½Ð°",
-            // Countries in English
-            "Ukraine",
-            // Country codes
-            "UA", "UKR", "UK"
+            "Українська", "Ukrainian", "ukrayinska", "ukrayina", "uk", "ukr", "uk-ua",
+            "Україна", "Ukraine", "UA", "UKR"
         )
         AppLanguage.HEBREW -> listOf(
-            // Native names & language codes
-            "×¢×‘×¨×™×ª", "Hebrew", "ivrit", "he", "heb", "iw", "he-il",
-            // Native country names
-            "×™×©×¨××œ", "yisrael",
-            // Countries in English
-            "Israel",
-            // Country codes
-            "IL", "ISR", "HE", "IW"
+            "עברית", "Hebrew", "ivrit", "he", "heb", "iw", "he-il",
+            "ישראל", "yisrael", "Israel", "IL", "ISR", "HE", "IW"
+        )
+        AppLanguage.DUTCH -> listOf(
+            "Nederlands", "Dutch", "Hollands", "nl", "nld", "dut", "nl-nl", "nl-be",
+            "Nederland", "België", "Netherlands", "Holland", "Belgium", "NL", "NLD", "BE", "BEL"
+        )
+        AppLanguage.THAI -> listOf(
+            "ไทย", "ภาษาไทย", "Thai", "th", "tha", "th-th",
+            "ประเทศไทย", "เมืองไทย", "Thailand", "TH", "THA"
+        )
+        AppLanguage.SWEDISH -> listOf(
+            "Svenska", "Swedish", "sv", "swe", "sv-se",
+            "Sverige", "Sweden", "SE", "SWE"
+        )
+        AppLanguage.NORWEGIAN -> listOf(
+            "Norsk", "Bokmål", "Norwegian", "nb", "no", "nor", "nob", "nb-no", "no-no",
+            "Norge", "Norway", "NO", "NOR"
+        )
+        AppLanguage.DANISH -> listOf(
+            "Dansk", "Danish", "da", "dan", "da-dk",
+            "Danmark", "Denmark", "DK", "DNK"
+        )
+        AppLanguage.FINNISH -> listOf(
+            "Suomi", "suomen kieli", "Finnish", "fi", "fin", "fi-fi",
+            "Suomi", "Finland", "FI", "FIN"
+        )
+        AppLanguage.CZECH -> listOf(
+            "Čeština", "Cestina", "Czech", "cs", "ces", "cze", "cs-cz",
+            "Česko", "Cesko", "Czech Republic", "Czechia", "CZ", "CZE"
+        )
+        AppLanguage.GREEK -> listOf(
+            "Ελληνικά", "Ellinika", "Greek", "el", "ell", "gre", "el-gr",
+            "Ελλάδα", "Ellada", "Greece", "GR", "GRC"
+        )
+        AppLanguage.ROMANIAN -> listOf(
+            "Română", "Romana", "Romanian", "ro", "ron", "rum", "ro-ro",
+            "România", "Romania", "RO", "ROU"
+        )
+        AppLanguage.HUNGARIAN -> listOf(
+            "Magyar", "Hungarian", "hu", "hun", "hu-hu",
+            "Magyarország", "Hungary", "HU", "HUN"
+        )
+        AppLanguage.MALAY -> listOf(
+            "Bahasa Melayu", "Malay", "Melayu", "ms", "msa", "may", "ms-my",
+            "Malaysia", "MY", "MYS"
+        )
+        AppLanguage.FILIPINO -> listOf(
+            "Filipino", "Tagalog", "Wikang Filipino", "fil", "tl", "tgl", "fil-ph", "tl-ph",
+            "Pilipinas", "Philippines", "PH", "PHL"
+        )
+        AppLanguage.BENGALI -> listOf(
+            "বাংলা", "Bangla", "Bengali", "bn", "ben", "bn-bd", "bn-in",
+            "বাংলাদেশ", "Bangladesh", "भारत", "India", "BD", "BGD"
+        )
+        AppLanguage.PERSIAN -> listOf(
+            "فارسی", "Persian", "Farsi", "parsi", "fa", "fas", "per", "fa-ir",
+            "ایران", "Iran", "IR", "IRN"
         )
     }
 

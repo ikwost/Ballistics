@@ -39,7 +39,7 @@ class LanguagePickerBottomSheetTest {
         composeTestRule.onNodeWithTag("language_search_field").assertExists()
 
         // Languages displayed
-        composeTestRule.onNodeWithText(AppLanguage.ENGLISH.nativeName).assertExists()
+        composeTestRule.onNodeWithText(AppLanguage.ENGLISH_US.nativeName).assertExists()
         composeTestRule.onNodeWithText(AppLanguage.SPANISH.nativeName).assertExists()
     }
 
@@ -56,7 +56,7 @@ class LanguagePickerBottomSheetTest {
         // Type "Spain"
         composeTestRule.onNodeWithTag("language_search_field").performTextInput("Spain")
 
-        // EspaÃ±ol should be shown, Deutsch should not exist
+        // Español should be shown, Deutsch should not exist
         composeTestRule.onNodeWithText(AppLanguage.SPANISH.nativeName).assertExists()
         composeTestRule.onNodeWithText(AppLanguage.GERMAN.nativeName).assertDoesNotExist()
     }
@@ -88,8 +88,8 @@ class LanguagePickerBottomSheetTest {
             )
         }
 
-        // Type "Ð£ÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ°"
-        composeTestRule.onNodeWithTag("language_search_field").performTextInput("Ð£ÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ°")
+        // Type "Українська"
+        composeTestRule.onNodeWithTag("language_search_field").performTextInput("Українська")
 
         composeTestRule.onNode(hasText(AppLanguage.UKRAINIAN.nativeName) and !hasSetTextAction()).assertExists()
         composeTestRule.onNodeWithText(AppLanguage.FRENCH.nativeName).assertDoesNotExist()
@@ -140,10 +140,10 @@ class LanguagePickerBottomSheetTest {
 
         composeTestRule.onNodeWithTag("language_search_field").performTextInput("Israel")
         composeTestRule.onNodeWithText(AppLanguage.HEBREW.nativeName).assertExists()
-        composeTestRule.onNodeWithText(AppLanguage.ENGLISH.nativeName).assertDoesNotExist()
+        composeTestRule.onNodeWithText(AppLanguage.ENGLISH_US.nativeName).assertDoesNotExist()
 
         composeTestRule.onNodeWithTag("language_search_field").performTextReplacement("")
-        composeTestRule.onNode(hasText(AppLanguage.ENGLISH.nativeName) and !hasSetTextAction()).assertExists()
+        composeTestRule.onNode(hasText(AppLanguage.ENGLISH_US.nativeName) and !hasSetTextAction()).assertExists()
         composeTestRule.onNode(hasText(AppLanguage.SPANISH.nativeName) and !hasSetTextAction()).assertExists()
     }
 }

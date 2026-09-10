@@ -77,6 +77,24 @@ class AppLanguageManagerTest {
     }
 
     @Test
+    fun testApplyEnglishUsAndUkDialectsOnApi34() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val localeManager = context.getSystemService(LocaleManager::class.java)
+
+        // Apply US English
+        AppLanguageManager.applyLanguage(context, AppLanguage.ENGLISH_US)
+        assertTrue(AppLanguageManager.isLanguageApplied(context, AppLanguage.ENGLISH_US))
+        assertFalse(AppLanguageManager.isLanguageApplied(context, AppLanguage.ENGLISH_UK))
+        assertEquals(AppLanguage.ENGLISH_US, AppLanguageManager.getCurrentLanguage(context))
+
+        // Switch to UK English
+        AppLanguageManager.applyLanguage(context, AppLanguage.ENGLISH_UK)
+        assertTrue(AppLanguageManager.isLanguageApplied(context, AppLanguage.ENGLISH_UK))
+        assertFalse(AppLanguageManager.isLanguageApplied(context, AppLanguage.ENGLISH_US))
+        assertEquals(AppLanguage.ENGLISH_UK, AppLanguageManager.getCurrentLanguage(context))
+    }
+
+    @Test
     @Config(sdk = [30])
     fun testLegacyApi30ConfigurationUpdate() {
         val context = ApplicationProvider.getApplicationContext<Context>()

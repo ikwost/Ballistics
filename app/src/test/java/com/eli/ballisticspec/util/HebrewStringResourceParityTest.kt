@@ -111,15 +111,15 @@ class HebrewStringResourceParityTest {
         val hebrewContext = baseContext.createConfigurationContext(config)
 
         val themeLabel = hebrewContext.getString(R.string.theme_mode_label)
-        assertEquals("×ž×¦×‘ ×¢×¨×›×ª × ×•×©×", themeLabel)
+        assertEquals("מצב ערכת נושא", themeLabel)
 
         val languageLabel = hebrewContext.getString(R.string.language_label)
-        assertEquals("×©×¤×”", languageLabel)
+        assertEquals("שפה", languageLabel)
 
         val saveButton = hebrewContext.getString(R.string.btn_save)
-        assertEquals("×©×ž×•×¨", saveButton)
+        assertEquals("שמור", saveButton)
 
         val cancelButton = hebrewContext.getString(R.string.btn_cancel)
-        assertEquals("×‘×™×˜×•×œ", cancelButton)
+        assertEquals("ביטול", cancelButton)
     }
 }

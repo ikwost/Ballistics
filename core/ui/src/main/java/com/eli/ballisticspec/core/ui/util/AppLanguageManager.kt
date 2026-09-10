@@ -39,7 +39,7 @@ object AppLanguageManager {
                 Locale.forLanguageTag(language.code)
             }
 
-            if (currentLocale != null && isSameLanguage(currentLocale.language, targetLocale.language)) {
+            if (currentLocale != null && isSameLanguage(currentLocale.toLanguageTag(), targetLocale.toLanguageTag())) {
                 return
             }
 
@@ -72,7 +72,7 @@ object AppLanguageManager {
             } else {
                 Locale.forLanguageTag(language.code)
             }
-            return currentLocale != null && isSameLanguage(currentLocale.language, targetLocale.language)
+            return currentLocale != null && isSameLanguage(currentLocale.toLanguageTag(), targetLocale.toLanguageTag())
         }
     }
 
@@ -88,8 +88,8 @@ object AppLanguageManager {
             }
         } else {
             val currentLocale = context.resources.configuration.locales.get(0)
-            if (currentLocale != null && currentLocale.language.isNotBlank()) {
-                return AppLanguage.fromCode(currentLocale.language)
+            if (currentLocale != null && currentLocale.toLanguageTag().isNotBlank()) {
+                return AppLanguage.fromCode(currentLocale.toLanguageTag())
             }
         }
         return AppLanguage.SYSTEM
@@ -115,17 +115,35 @@ object AppLanguageManager {
         val norm1 = normalizeLanguageCode(tag1)
         val norm2 = normalizeLanguageCode(tag2)
         if (norm1.isBlank() || norm2.isBlank()) return false
-        return norm1.equals(norm2, ignoreCase = true)
+        if (norm1.equals(norm2, ignoreCase = true)) return true
+
+        val base1 = norm1.substringBefore("-")
+        val base2 = norm2.substringBefore("-")
+
+        // Languages with distinct regional variants supported by the app must NOT match on base alone:
+        val hasRegionalDistinction = base1 in listOf("en", "zh") || base2 in listOf("en", "zh")
+        if (hasRegionalDistinction) {
+            return false
+        }
+
+        return base1.equals(base2, ignoreCase = true)
     }
 
     private fun normalizeLanguageCode(code: String): String {
-        val c = code.trim().lowercase()
+        val c = code.trim().replace('_', '-').lowercase()
         if (c.isBlank()) return ""
-        val base = c.substringBefore("-").substringBefore("_")
-        return when (base) {
+        val parts = c.split("-")
+        val base = when (parts[0]) {
             "iw" -> "he"
             "id" -> "in"
-            else -> base
+            "tl" -> "fil"
+            "no" -> "nb"
+            else -> parts[0]
+        }
+        return if (parts.size > 1) {
+            "$base-${parts[1]}"
+        } else {
+            base
         }
     }
 }

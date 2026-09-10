@@ -1,6 +1,8 @@
 package com.eli.ballisticspec.core.model
 
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonNames
 
 @Serializable
 enum class ThemeMode {
@@ -10,7 +12,10 @@ enum class ThemeMode {
 @Serializable
 enum class AppLanguage(val code: String) {
     SYSTEM(""),
-    ENGLISH("en"),
+    @OptIn(ExperimentalSerializationApi::class)
+    @JsonNames("ENGLISH")
+    ENGLISH_US("en-US"),
+    ENGLISH_UK("en-GB"),
     SPANISH("es"),
     PORTUGUESE("pt"),
     FRENCH("fr"),
@@ -20,6 +25,7 @@ enum class AppLanguage(val code: String) {
     JAPANESE("ja"),
     KOREAN("ko"),
     CHINESE_SIMPLIFIED("zh-CN"),
+    CHINESE_TRADITIONAL("zh-TW"),
     ARABIC("ar"),
     HINDI("hi"),
     INDONESIAN("in"),
@@ -27,17 +33,46 @@ enum class AppLanguage(val code: String) {
     VIETNAMESE("vi"),
     POLISH("pl"),
     UKRAINIAN("uk"),
-    HEBREW("he");
+    HEBREW("he"),
+    DUTCH("nl"),
+    THAI("th"),
+    SWEDISH("sv"),
+    NORWEGIAN("nb"),
+    DANISH("da"),
+    FINNISH("fi"),
+    CZECH("cs"),
+    GREEK("el"),
+    ROMANIAN("ro"),
+    HUNGARIAN("hu"),
+    MALAY("ms"),
+    FILIPINO("fil"),
+    BENGALI("bn"),
+    PERSIAN("fa");
 
     companion object {
+        @Deprecated("Use ENGLISH_US or ENGLISH_UK", ReplaceWith("AppLanguage.ENGLISH_US"))
+        val ENGLISH get() = ENGLISH_US
+
         fun fromCode(code: String): AppLanguage {
-            val normalized = code.trim().lowercase()
-            val base = normalized.substringBefore("-").substringBefore("_")
+            val normalized = code.trim().replace('_', '-').lowercase()
+            val base = normalized.substringBefore("-")
+
+            val exact = entries.firstOrNull { it.code.isNotBlank() && it.code.equals(normalized, ignoreCase = true) }
+            if (exact != null) return exact
+
+            when {
+                normalized.startsWith("en-gb") || normalized.startsWith("en-uk") -> return ENGLISH_UK
+                normalized.startsWith("en") -> return ENGLISH_US
+                normalized.startsWith("zh-tw") || normalized.startsWith("zh-hk") || normalized.startsWith("zh-mo") || normalized.contains("hant") -> return CHINESE_TRADITIONAL
+                normalized.startsWith("zh") -> return CHINESE_SIMPLIFIED
+                base == "iw" || base == "he" -> return HEBREW
+                base == "in" || base == "id" -> return INDONESIAN
+                base == "fil" || base == "tl" -> return FILIPINO
+                base == "nb" || base == "nn" || base == "no" -> return NORWEGIAN
+            }
+
             return entries.firstOrNull {
-                it.code.equals(normalized, ignoreCase = true) ||
-                (it.code.isNotBlank() && it.code.equals(base, ignoreCase = true)) ||
-                (it == HEBREW && (base == "iw" || base == "he")) ||
-                (it == INDONESIAN && (base == "in" || base == "id"))
+                it.code.isNotBlank() && it.code.equals(base, ignoreCase = true)
             } ?: SYSTEM
         }
     }

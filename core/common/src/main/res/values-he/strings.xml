@@ -408,6 +408,7 @@
     <string name="theme_dark">כהה</string>
     
     <string name="language_label">שפה</string>
+    <string name="cd_select_language">בחר שפת יישום</string>
     
     <string name="unit_system_global_label">מערכת יחידות ראשית</string>
     <string name="unit_system_global_desc">הגדרת ברירות מחדל של יחידות בכל פונקציות ניתוח המטרה</string>
