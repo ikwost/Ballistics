@@ -105,3 +105,8 @@ equations:
 
 
 
+
+## REFERENCES
+- [ adr-009-rationale.md ](./references/adr-009-rationale.md)
+- [ original-feature-plan.md ](./references/original-feature-plan.md)
+

@@ -31,6 +31,7 @@ DO:
   - "Route cross-feature communication via :api contracts or domain use cases."
   - "Adhere to strict MVI principles: a single immutable data class representing the entire UI state, and a sealed interface representing all possible user actions."
   - "Expose a single onAction(action: UiAction) method in ViewModels for UI dispatch."
+  - "Exempt high-frequency continuous Compose gestures (Canvas pan/pinch-zoom) from the MVI loop; these MUST be held in local Composable Animatable/MutableState to prevent 60Hz GC churn."
   - "Expose UI state via StateFlow<UiState> using Kotlin explicit backing fields."
   - "Isolate business rules and repository orchestrations into Single-Responsibility Use Cases."
   - "Return AppResult<T, AppError> for operations that can fail, rather than throwing uncaught exceptions."
@@ -50,4 +51,9 @@ components:
     description: "Related use cases are bundled into an immutable holder class per feature to simplify constructor injection and testing."
 ```
 
+
+
+## REFERENCES
+- [ adr-001-rationale-mvi.md ](./references/adr-001-rationale-mvi.md)
+- [ adr-002-rationale.md ](./references/adr-002-rationale.md)
 

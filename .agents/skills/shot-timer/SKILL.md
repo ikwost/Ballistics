@@ -119,3 +119,7 @@ equations:
 
 
 
+
+## REFERENCES
+- [ adr-008-rationale.md ](./references/adr-008-rationale.md)
+

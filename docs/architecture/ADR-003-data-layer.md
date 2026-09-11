@@ -11,6 +11,7 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "ActiveSessionRepositoryTest"`
+`& .\scripts\agent\run_test.ps1 -Class "TargetDomainStateHolderTest"`
 `& .\scripts\agent\run_test.ps1 -Class "TargetRepositoryTest"`
+
 

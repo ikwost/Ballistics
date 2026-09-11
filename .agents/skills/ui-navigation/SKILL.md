@@ -56,3 +56,7 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 
 
 
+
+## REFERENCES
+- [ adr-007-rationale.md ](./references/adr-007-rationale.md)
+

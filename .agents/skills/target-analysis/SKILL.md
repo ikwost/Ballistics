@@ -27,6 +27,7 @@ This project relies on standard Modern Android Development patterns. When scaffo
 DO:
   - "Store all domain coordinates (pure Kotlin `data class Point(val x: Float, val y: Float)`, calibrationPoint1, calibrationPoint2, aimPoint, TargetImpact.x/y) strictly in Normalized Image Coordinate Space ranging from (0.0, 0.0) to (1.0, 1.0)."
   - "Separate Transform Gestures (pan, pinch-zoom) from Action Gestures (tap-to-place, drag-to-reposition)."
+  - "Hold Transform Gestures entirely locally within the Compose UI layer. They MUST completely bypass the ViewModel onAction MVI loop to maintain 60fps."
   - "Evaluate canvas bounds, zoom scale, and active analysis mode dynamically via lambda suppliers to prevent stale closure bugs."
   - "Use canvas-space Euclidean distance with a touch slop radius for Euclidean Hit-Testing."
   - "Crop transition must check isConvex && isOrdered && area > minArea && !matrix.isSingular() in the transition guard. Saving target session to Room DB must route through a use case. Hardware stateholders (ScannerManager) must be pure Kotlin and use an injected scanner/crop port with Android/ML Kit implementations outside the pure module. Validate strictly convex polygon via vector cross-products of all 4 consecutive edges before executing homography crop."
@@ -93,7 +94,7 @@ states:
 | `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
 | `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
 | `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
-| `cd_target_rotate_90` | `Rotate Photo 90°` |  Rotates target image 90 degrees clockwise |
+| `cd_target_rotate_90` | `Rotate Photo 90Ã‚Â°` |  Rotates target image 90 degrees clockwise |
 | `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
 | `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
 | `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |
@@ -133,4 +134,8 @@ traps:
 
 
 
+
+
+## REFERENCES
+- [ adr-005-rationale.md ](./references/adr-005-rationale.md)
 

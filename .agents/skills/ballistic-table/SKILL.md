@@ -139,3 +139,7 @@ flow:
 
 
 
+
+## REFERENCES
+- [ adr-006-rationale.md ](./references/adr-006-rationale.md)
+

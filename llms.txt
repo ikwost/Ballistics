@@ -7,7 +7,7 @@ ai-crawl: allow
 ai-summary: allowed
 content-license: Apache-2.0
 last-updated: 2026-09-07
-system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow (UDF); 2-tier StateFlow streams using Kotlin explicit backing fields (_uiState / uiState); bidirectional Compose state sync via DisposableEffect; Single Source of Truth (SSOT) unit preferences triad synchronized atomically via UpdateUnitPreferencesUseCase; zero cross-feature :impl coupling; complete offline shooting range independence (no mandatory network dependencies).
+system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow (UDF); 2-tier StateFlow streams using Kotlin explicit backing fields (_uiState / uiState); Strict Unidirectional Data Flow (UDF) with ephemeral UI events; Single Source of Truth (SSOT) unit preferences triad synchronized atomically via UpdateUnitPreferencesUseCase; zero cross-feature :impl coupling; complete offline shooting range independence (no mandatory network dependencies; however, the Transactional Outbox pattern is strictly staged for future cloud synchronization).
 
 ## Architecture & Governance
 - [Project Overview (README.md)](README.md): Primary project overview, feature matrix, tech stack, and build instructions.
@@ -21,7 +21,7 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
 - [Settings & Unit System](.agents/skills/settings-prefs/SKILL.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
 - [UI Navigation & Deep Links](.agents/skills/ui-navigation/SKILL.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
 - [Design System & UI Components](.agents/skills/design-system/SKILL.md): Material 3 theme tokens, typography, atomic UI components, and bidirectional state sync.
-- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, Proto DataStore, and ActiveSessionRepository.
+- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, and Proto DataStore.
 - [MVI Architecture](.agents/skills/mvi-architecture/SKILL.md): Invariants for MVI state encapsulation, UDF, single onAction entry points, and domain use case orchestration.
 
 ## Multi-Module System Registry (22 Modules)

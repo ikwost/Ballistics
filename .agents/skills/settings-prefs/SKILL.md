@@ -29,6 +29,7 @@ DO:
   - "Strictly persist user preferences into Proto DataStore as the sole SSOT. Eliminate triple-writes to in-memory caches."
   - "Propagate exact UnitPreferences reactively via Flow emissions instead of imperative dual-writes."
   - "Keep Ballistics Table unit overrides strictly transient (BallisticTransientState)."
+  - "Enforce strict SI Unit Normalization (Meters, Radians, m/s) at the persistence (Room) and core physics domain boundaries. Convert to Imperial/Metric strictly at the UI layer."
 NEVER:
   - "Update unit state in isolation within a ViewModel or Repository without routing through UpdateUnitPreferencesUseCase."
   - "Create two-way side effects between unit dimensions (e.g. mutating distanceUnit must not touch scaleUnit)."
@@ -80,4 +81,9 @@ states:
 
 
 
+
+
+## REFERENCES
+- [ adr-004-rationale.md ](./references/adr-004-rationale.md)
+- [ unit-system-full-spec.md ](./references/unit-system-full-spec.md)
 

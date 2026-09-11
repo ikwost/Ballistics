@@ -1,7 +1,433 @@
-# 3-Tier Architecture Export for External AI Audit
-This document contains the core skill architecture files. (Note: missing ADRs and companion guides are intentionally omitted from this export).
-## File: C:\Users\ikwos\.gemini\config\skills\scaffolding-standards\SKILL.md
-```markdown
+# BallisticSpec Architecture Export for External AI Audit
+This document contains the core architecture files, including global skills, local skills, and high-level directives.
+
+## File: README.md
+
+`markdown
+# BallisticSpec
+
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0+-7F52FF.svg?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/jetpack/compose)
+[![Navigation3](https://img.shields.io/badge/AndroidX-Navigation%203-3DDC84.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/guide/navigation)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
+**BallisticSpec** is an offline-first Android application engineered for precision shooting analysis, multi-group bullet impact dispersion measurement, and G1 exterior ballistics trajectory simulation.
+
+Designed specifically for field use on shooting ranges without cellular or internet access, BallisticSpec combines Google ML Kit perspective document scanning, sub-pixel canvas calibration, Point of Aim (POA) vs Mean Point of Impact (MPI) zeroing calculations, and scope turret click adjustments in MOA and MIL.
+
+---
+
+## Key Features
+
+### 1. Target Photo Analysis & Homography Scanning
+* **Document Perspective Scanning**: Powered by Google ML Kit and custom homography quadrilateral correction to automatically rectify skewed or angled target photos.
+* **Normalized Canvas Coordinates**: Coordinate mapping strictly bounded in $[0.0, 1.0]$ image space, ensuring 100% precision across screen sizes, densities, and orientations.
+* **Auto-Magnifier Loupe**: Real-time magnified lens preview offset above the touch finger during precision dot placement and drag adjustments.
+
+### 2. Shot Grouping & Zeroing Calculations
+* **Scale Calibration**: Dual-pin visual calibration against real-world reference lengths (inches or centimeters).
+* **Multi-Group Impact Marking**: Color-coded grouping supporting multiple shot strings per target.
+* **Dispersion Metrics**: Real-time Extreme Spread (in, mm, MOA), Mean Radius, Radial Standard Deviation, and Center of Impact (MPI) offset.
+* **Scope Turret Correction**: Exact turret click adjustments ($1/4\text{ MOA}$, $1/2\text{ MOA}$, or $0.1\text{ MIL}$) with directional guidance ($\text{UP}/\text{DOWN}/\text{LEFT}/\text{RIGHT}$).
+
+### 3. G1 Exterior Ballistics Trajectory Table
+* **Aerodynamic Drag Solver**: Point-mass numerical integration ($\Delta t = 0.5\text{ ms}$) simulating bullet drop, velocity decay, kinetic energy, and flight time.
+* **Optical Sight Height Physics**: Accounts for baseline gun platform offsets (AR-15, Handgun, Bolt-Action) and optic riser mounts (Lower 1/3, 1.93", Unity FAST).
+* **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
+
+### 4. Acoustic Shot Timer & Bimodal DSP Engine
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1â€“3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
+* **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
+* **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
+* **Screen-Off Range Operation**: Android 14/15/16 Foreground Service (`FOREGROUND_SERVICE_TYPE_MICROPHONE`), `START_STICKY`, and `PARTIAL_WAKE_LOCK` for continuous pocket and belt usage.
+
+### 5. Practical Shooting Hit Factor Scoring
+* **IPSC / USPSA Stage Scoring**: Calculates gross score minus penalties divided by stage elapsed time to determine exact Hit Factor ($HF = \text{Points} / \text{Time}$).
+* **Major vs Minor Power Factor**: Dynamic point valuation across Alpha ($5/5$), Charlie ($4/3$), Delta ($2/1$), and Miss/No-Shoot/Procedural penalties ($-10$).
+* **Tactical Break-Even Analytics**: Real-time calculus determining exact split time margins required to justify make-up shots on misses or extra aim time for Alpha vs Charlie hits.
+
+### 6. Sniper Mode Tactical HUD & Vector Reticle
+* **High-Precision 3DOF Ballistics**: Full 3-degree-of-freedom point-mass solver incorporating station pressure, moist air density, powder temperature sensitivity, rifle cant tilt correction, and transonic boundary determination ($0.9 \le \text{Mach} < 1.2$).
+* **Interactive Reticle Canvas**: Hardware-accelerated vector reticle rendering (MIL / MOA stadia lines, Christmas tree wind hold dots, dynamic Point of Aim holdover indicator).
+* **Weapon Employment Zone (WEZ) Simulation**: Monte Carlo stochastic simulation ($N=1000$ iterations) perturbing muzzle velocity, wind, range estimation, and rifle dispersion to compute true hit probability percentage against target silhouettes.
+* **Trajectory Truing & Target Milling**: Empirical muzzle velocity / BC calibration at transonic distance, and stadiametric range calculation from subtended reticle MIL measurements.
+
+### 7. Profiles & Preferences
+* **Firearm & Ammo Profiles**: Save custom rifles, calibers, bullet weights (grains), ballistic coefficients (G1), and muzzle velocities.
+* **Granular Unit Orthogonality**: Independent 4-dimensional unit controls (`scaleUnit`, `distanceUnit`, `turretIncrement`, `velocityUnit`) with Single Source of Truth (SSOT) atomic synchronization.
+
+---
+
+## ðŸ—ï¸ Architecture & Design Patterns
+
+BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
+
+* **Model-View-Intent (MVI) & Unidirectional Data Flow (UDF)**: ViewModels expose a single `uiState: StateFlow<UiState>` and dispatch user actions via a single `onAction(action: UiAction)` entry point.
+* **Mandatory Domain Layer**: Business logic and math algorithms live exclusively in isolated, single-responsibility Use Cases in `:core:domain`.
+* **Two-Tier Persistence Architecture**:
+  1. **User Preferences**: Proto DataStore (`OfflineFirstUserSettingsRepository`).
+  2. **Relational Records**: Room SQLite DB (`DefaultTargetRepository`).
+  * **Jetpack Navigation 3**: Type-safe `@Serializable` destination routes and backstack scenes with predictive back support.
+
+---
+
+## Multi-Module Project Structure
+
+```
+                                    Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
+                                    Ã¢â€â€š     :app     Ã¢â€â€š
+                                    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
+                                           Ã¢â€â€š
+         Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¼Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
+         Ã¢â€“Â¼               Ã¢â€“Â¼                 Ã¢â€“Â¼                 Ã¢â€“Â¼               Ã¢â€“Â¼
+Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
+Ã¢â€â€š :feature:target Ã¢â€â€šÃ¢â€â€š:feature:ballisticsÃ¢â€â€šÃ¢â€â€š:feature:favoritesÃ¢â€â€šÃ¢â€â€š:feature:settingsÃ¢â€â€šÃ¢â€â€š:feature:shottimerÃ¢â€â€š
+Ã¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€š
+Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
+         Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š
+         Ã¢â€â€š                  Ã¢â€“Â¼                  Ã¢â€“Â¼                  Ã¢â€â€š                  Ã¢â€â€š
+         Ã¢â€â€š         Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â         Ã¢â€â€š                  Ã¢â€â€š
+         Ã¢â€â€š         Ã¢â€â€š:feature:hitfactorÃ¢â€â€šÃ¢â€â€š :feature:sniper Ã¢â€â€š         Ã¢â€â€š                  Ã¢â€â€š
+         Ã¢â€â€š         Ã¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€š         Ã¢â€â€š                  Ã¢â€â€š
+         Ã¢â€â€š         Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ         Ã¢â€â€š                  Ã¢â€â€š
+         Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š
+         Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â´Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â´Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â´Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
+                                      Ã¢â€“Â¼
+                    Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
+                    Ã¢â€â€š            :core Layer            Ã¢â€â€š
+                    Ã¢â€â€š :model, :domain, :data, :ui,      Ã¢â€â€š
+                    Ã¢â€â€š :designsystem, :common, :navigationÃ¢â€â€š
+                    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
+```
+
+| Module | Responsibility |
+| :--- | :--- |
+| **`:app`** | Application orchestrator, top-level Koin DI assembly (`AppModule.kt`), and `MainActivity`. |
+| **`:core:model`** | Pure Kotlin data models, enums (`UnitPreferences`, `ShootingProfile`), and domain errors (`Result`, `DataError`). Zero Android dependencies. |
+| **`:core:common`** | Common coroutine dispatchers, math functions, extensions, and string resources. |
+| **`:core:domain`** | Pure business rules, 3DOF trajectory math, grouping geometry, and repository contracts. |
+| **`:core:data`** | Room DB implementation (`target_analysis_database` v9), Proto DataStore, and repository implementations. |
+| **`:core:designsystem`** | Material 3 theme tokens, typography, colors, and reusable atomic UI widgets. |
+| **`:core:ui`** | Shared Compose components, canvas touch coordinate math, loupe magnifier overlay, and dialogs. |
+| **`:core:navigation`** | Centralized Navigation3 contracts, `NavKey` base definitions, and `AppNavigator` interface. |
+| **`:feature:target:api` / `:impl`** | Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics. |
+| **`:feature:ballistics:api` / `:impl`** | G1 exterior ballistics drop table, trajectory simulation, and custom distance calculations. |
+| **`:feature:favorites:api` / `:impl`** | Firearm and ammunition profile management and active configuration selection. |
+| **`:feature:shottimer:api` / `:impl`** | Real-time acoustic shot timer, bimodal DSP detection, split analytics, and foreground service. |
+| **`:feature:hitfactor:api` / `:impl`** | Practical shooting scoring (IPSC/USPSA), Major/Minor power factors, and tactical break-even trade-offs. |
+| **`:feature:sniper:api` / `:impl`** | Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing. |
+| **`:feature:settings:api` / `:impl`** | Global unit preferences SSOT, top bar customization, visual canvas styles, and locale settings. |
+
+---
+
+## AI & Agent Instructions
+BallisticSpec features a strict token-optimized multi-agent architecture.
+Documentation, view hierarchies, and constraints have been refactored into modular skills located in .agents/skills.
+**Primary Agent Entry Point:** .agents/skills/SKILL_TEMPLATE.md
+
+## Architecture Skills
+
+Core architectural decisions, system invariants, and state machines are documented as distinct skills in .agents/skills/:
+- [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
+- [Target Analysis & Photo Calibration](.agents/skills/target-analysis/SKILL.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+- [Ballistic Table](.agents/skills/ballistic-table/SKILL.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+- [Shot Timer & Acoustic DSP](.agents/skills/shot-timer/SKILL.md): Real-time acoustic shot timer, split analytics, and drill history.
+- [Hit Factor Scoring](.agents/skills/hit-factor/SKILL.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Sniper Mode HUD & WEZ](.agents/skills/sniper-mode/SKILL.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+- [Favorites & Profiles](.agents/skills/favorites-profiles/SKILL.md): Firearm and ammunition profile management and active configuration selection.
+- [Settings & Unit System](.agents/skills/settings-prefs/SKILL.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [UI Navigation & Deep Links](.agents/skills/ui-navigation/SKILL.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
+- [Design System & UI Components](.agents/skills/design-system/SKILL.md): Material 3 theme tokens, typography, atomic UI components, and bidirectional state sync.
+- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, and Proto DataStore.
+- [MVI Architecture](.agents/skills/mvi-architecture/SKILL.md): Invariants for MVI state encapsulation, UDF, single onAction entry points, and domain use case orchestration.
+
+---
+
+## Machine-Readable Operational Manuals
+
+For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
+* [**`AGENTS.md`**](AGENTS.md): Machine-readable harness containing ADB execution recipes, intent registry, subsystem-reference pointer list, best practices, and Global Hard Constraints.
+* [**`llms.txt`**](llms.txt): LLM index file describing system invariants, API boundaries, and architecture entry points.
+
+---
+
+## Tech Stack & Dependencies
+
+* **Language**: Kotlin 2.0+
+* **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)
+* **Navigation**: Jetpack Navigation 3 (`androidx.navigation3`)
+* **Dependency Injection**: Koin (`koin-android`, `koin-androidx-compose`)
+* **Database**: Room Database with KSP Code Generation
+* **Persistence**: Jetpack Proto DataStore
+* **Computer Vision**: Google ML Kit Document Scanner
+* **Concurrency**: Kotlin Coroutines & `StateFlow`
+* **Testing**: JUnit 4, Turbine, MockK, Robolectric, Kotlin Coroutines Test
+
+---
+
+## Building & Running
+
+### Prerequisites
+* Android Studio Ladybug (2024.2.1+) or newer
+* JDK 21
+* Android SDK (API 35+ recommended, Min SDK 26)
+
+### Gradle Commands
+```bash
+# Run all unit and invariant contract tests
+./gradlew test
+
+# Assemble Debug APK
+./gradlew assembleDebug
+
+# Install and launch via ADB
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity
+```
+
+### Deep Link Launching
+```bash
+# Deep link directly to Ballistic Table
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'
+
+# Deep link directly to Target Analysis
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://target'
+
+# Deep link directly to Shot Timer
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://timer'
+
+# Deep link directly to Hit Factor Scoring
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://hitfactor'
+
+# Deep link directly to Sniper Mode HUD
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://sniper'
+
+# Deep link directly to Favorites / Profiles
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites'
+
+# Deep link directly to Settings
+adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'
+```
+
+
+``n
+## File: llms.txt
+
+`markdown
+# BallisticSpec
+
+> BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room DB v9, Proto DataStore, and strict MVI architecture with isolated domain use cases.
+
+encoding: UTF-8
+ai-crawl: allow
+ai-summary: allowed
+content-license: Apache-2.0
+last-updated: 2026-09-07
+system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow (UDF); 2-tier StateFlow streams using Kotlin explicit backing fields (_uiState / uiState); Strict Unidirectional Data Flow (UDF) with ephemeral UI events; Single Source of Truth (SSOT) unit preferences triad synchronized atomically via UpdateUnitPreferencesUseCase; zero cross-feature :impl coupling; complete offline shooting range independence (no mandatory network dependencies; however, the Transactional Outbox pattern is strictly staged for future cloud synchronization).
+
+## Architecture & Governance
+- [Project Overview (README.md)](README.md): Primary project overview, feature matrix, tech stack, and build instructions.
+- [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
+- [Target Analysis & Photo Calibration](.agents/skills/target-analysis/SKILL.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+- [Ballistic Table](.agents/skills/ballistic-table/SKILL.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+- [Shot Timer & Acoustic DSP](.agents/skills/shot-timer/SKILL.md): Real-time acoustic shot timer, split analytics, and drill history.
+- [Hit Factor Scoring](.agents/skills/hit-factor/SKILL.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Sniper Mode HUD & WEZ](.agents/skills/sniper-mode/SKILL.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+- [Favorites & Profiles](.agents/skills/favorites-profiles/SKILL.md): Firearm and ammunition profile management and active configuration selection.
+- [Settings & Unit System](.agents/skills/settings-prefs/SKILL.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [UI Navigation & Deep Links](.agents/skills/ui-navigation/SKILL.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
+- [Design System & UI Components](.agents/skills/design-system/SKILL.md): Material 3 theme tokens, typography, atomic UI components, and bidirectional state sync.
+- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, and Proto DataStore.
+- [MVI Architecture](.agents/skills/mvi-architecture/SKILL.md): Invariants for MVI state encapsulation, UDF, single onAction entry points, and domain use case orchestration.
+
+## Multi-Module System Registry (22 Modules)
+- :app: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler.
+- **Core Modules (7)**:
+  - `:core:model`: Fundamental domain entities, enums, value objects, and Result monads.
+  - `:core:common`: Shared utilities, math functions, extensions, and dispatchers.
+  - `:core:domain`: Pure business logic, exterior ballistics solvers, and domain use cases.
+  - `:core:data`: Room DB v9 entities/DAOs, Proto DataStore, and repository implementations.
+  - `:core:designsystem`: Material 3 theme tokens, typography, colors, and atomic UI components.
+  - `:core:ui`: Shared composable widgets, canvas math, loupe magnifier, and dialogs.
+  - `:core:navigation`: Centralized Navigation3 contracts, NavKey definitions, and navigator interfaces.
+- **Feature Modules (14: 7 API + 7 Impl pairs)**:
+  - `:feature:target:api` / `:feature:target:impl`: Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+  - `:feature:ballistics:api` / `:feature:ballistics:impl`: Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+  - `:feature:favorites:api` / `:feature:favorites:impl`: Firearm and ammunition profile management and active configuration selection.
+  - `:feature:shottimer:api` / `:feature:shottimer:impl`: Real-time acoustic shot timer, split analytics, and drill history.
+  - `:feature:hitfactor:api` / `:feature:hitfactor:impl`: Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+  - `:feature:sniper:api` / `:feature:sniper:impl`: Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+  - `:feature:settings:api` / `:feature:settings:impl`: Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+
+## Machine-Readable Operational Manuals
+- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, intent registry, subsystem-reference pointer list, best practices, and Global Hard Constraints.
+
+## Project Build Configuration
+- [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition defining core and feature modules.
+- [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Jetpack Compose, Navigation3, Room, Koin, ML Kit, and test harnesses.
+
+``n
+## File: AGENTS.md
+
+`markdown
+# AGENTS.md: Machine-Readable Operational Manual for BallisticSpec
+
+```yaml
+schema_version: "1.0.0"
+app_name: "BallisticSpec"
+package_name: "com.eli.ballisticspec"
+main_activity: "com.eli.ballisticspec.MainActivity"
+file_provider_authority: "com.eli.ballisticspec.fileprovider"
+default_locale: "en"
+ui_toolkit: "Jetpack Compose (Material3 + Navigation3)"
+```
+
+For project architecture, API boundaries, and documentation links, please consult @llms.txt.
+
+---
+
+## 1. Application Metadata & ADB Execution Harness
+
+```yaml
+adb_commands:
+  launch_app: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity"
+  stop_app: "adb shell am force-stop com.eli.ballisticspec"
+  clear_storage: "adb shell pm clear com.eli.ballisticspec"
+  grant_camera_permission: "adb shell pm grant com.eli.ballisticspec android.permission.CAMERA"
+  dismiss_ime: "adb shell input keyevent 111"
+  send_system_back: "adb shell input keyevent 4"
+  dump_ui_hierarchy: "& .\\scripts\\agent\\dump_ui.ps1"
+  dump_ui_filtered: "& .\\scripts\\agent\\dump_ui.ps1 -Filter '%s'"
+  capture_screenshot: "adb exec-out screencap -p > screenshot.png"
+  input_text: "adb shell input text '%s'"
+  tap_coordinates: "adb shell input tap %d %d"
+  drag_coordinates: "adb shell input draganddrop %d %d %d %d %d"
+  query_db: "& .\\scripts\\agent\\query_db.ps1 -Query '%s'"
+  run_test: "& .\\scripts\\agent\\run_test.ps1 -Class '%s'"
+  verify_docs: "& .\\scripts\\agent\\verify_docs.ps1"
+```
+
+---
+
+## 2. Capability & Intent Registry
+
+```yaml
+intents:
+  - id: "intent_main_launch"
+    description: "Launches default main entry route (Target Analysis)."
+    action: "android.intent.action.MAIN"
+    category: "android.intent.category.LAUNCHER"
+    component: "com.eli.ballisticspec/.MainActivity"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity"
+    target_route: "AppDestinations.TargetAnalysis"
+
+  - id: "intent_deeplink_ballistics"
+    description: "Deep link directly bypassing GUI to open Ballistic Trajectory Table."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://ballistics"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'"
+    target_route: "AppDestinations.BallisticTable"
+
+  - id: "intent_deeplink_target"
+    description: "Deep link directly to Target Analysis screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://target"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://target'"
+    target_route: "AppDestinations.TargetAnalysis"
+
+  - id: "intent_deeplink_shottimer"
+    description: "Deep link directly to Shot Timer screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://timer"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://timer'"
+    target_route: "AppDestinations.ShotTimer"
+
+  - id: "intent_deeplink_hitfactor"
+    description: "Deep link directly to Hit Factor practical scoring screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://hitfactor"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://hitfactor'"
+    target_route: "AppDestinations.HitFactor"
+
+  - id: "intent_deeplink_sniper"
+    description: "Deep link directly to Sniper Mode tactical HUD."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://sniper"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://sniper'"
+    target_route: "AppDestinations.SniperMode"
+
+  - id: "intent_deeplink_favorites"
+    description: "Deep link directly to Favorites / Profiles screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://favorites"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites'"
+    target_route: "AppDestinations.Favorites"
+
+  - id: "intent_deeplink_settings"
+    description: "Deep link directly to Settings screen."
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://settings"
+    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'"
+    target_route: "AppDestinations.Settings"
+
+
+file_provider_spec:
+  authority: "com.eli.ballisticspec.fileprovider"
+  paths:
+    - path_name: "temp_images"
+      relative_dir: "cache/temp_images/"
+      purpose: "Temporary target photo storage for CameraX / external camera captures"
+```
+
+---
+
+## 3. Subsystem References (Migrated)
+
+The detailed state machines, physics equations, view hierarchies, and constraints for all subsystems have been modularized to conserve token context.
+Agent MUST read the corresponding SKILL.md when interacting with these features:
+- Target Analysis: @.agents/skills/target-analysis/SKILL.md
+- Ballistic Table: @.agents/skills/ballistic-table/SKILL.md
+- Shot Timer: @.agents/skills/shot-timer/SKILL.md
+- Hit Factor: @.agents/skills/hit-factor/SKILL.md
+- Sniper Mode: @.agents/skills/sniper-mode/SKILL.md
+- Favorites & Profiles: @.agents/skills/favorites-profiles/SKILL.md
+- Settings & Preferences: @.agents/skills/settings-prefs/SKILL.md
+- UI Navigation: @.agents/skills/ui-navigation/SKILL.md
+- Design System: @.agents/skills/design-system/SKILL.md
+- Data Layer: @.agents/skills/data-layer/SKILL.md
+- MVI Architecture: @.agents/skills/mvi-architecture/SKILL.md
+
+
+## 4. Agent Operational Best Practices & Token Efficiency
+
+To prevent token waste and context pollution, agents MUST adhere to:
+1. **Targeted Gradle Testing**: Use & .\scripts\agent\run_test.ps1 -Class <ClassName> -q. Never run unfiltered .\gradlew test (burns ~10k tokens).
+2. **Compact UI Inspection**: Use & .\scripts\agent\dump_ui.ps1 -Filter "<Keyword>". Never run raw uiautomator dump (burns ~11k tokens).
+3. **File Slicing**: Run grep_search(MatchPerLine=true) to locate symbols, then call view_file with explicit 60-line windows.
+4. **Subagent Research Gates**: Use invoke_subagent to explore unfamiliar architectural subsystems spanning >3 packages.
+
+---
+## 5. Global Hard Constraints
+
+```yaml
+DO:
+  - "Enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it) to prevent parsing crashes."
+  - "Enforce strict read-only mode on application source code during documentation/audit tasks."
+NEVER:
+  - "Modify .kt files during documentation auditing."
+```
+``n
+## File: scaffolding-standards\SKILL.md
+
+`markdown
 ---
 name: scaffolding-standards
 description: >-
@@ -156,11 +582,10 @@ When asked to audit code quality or review a module:
 
 
 
-```
+``n
+## File: android-architecture\SKILL.md
 
----
-## File: C:\Users\ikwos\.gemini\config\skills\android-architecture\SKILL.md
-```markdown
+`markdown
 ---
 name: android-architecture
 description: >-
@@ -281,11 +706,10 @@ This skill provides comprehensive rules, standards, and code patterns for buildi
   - Paging 3 integration with Room & RemoteMediator.
 - **Background Tasks & App Startup Guide**: [background_and_startup.md](./references/background_and_startup.md)
   - WorkManager background sync tasks & App Startup initializer.
-```
+``n
+## File: android-data-layer\SKILL.md
 
----
-## File: C:\Users\ikwos\.gemini\config\skills\android-data-layer\SKILL.md
-```markdown
+`markdown
 ---
 name: android-data-layer
 description: Expert guidelines and production code patterns for building an offline-first Android Data Layer using Room DB (SSOT), Ktor Client 3.x, Proto DataStore, WorkManager Outbox Pattern, Stale-While-Revalidate (SWR), Koin DI, and the AppResult monad. Use whenever designing, refactoring, or auditing Repositories, DAOs, DataSources, sync logic, or network error mapping.
@@ -299,7 +723,7 @@ This skill provides production-ready rules, architecture patterns, and code stan
 
 - **Local Database (SSOT)**: Room Database (`@Dao`, `@Upsert`, `Flow<List<Entity>>`)
 - **Offline Read Pipeline**: **Stale-While-Revalidate (SWR)** query pattern
-- **Offline Mutation Pipeline**: **Outbox Pattern** (`SyncStatus` tracking + `WorkManager` background dispatch)
+- **Offline Mutation Pipeline**: **Outbox Pattern** (Transactional Event Tracking + `WorkManager` background dispatch)
 - **Remote Networking**: Ktor Client 3.x (`HttpClient`, `ContentNegotiation`, `kotlinx.serialization`)
 - **Local User Preferences**: Proto DataStore (`DataStore<UserPreferences>`)
 - **Dependency Injection**: Koin (`singleOf`, `bind<T>()`, `module`, `startKoin`)
@@ -358,20 +782,21 @@ This skill provides production-ready rules, architecture patterns, and code stan
 
 ## Detailed Reference Guides
 
-- 📖 **[Offline Sync & Outbox Pattern Guide](./references/offline_sync_and_outbox.md)**: Full implementation of Stale-While-Revalidate, Outbox transactional tables, Room DAO queries, and `WorkManager` `OutboxSyncWorker`.
-- 📖 **[Room DB & Proto DataStore Guide](./references/room_and_datastore.md)**: Room KMP setup, entity isolation, `@Upsert`, converters, and Proto DataStore preferences.
-- 📖 **[Ktor Client & AppResult monad Guide](./references/ktor_and_result_monad.md)**: Ktor 3.x setup, `AppResult<D, E>` monad, `AppError` sealed hierarchy, and error mapping.
+- **[Offline Sync & Outbox Pattern Guide](./references/offline_sync_and_outbox.md)**: Full implementation of Stale-While-Revalidate, Outbox transactional tables, Room DAO queries, and `WorkManager` `OutboxSyncWorker`.
+- **[Room DB & Proto DataStore Guide](./references/room_and_datastore.md)**: Room KMP setup, entity isolation, `@Upsert`, converters, and Proto DataStore preferences.
+- **[Ktor Client & AppResult monad Guide](./references/ktor_and_result_monad.md)**: Ktor 3.x setup, `AppResult<D, E>` monad, `AppError` sealed hierarchy, and error mapping.
 
 
 
 
 
 
-```
 
----
-## File: C:\Users\ikwos\.gemini\config\skills\android-viewmodel-state-manager\SKILL.md
-```markdown
+
+``n
+## File: android-viewmodel-state-manager\SKILL.md
+
+`markdown
 ---
 name: android-viewmodel-state-manager
 description: >-
@@ -581,11 +1006,10 @@ For full code implementations of the above patterns (Multi-Stream Repositories, 
 
 
 
-```
+``n
+## File: .agents\skills\mvi-architecture\SKILL.md
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\mvi-architecture\SKILL.md
-```markdown
+`markdown
 ---
 name: mvi-architecture
 description: >-
@@ -619,6 +1043,7 @@ DO:
   - "Route cross-feature communication via :api contracts or domain use cases."
   - "Adhere to strict MVI principles: a single immutable data class representing the entire UI state, and a sealed interface representing all possible user actions."
   - "Expose a single onAction(action: UiAction) method in ViewModels for UI dispatch."
+  - "Exempt high-frequency continuous Compose gestures (Canvas pan/pinch-zoom) from the MVI loop; these MUST be held in local Composable Animatable/MutableState to prevent 60Hz GC churn."
   - "Expose UI state via StateFlow<UiState> using Kotlin explicit backing fields."
   - "Isolate business rules and repository orchestrations into Single-Responsibility Use Cases."
   - "Return AppResult<T, AppError> for operations that can fail, rather than throwing uncaught exceptions."
@@ -640,11 +1065,15 @@ components:
 
 
 
-```
+## REFERENCES
+- [ adr-001-rationale-mvi.md ](./references/adr-001-rationale-mvi.md)
+- [ adr-002-rationale.md ](./references/adr-002-rationale.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\data-layer\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\data-layer\SKILL.md
+
+`markdown
 ---
 name: data-layer
 description: >-
@@ -664,6 +1093,7 @@ metadata:
 
 ## TIER 2 PLATFORM INHERITANCE
 This project relies on standard Modern Android Development patterns. When scaffolding data layer features (Room, Ktor, DataStore), you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
 - **`android-data-layer`**
 
 ## HARD CONSTRAINTS
@@ -696,11 +1126,15 @@ modules:
 
 
 
-```
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\ui-navigation\SKILL.md
-```markdown
+## REFERENCES
+- [ adr-003-rationale.md ](./references/adr-003-rationale.md)
+
+
+``n
+## File: .agents\skills\ui-navigation\SKILL.md
+
+`markdown
 ---
 name: ui-navigation
 description: >-
@@ -760,11 +1194,14 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 
 
 
-```
+## REFERENCES
+- [ adr-007-rationale.md ](./references/adr-007-rationale.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\ballistic-table\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\ballistic-table\SKILL.md
+
+`markdown
 ---
 name: ballistic-table
 description: >-
@@ -907,11 +1344,14 @@ flow:
 
 
 
-```
+## REFERENCES
+- [ adr-006-rationale.md ](./references/adr-006-rationale.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\design-system\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\design-system\SKILL.md
+
+`markdown
 ---
 name: design-system
 description: >-
@@ -957,11 +1397,14 @@ components:
 
 
 
-```
+## REFERENCES
+- [ adr-001-rationale-textfield.md ](./references/adr-001-rationale-textfield.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\favorites-profiles\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\favorites-profiles\SKILL.md
+
+`markdown
 ---
 name: favorites-profiles
 description: >-
@@ -1113,11 +1556,10 @@ profile:
 
 
 
-```
+``n
+## File: .agents\skills\hit-factor\SKILL.md
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\hit-factor\SKILL.md
-```markdown
+`markdown
 ---
 name: hit-factor
 description: >-
@@ -1226,11 +1668,15 @@ equations:
 
 
 
-```
+## REFERENCES
+- [ adr-009-rationale.md ](./references/adr-009-rationale.md)
+- [ original-feature-plan.md ](./references/original-feature-plan.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\settings-prefs\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\settings-prefs\SKILL.md
+
+`markdown
 ---
 name: settings-prefs
 description: >-
@@ -1262,6 +1708,7 @@ DO:
   - "Strictly persist user preferences into Proto DataStore as the sole SSOT. Eliminate triple-writes to in-memory caches."
   - "Propagate exact UnitPreferences reactively via Flow emissions instead of imperative dual-writes."
   - "Keep Ballistics Table unit overrides strictly transient (BallisticTransientState)."
+  - "Enforce strict SI Unit Normalization (Meters, Radians, m/s) at the persistence (Room) and core physics domain boundaries. Convert to Imperial/Metric strictly at the UI layer."
 NEVER:
   - "Update unit state in isolation within a ViewModel or Repository without routing through UpdateUnitPreferencesUseCase."
   - "Create two-way side effects between unit dimensions (e.g. mutating distanceUnit must not touch scaleUnit)."
@@ -1315,11 +1762,15 @@ states:
 
 
 
-```
+## REFERENCES
+- [ adr-004-rationale.md ](./references/adr-004-rationale.md)
+- [ unit-system-full-spec.md ](./references/unit-system-full-spec.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\shot-timer\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\shot-timer\SKILL.md
+
+`markdown
 ---
 name: shot-timer
 description: >-
@@ -1442,11 +1893,14 @@ equations:
 
 
 
-```
+## REFERENCES
+- [ adr-008-rationale.md ](./references/adr-008-rationale.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\sniper-mode\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\sniper-mode\SKILL.md
+
+`markdown
 ---
 name: sniper-mode
 description: >-
@@ -1604,11 +2058,14 @@ equations:
 
 
 
-```
+## REFERENCES
+- [ adr-010-rationale.md ](./references/adr-010-rationale.md)
 
----
-## File: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\.agents\skills\target-analysis\SKILL.md
-```markdown
+
+``n
+## File: .agents\skills\target-analysis\SKILL.md
+
+`markdown
 ---
 name: target-analysis
 description: >-
@@ -1638,6 +2095,7 @@ This project relies on standard Modern Android Development patterns. When scaffo
 DO:
   - "Store all domain coordinates (pure Kotlin `data class Point(val x: Float, val y: Float)`, calibrationPoint1, calibrationPoint2, aimPoint, TargetImpact.x/y) strictly in Normalized Image Coordinate Space ranging from (0.0, 0.0) to (1.0, 1.0)."
   - "Separate Transform Gestures (pan, pinch-zoom) from Action Gestures (tap-to-place, drag-to-reposition)."
+  - "Hold Transform Gestures entirely locally within the Compose UI layer. They MUST completely bypass the ViewModel onAction MVI loop to maintain 60fps."
   - "Evaluate canvas bounds, zoom scale, and active analysis mode dynamically via lambda suppliers to prevent stale closure bugs."
   - "Use canvas-space Euclidean distance with a touch slop radius for Euclidean Hit-Testing."
   - "Crop transition must check isConvex && isOrdered && area > minArea && !matrix.isSingular() in the transition guard. Saving target session to Room DB must route through a use case. Hardware stateholders (ScannerManager) must be pure Kotlin and use an injected scanner/crop port with Android/ML Kit implementations outside the pure module. Validate strictly convex polygon via vector cross-products of all 4 consecutive edges before executing homography crop."
@@ -1704,7 +2162,7 @@ states:
 | `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
 | `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
 | `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
-| `cd_target_rotate_90` | `Rotate Photo 90°` |  Rotates target image 90 degrees clockwise |
+| `cd_target_rotate_90` | `Rotate Photo 90Ã‚Â°` |  Rotates target image 90 degrees clockwise |
 | `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
 | `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
 | `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |
@@ -1746,6 +2204,8 @@ traps:
 
 
 
-```
+## REFERENCES
+- [ adr-005-rationale.md ](./references/adr-005-rationale.md)
 
----
+
+``n

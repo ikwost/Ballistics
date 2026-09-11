@@ -17,6 +17,7 @@ metadata:
 
 ## TIER 2 PLATFORM INHERITANCE
 This project relies on standard Modern Android Development patterns. When scaffolding data layer features (Room, Ktor, DataStore), you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
 - **`android-data-layer`**
 
 ## HARD CONSTRAINTS
@@ -47,4 +48,9 @@ modules:
 
 
 
+
+
+
+## REFERENCES
+- [ adr-003-rationale.md ](./references/adr-003-rationale.md)
 

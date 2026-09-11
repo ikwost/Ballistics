@@ -154,3 +154,7 @@ equations:
 
 
 
+
+## REFERENCES
+- [ adr-010-rationale.md ](./references/adr-010-rationale.md)
+
