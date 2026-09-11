@@ -15,10 +15,15 @@ metadata:
   scope: "UI | DATA"
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Require unique profile names and enforce required-field validation before saving."
+  - "Favorites uniqueness needs a normalized, case/collation-aware database unique index, not merely UI validation. Commits to Room DB MUST dispatch a use case. Require unique profile names and enforce required-field validation before saving."
   - "Prompt user with a discard-unsaved-changes dialog when navigating away with dirty state."
   - "Apply selected profile to active session when a profile card is tapped."
 NEVER:
@@ -31,7 +36,7 @@ states:
   STATE_FAVORITES:
     transitions:
       - trigger: "tap(back) | back_press"
-        target: "STATE_TARGET_ANALYSIS"
+        target: "popBackStack()"
       - trigger: "tap(add_profile_title)"
         target: "STATE_ADD_PROFILE"
       - trigger: "tap(edit_profile_title)"
@@ -39,16 +44,16 @@ states:
       - trigger: "tap(delete_profile_title)"
         target: "DIALOG_DELETE_CONFIRMATION"
       - trigger: "tap(profile_card)"
-        target: "STATE_TARGET_ANALYSIS"
+        target: "popBackStack()"
         effect: "Applies selected profile to active session"
 
   STATE_ADD_PROFILE:
     transitions:
       - trigger: "tap(btn_save_profile)"
-        target: "STATE_FAVORITES"
+        target: "popBackStack()"
         condition: "validation.passed == true"
       - trigger: "tap(back) | back_press"
-        target: "STATE_FAVORITES"
+        target: "popBackStack()"
         condition: "has_unsaved_changes == false"
       - trigger: "tap(back) | back_press"
         target: "DIALOG_DISCARD_CHANGES"
@@ -57,10 +62,14 @@ states:
   STATE_EDIT_PROFILE:
     transitions:
       - trigger: "tap(btn_save_changes)"
-        target: "STATE_FAVORITES"
+        target: "popBackStack()"
         condition: "validation.passed == true"
       - trigger: "tap(back) | back_press"
-        target: "STATE_FAVORITES"
+        target: "popBackStack()"
+        condition: "has_unsaved_changes == false"
+      - trigger: "tap(back) | back_press"
+        target: "DIALOG_DISCARD_CHANGES"
+        condition: "has_unsaved_changes == true"
 ```
 
 ## VIEW HIERARCHY
@@ -133,4 +142,9 @@ profile:
     type: "string"
     max_length: 300
 ```
+
+
+
+
+
 

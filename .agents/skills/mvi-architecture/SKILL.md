@@ -17,6 +17,11 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding UI architectures, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`**
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
@@ -28,7 +33,7 @@ DO:
   - "Expose a single onAction(action: UiAction) method in ViewModels for UI dispatch."
   - "Expose UI state via StateFlow<UiState> using Kotlin explicit backing fields."
   - "Isolate business rules and repository orchestrations into Single-Responsibility Use Cases."
-  - "Return Result<T, DataError> for operations that can fail, rather than throwing uncaught exceptions."
+  - "Return AppResult<T, AppError> for operations that can fail, rather than throwing uncaught exceptions."
 NEVER:
   - "Introduce direct dependencies between two :feature:*:impl modules."
   - "Reference other feature :impl packages directly from a feature module."
@@ -44,4 +49,5 @@ components:
   - id: "Aggregated Feature Use Cases"
     description: "Related use cases are bundled into an immutable holder class per feature to simplify constructor injection and testing."
 ```
+
 

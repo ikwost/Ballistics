@@ -16,6 +16,11 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When working with UI routing and navigation, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`navigation-3`** (Built-in global Antigravity skill for Jetpack Navigation 3)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
@@ -48,3 +53,6 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 | `remove_target_photo` | `Remove Photo` | Clears current target image |
 | `reset_calibration` | `Reset Scale Calibration` | Resets calibration pin state |
 | `settings_title` | `Settings` | Navigates to `Settings` |
+
+
+

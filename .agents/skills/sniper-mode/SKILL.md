@@ -17,16 +17,22 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Implement 3-degree-of-freedom point-mass numerical integration using piecewise linear interpolation over standard G1 and G7 Mach tables."
+  - "Implement 3-degree-of-freedom point-mass numerical integration using piecewise linear interpolation. Enforce strict G1-vs-G7 selection based on the active profile."
   - "Calculate ambient moist air density using dry air pressure and saturation water vapor pressure."
   - "Dynamically compensate muzzle velocity for propellant temperature coefficients."
   - "Correct for rifle cant error, translating axial tilt into coupled elevation drop and lateral windage deflection."
   - "Identify transonic state (Supersonic, Transonic, Subsonic) and issue UI warnings when velocity enters the destabilization corridor (Mach 0.9 - 1.2)."
   - "Execute Weapon Employment Zone (WEZ) Monte Carlo with N=1000 iterations to evaluate hit probability."
-  - "Offload intensive 3DOF and Monte Carlo calculations to Dispatchers.Default with structured cancellation."
+  - "Offload intensive 3DOF and Monte Carlo calculations strictly to an injected CoroutineDispatcher token. Never hardcode Dispatchers.Default."
+  - "Model uncertainty with defined Normal distributions (mean=0, stdDev=0.1 MIL for wind/15 fps for velocity), bounds/correlation, simulation runs minimum 100 samples up to 1000, converging early only if delta < 0.1%, and confidence-interval interpretation. Set explicit convergence criteria for Monte Carlo. Require deterministic pseudorandom seeds for all Monte Carlo weapon employment zone (WEZ) simulations to ensure testability."
 NEVER:
   - "Run Monte Carlo simulations or 3DOF numerical integration on the main UI thread."
   - "Assume standard atmosphere without accounting for station pressure, temperature, and relative humidity."
@@ -38,7 +44,7 @@ states:
   STATE_SNIPER_HUD:
     transitions:
       - trigger: "tap(back) | back_press"
-        target: "STATE_TARGET_ANALYSIS"
+        target: "popBackStack()"
       - trigger: "tap(open_sensors)"
         target: "SHEET_ATMOSPHERIC_SENSORS"
       - trigger: "tap(tactical_tools)"
@@ -138,3 +144,13 @@ equations:
   - id: "Target_Milling"
     formula: "Distance = (Target Dimension * 10) / Milled Angle (MIL)"
 ```
+
+
+
+
+
+
+
+
+
+

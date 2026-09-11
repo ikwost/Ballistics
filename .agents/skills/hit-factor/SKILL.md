@@ -16,15 +16,21 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Evaluate points and penalties strictly according to standard rulebooks (Minor vs Major power factor)."
+  - "Evaluate points and penalties strictly according to standard rulebooks (e.g. IPSC/USPSA 2024 Handgun Rules) (Minor vs Major power factor)."
   - "Ensure Raw Points floor is non-negative: max(0, Gross Points - Penalties)."
   - "Safely output Hit Factor = 0.0 if Stage Time <= 0.001s to prevent division by zero."
-  - "Provide Tactical Break-Even Insights for C-to-A Aim Delay Window and Miss Make-Up Shot Break-Even Window."
+  - "Provide Tactical Break-Even Insights for C-to-A Aim Delay Window and Miss Make-Up Shot Break-Even Window. Validate HF > 0 to prevent divide-by-zero errors in these calculations."
+  - "Ensure hit counts strictly respect target/round-limit stage constraints (e.g. required hits per target limits) where applicable."
   - "Decouple Hit Factor calculations from the UI into :core:model and :core:domain."
-  - "Pre-populate time and shot count when launching directly from Shot Timer or Shot Timer History."
+  - "Pass a session ID when launching from Shot Timer and load the data via a UseCase to strictly adhere to ID-only navigation."
 NEVER:
   - "Allow negative raw points to be returned from HitFactorScore logic."
   - "Perform raw hit calculations directly in the UI layer."
@@ -36,7 +42,7 @@ states:
   STATE_HIT_FACTOR:
     transitions:
       - trigger: "tap(back) | back_press"
-        target: "STATE_TARGET_ANALYSIS"
+        target: "popBackStack()"
 ```
 
 ## VIEW HIERARCHY
@@ -80,7 +86,7 @@ hit_factor:
 ```yaml
 equations:
   - id: "Hit_Factor"
-    formula: "HF = max(0, Gross Points - Penalties) / max(0.001, Stage Time)"
+    formula: "HF = Stage Time <= 0.001 ? 0.0 : max(0, Gross Points - Penalties) / Stage Time"
   - id: "Gross_Points"
     formula: "5 * N_A + P_C(PF) * N_C + P_D(PF) * N_D"
   - id: "Penalties"
@@ -90,3 +96,12 @@ equations:
   - id: "MakeUp_Shot_BreakEven"
     formula: "Delta t = 15.0 / HF"
 ```
+
+
+
+
+
+
+
+
+

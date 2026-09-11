@@ -17,17 +17,25 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Store all domain coordinates (PointF, calibrationPoint1, calibrationPoint2, aimPoint, TargetImpact.x/y) strictly in Normalized Image Coordinate Space ranging from (0.0, 0.0) to (1.0, 1.0)."
+  - "Store all domain coordinates (pure Kotlin `data class Point(val x: Float, val y: Float)`, calibrationPoint1, calibrationPoint2, aimPoint, TargetImpact.x/y) strictly in Normalized Image Coordinate Space ranging from (0.0, 0.0) to (1.0, 1.0)."
   - "Separate Transform Gestures (pan, pinch-zoom) from Action Gestures (tap-to-place, drag-to-reposition)."
   - "Evaluate canvas bounds, zoom scale, and active analysis mode dynamically via lambda suppliers to prevent stale closure bugs."
   - "Use canvas-space Euclidean distance with a touch slop radius for Euclidean Hit-Testing."
-  - "Validate strictly convex polygon via vector cross-products of all 4 consecutive edges before executing homography crop."
+  - "Crop transition must check isConvex && isOrdered && area > minArea && !matrix.isSingular() in the transition guard. Saving target session to Room DB must route through a use case. Hardware stateholders (ScannerManager) must be pure Kotlin and use an injected scanner/crop port with Android/ML Kit implementations outside the pure module. Validate strictly convex polygon via vector cross-products of all 4 consecutive edges before executing homography crop."
 NEVER:
   - "Store touch coordinates in raw device pixels or Compose Dp."
   - "Allow perspective document scanning with non-convex quadrilaterals."
+  - "Use Android framework classes (like android.graphics.PointF or RectF) inside the domain or core data models."
+  - "Assume raw canvas coordinates match image coordinates without explicitly applying EXIF rotation, scale, crop, and homography normalization matrices."
+  - "Calculate convex hulls without minimum-area constraints, ordered vertices, and singular-matrix thresholds."
 ```
 
 ## STATE SHAPE
@@ -50,7 +58,7 @@ states:
     transitions:
       - trigger: "tap(cd_target_approve_scan)"
         target: "STATE_TARGET_ANALYSIS"
-        condition: "quadrilateral.isConvex == true"
+        condition: "quadrilateral.isConvex && isOrdered && area > minArea && !matrix.isSingular() == true"
       - trigger: "tap(cd_target_discard_scan) | back_press"
         target: "STATE_TARGET_ANALYSIS"
 ```
@@ -85,7 +93,7 @@ states:
 | `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
 | `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
 | `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
-| `cd_target_rotate_90` | `Rotate Photo 90Â°` |  Rotates target image 90 degrees clockwise |
+| `cd_target_rotate_90` | `Rotate Photo 90°` |  Rotates target image 90 degrees clockwise |
 | `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
 | `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
 | `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |
@@ -115,6 +123,14 @@ traps:
   - id: "TRAP_007"
     trigger: "Non-Convex Quadrilateral Perspective Crop"
     symptom: "Approving perspective crop with crossing/concave handles causes matrix inversion singularity or distorted images."
-    remedy: "Validate that quadrilateral.isConvex == true before executing homography transformation."
+    remedy: "Validate that quadrilateral.isConvex && isOrdered && area > minArea && !matrix.isSingular() == true before executing homography transformation."
 ```
+
+
+
+
+
+
+
+
 

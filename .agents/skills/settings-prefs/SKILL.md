@@ -17,12 +17,17 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Route all global unit mutations exclusively through UpdateUnitPreferencesUseCase."
-  - "Keep the SSOT triad strictly in lockstep: UserSettingsRepository (Proto DataStore), ActiveSessionRepository (In-Memory), TargetRepository (Active Profile DB)."
-  - "Propagate exact UnitPreferences to both UserSettingsRepository and ActiveSessionRepository simultaneously when selecting an active profile."
+  - "Define explicit unit precedence: effectiveUnits = transient override > granular preference > system default. Route all global unit mutations exclusively through UpdateUnitPreferencesUseCase."
+  - "Strictly persist user preferences into Proto DataStore as the sole SSOT. Eliminate triple-writes to in-memory caches."
+  - "Propagate exact UnitPreferences reactively via Flow emissions instead of imperative dual-writes."
   - "Keep Ballistics Table unit overrides strictly transient (BallisticTransientState)."
 NEVER:
   - "Update unit state in isolation within a ViewModel or Repository without routing through UpdateUnitPreferencesUseCase."
@@ -36,7 +41,7 @@ states:
   STATE_SETTINGS:
     transitions:
       - trigger: "tap(back) | back_press"
-        target: "STATE_TARGET_ANALYSIS"
+        target: "popBackStack()"
       - trigger: "tap(language_label)"
         target: "MODAL_LANGUAGE_PICKER_SHEET"
       - trigger: "tap(customize_top_bar_label)"
@@ -70,3 +75,9 @@ states:
 | | `haptic_feedback_label` | `Haptic Vibration Touch Feedback`| Switch toggle |
 | | `auto_magnifier_label` | `Auto-Magnifier Loupe on Drag` | Switch toggle |
 | **System & Data** | `btn_reset_defaults` | `Reset All Settings to Defaults` | Triggers confirmation dialog to wipe preferences |
+
+
+
+
+
+

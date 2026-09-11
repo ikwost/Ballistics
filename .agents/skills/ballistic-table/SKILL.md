@@ -17,18 +17,23 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Integrate standard G1 projectile drag equations using a discrete numerical step size of 0.5 ms."
+  - "Integrate standard G1/G7 projectile drag equations using Runge-Kutta 4 (RK4) integration with explicit retardation tables and strict error tolerance."
   - "Execute all internal simulation math in standard SI units before formatting for presentation."
   - "Solve initial barrel launch angle to intersect optical Line of Sight at zero distance."
-  - "Execute trajectory calculations encapsulated in CalculateBallisticTrajectoryUseCase on Dispatchers.Default."
+  - "Execute trajectory calculations exclusively on an injected CoroutineDispatcher token to guarantee hermetic testability."
   - "Dynamically assemble effective calculation parameters according to strict precedence rules (Overrides > Active Profile > Calibration > Presets)."
   - "Preserve meters per second directly; convert feet per second via UnitConverterUtil.fpsToMps based on calibration.velocityUnit."
-  - "Safely fallback to preset default if resolved muzzle velocity is outside bounds [30.0, 1524.0] m/s or [100, 5000] fps."
+  - "Define strict failure behaviors for zero-solve conditions (e.g., target beyond max projectile range or invalid velocity). Never silently fallback to presets if a firing solution is impossible."
 NEVER:
-  - "Execute trajectory integration on the UI main thread."
+  - "Execute trajectory integration on the UI main thread or hardcode Dispatchers.Default."
   - "Calculate scope turret zero adjustments without converting linear drop at range to angular scope clicks."
 ```
 
@@ -38,7 +43,7 @@ states:
   STATE_BALLISTIC_TABLE:
     transitions:
       - trigger: "tap(back) | back_press"
-        target: "STATE_TARGET_ANALYSIS"
+        target: "popBackStack()"
       - trigger: "tap(btn_column)"
         target: "MODAL_COLUMNS_BOTTOM_SHEET"
       - trigger: "tap(add_distance)"
@@ -58,9 +63,9 @@ states:
 | `unit_system` | `Unit System` | Segmented toggle (`state.params.unitSystem`) | `Imperial (yd, in, fps)` vs `Metric (m, cm, m/s)` | N/A |
 | `zero_distance` | `Zero Distance` | Wheel/Dropdown picker (`state.params.zeroDistance`) | 10 to 3000 (yd or m) | `err_invalid_zero_distance_yards` / `err_invalid_zero_distance_meters` |
 | `ammo_preset` | `Ammunition Preset` | Dropdown selector (`state.params.ammoPreset`) | 10+ standard trajectory presets | N/A |
-| `riser_height` | `Scope Riser Height` | Dropdown selector (`state.params.riserHeightInches`) | Mount height offset presets | N/A |
+| `riser_height` | `Scope Riser Height` | Dropdown selector (`state.params.riserHeightMeters`) | Mount height offset presets | N/A |
 | `advanced_parameters` | `Advanced Parameters` | Collapsible section toggle | Velocity & G1 BC overrides | N/A |
-| `muzzle_velocity` | `Muzzle Velocity` | `BallisticUnitTextField` (`state.params.muzzleVelocityMps`) | `Locale.US`, 0 decimals | `err_invalid_velocity_mps` |
+| `muzzle_velocity` | `Muzzle Velocity` | `BaseTextField` (`state.params.muzzleVelocityMps`) | `Locale.US`, 0 decimals | `err_invalid_velocity_mps` |
 | `ballistic_coefficient` | `Ballistic Coefficient` | `BallisticSpecTextField` (`state.params.ballisticCoefficientG1`) | `Locale.US`, 3 decimals | `err_invalid_bc` |
 
 ### Custom Distance Controls (`BallisticCustomDistanceSection`)
@@ -109,8 +114,8 @@ ballistic_table:
 ## PHYSICS & MATH
 ```yaml
 equations:
-  - id: "G1_Drag"
-    formula: "a_drag = -(k_drag / BC_G1) * ||v|| * v, a_gravity = [0, -g]"
+  - id: "G1_G7_Drag"
+    formula: "a_drag = -(k_drag / BC) * ||v|| * v, a_gravity = [0, -g]. Must use explicit G1 or G7 retardation tables."
   - id: "Bore_Angle"
     formula: "Solve theta_bore such that y=0 at x=zeroDistanceMeters"
   - id: "Sight_Height"
@@ -129,3 +134,8 @@ flow:
       3: "Target Analysis Calibration (TargetCalibration)"
       4: "Ammunition Trajectory Preset Defaults (AmmoTrajectoryPreset.default())"
 ```
+
+
+
+
+

@@ -15,11 +15,15 @@ metadata:
 
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding data layer features (Room, Ktor, DataStore), you MUST also refer to the global Tier 2 platform definitions:
+- **`android-data-layer`**
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
-  - "Divide data storage into three distinct tiers: Persistent User Preferences (Proto DataStore), Persistent Database Records (Room DB), and In-Memory Active Session (StateFlow Lifecycle)."
-  - "Use ActiveSessionRepository to hold activeCalibration as a singleton in-memory source of truth for the current live session."
+  - "Strictly use Room DB and Proto DataStore as the exclusive Single Sources of Truth (SSOT). In-memory caching must be a reactive, read-only Flow projection of the database, not an independent SSOT."
+  - "Never use ActiveSessionRepository or any singleton as an in-memory SSOT. All active session state must be persisted directly to disk or handled strictly within UI-scoped StateHolders."
   - "Reset the active calibration state only when calling ResetActiveCalibrationUseCase or completing SaveTargetSessionUseCase."
   - "Execute `& .\\scripts\\agent\\query_db.ps1 -Query \"...\"` to query SQLite databases without corrupting binary headers."
 NEVER:
@@ -40,4 +44,7 @@ modules:
   - id: ":core:data"
     description: "Persistence implementations, Room DAOs, DataStore serializers."
 ```
+
+
+
 

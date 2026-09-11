@@ -2,7 +2,7 @@
 name: design-system
 description: >-
   Use when implementing, debugging, or modifying Material 3 components, atomic
-  design tokens, BallisticUnitTextField, Canvas math, or numerical formatting.
+  design tokens, BaseTextField (Move BaseTextField and bidirectional ballistic numerical behavior to :core:ui or :feature:ballistics), Canvas math, or numerical formatting.
 ---
 
 # Design System
@@ -14,6 +14,11 @@ metadata:
   scope: "UI"
   related_adr: "ADR-001"
 ```
+
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
 
 ## HARD CONSTRAINTS
 ```yaml
@@ -27,8 +32,13 @@ NEVER:
 ## COMPONENTS
 ```yaml
 components:
-  - id: "BallisticUnitTextField"
+  - id: "BaseTextField (Move BaseTextField and bidirectional ballistic numerical behavior to :core:ui or :feature:ballistics)"
     description: "Bidirectional Compose State Synchronization for numerical inputs."
   - id: "BallisticSpecDialog"
     description: "Shared dialog component."
 ```
+
+
+
+
+
