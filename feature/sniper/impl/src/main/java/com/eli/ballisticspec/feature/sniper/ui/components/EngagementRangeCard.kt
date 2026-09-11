@@ -18,6 +18,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,14 +43,16 @@ fun EngagementRangeCard(
     onOpenDirectInput: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    BallisticSpecCard(
+    androidx.compose.material3.Surface(
         modifier = modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainer
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .padding(horizontal = 12.dp, vertical = 4.dp)
         ) {
             // Distance Header + Direct Input Icon
             Row(
@@ -68,28 +71,21 @@ fun EngagementRangeCard(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
-                    ) {
-                        Text(
-                            text = primaryLabel,
-                            style = MaterialTheme.typography.titleMedium.withTabularDigits(),
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
-                        )
-                    }
+                    Text(
+                        text = primaryLabel,
+                        style = MaterialTheme.typography.titleMedium.withTabularDigits(),
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
                 }
 
                 FilledTonalIconButton(
-                    onClick = onOpenDirectInput,
-                    modifier = Modifier.size(30.dp)
+                    onClick = onOpenDirectInput
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Direct Keypad Input",
-                        modifier = Modifier.size(15.dp)
+                        contentDescription = "Direct Keypad Input"
                     )
                 }
             }
@@ -100,13 +96,6 @@ fun EngagementRangeCard(
                 onValueChange = onUpdateDistance,
                 valueRange = 25f..2000f,
                 modifier = Modifier.fillMaxWidth()
-            )
-
-            // Micro Steppers Row (-10, -1, +1, +10)
-            DistanceMicroSteppers(
-                isMetric = isMetric,
-                unitSymbol = unitSymbol,
-                onAdjustDistance = onAdjustDistanceStep
             )
         }
     }
@@ -128,37 +117,37 @@ fun DistanceMicroSteppers(
             .padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        OutlinedButton(
+        TextButton(
             onClick = { onAdjustDistance(-step10) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
             shape = MaterialTheme.shapes.small
         ) {
-            Text("-10$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+            Text("-10$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
         }
-        OutlinedButton(
+        TextButton(
             onClick = { onAdjustDistance(-step1) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
             shape = MaterialTheme.shapes.small
         ) {
-            Text("-1$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+            Text("-1$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
         }
-        OutlinedButton(
+        TextButton(
             onClick = { onAdjustDistance(step1) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
             shape = MaterialTheme.shapes.small
         ) {
-            Text("+1$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+            Text("+1$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
         }
-        OutlinedButton(
+        TextButton(
             onClick = { onAdjustDistance(step10) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
             shape = MaterialTheme.shapes.small
         ) {
-            Text("+10$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+            Text("+10$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
         }
     }
 }

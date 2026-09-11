@@ -44,20 +44,177 @@ fun SniperElevationWindCard(
     solution: SniperFiringSolution?,
     isMetric: Boolean,
     modifier: Modifier = Modifier,
+    isCompact: Boolean = false,
     onTriggerFire: (() -> Unit)? = null,
     isSimulatingShot: Boolean = false
 ) {
     val isMilOptic = solution?.isMilOptic ?: true
     val angularUnitLabel = if (isMilOptic) "MIL" else "MOA"
 
-    BallisticSpecCard(
-        modifier = modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val isNarrowScreen = maxWidth < 380.dp
+    if (isCompact) {
+        Surface(
+            modifier = modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+            ) {
+                // TIER 1: HERO DOPE READOUT
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Elevation Column
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.Start
+                    ) {
+                        Text(
+                            text = "ELEVATION",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        val elevVal = if (isMilOptic) (solution?.elevationMil ?: 0.0f) else (solution?.elevationMoa ?: 0.0f)
+                        val elevSign = if (elevVal >= 0f) "U" else "D"
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text(
+                                text = "$elevSign ${"%.1f".format(abs(elevVal))}",
+                                style = MaterialTheme.typography.titleMedium.withTabularDigits(),
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.width(3.dp))
+                            Text(
+                                text = angularUnitLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                        ) {
+                            Text(
+                                text = solution?.dialElevationCallout ?: "DIAL: UP 0 clk",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                fontFamily = FontFamily.Monospace,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
 
-            Column(modifier = Modifier.fillMaxWidth()) {
+                    VerticalDivider(
+                        modifier = Modifier
+                            .height(56.dp)
+                            .padding(horizontal = 8.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                    )
+
+                    // Windage Column
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.Start
+                    ) {
+                        Text(
+                            text = "WIND BRACKET",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                        val windAvg = if (isMilOptic) (solution?.windageMilAvg ?: 0.0f) else (solution?.windageMoaAvg ?: 0.0f)
+                        val windGust = if (isMilOptic) (solution?.windageMilGust ?: 0.0f) else (solution?.windageMoaGust ?: 0.0f)
+                        val windSign = if (windAvg >= 0f) "L" else "R"
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text(
+                                text = "$windSign ${"%.1f".format(abs(windAvg))}-${"%.1f".format(abs(windGust))}",
+                                style = MaterialTheme.typography.titleMedium.withTabularDigits(),
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.width(3.dp))
+                            Text(
+                                text = angularUnitLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f))
+                        ) {
+                            Text(
+                                text = solution?.dialWindageCallout ?: "DIAL: R 0 clk",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                fontFamily = FontFamily.Monospace,
+                                color = MaterialTheme.colorScheme.tertiary,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Compact secondary ballistic metrics
+                val tofText = "${"%.2f".format(solution?.flightTimeSeconds ?: 0f)}s"
+                val velText = if (isMetric) {
+                    "${(solution?.remainingVelocityMps ?: 0f).toInt()} m/s"
+                } else {
+                    "${(solution?.remainingVelocityFps ?: 0f).toInt()} fps"
+                }
+                val energyText = if (isMetric) {
+                    "${(solution?.kineticEnergyJoules ?: 0f).toInt()} J"
+                } else {
+                    "${(solution?.kineticEnergyFtLbs ?: 0f).toInt()} ft-lb"
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "TOF: $tofText",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = "VEL: $velText",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = "ENG: $energyText",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    } else {
+        BallisticSpecCard(
+            modifier = modifier.fillMaxWidth(),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+        ) {
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                val isNarrowScreen = maxWidth < 380.dp
+
+                Column(modifier = Modifier.fillMaxWidth()) {
                 // TIER 1: HERO DOPE READOUT
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -78,21 +235,22 @@ fun SniperElevationWindCard(
                         Spacer(modifier = Modifier.height(2.dp))
 
                         val elevVal = if (isMilOptic) (solution?.elevationMil ?: 0.0f) else (solution?.elevationMoa ?: 0.0f)
-                        val elevSign = if (elevVal >= 0f) "â–²" else "â–¼"
+                        val elevSign = if (elevVal >= 0f) "U" else "D"
                         val elevAbs = abs(elevVal)
 
                         Row(verticalAlignment = Alignment.Bottom) {
                             val textStyle = if (isNarrowScreen) {
-                                MaterialTheme.typography.headlineMedium.withTabularDigits()
+                                MaterialTheme.typography.titleMedium.withTabularDigits()
                             } else {
-                                MaterialTheme.typography.headlineLarge.withTabularDigits()
+                                MaterialTheme.typography.headlineSmall.withTabularDigits()
                             }
                             Text(
                                 text = "$elevSign ${"%.1f".format(elevAbs)}",
                                 style = textStyle,
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
@@ -100,7 +258,8 @@ fun SniperElevationWindCard(
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(bottom = 4.dp)
+                                modifier = Modifier.padding(bottom = 4.dp),
+                                maxLines = 1
                             )
                         }
 
@@ -164,22 +323,23 @@ fun SniperElevationWindCard(
 
                         val windAvg = if (isMilOptic) (solution?.windageMilAvg ?: 0.0f) else (solution?.windageMoaAvg ?: 0.0f)
                         val windGust = if (isMilOptic) (solution?.windageMilGust ?: 0.0f) else (solution?.windageMoaGust ?: 0.0f)
-                        val windSign = if (windAvg >= 0f) "â—„" else "â–º"
+                        val windSign = if (windAvg >= 0f) "L" else "R"
                         val wAvgAbs = abs(windAvg)
                         val wGustAbs = abs(windGust)
 
                         Row(verticalAlignment = Alignment.Bottom) {
                             val textStyle = if (isNarrowScreen) {
-                                MaterialTheme.typography.titleLarge.withTabularDigits()
+                                MaterialTheme.typography.titleMedium.withTabularDigits()
                             } else {
-                                MaterialTheme.typography.headlineMedium.withTabularDigits()
+                                MaterialTheme.typography.headlineSmall.withTabularDigits()
                             }
                             Text(
                                 text = "$windSign ${"%.1f".format(wAvgAbs)}-${"%.1f".format(wGustAbs)}",
                                 style = textStyle,
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
@@ -187,7 +347,8 @@ fun SniperElevationWindCard(
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(bottom = 4.dp)
+                                modifier = Modifier.padding(bottom = 4.dp),
+                                maxLines = 1
                             )
                         }
 
@@ -297,7 +458,7 @@ fun SniperElevationWindCard(
                         Spacer(modifier = Modifier.height(2.dp))
                         val sgColor = if (sgVal >= 1.4f) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                         Text(
-                            text = "Sg: ${"%.2f".format(sgVal)} Â· M${"%.2f".format(machVal)}",
+                            text = "Sg: ${"%.2f".format(sgVal)} \u2022 M${"%.2f".format(machVal)}",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = sgColor
@@ -336,19 +497,8 @@ fun SniperElevationWindCard(
                         }
                     }
                 }
-
-                // Optional 1-Tap FIRE/TOF Simulation Button
-                if (onTriggerFire != null) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    BallisticSpecButton(
-                        onClick = onTriggerFire,
-                        text = if (isSimulatingShot) "ROUND IN FLIGHT (TOF)..." else "SIMULATE SHOT (TOF)",
-                        icon = if (isSimulatingShot) Icons.Default.PlayArrow else BallisticIcons.Target,
-                        variant = if (isSimulatingShot) BallisticSpecButtonVariant.SECONDARY else BallisticSpecButtonVariant.PRIMARY,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
             }
         }
     }
+}
 }

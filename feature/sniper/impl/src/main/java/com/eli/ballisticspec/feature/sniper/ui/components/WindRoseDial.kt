@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,8 +26,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.model.WindBracket
+import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -54,9 +56,9 @@ fun WindRoseDial(
     val currentAngleDeg = (currentClock * 30.0f) % 360f
 
     val windSpeedLabel = if (isMetric) {
-        "${"%.1f".format(windBracket.speedAverageMps)} / ${"%.1f".format(windBracket.speedGustMps)} m/s"
+        String.format(Locale.US, "%.1f / %.1f m/s", windBracket.speedAverageMps, windBracket.speedGustMps)
     } else {
-        "${"%.1f".format(windBracket.speedAverageMph)} / ${"%.1f".format(windBracket.speedGustMph)} mph"
+        String.format(Locale.US, "%.1f / %.1f mph", windBracket.speedAverageMph, windBracket.speedGustMph)
     }
 
     val clockInt = currentClock.roundToInt().let { if (it <= 0 || it > 12) 12 else it }
@@ -69,12 +71,16 @@ fun WindRoseDial(
         else -> "${clockInt}:00 Left Oblique"
     }
 
-    BallisticSpecCard(
+    Surface(
         modifier = modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
@@ -250,9 +256,9 @@ fun WindRoseDial(
                 Spacer(modifier = Modifier.height(8.dp))
                 val avgSpeedMps = windBracket.speedAverageMps
                 val speedDisplay = if (isMetric) {
-                    "${"%.1f".format(avgSpeedMps)} m/s (Gust: ${"%.1f".format(avgSpeedMps * 1.5f)} m/s)"
+                    String.format(Locale.US, "%.1f m/s (Gust: %.1f)", avgSpeedMps, avgSpeedMps * 1.5f)
                 } else {
-                    "${"%.1f".format(windBracket.speedAverageMph)} mph (Gust: ${"%.1f".format(windBracket.speedGustMph)} mph)"
+                    String.format(Locale.US, "%.1f mph (Gust: %.1f)", windBracket.speedAverageMph, windBracket.speedGustMph)
                 }
 
                 Row(
@@ -263,7 +269,7 @@ fun WindRoseDial(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Wind Speed (Average / Gust)",
+                        text = "Speed (Avg / Gust)",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

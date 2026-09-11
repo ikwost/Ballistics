@@ -63,13 +63,11 @@ fun StickyTacticalHudHeader(
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilledTonalIconButton(
-                    onClick = onToggleStageTimer,
-                    modifier = Modifier.size(34.dp)
+                    onClick = onToggleStageTimer
                 ) {
                     Icon(
                         imageVector = if (isStageTimerRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
                         contentDescription = if (isStageTimerRunning) "Pause Stage Timer" else "Start Stage Timer",
-                        modifier = Modifier.size(16.dp),
                         tint = timerColor
                     )
                 }
@@ -88,14 +86,12 @@ fun StickyTacticalHudHeader(
                 )
 
                 IconButton(
-                    onClick = onResetStageTimer,
-                    modifier = Modifier.size(28.dp)
+                    onClick = onResetStageTimer
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
                         contentDescription = "Reset Stage Timer",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(15.dp)
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

@@ -2,8 +2,6 @@ package com.eli.ballisticspec.feature.sniper.ui.components
 
 import android.graphics.Paint
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,11 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,11 +18,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.ReticleDefinition
@@ -70,9 +61,6 @@ fun ReticleCanvasView(
     val holdoverColor = MaterialTheme.colorScheme.primary
     val leadColor = MaterialTheme.colorScheme.secondary
 
-    var userZoom by remember { mutableFloatStateOf(1.0f) }
-    var userPan by remember { mutableStateOf(Offset.Zero) }
-
     val textPaint = remember(effectiveReticleColor) {
         Paint().apply {
             color = effectiveReticleColor.copy(alpha = 0.85f).toArgb()
@@ -82,26 +70,7 @@ fun ReticleCanvasView(
     }
 
     Surface(
-        modifier = modifier
-            .clip(CircleShape)
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onDoubleTap = {
-                        userZoom = 1.0f
-                        userPan = Offset.Zero
-                    }
-                )
-            }
-            .pointerInput(Unit) {
-                detectTransformGestures { _, pan, zoom, _ ->
-                    userZoom = (userZoom * zoom).coerceIn(0.75f, 5.0f)
-                    val maxPan = 300f * userZoom
-                    userPan = Offset(
-                        x = (userPan.x + pan.x).coerceIn(-maxPan, maxPan),
-                        y = (userPan.y + pan.y).coerceIn(-maxPan, maxPan)
-                    )
-                }
-            },
+        modifier = modifier.clip(CircleShape),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceContainerLowest
     ) {
@@ -129,10 +98,7 @@ fun ReticleCanvasView(
                 val totalLensUnits = if (isMoa) 80f else 26f
                 val pixelsPerUnit = (size.minDimension / totalLensUnits) * reticle.zoomStadiaScale
 
-                // Apply interactive pinch zoom and pan to the internal scope elements
-                translate(userPan.x, userPan.y) {
-                    scale(userZoom, center) {
-                        // Render Vector Elements
+                // Render Vector Elements centered at true optical scope axis
                         for (element in reticle.elements) {
                             when (element) {
                                 is ReticleElement.Line -> {
@@ -246,12 +212,10 @@ fun ReticleCanvasView(
                                         radius = 3.5.dp.toPx(),
                                         center = Offset(leadX, center.y)
                                     )
-                                }
                             }
                         }
                     }
                 }
             }
         }
-    }
 }

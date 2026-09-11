@@ -124,24 +124,6 @@ fun TacticalToolsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
             ListItem(
-                headlineContent = { Text("Simulate Shot Flight Time (TOF)", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text(if (isSimulatingShot) "Round in flight..." else "Trigger countdown with impact haptic pulse") },
-                leadingContent = {
-                    Icon(
-                        imageVector = Icons.Default.PlayArrow,
-                        contentDescription = null,
-                        tint = if (isSimulatingShot) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { onSimulateShot() }
-            )
-
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-
-            ListItem(
                 headlineContent = { Text("Cycle Reticle Illumination", fontWeight = FontWeight.SemiBold) },
                 supportingContent = { Text("Mode: ${reticleIlluminationMode.name} (Off / Red / Green)") },
                 leadingContent = { Icon(Icons.Default.Highlight, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },

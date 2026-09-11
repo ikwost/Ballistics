@@ -208,14 +208,12 @@ fun MultiTargetRangeCardView(
                                 }
 
                                 IconButton(
-                                    onClick = { onDeleteTarget(target.id) },
-                                    modifier = Modifier.size(28.dp)
+                                    onClick = { onDeleteTarget(target.id) }
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Delete,
                                         contentDescription = "Delete target",
-                                        tint = MaterialTheme.colorScheme.outline,
-                                        modifier = Modifier.size(16.dp)
+                                        tint = MaterialTheme.colorScheme.outline
                                     )
                                 }
                             }
