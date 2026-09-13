@@ -121,7 +121,7 @@ object AppLanguageManager {
         val base2 = norm2.substringBefore("-")
 
         // Languages with distinct regional variants supported by the app must NOT match on base alone:
-        val hasRegionalDistinction = base1 in listOf("en", "zh") || base2 in listOf("en", "zh")
+        val hasRegionalDistinction = base1 in listOf("en", "zh", "ar") || base2 in listOf("en", "zh", "ar")
         if (hasRegionalDistinction) {
             return false
         }

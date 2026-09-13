@@ -27,6 +27,12 @@ enum class AppLanguage(val code: String) {
     CHINESE_SIMPLIFIED("zh-CN"),
     CHINESE_TRADITIONAL("zh-TW"),
     ARABIC("ar"),
+    ARABIC_EGYPT("ar-EG"),
+    ARABIC_MAGHREBI("ar-MA"),
+    ARABIC_NORTH_LEVANTINE("ar-LB"),
+    ARABIC_SOUTH_LEVANTINE("ar-IL"),
+    ARABIC_MESOPOTAMIAN("ar-IQ"),
+    ARABIC_SUDANESE("ar-SD"),
     HINDI("hi"),
     INDONESIAN("in"),
     TURKISH("tr"),
@@ -65,6 +71,12 @@ enum class AppLanguage(val code: String) {
                 normalized.startsWith("en") -> return ENGLISH_US
                 normalized.startsWith("zh-tw") || normalized.startsWith("zh-hk") || normalized.startsWith("zh-mo") || normalized.contains("hant") -> return CHINESE_TRADITIONAL
                 normalized.startsWith("zh") -> return CHINESE_SIMPLIFIED
+                normalized.startsWith("ar-eg") || base == "arz" -> return ARABIC_EGYPT
+                normalized.startsWith("ar-ma") || normalized.startsWith("ar-dz") || normalized.startsWith("ar-tn") || base == "ary" || base == "arq" || base == "aeb" -> return ARABIC_MAGHREBI
+                normalized.startsWith("ar-lb") || normalized.startsWith("ar-sy") || base == "apc" -> return ARABIC_NORTH_LEVANTINE
+                normalized.startsWith("ar-il") || normalized.startsWith("ar-jo") || base == "ajp" -> return ARABIC_SOUTH_LEVANTINE
+                normalized.startsWith("ar-iq") || base == "acm" -> return ARABIC_MESOPOTAMIAN
+                normalized.startsWith("ar-sd") || base == "apd" -> return ARABIC_SUDANESE
                 base == "iw" || base == "he" -> return HEBREW
                 base == "in" || base == "id" -> return INDONESIAN
                 base == "fil" || base == "tl" -> return FILIPINO

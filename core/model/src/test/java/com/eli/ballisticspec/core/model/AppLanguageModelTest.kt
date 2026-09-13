@@ -77,6 +77,36 @@ class AppLanguageModelTest {
     }
 
     @Test
+    fun `AppLanguage fromCode parses Arabic regional varieties with BCP47 and ISO codes`() {
+        assertEquals(AppLanguage.ARABIC, AppLanguage.fromCode("ar"))
+        assertEquals(AppLanguage.ARABIC, AppLanguage.fromCode("ar-SA"))
+        assertEquals(AppLanguage.ARABIC, AppLanguage.fromCode("ar-AE"))
+
+        assertEquals(AppLanguage.ARABIC_EGYPT, AppLanguage.fromCode("ar-EG"))
+        assertEquals(AppLanguage.ARABIC_EGYPT, AppLanguage.fromCode("ar_eg"))
+        assertEquals(AppLanguage.ARABIC_EGYPT, AppLanguage.fromCode("arz"))
+
+        assertEquals(AppLanguage.ARABIC_MAGHREBI, AppLanguage.fromCode("ar-MA"))
+        assertEquals(AppLanguage.ARABIC_MAGHREBI, AppLanguage.fromCode("ar-DZ"))
+        assertEquals(AppLanguage.ARABIC_MAGHREBI, AppLanguage.fromCode("ary"))
+        assertEquals(AppLanguage.ARABIC_MAGHREBI, AppLanguage.fromCode("arq"))
+
+        assertEquals(AppLanguage.ARABIC_NORTH_LEVANTINE, AppLanguage.fromCode("ar-LB"))
+        assertEquals(AppLanguage.ARABIC_NORTH_LEVANTINE, AppLanguage.fromCode("ar-SY"))
+        assertEquals(AppLanguage.ARABIC_NORTH_LEVANTINE, AppLanguage.fromCode("apc"))
+
+        assertEquals(AppLanguage.ARABIC_SOUTH_LEVANTINE, AppLanguage.fromCode("ar-IL"))
+        assertEquals(AppLanguage.ARABIC_SOUTH_LEVANTINE, AppLanguage.fromCode("ar-JO"))
+        assertEquals(AppLanguage.ARABIC_SOUTH_LEVANTINE, AppLanguage.fromCode("ajp"))
+
+        assertEquals(AppLanguage.ARABIC_MESOPOTAMIAN, AppLanguage.fromCode("ar-IQ"))
+        assertEquals(AppLanguage.ARABIC_MESOPOTAMIAN, AppLanguage.fromCode("acm"))
+
+        assertEquals(AppLanguage.ARABIC_SUDANESE, AppLanguage.fromCode("ar-SD"))
+        assertEquals(AppLanguage.ARABIC_SUDANESE, AppLanguage.fromCode("apd"))
+    }
+
+    @Test
     fun `AppLanguage codes are distinct and counts are complete`() {
         assertEquals("he", AppLanguage.HEBREW.code)
         assertEquals("en-US", AppLanguage.ENGLISH_US.code)
@@ -85,7 +115,7 @@ class AppLanguageModelTest {
         val nonSystemLanguages = AppLanguage.entries.filter { it != AppLanguage.SYSTEM }
         val distinctCodes = nonSystemLanguages.map { it.code }.toSet()
         assertEquals(nonSystemLanguages.size, distinctCodes.size)
-        // 1 (System) + 2 (en-US, en-GB) + 17 (other existing) + 15 (new) = 35 entries
-        assertEquals(35, AppLanguage.entries.size)
+        // 1 (System) + 2 (en-US, en-GB) + 17 (other existing) + 15 (added) + 6 (Arabic regional) = 41 entries
+        assertEquals(41, AppLanguage.entries.size)
     }
 }

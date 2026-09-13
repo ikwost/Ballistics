@@ -95,6 +95,24 @@ class AppLanguageManagerTest {
     }
 
     @Test
+    fun testApplyArabicRegionalDialectsOnApi34() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val localeManager = context.getSystemService(LocaleManager::class.java)
+
+        // Apply Egyptian Arabic
+        AppLanguageManager.applyLanguage(context, AppLanguage.ARABIC_EGYPT)
+        assertTrue(AppLanguageManager.isLanguageApplied(context, AppLanguage.ARABIC_EGYPT))
+        assertFalse(AppLanguageManager.isLanguageApplied(context, AppLanguage.ARABIC_SOUTH_LEVANTINE))
+        assertEquals(AppLanguage.ARABIC_EGYPT, AppLanguageManager.getCurrentLanguage(context))
+
+        // Switch to South Levantine
+        AppLanguageManager.applyLanguage(context, AppLanguage.ARABIC_SOUTH_LEVANTINE)
+        assertTrue(AppLanguageManager.isLanguageApplied(context, AppLanguage.ARABIC_SOUTH_LEVANTINE))
+        assertFalse(AppLanguageManager.isLanguageApplied(context, AppLanguage.ARABIC_EGYPT))
+        assertEquals(AppLanguage.ARABIC_SOUTH_LEVANTINE, AppLanguageManager.getCurrentLanguage(context))
+    }
+
+    @Test
     @Config(sdk = [30])
     fun testLegacyApi30ConfigurationUpdate() {
         val context = ApplicationProvider.getApplicationContext<Context>()

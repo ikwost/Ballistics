@@ -268,4 +268,29 @@ class LanguageSearchMapperTest {
         assertFalse(AppLanguage.SPANISH.matchesLanguageSearch("xyz123"))
         assertFalse(AppLanguage.GERMAN.matchesLanguageSearch("xyz123"))
     }
+
+    @Test
+    fun `Arabic regional varieties match specific dialect and country searches`() {
+        assertTrue(AppLanguage.ARABIC_EGYPT.matchesLanguageSearch("Egypt"))
+        assertTrue(AppLanguage.ARABIC_EGYPT.matchesLanguageSearch("Egyptian"))
+        assertTrue(AppLanguage.ARABIC_EGYPT.matchesLanguageSearch("Masri"))
+
+        assertTrue(AppLanguage.ARABIC_MAGHREBI.matchesLanguageSearch("Morocco"))
+        assertTrue(AppLanguage.ARABIC_MAGHREBI.matchesLanguageSearch("Algeria"))
+        assertTrue(AppLanguage.ARABIC_MAGHREBI.matchesLanguageSearch("Darija"))
+
+        assertTrue(AppLanguage.ARABIC_NORTH_LEVANTINE.matchesLanguageSearch("Lebanon"))
+        assertTrue(AppLanguage.ARABIC_NORTH_LEVANTINE.matchesLanguageSearch("Syria"))
+        assertTrue(AppLanguage.ARABIC_NORTH_LEVANTINE.matchesLanguageSearch("Shami"))
+
+        assertTrue(AppLanguage.ARABIC_SOUTH_LEVANTINE.matchesLanguageSearch("Israel"))
+        assertTrue(AppLanguage.ARABIC_SOUTH_LEVANTINE.matchesLanguageSearch("ערבית מדוברת"))
+        assertTrue(AppLanguage.ARABIC_SOUTH_LEVANTINE.matchesLanguageSearch("Spoken Israeli Arabic"))
+
+        assertTrue(AppLanguage.ARABIC_MESOPOTAMIAN.matchesLanguageSearch("Iraq"))
+        assertTrue(AppLanguage.ARABIC_MESOPOTAMIAN.matchesLanguageSearch("Mesopotamian"))
+
+        assertTrue(AppLanguage.ARABIC_SUDANESE.matchesLanguageSearch("Sudan"))
+        assertTrue(AppLanguage.ARABIC_SUDANESE.matchesLanguageSearch("Sudanese"))
+    }
 }

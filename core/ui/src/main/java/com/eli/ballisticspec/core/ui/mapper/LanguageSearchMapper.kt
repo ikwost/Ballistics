@@ -82,9 +82,34 @@ val AppLanguage.searchKeywords: List<String>
             "台灣", "臺灣", "香港", "Taiwan", "Hong Kong", "TW", "TWN", "HK", "HKG"
         )
         AppLanguage.ARABIC -> listOf(
-            "العربية", "عربي", "Arabic", "arabi", "arab", "ar", "ara", "ar-sa", "ar-ae",
+            "العربية", "عربي", "فصحى", "Arabic", "Standard Arabic", "Fus'ha", "Fusha", "arabi", "arab", "ar", "ara", "ar-sa", "ar-ae",
             "السعودية", "الإمارات", "مصر", "Saudi Arabia", "United Arab Emirates", "UAE", "Egypt",
             "SA", "SAU", "AE", "ARE", "EG", "EGY"
+        )
+        AppLanguage.ARABIC_EGYPT -> listOf(
+            "العربية (المصرية)", "مصري", "Egyptian Arabic", "Egypt", "Masri", "Cairo",
+            "ar-eg", "arz", "EG", "EGY"
+        )
+        AppLanguage.ARABIC_MAGHREBI -> listOf(
+            "العربية (المغاربية)", "دارجة", "الدارجة", "Maghrebi Arabic", "Darija", "Morocco", "Algeria", "Tunisia", "Maghreb",
+            "ar-ma", "ar-dz", "ar-tn", "ary", "arq", "MA", "MAR", "DZ", "DZA", "TN", "TUN"
+        )
+        AppLanguage.ARABIC_NORTH_LEVANTINE -> listOf(
+            "العربية (الشامية الشمالية)", "شامي", "North Levantine Arabic", "Levantine", "Shami", "Lebanon", "Syria", "Beirut", "Damascus",
+            "ar-lb", "ar-sy", "apc", "LB", "LBN", "SY", "SYR"
+        )
+        AppLanguage.ARABIC_SOUTH_LEVANTINE -> listOf(
+            "العربية (الشامية الجنوبية)", "عربية محكية", "ערבית מדוברת", "ערבית ישראלית",
+            "South Levantine Arabic", "Spoken Israeli Arabic", "Israeli Arabic", "Galilee", "Israeli", "Jordan", "Amman",
+            "ar-il", "ar-jo", "ajp", "JO", "JOR"
+        )
+        AppLanguage.ARABIC_MESOPOTAMIAN -> listOf(
+            "العربية (العراقية)", "عراقي", "Mesopotamian Arabic", "Iraqi Arabic", "Mesopotamian", "Iraq", "Baghdad",
+            "ar-iq", "acm", "IQ", "IRQ"
+        )
+        AppLanguage.ARABIC_SUDANESE -> listOf(
+            "العربية (السودانية)", "سوداني", "Sudanese Arabic", "Sudan", "Khartoum",
+            "ar-sd", "apd", "SD", "SDN"
         )
         AppLanguage.HINDI -> listOf(
             "हिन्दी", "हिंदी", "Hindi", "hi", "hin", "hi-in",

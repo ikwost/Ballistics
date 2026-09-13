@@ -49,4 +49,35 @@ class ModelMappersLanguageTest {
         assertEquals("繁體中文", AppLanguage.CHINESE_TRADITIONAL.nativeName)
         assertEquals("🇹🇼", AppLanguage.CHINESE_TRADITIONAL.flagEmoji)
     }
+
+    @Test
+    fun `Arabic regional varieties map to expected display and native names and flags`() {
+        assertEquals("Arabic (Standard)", AppLanguage.ARABIC.displayName)
+        assertEquals("العربية (الفصحى)", AppLanguage.ARABIC.nativeName)
+        assertEquals("🌐", AppLanguage.ARABIC.flagEmoji)
+
+        assertEquals("Egyptian Arabic", AppLanguage.ARABIC_EGYPT.displayName)
+        assertEquals("العربية (المصرية)", AppLanguage.ARABIC_EGYPT.nativeName)
+        assertEquals("🇪🇬", AppLanguage.ARABIC_EGYPT.flagEmoji)
+
+        assertEquals("Maghrebi Arabic", AppLanguage.ARABIC_MAGHREBI.displayName)
+        assertEquals("العربية (المغاربية / الدارجة)", AppLanguage.ARABIC_MAGHREBI.nativeName)
+        assertEquals("🇲🇦", AppLanguage.ARABIC_MAGHREBI.flagEmoji)
+
+        assertEquals("North Levantine Arabic", AppLanguage.ARABIC_NORTH_LEVANTINE.displayName)
+        assertEquals("العربية (الشامية الشمالية)", AppLanguage.ARABIC_NORTH_LEVANTINE.nativeName)
+        assertEquals("🇱🇧", AppLanguage.ARABIC_NORTH_LEVANTINE.flagEmoji)
+
+        assertEquals("South Levantine / Spoken Israeli Arabic", AppLanguage.ARABIC_SOUTH_LEVANTINE.displayName)
+        assertEquals("العربية (الشامية الجنوبية / المحكية)", AppLanguage.ARABIC_SOUTH_LEVANTINE.nativeName)
+        assertEquals("🇮🇱", AppLanguage.ARABIC_SOUTH_LEVANTINE.flagEmoji)
+
+        assertEquals("Mesopotamian Arabic", AppLanguage.ARABIC_MESOPOTAMIAN.displayName)
+        assertEquals("العربية (العراقية)", AppLanguage.ARABIC_MESOPOTAMIAN.nativeName)
+        assertEquals("🇮🇶", AppLanguage.ARABIC_MESOPOTAMIAN.flagEmoji)
+
+        assertEquals("Sudanese Arabic", AppLanguage.ARABIC_SUDANESE.displayName)
+        assertEquals("العربية (السودانية)", AppLanguage.ARABIC_SUDANESE.nativeName)
+        assertEquals("🇸🇩", AppLanguage.ARABIC_SUDANESE.flagEmoji)
+    }
 }
