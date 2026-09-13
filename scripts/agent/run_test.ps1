@@ -3,17 +3,16 @@ param(
     [string]$Module,
     [Parameter(Mandatory=$true, Position=0)]
     [Alias("Class")]
-    [string]$TestClass
+    [string]$TestClass,
+    [switch]$q
 )
 
 if (-not $Module) {
     $matchedFile = Get-ChildItem -Path . -Recurse -Filter "$TestClass.kt" -Exclude "build", ".gradle" -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($matchedFile) {
         $relPath = $matchedFile.FullName.Substring($PWD.Path.Length + 1).Replace("\", "/")
-        if ($relPath -match "^([^/]+/[^/]+)/src/test/") {
+        if ($relPath -match "^(.+?)/src/test/") {
             $Module = ":" + $matches[1].Replace("/", ":")
-        } elseif ($relPath -match "^([^/]+)/src/test/") {
-            $Module = ":" + $matches[1]
         }
     }
 }

@@ -11,5 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "TargetImageCoordinateUtilTest"`
-`& .\scripts\agent\run_test.ps1 -Class "TargetScannerQuadUtilTest"`
+`& .\scripts\agent\run_test.ps1 -Class "TargetImageCoordinateUtilTest" -q`
+`& .\scripts\agent\run_test.ps1 -Class "PerspectiveWarpUtilTest" -q`

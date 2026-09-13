@@ -11,5 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "SniperBallisticsSolverTest"`
-`& .\scripts\agent\run_test.ps1 -Class "SniperViewModelTest"`
+`& .\scripts\agent\run_test.ps1 -Class "SniperBallisticsSolverTest" -q`
+`& .\scripts\agent\run_test.ps1 -Class "SniperViewModelTest" -q`

@@ -11,4 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "MviArchitectureTest"`
+`& .\scripts\agent\run_test.ps1 -Class "TargetAnalysisViewModelTest" -q`
+`& .\scripts\agent\run_test.ps1 -Class "BallisticTableViewModelTest" -q`

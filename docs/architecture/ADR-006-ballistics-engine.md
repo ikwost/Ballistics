@@ -11,5 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "CalculateBallisticTrajectoryUseCaseTest"`
-`& .\scripts\agent\run_test.ps1 -Class "ResolveBallisticTrajectoryParamsUseCaseTest"`
+`& .\scripts\agent\run_test.ps1 -Class "CalculateBallisticTrajectoryUseCaseTest" -q`
+`& .\scripts\agent\run_test.ps1 -Class "ResolveBallisticTrajectoryParamsUseCaseTest" -q`

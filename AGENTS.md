@@ -136,10 +136,21 @@ Agent MUST read the corresponding SKILL.md when interacting with these features:
 ## 4. Agent Operational Best Practices & Token Efficiency
 
 To prevent token waste and context pollution, agents MUST adhere to:
-1. **Targeted Gradle Testing**: Use & .\scripts\agent\run_test.ps1 -Class <ClassName> -q. Never run unfiltered .\gradlew test (burns ~10k tokens).
-2. **Compact UI Inspection**: Use & .\scripts\agent\dump_ui.ps1 -Filter "<Keyword>". Never run raw uiautomator dump (burns ~11k tokens).
-3. **File Slicing**: Run grep_search(MatchPerLine=true) to locate symbols, then call view_file with explicit 60-line windows.
-4. **Subagent Research Gates**: Use invoke_subagent to explore unfamiliar architectural subsystems spanning >3 packages.
+1. **Targeted Gradle Testing**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\run_test.ps1 -Class <ClassName> -q`. Never run unfiltered `.\gradlew test` (burns ~10k tokens).
+2. **Compact UI Inspection**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\dump_ui.ps1 -Filter "<Keyword>"`. Never run raw `uiautomator dump` (burns ~11k tokens).
+3. **File Slicing**: Run `grep_search(MatchPerLine=true)` to locate symbols, then call `view_file` with explicit 60-line windows.
+4. **Subagent Research Gates**: Use `invoke_subagent` to explore unfamiliar architectural subsystems spanning >3 packages.
+
+### Defensive Anti-Patterns (What NOT to Do)
+
+| Anti-Pattern | Operational Risk | Mandatory Countermeasure |
+| :--- | :--- | :--- |
+| **Running unfiltered `./gradlew test`** | Inundates context with 10k+ tokens of Gradle task stdout. | Always pass `-Class <Name> -q` to `run_test.ps1`. |
+| **Running raw `uiautomator dump`** | Burns ~11,000 tokens of raw XML dump per call. | Always pass `-Filter '<Keyword>'` to `dump_ui.ps1`. |
+| **Guessing fixes without reproduction** | Masks root causes and creates regression loops. | Always isolate the failure and write a reproducing test first. |
+| **Using `>` or `Set-Content` in PowerShell** | PowerShell 5.1 injects UTF-8 BOM or ANSI mojibake. | Use .NET `[System.IO.File]::WriteAllText` with UTF-8 without BOM. |
+| **Omitting `Locale.US` in float formatters** | Causes fatal `NumberFormatException` in European locales. | Always format with `Locale.US` (`String.format(Locale.US, "%.2f", it)`). |
+| **Touching `.kt` during docs tasks** | Collateral mutation of production logic during audits. | Strictly enforce read-only mode on application source code. |
 
 ---
 ## 5. Global Hard Constraints
@@ -160,12 +171,12 @@ To prevent context window degradation and token exhaustion, heavy or domain-isol
 
 ### Available Subagents & Declarative Specifications
 
-| Subagent Name | Role / Purpose | Model Tier | Spec Location | Mandatory Exit Gate |
-| :--- | :--- | :--- | :--- | :--- |
-| **`doc-maintainer`** | Markdown sync, encoding hygiene, link audits | `flash` (High Reasoning) | @.agents/subagents/doc-maintainer.md | `& scripts/agent/verify_docs.ps1` == 0 |
-| **`test-engineer`** | Hermetic unit tests, Turbine StateFlow testing, test fakes | `pro` (High Reasoning) | @.agents/subagents/test-engineer.md | `& scripts/agent/run_test.ps1 -Class <Name> -q` == 0 |
-| **`qa-inspector`** | ADB intent routing, filtered UI dumps, runtime smoke tests | `flash` (High Reasoning) | @.agents/subagents/qa-inspector.md | `& scripts/agent/dump_ui.ps1 -Filter <Key>` |
-| **`ballistics-math-auditor`** | 3DOF numerical integration, drag curves (G1/G7), scope turret math | `pro` (High Reasoning) | @.agents/subagents/ballistics-math-auditor.md | Numerical benchmark test == 0 |
+| Subagent Name | Risk Tier | Model Tier | The Iron Law | Spec Location | Mandatory Exit Gate |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`doc-maintainer`** | `low` | `flash` (High) | *Never mutate code or skip encoding checks.* | @.agents/subagents/doc-maintainer.md | `& scripts/agent/verify_docs.ps1` == 0 |
+| **`test-engineer`** | `medium` | `pro` (High) | *No code fixes without a reproducing hermetic test.* | @.agents/subagents/test-engineer.md | `& scripts/agent/run_test.ps1 -Class <Name> -q` == 0 |
+| **`qa-inspector`** | `low` | `flash` (High) | *Strictly read-only; never mutate repo files.* | @.agents/subagents/qa-inspector.md | `& scripts/agent/dump_ui.ps1 -Filter <Key>` |
+| **`ballistics-math-auditor`** | `high` | `pro` (High) | *Never alter trajectory math without benchmark proof.* | @.agents/subagents/ballistics-math-auditor.md | Numerical benchmark test == 0 |
 
 ### Subagent Bootstrap & Delegation Protocol
 1. **On-Demand Registration**: If the required subagent type is not yet registered in the active session, the orchestrator calls `define_subagent` using the system prompt and configuration from `.agents/subagents/<name>.md`.

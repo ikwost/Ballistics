@@ -11,5 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "ModuleBoundaryIntegrationTest"`
+`& .\scripts\agent\run_test.ps1 -Class "AppModuleKoinTest" -q`
 

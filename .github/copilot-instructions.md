@@ -10,3 +10,10 @@ For full architecture, ADB intents, and subagent specs, consult:
 - **MVI Architecture**: ViewModels expose immutable `StateFlow<UiState>` and consume user intents via `onAction(action)`.
 - **Targeted Testing**: Run tests with `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_test.ps1 -Class <ClassName> -q`. Never run unfiltered Gradle tests.
 - **Strict Read-Only Docs**: Never modify `.kt` application source code during documentation tasks.
+
+## Specialized Subagent Personas
+When assigned domain tasks, adopt the guidelines in `.agents/subagents/`:
+- **Documentation & ADRs**: [.agents/subagents/doc-maintainer.md](../.agents/subagents/doc-maintainer.md)
+- **Unit Testing**: [.agents/subagents/test-engineer.md](../.agents/subagents/test-engineer.md)
+- **Live UI / QA**: [.agents/subagents/qa-inspector.md](../.agents/subagents/qa-inspector.md)
+- **Physics / Math**: [.agents/subagents/ballistics-math-auditor.md](../.agents/subagents/ballistics-math-auditor.md)

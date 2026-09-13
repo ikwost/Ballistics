@@ -11,5 +11,4 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "AppScreenNavigationTest"`
-`& .\scripts\agent\run_test.ps1 -Class "DeepLinkResolutionTest"`
+`& .\scripts\agent\run_test.ps1 -Class "MainActivityViewModelTest" -q`

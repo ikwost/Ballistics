@@ -11,5 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "ShotTimerDspEngineTest"`
-`& .\scripts\agent\run_test.ps1 -Class "AudioRecordFastPathValidator"`
+`& .\scripts\agent\run_test.ps1 -Class "ShotDetectorTest" -q`
+`& .\scripts\agent\run_test.ps1 -Class "ShotTimerViewModelTest" -q`

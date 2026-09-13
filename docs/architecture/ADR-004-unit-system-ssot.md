@@ -11,5 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "UnitSystemInvariantsIntegrationTest"`
-`& .\scripts\agent\run_test.ps1 -Class "UpdateUnitPreferencesUseCaseTest"`
+`& .\scripts\agent\run_test.ps1 -Class "UnitSystemInvariantsIntegrationTest" -q`
+`& .\scripts\agent\run_test.ps1 -Class "UpdateUserSettingsUseCaseTest" -q`

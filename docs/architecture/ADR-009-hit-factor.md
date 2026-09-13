@@ -11,5 +11,5 @@
 
 ## Consequences & Verification
 **Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "HitFactorScoreTest"`
-`& .\scripts\agent\run_test.ps1 -Class "HitFactorViewModelTest"`
+`& .\scripts\agent\run_test.ps1 -Class "HitFactorScoreTest" -q`
+`& .\scripts\agent\run_test.ps1 -Class "HitFactorViewModelTest" -q`
