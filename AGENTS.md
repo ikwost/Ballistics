@@ -177,6 +177,7 @@ To prevent context window degradation and token exhaustion, heavy or domain-isol
 | **`test-engineer`** | `medium` | `pro` (High) | *No code fixes without a reproducing hermetic test.* | @.agents/subagents/test-engineer.md | `& scripts/agent/run_test.ps1 -Class <Name> -q` == 0 |
 | **`qa-inspector`** | `low` | `flash` (High) | *Strictly read-only; never mutate repo files.* | @.agents/subagents/qa-inspector.md | `& scripts/agent/dump_ui.ps1 -Filter <Key>` |
 | **`ballistics-math-auditor`** | `high` | `pro` (High) | *Never alter trajectory math without benchmark proof.* | @.agents/subagents/ballistics-math-auditor.md | Numerical benchmark test == 0 |
+| **`localization-specialist`** | `medium` | `flash` (High) | *Never add hardcoded strings or mutate strings.xml without verifying parity.* | @.agents/subagents/localization-specialist.md | `& scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q` == 0 |
 
 ### Subagent Bootstrap & Delegation Protocol
 1. **On-Demand Registration**: If the required subagent type is not yet registered in the active session, the orchestrator calls `define_subagent` using the system prompt and configuration from `.agents/subagents/<name>.md`.
