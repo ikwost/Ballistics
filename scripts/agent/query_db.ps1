@@ -4,7 +4,7 @@ param(
     [string]$Query = ""
 )
 
-$pkg = "com.eli.testai"
+$pkg = "com.eli.ballisticspec"
 $dbName = "target_analysis_database"
 $tempDb = "$env:TEMP\agent_target_db.db"
 

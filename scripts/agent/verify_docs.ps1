@@ -36,7 +36,16 @@ foreach ($m in $modMatches) {
 Write-Host "[2/5] Module Registry: Verified modules."
 
 # 3. Verify Relative Markdown Link Integrity
-$docFiles = Get-ChildItem -Path "docs\architecture\*.md", "AGENTS.md", "llms.txt", "README.md", ".agents\skills\*\*.md" -Recurse
+$docPaths = @(
+    "docs\architecture\*.md",
+    "AGENTS.md",
+    "llms.txt",
+    "README.md",
+    ".agents\skills\*\*.md",
+    "CLAUDE.md",
+    ".github\copilot-instructions.md"
+)
+$docFiles = Get-ChildItem -Path $docPaths -Recurse -File -ErrorAction SilentlyContinue
 $brokenLinksCount = 0
 
 foreach ($file in $docFiles) {
@@ -73,7 +82,9 @@ $targetPaths = @(
     "llms.txt",
     "README.md",
     ".agents\skills\*\*.md",
-    "full_architecture_export.md"
+    "full_architecture_export.md",
+    "CLAUDE.md",
+    ".github\copilot-instructions.md"
 )
 $textFiles = Get-ChildItem -Path $targetPaths -Recurse -File -ErrorAction SilentlyContinue
 $hygieneFailures = 0

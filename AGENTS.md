@@ -151,3 +151,37 @@ DO:
 NEVER:
   - "Modify .kt files during documentation auditing."
 ```
+
+---
+
+## 6. Specialized Subagent Registry & Delegation Protocols
+
+To prevent context window degradation and token exhaustion, heavy or domain-isolated workflows MUST be delegated to specialized subagents.
+
+### Available Subagents & Declarative Specifications
+
+| Subagent Name | Role / Purpose | Model Tier | Spec Location | Mandatory Exit Gate |
+| :--- | :--- | :--- | :--- | :--- |
+| **`doc-maintainer`** | Markdown sync, encoding hygiene, link audits | `flash` (High Reasoning) | @.agents/subagents/doc-maintainer.md | `& scripts/agent/verify_docs.ps1` == 0 |
+| **`test-engineer`** | Hermetic unit tests, Turbine StateFlow testing, test fakes | `pro` (High Reasoning) | @.agents/subagents/test-engineer.md | `& scripts/agent/run_test.ps1 -Class <Name> -q` == 0 |
+| **`qa-inspector`** | ADB intent routing, filtered UI dumps, runtime smoke tests | `flash` (High Reasoning) | @.agents/subagents/qa-inspector.md | `& scripts/agent/dump_ui.ps1 -Filter <Key>` |
+| **`ballistics-math-auditor`** | 3DOF numerical integration, drag curves (G1/G7), scope turret math | `pro` (High Reasoning) | @.agents/subagents/ballistics-math-auditor.md | Numerical benchmark test == 0 |
+
+### Subagent Bootstrap & Delegation Protocol
+1. **On-Demand Registration**: If the required subagent type is not yet registered in the active session, the orchestrator calls `define_subagent` using the system prompt and configuration from `.agents/subagents/<name>.md`.
+2. **Single-Writer Concurrency**: Only one subagent with write permissions executes at any given time to avoid Windows file locks or Gradle daemon contention.
+3. **Workspace Standard**: Subagents execute with `Workspace: 'inherit'` by default to leverage warm Gradle compilation caches.
+4. **Retry Circuit Breaker**: Subagents are capped at a maximum of **3 attempts** to pass their verification gate. On attempt 3 failure, they must execute `git restore <touched_files>` and report failure diagnostics.
+5. **Token Shield Handshake**: Every subagent MUST terminate its execution by returning the standardized `< 200 token` completion block:
+
+```markdown
+### [AGENT_HANDSHAKE_RESPONSE]
+- **Agent**: {TypeName}
+- **Status**: SUCCESS | FAILED
+- **Attempts**: {1|2|3} of 3
+- **Files Touched**:
+  - `{relative_path}`
+- **Verification Gate**: `{command}`
+- **Gate Result**: 0 (Clean)
+- **Summary**: {Max 2 sentences describing what was accomplished}
+```
