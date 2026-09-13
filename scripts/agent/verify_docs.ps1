@@ -18,7 +18,7 @@ foreach ($skill in $expectedSkills) {
         $failures++
     }
 }
-Write-Host "[1/3] Skill Definitions: Verified $($expectedSkills.Count) skills."
+Write-Host "[1/5] Skill Definitions: Verified $($expectedSkills.Count) skills."
 
 # 2. Verify Modules Parity (settings.gradle.kts vs ADR-002, llms.txt)
 $settings = Get-Content "settings.gradle.kts" -Raw
@@ -33,7 +33,7 @@ foreach ($m in $modMatches) {
         # We relax this slightly if it's documented in one or the other
     }
 }
-Write-Host "[2/3] Module Registry: Verified modules."
+Write-Host "[2/5] Module Registry: Verified modules."
 
 # 3. Verify Relative Markdown Link Integrity
 $docFiles = Get-ChildItem -Path "docs\architecture\*.md", "AGENTS.md", "llms.txt", "README.md", ".agents\skills\*\*.md" -Recurse
@@ -63,33 +63,42 @@ foreach ($file in $docFiles) {
         }
     }
 }
-Write-Host "[3/3] Link Integrity: Verified relative links (Broken: $brokenLinksCount)."
+Write-Host "[3/5] Link Integrity: Verified relative links (Broken: $brokenLinksCount)."
 
-# 4. Byte-level and Syntax Hygiene (BOM, Control Chars, Broken Fences)
-Write-Host "--- Running Byte-Level & Syntax Hygiene Checks ---"
-$textFiles = Get-ChildItem -Path "docs\architecture\*.md", "AGENTS.md", "llms.txt", "README.md", ".agents\skills\*\*.md" -Recurse
+# 4. Byte-level and Syntax Hygiene (BOM, Control Chars, Broken Fences, Mojibake)
+Write-Host "--- Running Byte-Level, Mojibake & Syntax Hygiene Checks ---"
+$targetPaths = @(
+    "docs\architecture\*.md",
+    "AGENTS.md",
+    "llms.txt",
+    "README.md",
+    ".agents\skills\*\*.md",
+    "full_architecture_export.md"
+)
+$textFiles = Get-ChildItem -Path $targetPaths -Recurse -File -ErrorAction SilentlyContinue
 $hygieneFailures = 0
+$mojibakePattern = '\u00C3[\u0080-\u00FF]|\u00C2[\u0080-\u00FF]|\u00E2\u20AC|\u00E2\u201D|\u00F0\u0178|\u00EF\u00B8|\uFFFD'
+$mojibakeRegex = [regex]$mojibakePattern
 
 foreach ($file in $textFiles) {
-    # Read raw bytes for BOM check
+    # 1. Raw bytes for BOM check
     $bytes = [System.IO.File]::ReadAllBytes($file.FullName)
     if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
         Write-Host "ERROR: UTF-8 BOM detected in $($file.FullName)"
         $hygieneFailures++
     }
 
-    # Read text for Control Chars & Backticks
-    $lines = Get-Content $file.FullName -Raw
+    # 2. Read UTF-8 text for Control Chars, Backticks & Mojibake
+    $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
     
-    # 1. Control characters (Excluding tab 0x09, LF 0x0A, CR 0x0D)
-    if ($lines -match "[\x00-\x08\x0B\x0C\x0E-\x1F]") {
+    # Non-printable control characters (excluding Tab 0x09, LF 0x0A, CR 0x0D)
+    if ($text -match "[\x00-\x08\x0B\x0C\x0E-\x1F]") {
         Write-Host "ERROR: Non-printable control character detected in $($file.FullName)"
         $hygieneFailures++
     }
 
-    # 2. Broken code fences (exactly 1 or 2 backticks on a line)
-    # Using regex to find lines consisting entirely of 1 or 2 backticks and whitespace.
-    $linesArray = $lines -split "`n"
+    # Broken code fences (exactly 1 or 2 backticks on an isolated line)
+    $linesArray = $text -split "`n"
     foreach ($line in $linesArray) {
         $trimLine = $line.Trim()
         if ($trimLine -eq '``' -or $trimLine -eq '`') {
@@ -97,9 +106,52 @@ foreach ($file in $textFiles) {
             $hygieneFailures++
         }
     }
+
+    # Mojibake detection
+    if ($mojibakeRegex.IsMatch($text)) {
+        $match = $mojibakeRegex.Match($text).Value
+        Write-Host "ERROR: Mojibake sequence detected in $($file.FullName): '$match'"
+        $hygieneFailures++
+    }
 }
 $failures += $hygieneFailures
-Write-Host "[4/4] Hygiene: Verified byte-level constraints (Failures: $hygieneFailures)."
+Write-Host "[4/5] Hygiene & Mojibake: Verified byte-level constraints (Failures: $hygieneFailures)."
+
+# 5. Full Architecture Export Invariants
+Write-Host "--- Running Architecture Export Invariants Verification ---"
+$exportFailures = 0
+$exportPath = "full_architecture_export.md"
+if (Test-Path $exportPath) {
+    $exportContent = [System.IO.File]::ReadAllText($exportPath, [System.Text.Encoding]::UTF8)
+    
+    # 1. Header Path Formatting (Must use POSIX forward slash and no backslashes)
+    $headerMatches = [regex]::Matches($exportContent, "(?m)^## File:\s*(.*)$")
+    if ($headerMatches.Count -ne 18) {
+        Write-Host "ERROR: Expected 18 '## File:' headers in $($exportPath), found $($headerMatches.Count)"
+        $exportFailures++
+    }
+    
+    foreach ($hm in $headerMatches) {
+        $headerPath = $hm.Groups[1].Value.Trim()
+        if ($headerPath -like "*\*") {
+            Write-Host "ERROR: Header contains backslash in $($exportPath): '$headerPath'"
+            $exportFailures++
+        }
+    }
+    
+    # 2. Balanced markdown code fences for the 18 exported files
+    $openFences = [regex]::Matches($exportContent, '(?m)^## File: .*\r?\n\r?\n```markdown\s*$').Count
+    $closeFences = [regex]::Matches($exportContent, '(?m)^```\r?\n(?:\r?\n## File:|\Z)').Count
+    if ($openFences -ne 18 -or $closeFences -ne 18) {
+        Write-Host "ERROR: Code fence mismatch in $($exportPath): $openFences opening fences, $closeFences closing fences (expected 18)"
+        $exportFailures++
+    }
+    
+    Write-Host "[5/5] Architecture Export: Verified export invariants (Headers: $($headerMatches.Count), Fences: $openFences/$closeFences)."
+} else {
+    Write-Host "WARNING: full_architecture_export.md not found. Skipping export validation."
+}
+$failures += $exportFailures
 
 if ($failures -eq 0) {
     Write-Host "SUCCESS: All documentation invariants verified."

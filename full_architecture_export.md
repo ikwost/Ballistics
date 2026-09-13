@@ -3,7 +3,7 @@ This document contains the core architecture files, including global skills, loc
 
 ## File: README.md
 
-`markdown
+```markdown
 # BallisticSpec
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0+-7F52FF.svg?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org)
@@ -36,7 +36,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
 ### 4. Acoustic Shot Timer & Bimodal DSP Engine
-* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1â€“3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
+* **Live Fire Steep-Gradient Detection**: Analyzes the mathematical rise-time gradient of clipped supersonic N-waves ($\Delta \ge 0.80$, $|x| \ge 0.95$) to detect 1–3 sample gunshots while rejecting shouting, dropped phones, and adjacent bay cross-talk.
 * **Dry Fire TKEO Practice**: Discrete Teager-Kaiser Energy Operator ($\Psi[x[n]] = x^2[n] - x[n+1] \cdot x[n-1]$) with dynamic SNR hysteresis to capture subtle striker falls, hammer drops, and trigger resets.
 * **Indoor Reverb & Echo Masking**: Adaptive dynamic exponential threshold decay ($0.995^\tau$) across the lockout window ($80\text{--}120\text{ ms}$) to suppress backstop reflections and steel target ringing.
 * **Hardware Fast Path & Microsecond Anchoring**: 32-bit Float PCM stream matched to native device rate ($48\text{ kHz}$), `UNPROCESSED` source AGC bypass, directional beamforming (`MIC_DIRECTION_TOWARDS_USER`), and `AudioTimestamp` sub-sample nanosecond extrapolation.
@@ -59,7 +59,7 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ---
 
-## ðŸ—ï¸ Architecture & Design Patterns
+## Architecture & Design Patterns
 
 BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
 
@@ -75,30 +75,30 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
 ## Multi-Module Project Structure
 
 ```
-                                    Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
-                                    Ã¢â€â€š     :app     Ã¢â€â€š
-                                    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
-                                           Ã¢â€â€š
-         Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¼Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
-         Ã¢â€“Â¼               Ã¢â€“Â¼                 Ã¢â€“Â¼                 Ã¢â€“Â¼               Ã¢â€“Â¼
-Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
-Ã¢â€â€š :feature:target Ã¢â€â€šÃ¢â€â€š:feature:ballisticsÃ¢â€â€šÃ¢â€â€š:feature:favoritesÃ¢â€â€šÃ¢â€â€š:feature:settingsÃ¢â€â€šÃ¢â€â€š:feature:shottimerÃ¢â€â€š
-Ã¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€š
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
-         Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š
-         Ã¢â€â€š                  Ã¢â€“Â¼                  Ã¢â€“Â¼                  Ã¢â€â€š                  Ã¢â€â€š
-         Ã¢â€â€š         Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ÂÃ¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â         Ã¢â€â€š                  Ã¢â€â€š
-         Ã¢â€â€š         Ã¢â€â€š:feature:hitfactorÃ¢â€â€šÃ¢â€â€š :feature:sniper Ã¢â€â€š         Ã¢â€â€š                  Ã¢â€â€š
-         Ã¢â€â€š         Ã¢â€â€š  :api / :impl   Ã¢â€â€šÃ¢â€â€š  :api / :impl   Ã¢â€â€š         Ã¢â€â€š                  Ã¢â€â€š
-         Ã¢â€â€š         Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€ËœÃ¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ         Ã¢â€â€š                  Ã¢â€â€š
-         Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š                  Ã¢â€â€š
-         Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â´Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â´Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â´Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
-                                      Ã¢â€“Â¼
-                    Ã¢â€Å’Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Â
-                    Ã¢â€â€š            :core Layer            Ã¢â€â€š
-                    Ã¢â€â€š :model, :domain, :data, :ui,      Ã¢â€â€š
-                    Ã¢â€â€š :designsystem, :common, :navigationÃ¢â€â€š
-                    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€Ëœ
+                                    ┌──────────────┐
+                                    │     :app     │
+                                    └──────┬───────┘
+                                           │
+         ┌───────────────┬─────────────────┼─────────────────┬───────────────┐
+         ▼               ▼                 ▼                 ▼               ▼
+┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐
+│ :feature:target ││:feature:ballistics││:feature:favorites││:feature:settings││:feature:shottimer│
+│  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   │
+└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘
+         │                  │                  │                  │                  │
+         │                  ▼                  ▼                  │                  │
+         │         ┌─────────────────┐┌─────────────────┐         │                  │
+         │         │:feature:hitfactor││ :feature:sniper │         │                  │
+         │         │  :api / :impl   ││  :api / :impl   │         │                  │
+         │         └────────┬────────┘└────────┬────────┘         │                  │
+         │                  │                  │                  │                  │
+         └──────────────────┴─────────┬────────┴──────────────────┴──────────────────┘
+                                      ▼
+                    ┌───────────────────────────────────┐
+                    │            :core Layer            │
+                    │ :model, :domain, :data, :ui,      │
+                    │ :designsystem, :common, :navigation│
+                    └───────────────────────────────────┘
 ```
 
 | Module | Responsibility |
@@ -209,12 +209,11 @@ adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites
 # Deep link directly to Settings
 adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'
 ```
+```
 
-
-``n
 ## File: llms.txt
 
-`markdown
+```markdown
 # BallisticSpec
 
 > BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room DB v9, Proto DataStore, and strict MVI architecture with isolated domain use cases.
@@ -266,11 +265,11 @@ system-invariants: Strict Model-View-Intent (MVI) with Unidirectional Data Flow 
 ## Project Build Configuration
 - [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition defining core and feature modules.
 - [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Jetpack Compose, Navigation3, Room, Koin, ML Kit, and test harnesses.
+```
 
-``n
 ## File: AGENTS.md
 
-`markdown
+```markdown
 # AGENTS.md: Machine-Readable Operational Manual for BallisticSpec
 
 ```yaml
@@ -424,10 +423,11 @@ DO:
 NEVER:
   - "Modify .kt files during documentation auditing."
 ```
-``n
-## File: scaffolding-standards\SKILL.md
+```
 
-`markdown
+## File: scaffolding-standards/SKILL.md
+
+```markdown
 ---
 name: scaffolding-standards
 description: >-
@@ -577,15 +577,11 @@ When asked to audit code quality or review a module:
 6. **Wire Dependency Injection**: Define the feature DI module registering public interface abstractions exclusively and link it to the application root.
 7. **Execute Automated Verification Gates**: Run the automated test suite (hermetic unit tests, property tests, contract fixtures, and architectural fitness rules) to ensure zero regression failures.
 8. **Comprehensive Quality Self-Audit**: Execute all checks in CODE QUALITY AUDIT CHECKLIST (size thresholds, modularity, domain purity, DI direction, duplication, specification parity, and specialized companion audits) before declaring scaffolding complete.
+```
 
+## File: android-architecture/SKILL.md
 
-
-
-
-``n
-## File: android-architecture\SKILL.md
-
-`markdown
+```markdown
 ---
 name: android-architecture
 description: >-
@@ -706,10 +702,11 @@ This skill provides comprehensive rules, standards, and code patterns for buildi
   - Paging 3 integration with Room & RemoteMediator.
 - **Background Tasks & App Startup Guide**: [background_and_startup.md](./references/background_and_startup.md)
   - WorkManager background sync tasks & App Startup initializer.
-``n
-## File: android-data-layer\SKILL.md
+```
 
-`markdown
+## File: android-data-layer/SKILL.md
+
+```markdown
 ---
 name: android-data-layer
 description: Expert guidelines and production code patterns for building an offline-first Android Data Layer using Room DB (SSOT), Ktor Client 3.x, Proto DataStore, WorkManager Outbox Pattern, Stale-While-Revalidate (SWR), Koin DI, and the AppResult monad. Use whenever designing, refactoring, or auditing Repositories, DAOs, DataSources, sync logic, or network error mapping.
@@ -785,18 +782,11 @@ This skill provides production-ready rules, architecture patterns, and code stan
 - **[Offline Sync & Outbox Pattern Guide](./references/offline_sync_and_outbox.md)**: Full implementation of Stale-While-Revalidate, Outbox transactional tables, Room DAO queries, and `WorkManager` `OutboxSyncWorker`.
 - **[Room DB & Proto DataStore Guide](./references/room_and_datastore.md)**: Room KMP setup, entity isolation, `@Upsert`, converters, and Proto DataStore preferences.
 - **[Ktor Client & AppResult monad Guide](./references/ktor_and_result_monad.md)**: Ktor 3.x setup, `AppResult<D, E>` monad, `AppError` sealed hierarchy, and error mapping.
+```
 
+## File: android-viewmodel-state-manager/SKILL.md
 
-
-
-
-
-
-
-``n
-## File: android-viewmodel-state-manager\SKILL.md
-
-`markdown
+```markdown
 ---
 name: android-viewmodel-state-manager
 description: >-
@@ -997,19 +987,11 @@ For full code implementations of the above patterns (Multi-Stream Repositories, 
 | 8 | **WhileSubscribed(5_000)** | Always use `SharingStarted.WhileSubscribed(5_000)` on `.stateIn()` to stop cold streams 5s after backgrounding. |
 | 9 | **ViewModel Purity** | Zero `android.*` framework references (no `Context`, `View`, `Bitmap`, `Uri`, or Compose `mutableStateOf` in ViewModel). |
 | 10 | **Explicit DI Constructors** | Declare `savedStateHandle: SavedStateHandle` as a strict, non-default constructor parameter. |
+```
 
+## File: .agents/skills/mvi-architecture/SKILL.md
 
-
-
-
-
-
-
-
-``n
-## File: .agents\skills\mvi-architecture\SKILL.md
-
-`markdown
+```markdown
 ---
 name: mvi-architecture
 description: >-
@@ -1068,12 +1050,11 @@ components:
 ## REFERENCES
 - [ adr-001-rationale-mvi.md ](./references/adr-001-rationale-mvi.md)
 - [ adr-002-rationale.md ](./references/adr-002-rationale.md)
+```
 
+## File: .agents/skills/data-layer/SKILL.md
 
-``n
-## File: .agents\skills\data-layer\SKILL.md
-
-`markdown
+```markdown
 ---
 name: data-layer
 description: >-
@@ -1129,12 +1110,11 @@ modules:
 
 ## REFERENCES
 - [ adr-003-rationale.md ](./references/adr-003-rationale.md)
+```
 
+## File: .agents/skills/ui-navigation/SKILL.md
 
-``n
-## File: .agents\skills\ui-navigation\SKILL.md
-
-`markdown
+```markdown
 ---
 name: ui-navigation
 description: >-
@@ -1196,12 +1176,11 @@ Modal drawer accessible from TopBar menu button or edge swipe on root destinatio
 
 ## REFERENCES
 - [ adr-007-rationale.md ](./references/adr-007-rationale.md)
+```
 
+## File: .agents/skills/ballistic-table/SKILL.md
 
-``n
-## File: .agents\skills\ballistic-table\SKILL.md
-
-`markdown
+```markdown
 ---
 name: ballistic-table
 description: >-
@@ -1346,12 +1325,11 @@ flow:
 
 ## REFERENCES
 - [ adr-006-rationale.md ](./references/adr-006-rationale.md)
+```
 
+## File: .agents/skills/design-system/SKILL.md
 
-``n
-## File: .agents\skills\design-system\SKILL.md
-
-`markdown
+```markdown
 ---
 name: design-system
 description: >-
@@ -1399,12 +1377,11 @@ components:
 
 ## REFERENCES
 - [ adr-001-rationale-textfield.md ](./references/adr-001-rationale-textfield.md)
+```
 
+## File: .agents/skills/favorites-profiles/SKILL.md
 
-``n
-## File: .agents\skills\favorites-profiles\SKILL.md
-
-`markdown
+```markdown
 ---
 name: favorites-profiles
 description: >-
@@ -1549,17 +1526,11 @@ profile:
     type: "string"
     max_length: 300
 ```
+```
 
+## File: .agents/skills/hit-factor/SKILL.md
 
-
-
-
-
-
-``n
-## File: .agents\skills\hit-factor\SKILL.md
-
-`markdown
+```markdown
 ---
 name: hit-factor
 description: >-
@@ -1671,12 +1642,11 @@ equations:
 ## REFERENCES
 - [ adr-009-rationale.md ](./references/adr-009-rationale.md)
 - [ original-feature-plan.md ](./references/original-feature-plan.md)
+```
 
+## File: .agents/skills/settings-prefs/SKILL.md
 
-``n
-## File: .agents\skills\settings-prefs\SKILL.md
-
-`markdown
+```markdown
 ---
 name: settings-prefs
 description: >-
@@ -1765,12 +1735,11 @@ states:
 ## REFERENCES
 - [ adr-004-rationale.md ](./references/adr-004-rationale.md)
 - [ unit-system-full-spec.md ](./references/unit-system-full-spec.md)
+```
 
+## File: .agents/skills/shot-timer/SKILL.md
 
-``n
-## File: .agents\skills\shot-timer\SKILL.md
-
-`markdown
+```markdown
 ---
 name: shot-timer
 description: >-
@@ -1895,12 +1864,11 @@ equations:
 
 ## REFERENCES
 - [ adr-008-rationale.md ](./references/adr-008-rationale.md)
+```
 
+## File: .agents/skills/sniper-mode/SKILL.md
 
-``n
-## File: .agents\skills\sniper-mode\SKILL.md
-
-`markdown
+```markdown
 ---
 name: sniper-mode
 description: >-
@@ -2060,12 +2028,11 @@ equations:
 
 ## REFERENCES
 - [ adr-010-rationale.md ](./references/adr-010-rationale.md)
+```
 
+## File: .agents/skills/target-analysis/SKILL.md
 
-``n
-## File: .agents\skills\target-analysis\SKILL.md
-
-`markdown
+```markdown
 ---
 name: target-analysis
 description: >-
@@ -2162,7 +2129,7 @@ states:
 | `cd_target_undo_back` | `Undo / Back` | Reverts last placed impact or calibration point |
 | `cd_target_zoom_in` | `Zoom In` | Increases canvas zoom magnification |
 | `cd_target_zoom_out` | `Zoom Out` | Decreases canvas zoom magnification |
-| `cd_target_rotate_90` | `Rotate Photo 90Ã‚Â°` |  Rotates target image 90 degrees clockwise |
+| `cd_target_rotate_90` | `Rotate Photo 90°` |  Rotates target image 90 degrees clockwise |
 | `cd_target_manual_crop` | `Manual Crop & Perspective` | Toggles perspective distortion quadrilateral editor |
 | `cd_target_reset_zoom` | `Reset Zoom` | Resets zoom factor and pans back to center |
 | `cd_target_toggle_info` | `Toggle Bottom Info View` | Toggles Group Statistics floating card visibility |
@@ -2206,6 +2173,4 @@ traps:
 
 ## REFERENCES
 - [ adr-005-rationale.md ](./references/adr-005-rationale.md)
-
-
-``n
+```
