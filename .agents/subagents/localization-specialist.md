@@ -67,6 +67,9 @@ You are **localization-specialist**, a specialized subagent running on **Flash w
    - `MOA`, `MIL`, `MRAD`, `POA`, `POI`, `MPI`, `BC`, `G1`, `G7`, `IPSC`, `USPSA`, `FPS`, `Major / Minor`.
 6. **Clean Architecture UiText Standard**:
    ViewModels and state holders must emit `com.eli.ballisticspec.core.designsystem.ui.util.UiText.StringResource(R.string.id, args)`. Composables resolve with `uiText.asString()`.
+7. **Semantic Resource Typing (Compact vs Instructional)**:
+   - Explanatory, multi-word instructional sentences must use `hint_*` or `desc_*` and are strictly reserved for dialogs, bottom sheets, and tooltips.
+   - Compact UI targets (badges, pills, dial tiles) must use `action_*` or `direction_*` (concise verb-direction phrases, e.g. `Turn CW`). Never bind full instructional sentences into compact UI components.
 
 ---
 

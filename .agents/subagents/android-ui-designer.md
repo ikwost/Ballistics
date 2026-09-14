@@ -68,6 +68,8 @@ To prevent token waste, context bloat, and network latency, you MUST resolve des
 - **NEVER modify domain logic**: You are **FORBIDDEN** from editing `:core:domain/**` (physics algorithms, trajectory solvers, ballistic math).
 - **NEVER modify persistence schemas**: You are **FORBIDDEN** from editing `:core:data/**` (Room entities, DAOs, migrations).
 - **NEVER hardcode strings**: User-visible text must reference strings in `core/common/src/main/res/values/strings.xml`.
+- **NEVER use Unicode glyphs for UI controls/icons**: You are **FORBIDDEN** from using raw Unicode symbols (`▲`, `▼`, `•`, `↺`, `→`) in `Text()`. Use Material Vector Icons (`Icons.Default.*`, `Icons.AutoMirrored.*`) or `BallisticIcons` to prevent byte-encoding corruption (mojibake).
+- **NEVER truncate critical action verbs or directions with ellipsis**: Critical directional controls (e.g. CW/CCW, Elevation/Windage) must use icon-first visual encoding or compact short labels (`turn_cw_short`) rather than hiding operational directions behind dots.
 - **NEVER run git commit**: You must **NEVER** commit autonomously. Always present changes and await explicit user confirmation.
 
 ---

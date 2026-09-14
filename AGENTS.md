@@ -155,6 +155,8 @@ To prevent token waste and context pollution, agents MUST adhere to:
 | **Using `>` or `Set-Content` in PowerShell** | PowerShell 5.1 injects UTF-8 BOM or ANSI mojibake. | Use .NET `[System.IO.File]::WriteAllText` with UTF-8 without BOM. |
 | **Omitting `Locale.US` in float formatters** | Causes fatal `NumberFormatException` in European locales. | Always format with `Locale.US` (`String.format(Locale.US, "%.2f", it)`). |
 | **Touching `.kt` during docs tasks** | Collateral mutation of production logic during audits. | Strictly enforce read-only mode on application source code. |
+| **Searching feature `res/` for strings** | Wastes tool turns on non-existent directories; all user strings live in `:core:common`. | Query `core/common/src/main/res/values/strings.xml` directly. |
+| **Invoking nested `powershell.exe` in runner** | Fails with Win32 path resolution error in Windows terminal runner. | Execute cmdlets natively (`Get-ChildItem`, `Select-String`, `& .\scripts\...`). |
 | **Committing without user consent** | Strips human-in-the-loop control over git history. | NEVER run `git commit` automatically. Always present diff and explicitly request user permission before committing. |
 
 ---
@@ -169,6 +171,7 @@ NEVER:
   - "Modify .kt files during documentation auditing."
   - "Invoke ARTEMIS mobile agent automatically without explicit user command."
   - "Run git commit automatically without explicit user agreement."
+  - "Create strings.xml in feature modules; 100% of user-visible strings must reside in :core:common."
 ```
 
 ---
@@ -194,7 +197,12 @@ To prevent context window degradation and token exhaustion, heavy or domain-isol
 2. **Single-Writer Concurrency**: Only one subagent with write permissions executes at any given time to avoid Windows file locks or Gradle daemon contention.
 3. **Workspace Standard**: Subagents execute with `Workspace: 'inherit'` by default to leverage warm Gradle compilation caches.
 4. **Retry Circuit Breaker**: Subagents are capped at a maximum of **3 attempts** to pass their verification gate. On attempt 3 failure, they must execute `git restore <touched_files>` and report failure diagnostics.
-5. **Token Shield Handshake**: Every subagent MUST terminate its execution by returning the standardized `< 200 token` completion block:
+5. **Empirical Delegation Threshold**: Delegate tasks to specialized subagents ONLY when at least one condition holds:
+   - Task spans $>2$ component files across module boundaries.
+   - Requires redesigning a multi-element layout hierarchy or iterative `dump_ui.ps1` visual inspection loops.
+   - Requires specialized domain verification (trajectory solvers, 46-language parity audit).
+   For surgical single-file tweaks ($<2$ files, padding/color adjustments), execute inline to avoid the fixed subagent spawn overhead (~12,000 tokens).
+6. **Token Shield Handshake**: Every subagent MUST terminate its execution by returning the standardized `< 200 token` completion block:
 
 ```markdown
 ### [AGENT_HANDSHAKE_RESPONSE]
