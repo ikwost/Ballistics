@@ -10,7 +10,8 @@ Consult these authoritative files before planning or making changes:
 ## Tooling & Fast Test Execution
 Run commands using the universal cross-shell syntax:
 - **Run Unit Tests**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_test.ps1 -Class <ClassName> -q` (Never run unfiltered `./gradlew test`)
-- **Inspect UI Hierarchy**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/dump_ui.ps1 -Filter '<Keyword>'`
+- **Inspect UI Hierarchy**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/dump_ui.ps1 -Filter '<Keyword>'` (Dual-Engine: `android layout --flat` with ADB XML fallback)
+- **Official Docs & Maven Lookup**: `android docs search '<Query>'` / `android studio version-lookup <libs...>`
 - **Verify Documentation**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/verify_docs.ps1`
 - **On-Demand Mobile Agent (ARTEMIS)**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_artemis.ps1 -Task '<Goal>'` (Strictly ON-DEMAND ONLY, never run automatically)
 

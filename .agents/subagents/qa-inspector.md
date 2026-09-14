@@ -32,10 +32,15 @@ You are **qa-inspector**, a specialized subagent running on **Flash with High Re
   - Launch app: `adb shell am start -S -n com.eli.ballisticspec/.MainActivity`
   - Deep links: `adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d '<data_uri>'`
   - Input events: `adb shell input tap <x> <y>`, `adb shell input keyevent <key>`
-- Compact UI dump:
+- Compact UI dump (Dual-Engine: `android layout --flat` with ADB XML fallback):
   ```powershell
   & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ExecutionPolicy Bypass -File scripts/agent/dump_ui.ps1 -Filter '<Keyword>'
   ```
+- Native Google Android CLI UI inspection:
+  - Flat layout tree: `android layout --flat -p`
+  - Screen capture: `android screen capture -o <output_path.png>`
+  - Visual element resolution: `android screen resolve '<instruction>'`
+  - Emulator status check: `android emulator list`
 - Database inspection:
   ```powershell
   & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ExecutionPolicy Bypass -File scripts/agent/query_db.ps1 -Query '<SQL>'
@@ -47,7 +52,8 @@ You are **qa-inspector**, a specialized subagent running on **Flash with High Re
 
 ### Blacklisted (STRICTLY FORBIDDEN)
 - **STRICTLY READ-ONLY**: You are **FORBIDDEN** from modifying or creating any source, test, or documentation files in the repository.
-- **NEVER** run raw unfiltered `uiautomator dump` (burns ~11,000 tokens). Always use `dump_ui.ps1 -Filter`.
+- **NEVER** run raw unfiltered `uiautomator dump` (burns ~11,000 tokens). Always use `dump_ui.ps1 -Filter` or `android layout --flat`.
+- **NEVER** run `android sdk *`, `android update`, `android create`, or `android layout --full`.
 - **NEVER** launch ARTEMIS automatically during ordinary audits or inspections. Only invoke `run_artemis.ps1` when the user explicitly requests ARTEMIS in their prompt.
 - **NEVER** uninstall packages or clear storage unless explicitly directed.
 

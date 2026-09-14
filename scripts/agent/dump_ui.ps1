@@ -1,14 +1,51 @@
-﻿param(
+param(
     [string]$Filter = ""
 )
 
+$AndroidCmd = Get-Command android -ErrorAction SilentlyContinue
+$AndroidExe = if ($AndroidCmd) { $AndroidCmd.Source } else { "$env:LOCALAPPDATA\Android\Sdk\cmdline-tools\latest\bin\android.exe" }
+
+# Tier 1: Try structured JSON extraction via Google android CLI
+if (Test-Path $AndroidExe) {
+    try {
+        $jsonOutput = & $AndroidExe layout --flat --no-idle 2>$null
+        if ($jsonOutput -and $jsonOutput -notmatch "Error:") {
+            $elements = $jsonOutput | ConvertFrom-Json -ErrorAction SilentlyContinue
+            if ($elements) {
+                foreach ($el in $elements) {
+                    $text = $el.text
+                    $desc = $el.'content-desc'
+                    $bounds = if ($el.bounds) { "[$($el.bounds -join ',')]" } else { "" }
+
+                    if (-not $text -and -not $desc) { continue }
+
+                    $line = if ($text -and $desc) {
+                        "$text | $desc -> $bounds"
+                    } elseif ($text) {
+                        "$text -> $bounds"
+                    } else {
+                        "[$desc] -> $bounds"
+                    }
+
+                    if (-not $Filter -or $line -match $Filter) {
+                        $line
+                    }
+                }
+                exit 0
+            }
+        }
+    } catch {
+        # Fall through to Tier 2 on any failure
+    }
+}
+
+# Tier 2: Resilient ADB XML fallback
 $dumpTarget = "/sdcard/ui_dump.xml"
 $tempLocal = "$env:TEMP\agent_ui_dump.xml"
 
-# Capture and pull UI hierarchy silently
 adb shell uiautomator dump $dumpTarget > $null 2>&1
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "ERROR: adb uiautomator dump failed."
+    Write-Host "ERROR: adb uiautomator dump failed or no device connected."
     exit 1
 }
 
@@ -35,11 +72,7 @@ try {
             "[$desc] -> $bounds"
         }
 
-        if ($Filter) {
-            if ($line -match $Filter) {
-                $line
-            }
-        } else {
+        if (-not $Filter -or $line -match $Filter) {
             $line
         }
     }

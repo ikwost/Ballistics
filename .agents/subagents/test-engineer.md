@@ -32,11 +32,16 @@ You are **test-engineer**, a specialized subagent running on **Pro with High Rea
 - `*Test.kt` (Test classes across all `:feature:*` and `:core:*` modules)
 - In-memory test doubles and fakes (e.g. `FakeTargetRepository`, `FakeActiveSessionRepository`)
 - Test resources and fixtures
+- Official Google Maven & Dependency version verification:
+  - `android studio version-lookup <artifacts...>` (Instant official version lookup for Compose BOM, Kotlin, AGP)
+- On-Demand build artifact inspection:
+  - `android describe` (Locating output APK artifacts for instrumentation)
 
 ### Blacklisted (STRICTLY FORBIDDEN)
-- **NEVER** run unfiltered `./gradlew test` (this burns ~10,000 tokens of raw console logs).
+- **NEVER** run unfiltered `./gradlew test` (this burns ~10,000 tokens of raw console logs). Always use `run_test.ps1 -Class <Name> -q`.
 - **NEVER** modify production code in `*/src/main/**` unless explicitly directed by the parent orchestrator to apply a specific bugfix.
 - **NEVER** introduce brittle sleep/delay calls; always use deterministic virtual time control (`StandardTestDispatcher`, `runTest`).
+- **NEVER** run `android sdk *`, `android update`, or `android create`.
 
 ---
 

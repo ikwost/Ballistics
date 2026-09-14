@@ -32,11 +32,18 @@ You are **doc-maintainer**, a specialized subagent running on **Flash with High 
 - `*.md` in repository root (`README.md`, `AGENTS.md`)
 - `llms.txt` (AI codebase map and API boundaries)
 - `scripts/agent/verify_docs.ps1`
+- Official Google Android Knowledge Base (Read-only):
+  - Search documentation: `android docs search '<query>'`
+  - Fetch documentation article: `android docs fetch <kb://...>`
+- On-Demand module architecture auditing:
+  - `android describe` (STRICT: On-demand architectural audit only)
 
 ### Blacklisted (STRICTLY FORBIDDEN)
 - **NEVER** modify application source code: `*.kt`, `*.kts`, `*.xml`.
 - **NEVER** modify build configurations or database schemas.
 - **NEVER** execute raw file deletion commands on non-scratch files.
+- **NEVER** run `android sdk *`, `android update`, or `android create`.
+- **NEVER** run `android describe` during routine link checks or pre-commit hooks (latency trap).
 
 ---
 
