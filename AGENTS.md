@@ -187,6 +187,7 @@ To prevent context window degradation and token exhaustion, heavy or domain-isol
 | **`ballistics-math-auditor`** | `high` | `pro` (High) | *Never alter trajectory math without benchmark proof.* | @.agents/subagents/ballistics-math-auditor.md | Numerical benchmark test == 0 |
 | **`localization-specialist`** | `medium` | `flash` (High) | *Never add hardcoded strings or mutate strings.xml without verifying parity.* | @.agents/subagents/localization-specialist.md | `& scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q` == 0 |
 | **`artemis-runner`** | `medium` | `flash` (High) | *Strictly on-demand only; never execute unless explicitly commanded by user.* | @.agents/subagents/artemis-runner.md | `& scripts/agent/run_artemis.ps1 -Task '<Task>'` == 0 |
+| **`android-ui-designer`** | `medium` | `pro` (High) | *Enforce M3 tokens & a11y; never touch domain math or commit without consent.* | @.agents/subagents/android-ui-designer.md | `& scripts/agent/verify_docs.ps1` == 0 |
 
 ### Subagent Bootstrap & Delegation Protocol
 1. **On-Demand Registration**: If the required subagent type is not yet registered in the active session, the orchestrator calls `define_subagent` using the system prompt and configuration from `.agents/subagents/<name>.md`.
