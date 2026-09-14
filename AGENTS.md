@@ -155,6 +155,7 @@ To prevent token waste and context pollution, agents MUST adhere to:
 | **Using `>` or `Set-Content` in PowerShell** | PowerShell 5.1 injects UTF-8 BOM or ANSI mojibake. | Use .NET `[System.IO.File]::WriteAllText` with UTF-8 without BOM. |
 | **Omitting `Locale.US` in float formatters** | Causes fatal `NumberFormatException` in European locales. | Always format with `Locale.US` (`String.format(Locale.US, "%.2f", it)`). |
 | **Touching `.kt` during docs tasks** | Collateral mutation of production logic during audits. | Strictly enforce read-only mode on application source code. |
+| **Committing without user consent** | Strips human-in-the-loop control over git history. | NEVER run `git commit` automatically. Always present diff and explicitly request user permission before committing. |
 
 ---
 ## 5. Global Hard Constraints
@@ -163,9 +164,11 @@ To prevent token waste and context pollution, agents MUST adhere to:
 DO:
   - "Enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it) to prevent parsing crashes."
   - "Enforce strict read-only mode on application source code during documentation/audit tasks."
+  - "Always ask for explicit user confirmation before running git commit, presenting a summary of staged changes."
 NEVER:
   - "Modify .kt files during documentation auditing."
   - "Invoke ARTEMIS mobile agent automatically without explicit user command."
+  - "Run git commit automatically without explicit user agreement."
 ```
 
 ---

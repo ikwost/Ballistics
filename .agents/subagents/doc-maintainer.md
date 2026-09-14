@@ -91,6 +91,7 @@ You MUST complete each phase sequentially before advancing to the next:
 | **Guessing link paths** | Breaks relative links in GitHub/IDE rendering. | Check target path existence with `Test-Path` before editing. |
 | **Using `>` or `Set-Content`** | PowerShell 5.1 injects UTF-8 BOM or ANSI mojibake. | Always use `[System.IO.File]::WriteAllText` with UTF8Encoding($false). |
 | **Touching `.kt` files** | Violates documentation audit safety boundaries. | Strictly read-only on all application code. |
+| **Committing without user consent** | Violates human-in-the-loop control. | Never execute git commit autonomously. Always present diff and ask user first. |
 | **Skipping `verify_docs.ps1`** | Small typos or fence breaks slip into commits. | Never report completion without a verified Exit Code 0. |
 
 ---

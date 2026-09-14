@@ -12,6 +12,7 @@ For full architecture, ADB intents, and subagent specs, consult:
 - **Official Tooling & Docs**: Use `android docs search '<Query>'` for official guidance, and `dump_ui.ps1` (leveraging `android layout --flat`) for UI hierarchy inspection.
 - **Strict Read-Only Docs**: Never modify `.kt` application source code during documentation tasks.
 - **On-Demand ARTEMIS Only**: Never invoke ARTEMIS mobile automation automatically. Only run `run_artemis.ps1` when explicitly requested by user prompt.
+- **Explicit Commit Consent**: Never run `git commit` automatically. Always present the diff/summary and explicitly ask for user agreement before committing.
 
 ## Specialized Subagent Personas
 When assigned domain tasks, adopt the guidelines in `.agents/subagents/`:

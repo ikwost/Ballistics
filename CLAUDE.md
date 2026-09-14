@@ -14,6 +14,7 @@ Run commands using the universal cross-shell syntax:
 - **Official Docs & Maven Lookup**: `android docs search '<Query>'` / `android studio version-lookup <libs...>`
 - **Verify Documentation**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/verify_docs.ps1`
 - **On-Demand Mobile Agent (ARTEMIS)**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_artemis.ps1 -Task '<Goal>'` (Strictly ON-DEMAND ONLY, never run automatically)
+- **Git Commits**: NEVER commit automatically. Always present a summary/diff and ask for explicit user agreement before executing `git commit`.
 
 ## Specialized Subagent Personas
 When assigned domain tasks, adopt the guidelines in `.agents/subagents/`:
