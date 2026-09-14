@@ -46,7 +46,7 @@ $docPaths = @(
     "CLAUDE.md",
     ".github\copilot-instructions.md"
 )
-$docFiles = Get-ChildItem -Path $docPaths -Recurse -File -ErrorAction SilentlyContinue
+$docFiles = Get-ChildItem -Path $docPaths -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]tools[\\/]' -and $_.FullName -notmatch '[\\/]\.venv[\\/]' }
 $brokenLinksCount = 0
 
 foreach ($file in $docFiles) {
@@ -87,7 +87,7 @@ $targetPaths = @(
     "CLAUDE.md",
     ".github\copilot-instructions.md"
 )
-$textFiles = Get-ChildItem -Path $targetPaths -Recurse -File -ErrorAction SilentlyContinue
+$textFiles = Get-ChildItem -Path $targetPaths -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]tools[\\/]' -and $_.FullName -notmatch '[\\/]\.venv[\\/]' }
 $hygieneFailures = 0
 $mojibakePattern = '\u00C3[\u0080-\u00FF]|\u00C2[\u0080-\u00FF]|\u00E2\u20AC|\u00E2\u201D|\u00F0\u0178|\u00EF\u00B8|\uFFFD'
 $mojibakeRegex = [regex]$mojibakePattern

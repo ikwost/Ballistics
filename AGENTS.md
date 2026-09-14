@@ -138,8 +138,9 @@ Agent MUST read the corresponding SKILL.md when interacting with these features:
 To prevent token waste and context pollution, agents MUST adhere to:
 1. **Targeted Gradle Testing**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\run_test.ps1 -Class <ClassName> -q`. Never run unfiltered `.\gradlew test` (burns ~10k tokens).
 2. **Compact UI Inspection**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\dump_ui.ps1 -Filter "<Keyword>"`. Never run raw `uiautomator dump` (burns ~11k tokens).
-3. **File Slicing**: Run `grep_search(MatchPerLine=true)` to locate symbols, then call `view_file` with explicit 60-line windows.
-4. **Subagent Research Gates**: Use `invoke_subagent` to explore unfamiliar architectural subsystems spanning >3 packages.
+3. **On-Demand Mobile Automation (ARTEMIS)**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\run_artemis.ps1 -Task "<Goal>"`. Strictly ON-DEMAND ONLY; never invoke automatically without explicit user prompt.
+4. **File Slicing**: Run `grep_search(MatchPerLine=true)` to locate symbols, then call `view_file` with explicit 60-line windows.
+5. **Subagent Research Gates**: Use `invoke_subagent` to explore unfamiliar architectural subsystems spanning >3 packages.
 
 ### Defensive Anti-Patterns (What NOT to Do)
 
@@ -147,6 +148,7 @@ To prevent token waste and context pollution, agents MUST adhere to:
 | :--- | :--- | :--- |
 | **Running unfiltered `./gradlew test`** | Inundates context with 10k+ tokens of Gradle task stdout. | Always pass `-Class <Name> -q` to `run_test.ps1`. |
 | **Running raw `uiautomator dump`** | Burns ~11,000 tokens of raw XML dump per call. | Always pass `-Filter '<Keyword>'` to `dump_ui.ps1`. |
+| **Invoking ARTEMIS autonomously** | Burns token context and device runtime without user consent. | Strictly ON-DEMAND ONLY: Only invoke `run_artemis.ps1` when user explicitly commands it. |
 | **Guessing fixes without reproduction** | Masks root causes and creates regression loops. | Always isolate the failure and write a reproducing test first. |
 | **Using `>` or `Set-Content` in PowerShell** | PowerShell 5.1 injects UTF-8 BOM or ANSI mojibake. | Use .NET `[System.IO.File]::WriteAllText` with UTF-8 without BOM. |
 | **Omitting `Locale.US` in float formatters** | Causes fatal `NumberFormatException` in European locales. | Always format with `Locale.US` (`String.format(Locale.US, "%.2f", it)`). |
@@ -161,6 +163,7 @@ DO:
   - "Enforce strict read-only mode on application source code during documentation/audit tasks."
 NEVER:
   - "Modify .kt files during documentation auditing."
+  - "Invoke ARTEMIS mobile agent automatically without explicit user command."
 ```
 
 ---

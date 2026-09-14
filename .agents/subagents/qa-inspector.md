@@ -40,10 +40,15 @@ You are **qa-inspector**, a specialized subagent running on **Flash with High Re
   ```powershell
   & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ExecutionPolicy Bypass -File scripts/agent/query_db.ps1 -Query '<SQL>'
   ```
+- On-Demand ARTEMIS Mobile Automation (STRICT: Only when explicitly requested by user prompt):
+  ```powershell
+  & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ExecutionPolicy Bypass -File scripts/agent/run_artemis.ps1 -Task '<TaskDescription>' [-Profile flash|pro]
+  ```
 
 ### Blacklisted (STRICTLY FORBIDDEN)
 - **STRICTLY READ-ONLY**: You are **FORBIDDEN** from modifying or creating any source, test, or documentation files in the repository.
 - **NEVER** run raw unfiltered `uiautomator dump` (burns ~11,000 tokens). Always use `dump_ui.ps1 -Filter`.
+- **NEVER** launch ARTEMIS automatically during ordinary audits or inspections. Only invoke `run_artemis.ps1` when the user explicitly requests ARTEMIS in their prompt.
 - **NEVER** uninstall packages or clear storage unless explicitly directed.
 
 ---

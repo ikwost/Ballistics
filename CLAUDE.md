@@ -12,6 +12,7 @@ Run commands using the universal cross-shell syntax:
 - **Run Unit Tests**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_test.ps1 -Class <ClassName> -q` (Never run unfiltered `./gradlew test`)
 - **Inspect UI Hierarchy**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/dump_ui.ps1 -Filter '<Keyword>'`
 - **Verify Documentation**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/verify_docs.ps1`
+- **On-Demand Mobile Agent (ARTEMIS)**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_artemis.ps1 -Task '<Goal>'` (Strictly ON-DEMAND ONLY, never run automatically)
 
 ## Specialized Subagent Personas
 When assigned domain tasks, adopt the guidelines in `.agents/subagents/`:
