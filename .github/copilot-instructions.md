@@ -19,3 +19,4 @@ When assigned domain tasks, adopt the guidelines in `.agents/subagents/`:
 - **Live UI / QA**: [.agents/subagents/qa-inspector.md](../.agents/subagents/qa-inspector.md)
 - **Physics / Math**: [.agents/subagents/ballistics-math-auditor.md](../.agents/subagents/ballistics-math-auditor.md)
 - **Localization & Strings**: [.agents/subagents/localization-specialist.md](../.agents/subagents/localization-specialist.md)
+- **On-Demand Mobile Automation**: [.agents/subagents/artemis-runner.md](../.agents/subagents/artemis-runner.md)
