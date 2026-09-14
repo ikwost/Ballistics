@@ -106,7 +106,14 @@ states:
 | `cd_target_approve_scan` | `Approve Scan & Crop` | Executes homography crop (Requires strictly convex quadrilateral) |
 
 ### Group Statistics Card (`TargetGroupStatsCard`)
-Floating overlay displaying calculated dispersion metrics: Extreme Spread, Mean Radius, Center of Impact (MPI) vs POA, Scope Turret Adjustment Clicks.
+Floating overlay displaying calculated dispersion metrics, digital coaching, and zeroing presets:
+- **Dual Presentation Modes**:
+  - **Collapsed (`CompactMiniHudRow`)**: Default non-intrusive bottom HUD pill with glanceable elevation/windage click pills and extreme spread MOA summary. Tapping expands to the full sheet.
+  - **Expanded (`AnimatedVisibility`)**: Full tactical zeroing sheet constrained to `Modifier.heightIn(max = 390.dp).verticalScroll(rememberScrollState())` to prevent navigation bar clipping.
+- **Interactive Turret Increment (`TurretIncrementBottomSheet`)**: Tapping the turret increment tag opens a bottom sheet to switch between 1/4 MOA, 1/2 MOA, 1/8 MOA, 0.1 MIL, etc.
+- **Group Row Conditional Visibility**: Group color indicator and title are hidden when `showGroupRow == false` (if user has not toggled the multi-group row).
+- **Decoupled MPI vs POA Offsets (`DiagnosticMpiOffsetRow`)**: Displays separate, bounded badges for Y (elevation) and X (windage) offsets to eliminate text collisions.
+- **Dynamic Dial Adaptations (`TurretDialTile`)**: Adapts for scope turrets or AR-15 A2 iron sights with vector directional icons and clean rotational guidance.
 
 ## VALIDATION SCHEMAS
 ```yaml

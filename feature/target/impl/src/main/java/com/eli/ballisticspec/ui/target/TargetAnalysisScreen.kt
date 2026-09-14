@@ -308,7 +308,9 @@ private fun TargetAnalysisSuccessContent(
                     TargetGroupStatsCard(
                         calibration = successState.calibration,
                         activeGroup = successState.activeGroup,
-                        result = successState.result
+                        result = successState.result,
+                        showGroupRow = successState.showGroupRow,
+                        onSelectTurretIncrement = { onAction(TargetAnalysisUiAction.SelectTurretIncrement(it)) }
                     )
                 }
             }

@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Check
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -76,6 +78,7 @@ fun TurretDialTile(
     accentColor: Color,
     modifier: Modifier = Modifier,
     isConfirmed: Boolean = false,
+    isClockwise: Boolean? = null,
     onToggleConfirm: () -> Unit = {}
 ) {
     val haptic = LocalHapticFeedback.current
@@ -119,10 +122,10 @@ fun TurretDialTile(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(horizontal = 8.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Top Knurled Rim Visual Accent
+            // Scope Turret Dial Hash Marks (Cosmetic Detail)
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth(0.6f)
@@ -158,10 +161,11 @@ fun TurretDialTile(
                 text = subtitle.uppercase(),
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                maxLines = 1
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
             // Direction Arrow Indicator & Large Click Digit
             val directionIcon: ImageVector = when (direction) {
@@ -207,39 +211,63 @@ fun TurretDialTile(
                 )
             }
 
-            // Direction Text & Unit
-            val clickLabel = if (direction == TurretDirection.NONE) {
+            // Direction Text
+            val dirText = if (direction == TurretDirection.NONE) {
                 stringResource(R.string.turret_zeroed_title)
             } else {
-                stringResource(R.string.label_clicks_format, kotlin.math.abs(clicks))
+                directionLabel.uppercase()
             }
 
             Text(
-                text = "$directionLabel â€¢ $clickLabel",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
+                text = dirText,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontSize = 11.sp,
+                    letterSpacing = 0.5.sp
+                ),
+                fontWeight = FontWeight.Black,
                 color = accentColor,
                 textAlign = TextAlign.Center,
-                maxLines = 1
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            // Rotational Guidance Badge (e.g. â†º Turn CCW)
+            // Rotational Guidance Badge (e.g. Turn CCW)
             if (rotationalGuide.isNotBlank()) {
                 Surface(
                     shape = RoundedCornerShape(6.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f),
                     modifier = Modifier.padding(vertical = 2.dp)
                 ) {
-                    Text(
-                        text = rotationalGuide,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                        maxLines = 1
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    ) {
+                        if (isClockwise != null) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.RotateRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .size(11.dp)
+                                    .graphicsLayer {
+                                        if (!isClockwise) {
+                                            scaleX = -1f
+                                        }
+                                    }
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                        }
+                        Text(
+                            text = rotationalGuide,
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
 
@@ -248,10 +276,11 @@ fun TurretDialTile(
             // Angular Subtension Text (+1.00 MOA / 1.05 in)
             Text(
                 text = subtensionText,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                 textAlign = TextAlign.Center,
-                maxLines = 1
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
 
             Spacer(modifier = Modifier.height(8.dp))

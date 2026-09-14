@@ -17,18 +17,28 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,7 +67,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.ballisticspec.core.common.R
+import androidx.compose.ui.semantics.Role
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticAnimatedCounter
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTag
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTagVariant
@@ -68,6 +80,7 @@ import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.ShotGroupResult
 import com.eli.ballisticspec.core.model.TargetCalibration
+import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.ui.mapper.displayName
 
 /**
@@ -82,11 +95,14 @@ fun TargetGroupStatsCard(
     calibration: TargetCalibration,
     activeGroup: ShotGroup?,
     result: ShotGroupResult?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showGroupRow: Boolean = false,
+    onSelectTurretIncrement: ((TurretIncrement) -> Unit)? = null
 ) {
-    var isExpanded by remember { mutableStateOf(true) }
+    var isExpanded by remember { mutableStateOf(false) }
     var isElevationConfirmed by remember { mutableStateOf(false) }
     var isWindageConfirmed by remember { mutableStateOf(false) }
+    var showTurretIncrementSheet by remember { mutableStateOf(false) }
 
     val haptic = LocalHapticFeedback.current
     val context = LocalContext.current
@@ -120,22 +136,24 @@ fun TargetGroupStatsCard(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.weight(1f, fill = false)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(10.dp)
-                                .clip(CircleShape)
-                                .background(groupColor)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = groupTitle,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = groupColor,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        if (showGroupRow) {
+                            Box(
+                                modifier = Modifier
+                                    .size(10.dp)
+                                    .clip(CircleShape)
+                                    .background(groupColor)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = groupTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = groupColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                        }
                         BallisticSpecTag(
                             label = stringResource(R.string.label_shots_count, result.shotCount),
                             variant = BallisticSpecTagVariant.TONAL
@@ -147,15 +165,37 @@ fun TargetGroupStatsCard(
                         Surface(
                             shape = RoundedCornerShape(8.dp),
                             color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                            modifier = Modifier.padding(end = 6.dp)
+                            modifier = Modifier
+                                .padding(end = 6.dp)
+                                .clickable(
+                                    enabled = onSelectTurretIncrement != null,
+                                    role = Role.Button,
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        showTurretIncrementSheet = true
+                                    }
+                                )
                         ) {
-                            Text(
-                                text = calibration.turretIncrement.displayName,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                            )
+                            ) {
+                                Text(
+                                    text = calibration.turretIncrement.displayName,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                if (onSelectTurretIncrement != null) {
+                                    Spacer(modifier = Modifier.width(2.dp))
+                                    Icon(
+                                        imageVector = Icons.Default.ArrowDropDown,
+                                        contentDescription = stringResource(R.string.label_turret_clicks),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                }
+                            }
                         }
 
                         // Collapse / Expand Toggle Button
@@ -195,8 +235,14 @@ fun TargetGroupStatsCard(
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut()
                 ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Spacer(modifier = Modifier.height(10.dp))
+                    val scrollState = rememberScrollState()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 390.dp)
+                            .verticalScroll(scrollState)
+                    ) {
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         // 1. Height-Over-Bore (HOB) Trajectory Arc Notice (If applicable)
                         BallisticArcBanner(
@@ -208,7 +254,7 @@ fun TargetGroupStatsCard(
                         )
 
                         if (kotlin.math.abs(result.expectedTrajectoryOffsetInches) >= 0.1f) {
-                            Spacer(modifier = Modifier.height(10.dp))
+                            Spacer(modifier = Modifier.height(8.dp))
                         }
 
                         // 2. Hero Adjustments Section: Perfect Zero OR Dual Turret Dial Tiles
@@ -225,7 +271,7 @@ fun TargetGroupStatsCard(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         // 3. Diagnosis: Mean Point of Impact (MPI) vs Point of Aim (POA) Offset
                         DiagnosticMpiOffsetRow(
@@ -233,7 +279,7 @@ fun TargetGroupStatsCard(
                             unit = calibration.unit
                         )
 
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         // 4. Digital Coach: Dispersion Stringing Diagnostics
                         DigitalCoachBanner(
@@ -243,7 +289,7 @@ fun TargetGroupStatsCard(
                             shotCount = result.shotCount
                         )
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         // 5. Group Dispersion Metrics Grid (Extreme Spread, Mean Radius, Angular MOA)
                         GroupDispersionMetricsGrid(
@@ -251,7 +297,7 @@ fun TargetGroupStatsCard(
                             unit = calibration.unit
                         )
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
 
                         // 6. Quick Action Row: Copy Adjustments & Mark All Dialed
                         Row(
@@ -348,6 +394,17 @@ fun TargetGroupStatsCard(
             }
         }
     }
+
+    if (showTurretIncrementSheet && onSelectTurretIncrement != null) {
+        TurretIncrementBottomSheet(
+            currentIncrement = calibration.turretIncrement,
+            onSelectIncrement = { increment ->
+                onSelectTurretIncrement(increment)
+                showTurretIncrementSheet = false
+            },
+            onDismiss = { showTurretIncrementSheet = false }
+        )
+    }
 }
 
 /**
@@ -374,31 +431,41 @@ private fun CompactMiniHudRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Elevation Pill
-            val elevDir = if (result.elevationClicks >= 0) "â–²" else "â–¼"
             val elevColor = if (result.elevationClicks >= 0) Color(0xFF81C784) else Color(0xFFFFB74D)
+            val elevIcon = if (result.elevationClicks >= 0) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = elevColor.copy(alpha = 0.18f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, elevColor.copy(alpha = 0.4f))
+                color = elevColor.copy(alpha = 0.16f),
+                border = BorderStroke(1.dp, elevColor.copy(alpha = 0.35f))
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Icon(
+                        imageVector = elevIcon,
+                        contentDescription = null,
+                        tint = elevColor,
+                        modifier = Modifier.size(12.dp)
+                    )
+                    Spacer(modifier = Modifier.width(3.dp))
                     Text(
-                        text = "$elevDir ${kotlin.math.abs(result.elevationClicks)}",
-                        style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                        text = kotlin.math.abs(result.elevationClicks).toString(),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontSize = 12.sp,
+                            fontFamily = FontFamily.Monospace
+                        ),
                         fontWeight = FontWeight.Black,
                         color = elevColor
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(3.dp))
                     Text(
                         text = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
                         fontWeight = FontWeight.Bold,
                         color = elevColor
                     )
@@ -406,27 +473,37 @@ private fun CompactMiniHudRow(
             }
 
             // Windage Pill
-            val windDir = if (result.windageClicks >= 0) "â–º" else "â—„"
             val windColor = Color(0xFF64B5F6)
+            val windIcon = if (result.windageClicks >= 0) Icons.AutoMirrored.Filled.ArrowForward else Icons.AutoMirrored.Filled.ArrowBack
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = windColor.copy(alpha = 0.18f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, windColor.copy(alpha = 0.4f))
+                color = windColor.copy(alpha = 0.16f),
+                border = BorderStroke(1.dp, windColor.copy(alpha = 0.35f))
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Icon(
+                        imageVector = windIcon,
+                        contentDescription = null,
+                        tint = windColor,
+                        modifier = Modifier.size(12.dp)
+                    )
+                    Spacer(modifier = Modifier.width(3.dp))
                     Text(
-                        text = "$windDir ${kotlin.math.abs(result.windageClicks)}",
-                        style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                        text = kotlin.math.abs(result.windageClicks).toString(),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontSize = 12.sp,
+                            fontFamily = FontFamily.Monospace
+                        ),
                         fontWeight = FontWeight.Black,
                         color = windColor
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(3.dp))
                     Text(
                         text = if (result.windageClicks >= 0) stringResource(R.string.direction_right) else stringResource(R.string.direction_left),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
                         fontWeight = FontWeight.Bold,
                         color = windColor
                     )
@@ -443,9 +520,11 @@ private fun CompactMiniHudRow(
 
         Text(
             text = "$spreadText (${stringResource(R.string.format_moa_val, result.extremeSpreadMOA)})",
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
@@ -482,10 +561,18 @@ private fun TacticalTurretDialsSection(
         val elevTitle = if (isArIronSights) stringResource(R.string.turret_front_sight_title) else stringResource(R.string.turret_elevation_title)
         val elevSubtitle = if (isArIronSights) stringResource(R.string.turret_front_sight_subtitle) else stringResource(R.string.turret_elevation_subtitle)
 
-        val elevRotationalGuide = if (isArIronSights) {
-            if (elevClicks >= 0) "â†» CW (${stringResource(R.string.a2_front_sight_hint)})" else "â†º CCW (Raise post)"
+        val (elevRotationalGuide, isElevClockwise) = if (isArIronSights) {
+            if (elevClicks >= 0) {
+                stringResource(R.string.turn_cw) to true
+            } else {
+                stringResource(R.string.turn_ccw) to false
+            }
         } else {
-            if (elevClicks >= 0) "â†º ${stringResource(R.string.turn_ccw)}" else "â†» ${stringResource(R.string.turn_cw)}"
+            if (elevClicks >= 0) {
+                stringResource(R.string.turn_ccw) to false
+            } else {
+                stringResource(R.string.turn_cw) to true
+            }
         }
 
         val elevSubtension = if (calibration.unit == MeasurementUnit.INCHES) {
@@ -504,6 +591,7 @@ private fun TacticalTurretDialsSection(
             subtensionText = elevSubtension,
             accentColor = Color(0xFF81C784), // Emerald
             isConfirmed = isElevationConfirmed,
+            isClockwise = isElevClockwise,
             onToggleConfirm = onToggleElevationConfirm,
             modifier = Modifier.weight(1f)
         )
@@ -520,7 +608,11 @@ private fun TacticalTurretDialsSection(
         val windTitle = if (isArIronSights) stringResource(R.string.turret_rear_sight_title) else stringResource(R.string.turret_windage_title)
         val windSubtitle = if (isArIronSights) stringResource(R.string.turret_rear_sight_subtitle) else stringResource(R.string.turret_windage_subtitle)
 
-        val windRotationalGuide = if (windClicks >= 0) "â†º ${stringResource(R.string.turn_ccw)}" else "â†» ${stringResource(R.string.turn_cw)}"
+        val (windRotationalGuide, isWindClockwise) = if (windClicks >= 0) {
+            stringResource(R.string.turn_ccw) to false
+        } else {
+            stringResource(R.string.turn_cw) to true
+        }
 
         val windSubtension = if (calibration.unit == MeasurementUnit.INCHES) {
             "${String.format(java.util.Locale.US, "%+.2f MOA", result.windageOffsetMOA)} (${String.format(java.util.Locale.US, "%.2f\"", kotlin.math.abs(result.meanPointOfImpactXInches))})"
@@ -538,6 +630,7 @@ private fun TacticalTurretDialsSection(
             subtensionText = windSubtension,
             accentColor = Color(0xFF64B5F6), // Sky Cyan
             isConfirmed = isWindageConfirmed,
+            isClockwise = isWindClockwise,
             onToggleConfirm = onToggleWindageConfirm,
             modifier = Modifier.weight(1f)
         )
@@ -572,38 +665,87 @@ private fun DiagnosticMpiOffsetRow(
         if (mpiX >= 0) stringResource(R.string.offset_right, absVal) else stringResource(R.string.offset_left, absVal)
     }
 
+    val yColor = if (mpiY >= 0) Color(0xFF81C784) else Color(0xFFFFB74D)
+    val xColor = Color(0xFF64B5F6)
+
     Surface(
         shape = RoundedCornerShape(10.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.4f),
+        color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.35f),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 10.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = stringResource(R.string.label_mpi_offset),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f, fill = false)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.TrackChanges,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(13.dp)
+                )
+                Spacer(modifier = Modifier.width(5.dp))
+                Text(
+                    text = stringResource(R.string.label_mpi_offset),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
 
-            Text(
-                text = "$yText  â€¢  $xText",
-                style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(4.dp),
+                    color = yColor.copy(alpha = 0.15f)
+                ) {
+                    Text(
+                        text = yText,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 10.sp,
+                            fontFamily = FontFamily.Monospace
+                        ),
+                        fontWeight = FontWeight.Bold,
+                        color = yColor,
+                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(4.dp),
+                    color = xColor.copy(alpha = 0.15f)
+                ) {
+                    Text(
+                        text = xText,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 10.sp,
+                            fontFamily = FontFamily.Monospace
+                        ),
+                        fontWeight = FontWeight.Bold,
+                        color = xColor,
+                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                    )
+                }
+            }
         }
     }
 }
 
 /**
  * Dispersion metrics grid displaying Extreme Spread, Mean Radius, and Angular Spread (MOA/MIL)
- * along with the prestigious â˜… SUB-MOA badge when group size < 1.0 MOA.
+ * along with the prestigious SUB-MOA badge when group size < 1.0 MOA.
  */
 @Composable
 private fun GroupDispersionMetricsGrid(
@@ -714,15 +856,90 @@ private fun buildAdjustmentsReport(
     val windDir = if (result.windageClicks >= 0) "RIGHT" else "LEFT"
 
     return buildString {
-        appendLine("ðŸŽ¯ BallisticSpec ATZ Zero Report: Group $groupName (${result.shotCount} shots)")
-        appendLine("Range: ${calibration.distanceValue.toInt()} ${calibration.distanceUnit.name.lowercase()} â€¢ Turret: $turretName")
-        appendLine("â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€")
-        appendLine("â–² ELEVATION: ${kotlin.math.abs(result.elevationClicks)} CLICKS $elevDir (${String.format(java.util.Locale.US, "%+.2f MOA", result.elevationOffsetMOA)})")
-        appendLine("â–º WINDAGE:   ${kotlin.math.abs(result.windageClicks)} CLICKS $windDir (${String.format(java.util.Locale.US, "%+.2f MOA", result.windageOffsetMOA)})")
-        appendLine("â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€")
+        appendLine("BallisticSpec Target Zero Report: Group $groupName (${result.shotCount} shots)")
+        appendLine("Range: ${calibration.distanceValue.toInt()} ${calibration.distanceUnit.name.lowercase()} | Turret: $turretName")
+        appendLine("----------------------------------------")
+        appendLine("ELEVATION: ${kotlin.math.abs(result.elevationClicks)} CLICKS $elevDir (${String.format(java.util.Locale.US, "%+.2f MOA", result.elevationOffsetMOA)})")
+        appendLine("WINDAGE:   ${kotlin.math.abs(result.windageClicks)} CLICKS $windDir (${String.format(java.util.Locale.US, "%+.2f MOA", result.windageOffsetMOA)})")
+        appendLine("----------------------------------------")
         appendLine("Extreme Spread: ${String.format(java.util.Locale.US, "%.2f in", result.extremeSpreadInches)} (${String.format(java.util.Locale.US, "%.2f MOA", result.extremeSpreadMOA)})")
         if (result.meanRadiusInches > 0.001f) {
             appendLine("Mean Radius:    ${String.format(java.util.Locale.US, "%.3f in", result.meanRadiusInches)}")
+        }
+    }
+}
+
+/**
+ * Bottom sheet picker allowing the user to select scope turret click increment.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun TurretIncrementBottomSheet(
+    currentIncrement: TurretIncrement,
+    onSelectIncrement: (TurretIncrement) -> Unit,
+    onDismiss: () -> Unit
+) {
+    BallisticSpecBottomSheet(
+        onDismissRequest = onDismiss,
+        title = stringResource(R.string.label_turret_clicks)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            TurretIncrement.entries.forEach { option ->
+                val isSelected = option == currentIncrement
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.35f),
+                    border = if (isSelected) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.RadioButton) {
+                            onSelectIncrement(option)
+                        }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = option.displayName,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                            )
+                            val subtext = when (option) {
+                                TurretIncrement.MOA_QUARTER -> "0.25 MOA / click \u2022 0.26 in @ 100 yd"
+                                TurretIncrement.MOA_HALF -> "0.50 MOA / click \u2022 0.52 in @ 100 yd"
+                                TurretIncrement.MOA_EIGHTH -> "0.125 MOA / click \u2022 0.13 in @ 100 yd"
+                                TurretIncrement.MIL_TENTH -> "0.1 MIL / click \u2022 1.0 cm @ 100 m"
+                                TurretIncrement.MIL_HALF_TENTH -> "0.05 MIL / click \u2022 0.5 cm @ 100 m"
+                            }
+                            Text(
+                                text = subtext,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        if (isSelected) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
