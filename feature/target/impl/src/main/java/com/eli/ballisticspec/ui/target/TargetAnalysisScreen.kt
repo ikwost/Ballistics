@@ -3,6 +3,9 @@ package com.eli.ballisticspec.ui.target
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -31,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
 import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.PointF
@@ -301,8 +305,21 @@ private fun TargetAnalysisSuccessContent(
                 val hasShots = successState.impacts.isNotEmpty()
                 this@Column.AnimatedVisibility(
                     visible = successState.showStatsCard && successState.mode == AnalysisMode.MARK_IMPACTS && hasShots && !isBottomProximityActive,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
+                    enter = expandVertically(
+                        animationSpec = BallisticMotion.fastSpatialSpring(),
+                        expandFrom = Alignment.Bottom
+                    ) + fadeIn(
+                        animationSpec = BallisticMotion.fastEffectsSpring()
+                    ),
+                    exit = shrinkVertically(
+                        animationSpec = spring(
+                            stiffness = Spring.StiffnessMedium,
+                            dampingRatio = Spring.DampingRatioNoBouncy
+                        ),
+                        shrinkTowards = Alignment.Bottom
+                    ) + fadeOut(
+                        animationSpec = tween(durationMillis = 100)
+                    ),
                     modifier = Modifier.align(Alignment.BottomCenter)
                 ) {
                     TargetGroupStatsCard(

@@ -37,19 +37,15 @@ import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 fun TurretZeroedBanner(
     modifier: Modifier = Modifier
 ) {
-    val emeraldDark = Color(0xFF1B5E20)
-    val emeraldLight = Color(0xFF2E7D32)
-    val emeraldAccent = Color(0xFF81C784)
-
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        color = Color(0xFF142918),
+        color = MaterialTheme.colorScheme.primaryContainer,
         border = BorderStroke(
             1.5.dp,
-            Brush.horizontalGradient(listOf(emeraldLight, emeraldAccent, emeraldLight))
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
         ),
-        tonalElevation = 4.dp
+        tonalElevation = 2.dp
     ) {
         Row(
             modifier = Modifier
@@ -61,13 +57,13 @@ fun TurretZeroedBanner(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(emeraldDark),
+                    .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = BallisticIcons.CheckCircle,
                     contentDescription = null,
-                    tint = emeraldAccent,
+                    tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(28.dp)
                 )
             }
@@ -80,13 +76,13 @@ fun TurretZeroedBanner(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 0.5.sp,
-                    color = Color.White
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
 
                 Text(
                     text = stringResource(R.string.turret_zeroed_desc),
                     style = MaterialTheme.typography.bodySmall,
-                    color = emeraldAccent.copy(alpha = 0.9f)
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                 )
             }
         }

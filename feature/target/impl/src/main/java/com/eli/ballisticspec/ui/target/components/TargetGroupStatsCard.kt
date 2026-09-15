@@ -3,6 +3,11 @@ package com.eli.ballisticspec.ui.target.components
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -54,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -104,6 +110,15 @@ fun TargetGroupStatsCard(
     var isWindageConfirmed by remember { mutableStateOf(false) }
     var showTurretIncrementSheet by remember { mutableStateOf(false) }
 
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (isExpanded) 180f else 0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "chevronRotation"
+    )
+
     val haptic = LocalHapticFeedback.current
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
@@ -111,8 +126,13 @@ fun TargetGroupStatsCard(
     BallisticSpecCard(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 6.dp)
-            .animateContentSize(animationSpec = BallisticMotion.telegramSpatialSpring()),
+            .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 12.dp)
+            .animateContentSize(
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMedium
+                )
+            ),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
         if (result != null) {
@@ -123,7 +143,17 @@ fun TargetGroupStatsCard(
             ) {
                 // Top Header Row: Group Name & Shot Count & Mode Toggle
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            role = Role.Button,
+                            onClickLabel = if (isExpanded) stringResource(R.string.btn_collapse_details) else stringResource(R.string.btn_expand_details)
+                        ) {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            isExpanded = !isExpanded
+                        },
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -207,9 +237,10 @@ fun TargetGroupStatsCard(
                             modifier = Modifier.size(28.dp)
                         ) {
                             Icon(
-                                imageVector = if (isExpanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                                imageVector = Icons.Default.KeyboardArrowUp,
                                 contentDescription = if (isExpanded) stringResource(R.string.btn_collapse_details) else stringResource(R.string.btn_expand_details),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.rotate(chevronRotation)
                             )
                         }
                     }
@@ -218,13 +249,35 @@ fun TargetGroupStatsCard(
                 // ==========================================
                 // COMPACT MINI HUD PILL (WHEN COLLAPSED)
                 // ==========================================
-                if (!isExpanded) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    CompactMiniHudRow(
-                        result = result,
-                        calibration = calibration,
-                        onExpand = { isExpanded = true }
+                AnimatedVisibility(
+                    visible = !isExpanded,
+                    enter = expandVertically(
+                        animationSpec = spring(
+                            stiffness = Spring.StiffnessMedium,
+                            dampingRatio = Spring.DampingRatioNoBouncy
+                        ),
+                        expandFrom = Alignment.Top
+                    ) + fadeIn(
+                        animationSpec = tween(durationMillis = 120, delayMillis = 40)
+                    ),
+                    exit = shrinkVertically(
+                        animationSpec = spring(
+                            stiffness = 1800f,
+                            dampingRatio = Spring.DampingRatioNoBouncy
+                        ),
+                        shrinkTowards = Alignment.Top
+                    ) + fadeOut(
+                        animationSpec = tween(durationMillis = 80)
                     )
+                ) {
+                    Column {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        CompactMiniHudRow(
+                            result = result,
+                            calibration = calibration,
+                            onExpand = { isExpanded = true }
+                        )
+                    }
                 }
 
                 // ==========================================
@@ -232,8 +285,24 @@ fun TargetGroupStatsCard(
                 // ==========================================
                 AnimatedVisibility(
                     visible = isExpanded,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut()
+                    enter = expandVertically(
+                        animationSpec = spring(
+                            stiffness = Spring.StiffnessMedium,
+                            dampingRatio = Spring.DampingRatioNoBouncy
+                        ),
+                        expandFrom = Alignment.Top
+                    ) + fadeIn(
+                        animationSpec = tween(durationMillis = 150)
+                    ),
+                    exit = shrinkVertically(
+                        animationSpec = spring(
+                            stiffness = 1800f,
+                            dampingRatio = Spring.DampingRatioNoBouncy
+                        ),
+                        shrinkTowards = Alignment.Top
+                    ) + fadeOut(
+                        animationSpec = tween(durationMillis = 100, easing = FastOutLinearInEasing)
+                    )
                 ) {
                     val scrollState = rememberScrollState()
                     Column(
@@ -349,8 +418,8 @@ fun TargetGroupStatsCard(
                                 shape = RoundedCornerShape(10.dp),
                                 colors = if (allDialed) {
                                     ButtonDefaults.filledTonalButtonColors(
-                                        containerColor = Color(0xFF2E7D32),
-                                        contentColor = Color.White
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
                                     )
                                 } else {
                                     ButtonDefaults.filledTonalButtonColors()
@@ -370,6 +439,8 @@ fun TargetGroupStatsCard(
                                 )
                             }
                         }
+
+                        Spacer(modifier = Modifier.height(4.dp))
                     }
                 }
             }
@@ -430,83 +501,110 @@ private fun CompactMiniHudRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Elevation Pill
-            val elevColor = if (result.elevationClicks >= 0) Color(0xFF81C784) else Color(0xFFFFB74D)
-            val elevIcon = if (result.elevationClicks >= 0) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward
+        if (result.elevationClicks == 0 && result.windageClicks == 0) {
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = elevColor.copy(alpha = 0.16f),
-                border = BorderStroke(1.dp, elevColor.copy(alpha = 0.35f))
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = elevIcon,
+                        imageVector = Icons.Default.Check,
                         contentDescription = null,
-                        tint = elevColor,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(12.dp)
                     )
-                    Spacer(modifier = Modifier.width(3.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = kotlin.math.abs(result.elevationClicks).toString(),
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 12.sp,
-                            fontFamily = FontFamily.Monospace
-                        ),
-                        fontWeight = FontWeight.Black,
-                        color = elevColor
-                    )
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text(
-                        text = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                        text = stringResource(R.string.turret_zeroed_title),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                         fontWeight = FontWeight.Bold,
-                        color = elevColor
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
-
-            // Windage Pill
-            val windColor = Color(0xFF64B5F6)
-            val windIcon = if (result.windageClicks >= 0) Icons.AutoMirrored.Filled.ArrowForward else Icons.AutoMirrored.Filled.ArrowBack
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = windColor.copy(alpha = 0.16f),
-                border = BorderStroke(1.dp, windColor.copy(alpha = 0.35f))
+        } else {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                // Elevation Pill
+                val elevColor = if (result.elevationClicks >= 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
+                val elevIcon = if (result.elevationClicks >= 0) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = elevColor.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, elevColor.copy(alpha = 0.35f))
                 ) {
-                    Icon(
-                        imageVector = windIcon,
-                        contentDescription = null,
-                        tint = windColor,
-                        modifier = Modifier.size(12.dp)
-                    )
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text(
-                        text = kotlin.math.abs(result.windageClicks).toString(),
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 12.sp,
-                            fontFamily = FontFamily.Monospace
-                        ),
-                        fontWeight = FontWeight.Black,
-                        color = windColor
-                    )
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text(
-                        text = if (result.windageClicks >= 0) stringResource(R.string.direction_right) else stringResource(R.string.direction_left),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
-                        fontWeight = FontWeight.Bold,
-                        color = windColor
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = elevIcon,
+                            contentDescription = null,
+                            tint = elevColor,
+                            modifier = Modifier.size(12.dp)
+                        )
+                        Spacer(modifier = Modifier.width(3.dp))
+                        Text(
+                            text = kotlin.math.abs(result.elevationClicks).toString(),
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontSize = 12.sp,
+                                fontFamily = FontFamily.Monospace
+                            ),
+                            fontWeight = FontWeight.Black,
+                            color = elevColor
+                        )
+                        Spacer(modifier = Modifier.width(3.dp))
+                        Text(
+                            text = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                            fontWeight = FontWeight.Bold,
+                            color = elevColor
+                        )
+                    }
+                }
+
+                // Windage Pill
+                val windColor = MaterialTheme.colorScheme.secondary
+                val windIcon = if (result.windageClicks >= 0) Icons.AutoMirrored.Filled.ArrowForward else Icons.AutoMirrored.Filled.ArrowBack
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = windColor.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, windColor.copy(alpha = 0.35f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = windIcon,
+                            contentDescription = null,
+                            tint = windColor,
+                            modifier = Modifier.size(12.dp)
+                        )
+                        Spacer(modifier = Modifier.width(3.dp))
+                        Text(
+                            text = kotlin.math.abs(result.windageClicks).toString(),
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontSize = 12.sp,
+                                fontFamily = FontFamily.Monospace
+                            ),
+                            fontWeight = FontWeight.Black,
+                            color = windColor
+                        )
+                        Spacer(modifier = Modifier.width(3.dp))
+                        Text(
+                            text = if (result.windageClicks >= 0) stringResource(R.string.direction_right) else stringResource(R.string.direction_left),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                            fontWeight = FontWeight.Bold,
+                            color = windColor
+                        )
+                    }
                 }
             }
         }
@@ -589,7 +687,7 @@ private fun TacticalTurretDialsSection(
             directionLabel = elevDirLabel,
             rotationalGuide = elevRotationalGuide,
             subtensionText = elevSubtension,
-            accentColor = Color(0xFF81C784), // Emerald
+            accentColor = MaterialTheme.colorScheme.primary,
             isConfirmed = isElevationConfirmed,
             isClockwise = isElevClockwise,
             onToggleConfirm = onToggleElevationConfirm,
@@ -628,7 +726,7 @@ private fun TacticalTurretDialsSection(
             directionLabel = windDirLabel,
             rotationalGuide = windRotationalGuide,
             subtensionText = windSubtension,
-            accentColor = Color(0xFF64B5F6), // Sky Cyan
+            accentColor = MaterialTheme.colorScheme.secondary,
             isConfirmed = isWindageConfirmed,
             isClockwise = isWindClockwise,
             onToggleConfirm = onToggleWindageConfirm,
@@ -665,8 +763,8 @@ private fun DiagnosticMpiOffsetRow(
         if (mpiX >= 0) stringResource(R.string.offset_right, absVal) else stringResource(R.string.offset_left, absVal)
     }
 
-    val yColor = if (mpiY >= 0) Color(0xFF81C784) else Color(0xFFFFB74D)
-    val xColor = Color(0xFF64B5F6)
+    val yColor = if (mpiY >= 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
+    val xColor = MaterialTheme.colorScheme.secondary
 
     Surface(
         shape = RoundedCornerShape(10.dp),

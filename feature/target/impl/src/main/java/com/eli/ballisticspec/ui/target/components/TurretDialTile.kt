@@ -86,7 +86,7 @@ fun TurretDialTile(
 
     val containerColor by animateColorAsState(
         targetValue = if (isConfirmed) {
-            MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.85f)
+            MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f)
         } else {
             MaterialTheme.colorScheme.surfaceContainerHigh
         },
@@ -96,7 +96,7 @@ fun TurretDialTile(
 
     val borderColor by animateColorAsState(
         targetValue = if (isConfirmed) {
-            Color(0xFF4CAF50).copy(alpha = 0.6f)
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
         } else {
             accentColor.copy(alpha = 0.35f)
         },
@@ -152,7 +152,7 @@ fun TurretDialTile(
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 1.sp,
-                color = if (isConfirmed) Color(0xFF81C784) else accentColor,
+                color = if (isConfirmed) MaterialTheme.colorScheme.primary else accentColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -185,13 +185,13 @@ fun TurretDialTile(
                         modifier = Modifier
                             .size(28.dp)
                             .clip(CircleShape)
-                            .background(accentColor.copy(alpha = 0.18f)),
+                            .background(if (isConfirmed) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.18f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = directionIcon,
                             contentDescription = directionLabel,
-                            tint = accentColor,
+                            tint = if (isConfirmed) MaterialTheme.colorScheme.primary else accentColor,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -207,7 +207,7 @@ fun TurretDialTile(
                         fontFamily = FontFamily.Monospace
                     ),
                     fontWeight = FontWeight.Black,
-                    color = if (isConfirmed) Color(0xFFE8F5E9) else MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
 
@@ -225,7 +225,7 @@ fun TurretDialTile(
                     letterSpacing = 0.5.sp
                 ),
                 fontWeight = FontWeight.Black,
-                color = accentColor,
+                color = if (isConfirmed) MaterialTheme.colorScheme.primary else accentColor,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -288,11 +288,11 @@ fun TurretDialTile(
             // Interactive Confirm / Dialed Toggle Pill
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = if (isConfirmed) Color(0xFF2E7D32) else MaterialTheme.colorScheme.surfaceContainerHighest,
-                contentColor = if (isConfirmed) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (isConfirmed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+                contentColor = if (isConfirmed) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                 border = BorderStroke(
                     1.dp,
-                    if (isConfirmed) Color(0xFF4CAF50) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                    if (isConfirmed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                 ),
                 modifier = Modifier.fillMaxWidth()
             ) {
