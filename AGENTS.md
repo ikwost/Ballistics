@@ -26,7 +26,9 @@ adb_commands:
   send_system_back: "adb shell input keyevent 4"
   dump_ui_hierarchy: "& .\\scripts\\agent\\dump_ui.ps1"
   dump_ui_filtered: "& .\\scripts\\agent\\dump_ui.ps1 -Filter '%s'"
-  capture_screenshot: "adb exec-out screencap -p > screenshot.png"
+  tap_and_capture: "& .\\scripts\\agent\\tap_and_capture.ps1 -Filter '%s' -Output '%s'"
+  tap_and_capture_xy: "& .\\scripts\\agent\\tap_and_capture.ps1 -X %d -Y %d -Output '%s'"
+  capture_screenshot: "& .\\scripts\\agent\\tap_and_capture.ps1 -Output '%s'"
   input_text: "adb shell input text '%s'"
   tap_coordinates: "adb shell input tap %d %d"
   drag_coordinates: "adb shell input draganddrop %d %d %d %d %d"
@@ -158,6 +160,9 @@ To prevent token waste and context pollution, agents MUST adhere to:
 | **Searching feature `res/` for strings** | Wastes tool turns on non-existent directories; all user strings live in `:core:common`. | Query `core/common/src/main/res/values/strings.xml` directly. |
 | **Invoking nested `powershell.exe` in runner** | Fails with Win32 path resolution error in Windows terminal runner. | Execute cmdlets natively (`Get-ChildItem`, `Select-String`, `& .\scripts\...`). |
 | **Committing without user consent** | Strips human-in-the-loop control over git history. | NEVER run `git commit` automatically. Always present diff and explicitly request user permission before committing. |
+| **Guessing UI tap coordinates visually** | Misplaces taps by 50-200px, requiring 3-5 trial turns. | Always query `dump_ui.ps1 -Filter '<Keyword>'` before issuing `adb shell input tap`. |
+| **Piping screencap stdout in PowerShell** | Corrupts PNG binary header with UTF-16 BOM. | Always use `adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png s.png`. |
+| **Disregarding Canvas hit-test radius** | Drops concentric POI taps into drag mode. | Keep automated POI taps separated by > 77px (at 1.0x zoom) or inject test fixture. |
 
 ---
 ## 5. Global Hard Constraints

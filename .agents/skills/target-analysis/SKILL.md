@@ -133,15 +133,40 @@ traps:
     symptom: "Approving perspective crop with crossing/concave handles causes matrix inversion singularity or distorted images."
     remedy: "Validate that quadrilateral.isConvex && isOrdered && area > minArea && !matrix.isSingular() == true before executing homography transformation."
 ```
+## AUTOMATION & GESTURE INVARIANTS
 
+### Stepper State Machine & Precondition Guards
+Target Analysis enforces a strict sequential state progression. Direct tab navigation to downstream steps is rejected by the domain use case (`ValidateAnalysisModeTransitionUseCase`):
 
+1. **Step 1: Calibration (`AnalysisMode.CALIBRATE_SCALE`)**:
+   - Requires 2 distinct reference markers placed on the canvas (`referenceP1` and `referenceP2`).
+   - Tapping "2. Aim Point" or "3. Mark Shots" before scale is calibrated triggers `AppSnackbar.Target.CalibrateScaleFirst` and is discarded.
+   - Forward Transition: Tap `Next: Aim Point` (`dump_ui.ps1 -Filter "Next: Aim Point"`).
 
+2. **Step 2: Aim Point (`AnalysisMode.SET_AIM_POINT`)**:
+   - Requires placing 1 Point of Aim (`activeGroup.aimPoint`).
+   - Tapping "3. Mark Shots" before POA is placed triggers `AppSnackbar.Target.SetAimPointFirst` and is discarded.
+   - Forward Transition: Tap `Next: Mark Shots` (`dump_ui.ps1 -Filter "Next: Mark Shots"`).
 
+3. **Step 3: Shot Marking (`AnalysisMode.MARK_IMPACTS`)**:
+   - Requires placing >= 1 bullet hole (`POI`).
+   - Group dispersion statistics and turret elevation/windage click hints activate on `shots.size >= 1`.
 
+---
 
+### Canvas Euclidean Hit-Testing & Pointer Deduplication
+The canvas pointer detector in `TargetCanvasGestureHandler.kt` evaluates Euclidean distance against existing markers using `TargetZoomMetrics`:
+- `handleHitRadius = (72f / zoomScale).coerceAtLeast(32f)` pixels.
+- **Hit-Test Trapping**: Touching within `handleHitRadius` of any existing marker activates drag-repositioning (`dragImpactIndex = hitIdx`) and suppresses `onTap` event emission.
+- **Placing Concentric / Zeroed Shots**: When simulating zeroed shot clusters via automated taps, subsequent POI taps must be offset by > `handleHitRadius + 5px` (~77px at 1.0x zoom) to register as distinct shots rather than selecting the first shot.
 
+---
 
-
+### System PhotoPicker Navigation (Pixel 10 Pro XL / 1344 x 2992)
+When loading photos through the Android system PhotoPicker:
+1. Tap `Add Target Photo` -> `Gallery` (`[160, 2220][640, 2330]`).
+2. In PhotoPicker modal, tapping a thumbnail marks it as selected (`Preview` state).
+3. To confirm selection, tap the bottom-right **`Done`** pill at `[1014, 2715][1270, 2820]` (center `x=1142, y=2767`). Do NOT tap below `x=900` as this toggles the non-confirming "Preview" button.
 
 ## REFERENCES
 - [ adr-005-rationale.md ](./references/adr-005-rationale.md)

@@ -25,7 +25,7 @@ This project relies on standard Modern Android Development patterns. When workin
 ```yaml
 DO:
   - "Orchestrate navigation via androidx.navigation3 (NavDisplay, entryProvider, rememberNavBackStack) inside AppScreenNavigation.kt."
-  - "Implement NavKey and annotate with @Serializable for all navigation keys inside AppDestinations."
+  - "Implement NavKey and annotate with @Serializable for all navigation keys inside AppDestinations (located in :app at app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt)."
   - "Expose top-level destinations and screen routes via :feature:<name>:api modules."
   - "Resolve external deep links (app://ballistics, app://target) before Composable composition via AppDestinations.fromIntent(intent)."
   - "Use centralized motion specs from BallisticMotion for screen transitions (e.g. slideForward/slideBack, slideUpOverlay)."
