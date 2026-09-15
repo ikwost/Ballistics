@@ -63,6 +63,7 @@ states:
 | | `turret_unit_override_label` | `Scope Click Unit` | `1/4 MOA` vs `0.1 MIL` |
 | | `velocity_unit_override_label` | `Velocity / Speed Unit` | `Feet/sec (fps)` vs `Meters/sec (m/s)` |
 | | `hide_inline_metric_buttons_label` | `Hide Main Screen Metric Buttons` | Switch toggle (Cleaner UI) |
+| | `weight_unit_override_label` | `Bullet Weight Unit` | `Grains (gr)` vs `Grams (g)` |
 | **Top Bar Customization** | `customize_top_bar_label` | `Customize Top Bar Shortcuts` | Opens `CustomizeTopBarDialog` (Reorder / Select top 3) |
 | **Canvas Visual Style** | `calibration_dot_style_title` | `Calibration Dot Style` | Dot shape picker |
 | | `calibration_dot_color_title` | `Calibration Dot Color` | Primary color palette picker |

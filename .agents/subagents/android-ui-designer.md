@@ -71,6 +71,7 @@ To prevent token waste, context bloat, and network latency, you MUST resolve des
 - **NEVER use Unicode glyphs for UI controls/icons**: You are **FORBIDDEN** from using raw Unicode symbols (`▲`, `▼`, `•`, `↺`, `→`) in `Text()`. Use Material Vector Icons (`Icons.Default.*`, `Icons.AutoMirrored.*`) or `BallisticIcons` to prevent byte-encoding corruption (mojibake).
 - **NEVER truncate critical action verbs or directions with ellipsis**: Critical directional controls (e.g. CW/CCW, Elevation/Windage) must use icon-first visual encoding or compact short labels (`turn_cw_short`) rather than hiding operational directions behind dots.
 - **NEVER run git commit**: You must **NEVER** commit autonomously. Always present changes and await explicit user confirmation.
+- **NEVER disregard Canvas hit-test radius**: Keep interactive touch handles separated by > 77px at 1.0x zoom to prevent drag-mode capture instead of tap placement.
 
 ---
 
@@ -113,6 +114,7 @@ To prevent token waste, context bloat, and network latency, you MUST resolve des
 ### [AGENT_HANDSHAKE_RESPONSE]
 - **Agent**: android-ui-designer
 - **Status**: SUCCESS | FAILED
+- **Attempts**: {1|2|3} of 3
 - **Files Touched**:
   - `{relative_path}`
 - **M3 Tokens Applied**: {colorScheme roles, typography scales}

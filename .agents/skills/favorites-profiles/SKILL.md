@@ -105,6 +105,12 @@ states:
 | `discard_changes_title` | `Discard Unsaved Changes?` | Dialog on back press with unsaved changes |
 
 ## VALIDATION SCHEMAS
+> [!IMPORTANT]
+> Per the **SI Unit Normalization Invariant** (see `settings-prefs/references/unit-system-full-spec.md` §7),
+> all Room DB entities store values strictly in SI base units (m/s, meters, kilograms).
+> The bounds below define **UI-layer input validation** ranges for both Imperial and Metric presentations.
+> Conversion to SI occurs at the `:feature` → `:core:data` boundary before persistence.
+
 ```yaml
 profile:
   profile_name:
@@ -113,31 +119,34 @@ profile:
     min_length: 1
     max_length: 50
     unique: true
-  bullet_grain:
+  bullet_weight_grams:
     type: "float"
-    min: 1.0
-    max: 1000.0
-    unit: "gr"
+    min: 0.065        # ~1 grain
+    max: 64.8          # ~1000 grains
+    unit: "g (SI)"
+    ui_input_bounds:
+      imperial: { min: 1.0, max: 1000.0, unit: "gr" }
+      metric:   { min: 0.065, max: 64.8, unit: "g" }
   ballistic_coefficient_g1:
     type: "float"
     min: 0.001
     max: 1.500
-  muzzle_velocity_fps:
-    type: "float"
-    min: 100.0
-    max: 5000.0
-  muzzle_velocity_mps:
+  muzzle_velocity_ms:
     type: "float"
     min: 30.0
     max: 1524.0
-  zero_distance_yards:
-    type: "int"
-    min: 1
-    max: 3000
-  zero_distance_meters:
-    type: "int"
-    min: 1
-    max: 2743
+    unit: "m/s (SI)"
+    ui_input_bounds:
+      imperial: { min: 100.0, max: 5000.0, unit: "fps" }
+      metric:   { min: 30.0, max: 1524.0, unit: "m/s" }
+  zero_distance_m:
+    type: "float"
+    min: 0.9144        # ~1 yard
+    max: 2743.2
+    unit: "m (SI)"
+    ui_input_bounds:
+      imperial: { min: 1, max: 3000, unit: "yd" }
+      metric:   { min: 1, max: 2743, unit: "m" }
   notes:
     type: "string"
     max_length: 300

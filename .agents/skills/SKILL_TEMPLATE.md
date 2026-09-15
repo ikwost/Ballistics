@@ -18,6 +18,11 @@ metadata:
   primary_adr: "ADR-0XX"
 ```
 
+## TIER 2 PLATFORM INHERITANCE
+This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
+- **`android-architecture`**
+- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+
 ## HARD CONSTRAINTS
 ```yaml
 DO:
@@ -37,16 +42,18 @@ states:
 ```
 
 ## VIEW HIERARCHY
-| Machine ID | Semantic Context | Event | Preconditions |
-|:---|:---|:---|:---|
+| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
+|:---|:---|:---|
 
 ## VALIDATION SCHEMAS
 ```yaml
 field_name:
   type: "<type>"
-  bounds: [min, max]
+  min: <value>
+  max: <value>
   default: <value>
-  error_res: "<string_res_key>"
+  unit: "<unit>"
+  error_message_res: "<string_res_key>"
 ```
 
 ## PHYSICS & MATH
@@ -57,15 +64,12 @@ equations:
     bounds: {min: x, max: y}
 ```
 
-## FORBIDDEN PATTERNS
+## COMPONENTS
 ```yaml
-traps:
-  - id: "TRAP_XXX"
-    trigger: "<cause>"
-    symptom: "<failure>"
-    remedy: "<fix>"
+components:
+  - id: "<ComponentName>"
+    description: "<purpose and behavior>"
 ```
 
-## CODE MAP
-| Layer | File | Key Symbols |
-|:---|:---|:---|
+## REFERENCES
+- [ adr-0XX-rationale.md ](./references/adr-0XX-rationale.md)

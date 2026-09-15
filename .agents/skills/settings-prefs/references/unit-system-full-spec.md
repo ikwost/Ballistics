@@ -12,9 +12,9 @@ last_updated: "2026-08-28"
 
 ## 1. Overview & Core Philosophy
 
-BallisticSpec uses a **4-Dimensional Orthogonal Unit System** with a **Single Source of Truth (Proto DataStore)**.
+BallisticSpec uses a **5-Dimensional Orthogonal Unit System** with a **Single Source of Truth (Proto DataStore)**.
 
-Unlike legacy architectures that treat units as a monolithic `isMetric: Boolean` flag, BallisticSpec decouples measurement units into four independent physical dimensions. This allows shooters to configure hybrid setups (e.g., Metric distance with Imperial scope clicks or Imperial bullet diameters) without unexpected side effects.
+Unlike legacy architectures that treat units as a monolithic `isMetric: Boolean` flag, BallisticSpec decouples measurement units into five independent physical dimensions. This allows shooters to configure hybrid setups (e.g., Metric distance with Imperial scope clicks or Imperial bullet diameters) without unexpected side effects.
 
 ```text
                       +-----------------------------------------+
@@ -24,6 +24,7 @@ Unlike legacy architectures that treat units as a monolithic `isMetric: Boolean`
                       | • distanceUnit:    YARDS | METERS       |
                       | • turretIncrement: MOA (1/4, 1/2) | MIL |
                       | • velocityUnit:    FPS | M/S            |
+                      | • weightUnit:      GRAINS | GRAMS       |
                       +-----------------------------------------+
 ```
 
@@ -62,6 +63,7 @@ Whenever a global unit change occurs, the `UserSettingsRepository` (Proto DataSt
 | **Distance Unit** | `DistanceUnit` | `YARDS` (`"yd"`), `METERS` (`"m"`) | • Target distance parameter chip (`label_target_distance`)<br>• Zero distance parameter chip (`optic_zero_distance`)<br>• Range labels in dropdown presets (`100 yd`, `50 m`)<br>• Ballistics Trajectory step ranges |
 | **Turret Increment** | `TurretIncrement` | `MOA_QUARTER` (0.25 MOA),<br>`MOA_HALF` (0.5 MOA),<br>`MOA_EIGHTH` (0.125 MOA),<br>`MIL_TENTH` (0.1 MIL),<br>`MIL_HALF_TENTH` (0.05 MIL) | • Turret clicks dropdown in Target Analysis (`label_turret_clicks`)<br>• Group Statistics Card turret correction (`UP/DOWN/LEFT/RIGHT` clicks calculation)<br>• Ballistics Drop Table scope click column |
 | **Velocity Unit** | `VelocityUnit` | `FEET_PER_SECOND` (`"fps"`),<br>`METERS_PER_SECOND` (`"m/s"`) | • Profile muzzle velocity input field<br>• Trajectory simulation velocity column<br>• Energy calculation basis |
+| **Weight Unit** | `WeightUnit` | `GRAINS` (`"gr"`),<br>`GRAMS` (`"g"`) | • Profile bullet weight input field (`label_bullet_grain`)<br>• Ballistic solver projectile mass<br>• Energy calculation (KE = ½mv²) |
 
 ---
 

@@ -2,7 +2,7 @@
 name: design-system
 description: >-
   Use when implementing, debugging, or modifying Material 3 components, atomic
-  design tokens, BaseTextField (Move BaseTextField and bidirectional ballistic numerical behavior to :core:ui or :feature:ballistics), Canvas math, or numerical formatting.
+  design tokens, BaseTextField bidirectional numerical behavior, Canvas math, or numerical formatting.
 ---
 
 # Design System
@@ -32,8 +32,8 @@ NEVER:
 ## COMPONENTS
 ```yaml
 components:
-  - id: "BaseTextField (Move BaseTextField and bidirectional ballistic numerical behavior to :core:ui or :feature:ballistics)"
-    description: "Bidirectional Compose State Synchronization for numerical inputs."
+  - id: "BaseTextField"
+    description: "Bidirectional Compose State Synchronization for numerical inputs. Uses TextFieldState for async-safe cursor behavior."
   - id: "BallisticSpecDialog"
     description: "Shared dialog component."
 ```

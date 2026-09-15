@@ -11,6 +11,10 @@ workspace: inherit
 enable_write_tools: true
 enable_subagent_tools: false
 enable_mcp_tools: false
+skills:
+  - mvi-architecture
+  - data-layer
+  - settings-prefs
 ```
 
 ## The Iron Law

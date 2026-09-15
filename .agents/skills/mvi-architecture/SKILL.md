@@ -49,6 +49,18 @@ components:
     description: "Two-tier reactive streams combine long-lived repository flows with user actions via combine, map, and stateIn."
   - id: "Aggregated Feature Use Cases"
     description: "Related use cases are bundled into an immutable holder class per feature to simplify constructor injection and testing."
+
+dependency_injection:
+  framework: "Koin (koin-android, koin-androidx-compose)"
+  assembly_point: ":app/AppModule.kt"
+  patterns:
+    - "Declare module-scoped Koin modules in each :feature:*:impl module."
+    - "Use constructor injection for ViewModels, UseCases, and Repositories."
+    - "Bind repository interfaces (:core:domain) to implementations (:core:data) via single<Interface> { Impl() }."
+    - "Use viewModelOf() factory for ViewModel declarations."
+  forbidden:
+    - "Never use Hilt or manual DI — Koin is the sole canonical DI framework."
+    - "Never inject Android Context into ViewModels; use Koin's androidContext() only in :core:data and :app."
 ```
 
 

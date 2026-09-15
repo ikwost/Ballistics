@@ -42,6 +42,25 @@ NEVER:
   - "Initiate ShotTimerService from the background."
 ```
 
+## RUNTIME PERMISSIONS
+```yaml
+permissions:
+  RECORD_AUDIO:
+    required: true
+    rationale_string_res: "permission_record_audio_rationale"
+    flow:
+      - state: "NOT_REQUESTED"
+        trigger: "User taps START button for first time"
+        action: "Launch ActivityResultContracts.RequestPermission(RECORD_AUDIO)"
+      - state: "GRANTED"
+        action: "Proceed to countdown delay and arm acoustic detection"
+      - state: "DENIED (first time)"
+        action: "Show rationale dialog explaining microphone need for shot detection. On confirm, re-request."
+      - state: "DENIED (permanently / shouldShowRequestPermission == false)"
+        action: "Show snackbar with 'Open Settings' action button. Disable START button. Display fallback manual-only timer mode."
+    fallback_mode: "Manual timer mode — user taps MARK button for each shot instead of acoustic detection"
+```
+
 ## STATE SHAPE
 ```yaml
 states:

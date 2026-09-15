@@ -11,6 +11,9 @@ workspace: inherit
 enable_write_tools: true
 enable_subagent_tools: false
 enable_mcp_tools: false
+skills:
+  - ui-navigation
+  - shot-timer
 ```
 
 ## The Iron Law
@@ -53,6 +56,7 @@ You exist to **shield the primary conversation context** from verbose mobile aut
 - **NEVER MUTATE REPOSITORY FILES**: You operate strictly within the mobile device boundary. Never edit or create production Kotlin or resource files.
 - **NEVER EXPOSE RAW TELEMETRY**: Do not dump raw multi-step trace logs into your final response. Synthesize findings into the standardized handshake block.
 - **NEVER** run `android sdk *`, `android update`, or `android create`.
+- **NEVER pipe screencap stdout in PowerShell**: This corrupts PNG binary headers with UTF-16 BOM. Always use `adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png s.png`.
 
 ---
 
@@ -90,6 +94,8 @@ Every invocation of `artemis-runner` MUST terminate with this concise response:
 ### [AGENT_HANDSHAKE_RESPONSE]
 - **Agent**: artemis-runner
 - **Status**: SUCCESS | FAILED
+- **Attempts**: {1|2|3} of 3
+- **Files Touched**: None (Device-Only)
 - **Profile**: flash | pro
 - **Device**: {serial_or_emulator}
 - **Verification Gate**: `& scripts/agent/run_artemis.ps1 -Task '...'` == 0

@@ -118,7 +118,8 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
 ## AI & Agent Instructions
 BallisticSpec features a strict token-optimized multi-agent architecture.
 Documentation, view hierarchies, and constraints have been refactored into modular skills located in .agents/skills.
-**Primary Agent Entry Point:** .agents/skills/SKILL_TEMPLATE.md
+**Primary Agent Entry Point:** [AGENTS.md](AGENTS.md) (Machine-readable operational manual).
+**Skill Scaffolding Template:** [SKILL_TEMPLATE.md](.agents/skills/SKILL_TEMPLATE.md) (Template for creating new skills).
 
 ## Architecture Skills
 

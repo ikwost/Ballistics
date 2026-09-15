@@ -62,6 +62,20 @@ states:
         condition: "quadrilateral.isConvex && isOrdered && area > minArea && !matrix.isSingular() == true"
       - trigger: "tap(cd_target_discard_scan) | back_press"
         target: "STATE_TARGET_ANALYSIS"
+
+external_states:
+  - id: "STATE_BALLISTIC_TABLE"
+    owning_skill: "ballistic-table"
+    deep_link: "app://ballistics"
+  - id: "STATE_FAVORITES"
+    owning_skill: "favorites-profiles"
+    deep_link: "app://favorites"
+  - id: "STATE_SETTINGS"
+    owning_skill: "settings-prefs"
+    deep_link: "app://settings"
+  - id: "EXTERNAL_MLKIT_SCANNER"
+    owning_skill: "N/A (Android System)"
+    note: "Google ML Kit Document Scanner intent — external to app navigation graph"
 ```
 
 ## VIEW HIERARCHY

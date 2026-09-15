@@ -76,6 +76,39 @@ states:
     transitions:
       - trigger: "tap(scrim) | back_press"
         target: "STATE_SNIPER_HUD"
+
+  SHEET_RANGE_INPUT:
+    transitions:
+      - trigger: "tap(scrim) | back_press"
+        target: "STATE_SNIPER_HUD"
+      - trigger: "submit(range_value)"
+        target: "STATE_SNIPER_HUD"
+
+  DIALOG_TARGET_MILLING:
+    transitions:
+      - trigger: "tap(dismiss) | back_press"
+        target: "SHEET_TACTICAL_TOOLS"
+      - trigger: "submit(milling_result)"
+        target: "STATE_SNIPER_HUD"
+
+  DIALOG_TRAJECTORY_TRUING:
+    transitions:
+      - trigger: "tap(dismiss) | back_press"
+        target: "SHEET_TACTICAL_TOOLS"
+      - trigger: "submit(truing_result)"
+        target: "STATE_SNIPER_HUD"
+
+  DIALOG_MIRAGE_GUIDE:
+    transitions:
+      - trigger: "tap(dismiss) | back_press"
+        target: "SHEET_TACTICAL_TOOLS"
+
+  DIALOG_RETICLE_CHOOSER:
+    transitions:
+      - trigger: "tap(dismiss) | back_press"
+        target: "SHEET_TACTICAL_TOOLS"
+      - trigger: "select(reticle)"
+        target: "STATE_SNIPER_HUD"
 ```
 
 ## VIEW HIERARCHY

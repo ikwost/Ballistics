@@ -1,9 +1,16 @@
+> [!WARNING]
+> **SUPERSEDED DOCUMENT** — This is a historical planning artifact retained for reference only.
+> The canonical module boundary for Hit Factor is **`:feature:hitfactor`** with package
+> **`com.eli.ballisticspec.feature.hitfactor`**, as defined in
+> [hit-factor/SKILL.md](../SKILL.md). All references to `:feature:shottimer` below
+> reflect the original (pre-extraction) design and should NOT be used for scaffolding.
+
 # Hit Factor Feature Plan & Architecture Specification
 
 ```yaml
 schema_version: "1.0.0"
 feature_name: "Hit Factor Practical Scoring & Tactical Analytics Engine"
-target_package: "com.eli.ballisticspec.feature.shottimer"
+target_package: "com.eli.ballisticspec.feature.hitfactor"  # UPDATED: Extracted from shottimer per ADR
 architecture_standard: "MVI + UDF + Clean Architecture (ADR-001 - ADR-008)"
 supported_rulebooks: ["IPSC Handgun/Rifle/PCC", "USPSA Handgun/Hit Factor", "IDPA", "Steel Challenge"]
 last_updated: "2026-09-01"

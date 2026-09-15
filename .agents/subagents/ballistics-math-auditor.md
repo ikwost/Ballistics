@@ -11,6 +11,11 @@ workspace: inherit
 enable_write_tools: true
 enable_subagent_tools: false
 enable_mcp_tools: false
+skills:
+  - ballistic-table
+  - sniper-mode
+  - target-analysis
+  - design-system
 ```
 
 ## The Iron Law

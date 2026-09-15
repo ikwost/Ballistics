@@ -11,6 +11,9 @@ workspace: inherit
 enable_write_tools: true
 enable_subagent_tools: false
 enable_mcp_tools: false
+skills:
+  - design-system
+  - settings-prefs
 ```
 
 ## The Iron Law

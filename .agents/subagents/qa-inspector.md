@@ -8,9 +8,13 @@ reasoning_effort: high
 risk: low
 blast_radius: runtime-inspection-only
 workspace: inherit
-enable_write_tools: true
+enable_write_tools: false
 enable_subagent_tools: false
 enable_mcp_tools: false
+skills:
+  - ui-navigation
+  - design-system
+  - target-analysis
 ```
 
 ## The Iron Law
@@ -106,6 +110,8 @@ You MUST complete each phase sequentially before advancing to the next:
 | **Clicking through multiple screens** | Flaky, slow, and prone to animation timing failures. | Use direct deep link intents (`app://...`). |
 | **Blind tapping coordinates** | Screen resolutions and densities vary across emulators. | Always inspect bounds with `dump_ui.ps1` first. |
 | **Modifying any repo file** | Violates the read-only inspection contract. | Zero file writes permitted. |
+| **Disregarding Canvas hit-test radius** | Automated POI taps within 77px at 1.0x zoom enter drag mode. | Keep automated POI taps separated by > 77px or inject test fixture. |
+| **Piping screencap stdout in PowerShell** | Corrupts PNG binary header with UTF-16 BOM. | Always use `adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png s.png`. |
 
 ---
 

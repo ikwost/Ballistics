@@ -48,6 +48,23 @@ states:
         target: "MODAL_COLUMNS_BOTTOM_SHEET"
       - trigger: "tap(add_distance)"
         target: "DIALOG_ADD_CUSTOM_DISTANCE"
+
+  MODAL_COLUMNS_BOTTOM_SHEET:
+    transitions:
+      - trigger: "tap(scrim) | back_press"
+        target: "STATE_BALLISTIC_TABLE"
+      - trigger: "toggle(column_checkbox)"
+        target: "STATE_BALLISTIC_TABLE"
+        effect: "Adds or removes selected column from the data grid"
+
+  DIALOG_ADD_CUSTOM_DISTANCE:
+    transitions:
+      - trigger: "tap(dismiss) | back_press"
+        target: "STATE_BALLISTIC_TABLE"
+      - trigger: "submit(custom_distance_value)"
+        target: "STATE_BALLISTIC_TABLE"
+        condition: "distance_value within valid range"
+        effect: "Inserts custom range row into trajectory table"
 ```
 
 ## VIEW HIERARCHY
