@@ -1,112 +1,52 @@
 ---
 name: hit-factor
-description: >-
-  Use when implementing, debugging, or modifying Hit Factor Scoring, practical shooting
-  scoring logic (IPSC/USPSA), tactical break-even analysis, or stage calculations.
+description: Use when changing Hit Factor calculation, Major/Minor scoring, tactical insights, or transfer from timer/history.
 ---
 
-# Hit Factor
+# hit-factor
 
-```yaml
-metadata:
-  modules: [":feature:hitfactor:api", ":feature:hitfactor:impl"]
-  package: "com.eli.ballisticspec.feature.hitfactor"
-  scope: "UI | DOMAIN"
-  primary_adr: "ADR-009"
+Modules: :feature:hitfactor:api, :feature:hitfactor:impl, :core:model, :core:domain
 
-```
+Implementation package: com.eli.ballisticspec.feature.hitfactor. API package names may differ; module ownership defines boundaries.
 
-## TIER 2 PLATFORM INHERITANCE
-This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
-- **`android-architecture`**
-- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+Read the [agent workflow](../../../docs/agent-workflows.md) for commands and optional
+platform references. Use available host skills only when relevant; none of the
+Gemini-specific global skill paths is required.
 
-## HARD CONSTRAINTS
-```yaml
-DO:
-  - "Evaluate points and penalties strictly according to standard rulebooks (e.g. IPSC/USPSA 2024 Handgun Rules) (Minor vs Major power factor)."
-  - "Ensure Raw Points floor is non-negative: max(0, Gross Points - Penalties)."
-  - "Safely output Hit Factor = 0.0 if Stage Time <= 0.001s to prevent division by zero."
-  - "Provide Tactical Break-Even Insights for C-to-A Aim Delay Window and Miss Make-Up Shot Break-Even Window. Validate HF > 0 to prevent divide-by-zero errors in these calculations."
-  - "Ensure hit counts strictly respect target/round-limit stage constraints (e.g. required hits per target limits) where applicable."
-  - "Decouple Hit Factor calculations from the UI into :core:model and :core:domain."
-  - "Pass a session ID when launching from Shot Timer and load the data via a UseCase to strictly adhere to ID-only navigation."
-NEVER:
-  - "Allow negative raw points to be returned from HitFactorScore logic."
-  - "Perform raw hit calculations directly in the UI layer."
-```
+## Implemented scoring and handoff
 
-## STATE SHAPE
-```yaml
-states:
-  STATE_HIT_FACTOR:
-    transitions:
-      - trigger: "tap(back) | back_press"
-        target: "popBackStack()"
-```
+Keep score calculations in model/domain use cases. HitFactorScore floors raw points
+at zero and returns zero for nonpositive stage time; it does not implement the
+previously documented 0.001-second cutoff. The UI formats/rounds time separately.
+Guard tactical divisions against zero according to their use-case contracts.
 
-## VIEW HIERARCHY
-### Screen: Hit Factor Scoring (`HitFactorRoute`)
-| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
-| :--- | :--- | :--- |
-| `back` | `Back` | Pops backstack |
-| `share` | `Share` | Opens Android share intent with formatted score report |
-| `hf_power_factor_minor` | `Minor (5/3/1)` | Selects Minor power factor scoring |
-| `hf_power_factor_major` | `Major (5/4/2)` | Selects Major power factor scoring |
-| `hf_btn_inc_alpha` | `Add Alpha hit` | Increments A count (+5 pts) |
-| `hf_btn_dec_alpha` | `Remove Alpha hit` | Decrements A count |
-| `hf_btn_inc_charlie` | `Add Charlie hit` | Increments C count (+3 / +4 pts) |
-| `hf_btn_dec_charlie` | `Remove Charlie hit` | Decrements C count |
-| `hf_btn_inc_delta` | `Add Delta hit` | Increments D count (+1 / +2 pts) |
-| `hf_btn_dec_delta` | `Remove Delta hit` | Decrements D count |
-| `hf_btn_inc_miss` | `Add Miss penalty` | Increments Miss penalty (-10 pts) |
-| `hf_btn_dec_miss` | `Remove Miss penalty` | Decrements Miss penalty |
-| `hf_btn_inc_noshoot` | `Add No-Shoot penalty` | Increments No-Shoot penalty (-10 pts) |
-| `hf_btn_dec_noshoot` | `Remove No-Shoot penalty` | Decrements No-Shoot penalty |
-| `hf_btn_inc_procedural` | `Add Procedural penalty` | Increments Procedural penalty (-10 pts) |
-| `hf_btn_dec_procedural` | `Remove Procedural penalty` | Decrements Procedural penalty |
-| `hf_btn_reset` | `Reset Hits` | Clears all hits and penalties to 0 |
+This is a calculator with Major/Minor choices and selected penalties, not a complete
+match adjudicator. Target-specific round limits and full rulebook/division validation
+are not modeled. Any rule-dependent extension must name its governing rule/version
+and supported stage/division rather than claiming unspecified IPSC/USPSA compliance.
 
-## VALIDATION SCHEMAS
-```yaml
-hit_factor:
-  stage_time_seconds:
-    type: "float"
-    required: true
-    min: 0.01
-    max: 999.99
-    unit: "s"
-  hit_counts:
-    type: "int"
-    min: 0
-    fields: ["alphas", "charlies", "deltas", "misses", "no_shoots", "procedurals"]
-```
+Timer navigation currently carries initialTimeSeconds, initialShotsCount and optional
+sessionId. Unsaved timer results use a null ID. HitFactorViewModel.initialize consumes
+the supplied values; an ID is retained without a load-by-ID step.
 
-## PHYSICS & MATH
-```yaml
-equations:
-  - id: "Hit_Factor"
-    formula: "HF = Stage Time <= 0.001 ? 0.0 : max(0, Gross Points - Penalties) / Stage Time"
-  - id: "Gross_Points"
-    formula: "5 * N_A + P_C(PF) * N_C + P_D(PF) * N_D"
-  - id: "Penalties"
-    formula: "10 * (N_miss + N_no_shoot + N_procedural)"
-  - id: "C_to_A_Aim_Delay"
-    formula: "Delta t = (Points_A - Points_C) / HF"
-  - id: "MakeUp_Shot_BreakEven"
-    formula: "Delta t = 15.0 / HF"
-```
+## UI and validation
 
+Use actual content descriptions or exposed IDs from runtime inspection. Former
+hf_btn_inc_alpha-style identifiers were conceptual, not installed resource keys.
+The scoring-card increment control builds its description with
+resource_ref: shot_timer_hf_inc_cd
+and a label argument. Resolve the rendered description before automation.
 
+## Open requirements and verification
 
+APP-11 in [implementation status](../../../docs/architecture/implementation-status.md)
+tracks saved-ID/transient-result policy and the near-zero cutoff decision. Test
+unsaved and history entry, missing/deleted records if ID loading is added, direct
+domain boundary times, nonnegative score and zero-safe tactical calculations.
 
+## References
 
-
-
-
-
-
-## REFERENCES
-- [ adr-009-rationale.md ](./references/adr-009-rationale.md)
-- [ original-feature-plan.md ](./references/original-feature-plan.md)
-
+- [Scoring rationale](references/adr-009-rationale.md)
+- [Historical feature plan](references/original-feature-plan.md) (historical only)
+- [Score model](../../../core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt)
+- [ViewModel](../../../feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorViewModel.kt)

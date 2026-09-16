@@ -1,103 +1,50 @@
 param(
-    [string]$Filter = "",
-    [int]$X = -1,
-    [int]$Y = -1,
-    [int]$SleepMs = 800,
-    [string]$Output = "screen.png",
-    [string]$Serial = ""
+    [string]$Filter='', [int]$X=-1, [int]$Y=-1,
+    [ValidateRange(0,60000)][int]$SleepMs=800,
+    [string]$Output='screen.png', [Alias('Serial')][string]$Device
 )
-
-# Auto-resolve target device serial if multiple devices are attached
-if ($Serial) {
-    $env:ANDROID_SERIAL = $Serial
-} elseif (-not $env:ANDROID_SERIAL) {
-    $rawDevices = adb devices 2>$null
-    $attached = @($rawDevices | Where-Object { $_ -match '\tdevice$' } | ForEach-Object { ($_ -split '\t')[0] })
-    if ($attached.Count -gt 1) {
-        if ($attached -contains "emulator-5554") {
-            $env:ANDROID_SERIAL = "emulator-5554"
-        } else {
-            $env:ANDROID_SERIAL = $attached[0]
+$ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'common.ps1')
+try {
+    $Output=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
+    if (Test-Path -LiteralPath $Output) { throw "Output already exists; choose a new evidence path: $Output" }
+    if ($Filter -and ($X -ge 0 -or $Y -ge 0)) { throw 'Choose Filter or X/Y, not both' }
+    if (($X -ge 0) -xor ($Y -ge 0)) { throw 'Supply both X and Y' }
+    $Device=Resolve-AgentDevice $Device
+    if ($Filter) {
+        $json=& (Join-Path $PSScriptRoot 'dump_ui.ps1') -Device $Device -Filter $Filter -Format Json
+        if ($LASTEXITCODE -ne 0) { throw 'UI inspection failed' }
+        $nodes=@(($json -join [Environment]::NewLine) | ConvertFrom-Json)
+        if ($nodes.Count -ne 1) { throw "Expected exactly one control, found $($nodes.Count)" }
+        if ($nodes[0].enabled -eq 'unknown') {
+            $json=& (Join-Path $PSScriptRoot 'dump_ui.ps1') -Device $Device -Filter $Filter -Format Json -Engine Adb
+            if ($LASTEXITCODE -ne 0) { throw 'Enabled-state inspection failed' }
+            $nodes=@(($json -join [Environment]::NewLine) | ConvertFrom-Json)
         }
+        if ($nodes.Count -ne 1 -or $nodes[0].enabled -ne 'true') { throw 'Exactly one confirmed enabled control is required' }
+        $center=Get-AgentBoundsCenter $nodes[0].bounds
+        $X=$center[0]; $Y=$center[1]
     }
-}
-
-$targetX = $X
-$targetY = $Y
-
-if ($Filter -and ($X -lt 0 -or $Y -lt 0)) {
-    $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-    $dumpScript = Join-Path $scriptDir "dump_ui.ps1"
-    
-    if (-not (Test-Path $dumpScript)) {
-        Write-Host "ERROR: dump_ui.ps1 not found at $dumpScript"
-        exit 1
+    if ($X -ge 0) {
+        & adb -s $Device shell input tap $X $Y
+        if ($LASTEXITCODE -ne 0) { throw 'Tap failed' }
     }
-
-    $dumpOutput = & $dumpScript -Filter $Filter
-    if (-not $dumpOutput) {
-        Write-Host "ERROR: No UI element matched filter '$Filter'"
-        exit 1
+    if ($SleepMs) { Start-Sleep -Milliseconds $SleepMs }
+    $token=[guid]::NewGuid().ToString('N')
+    $remote="/sdcard/agent_snap_$token.png"
+    $local=Join-Path ([System.IO.Path]::GetTempPath()) "agent_snap_$token.png"
+    try {
+        & adb -s $Device shell screencap -p $remote
+        if ($LASTEXITCODE -ne 0) { throw 'Screenshot failed' }
+        & adb -s $Device pull $remote $local > $null 2>&1
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $local)) { throw 'Screenshot pull failed' }
+        $bytes=[System.IO.File]::ReadAllBytes($local)
+        if ($bytes.Length -lt 8 -or [BitConverter]::ToString($bytes[0..7]) -ne '89-50-4E-47-0D-0A-1A-0A') { throw 'Invalid PNG evidence' }
+        [System.IO.File]::Move($local,$Output)
+    } finally {
+        Remove-Item -LiteralPath $local -ErrorAction SilentlyContinue
+        & adb -s $Device shell rm -f $remote > $null 2>&1
     }
-
-    # Match either format: [[x1,y1][x2,y2]] or [x1,y1,x2,y2]
-    $found = $false
-    foreach ($line in $dumpOutput) {
-        if ($line -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]') {
-            $x1 = [int]$matches[1]
-            $y1 = [int]$matches[2]
-            $x2 = [int]$matches[3]
-            $y2 = [int]$matches[4]
-            $targetX = [int](($x1 + $x2) / 2)
-            $targetY = [int](($y1 + $y2) / 2)
-            $found = $true
-            break
-        } elseif ($line -match '\[(\d+),(\d+),(\d+),(\d+)\]') {
-            $x1 = [int]$matches[1]
-            $y1 = [int]$matches[2]
-            $x2 = [int]$matches[3]
-            $y2 = [int]$matches[4]
-            $targetX = [int](($x1 + $x2) / 2)
-            $targetY = [int](($y1 + $y2) / 2)
-            $found = $true
-            break
-        }
-    }
-
-    if (-not $found) {
-        Write-Host "ERROR: Could not parse bounding box from dump output: $dumpOutput"
-        exit 1
-    }
-
-    Write-Host "Resolved '$Filter' -> ($targetX, $targetY)"
-}
-
-if ($targetX -ge 0 -and $targetY -ge 0) {
-    adb shell input tap $targetX $targetY
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "ERROR: Failed to dispatch adb input tap"
-        exit 1
-    }
-}
-
-if ($SleepMs -gt 0) {
-    Start-Sleep -Milliseconds $SleepMs
-}
-
-$tempSdcard = "/sdcard/agent_snap.png"
-adb shell screencap -p $tempSdcard
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "ERROR: adb screencap failed."
-    exit 1
-}
-
-adb pull $tempSdcard $Output > $null 2>&1
-adb shell rm -f $tempSdcard > $null 2>&1
-
-if (Test-Path $Output) {
-    Write-Host "Captured binary-clean screenshot to $Output"
+    Write-Host "PASS: fresh screenshot $Output (device $Device)"
     exit 0
-} else {
-    Write-Host "ERROR: Failed to retrieve screenshot to $Output"
-    exit 1
-}
+} catch { Write-Host "FAIL: $_"; exit 1 }

@@ -1,144 +1,50 @@
 ---
 name: shot-timer
-description: >-
-  Use when implementing, debugging, or modifying the Shot Timer, acoustic gunshot detection,
-  split timing, drill analytics, or stage history.
+description: Use when changing acoustic shot detection, recording lifecycle, split timing, drills, or timer history.
 ---
 
-# Shot Timer
+# shot-timer
 
-```yaml
-metadata:
-  modules: [":feature:shottimer:api", ":feature:shottimer:impl"]
-  package: "com.eli.ballisticspec.feature.shottimer"
-  scope: "UI | DOMAIN | DSP"
-  primary_adr: "ADR-008"
+Modules: :feature:shottimer:api, :feature:shottimer:impl
 
-```
+Implementation package: com.eli.ballisticspec.shottimer. API package names may differ; module ownership defines boundaries.
 
-## TIER 2 PLATFORM INHERITANCE
-This project relies on standard Modern Android Development patterns. When scaffolding new features, you MUST also refer to the global Tier 2 platform definitions:
-- **`android-architecture`**
-- **`android-viewmodel-state-manager`** (Mandatory for implementing the reactive UI State, 5-flow combine limits, and SavedStateHandle lifecycle tied to this feature's ViewModel)
+Read the [agent workflow](../../../docs/agent-workflows.md) for commands and optional
+platform references. Use available host skills only when relevant; none of the
+Gemini-specific global skill paths is required.
 
-## HARD CONSTRAINTS
-```yaml
-DO:
-  - "Abstract AudioRecord behind a strict Service Provider Interface (SPI) to prevent Android framework bleed into the core domain."
-  - "Execute AudioRecord on a dedicated high-priority worker thread (Process.THREAD_PRIORITY_URGENT_AUDIO)."
-  - "Use 32-bit Float PCM Mono (AudioFormat.ENCODING_PCM_FLOAT) for audio format to eliminate integer wrap-around clipping distortion. Fallback to 16-bit PCM if unsupported."
-  - "Dynamically query AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE and PROPERTY_OUTPUT_FRAMES_PER_BUFFER to keep the stream on the HAL Fast Path."
-  - "Apply AudioRecord.setPreferredMicrophoneDirection() conditionally (API 29+ only) as a best-effort hint, not a guarantee."
-  - "Implement addOnRoutingChangedListener (API 24+) to handle peripheral (Bluetooth / wired headset) connect/disconnect transitions."
-  - "Evaluate the discrete first derivative (rise-time gradient) across consecutive samples for Live Fire detection."
-  - "Map detection sample index to hardware frame position for sub-sample hardware timestamp synchronization."
-  - "Engage a refractory lockout window (80-120 ms) upon shot detection and apply adaptive dynamic exponential decay masking."
-  - "Declare ShotTimerService with android:foregroundServiceType='microphone' and initiate exclusively via direct user interaction while in the foreground."
-  - "Hold active PowerManager.PARTIAL_WAKE_LOCK during recording to prevent CPU sleep, but guarantee its release in a finally block."
-  - "Always manage AudioManager audio focus and explicitly abandon focus when recording stops to release OS resources."
-NEVER:
-  - "Rely on standard amplitude thresholding for gunshot detection."
-  - "Apply hardware AGC, Acoustic Echo Cancellation (AEC), or Noise Suppression (NS)."
-  - "Initiate ShotTimerService from the background."
-```
+## Recording and permissions
 
-## RUNTIME PERMISSIONS
-```yaml
-permissions:
-  RECORD_AUDIO:
-    required: true
-    rationale_string_res: "permission_record_audio_rationale"
-    flow:
-      - state: "NOT_REQUESTED"
-        trigger: "User taps START button for first time"
-        action: "Launch ActivityResultContracts.RequestPermission(RECORD_AUDIO)"
-      - state: "GRANTED"
-        action: "Proceed to countdown delay and arm acoustic detection"
-      - state: "DENIED (first time)"
-        action: "Show rationale dialog explaining microphone need for shot detection. On confirm, re-request."
-      - state: "DENIED (permanently / shouldShowRequestPermission == false)"
-        action: "Show snackbar with 'Open Settings' action button. Disable START button. Display fallback manual-only timer mode."
-    fallback_mode: "Manual timer mode — user taps MARK button for each shot instead of acoustic detection"
-```
+The recording path uses Float PCM with a 16-bit fallback. Hardware timing hints and
+timestamp availability are device-dependent; do not promise measured microsecond
+accuracy from an API choice. Preserve monotonic timing and the implemented timestamp
+fallback, listener cleanup and service lifecycle.
 
-## STATE SHAPE
-```yaml
-states:
-  STATE_SHOT_TIMER:
-    transitions:
-      - trigger: "tap(back) | back_press"
-        target: "popBackStack()"
-      - trigger: "tap(history_button)"
-        target: "STATE_SHOT_TIMER_HISTORY"
+ShotTimerScreen requests RECORD_AUDIO and, when needed on supported Android versions,
+POST_NOTIFICATIONS. Denial currently produces the microphone-required snackbar.
+There is no implemented rationale dialog, permanent-denial Settings action or
+manual-only fallback matching the former spec. The callback checks the result map
+for audio permission, so a notification-only request can be misclassified.
 
-  STATE_SHOT_TIMER_HISTORY:
-    transitions:
-      - trigger: "tap(back) | back_press"
-        target: "STATE_SHOT_TIMER"
-```
+## State and navigation
 
-## VIEW HIERARCHY
-### Screen: Shot Timer (`ShotTimerRoute`)
-| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
-| :--- | :--- | :--- |
-| `back` | `Back` | Pops backstack |
-| `history_button` | `Drill History` | Navigates to `ShotTimerHistory` |
-| `start_button` | `START` | Initiates countdown delay and arms acoustic detection |
-| `stop_button` | `STOP DRILL` | Halts active drill and stops audio capture |
-| `reset_button` | `Reset` | Clears active splits and resets to Idle |
-| `share_button` | `Share` | Opens Android share intent with formatted drill report |
-| `save_button` | `Save` | Opens `SaveSessionDialog` |
-| `drill_preset_chip` | `Drill: {Preset}` | Opens `DrillPresetsDialog` |
-| `mode_chip` | `Live Fire` / `Dry Fire` | Opens `OperatingModeDialog` |
-| `delay_chip` | `Delay: {Mode}` | Opens `DelayModeDialog` |
-| `env_chip` | `Env: {Environment}` | Opens `RangeEnvDialog` |
-| `sensitivity_chip` | `Sens: {Threshold}` | Opens `SensitivityDialog` with Live VU meter |
-| `lockout_chip` | `Lockout: {ms}` | Opens `LockoutDialog` |
-| `par_chip` | `Par: {Time}` | Opens `ParTimeDialog` |
+Use the current service/controller/ViewModel state for idle, countdown, recording
+and finished behavior. Sensitivity and lockout options come from source validation.
+Unsaved results launch Hit Factor with elapsed time and shot count and a null session
+ID. Saved history can include an ID; the receiving screen currently consumes values
+without loading the record by ID. Do not invent a mandatory save step.
 
-### Screen: Shot Timer History (`ShotTimerHistoryRoute`)
-| Machine Identifier / Resource Key | Semantic Context | Action / Behavior |
-| :--- | :--- | :--- |
-| `back` | `Back` | Pops backstack to Shot Timer |
-| `session_card_{id}` | `{Drill Name}` | Expands detailed shot splits |
-| `delete_session` | `Delete Session` | Opens confirmation dialog and deletes session record |
+## Open requirements and evidence
 
-## VALIDATION SCHEMAS
-```yaml
-shot_timer:
-  sensitivity:
-    type: "float"
-    min: 0.20
-    max: 0.99
-    default: 0.80
-  lockout_ms:
-    type: "int"
-    allowed_values: [50, 80, 100, 120, 150, 200]
-    unit: "ms"
-    default: 100
-  par_time_seconds:
-    type: "float"
-    min: 0.1
-    max: 99.9
-    unit: "s"
-```
+See APP-10/APP-11 in
+[implementation status](../../../docs/architecture/implementation-status.md).
+Cover first/permanent denial, audio-already-granted plus notification-only request,
+Settings return, background/stop lifecycle and unavailable audio formats. Clarify
+the intended focus policy before adding focus calls. Report device checks separately
+from hermetic unit tests; ARTEMIS remains explicitly on demand.
 
-## PHYSICS & MATH
-```yaml
-equations:
-  - id: "Gradient_Attack"
-    formula: "Delta[i] = |x[i]| - |x[i-1]|"
-  - id: "TKEO"
-    formula: "Psi[x[n]] = x^2[n] - x[n+1] * x[n-1]"
-  - id: "Dynamic_Decay"
-    formula: "Threshold[k] = Threshold[k-1] * 0.995"
-```
+## References
 
-
-
-
-
-
-## REFERENCES
-- [ adr-008-rationale.md ](./references/adr-008-rationale.md)
-
+- [DSP rationale](references/adr-008-rationale.md)
+- [Screen and permission flow](../../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt)
+- [Hit Factor contract](../hit-factor/SKILL.md)

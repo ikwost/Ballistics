@@ -111,9 +111,12 @@ intents:
 file_provider_spec:
   authority: "com.eli.ballisticspec.fileprovider"
   paths:
-    - path_name: "temp_images"
-      relative_dir: "cache/temp_images/"
-      purpose: "Temporary target photo storage for CameraX / external camera captures"
+    - path_name: "cache_images"
+      relative_dir: "cache/"
+      purpose: "Camera target images created directly in cache; see core/common/src/main/res/xml/file_paths.xml"
+    - path_name: "external_images"
+      relative_dir: "external-files/"
+      purpose: "App external-files provider root; not a temp_images subdirectory"
 ```
 
 ---
@@ -135,88 +138,50 @@ Agent MUST read the corresponding SKILL.md when interacting with these features:
 - MVI Architecture: @.agents/skills/mvi-architecture/SKILL.md
 
 
-## 4. Agent Operational Best Practices & Token Efficiency
+## 4. Operations and delegation
 
-To prevent token waste and context pollution, agents MUST adhere to:
-1. **Targeted Gradle Testing**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\run_test.ps1 -Class <ClassName> -q`. Never run unfiltered `.\gradlew test` (burns ~10k tokens).
-2. **Compact UI Inspection (Dual-Engine)**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\dump_ui.ps1 -Filter "<Keyword>"`. Automatically prefers fast JSON via `android layout --flat` with ADB XML fallback. Never run raw `uiautomator dump` (burns ~11k tokens).
-3. **Official Android Knowledge Base & Artifacts**: Use `android docs search '<query>'` for authoritative Google Jetpack/MAD standards. Use `android studio version-lookup <libs...>` for instant Google Maven dependency checks.
-4. **On-Demand Mobile Automation (ARTEMIS)**: Use `powershell.exe -ExecutionPolicy Bypass -File .\scripts\agent\run_artemis.ps1 -Task "<Goal>"`. Strictly ON-DEMAND ONLY; never invoke automatically without explicit user prompt.
-5. **File Slicing**: Run `grep_search(MatchPerLine=true)` to locate symbols, then call `view_file` with explicit 60-line windows.
-6. **Subagent Research Gates**: Use `invoke_subagent` to explore unfamiliar architectural subsystems spanning >3 packages.
+Read [agent workflows](docs/agent-workflows.md) for supported hosts, prerequisites,
+command syntax, ownership and truthful verification. Use rg to locate symbols,
+then read small relevant file windows with tools available in the session.
 
-### Defensive Anti-Patterns (What NOT to Do)
+- Within PowerShell use `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
+  Never run unfiltered Gradle tests. Instrumentation requires `-Kind instrumentation`.
+- Inspect UI with `& ./scripts/agent/dump_ui.ps1 -Filter '<visible text>' -Device <serial>`.
+  Do not paste raw unfiltered hierarchy dumps or guess tap coordinates.
+- Documentation: `& ./scripts/agent/verify_docs.ps1`; helper regressions:
+  `& ./scripts/agent/test_agent_tools.ps1`.
+- Use available official Android documentation tools for API questions. Run
+  `android describe` only when an architecture/build-artifact audit needs it.
+- Keep editable numerical formatting compatible with parsing via Locale.US.
+- Application Kotlin, XML, Gradle configuration and schemas are read-only during
+  documentation tasks. Agent helper scripts are within documentation tooling scope.
+- Write text as UTF-8 without BOM; use an explicit encoding with script writes.
+- All user-visible string resources belong in core/common. Discover locale files;
+  do not hardcode a locale count. Run verify_strings.ps1 for structural parity.
+- ARTEMIS is strictly on demand, including its Doctor and UI modes. Do not launch
+  it automatically. Never commit without explicit user agreement.
 
-| Anti-Pattern | Operational Risk | Mandatory Countermeasure |
+## 5. Specialized roles
+
+Delegate broad independent work when it spans module boundaries, needs specialized
+verification or iterative UI inspection. Use the session's available agent tool,
+load the role below and pass a bounded assignment. If delegation is unavailable,
+apply the role locally and report the limitation. Ordinary small edits stay local.
+Only one writer, including the parent, runs at a time; read-only reviewers may run
+in parallel. Record the baseline diff and preserve user edits. After three failed
+attempts on one hypothesis, stop that hypothesis and report the diff/diagnostics.
+Never restore whole files or reset the worktree as automatic recovery.
+
+| Role | Specification | Applicable gate |
 | :--- | :--- | :--- |
-| **Running unfiltered `./gradlew test`** | Inundates context with 10k+ tokens of Gradle task stdout. | Always pass `-Class <Name> -q` to `run_test.ps1`. |
-| **Running raw `uiautomator dump`** | Burns ~11,000 tokens of raw XML dump per call. | Always pass `-Filter '<Keyword>'` to `dump_ui.ps1` or use `android layout --flat`. |
-| **Running `android describe` on routine turns** | Incurs ~26 seconds of Gradle daemon initialization. | Strictly on-demand only for architectural module boundary audits. |
-| **Invoking ARTEMIS autonomously** | Burns token context and device runtime without user consent. | Strictly ON-DEMAND ONLY: Only invoke `run_artemis.ps1` when user explicitly commands it. |
-| **Guessing fixes without reproduction** | Masks root causes and creates regression loops. | Always isolate the failure and write a reproducing test first. |
-| **Using `>` or `Set-Content` in PowerShell** | PowerShell 5.1 injects UTF-8 BOM or ANSI mojibake. | Use .NET `[System.IO.File]::WriteAllText` with UTF-8 without BOM. |
-| **Omitting `Locale.US` in float formatters** | Causes fatal `NumberFormatException` in European locales. | Always format with `Locale.US` (`String.format(Locale.US, "%.2f", it)`). |
-| **Touching `.kt` during docs tasks** | Collateral mutation of production logic during audits. | Strictly enforce read-only mode on application source code. |
-| **Searching feature `res/` for strings** | Wastes tool turns on non-existent directories; all user strings live in `:core:common`. | Query `core/common/src/main/res/values/strings.xml` directly. |
-| **Invoking nested `powershell.exe` in runner** | Fails with Win32 path resolution error in Windows terminal runner. | Execute cmdlets natively (`Get-ChildItem`, `Select-String`, `& .\scripts\...`). |
-| **Committing without user consent** | Strips human-in-the-loop control over git history. | NEVER run `git commit` automatically. Always present diff and explicitly request user permission before committing. |
-| **Guessing UI tap coordinates visually** | Misplaces taps by 50-200px, requiring 3-5 trial turns. | Always query `dump_ui.ps1 -Filter '<Keyword>'` before issuing `adb shell input tap`. |
-| **Piping screencap stdout in PowerShell** | Corrupts PNG binary header with UTF-16 BOM. | Always use `adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png s.png`. |
-| **Disregarding Canvas hit-test radius** | Drops concentric POI taps into drag mode. | Keep automated POI taps separated by > 77px (at 1.0x zoom) or inject test fixture. |
+| doc-maintainer | [.agents/subagents/doc-maintainer.md](.agents/subagents/doc-maintainer.md) | verify_docs.ps1; test_agent_tools.ps1 for helper changes |
+| test-engineer | [.agents/subagents/test-engineer.md](.agents/subagents/test-engineer.md) | run_test.ps1 with actual class and kind |
+| qa-inspector | [.agents/subagents/qa-inspector.md](.agents/subagents/qa-inspector.md) | matched fresh UI evidence; DB evidence when relevant |
+| ballistics-math-auditor | [.agents/subagents/ballistics-math-auditor.md](.agents/subagents/ballistics-math-auditor.md) | specified numerical benchmark, or NOT_RUN |
+| localization-specialist | [.agents/subagents/localization-specialist.md](.agents/subagents/localization-specialist.md) | verify_strings.ps1 and targeted parity test |
+| artemis-runner | [.agents/subagents/artemis-runner.md](.agents/subagents/artemis-runner.md) | native exit code plus task-outcome evidence |
+| android-ui-designer | [.agents/subagents/android-ui-designer.md](.agents/subagents/android-ui-designer.md) | applicable screen, resource and docs gates separately |
 
----
-## 5. Global Hard Constraints
-
-```yaml
-DO:
-  - "Enforce Locale.US in all editable numerical formatters: String.format(Locale.US, '%.0f', it) to prevent parsing crashes."
-  - "Enforce strict read-only mode on application source code during documentation/audit tasks."
-  - "Always ask for explicit user confirmation before running git commit, presenting a summary of staged changes."
-NEVER:
-  - "Modify .kt files during documentation auditing."
-  - "Invoke ARTEMIS mobile agent automatically without explicit user command."
-  - "Run git commit automatically without explicit user agreement."
-  - "Create strings.xml in feature modules; 100% of user-visible strings must reside in :core:common."
-```
-
----
-
-## 6. Specialized Subagent Registry & Delegation Protocols
-
-To prevent context window degradation and token exhaustion, heavy or domain-isolated workflows MUST be delegated to specialized subagents.
-
-### Available Subagents & Declarative Specifications
-
-| Subagent Name | Risk Tier | Model Tier | The Iron Law | Spec Location | Mandatory Exit Gate |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`doc-maintainer`** | `low` | `flash` (High) | *Never mutate code or skip encoding checks.* | @.agents/subagents/doc-maintainer.md | `& scripts/agent/verify_docs.ps1` == 0 |
-| **`test-engineer`** | `medium` | `pro` (High) | *No code fixes without a reproducing hermetic test.* | @.agents/subagents/test-engineer.md | `& scripts/agent/run_test.ps1 -Class <Name> -q` == 0 |
-| **`qa-inspector`** | `low` | `flash` (High) | *Strictly read-only; never mutate repo files.* | @.agents/subagents/qa-inspector.md | `& scripts/agent/dump_ui.ps1 -Filter <Key>` |
-| **`ballistics-math-auditor`** | `high` | `pro` (High) | *Never alter trajectory math without benchmark proof.* | @.agents/subagents/ballistics-math-auditor.md | Numerical benchmark test == 0 |
-| **`localization-specialist`** | `medium` | `flash` (High) | *Never add hardcoded strings or mutate strings.xml without verifying parity.* | @.agents/subagents/localization-specialist.md | `& scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q` == 0 |
-| **`artemis-runner`** | `medium` | `flash` (High) | *Strictly on-demand only; never execute unless explicitly commanded by user.* | @.agents/subagents/artemis-runner.md | `& scripts/agent/run_artemis.ps1 -Task '<Task>'` == 0 |
-| **`android-ui-designer`** | `medium` | `pro` (High) | *Enforce M3 tokens & a11y; never touch domain math or commit without consent.* | @.agents/subagents/android-ui-designer.md | `& scripts/agent/verify_docs.ps1` == 0 |
-
-### Subagent Bootstrap & Delegation Protocol
-1. **On-Demand Registration**: If the required subagent type is not yet registered in the active session, the orchestrator calls `define_subagent` using the system prompt and configuration from `.agents/subagents/<name>.md`.
-2. **Single-Writer Concurrency**: Only one subagent with write permissions executes at any given time to avoid Windows file locks or Gradle daemon contention.
-3. **Workspace Standard**: Subagents execute with `Workspace: 'inherit'` by default to leverage warm Gradle compilation caches.
-4. **Retry Circuit Breaker**: Subagents are capped at a maximum of **3 attempts** to pass their verification gate. On attempt 3 failure, they must execute `git restore <touched_files>` and report failure diagnostics.
-5. **Empirical Delegation Threshold**: Delegate tasks to specialized subagents ONLY when at least one condition holds:
-   - Task spans $>2$ component files across module boundaries.
-   - Requires redesigning a multi-element layout hierarchy or iterative `dump_ui.ps1` visual inspection loops.
-   - Requires specialized domain verification (trajectory solvers, 46-language parity audit).
-   For surgical single-file tweaks ($<2$ files, padding/color adjustments), execute inline to avoid the fixed subagent spawn overhead (~12,000 tokens).
-6. **Token Shield Handshake**: Every subagent MUST terminate its execution by returning the standardized `< 200 token` completion block:
-
-```markdown
-### [AGENT_HANDSHAKE_RESPONSE]
-- **Agent**: {TypeName}
-- **Status**: SUCCESS | FAILED
-- **Attempts**: {1|2|3} of 3
-- **Files Touched**:
-  - `{relative_path}`
-- **Verification Gate**: `{command}`
-- **Gate Result**: 0 (Clean)
-- **Summary**: {Max 2 sentences describing what was accomplished}
-```
+The shared workflow specifies parent-owned documentation/localization handoffs.
+Return its completion block with actual PASS/FAIL/NOT_RUN outcomes; a completed
+audit may report failing baseline gates. No role metadata grants runtime permissions.

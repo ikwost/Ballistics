@@ -1,6 +1,11 @@
-Precision ballistic simulation requires modeling projectile aerodynamics, gravitational drop, flight time, and velocity decay to generate accurate trajectory tables and calculate scope turret zero adjustments (MOA / MIL clicks).
+# Trajectory table rationale
 
-Prior challenges addressed:
-1. **Sight-to-Bore Alignment**: Bullets exit the barrel below the optical line of sight (LOS). Firearm riser mounts (e.g. Lower 1/3, 1.93", Unity FAST) shift the initial vertical offset significantly ($y_0 = -h_{sight}$), requiring accurate initial bore angle ($\theta_{bore}$) solving.
-2. **Real-Time Performance**: Numerical trajectory integration must compute within milliseconds on mobile CPUs without blocking the UI main thread.
-3. **Angular vs Linear Units**: Zero correction requires precise trigonometry converting linear drop at range into angular scope clicks.
+The table needs to express optical offset, drop, velocity and flight time while
+preserving clear unit boundaries and responsive rendering. The current lightweight
+Euler-style, G1-scaled implementation is distinct from the sniper solver.
+
+A numerical approximation has model/range limitations. Claims about RK4, explicit
+G1/G7 tables, Double precision, impossible-solution detection or a percentage
+accuracy bound need implementation and reference evidence. See the
+[current skill](../SKILL.md) and APP-06 in
+[implementation status](../../../../docs/architecture/implementation-status.md).

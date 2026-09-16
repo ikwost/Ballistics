@@ -1,0 +1,118 @@
+# Agent workflows and documentation ownership
+
+## Authority and current behavior
+
+User instructions and runtime permissions govern every task. [AGENTS.md](../AGENTS.md)
+defines project operations; [llms.txt](../llms.txt) indexes modules. Feature skills
+describe implemented contracts and name unmet requirements. ADRs record decisions;
+they do not turn proposed functionality into shipped behavior. Read
+[implementation status](architecture/implementation-status.md) before changing a
+contract with a known gap. Retired root snapshots are pointers, not specifications.
+
+## Portable roles and dependencies
+
+The seven files in `.agents/subagents/` are role instructions, not executable
+provider configurations. Their metadata describes scope; it does not grant tools,
+enforce a sandbox, select a model, or register an agent. The parent supplies the
+role text, bounded assignment, actual permissions, and workspace to the available
+delegation tool. In this Codex environment that is `collaboration.spawn_agent` or
+`collaboration.followup_task`; use the session's actual tool catalog. Do not call
+invented registration functions. Inherit the selected model unless the user asks
+for an available alternative. ARTEMIS's `flash`/`pro` profiles are unrelated to the
+host agent model.
+
+| Host | Supported repository workflow | Optional native configuration |
+| :--- | :--- | :--- |
+| Codex | Read AGENTS and pass the selected role to the available delegation tool | `.codex/agents/` TOML; see [Codex subagents](https://developers.openai.com/codex/subagents) |
+| Claude Code | Read CLAUDE and pass the selected role to its available agent tool | `.claude/agents/` Markdown with frontmatter; see [Claude subagents](https://code.claude.com/docs/en/subagents) |
+| Copilot | Read the Copilot adapter and adopt the role or delegate if supported | `.github/agents/` agent files; see [Copilot agents](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli) |
+
+Native configurations are not installed by this repository. If delegation is
+unavailable, apply the role locally within its scope and report that limitation.
+Do not retry account usage failures repeatedly; preserve the diff and repair ledger.
+
+Project skills under `.agents/skills/` are self-contained. Global Android skills
+are optional supplements discovered through the active host's skill catalog.
+Gemini's `~/.gemini/config/skills/` is one optional installation, not a prerequisite.
+When a supplement is absent, use available `android docs search`/`fetch`, then
+official Android documentation. Do not claim a missing supplement was consulted.
+
+## Ownership, handoffs, and recovery
+
+- **One writer at a time**, including the parent. Read-only reviewers may run in
+  parallel. Capture initial status and diffs; inherited workspaces may be dirty.
+- `doc-maintainer` owns docs, project skills, role definitions, adapters and agent
+  helper scripts. Application Kotlin, XML, Gradle files and schemas remain read-only
+  during documentation work.
+- The UI designer hands new resource keys and arguments to the parent. The parent
+  schedules `localization-specialist` to update centralized resources, then resumes
+  UI integration. Children do not spawn unscheduled writers.
+- A testing specialist owns tests; production fixes require a specific authorized
+  implementation assignment. A documentation repair does not imply that assignment.
+- Limit one repair hypothesis to three attempts. On repeated failure, report the
+  remaining diff and diagnostics. Preserve user edits; never restore whole files
+  or reset the worktree as automatic recovery.
+- Audit mode reports findings and actual gate failures without changing files.
+  Repair mode changes only its authorized scope. Baseline failures and unavailable
+  environments must be reported rather than hidden to obtain a passing status.
+- Do not commit without explicit user agreement. ARTEMIS remains explicitly on demand.
+
+## Commands and prerequisites
+
+Run from the repository root. Within PowerShell 5.1 or PowerShell 7, invoke scripts
+directly with `& ./scripts/agent/<script>.ps1`; do not start nested PowerShell.
+From Bash on Linux/macOS use `pwsh -NoProfile -File ./scripts/agent/<script>.ps1`.
+From a Windows shell without PowerShell semantics, use
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File <script>`.
+
+- Documentation: `& ./scripts/agent/verify_docs.ps1`.
+- Tooling regressions: `& ./scripts/agent/test_agent_tools.ps1` (no device/Gradle).
+- Unit tests: `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
+- Instrumentation: add `-Kind instrumentation -Module :app` and use the fully
+  qualified test class. A connected authorized test device and Android SDK are needed.
+- `run_test.ps1 -Plan` prints the selected module/task/arguments without running Gradle.
+- Localization: `& ./scripts/agent/verify_strings.ps1`, plus the targeted
+  `AllLanguagesStringParityTest` when application resources are changed. The Kotlin
+  test's placeholder check covers counts only; the script verifies argument types.
+- UI: `& ./scripts/agent/dump_ui.ps1 -Filter 'visible text' -Device <serial>`.
+  Filter is a regular expression over rendered text, content description and exposed
+  resource ID. A resource key is not automatically an accessibility selector.
+  Use `-Format Json` for structured evidence, `-Engine Adb` when enabled-state
+  evidence is absent from Android CLI output. Unknown is not equivalent to enabled.
+- Screenshot/tap: `tap_and_capture.ps1` requires exactly one matched element or
+  explicit coordinates from current inspection. Matched controls require confirmed
+  enabled state; missing state triggers ADB inspection. Existing output files are
+  preserved, and relative output paths use the caller's PowerShell directory.
+- Database: `query_db.ps1` reads a consistent on-device SQLite backup when the
+  device provides `sqlite3`; otherwise supply a consistent `-Snapshot` produced by
+  an approved backup procedure. Copying only a live main DB file is unsupported.
+
+ADB helpers require `adb` on PATH. Multiple devices require `-Device` or
+`ANDROID_SERIAL`; helpers never select a preferred emulator silently. UI and DB
+inspection create only temporary evidence files. These scripts do not install SDKs,
+clear application data, or launch ARTEMIS as a fallback.
+
+ARTEMIS, when explicitly requested, uses the already provisioned interpreter in
+tools/artemis/.venv directly. Missing environments fail with setup guidance. The
+runner does not invoke uv synchronization, install packages or download Python.
+
+## Verification and reporting
+
+Documentation verification checks local references, UTF-8 hygiene, fence pairing,
+registry membership, documented resource references and referenced test existence.
+It does not execute those tests, validate remote URLs, enforce Kotlin architecture,
+or certify numerical accuracy. The inventory includes root docs, docs/, .agents/,
+and repository adapters; third-party checkouts and build output are excluded.
+
+Each role returns this concise block with actual values; add a ledger/evidence link
+when more detail is needed. A completed audit may contain a failed verification gate.
+
+```text
+### [AGENT_HANDSHAKE_RESPONSE]
+Agent: role name
+Status: COMPLETED | INCOMPLETE | BLOCKED
+Attempts: actual number (0 when not attempted)
+Files Touched: task-owned paths, or none
+Verification: command -> PASS (0) | FAIL (actual code) | NOT_RUN (reason)
+Summary: result, baseline failures, remaining work and evidence path
+```

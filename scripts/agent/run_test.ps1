@@ -1,33 +1,26 @@
 param(
-    [Parameter(Mandatory=$false)]
     [string]$Module,
-    [Parameter(Mandatory=$true, Position=0)]
-    [Alias("Class")]
-    [string]$TestClass,
-    [switch]$q
+    [Parameter(Mandatory=$true,Position=0)][Alias('Class')][string]$TestClass,
+    [ValidateSet('unit','instrumentation')][string]$Kind='unit',
+    [switch]$Plan, [switch]$q
 )
-
-if (-not $Module) {
-    $matchedFile = Get-ChildItem -Path . -Recurse -Filter "$TestClass.kt" -Exclude "build", ".gradle" -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($matchedFile) {
-        $relPath = $matchedFile.FullName.Substring($PWD.Path.Length + 1).Replace("\", "/")
-        if ($relPath -match "^(.+?)/src/test/") {
-            $Module = ":" + $matches[1].Replace("/", ":")
-        }
-    }
-}
-
-if (-not $Module) {
-    Write-Host "Error: Could not auto-detect module for test class '$TestClass'. Please specify -Module."
-    exit 1
-}
-
-$task = if ($Module.StartsWith(":")) { "${Module}:testDebugUnitTest" } else { ":${Module}:testDebugUnitTest" }
-$output = .\gradlew.bat $task --tests "$TestClass" -q 2>&1
-if ($LASTEXITCODE -eq 0) {
-    Write-Host "PASS: $TestClass ($Module)"
-} else {
-    Write-Host "FAIL: $TestClass ($Module)"
-    $output | Select-Object -First 30
-    exit 1
-}
+$ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'common.ps1')
+try {
+    $root=Get-AgentRoot
+    $spec=Get-AgentTestPlan $root $Module $TestClass $Kind
+    if ($Plan) { $spec | ConvertTo-Json -Depth 4; exit 0 }
+    $launch=Get-AgentGradleInvocation $root @($spec.Arguments)
+    $arguments=@($launch.Arguments)
+    Push-Location $root
+    try {
+        $ErrorActionPreference='Continue'
+        $global:LASTEXITCODE=$null
+        $output=& $launch.Executable @arguments 2>&1
+        $code=$LASTEXITCODE
+    } finally { Pop-Location; $ErrorActionPreference='Stop' }
+    if ($null -eq $code) { throw 'Gradle did not return an exit code' }
+    if ($code -ne 0) { $output | Select-Object -Last 35; Write-Host "FAIL: $TestClass ($Kind)"; exit $code }
+    Write-Host "PASS: $TestClass ($Kind, $($spec.Module))"
+    exit 0
+} catch { Write-Host "FAIL: $_"; exit 1 }

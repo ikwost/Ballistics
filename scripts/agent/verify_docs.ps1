@@ -1,211 +1,85 @@
-$ErrorActionPreference = "Stop"
-$failures = 0
-
-Write-Host "--- Running Documentation Invariants Verification ---"
-
-# 1. Verify SKILL.md Completeness
-$skillsDir = ".agents\skills"
-$expectedSkills = @(
-    "target-analysis", "ballistic-table", "shot-timer", "hit-factor",
-    "sniper-mode", "favorites-profiles", "settings-prefs", "ui-navigation",
-    "design-system", "data-layer", "mvi-architecture"
-)
-
-foreach ($skill in $expectedSkills) {
-    $skillPath = Join-Path (Join-Path $skillsDir $skill) "SKILL.md"
-    if (-not (Test-Path $skillPath)) {
-        Write-Host "ERROR: Missing SKILL.md for $skill"
-        $failures++
-    }
+param([string]$Root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..')))
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'common.ps1')
+$errors = [System.Collections.Generic.List[string]]::new()
+$manifest = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'documentation.psd1')
+$documents = @(Get-ProjectDocuments $Root)
+$helperFiles = @(Get-ChildItem -LiteralPath (Join-Path $Root 'scripts/agent') -File | Where-Object { $_.Extension -in @('.ps1','.psd1') })
+foreach ($helper in $helperFiles) {
+    foreach ($problem in @(Test-TextHygiene $helper.FullName)) { $errors.Add("$($helper.Name) : $problem") }
+    $tokens=$null; $parseErrors=$null
+    $null=[System.Management.Automation.Language.Parser]::ParseFile($helper.FullName,[ref]$tokens,[ref]$parseErrors)
+    foreach ($problem in @($parseErrors)) { $errors.Add("$($helper.Name) : PowerShell syntax: $($problem.Message)") }
 }
-Write-Host "[1/8] Skill Definitions: Verified $($expectedSkills.Count) skills."
-
-# 2. Verify Modules Parity (settings.gradle.kts vs llms.txt)
-$settings = Get-Content "settings.gradle.kts" -Raw
-$llms = Get-Content "llms.txt" -Raw
-$modRegex = [regex]'include\("(:[^"]+)"\)'
-$modMatches = $modRegex.Matches($settings)
-$unmatchedMods = 0
-
-foreach ($m in $modMatches) {
-    $modName = $m.Groups[1].Value
-    if (-not ($llms.Contains($modName))) {
-        Write-Host "ERROR: Module '$modName' from settings.gradle.kts missing in llms.txt!"
-        $unmatchedMods++
-        $failures++
+$sourceFiles = @()
+foreach ($dir in @('app','core','feature')) { $sourceFiles += @(Get-AgentFiles (Join-Path $Root $dir) @('.kt')) }
+$resourceMap = Get-ResourceMap (Join-Path $Root 'core/common/src/main/res/values/strings.xml')
+$linkCount = 0; $resourceCount = 0; $testCount = 0
+foreach ($doc in $documents) {
+    $relative = Get-AgentRelativePath $Root $doc.FullName
+    foreach ($problem in @(Test-TextHygiene $doc.FullName)) { $errors.Add("$relative : $problem") }
+    try { $body = Read-AgentText $doc.FullName } catch { continue }
+    $activeBody = Remove-MarkdownFencedContent $body
+    foreach ($target in @(Get-MarkdownTargets $body | Sort-Object -Unique)) {
+        foreach ($problem in @(Test-DocumentTarget $doc.FullName $target $Root)) { $errors.Add("$relative : $problem") }
+        $linkCount++
     }
-}
-Write-Host "[2/8] Module Registry: Verified $($modMatches.Count) modules against llms.txt (Unmatched: $unmatchedMods)."
-
-# 3. Verify Relative Markdown Link Integrity
-$docPaths = @(
-    "docs\architecture\*.md",
-    "AGENTS.md",
-    "llms.txt",
-    "README.md",
-    ".agents\skills\*\*.md",
-    ".agents\subagents\*.md",
-    "CLAUDE.md",
-    ".github\copilot-instructions.md"
-)
-$docFiles = Get-ChildItem -Path $docPaths -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]tools[\\/]' -and $_.FullName -notmatch '[\\/]\.venv[\\/]' }
-$brokenLinksCount = 0
-
-foreach ($file in $docFiles) {
-    $content = Get-Content $file.FullName -Raw
-    $linkMatches = [regex]::Matches($content, "\[([^\]]+)\]\(([^)]+)\)")
-    foreach ($lm in $linkMatches) {
-        $rawLink = $lm.Groups[2].Value.Trim()
-        if ($rawLink -match "^https?://" -or $rawLink -match "^#" -or $rawLink -match "^mailto:" -or $rawLink -match "^app://" -or $rawLink -match "^file://") {
-            continue
-        }
-        $cleanLink = ($rawLink -split "#")[0].Trim()
-        if (-not $cleanLink) { continue }
-        
-        $baseDir = $file.DirectoryName
-        try {
-            $targetPath = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($baseDir, $cleanLink))
-            if (-not (Test-Path $targetPath)) {
-                Write-Host "ERROR: Broken link in $($file.Name): '$rawLink' -> '$targetPath'"
-                $brokenLinksCount++
-                $failures++
+    # Explicit resource references are checked in every document, not only err_*.
+    foreach ($match in [regex]::Matches($activeBody, '(?:R\.string\.|resource_ref:\s*["\x27]?)([a-z][a-z0-9_]*)')) {
+        $key = $match.Groups[1].Value
+        if (-not $resourceMap.ContainsKey($key)) { $errors.Add("$relative : missing resource $key") }
+        $resourceCount++
+    }
+    foreach ($match in [regex]::Matches(($activeBody -replace '\\+','/'), 'scripts/agent/[a-zA-Z0-9_-]+\.ps1')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $Root $match.Value))) { $errors.Add("$relative : missing helper $($match.Value)") }
+    }
+    if ($relative -match '^docs/architecture/ADR-') {
+        foreach ($match in [regex]::Matches($body, '-Class\s+["\x27]([\w.]+)["\x27]')) {
+            $class = $match.Groups[1].Value; $short = ($class -split '\.')[-1]
+            if (-not @($sourceFiles | Where-Object { $_.BaseName -eq $short -and $_.FullName -match '[/\\]src[/\\](test|androidTest)[/\\]' }).Count) {
+                $errors.Add("$relative : missing test class $class")
             }
-        } catch {
-            Write-Host "WARNING: Skipping unsupported link format in $($file.Name): '$rawLink'"
+            $testCount++
         }
     }
 }
-Write-Host "[3/8] Link Integrity: Verified relative links (Broken: $brokenLinksCount)."
-
-# 4. Byte-level and Syntax Hygiene (BOM, Control Chars, Broken Fences, Mojibake)
-Write-Host "--- Running Byte-Level, Mojibake & Syntax Hygiene Checks ---"
-$targetPaths = @(
-    "docs\architecture\*.md",
-    "AGENTS.md",
-    "llms.txt",
-    "README.md",
-    ".agents\skills\*\*.md",
-    ".agents\subagents\*.md",
-    "CLAUDE.md",
-    ".github\copilot-instructions.md"
-)
-$textFiles = Get-ChildItem -Path $targetPaths -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]tools[\\/]' -and $_.FullName -notmatch '[\\/]\.venv[\\/]' }
-$hygieneFailures = 0
-$mojibakePattern = '\u00C3[\u0080-\u00FF]|\u00C2[\u0080-\u00FF]|\u00E2\u20AC|\u00E2\u201D|\u00F0\u0178|\u00EF\u00B8|\uFFFD'
-$mojibakeRegex = [regex]$mojibakePattern
-
-foreach ($file in $textFiles) {
-    # 1. Raw bytes for BOM check
-    $bytes = [System.IO.File]::ReadAllBytes($file.FullName)
-    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
-        Write-Host "ERROR: UTF-8 BOM detected in $($file.FullName)"
-        $hygieneFailures++
-    }
-
-    # 2. Read UTF-8 text for Control Chars, Backticks & Mojibake
-    $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
-    
-    # Non-printable control characters (excluding Tab 0x09, LF 0x0A, CR 0x0D)
-    if ($text -match "[\x00-\x08\x0B\x0C\x0E-\x1F]") {
-        Write-Host "ERROR: Non-printable control character detected in $($file.FullName)"
-        $hygieneFailures++
-    }
-
-    # Broken code fences (exactly 1 or 2 backticks on an isolated line)
-    $linesArray = $text -split "`n"
-    foreach ($line in $linesArray) {
-        $trimLine = $line.Trim()
-        if ($trimLine -eq '``' -or $trimLine -eq '`') {
-            Write-Host "ERROR: Broken code fence (1-2 backticks) detected in $($file.FullName)"
-            $hygieneFailures++
-        }
-    }
-
-    # Mojibake detection
-    if ($mojibakeRegex.IsMatch($text)) {
-        $match = $mojibakeRegex.Match($text).Value
-        Write-Host "ERROR: Mojibake sequence detected in $($file.FullName): '$match'"
-        $hygieneFailures++
-    }
-}
-$failures += $hygieneFailures
-Write-Host "[4/8] Hygiene & Mojibake: Verified byte-level constraints (Failures: $hygieneFailures)."
-
-# 5. Verify ADR Test Reference Executability
-Write-Host "--- Running Semantic Architectural & Code-Parity Checks ---"
-$adrFiles = Get-ChildItem "docs\architecture\ADR-*.md"
-$adrTestCount = 0
-foreach ($adr in $adrFiles) {
-    $content = Get-Content $adr.FullName -Raw
-    $matches = [regex]::Matches($content, '-Class\s+"([^"]+)"')
-    foreach ($m in $matches) {
-        $testName = $m.Groups[1].Value
-        $found = Get-ChildItem -Path @("app\src\test", "core", "feature") -Recurse -Filter "$testName.kt" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]build[\\/]' }
-        if (-not $found) {
-            Write-Host "ERROR: Test class '$testName' referenced in $($adr.Name) not found in codebase!"
-            $failures++
-        } else {
-            $adrTestCount++
+$actualSkills = @(Get-ChildItem (Join-Path $Root '.agents/skills') -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') } | ForEach-Object Name)
+$actualRoles = @(Get-ChildItem (Join-Path $Root '.agents/subagents') -Filter '*.md' | ForEach-Object BaseName)
+foreach ($difference in @(Compare-Object @($manifest.Skills | Sort-Object) @($actualSkills | Sort-Object))) { $errors.Add("Skill registry mismatch: $($difference.InputObject) $($difference.SideIndicator)") }
+foreach ($difference in @(Compare-Object @($manifest.Roles | Sort-Object) @($actualRoles | Sort-Object))) { $errors.Add("Role registry mismatch: $($difference.InputObject) $($difference.SideIndicator)") }
+foreach ($role in $actualRoles) {
+    $body = Read-AgentText (Join-Path $Root ".agents/subagents/$role.md")
+    if ($body -notmatch "(?m)^role_id: $([regex]::Escape($role))\s*$") { $errors.Add("$role : role_id does not match filename") }
+    $skillLine = [regex]::Match($body, '(?m)^project_skills:\s*(.+)$')
+    if (-not $skillLine.Success) { $errors.Add("$role : missing project_skills") }
+    else {
+        foreach ($skill in ($skillLine.Groups[1].Value -split ',')) {
+            if ($skill.Trim() -notin $manifest.Skills) { $errors.Add("$role : unknown project skill $skill") }
         }
     }
 }
-Write-Host "[5/8] ADR Test Parity: Verified $adrTestCount test references."
-
-# 6. Verify Deep Link & Intent Parity
-$agentsContent = Get-Content "AGENTS.md" -Raw
-$appNavContent = Get-Content "app\src\main\java\com\eli\ballisticspec\ui\navigation\AppScreenNavigation.kt" -Raw
-$uriMatches = [regex]::Matches($agentsContent, 'data_uri:\s*"([^"]+)"')
-$deepLinkCount = 0
-foreach ($m in $uriMatches) {
-    $uri = $m.Groups[1].Value
-    $keyword = ($uri -replace 'app://', '').Trim()
-    if ($appNavContent -notmatch "contains\(`"$keyword`"\)") {
-        Write-Host "ERROR: Deep link '$uri' from AGENTS.md not handled in AppDestinations!"
-        $failures++
-    } else {
-        $deepLinkCount++
-    }
+foreach ($adapter in @('AGENTS.md','CLAUDE.md','.github/copilot-instructions.md')) {
+    $body = Read-AgentText (Join-Path $Root $adapter)
+    $listed = @([regex]::Matches($body, '\.agents/subagents/([\w-]+)\.md') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    foreach ($difference in @(Compare-Object @($manifest.Roles | Sort-Object) $listed)) { $errors.Add("$adapter : role registry mismatch $($difference.InputObject)") }
 }
-Write-Host "[6/8] Deep Link Parity: Verified $deepLinkCount deep links."
-
-# 7. Verify Skill String Resource Parity
-$stringsXml = Get-Content "core\common\src\main\res\values\strings.xml" -Raw
-$skillFiles = Get-ChildItem ".agents\skills\*\SKILL.md"
-$resCount = 0
-foreach ($sf in $skillFiles) {
-    $content = Get-Content $sf.FullName -Raw
-    $matches = [regex]::Matches($content, '["`](err_[a-z0-9_]+)["`]')
-    foreach ($m in $matches) {
-        $key = $m.Groups[1].Value
-        if ($stringsXml -notmatch "<string\s+name=`"$key`"") {
-            Write-Host "ERROR: String resource '$key' in $($sf.Directory.Name)/SKILL.md not found in strings.xml!"
-            $failures++
-        } else {
-            $resCount++
-        }
-    }
+foreach ($skill in $manifest.Skills) {
+    $path = Join-Path $Root ".agents/skills/$skill/SKILL.md"; $body = Read-AgentText $path
+    if ($body -notmatch '(?s)^---\r?\n.*?\r?\n---') { $errors.Add("$skill : missing frontmatter") }
+    if ($body -notmatch "(?m)^name: $([regex]::Escape($skill))\s*$" -or $body -notmatch '(?m)^description:\s*\S+') { $errors.Add("$skill : invalid name/description") }
 }
-Write-Host "[7/8] Skill String Res Parity: Verified $resCount string resources."
-
-# 8. Verify Subagent Specification Symmetry
-$subagents = (Get-ChildItem ".agents\subagents\*.md").BaseName
-$claudeContent = Get-Content "CLAUDE.md" -Raw
-$copilotContent = Get-Content ".github\copilot-instructions.md" -Raw
-$saCount = 0
-foreach ($sa in $subagents) {
-    if ($claudeContent -notmatch "$sa\.md" -or $copilotContent -notmatch "$sa\.md") {
-        Write-Host "ERROR: Subagent '$sa' not registered in CLAUDE.md or copilot-instructions.md!"
-        $failures++
-    } else {
-        $saCount++
-    }
+$settings = Read-AgentText (Join-Path $Root 'settings.gradle.kts')
+$llms = Read-AgentText (Join-Path $Root 'llms.txt')
+$modules = @([regex]::Matches($settings, 'include\("(:[^"]+)"\)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+$documented = @([regex]::Matches($llms, ':app\b|:core:[a-z]+\b|:feature:[a-z]+:(?:api|impl)\b') | ForEach-Object Value | Sort-Object -Unique)
+foreach ($difference in @(Compare-Object $modules $documented)) { $errors.Add("Module registry mismatch: $($difference.InputObject)") }
+$agents = Read-AgentText (Join-Path $Root 'AGENTS.md')
+$nav = Read-AgentText (Join-Path $Root 'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt')
+foreach ($match in [regex]::Matches($agents, 'data_uri:\s*"app://([^"]+)"')) {
+    if (-not $nav.Contains('contains("' + $match.Groups[1].Value + '")')) { $errors.Add("Deep link missing in source: $($match.Value)") }
 }
-Write-Host "[8/8] Subagent Symmetry: Verified $saCount subagent specifications."
-
-if ($failures -eq 0) {
-    Write-Host "SUCCESS: All 8 documentation invariant & semantic audit phases verified."
-    exit 0
-} else {
-    Write-Host "FAILED: $failures documentation invariants violated."
-    exit 1
-}
+Write-Host "Docs: $($documents.Count); references: $linkCount; explicit resources: $resourceCount; referenced test files: $testCount; modules: $($modules.Count); roles: $($actualRoles.Count)"
+foreach ($problem in $errors) { Write-Host "FAIL: $problem" }
+if ($errors.Count) { Write-Host "Documentation checks failed: $($errors.Count)"; exit 1 }
+Write-Host 'PASS: local documentation structure and references. Application tests, remote links and numerical behavior were not executed.'
+exit 0

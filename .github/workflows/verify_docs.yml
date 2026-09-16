@@ -8,10 +8,21 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Run Documentation Invariants Verification
         shell: pwsh
         run: ./scripts/agent/verify_docs.ps1
+
+      - name: Verify localized argument signatures
+        shell: pwsh
+        run: ./scripts/agent/verify_strings.ps1
+
+      - name: Verify helper behavior with isolated fixtures
+        shell: pwsh
+        run: ./scripts/agent/test_agent_tools.ps1

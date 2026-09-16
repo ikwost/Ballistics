@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
   <string name="app_name">BallisticSpec</string>
   <string name="app_title">BallisticSpec</string>
   <string name="target_photo_cd">Target photo options</string>
@@ -84,7 +84,7 @@
   <string name="label_bullet_grain">Bullet Weight</string>
   <string name="label_notes">Mga Tala</string>
   <string name="label_add_group">+ Magdagdag ng Grupo</string>
-  <string name="label_group_name_format">Grupo %1$d</string>
+  <string name="label_group_name_format">Grupo %1$s</string>
   <string name="btn_save">I-save</string>
   <string name="btn_cancel">Kanselahin</string>
   <string name="delete">Burahin</string>

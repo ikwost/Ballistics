@@ -1,15 +1,31 @@
 # ADR-002: Multi-Module Architecture and Dependency Boundaries
 
 ## Status
-**ACCEPTED** (2026-08-25)
 
-*Rationale and context for this decision have been moved to `.agents/skills/mvi-architecture/references/adr-002-rationale.md`.*
-*Canonical constraints are now managed in `.agents/skills/mvi-architecture/SKILL.md`.*
+Accepted (2026-08-25). Documentation reconciled with implementation on 2026-09-16.
+The prior record is available in Git at 7290a9d. This clarification does not claim
+that proposed migrations were implemented.
 
----
+## Context and decision
 
+Keep app-owned assembly, seven core modules and feature API/implementation pairs. Avoid cross-feature implementation dependencies.
 
-## Consequences & Verification
-**Verification:**
-`& .\scripts\agent\run_test.ps1 -Class "AppModuleKoinTest" -q`
+## Consequences and alternatives
 
+The split makes ownership explicit but requires dependency/DI maintenance. Package names are not Gradle boundaries. Some feature implementations depend on core/data; AppModuleKoinTest checks DI creation, not all import/dependency constraints.
+
+A broader replacement requires a new proposed ADR with migration/compatibility costs
+and acceptance evidence, rather than silently changing an accepted contract.
+
+## Current specification and rationale
+
+- [Feature contract](../../.agents/skills/mvi-architecture/SKILL.md)
+- [Rationale](../../.agents/skills/mvi-architecture/references/adr-002-rationale.md)
+- [Open implementation requirements](implementation-status.md)
+
+## Verification
+
+These are targeted existing tests, not evidence that they were run during this edit.
+Their assertions cover particular cases; the documentation gate checks file existence.
+
+`& ./scripts/agent/run_test.ps1 -Class "AppModuleKoinTest" -q`

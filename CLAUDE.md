@@ -1,27 +1,21 @@
-# Claude Code Guidelines for BallisticSpec
+# BallisticSpec agent adapter
 
-This repository is an offline-first Android application (Jetpack Compose, Material3, Navigation3, MVI).
+Read [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt) and
+[agent workflows](./docs/agent-workflows.md) before working.
 
-## Single Source of Truth
-Consult these authoritative files before planning or making changes:
-- **Operational Directives, ADB Harness & Subagents**: [AGENTS.md](./AGENTS.md)
-- **Module Architecture & API Boundaries**: [llms.txt](./llms.txt)
+These files provide portable role instructions, not native agent registration.
+Use the host's actual delegation tools and model; when unavailable, adopt the
+selected role locally. Runtime permissions remain authoritative. Use direct script
+invocation inside PowerShell; from Bash use pwsh -NoProfile -File. Application
+source stays read-only during documentation tasks. ARTEMIS and commits require
+explicit user instructions. Preserve user edits and report actual gate results.
 
-## Tooling & Fast Test Execution
-Run commands using the universal cross-shell syntax:
-- **Run Unit Tests**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_test.ps1 -Class <ClassName> -q` (Never run unfiltered `./gradlew test`)
-- **Inspect UI Hierarchy**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/dump_ui.ps1 -Filter '<Keyword>'` (Dual-Engine: `android layout --flat` with ADB XML fallback)
-- **Official Docs & Maven Lookup**: `android docs search '<Query>'` / `android studio version-lookup <libs...>`
-- **Verify Documentation**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/verify_docs.ps1`
-- **On-Demand Mobile Agent (ARTEMIS)**: `powershell.exe -ExecutionPolicy Bypass -File ./scripts/agent/run_artemis.ps1 -Task '<Goal>'` (Strictly ON-DEMAND ONLY, never run automatically)
-- **Git Commits**: NEVER commit automatically. Always present a summary/diff and ask for explicit user agreement before executing `git commit`.
+## Roles
 
-## Specialized Subagent Personas
-When assigned domain tasks, adopt the guidelines in `.agents/subagents/`:
-- Documentation & ADRs: [.agents/subagents/doc-maintainer.md](./.agents/subagents/doc-maintainer.md)
-- Unit Testing: [.agents/subagents/test-engineer.md](./.agents/subagents/test-engineer.md)
-- Live UI / QA: [.agents/subagents/qa-inspector.md](./.agents/subagents/qa-inspector.md)
-- Physics / Math: [.agents/subagents/ballistics-math-auditor.md](./.agents/subagents/ballistics-math-auditor.md)
-- Localization & Strings: [.agents/subagents/localization-specialist.md](./.agents/subagents/localization-specialist.md)
-- On-Demand Mobile Automation: [.agents/subagents/artemis-runner.md](./.agents/subagents/artemis-runner.md)
-- Android UI/UX Design & M3: [.agents/subagents/android-ui-designer.md](./.agents/subagents/android-ui-designer.md)
+- [doc-maintainer](./.agents/subagents/doc-maintainer.md)
+- [test-engineer](./.agents/subagents/test-engineer.md)
+- [qa-inspector](./.agents/subagents/qa-inspector.md)
+- [ballistics-math-auditor](./.agents/subagents/ballistics-math-auditor.md)
+- [localization-specialist](./.agents/subagents/localization-specialist.md)
+- [artemis-runner](./.agents/subagents/artemis-runner.md)
+- [android-ui-designer](./.agents/subagents/android-ui-designer.md)

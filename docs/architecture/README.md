@@ -12,3 +12,17 @@
 | [ADR-008](ADR-008-shot-timer-dsp.md) | Shot Timer DSP |
 | [ADR-009](ADR-009-hit-factor.md) | Hit Factor Scoring |
 | [ADR-010](ADR-010-sniper-mode.md) | Sniper Mode Physics |
+
+## Lifecycle and authority
+
+Proposed records name the problem, considered alternatives, decision owner, migration
+costs and acceptance evidence. Accepted records preserve the decision, consequences
+and date; status is not a claim that every desired guarantee is implemented.
+Superseding a decision requires a new ADR and reciprocal supersedes/superseded-by links.
+Do not silently rewrite an accepted decision into a different architecture.
+
+Operational skills describe current behavior and link to evidence. The
+[implementation-status register](implementation-status.md) separates unmet requirements
+from shipped behavior. Test references name relevant checks; file existence and a
+passing documentation gate do not prove that those checks pass or cover every claim.
+The 2026-09-16 reconciliation preserves prior text in Git at 7290a9d.

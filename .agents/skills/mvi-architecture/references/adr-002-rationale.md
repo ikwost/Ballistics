@@ -1,6 +1,11 @@
-Monolithic Android modules lead to slow build times, accidental tight coupling between unrelated features, and lack of clear architectural ownership. A principled multi-module architecture is required to ensure scalable builds and strict interface boundaries.
+# Module rationale
 
-The codebase is structured into three distinct layers across 22 modules:
-- **Application (`1`)**: `:app` (Root DI wiring, `MainActivity`, `AppScreenNavigation`).
-- **Core Platform (`7`)**: `:core:common`, `:core:model`, `:core:domain`, `:core:data`, `:core:ui`, `:core:designsystem`, `:core:navigation`.
-- **Features (`14 = 7 API + 7 Impl`)**: target, ballistics, favorites, settings, shottimer, hitfactor, sniper.
+The 22-module layout separates the app assembly, seven shared core modules and seven
+feature API/implementation pairs. Public contracts allow the app to compose features
+without introducing direct cross-feature implementation dependencies.
+
+More modules require explicit dependency and DI maintenance. Package names are not
+module boundaries: some implementations use ui.<feature> rather than .impl packages.
+Current feature implementation dependencies on core/data must not be mistaken for
+a fully enforced domain-only dependency graph. AppModuleKoinTest verifies DI creation;
+review Gradle edges/imports separately. See [llms.txt](../../../../llms.txt).
