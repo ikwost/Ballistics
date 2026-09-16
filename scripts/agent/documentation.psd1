@@ -1,5 +1,6 @@
 @{
     Roots = @('docs', '.agents', '.github', '.codex', '.claude')
+    OkfBundleRoot = 'docs'
     Extensions = @('.md', '.txt', '.rst', '.adoc')
     ExcludedDirectories = @('.git', 'build', '.gradle', '.venv', 'node_modules', 'tools')
     Skills = @('ballistic-table', 'data-layer', 'design-system', 'favorites-profiles',

@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-006: G1 Exterior Ballistics Simulation Engine and Optical Sight Height Geometry'
+description: Records the ADR-006 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/ballistic-table/SKILL.md
+status: stable
+---
+
 # ADR-006: G1 Exterior Ballistics Simulation Engine and Optical Sight Height Geometry
 
 ## Status

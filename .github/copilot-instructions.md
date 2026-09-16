@@ -2,6 +2,8 @@
 
 Read [AGENTS.md](../AGENTS.md), [llms.txt](../llms.txt) and
 [agent workflows](../docs/agent-workflows.md) before working.
+The initial [OKF bundle](../docs/index.md) documents its scope in the
+[project profile](../docs/okf-profile.md); feature skills remain active.
 
 These files provide portable role instructions, not native agent registration.
 Use the host's actual delegation tools and model; when unavailable, adopt the

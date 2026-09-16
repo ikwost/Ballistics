@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-001: MVI Architecture, Unidirectional Data Flow (UDF), and Mandatory Domain Layer'
+description: Records the ADR-001 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/mvi-architecture/SKILL.md
+status: stable
+---
+
 # ADR-001: MVI Architecture, Unidirectional Data Flow (UDF), and Mandatory Domain Layer
 
 ## Status

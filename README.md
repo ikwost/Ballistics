@@ -1,5 +1,10 @@
 # BallisticSpec
 
+The [OKF documentation bundle](docs/index.md) starts at `docs/`. Its
+[project profile](docs/okf-profile.md) explains the initial scope and
+offline validation commands. Feature skills remain the operative contracts
+until a later feature knowledge migration.
+
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0+-7F52FF.svg?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Navigation3](https://img.shields.io/badge/AndroidX-Navigation%203-3DDC84.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/guide/navigation)
@@ -218,4 +223,3 @@ adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites
 # Deep link directly to Settings
 adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'
 ```
-

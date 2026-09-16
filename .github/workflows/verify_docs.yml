@@ -2,9 +2,7 @@ name: Verify Documentation
 
 on:
   push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
 
 jobs:
   verify:
@@ -14,6 +12,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install OKF validation dependency
+        run: python -m pip install -r scripts/okf/requirements.txt
+
+      - name: Test OKF tooling
+        run: python -B -m unittest discover -s scripts/okf -p 'test_*.py'
 
       - name: Run Documentation Invariants Verification
         shell: pwsh

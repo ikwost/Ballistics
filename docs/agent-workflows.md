@@ -1,6 +1,21 @@
+---
+type: Playbook
+title: 'Agent workflows and documentation ownership'
+description: Explains agent workflows and documentation ownership.
+tags: [documentation]
+sources:
+  - resource: ../AGENTS.md
+status: stable
+---
+
 # Agent workflows and documentation ownership
 
 ## Authority and current behavior
+
+The [OKF bundle](index.md) covers the initial `docs/` concepts. Its
+[project profile](okf-profile.md) distinguishes portable OKF conformance from
+stricter local publishing rules. Feature skill contracts remain at their
+existing paths until a later migration.
 
 User instructions and runtime permissions govern every task. [AGENTS.md](../AGENTS.md)
 defines project operations; [llms.txt](../llms.txt) indexes modules. Feature skills
@@ -66,6 +81,11 @@ From a Windows shell without PowerShell semantics, use
 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File <script>`.
 
 - Documentation: `& ./scripts/agent/verify_docs.ps1`.
+- OKF alone: `& ./scripts/agent/verify_okf.ps1`; supply `-Python` for an
+  explicitly prepared Python 3.13+ interpreter when `.venv-docs` is absent.
+  Install `scripts/okf/requirements.txt` manually; helpers never install it.
+  `python -B scripts/okf/okf.py indexes --bundle docs --check` checks freshness
+  without writing. Generation omits `--check` and needs review.
 - Tooling regressions: `& ./scripts/agent/test_agent_tools.ps1` (no device/Gradle).
 - Unit tests: `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
 - Instrumentation: add `-Kind instrumentation -Module :app` and use the fully
@@ -100,6 +120,7 @@ runner does not invoke uv synchronization, install packages or download Python.
 
 Documentation verification checks local references, UTF-8 hygiene, fence pairing,
 registry membership, documented resource references and referenced test existence.
+It also runs the OKF project profile and checks deterministic index freshness.
 It does not execute those tests, validate remote URLs, enforce Kotlin architecture,
 or certify numerical accuracy. The inventory includes root docs, docs/, .agents/,
 and repository adapters; third-party checkouts and build output are excluded.

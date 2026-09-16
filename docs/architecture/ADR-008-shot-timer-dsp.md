@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-008: Bimodal Acoustic Shot Detection and DSP Pipeline'
+description: Records the ADR-008 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/shot-timer/SKILL.md
+status: stable
+---
+
 # ADR-008: Bimodal Acoustic Shot Detection and DSP Pipeline
 
 ## Status

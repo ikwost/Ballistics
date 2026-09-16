@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-009: Practical Shooting Hit Factor Scoring and Tactical Analytics Engine'
+description: Records the ADR-009 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/hit-factor/SKILL.md
+status: stable
+---
+
 # ADR-009: Practical Shooting Hit Factor Scoring and Tactical Analytics Engine
 
 ## Status

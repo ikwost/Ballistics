@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-005: Target Canvas Normalized Coordinates, Gesture Transformation, and Perspective Homography Pipeline'
+description: Records the ADR-005 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/target-analysis/SKILL.md
+status: stable
+---
+
 # ADR-005: Target Canvas Normalized Coordinates, Gesture Transformation, and Perspective Homography Pipeline
 
 ## Status

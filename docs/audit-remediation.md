@@ -1,4 +1,17 @@
+---
+type: Audit Record
+title: 'Documentation audit remediation'
+description: Records the historical documentation audit and remediation.
+tags: [documentation]
+sources:
+  - resource: ../AGENTS.md
+status: deprecated
+---
+
 # Documentation audit remediation
+
+This is a historical audit record. The [OKF profile](okf-profile.md) describes
+the later foundation migration; the results below retain their original scope.
 
 Baseline: `7290a9d`; audit performed on 2026-09-16. This ledger covers documentation,
 subagent instructions, and agent tooling. Kotlin, Gradle and schemas remain unchanged.

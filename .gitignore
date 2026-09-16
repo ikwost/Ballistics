@@ -13,3 +13,6 @@ powershell.exe
 .kotlin/
 scratch/
 tools/artemis/
+.venv-docs/
+__pycache__/
+*.pyc

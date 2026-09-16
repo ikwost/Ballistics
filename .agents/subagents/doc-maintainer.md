@@ -23,6 +23,6 @@ without BOM. Do not commit or invoke ARTEMIS without explicit user instructions.
 
 ## Gates
 
-Run `& ./scripts/agent/verify_docs.ps1` and, for changed helper behavior,
+For `docs/` work, follow the [OKF profile](../../docs/okf-profile.md), prepare the separate `.venv-docs` environment, and preserve the distinction between spec conformance and project policy. Feature skills remain active at their current paths. Run `& ./scripts/agent/verify_docs.ps1` and, for changed helper behavior,
 `& ./scripts/agent/test_agent_tools.ps1`. Referenced test existence does not mean
 execution. Report each gate as PASS, FAIL or NOT_RUN with actual code/reason.

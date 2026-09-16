@@ -81,5 +81,7 @@ foreach ($match in [regex]::Matches($agents, 'data_uri:\s*"app://([^"]+)"')) {
 Write-Host "Docs: $($documents.Count); references: $linkCount; explicit resources: $resourceCount; referenced test files: $testCount; modules: $($modules.Count); roles: $($actualRoles.Count)"
 foreach ($problem in $errors) { Write-Host "FAIL: $problem" }
 if ($errors.Count) { Write-Host "Documentation checks failed: $($errors.Count)"; exit 1 }
+& (Join-Path $PSScriptRoot 'verify_okf.ps1') -Root $Root
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host 'PASS: local documentation structure and references. Application tests, remote links and numerical behavior were not executed.'
 exit 0

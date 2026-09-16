@@ -12,6 +12,10 @@ ui_toolkit: "Jetpack Compose (Material3 + Navigation3)"
 
 For project architecture, API boundaries, and documentation links, please consult @llms.txt.
 
+The initial [OKF documentation bundle](docs/index.md) and
+[project profile](docs/okf-profile.md) cover `docs/`. Feature skills below
+remain at their existing entry points until the later knowledge migration.
+
 ---
 
 ## 1. Application Metadata & ADB Execution Harness
@@ -150,6 +154,8 @@ then read small relevant file windows with tools available in the session.
   Do not paste raw unfiltered hierarchy dumps or guess tap coordinates.
 - Documentation: `& ./scripts/agent/verify_docs.ps1`; helper regressions:
   `& ./scripts/agent/test_agent_tools.ps1`.
+- OKF validation: `& ./scripts/agent/verify_okf.ps1` with a prepared
+  `.venv-docs` or explicit `-Python`; no helper installs dependencies.
 - Use available official Android documentation tools for API questions. Run
   `android describe` only when an architecture/build-artifact audit needs it.
 - Keep editable numerical formatting compatible with parsing via Locale.US.

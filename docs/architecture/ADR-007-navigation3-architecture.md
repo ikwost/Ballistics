@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-007: Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts'
+description: Records the ADR-007 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/ui-navigation/SKILL.md
+status: stable
+---
+
 # ADR-007: Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts
 
 ## Status

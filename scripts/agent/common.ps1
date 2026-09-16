@@ -51,13 +51,20 @@ function Test-TextHygiene([string]$Path) {
     if ($fence) { 'Unclosed fenced code block' }
 }
 function Get-MarkdownTargets([string]$Text) {
+    # Frontmatter is metadata, not a Markdown link source.
+    if ($Text -match '\A---\r?\n') {
+        $lines = $Text -split '\r?\n'
+        for ($i = 1; $i -lt $lines.Length; $i++) {
+            if ($lines[$i] -eq '---') { $Text = ($lines[($i+1)..($lines.Length-1)] -join "`n"); break }
+        }
+    }
     $Text = Remove-MarkdownFencedContent $Text
     # The closing bracket matcher also sees an outer link around an image badge.
     $pattern = '\]\((?<target><[^>]+>|(?:\\.|[^()\s]|\([^()]*\))+)(?:\s+"[^"]*")?\)'
     foreach ($match in [regex]::Matches($Text, $pattern)) {
         $match.Groups['target'].Value.Trim('<','>')
     }
-    foreach ($match in [regex]::Matches($Text, '(?m)^\s*\[[^\]]+\]:\s*<?([^\s>]+)>?')) { $match.Groups[1].Value }
+    foreach ($match in [regex]::Matches($Text, '(?m)^\s*\[(?!\^)[^\]]+\]:\s*<?([^\s>]+)>?')) { $match.Groups[1].Value }
     foreach ($match in [regex]::Matches($Text, '(?<![\w/])@((?:\.agents|docs|scripts|core|feature|app)/[\w./-]+)')) { 'repo:' + $match.Groups[1].Value }
     foreach ($match in [regex]::Matches($Text, '`((?:\.{1,2}/|\.agents/|docs/|scripts/|core/|feature/|app/)[^`\s<>*]+\.(?:md|txt|ps1|kt|xml|toml|kts))`')) {
         $target = $match.Groups[1].Value
@@ -104,7 +111,8 @@ function Test-DocumentTarget([string]$Document, [string]$Target, [string]$Root) 
     if ($fromRoot) { $Target = $Target.Substring(5) }
     $parts = $Target -split '#', 2
     $relative = [uri]::UnescapeDataString($parts[0]).Replace('\','/')
-    $base = if ($fromRoot) { $Root } else { Split-Path $Document -Parent }
+    $base = if ($fromRoot) { $Root } elseif ($relative.StartsWith('/')) { Join-Path $Root $script:AgentDocManifest.OkfBundleRoot } else { Split-Path $Document -Parent }
+    if (-not $fromRoot -and $relative.StartsWith('/')) { $relative = $relative.TrimStart('/') }
     $path = if (-not $relative) { $Document } else { [System.IO.Path]::GetFullPath((Join-Path $base $relative)) }
     try { $null = Get-AgentRelativePath $Root $path } catch { return "Reference outside repository: $Target" }
     if (-not (Test-Path -LiteralPath $path)) { return "Missing reference: $Target" }

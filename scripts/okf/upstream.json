@@ -1,0 +1,16 @@
+{
+  "project": "GoogleCloudPlatform/open-knowledge-format",
+  "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+  "spec_version": "0.2",
+  "spec_url": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md",
+  "files": {
+    "vendor/document.py": {
+      "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/ad30107c31c06aec8a7d5636e0d1058118604e6f/src/reference_agent/bundle/document.py",
+      "sha256": "7d9be6961b38f0fd2196e1cbe630afb1a4682e33ccd43daf3f233401ca62a43b"
+    },
+    "vendor/LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/ad30107c31c06aec8a7d5636e0d1058118604e6f/LICENSE.md",
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+    }
+  }
+}

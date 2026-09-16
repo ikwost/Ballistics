@@ -1,3 +1,13 @@
+---
+type: Architecture Guide
+title: 'Architecture Decision Records (ADR) Index'
+description: Summarizes architecture decisions and their lifecycle.
+tags: [documentation]
+sources:
+  - resource: ../../AGENTS.md
+status: stable
+---
+
 # Architecture Decision Records (ADR) Index
 
 | ADR | Title |

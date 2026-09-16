@@ -21,6 +21,18 @@ try {
     Assert-AgentCheck (@(Test-DocumentTarget $doc '#repeated-1' $scratch).Count -eq 0) 'Duplicate heading suffix resolves'
     Assert-AgentCheck (@(Test-DocumentTarget $doc '#absent' $scratch).Count -eq 1) 'Missing heading fails'
     Assert-AgentCheck (@(Test-DocumentTarget $doc '#L999' $scratch).Count -eq 1) 'Out of range source line fails'
+    $bundle=Join-Path $scratch 'docs'; $null=New-Item -ItemType Directory -Path $bundle
+    Write-AgentText (Join-Path $bundle 'target.md') "# Exact Heading`n"
+    $concept=Join-Path $bundle 'concept.md'
+    Write-AgentText $concept "---`ntype: Reference`nsources:`n  - resource: ../README.md`n---`n`n[ok](/target.md#exact-heading)`n[^evidence]: prose`n[label]: target.md`n"
+    $targets=@(Get-MarkdownTargets (Read-AgentText $concept))
+    Assert-AgentCheck ($targets -contains '/target.md#exact-heading' -and $targets -contains 'target.md' -and $targets -notcontains 'prose') 'Frontmatter and footnotes are not normal link definitions'
+    Assert-AgentCheck (@(Test-DocumentTarget $concept '/target.md#exact-heading' $scratch).Count -eq 0) 'Bundle absolute link resolves beneath docs'
+    Assert-AgentCheck (@(Test-DocumentTarget $concept '/target.md#Exact-Heading' $scratch).Count -eq 1) 'Bundle heading anchor keeps exact case'
+    Assert-AgentCheck (@(Test-DocumentTarget $concept '../README.md' $scratch).Count -eq 0) 'Repository source path may leave bundle'
+    $fakePython=Join-Path $scratch 'failing-python.ps1'; Write-AgentText $fakePython 'exit 19'
+    $null=& (Join-Path $PSScriptRoot 'verify_okf.ps1') -Root $scratch -Python $fakePython 6>$null
+    Assert-AgentCheck ($LASTEXITCODE -eq 19) 'OKF wrapper propagates validation process failure'
     Write-AgentText $doc ('````text'+"`n"+'[old](missing.md)'+"`n"+'```'+"`n"+'````'+"`n")
     Assert-AgentCheck (@(Test-TextHygiene $doc).Count -eq 0) 'Long enclosing fence supports embedded shorter fence'
     Assert-AgentCheck (@(Get-MarkdownTargets (Read-AgentText $doc)).Count -eq 0) 'Literal dossier links are not active links'

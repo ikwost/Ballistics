@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-002: Multi-Module Architecture and Dependency Boundaries'
+description: Records the ADR-002 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/mvi-architecture/SKILL.md
+status: stable
+---
+
 # ADR-002: Multi-Module Architecture and Dependency Boundaries
 
 ## Status

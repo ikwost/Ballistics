@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-004: Unit System Normalization and Single Source of Truth (SSOT) Architecture'
+description: Records the ADR-004 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/settings-prefs/SKILL.md
+status: stable
+---
+
 # ADR-004: Unit System Normalization and Single Source of Truth (SSOT) Architecture
 
 ## Status

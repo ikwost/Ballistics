@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle'
+description: Records the ADR-003 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/data-layer/SKILL.md
+status: stable
+---
+
 # ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle
 
 ## Status

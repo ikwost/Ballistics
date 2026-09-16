@@ -9,6 +9,8 @@ last-updated: 2026-09-16
 system-invariants: Immutable observable UI state and explicit domain actions; local continuous gesture state where appropriate; no cross-feature implementation dependencies; global unit writes are currently sequential across repositories; saved records/settings are local, with process-local active state and first-use ML Kit download prerequisites. See implementation status for open requirements.
 
 ## Architecture & Governance
+- [OKF bundle](docs/index.md): Progressive index for the initial documentation bundle.
+- [OKF profile](docs/okf-profile.md): Pinned v0.2 specification, project policy and validation commands.
 - [Agent workflows](docs/agent-workflows.md): Runtime mapping, ownership, commands and gate scope.
 - [Implementation status](docs/architecture/implementation-status.md): Current behavior and unimplemented requirements.
 - [Repair ledger](docs/audit-remediation.md): Audit fixes and remaining verification.

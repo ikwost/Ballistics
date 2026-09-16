@@ -1,3 +1,13 @@
+---
+type: Requirements Register
+title: 'Implemented contracts and open application requirements'
+description: Tracks implemented contracts and open application requirements.
+tags: [documentation]
+sources:
+  - resource: ../../AGENTS.md
+status: stable
+---
+
 # Implemented contracts and open application requirements
 
 Reviewed against `7290a9d` on 2026-09-16. Documentation repair does not implement

@@ -1,3 +1,13 @@
+---
+type: Architecture Decision
+title: 'ADR-010: Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics'
+description: Records the ADR-010 architecture decision and its implementation context.
+tags: [architecture, decision]
+sources:
+  - resource: ../../.agents/skills/sniper-mode/SKILL.md
+status: stable
+---
+
 # ADR-010: Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics
 
 ## Status
