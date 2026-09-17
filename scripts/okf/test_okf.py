@@ -148,5 +148,88 @@ status: stable
         self.assertEqual(1, subprocess.run(command + ["--profile", "project"], capture_output=True).returncode)
 
 
+class SourceImpactTests(unittest.TestCase):
+    """Hermetic fixtures for the source-impact checker."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        self.bundle = self.repo / "docs"
+        self.bundle.mkdir()
+        # Initialize a minimal Git repository so git diff works.
+        subprocess.run(["git", "init"], cwd=str(self.repo), capture_output=True, check=True)
+        subprocess.run(["git", "config", "user.email", "test@test"], cwd=str(self.repo), capture_output=True, check=True)
+        subprocess.run(["git", "config", "user.name", "test"], cwd=str(self.repo), capture_output=True, check=True)
+
+    def write(self, name, content):
+        path = self.repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        return path
+
+    def commit(self, message="snapshot"):
+        subprocess.run(["git", "add", "-A"], cwd=str(self.repo), capture_output=True, check=True)
+        subprocess.run(["git", "commit", "-m", message, "--allow-empty"], cwd=str(self.repo), capture_output=True, check=True)
+
+    def head(self):
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(self.repo), capture_output=True, text=True, check=True).stdout.strip()
+
+    def test_unchanged_sources_produce_no_impact(self):
+        from check_source_impact import check_source_impact
+        self.write("src/main.kt", "fun main() {}")
+        self.write("docs/concept.md", "---\ntype: Reference\nsources:\n  - resource: ../src/main.kt\n---\nbody\n")
+        self.commit("initial")
+        base = self.head()
+        # No changes since base — no findings.
+        self.assertEqual([], check_source_impact(self.bundle, self.repo, base))
+
+    def test_changed_source_without_concept_edit_is_flagged(self):
+        from check_source_impact import check_source_impact
+        self.write("src/main.kt", "fun main() {}")
+        self.write("docs/concept.md", "---\ntype: Reference\nsources:\n  - resource: ../src/main.kt\n---\nbody\n")
+        self.commit("initial")
+        base = self.head()
+        # Change the source file but not the concept.
+        self.write("src/main.kt", "fun main() { println() }")
+        self.commit("change source")
+        findings = check_source_impact(self.bundle, self.repo, base)
+        self.assertEqual(1, len(findings))
+        self.assertIn("src/main.kt", findings[0]["source"])
+
+    def test_changed_source_with_concept_edit_is_not_flagged(self):
+        from check_source_impact import check_source_impact
+        self.write("src/main.kt", "fun main() {}")
+        self.write("docs/concept.md", "---\ntype: Reference\nsources:\n  - resource: ../src/main.kt\n---\nbody\n")
+        self.commit("initial")
+        base = self.head()
+        # Change both the source and the concept.
+        self.write("src/main.kt", "fun main() { println() }")
+        self.write("docs/concept.md", "---\ntype: Reference\nsources:\n  - resource: ../src/main.kt\n---\nupdated body\n")
+        self.commit("change both")
+        self.assertEqual([], check_source_impact(self.bundle, self.repo, base))
+
+    def test_external_urls_are_skipped(self):
+        from check_source_impact import check_source_impact
+        self.write("docs/concept.md", "---\ntype: Reference\nsources:\n  - resource: https://example.com/spec.md\n---\nbody\n")
+        self.commit("initial")
+        base = self.head()
+        self.write("docs/concept.md", "---\ntype: Reference\nsources:\n  - resource: https://example.com/spec.md\n---\nbody updated\n")
+        self.commit("edit concept")
+        self.assertEqual([], check_source_impact(self.bundle, self.repo, base))
+
+    def test_sources_outside_docs_resolve_against_repo(self):
+        from check_source_impact import check_source_impact
+        self.write("core/util.kt", "object Util {}")
+        self.write("docs/concept.md", "---\ntype: Reference\nsources:\n  - resource: ../core/util.kt\n---\nbody\n")
+        self.commit("initial")
+        base = self.head()
+        self.write("core/util.kt", "object Util { val x = 1 }")
+        self.commit("change source outside docs")
+        findings = check_source_impact(self.bundle, self.repo, base)
+        self.assertEqual(1, len(findings))
+        self.assertIn("core/util.kt", findings[0]["source"])
+
+
 if __name__ == "__main__":
     unittest.main()

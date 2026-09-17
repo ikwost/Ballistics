@@ -34,3 +34,10 @@ jobs:
       - name: Verify helper behavior with isolated fixtures
         shell: pwsh
         run: ./scripts/agent/test_agent_tools.ps1
+
+      - name: Source impact warning
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          python -B scripts/okf/check_source_impact.py --bundle docs --repo-root . --base ${{ github.event.pull_request.base.sha }}
+        continue-on-error: true

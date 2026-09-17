@@ -11,7 +11,7 @@ operational entry points for agents.
 
 **BallisticSpec** is an offline-first Android application engineered for precision shooting analysis, multi-group bullet impact dispersion measurement, and G1 exterior ballistics trajectory simulation.
 
-Designed specifically for field use on shooting ranges without cellular or internet access, BallisticSpec combines Google ML Kit perspective document scanning, sub-pixel canvas calibration, Point of Aim (POA) vs Mean Point of Impact (MPI) zeroing calculations, and scope turret click adjustments in MOA and MIL.
+Designed specifically for field use on shooting ranges without cellular or internet access, BallisticSpec combines Google ML Kit perspective document scanning, normalized-coordinate canvas calibration, Point of Aim (POA) vs Mean Point of Impact (MPI) zeroing calculations, and scope turret click adjustments in MOA and MIL.
 
 ---
 
@@ -33,7 +33,7 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 ## Key Features
 
 ### 1. Target Photo Analysis & Homography Scanning
-* **Document Perspective Scanning**: Powered by Google ML Kit and custom homography quadrilateral correction to automatically rectify skewed or angled target photos.
+* **Document Perspective Scanning**: Google ML Kit document scanner provides automatic perspective correction when available. A separate manual quadrilateral crop path uses homography transformation (`Matrix.setPolyToPoly`) with user-positioned corners; see APP-08 for its open validation gaps.
 * **Normalized Canvas Coordinates**: Coordinate mapping strictly bounded in $[0.0, 1.0]$ image space, reducing device-pixel coupling; crop/display coordinates require explicit transforms.
 * **Auto-Magnifier Loupe**: Real-time magnified lens preview offset above the touch finger during precision dot placement and drag adjustments.
 
@@ -41,7 +41,7 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 * **Scale Calibration**: Dual-pin visual calibration against real-world reference lengths (inches or centimeters).
 * **Multi-Group Impact Marking**: Color-coded grouping supporting multiple shot strings per target.
 * **Dispersion Metrics**: Real-time Extreme Spread (in, mm, MOA), Mean Radius, Radial Standard Deviation, and Center of Impact (MPI) offset.
-* **Scope Turret Correction**: Exact turret click adjustments ($1/4\text{ MOA}$, $1/2\text{ MOA}$, or $0.1\text{ MIL}$) with directional guidance ($\text{UP}/\text{DOWN}/\text{LEFT}/\text{RIGHT}$).
+* **Scope Turret Correction**: Calculated turret click recommendations ($1/4\text{ MOA}$, $1/2\text{ MOA}$, or $0.1\text{ MIL}$) rounded to the nearest integer click, with directional guidance ($\text{UP}/\text{DOWN}/\text{LEFT}/\text{RIGHT}$).
 
 ### 3. G1 Exterior Ballistics Trajectory Table
 * **Aerodynamic Drag Solver**: Float state with Euler-style integration and a fixed G1-scaled drag coefficient. RK4/G1-G7 tables and percentage accuracy guarantees are not implemented for this table.
@@ -53,7 +53,7 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 * **Dry Fire Practice**: A separate detector path supports quieter mechanical events; verify sensitivity in the intended environment.
 * **Echo Handling**: Lockout and threshold behavior reduce repeat detections; they do not guarantee rejection of every reflection or neighboring shot.
 * **Device Audio Capture**: Float PCM with a 16-bit fallback and hardware/timestamp hints where supported. Device availability and measured timing accuracy require separate verification.
-* **Screen-Off Range Operation**: Android 14/15/16 Foreground Service (`FOREGROUND_SERVICE_TYPE_MICROPHONE`), `START_STICKY`, and `PARTIAL_WAKE_LOCK` for continuous pocket and belt usage.
+* **Screen-Off Range Operation**: Android 14/15/16 Foreground Service (`FOREGROUND_SERVICE_TYPE_MICROPHONE`), `START_STICKY`, and `PARTIAL_WAKE_LOCK` support screen-off recording. Actual behavior depends on the Android version, device OEM battery policy, and granted permissions.
 
 ### 5. Practical Shooting Hit Factor Scoring
 * **Practical Scoring Calculator**: Calculates gross score minus penalties divided by stage elapsed time to calculate Hit Factor ($HF = \text{Points} / \text{Time}$).

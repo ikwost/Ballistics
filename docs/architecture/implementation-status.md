@@ -5,12 +5,26 @@ description: Tracks implemented contracts and open application requirements.
 tags: [documentation]
 sources:
   - resource: ../../AGENTS.md
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt
+  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticUnitTextField.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt
+  - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetScannerQuadUtil.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt
+  - resource: ../../feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorViewModel.kt
+  - resource: ../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
 status: stable
 ---
 
 # Implemented contracts and open application requirements
 
-Reviewed against `7290a9d` on 2026-09-16. Documentation repair does not implement
+Reviewed against `6df38e4` on 2026-09-17. Documentation repair does not implement
 the architectural migrations below. These are explicit product/code follow-ups,
 not guarantees satisfied by a passing documentation gate. Owners refer to the
 [role workflow](../agent-workflows.md); the parent schedules one writer at a time.
@@ -49,3 +63,50 @@ The stronger parity gate found label_group_name_format using an integer conversi
 in values-fil and values-tl while the base expects a string. Both entries were
 changed to the string conversion. This limited resource repair is distinct from
 the unimplemented application requirements above.
+
+## Evidence ledger
+
+Test file existence is not a test result. The evidence status column records the
+last actual outcome where available; `NOT RUN` means the test exists but was not
+executed as part of this documentation review. Targeted JVM results below are from
+`6df38e4` on Windows/PowerShell with the project Gradle wrapper.
+
+| APP | Existing test classes | Evidence status | Missing acceptance case |
+| :--- | :--- | :--- | :--- |
+| APP-01 | `DefaultActiveSessionRepositoryTest`, `TargetDomainStateHolderTest`, `TargetAnalysisViewModelTest`, `SaveTargetSessionUseCaseTest` | `NOT RUN` | Process death, retained/recreated ViewModel, save/navigation/reset as one workflow. Requires device or emulator. |
+| APP-02 | `MainActivityViewModelTest` (resolver logic only) | `PASS` (JVM, `6df38e4`, 2026-09-17) | Real Android Activity intent delivery for all 7 deep links, manifest `<intent-filter>` matching, cold/warm launch. `MainActivityViewModelTest` tests the resolver, not OS intent delivery. Requires instrumentation. |
+| APP-03 | `TargetImageFileHelperTest` (mocks `FileProvider.getUriForFile` via MockK) | `NOT RUN` | Real FileProvider URI creation, `FLAG_GRANT_READ_URI_PERMISSION`, external camera return, PhotoPicker return. The existing test bypasses the actual provider. Requires device. |
+| APP-04 | `OfflineFirstUserSettingsRepositoryTest`, `SettingsViewModelTest`, `ObserveUserSettingsUseCaseTest`, `UpdateUserSettingsUseCaseTest`, `ResetUserSettingsUseCaseTest`, `ChangeTargetDistanceUnitUseCaseTest`, `ChangeTargetMeasurementUnitUseCaseTest`, `ChangeTargetTurretIncrementUseCaseTest`, `UnitSystemInvariantsIntegrationTest` | `NOT RUN` | `WeightUnit` is unimplemented; no test exists because the feature does not exist. |
+| APP-05 | `BallisticSpecTextFieldTest` (androidTest only) | `NOT RUN` | `TextFieldState` migration: typing/cursor, incomplete-decimal, non-US locale, external-reset, unit-toggle. Requires instrumentation. |
+| APP-06 | `BallisticTrajectoryMathTest`, `CalculateBallisticTrajectoryUseCaseTest`, `ResolveBallisticTrajectoryParamsUseCaseTest` | `BallisticTrajectoryMathTest`: `PASS` (JVM, `6df38e4`, 2026-09-17); others: `NOT RUN` | Pinned external reference cases with declared provenance, impossible-zero boundary, supported-range limits. Requires ballistics-math-auditor. |
+| APP-07 | `SniperBallisticsSolverTest`, `MonteCarloWezSimulatorTest` | `SniperBallisticsSolverTest`: `PASS` (JVM, `6df38e4`, 2026-09-17); `MonteCarloWezSimulatorTest`: `NOT RUN` | Reference-backed accuracy cases, humidity differential on density, adaptive convergence/confidence. Requires ballistics-math-auditor. |
+| APP-08 | `TargetScannerManagerTest`, `PerspectiveWarpUtilTest`, `CropTargetDocumentUseCaseTest` | `PerspectiveWarpUtilTest`: `PASS` (JVM, `6df38e4`, 2026-09-17); others: `NOT RUN` | Tiny, collinear, crossing, reordered, and singular quads at crop execution; failure UI. Requires targeted test-engineer work. |
+| APP-09 | `SaveFavoriteProfileUseCaseTest`, `ValidateProfileInputUseCaseTest`, `AddEditProfileViewModelTest`, `FavoritesViewModelTest`, + profile CRUD use case tests | `NOT RUN` | Database-enforced normalized uniqueness (index/migration), whitespace/case collisions, concurrent writes, domain calls exceeding UI 50-char limit. |
+| APP-10 | `ShotTimerViewModelTest`, `ShotDetectorTest`, `ShotTimerConfigManagerTest` | `NOT RUN` | Permission combinations (first denial, permanent denial, notification-only), Settings return, recording lifecycle, screen-off behavior. Requires device. |
+| APP-11 | `HitFactorScoreTest`, `HitFactorViewModelTest`, `MainActivityViewModelTest` | `MainActivityViewModelTest`: `PASS` (JVM, `6df38e4`, 2026-09-17); others: `NOT RUN` | Saved-ID vs transient-payload handoff, missing/deleted session ID, near-zero time boundary. |
+
+## Separately scoped test-engineering follow-ups
+
+These cases require device, emulator, or external reference data beyond the scope
+of this documentation review. They are recorded here as explicit follow-up tasks,
+not as gaps hidden by a passing documentation gate.
+
+1. **Deep link Activity delivery**: Android Activity delivery of all seven
+   documented deep links (`app://ballistics`, `app://target`, `app://timer`,
+   `app://hitfactor`, `app://sniper`, `app://favorites`, `app://settings`),
+   including manifest `<intent-filter>` matching and cold/warm launch behavior.
+   Requires instrumentation tests with `-Kind instrumentation`.
+2. **FileProvider and camera**: Real `FileProvider` URI creation, URI permission
+   grants, external-camera-app return, and system PhotoPicker return. The existing
+   `TargetImageFileHelperTest` mocks `FileProvider.getUriForFile` statically.
+3. **Timer permissions and lifecycle**: Microphone/notification permission
+   combinations, permanent denial, Settings return, recording lifecycle, and
+   screen-off behavior on a dedicated device or emulator. Do not clear user data.
+4. **Process recreation (APP-01)**: Retained/recreated ViewModel and process-death
+   recovery for the target analysis session.
+5. **Invalid crop and failure UI (APP-08)**: Degenerate quadrilateral handling at
+   crop execution with failure UX coverage.
+6. **Numerical benchmarks (APP-06/07)**: Trajectory and solver accuracy cases
+   built from traceable external reference data, with pinned inputs, declared units,
+   tolerances selected before comparison, and seed handling where applicable.
+   Owner: ballistics-math-auditor with test-engineer.

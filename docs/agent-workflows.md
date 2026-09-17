@@ -130,6 +130,9 @@ intent delivery.
 It does not execute those tests, validate remote URLs, enforce Kotlin architecture,
 or certify numerical accuracy. The inventory includes root docs, docs/, .agents/,
 and repository adapters; third-party checkouts and build output are excluded.
+On pull requests, a nonblocking source-impact warning identifies OKF concepts
+whose cited source files changed without an accompanying concept edit; a source
+edit prompts human review but does not by itself prove a concept false.
 
 Each role returns this concise block with actual values; add a ledger/evidence link
 when more detail is needed. A completed audit may contain a failed verification gate.
