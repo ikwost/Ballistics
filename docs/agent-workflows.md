@@ -12,14 +12,14 @@ status: stable
 
 ## Authority and current behavior
 
-The [OKF bundle](index.md) covers the initial `docs/` concepts. Its
-[project profile](okf-profile.md) distinguishes portable OKF conformance from
-stricter local publishing rules. Feature skill contracts remain at their
-existing paths until a later migration.
+The [OKF bundle](index.md) holds curated feature and architecture contracts.
+Its [project profile](okf-profile.md) distinguishes portable OKF conformance
+from stricter local publishing rules. Feature skills retain their trigger paths
+and task-specific operating constraints, linking into the bundle.
 
 User instructions and runtime permissions govern every task. [AGENTS.md](../AGENTS.md)
-defines project operations; [llms.txt](../llms.txt) indexes modules. Feature skills
-describe implemented contracts and name unmet requirements. ADRs record decisions;
+defines project operations; [llms.txt](../llms.txt) indexes modules. OKF concepts
+describe shipped behavior; skills explain task operations. ADRs record decisions;
 they do not turn proposed functionality into shipped behavior. Read
 [implementation status](architecture/implementation-status.md) before changing a
 contract with a known gap. Retired root snapshots are pointers, not specifications.
@@ -46,8 +46,10 @@ Native configurations are not installed by this repository. If delegation is
 unavailable, apply the role locally within its scope and report that limitation.
 Do not retry account usage failures repeatedly; preserve the diff and repair ledger.
 
-Project skills under `.agents/skills/` are self-contained. Global Android skills
-are optional supplements discovered through the active host's skill catalog.
+Project skills under `.agents/skills/` retain triggers and operational constraints;
+read their linked [OKF contracts](index.md) for current behavior and evidence.
+Global Android skills are optional supplements discovered through the active host's
+skill catalog.
 Gemini's `~/.gemini/config/skills/` is one optional installation, not a prerequisite.
 When a supplement is absent, use available `android docs search`/`fetch`, then
 official Android documentation. Do not claim a missing supplement was consulted.
@@ -121,6 +123,10 @@ runner does not invoke uv synchronization, install packages or download Python.
 Documentation verification checks local references, UTF-8 hygiene, fence pairing,
 registry membership, documented resource references and referenced test existence.
 It also runs the OKF project profile and checks deterministic index freshness.
+The app-registry check compares AGENTS application/activity/provider details,
+FileProvider aliases, and documented deep-link destinations with Gradle,
+manifest, resource XML, and the source resolver. It does not exercise Android
+intent delivery.
 It does not execute those tests, validate remote URLs, enforce Kotlin architecture,
 or certify numerical accuracy. The inventory includes root docs, docs/, .agents/,
 and repository adapters; third-party checkouts and build output are excluded.

@@ -4,7 +4,7 @@ title: 'ADR-007: Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link
 description: Records the ADR-007 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/ui-navigation/SKILL.md
+  - resource: ../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ Saved back stacks and feature isolation require route serialization and entry li
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/ui-navigation/SKILL.md)
-- [Rationale](../../.agents/skills/ui-navigation/references/adr-007-rationale.md)
+- [OKF contract](ui-navigation.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -39,3 +38,13 @@ These are targeted existing tests, not evidence that they were run during this e
 Their assertions cover particular cases; the documentation gate checks file existence.
 
 `& ./scripts/agent/run_test.ps1 -Class "MainActivityViewModelTest" -q`
+
+## Rationale
+
+Serializable Navigation3 keys and app-owned assembly support saved back stacks and
+feature isolation. Intent resolution provides direct entry points and a fallback
+destination; device delivery and back gestures still require runtime verification.
+
+The existing Hit Factor route carries transient timer values and an optional ID so
+unsaved results can be scored. Replacing it with ID-only loading requires a decision
+about saving, missing records and restore behavior. See the [current contract](ui-navigation.md).

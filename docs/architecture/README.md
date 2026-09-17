@@ -31,7 +31,11 @@ and date; status is not a claim that every desired guarantee is implemented.
 Superseding a decision requires a new ADR and reciprocal supersedes/superseded-by links.
 Do not silently rewrite an accepted decision into a different architecture.
 
-Operational skills describe current behavior and link to evidence. The
+The [OKF architecture concepts](index.md), including
+[data lifetime](data-layer.md), [unit ownership](unit-system.md),
+[navigation](ui-navigation.md), [design system](design-system.md), and
+[MVI boundaries](mvi-architecture.md), describe current behavior from source.
+Skills remain operational entry points. The
 [implementation-status register](implementation-status.md) separates unmet requirements
 from shipped behavior. Test references name relevant checks; file existence and a
 passing documentation gate do not prove that those checks pass or cover every claim.

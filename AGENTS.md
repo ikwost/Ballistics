@@ -12,9 +12,10 @@ ui_toolkit: "Jetpack Compose (Material3 + Navigation3)"
 
 For project architecture, API boundaries, and documentation links, please consult @llms.txt.
 
-The initial [OKF documentation bundle](docs/index.md) and
-[project profile](docs/okf-profile.md) cover `docs/`. Feature skills below
-remain at their existing entry points until the later knowledge migration.
+The [OKF documentation bundle](docs/index.md) and
+[project profile](docs/okf-profile.md) hold curated feature and architecture
+contracts. Feature skills below remain at their existing trigger paths as concise
+operational entry points; each links to the corresponding OKF concept.
 
 ---
 
@@ -127,8 +128,9 @@ file_provider_spec:
 
 ## 3. Subsystem References (Migrated)
 
-The detailed state machines, physics equations, view hierarchies, and constraints for all subsystems have been modularized to conserve token context.
-Agent MUST read the corresponding SKILL.md when interacting with these features:
+Curated subsystem behavior belongs in the OKF [feature](docs/features/index.md)
+and [architecture](docs/architecture/index.md) concepts. Agent MUST still read
+the corresponding SKILL.md for operational constraints when interacting with these features:
 - Target Analysis: @.agents/skills/target-analysis/SKILL.md
 - Ballistic Table: @.agents/skills/ballistic-table/SKILL.md
 - Shot Timer: @.agents/skills/shot-timer/SKILL.md

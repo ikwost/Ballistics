@@ -4,7 +4,7 @@ title: 'ADR-004: Unit System Normalization and Single Source of Truth (SSOT) Arc
 description: Records the ADR-004 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/settings-prefs/SKILL.md
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ Current writes are sequential, not atomic. Profile selection is another write pa
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/settings-prefs/SKILL.md)
-- [Rationale](../../.agents/skills/settings-prefs/references/adr-004-rationale.md)
+- [OKF contract](unit-system.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,14 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "UnitSystemInvariantsIntegrationTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "UpdateUserSettingsUseCaseTest" -q`
+
+## Rationale
+
+Independent scale, distance, turret and velocity preferences support mixed display
+choices. A macro unit-system switch applies a coherent set of these four values.
+The current implementation synchronizes several repositories sequentially; it is
+not a transaction and does not provide the proposed DataStore-only reactive design.
+
+The tradeoff is explicit coordination and partial-failure exposure. See the
+[unit contract](unit-system.md) before changing write ordering,
+profile selection, persisted units or reset defaults.

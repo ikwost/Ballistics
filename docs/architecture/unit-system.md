@@ -1,8 +1,21 @@
+---
+type: Architecture Guide
+title: Current unit-system contract
+description: Defines shipped unit dimensions, synchronization order, and storage meanings.
+tags: [architecture, units, persistence]
+sources:
+  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt
+status: stable
+---
+
 # Current unit-system contract
 
-Reviewed against 7290a9d on 2026-09-16. Read with the
-[Settings skill](../SKILL.md) and
-[implementation status](../../../../docs/architecture/implementation-status.md).
+Reviewed against 7290a9d on 2026-09-16. Read with
+[Settings](../features/settings-prefs.md) and the
+[requirements register](implementation-status.md).
 
 ## Four dimensions
 
@@ -53,3 +66,8 @@ transient table overrides, saved profile selection, unit/value round trips, and
 each write-failure point. Existing UnitSystemInvariantsIntegrationTest covers the
 current multi-repository design and must evolve with a migration; it does not prove
 cross-store atomicity.
+
+See the [unit decision](ADR-004-unit-system-ssot.md),
+[profiles](../features/favorites-profiles.md), and
+[data lifetime](data-layer.md) for related boundaries. APP-02 through APP-04
+remain centralized in the [requirements register](implementation-status.md).

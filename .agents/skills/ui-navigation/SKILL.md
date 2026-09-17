@@ -6,39 +6,14 @@ description: Use when changing the app drawer, deep links, Navigation3 destinati
 # ui-navigation
 
 Modules: :app, :core:navigation, :core:designsystem
-
 Implementation package: com.eli.ballisticspec.ui.navigation. API package names may differ; module ownership defines boundaries.
 
-Read the [agent workflow](../../../docs/agent-workflows.md) for commands and optional
-platform references. Use available host skills only when relevant; none of the
-Gemini-specific global skill paths is required.
+Read the [OKF contract](../../../docs/architecture/ui-navigation.md) and [agent workflow](../../../docs/agent-workflows.md) before editing. The contract records current shipped behavior; open APP requirements remain in the central register.
 
-## Navigation contract
+## Action constraints
 
-AppScreenNavigation hosts Navigation3 with NavDisplay, entryProvider and a saved
-back stack. AppDestinations keys are Serializable NavKey implementations. Feature
-API modules expose route contracts; the app assembles implementations. Use existing
-BallisticMotion transitions and inspect current predictive-back behavior before edits.
+Keep app-owned Navigation3 assembly, canonical deep links, and transient timer-to-scoring handoff. Inspect current back/modal state.
 
-AGENTS lists the seven supported canonical deep links. AppDestinations resolves the
-incoming intent with a TargetAnalysis fallback. MainActivityViewModelTest exercises
-null/blank/unknown input and canonical destinations; documentation verification checks
-source references only, not activity delivery or warm-start behavior.
+## Verification
 
-## Handoffs and UI
-
-Hit Factor is an existing exception to an ID-only preference: its key carries time,
-shot count and optional session ID so an unsaved timer result can be transferred.
-Do not force persistence without defining the revised workflow. See APP-11 in
-[implementation status](../../../docs/architecture/implementation-status.md).
-
-Drawer controls and photo submenus use rendered labels/content descriptions. Resource
-keys do not automatically become accessibility selectors. Use dump_ui.ps1 with the
-actual visible text and selected device. System picker interactions require fresh
-inspection. Back behavior must respect current dirty-form confirmation and modal state.
-
-## References
-
-- [Navigation rationale](references/adr-007-rationale.md)
-- [App host and keys](../../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt)
-- [Operational registry](../../../AGENTS.md)
+Review APP-11; run targeted route tests and obtain fresh device evidence for picker, deep-link delivery, or predictive-back claims.

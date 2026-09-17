@@ -4,7 +4,7 @@ title: 'ADR-002: Multi-Module Architecture and Dependency Boundaries'
 description: Records the ADR-002 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/mvi-architecture/SKILL.md
+  - resource: ../../settings.gradle.kts
 status: stable
 ---
 
@@ -27,10 +27,9 @@ The split makes ownership explicit but requires dependency/DI maintenance. Packa
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/mvi-architecture/SKILL.md)
-- [Rationale](../../.agents/skills/mvi-architecture/references/adr-002-rationale.md)
+- [OKF contract](mvi-architecture.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -39,3 +38,15 @@ These are targeted existing tests, not evidence that they were run during this e
 Their assertions cover particular cases; the documentation gate checks file existence.
 
 `& ./scripts/agent/run_test.ps1 -Class "AppModuleKoinTest" -q`
+
+## Rationale
+
+The 22-module layout separates the app assembly, seven shared core modules and seven
+feature API/implementation pairs. Public contracts allow the app to compose features
+without introducing direct cross-feature implementation dependencies.
+
+More modules require explicit dependency and DI maintenance. Package names are not
+module boundaries: some implementations use ui.<feature> rather than .impl packages.
+Current feature implementation dependencies on core/data must not be mistaken for
+a fully enforced domain-only dependency graph. AppModuleKoinTest verifies DI creation;
+review Gradle edges/imports separately. See [llms.txt](../../llms.txt).

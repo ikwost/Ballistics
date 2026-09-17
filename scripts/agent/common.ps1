@@ -152,6 +152,102 @@ function Get-ResourceMap([string]$Path) {
     }
     return ,$map
 }
+function Test-AgentAppRegistry([string]$Agents, [string]$Build, [string]$Manifest, [string]$Paths, [string]$Navigation) {
+    # Narrow check for the documented Android entry points; no Kotlin or YAML execution.
+    $issues = [System.Collections.Generic.List[string]]::new()
+    $package = [regex]::Match($Agents, '(?m)^package_name:\s*"([^"]+)"').Groups[1].Value
+    $activity = [regex]::Match($Agents, '(?m)^main_activity:\s*"([^"]+)"').Groups[1].Value
+    $authority = [regex]::Match($Agents, '(?m)^file_provider_authority:\s*"([^"]+)"').Groups[1].Value
+    $specAuthority = [regex]::Match($Agents, '(?m)^  authority:\s*"([^"]+)"').Groups[1].Value
+    $appId = [regex]::Match($Build, '(?m)^\s*applicationId\s*=\s*"([^"]+)"').Groups[1].Value
+    $namespace = [regex]::Match($Build, '(?m)^\s*namespace\s*=\s*"([^"]+)"').Groups[1].Value
+    if (-not $package -or $package -cne $appId -or $package -cne $namespace) { $issues.Add('AGENTS package_name differs from app applicationId/namespace') }
+    if (-not $activity -or $activity -cne ($package + '.MainActivity')) { $issues.Add('AGENTS main_activity differs from app MainActivity') }
+    try { [xml]$manifestXml = $Manifest; [xml]$pathsXml = $Paths }
+    catch { $issues.Add("Invalid Android manifest or FileProvider paths XML: $_"); return $issues }
+    $androidNs = 'http://schemas.android.com/apk/res/android'
+    $main = @($manifestXml.SelectNodes('/manifest/application/activity') | Where-Object { $_.GetAttribute('name', $androidNs) -eq '.MainActivity' })
+    if ($main.Count -ne 1 -or $activity -cne ($appId + '.MainActivity')) { $issues.Add('AGENTS main_activity is not the manifest activity') }
+    else {
+        $mainFilter = @($main[0].SelectNodes('intent-filter') | Where-Object {
+            @($_.SelectNodes('action') | ForEach-Object { $_.GetAttribute('name', $androidNs) }) -contains 'android.intent.action.MAIN'
+        })
+        $viewFilter = @($main[0].SelectNodes('intent-filter') | Where-Object {
+            @($_.SelectNodes('action') | ForEach-Object { $_.GetAttribute('name', $androidNs) }) -contains 'android.intent.action.VIEW'
+        })
+        if ($mainFilter.Count -ne 1 -or @($mainFilter[0].SelectNodes('category') | ForEach-Object { $_.GetAttribute('name', $androidNs) }) -notcontains 'android.intent.category.LAUNCHER') {
+            $issues.Add('Manifest MainActivity launcher filter differs from AGENTS launch intent')
+        }
+        if ($viewFilter.Count -ne 1 -or @($viewFilter[0].SelectNodes('data') | ForEach-Object { $_.GetAttribute('scheme', $androidNs) }) -notcontains 'app' -or
+            @($viewFilter[0].SelectNodes('category') | ForEach-Object { $_.GetAttribute('name', $androidNs) }) -notcontains 'android.intent.category.BROWSABLE' -or
+            @($viewFilter[0].SelectNodes('category') | ForEach-Object { $_.GetAttribute('name', $androidNs) }) -notcontains 'android.intent.category.DEFAULT') {
+            $issues.Add('Manifest MainActivity VIEW filter does not accept app scheme')
+        }
+    }
+    $provider = @($manifestXml.SelectNodes('/manifest/application/provider') | Where-Object { $_.GetAttribute('name', $androidNs) -eq 'androidx.core.content.FileProvider' })
+    $manifestAuthority = if ($provider.Count -eq 1) { $provider[0].GetAttribute('authorities', $androidNs).Replace('${applicationId}', $appId) } else { '' }
+    if (-not $authority -or $authority -cne $specAuthority -or $authority -cne $manifestAuthority) { $issues.Add('AGENTS FileProvider authority differs from manifest/app ID') }
+    if ($provider.Count -ne 1 -or @($provider[0].SelectNodes('meta-data') | Where-Object { $_.GetAttribute('name', $androidNs) -eq 'android.support.FILE_PROVIDER_PATHS' -and $_.GetAttribute('resource', $androidNs) -eq '@xml/file_paths' }).Count -ne 1) {
+        $issues.Add('Manifest FileProvider does not reference file_paths XML')
+    }
+    $pathEntries = @([regex]::Matches($Agents, '(?ms)^    - path_name:\s*"([^"]+)"\r?\n\s*relative_dir:\s*"([^"]+)"'))
+    if ($pathEntries.Count -eq 0) { $issues.Add('AGENTS has no FileProvider path entries') }
+    $xmlPaths = @($pathsXml.SelectNodes('/paths/*'))
+    if ($pathEntries.Count -ne $xmlPaths.Count) {
+        $issues.Add('AGENTS FileProvider path count differs from file_paths XML')
+    }
+    $seenAliases = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    $xmlAliases = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    foreach ($xmlPath in $xmlPaths) {
+        if (-not $xmlAliases.Add($xmlPath.GetAttribute('name'))) { $issues.Add("Duplicate FileProvider XML alias: $($xmlPath.GetAttribute('name'))") }
+    }
+    foreach ($entry in $pathEntries) {
+        $name = $entry.Groups[1].Value; $dir = $entry.Groups[2].Value.Replace('\\','/')
+        if (-not $seenAliases.Add($name)) { $issues.Add("Duplicate AGENTS FileProvider alias: $name") }
+        $kind = ''; $expectedPath = ''
+        if ($dir.StartsWith('cache/')) { $kind = 'cache-path'; $expectedPath = $dir.Substring(6).Trim('/') }
+        elseif ($dir.StartsWith('external-files/')) { $kind = 'external-files-path'; $expectedPath = $dir.Substring(15).Trim('/') }
+        else { $issues.Add("Unsupported FileProvider root in AGENTS: $dir"); continue }
+        if (-not $expectedPath) { $expectedPath = '.' }
+        $matches = @($xmlPaths | Where-Object { $_.LocalName -eq $kind -and $_.GetAttribute('name') -ceq $name -and $_.GetAttribute('path').Trim('/') -ceq $expectedPath })
+        if ($matches.Count -ne 1) { $issues.Add("FileProvider alias/root mismatch: $name") }
+    }
+    foreach ($xmlPath in $xmlPaths) {
+        if (-not $seenAliases.Contains($xmlPath.GetAttribute('name'))) { $issues.Add("Undocumented FileProvider XML alias: $($xmlPath.GetAttribute('name'))") }
+    }
+    $resolver = [regex]::Match($Navigation, '(?s)fun fromIntentOrNull\(.*?return when \{(?<body>.*?)\r?\n\s*else\s*->\s*null\s*\r?\n\s*\}')
+    $branches = @()
+    if ($resolver.Success) {
+        foreach ($line in ($resolver.Groups['body'].Value -split '\r?\n')) {
+            $branchText = $line.Trim()
+            if (-not $branchText -or $branchText.StartsWith('//')) { continue }
+            $branch = [regex]::Match($branchText, '^(?<predicate>.+?)\s*->\s*(?<target>[A-Za-z][A-Za-z0-9]*)(?:\(\))?$')
+            if (-not $branch.Success -or $branch.Groups['predicate'].Value -notmatch '^data\.contains\("[^"]+"\)(?:\s*\|\|\s*data\.contains\("[^"]+"\))*$') {
+                $issues.Add("Unsupported deep-link resolver branch: $branchText"); continue
+            }
+            $branches += $branch
+        }
+    }
+    $links = @([regex]::Matches($Agents, '(?ms)^  - id:\s*"intent_deeplink_[^"]+"\r?\n.*?(?=^  - id:|^file_provider_spec:)'))
+    if ($links.Count -eq 0 -or $branches.Count -eq 0) { $issues.Add('Missing documented deep links or resolver branches') }
+    foreach ($link in $links) {
+        $block = $link.Value
+        $uri = [regex]::Match($block, '(?m)^    data_uri:\s*"([^"]+)"').Groups[1].Value
+        $dest = [regex]::Match($block, '(?m)^    target_route:\s*"AppDestinations\.([^"]+)"').Groups[1].Value
+        $component = [regex]::Match($block, '(?m)^    component:\s*"([^"]+)"').Groups[1].Value
+        $action = [regex]::Match($block, '(?m)^    action:\s*"([^"]+)"').Groups[1].Value
+        if (-not $uri.StartsWith('app://') -or $component -cne ($appId + '/.MainActivity') -or $action -cne 'android.intent.action.VIEW' -or -not $dest) {
+            $issues.Add("Malformed documented deep link: $uri"); continue
+        }
+        $resolved = ''
+        foreach ($branch in $branches) {
+            $needles = @([regex]::Matches($branch.Groups['predicate'].Value, 'contains\("([^"]+)"\)') | ForEach-Object { $_.Groups[1].Value })
+            if (@($needles | Where-Object { $uri.Contains($_) }).Count -gt 0) { $resolved = $branch.Groups['target'].Value; break }
+        }
+        if ($resolved -cne $dest) { $issues.Add("Deep link route mismatch: $uri expects $dest; resolver returns $resolved") }
+    }
+    return $issues
+}
 function Resolve-AgentDevice([string]$Device) {
     if (-not $Device) { $Device = $env:ANDROID_SERIAL }
     $output = & adb devices 2>&1

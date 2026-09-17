@@ -30,6 +30,30 @@ try {
     Assert-AgentCheck (@(Test-DocumentTarget $concept '/target.md#exact-heading' $scratch).Count -eq 0) 'Bundle absolute link resolves beneath docs'
     Assert-AgentCheck (@(Test-DocumentTarget $concept '/target.md#Exact-Heading' $scratch).Count -eq 1) 'Bundle heading anchor keeps exact case'
     Assert-AgentCheck (@(Test-DocumentTarget $concept '../README.md' $scratch).Count -eq 0) 'Repository source path may leave bundle'
+    $registry=Read-AgentText (Join-Path $root 'AGENTS.md')
+    $build=Read-AgentText (Join-Path $root 'app/build.gradle.kts')
+    $androidManifest=Read-AgentText (Join-Path $root 'app/src/main/AndroidManifest.xml')
+    $filePaths=Read-AgentText (Join-Path $root 'core/common/src/main/res/xml/file_paths.xml')
+    $navigation=Read-AgentText (Join-Path $root 'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $androidManifest $filePaths $navigation).Count -eq 0) 'Current app registry matches build, manifest, provider paths and resolver'
+    $wrongRoute=$registry.Replace('target_route: "AppDestinations.BallisticTable"','target_route: "AppDestinations.Settings"')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $wrongRoute $build $androidManifest $filePaths $navigation) -match 'Deep link route mismatch').Count -gt 0 'Wrong documented destination fails even when URI token exists'
+    $wrongResolver=$navigation.Replace('data.contains("ballistics") -> BallisticTable','data.contains("ballistics") -> Settings')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $androidManifest $filePaths $wrongResolver) -match 'Deep link route mismatch').Count -gt 0 'Changed resolver destination fails documented route mapping'
+    $wrongAuthority=$registry.Replace('file_provider_authority: "com.eli.ballisticspec.fileprovider"','file_provider_authority: "com.eli.other.fileprovider"')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $wrongAuthority $build $androidManifest $filePaths $navigation) -match 'FileProvider authority').Count -gt 0 'Wrong documented provider authority fails'
+    $wrongAlias=$filePaths.Replace('name="cache_images"','name="wrong_cache"')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $androidManifest $wrongAlias $navigation) -match 'FileProvider alias/root mismatch').Count -gt 0 'Wrong FileProvider alias fails'
+    $duplicateAlias=$registry.Replace('path_name: "external_images"','path_name: "cache_images"')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $duplicateAlias $build $androidManifest $filePaths $navigation) -match 'Duplicate AGENTS FileProvider alias').Count -gt 0 'Duplicate documented alias cannot replace a missing alias'
+    $falseGuard=$navigation.Replace('data.contains("ballistics") -> BallisticTable','data.contains("ballistics") && false -> BallisticTable')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $androidManifest $filePaths $falseGuard) -match 'Unsupported deep-link resolver branch').Count -gt 0 'False guard is not interpreted as a supported substring predicate'
+    $priorBranch=$navigation.Replace('return when {',"return when {`n            data.startsWith(`"app://`") -> Settings")
+    Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $androidManifest $filePaths $priorBranch) -match 'Unsupported deep-link resolver branch').Count -gt 0 'Unsupported earlier resolver branch is reported'
+    $missingProvider=[regex]::Replace($androidManifest,'(?s)\s*<provider\b.*?</provider>','')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $missingProvider $filePaths $navigation) -match 'FileProvider').Count -gt 0 'Missing manifest provider returns diagnostics'
+    $missingActivity=[regex]::Replace($androidManifest,'(?s)\s*<activity\b.*?</activity>','')
+    Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $missingActivity $filePaths $navigation) -match 'manifest activity').Count -gt 0 'Missing manifest activity returns diagnostics'
     $fakePython=Join-Path $scratch 'failing-python.ps1'; Write-AgentText $fakePython 'exit 19'
     $null=& (Join-Path $PSScriptRoot 'verify_okf.ps1') -Root $scratch -Python $fakePython 6>$null
     Assert-AgentCheck ($LASTEXITCODE -eq 19) 'OKF wrapper propagates validation process failure'
@@ -157,7 +181,7 @@ try {
     $dossier=Join-Path $scratch 'dossier.md'
     $null=& (Join-Path $PSScriptRoot 'generate_audit_dossier.ps1') -Output $dossier 6>$null
     $dossierBody=Read-AgentText $dossier
-    Assert-AgentCheck ($LASTEXITCODE -eq 0 -and $dossierBody.Contains('## .agents/subagents/doc-maintainer.md') -and $dossierBody.Contains('## .agents/skills/settings-prefs/references/unit-system-full-spec.md')) 'Dossier includes roles and supporting specs'
+    Assert-AgentCheck ($LASTEXITCODE -eq 0 -and $dossierBody.Contains('## .agents/subagents/doc-maintainer.md') -and $dossierBody.Contains('## docs/architecture/unit-system.md')) 'Dossier includes roles and curated unit contract'
     Assert-AgentCheck (@(Get-MarkdownTargets $dossierBody).Count -eq 0 -and @(Test-TextHygiene $dossier).Count -eq 0) 'Dossier has balanced literal sections and no broken copied links'
     Push-Location $scratch
     try {

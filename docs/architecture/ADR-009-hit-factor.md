@@ -4,7 +4,7 @@ title: 'ADR-009: Practical Shooting Hit Factor Scoring and Tactical Analytics En
 description: Records the ADR-009 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/hit-factor/SKILL.md
+  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ This keeps calculation behavior testable. The current calculator is not a comple
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/hit-factor/SKILL.md)
-- [Rationale](../../.agents/skills/hit-factor/references/adr-009-rationale.md)
+- [OKF contract](../features/hit-factor.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,13 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "HitFactorScoreTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "HitFactorViewModelTest" -q`
+
+## Rationale
+
+Model/domain calculations let the UI, timer and history share score and tactical
+calculations. Raw points are floored at zero; the current score guards nonpositive
+time, while UI time rounding is a separate boundary.
+
+The feature is a calculator, not a complete match adjudicator. Rule-dependent
+extensions need an explicit version/division/stage scope. Saved and unsaved timer
+handoffs differ; see the [current contract](../features/hit-factor.md) rather than the historical plan.

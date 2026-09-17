@@ -1,11 +1,11 @@
 # BallisticSpec
 
 The [OKF documentation bundle](docs/index.md) starts at `docs/`. Its
-[project profile](docs/okf-profile.md) explains the initial scope and
-offline validation commands. Feature skills remain the operative contracts
-until a later feature knowledge migration.
+[project profile](docs/okf-profile.md) explains the curated feature and
+architecture contracts and offline validation commands. Skills remain concise
+operational entry points for agents.
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.0+-7F52FF.svg?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-language-7F52FF.svg?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Navigation3](https://img.shields.io/badge/AndroidX-Navigation%203-3DDC84.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/guide/navigation)
 
@@ -76,8 +76,8 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 
 BallisticSpec is built according to Modern Android Development (MAD) recommendations and Now in Android principles:
 
-* **Model-View-Intent (MVI) & Unidirectional Data Flow (UDF)**: ViewModels expose a single `uiState: StateFlow<UiState>` and dispatch user actions via a single `onAction(action: UiAction)` entry point.
-* **Mandatory Domain Layer**: Business logic and math algorithms live exclusively in isolated, single-responsibility Use Cases in `:core:domain`.
+* **Model-View-Intent (MVI) & Unidirectional Data Flow (UDF)**: Features expose observable state and route discrete actions through their own state/action boundaries; implementations vary. See [MVI and module boundaries](docs/architecture/mvi-architecture.md).
+* **Mandatory Domain Layer**: Domain use cases coordinate business behavior; model and domain utilities also contain calculations. See [MVI and module boundaries](docs/architecture/mvi-architecture.md).
 * **Two-Tier Persistence Architecture**:
   1. **User Preferences**: typed JSON DataStore (`OfflineFirstUserSettingsRepository`).
   2. **Relational Records**: Room SQLite DB (`DefaultTargetRepository`).
@@ -87,74 +87,36 @@ BallisticSpec is built according to Modern Android Development (MAD) recommendat
 
 ## Multi-Module Project Structure
 
-```
-                                    ┌──────────────┐
-                                    │     :app     │
-                                    └──────┬───────┘
-                                           │
-         ┌───────────────┬─────────────────┼─────────────────┬───────────────┐
-         ▼               ▼                 ▼                 ▼               ▼
-┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐
-│ :feature:target ││:feature:ballistics││:feature:favorites││:feature:settings││:feature:shottimer│
-│  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   ││  :api / :impl   │
-└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘
-         │                  │                  │                  │                  │
-         │                  ▼                  ▼                  │                  │
-         │         ┌─────────────────┐┌─────────────────┐         │                  │
-         │         │:feature:hitfactor││ :feature:sniper │         │                  │
-         │         │  :api / :impl   ││  :api / :impl   │         │                  │
-         │         └────────┬────────┘└────────┬────────┘         │                  │
-         │                  │                  │                  │                  │
-         └──────────────────┴─────────┬────────┴──────────────────┴──────────────────┘
-                                      ▼
-                    ┌───────────────────────────────────┐
-                    │            :core Layer            │
-                    │ :model, :domain, :data, :ui,      │
-                    │ :designsystem, :common, :navigation│
-                    └───────────────────────────────────┘
-```
-
-| Module | Responsibility |
-| :--- | :--- |
-| **`:app`** | Application orchestrator, top-level Koin DI assembly (`AppModule.kt`), and `MainActivity`. |
-| **`:core:model`** | Pure Kotlin data models, enums (`UnitPreferences`, `ShootingProfile`), and domain errors (`Result`, `DataError`). Zero Android dependencies. |
-| **`:core:common`** | Common coroutine dispatchers, math functions, extensions, and string resources. |
-| **`:core:domain`** | Pure business rules, 3DOF trajectory math, grouping geometry, and repository contracts. |
-| **`:core:data`** | Room DB implementation (`target_analysis_database` v9), typed JSON DataStore, and repository implementations. |
-| **`:core:designsystem`** | Material 3 theme tokens, typography, colors, and reusable atomic UI widgets. |
-| **`:core:ui`** | Shared Compose components, canvas touch coordinate math, loupe magnifier overlay, and dialogs. |
-| **`:core:navigation`** | Centralized Navigation3 contracts, `NavKey` base definitions, and `AppNavigator` interface. |
-| **`:feature:target:api` / `:impl`** | Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics. |
-| **`:feature:ballistics:api` / `:impl`** | G1 exterior ballistics drop table, trajectory simulation, and custom distance calculations. |
-| **`:feature:favorites:api` / `:impl`** | Firearm and ammunition profile management and active configuration selection. |
-| **`:feature:shottimer:api` / `:impl`** | Real-time acoustic shot timer, bimodal DSP detection, split analytics, and foreground service. |
-| **`:feature:hitfactor:api` / `:impl`** | Practical shooting scoring (IPSC/USPSA), Major/Minor power factors, and tactical break-even trade-offs. |
-| **`:feature:sniper:api` / `:impl`** | Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing. |
-| **`:feature:settings:api` / `:impl`** | Global unit preferences SSOT, top bar customization, visual canvas styles, and locale settings. |
+The app assembles feature API/implementation modules around shared core modules.
+[llms.txt](llms.txt) explains their responsibilities, and
+[settings.gradle.kts](settings.gradle.kts) is the authoritative module list.
+The [MVI and module guide](docs/architecture/mvi-architecture.md) describes
+current dependency boundaries.
 
 ---
 
 ## AI & Agent Instructions
-BallisticSpec features a strict token-optimized multi-agent architecture.
-Documentation, view hierarchies, and constraints have been refactored into modular skills located in .agents/skills.
+Curated feature and architecture contracts, with decisions and current behavior,
+live in the [OKF documentation bundle](docs/index.md). Skills in `.agents/skills/`
+are operational entry points that link to those contracts.
 **Primary Agent Entry Point:** [AGENTS.md](AGENTS.md) (Machine-readable operational manual).
 **Skill Scaffolding Template:** [SKILL_TEMPLATE.md](.agents/skills/SKILL_TEMPLATE.md) (Template for creating new skills).
 
-## Architecture Skills
+## Feature and Architecture Contracts
 
-Core architectural decisions, system invariants, and state machines are documented as distinct skills in .agents/skills/:
+Browse the curated contracts and architecture decisions in `docs/`:
 - [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
-- [Target Analysis & Photo Calibration](.agents/skills/target-analysis/SKILL.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
-- [Ballistic Table](.agents/skills/ballistic-table/SKILL.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
-- [Shot Timer & Acoustic DSP](.agents/skills/shot-timer/SKILL.md): Real-time acoustic shot timer, split analytics, and drill history.
-- [Hit Factor Scoring](.agents/skills/hit-factor/SKILL.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
-- [Sniper Mode HUD & WEZ](.agents/skills/sniper-mode/SKILL.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
-- [Favorites & Profiles](.agents/skills/favorites-profiles/SKILL.md): Firearm and ammunition profile management and active configuration selection.
-- [Settings & Unit System](.agents/skills/settings-prefs/SKILL.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
-- [UI Navigation & Deep Links](.agents/skills/ui-navigation/SKILL.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
-- [Design System & UI Components](.agents/skills/design-system/SKILL.md): Material 3 theme tokens, typography, atomic UI components, and bidirectional state sync.
-- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, and typed JSON DataStore.
-- [MVI Architecture](.agents/skills/mvi-architecture/SKILL.md): Invariants for MVI state encapsulation, UDF, single onAction entry points, and domain use case orchestration.
+- [Target Analysis & Photo Calibration](docs/features/target-analysis.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+- [Ballistic Table](docs/features/ballistic-table.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+- [Shot Timer & Acoustic DSP](docs/features/shot-timer.md): Real-time acoustic shot timer, split analytics, and drill history.
+- [Hit Factor Scoring](docs/features/hit-factor.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Sniper Mode HUD & WEZ](docs/features/sniper-mode.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+- [Favorites & Profiles](docs/features/favorites-profiles.md): Firearm and ammunition profile management and active configuration selection.
+- [Settings & Unit System](docs/features/settings-prefs.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [UI Navigation & Deep Links](docs/architecture/ui-navigation.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
+- [Design System & UI Components](docs/architecture/design-system.md): Material 3 theme tokens, typography, atomic UI components, and numeric field synchronization.
+- [Data Layer & Multi-Module](docs/architecture/data-layer.md): Dependency boundaries, persistence tiers, Room, and typed JSON DataStore.
+- [MVI Architecture](docs/architecture/mvi-architecture.md): Observable state, feature action boundaries, and domain use case orchestration.
 
 ---
 
@@ -168,7 +130,7 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 ## Tech Stack & Dependencies
 
-* **Language**: Kotlin 2.0+
+* **Language**: Kotlin; see [version catalog](gradle/libs.versions.toml) for the current plugin version.
 * **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)
 * **Navigation**: Jetpack Navigation 3 (`androidx.navigation3`)
 * **Dependency Injection**: Koin (`koin-android`, `koin-androidx-compose`)
@@ -183,13 +145,13 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 ## Building & Running
 
 ### Prerequisites
-* Android Studio Quail 4 (2026.1.4) or a newer release compatible with AGP 9.4.0
-* JDK 21
-* Android SDK API 37 (compile/target SDK 37; Min SDK 26)
+
+Use an Android Studio/JDK/SDK combination compatible with the current
+[version catalog](gradle/libs.versions.toml) and [app build configuration](app/build.gradle.kts).
 
 ### Gradle Commands
 ```bash
-# Run all unit and invariant contract tests
+# Run the localized string parity test
 pwsh -NoProfile -File ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q
 
 # Assemble Debug APK
@@ -201,25 +163,11 @@ adb shell am start -S -n com.eli.ballisticspec/.MainActivity
 ```
 
 ### Deep Link Launching
+
+For example, launch the Ballistic Table directly:
+
 ```bash
-# Deep link directly to Ballistic Table
 adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'
-
-# Deep link directly to Target Analysis
-adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://target'
-
-# Deep link directly to Shot Timer
-adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://timer'
-
-# Deep link directly to Hit Factor Scoring
-adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://hitfactor'
-
-# Deep link directly to Sniper Mode HUD
-adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://sniper'
-
-# Deep link directly to Favorites / Profiles
-adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites'
-
-# Deep link directly to Settings
-adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'
 ```
+
+The [AGENTS.md intent registry](AGENTS.md) lists the documented launch examples.

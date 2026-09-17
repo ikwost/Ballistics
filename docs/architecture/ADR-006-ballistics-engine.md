@@ -4,7 +4,7 @@ title: 'ADR-006: G1 Exterior Ballistics Simulation Engine and Optical Sight Heig
 description: Records the ADR-006 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/ballistic-table/SKILL.md
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ The shipped table uses Float/Euler-style G1-scaled approximation. More advanced 
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/ballistic-table/SKILL.md)
-- [Rationale](../../.agents/skills/ballistic-table/references/adr-006-rationale.md)
+- [OKF contract](../features/ballistic-table.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,15 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "CalculateBallisticTrajectoryUseCaseTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "ResolveBallisticTrajectoryParamsUseCaseTest" -q`
+
+## Rationale
+
+The table needs to express optical offset, drop, velocity and flight time while
+preserving clear unit boundaries and responsive rendering. The current lightweight
+Euler-style, G1-scaled implementation is distinct from the sniper solver.
+
+A numerical approximation has model/range limitations. Claims about RK4, explicit
+G1/G7 tables, Double precision, impossible-solution detection or a percentage
+accuracy bound need implementation and reference evidence. See the
+[current contract](../features/ballistic-table.md) and APP-06 in
+[implementation status](implementation-status.md).

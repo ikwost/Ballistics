@@ -74,10 +74,11 @@ $modules = @([regex]::Matches($settings, 'include\("(:[^"]+)"\)') | ForEach-Obje
 $documented = @([regex]::Matches($llms, ':app\b|:core:[a-z]+\b|:feature:[a-z]+:(?:api|impl)\b') | ForEach-Object Value | Sort-Object -Unique)
 foreach ($difference in @(Compare-Object $modules $documented)) { $errors.Add("Module registry mismatch: $($difference.InputObject)") }
 $agents = Read-AgentText (Join-Path $Root 'AGENTS.md')
+$build = Read-AgentText (Join-Path $Root 'app/build.gradle.kts')
+$androidManifest = Read-AgentText (Join-Path $Root 'app/src/main/AndroidManifest.xml')
+$filePaths = Read-AgentText (Join-Path $Root 'core/common/src/main/res/xml/file_paths.xml')
 $nav = Read-AgentText (Join-Path $Root 'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt')
-foreach ($match in [regex]::Matches($agents, 'data_uri:\s*"app://([^"]+)"')) {
-    if (-not $nav.Contains('contains("' + $match.Groups[1].Value + '")')) { $errors.Add("Deep link missing in source: $($match.Value)") }
-}
+foreach ($problem in @(Test-AgentAppRegistry $agents $build $androidManifest $filePaths $nav)) { $errors.Add($problem) }
 Write-Host "Docs: $($documents.Count); references: $linkCount; explicit resources: $resourceCount; referenced test files: $testCount; modules: $($modules.Count); roles: $($actualRoles.Count)"
 foreach ($problem in $errors) { Write-Host "FAIL: $problem" }
 if ($errors.Count) { Write-Host "Documentation checks failed: $($errors.Count)"; exit 1 }

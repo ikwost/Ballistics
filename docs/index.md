@@ -19,3 +19,4 @@ okf_version: '0.2'
 ## Directories
 
 * [Architecture](architecture/index.md) - Browse architecture concepts.
+* [Features](features/index.md) - Browse features concepts.

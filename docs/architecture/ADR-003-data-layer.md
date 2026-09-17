@@ -4,7 +4,7 @@ title: 'ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session
 description: Records the ADR-003 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/data-layer/SKILL.md
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ Current active calibration is process-local and target state is ViewModel-owned.
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/data-layer/SKILL.md)
-- [Rationale](../../.agents/skills/data-layer/references/adr-003-rationale.md)
+- [OKF contract](data-layer.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,16 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "TargetDomainStateHolderTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "DefaultActiveSessionRepositoryTest" -q`
+
+## Rationale
+
+Room and typed JSON DataStore keep saved records and settings available locally.
+An active range session also needs temporary state that survives ordinary navigation
+without saving an unfinished target summary. The current design splits process-local
+calibration from ViewModel-owned target state; it does not guarantee full process-death
+recovery. See the [current contract](data-layer.md) and APP-01/APP-02 in
+[implementation status](implementation-status.md).
+
+Tradeoff: retaining drafts in memory avoids unintended saves but limits recovery.
+Any draft-persistence redesign must define ownership, restore/reset behavior and
+failure handling. ML Kit's initial component download is a separate offline prerequisite.

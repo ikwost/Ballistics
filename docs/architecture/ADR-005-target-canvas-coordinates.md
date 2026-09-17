@@ -4,7 +4,7 @@ title: 'ADR-005: Target Canvas Normalized Coordinates, Gesture Transformation, a
 description: Records the ADR-005 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/target-analysis/SKILL.md
+  - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetScannerQuadUtil.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ This reduces device-pixel coupling at the cost of transform complexity. Perspect
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/target-analysis/SKILL.md)
-- [Rationale](../../.agents/skills/target-analysis/references/adr-005-rationale.md)
+- [OKF contract](../features/target-analysis.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,15 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "TargetImageCoordinateUtilTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "PerspectiveWarpUtilTest" -q`
+
+## Rationale
+
+Image-normalized calibration and impact positions avoid tying stored marks to one
+device's pixel dimensions. Rendering/hit testing must convert through aspect-fit,
+pan and zoom transforms. Perspective crop quads use their own display-coordinate
+boundary; normalized impact coordinates do not imply normalized crop inputs.
+
+The tradeoff is explicit transforms and gesture-state management. Convexity checks
+during corner editing are not a complete crop-execution guard. See the
+[current contract](../features/target-analysis.md) and APP-08 in
+[implementation status](implementation-status.md).

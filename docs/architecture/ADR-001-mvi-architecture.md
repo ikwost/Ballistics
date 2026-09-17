@@ -4,7 +4,7 @@ title: 'ADR-001: MVI Architecture, Unidirectional Data Flow (UDF), and Mandatory
 description: Records the ADR-001 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/mvi-architecture/SKILL.md
+  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ This makes state transitions traceable while retaining responsive gestures. It a
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/mvi-architecture/SKILL.md)
-- [Rationale](../../.agents/skills/mvi-architecture/references/adr-001-rationale-mvi.md)
+- [OKF contract](mvi-architecture.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,14 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "TargetAnalysisViewModelTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "BallisticTableViewModelTest" -q`
+
+## Rationale
+
+Immutable observable state and explicit actions make discrete feature behavior easier
+to trace and test. Domain use cases keep repository coordination and business rules
+out of rendering code. Composed state holders and local continuous gesture state
+avoid forcing unrelated frame-by-frame interactions through the business-action loop.
+
+This trades explicit contracts and mapping code for clearer ownership. It does not
+mean every feature has an identical backing-field implementation or all effects are
+already routed through one function. Read the [current contract](mvi-architecture.md).

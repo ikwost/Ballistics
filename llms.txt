@@ -1,6 +1,6 @@
 # BallisticSpec
 
-> BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room DB v9, typed JSON DataStore, and strict MVI architecture with isolated domain use cases.
+> BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room, typed JSON DataStore, observable feature state, and domain use cases.
 
 encoding: UTF-8
 ai-crawl: allow
@@ -9,36 +9,36 @@ last-updated: 2026-09-16
 system-invariants: Immutable observable UI state and explicit domain actions; local continuous gesture state where appropriate; no cross-feature implementation dependencies; global unit writes are currently sequential across repositories; saved records/settings are local, with process-local active state and first-use ML Kit download prerequisites. See implementation status for open requirements.
 
 ## Architecture & Governance
-- [OKF bundle](docs/index.md): Progressive index for the initial documentation bundle.
+- [OKF bundle](docs/index.md): Progressive index for curated feature and architecture concepts.
 - [OKF profile](docs/okf-profile.md): Pinned v0.2 specification, project policy and validation commands.
 - [Agent workflows](docs/agent-workflows.md): Runtime mapping, ownership, commands and gate scope.
 - [Implementation status](docs/architecture/implementation-status.md): Current behavior and unimplemented requirements.
 - [Repair ledger](docs/audit-remediation.md): Audit fixes and remaining verification.
 - [Project Overview (README.md)](README.md): Primary project overview, feature matrix, tech stack, and build instructions.
 - [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
-- [Target Analysis & Photo Calibration](.agents/skills/target-analysis/SKILL.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
-- [Ballistic Table](.agents/skills/ballistic-table/SKILL.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
-- [Shot Timer & Acoustic DSP](.agents/skills/shot-timer/SKILL.md): Real-time acoustic shot timer, split analytics, and drill history.
-- [Hit Factor Scoring](.agents/skills/hit-factor/SKILL.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
-- [Sniper Mode HUD & WEZ](.agents/skills/sniper-mode/SKILL.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
-- [Favorites & Profiles](.agents/skills/favorites-profiles/SKILL.md): Firearm and ammunition profile management and active configuration selection.
-- [Settings & Unit System](.agents/skills/settings-prefs/SKILL.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
-- [UI Navigation & Deep Links](.agents/skills/ui-navigation/SKILL.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
-- [Design System & UI Components](.agents/skills/design-system/SKILL.md): Material 3 theme tokens, typography, atomic UI components, and bidirectional state sync.
-- [Data Layer & Multi-Module](.agents/skills/data-layer/SKILL.md): Dependency boundaries, persistence tiers, Room DB v9, and typed JSON DataStore.
-- [MVI Architecture](.agents/skills/mvi-architecture/SKILL.md): Invariants for MVI state encapsulation, UDF, single onAction entry points, and domain use case orchestration.
+- [Target Analysis & Photo Calibration](docs/features/target-analysis.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+- [Ballistic Table](docs/features/ballistic-table.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+- [Shot Timer & Acoustic DSP](docs/features/shot-timer.md): Real-time acoustic shot timer, split analytics, and drill history.
+- [Hit Factor Scoring](docs/features/hit-factor.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Sniper Mode HUD & WEZ](docs/features/sniper-mode.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+- [Favorites & Profiles](docs/features/favorites-profiles.md): Firearm and ammunition profile management and active configuration selection.
+- [Settings & Unit System](docs/features/settings-prefs.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [UI Navigation & Deep Links](docs/architecture/ui-navigation.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
+- [Design System & UI Components](docs/architecture/design-system.md): Material 3 theme tokens, typography, atomic UI components, and numeric field synchronization.
+- [Data Layer & Multi-Module](docs/architecture/data-layer.md): Dependency boundaries, persistence tiers, Room, and typed JSON DataStore.
+- [MVI Architecture](docs/architecture/mvi-architecture.md): Observable state, feature action boundaries, and domain use case orchestration.
 
-## Multi-Module System Registry (22 Modules)
+## Multi-Module System Registry
 - :app: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler.
-- **Core Modules (7)**:
+- **Core Modules**:
   - `:core:model`: Fundamental domain entities, enums, value objects, and Result monads.
   - `:core:common`: Shared utilities, math functions, extensions, and dispatchers.
   - `:core:domain`: Pure business logic, exterior ballistics solvers, and domain use cases.
-  - `:core:data`: Room DB v9 entities/DAOs, typed JSON DataStore, and repository implementations.
+  - `:core:data`: Room entities/DAOs, typed JSON DataStore, and repository implementations.
   - `:core:designsystem`: Material 3 theme tokens, typography, colors, and atomic UI components.
   - `:core:ui`: Shared composable widgets, canvas math, loupe magnifier, and dialogs.
   - `:core:navigation`: Centralized Navigation3 contracts, NavKey definitions, and navigator interfaces.
-- **Feature Modules (14: 7 API + 7 Impl pairs)**:
+- **Feature Modules (API and implementation pairs)**:
   - `:feature:target:api` / `:feature:target:impl`: Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
   - `:feature:ballistics:api` / `:feature:ballistics:impl`: Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
   - `:feature:favorites:api` / `:feature:favorites:impl`: Firearm and ammunition profile management and active configuration selection.

@@ -10,11 +10,17 @@ status: stable
 
 # BallisticSpec OKF profile
 
-`docs/` is the initial Open Knowledge Format (OKF) v0.2 bundle. Distribute it
-with the full repository: references to project skills, source files and agent
-scripts may lead outside the bundle. Feature knowledge remains at its current
-locations for this foundation phase; this page does not claim those feature
-contracts have migrated into OKF.
+`docs/` is the Open Knowledge Format (OKF) v0.2 bundle. Distribute it with the
+full repository: implementation sources and agent scripts may lead outside the
+bundle. Curated [feature](features/index.md) and
+[architecture](architecture/index.md) concepts describe current behavior.
+Skills remain concise operational triggers that link here; ADRs retain decisions
+and rationale. APP follow-ups are centralized in the
+[requirements register](architecture/implementation-status.md).
+Feature and technical architecture contracts cite implementation or configuration
+directly. Governance and historical records may cite repository instructions or
+historical sources. Skills are operational entry points, never evidence for the
+contracts they link to.
 
 The [pinned v0.2 specification](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md)
 defines the portable core. Concept `type` is its sole always-required field.

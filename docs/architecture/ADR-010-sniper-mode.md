@@ -4,7 +4,7 @@ title: 'ADR-010: Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmen
 description: Records the ADR-010 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/sniper-mode/SKILL.md
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ This adds environmental/uncertainty inputs and lifecycle complexity. Humidity ef
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/sniper-mode/SKILL.md)
-- [Rationale](../../.agents/skills/sniper-mode/references/adr-010-rationale.md)
+- [OKF contract](../features/sniper-mode.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,15 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "SniperBallisticsSolverTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "SniperViewModelTest" -q`
+
+## Rationale
+
+A separate solver, environmental inputs and reticle presentation support a richer
+workflow than the simple trajectory table. Uncertainty estimates communicate the
+effect of the simulator's inputs but do not establish calibrated real-world accuracy.
+
+The current density calculation omits humidity effects; WEZ uses a fixed sample count
+and deterministic seed rather than adaptive convergence/confidence reporting.
+Keep implemented behavior distinct from desired modeling extensions; see the
+[current contract](../features/sniper-mode.md) and APP-07 in
+[implementation status](implementation-status.md).

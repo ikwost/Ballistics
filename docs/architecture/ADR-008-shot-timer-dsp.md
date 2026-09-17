@@ -4,7 +4,7 @@ title: 'ADR-008: Bimodal Acoustic Shot Detection and DSP Pipeline'
 description: Records the ADR-008 architecture decision and its implementation context.
 tags: [architecture, decision]
 sources:
-  - resource: ../../.agents/skills/shot-timer/SKILL.md
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt
 status: stable
 ---
 
@@ -27,10 +27,9 @@ This introduces permission/service lifecycle and device variability. Hardware hi
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current specification and rationale
+## Current contract
 
-- [Feature contract](../../.agents/skills/shot-timer/SKILL.md)
-- [Rationale](../../.agents/skills/shot-timer/references/adr-008-rationale.md)
+- [OKF contract](../features/shot-timer.md)
 - [Open implementation requirements](implementation-status.md)
 
 ## Verification
@@ -41,3 +40,15 @@ Their assertions cover particular cases; the documentation gate checks file exis
 `& ./scripts/agent/run_test.ps1 -Class "ShotDetectorTest" -q`
 
 `& ./scripts/agent/run_test.ps1 -Class "ShotTimerViewModelTest" -q`
+
+## Rationale
+
+Live and dry-fire detection have different signal characteristics. A dedicated
+recording/DSP path separates capture timing, detection and UI updates. Device audio
+processing, buffer delivery, timestamps and hardware hints vary; Float PCM has a
+16-bit fallback. Timestamp precision is not measured detection accuracy.
+
+This trades lifecycle and permission complexity for reusable capture/detection logic.
+The current denial flow and notification-only edge case are documented in the
+[current contract](../features/shot-timer.md). Strong claims about noise rejection, raw capture
+availability or sub-millisecond accuracy require device/reference measurements.

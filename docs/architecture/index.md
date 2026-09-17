@@ -15,7 +15,12 @@
 
 ## Architecture Guide
 
+* [Data layer and session lifetime](data-layer.md) - Describes Room, typed JSON DataStore, and process-local active session state.
+* [Design system and numeric fields](design-system.md) - Describes shared Material3 components, numeric text editing, and Canvas presentation.
+* [MVI and module boundaries](mvi-architecture.md) - Describes observable UI state, use-case orchestration, and module ownership.
 * [Architecture Decision Records (ADR) Index](README.md) - Summarizes architecture decisions and their lifecycle.
+* [UI navigation](ui-navigation.md) - Describes Navigation3 destinations, deep links, back behavior, and feature handoffs.
+* [Current unit-system contract](unit-system.md) - Defines shipped unit dimensions, synchronization order, and storage meanings.
 
 ## Requirements Register
 
