@@ -87,7 +87,18 @@ class SaveFavoriteProfileUseCase(
             notes = input.notes,
             imageUri = input.imageUri,
             isActive = true,
-            timestampEpochMillis = System.currentTimeMillis()
+            timestampEpochMillis = System.currentTimeMillis(),
+            zeroRelativeHumidityPercent = input.zeroRelativeHumidityPercent,
+            zeroPowderTempCelsius = input.zeroPowderTempCelsius,
+            zeroLookAngleDegrees = input.zeroLookAngleDegrees,
+            zeroAzimuthDegrees = input.zeroAzimuthDegrees,
+            zeroLatitudeDegrees = input.zeroLatitudeDegrees,
+            zeroCrosswindMps = input.zeroCrosswindMps,
+            zeroOffsetElevationMeters = input.zeroOffsetElevationMeters,
+            zeroOffsetWindageMeters = input.zeroOffsetWindageMeters,
+            zeroingLevelName = input.zeroingLevelName,
+            zeroTemperatureCelsius = input.zeroTemperatureCelsius,
+            zeroPressureHpa = input.zeroPressureHpa
         )
 
         val saveResult = repository.saveShootingProfile(profile)

@@ -20,5 +20,16 @@ data class ProfileInput(
     val distanceUnitName: String = DistanceUnit.YARDS.name,
     val velocityUnitName: String = VelocityUnit.FEET_PER_SECOND.name,
     val notes: String = "",
-    val imageUri: String? = null
+    val imageUri: String? = null,
+    val zeroRelativeHumidityPercent: Float = 50.0f,
+    val zeroPowderTempCelsius: Float = 15.0f,
+    val zeroLookAngleDegrees: Float = 0.0f,
+    val zeroAzimuthDegrees: Float = 0.0f,
+    val zeroLatitudeDegrees: Float = 0.0f,
+    val zeroCrosswindMps: Float = 0.0f,
+    val zeroOffsetElevationMeters: Float = 0.0f,
+    val zeroOffsetWindageMeters: Float = 0.0f,
+    val zeroingLevelName: String = "SIMPLE",
+    val zeroTemperatureCelsius: Float = 15.0f,
+    val zeroPressureHpa: Float = 1013.25f
 )

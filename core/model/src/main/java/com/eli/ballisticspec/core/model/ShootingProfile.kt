@@ -31,8 +31,34 @@ data class ShootingProfile(
     val barrelTwistInches: Float = 10.0f,
     val bulletLengthInches: Float = 1.25f,
     val trueClickValueRatio: Float = 1.000f,
-    val defaultReticleId: String = "mil_dot"
+    val defaultReticleId: String = "mil_dot",
+    val zeroRelativeHumidityPercent: Float = 50.0f,
+    val zeroPowderTempCelsius: Float = 15.0f,
+    val zeroLookAngleDegrees: Float = 0.0f,
+    val zeroAzimuthDegrees: Float = 0.0f,
+    val zeroLatitudeDegrees: Float = 0.0f,
+    val zeroCrosswindMps: Float = 0.0f,
+    val zeroOffsetElevationMeters: Float = 0.0f,
+    val zeroOffsetWindageMeters: Float = 0.0f,
+    val zeroingLevelName: String = "SIMPLE"
 )
+
+val ShootingProfile.zeroParameters: ZeroParameters
+    get() = ZeroParameters(
+        zeroDistanceMeters = UnitConverterUtil.yardsToMeters(zeroDistanceYards),
+        sightHeightMeters = UnitConverterUtil.inchesToMeters(1.5f + riserHeightInches),
+        level = runCatching { ZeroingLevel.valueOf(zeroingLevelName) }.getOrDefault(ZeroingLevel.SIMPLE),
+        zeroTemperatureCelsius = zeroTemperatureCelsius,
+        zeroStationPressureHpa = zeroPressureHpa,
+        zeroRelativeHumidityPercent = zeroRelativeHumidityPercent,
+        zeroPowderTempCelsius = zeroPowderTempCelsius,
+        zeroLookAngleDegrees = zeroLookAngleDegrees,
+        zeroAzimuthDegrees = zeroAzimuthDegrees,
+        zeroLatitudeDegrees = zeroLatitudeDegrees,
+        zeroCrosswindMps = zeroCrosswindMps,
+        zeroOffsetElevationMeters = zeroOffsetElevationMeters,
+        zeroOffsetWindageMeters = zeroOffsetWindageMeters
+    )
 
 val ShootingProfile.velocityUnit: VelocityUnit
     get() = VelocityUnit.fromValue(velocityUnitName)
@@ -62,5 +88,6 @@ val ShootingProfile.unitSystem: MeasurementUnitSystem
 
 val ShootingProfile.dragModel: DragModel
     get() = runCatching { DragModel.valueOf(dragModelName) }.getOrDefault(DragModel.G1)
+
 
 

@@ -33,6 +33,10 @@ object UnitConverterUtil {
 
     fun cmToInches(cm: Float): Float = cm / CM_PER_INCH
 
+    fun inchesToMeters(inches: Float): Float = (inches * CM_PER_INCH) / 100f
+
+    fun metersToInches(meters: Float): Float = (meters * 100f) / CM_PER_INCH
+
     fun fpsToMps(fps: Float): Float = fps * MPS_PER_FPS
 
     fun mpsToFps(mps: Float): Float = mps * FPS_PER_MPS
@@ -85,13 +89,18 @@ object UnitConverterUtil {
         return distanceStr.toFloatOrNull()
     }
 
-    fun filterDecimal(input: String, maxDecimals: Int): String {
+    fun filterDecimal(input: String, maxDecimals: Int, allowNegative: Boolean = false): String {
+        val hasMinus = allowNegative && input.startsWith('-')
         val clean = input.filter { it.isDigit() || it == '.' }
         val firstDotIndex = clean.indexOf('.')
-        if (firstDotIndex == -1) return clean.take(6)
-        val intPart = clean.substring(0, firstDotIndex)
-        val decPart = clean.substring(firstDotIndex + 1).replace(".", "").take(maxDecimals)
-        return "$intPart.$decPart"
+        val result = if (firstDotIndex == -1) {
+            clean.take(6)
+        } else {
+            val intPart = clean.substring(0, firstDotIndex).take(6)
+            val decPart = clean.substring(firstDotIndex + 1).replace(".", "").take(maxDecimals)
+            "$intPart.$decPart"
+        }
+        return if (hasMinus) "-$result" else result
     }
 
     fun formatWholeOrDecimal(value: Float): String {

@@ -38,6 +38,44 @@ data class AtmosphericConditions(
 }
 
 /**
+ * Aerodynamic Drag Models supported by the Sniper Ballistic Engine.
+ */
+@Serializable
+enum class ZeroingLevel {
+    SIMPLE,
+    COMPLEX
+}
+
+/**
+ * Unified Scalable Zeroing Model supporting Level 1 (Simple Ballistics) and Level 2 (Complex Sniper).
+ */
+@Serializable
+data class ZeroParameters(
+    // === Level 1: Simple Ballistics Baseline ===
+    val zeroDistanceMeters: Float = 91.44f,          // 100 yards default
+    val sightHeightMeters: Float = 0.0381f,           // 1.5 inches default (0.0381 m)
+    val level: ZeroingLevel = ZeroingLevel.SIMPLE,
+
+    // === Level 2: Precision Sniper Parameters ===
+    val zeroTemperatureCelsius: Float = 15.0f,
+    val zeroStationPressureHpa: Float = 1013.25f,
+    val zeroRelativeHumidityPercent: Float = 50.0f,
+    val zeroPowderTempCelsius: Float = 15.0f,
+    val zeroLookAngleDegrees: Float = 0.0f,
+    val zeroAzimuthDegrees: Float = 0.0f,
+    val zeroLatitudeDegrees: Float = 0.0f,
+    val zeroCrosswindMps: Float = 0.0f,
+    val zeroOffsetElevationMeters: Float = 0.0f,
+    val zeroOffsetWindageMeters: Float = 0.0f
+) {
+    fun toZeroConditions(): ZeroConditions = ZeroConditions(
+        zeroDistanceMeters = zeroDistanceMeters,
+        temperatureCelsius = zeroTemperatureCelsius,
+        stationPressureHpa = zeroStationPressureHpa
+    )
+}
+
+/**
  * Atmospheric baseline under which the rifle and optic were zero-calibrated.
  * Used for Zero Shift Transposition calculations.
  */
@@ -46,7 +84,18 @@ data class ZeroConditions(
     val zeroDistanceMeters: Float = 91.44f, // 100 yards default
     val temperatureCelsius: Float = 15.0f,
     val stationPressureHpa: Float = 1013.25f
-)
+) {
+    fun toZeroParameters(
+        sightHeightMeters: Float = 0.0381f,
+        level: ZeroingLevel = ZeroingLevel.SIMPLE
+    ): ZeroParameters = ZeroParameters(
+        zeroDistanceMeters = zeroDistanceMeters,
+        sightHeightMeters = sightHeightMeters,
+        level = level,
+        zeroTemperatureCelsius = temperatureCelsius,
+        zeroStationPressureHpa = stationPressureHpa
+    )
+}
 
 /**
  * Dual wind bracket holding average speed and maximum gust.

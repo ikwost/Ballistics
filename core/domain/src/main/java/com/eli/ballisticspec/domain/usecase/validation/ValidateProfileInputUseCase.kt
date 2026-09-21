@@ -10,7 +10,16 @@ data class ProfileValidationResult(
     val velocityError: ProfileValidationError? = null,
     val distanceError: ProfileValidationError? = null,
     val zeroDistanceError: ProfileValidationError? = null,
-    val notesError: ProfileValidationError? = null
+    val notesError: ProfileValidationError? = null,
+    val zeroTemperatureError: ProfileValidationError? = null,
+    val zeroPressureError: ProfileValidationError? = null,
+    val zeroHumidityError: ProfileValidationError? = null,
+    val zeroPowderTempError: ProfileValidationError? = null,
+    val zeroLookAngleError: ProfileValidationError? = null,
+    val zeroAzimuthError: ProfileValidationError? = null,
+    val zeroCrosswindError: ProfileValidationError? = null,
+    val zeroOffsetElevationError: ProfileValidationError? = null,
+    val zeroOffsetWindageError: ProfileValidationError? = null
 ) {
     val isValid: Boolean
         get() = titleError == null &&
@@ -19,7 +28,16 @@ data class ProfileValidationResult(
                 velocityError == null &&
                 distanceError == null &&
                 zeroDistanceError == null &&
-                notesError == null
+                notesError == null &&
+                zeroTemperatureError == null &&
+                zeroPressureError == null &&
+                zeroHumidityError == null &&
+                zeroPowderTempError == null &&
+                zeroLookAngleError == null &&
+                zeroAzimuthError == null &&
+                zeroCrosswindError == null &&
+                zeroOffsetElevationError == null &&
+                zeroOffsetWindageError == null
 }
 
 /**
@@ -77,6 +95,51 @@ class ValidateProfileInputUseCase () {
         return if (notes.length > 300) ProfileValidationError.NOTES_TOO_LONG else null
     }
 
+    fun validateZeroTemperature(tempStr: String): ProfileValidationError? {
+        val value = tempStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_TEMPERATURE
+        return if (value in -50f..60f) null else ProfileValidationError.INVALID_ZERO_TEMPERATURE
+    }
+
+    fun validateZeroPressure(pressStr: String): ProfileValidationError? {
+        val value = pressStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_PRESSURE
+        return if (value in 300f..1100f) null else ProfileValidationError.INVALID_ZERO_PRESSURE
+    }
+
+    fun validateZeroHumidity(humStr: String): ProfileValidationError? {
+        val value = humStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_HUMIDITY
+        return if (value in 0f..100f) null else ProfileValidationError.INVALID_ZERO_HUMIDITY
+    }
+
+    fun validateZeroPowderTemp(powderStr: String): ProfileValidationError? {
+        val value = powderStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_POWDER_TEMP
+        return if (value in -50f..70f) null else ProfileValidationError.INVALID_ZERO_POWDER_TEMP
+    }
+
+    fun validateZeroLookAngle(angleStr: String): ProfileValidationError? {
+        val value = angleStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_LOOK_ANGLE
+        return if (value in -85f..85f) null else ProfileValidationError.INVALID_ZERO_LOOK_ANGLE
+    }
+
+    fun validateZeroAzimuth(azStr: String): ProfileValidationError? {
+        val value = azStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_AZIMUTH
+        return if (value in 0f..360f) null else ProfileValidationError.INVALID_ZERO_AZIMUTH
+    }
+
+    fun validateZeroCrosswind(windStr: String): ProfileValidationError? {
+        val value = windStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_CROSSWIND
+        return if (value in -45f..45f) null else ProfileValidationError.INVALID_ZERO_CROSSWIND
+    }
+
+    fun validateZeroOffsetElevation(offsetStr: String): ProfileValidationError? {
+        val value = offsetStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_OFFSET_ELEVATION
+        return if (value in -100f..100f) null else ProfileValidationError.INVALID_ZERO_OFFSET_ELEVATION
+    }
+
+    fun validateZeroOffsetWindage(offsetStr: String): ProfileValidationError? {
+        val value = offsetStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_OFFSET_WINDAGE
+        return if (value in -100f..100f) null else ProfileValidationError.INVALID_ZERO_OFFSET_WINDAGE
+    }
+
     operator fun invoke(
         title: String,
         grain: String,
@@ -86,7 +149,16 @@ class ValidateProfileInputUseCase () {
         distance: String,
         distanceUnit: DistanceUnit,
         zeroDistance: String,
-        notes: String
+        notes: String,
+        zeroTemperature: String = "15.0",
+        zeroPressure: String = "1013.25",
+        zeroHumidity: String = "50",
+        zeroPowderTemp: String = "15.0",
+        zeroLookAngle: String = "0.0",
+        zeroAzimuth: String = "0.0",
+        zeroCrosswind: String = "0.0",
+        zeroOffsetElevation: String = "0.0",
+        zeroOffsetWindage: String = "0.0"
     ): ProfileValidationResult {
         return ProfileValidationResult(
             titleError = validateTitle(title),
@@ -95,7 +167,16 @@ class ValidateProfileInputUseCase () {
             velocityError = validateVelocity(velocity, isMps),
             distanceError = validateDistance(distance, distanceUnit),
             zeroDistanceError = validateZeroDistance(zeroDistance, distanceUnit),
-            notesError = validateNotes(notes)
+            notesError = validateNotes(notes),
+            zeroTemperatureError = validateZeroTemperature(zeroTemperature),
+            zeroPressureError = validateZeroPressure(zeroPressure),
+            zeroHumidityError = validateZeroHumidity(zeroHumidity),
+            zeroPowderTempError = validateZeroPowderTemp(zeroPowderTemp),
+            zeroLookAngleError = validateZeroLookAngle(zeroLookAngle),
+            zeroAzimuthError = validateZeroAzimuth(zeroAzimuth),
+            zeroCrosswindError = validateZeroCrosswind(zeroCrosswind),
+            zeroOffsetElevationError = validateZeroOffsetElevation(zeroOffsetElevation),
+            zeroOffsetWindageError = validateZeroOffsetWindage(zeroOffsetWindage)
         )
     }
 }

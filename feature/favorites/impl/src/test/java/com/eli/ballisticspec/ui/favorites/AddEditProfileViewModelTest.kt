@@ -559,4 +559,47 @@ class AddEditProfileViewModelTest {
         assertEquals("", state.profileTitle)
         assertFalse(state.isModified)
     }
+
+    @Test
+    fun `zeroing parameters validation updates error state and controls isSaveEnabled`() {
+        // Form with valid basic fields
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Valid Profile"))
+        viewModel.onAction(AddEditProfileUiAction.GrainChanged("168"))
+        viewModel.onAction(AddEditProfileUiAction.BcChanged("0.450"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("2650"))
+        viewModel.onAction(AddEditProfileUiAction.DistanceChanged("100"))
+        viewModel.onAction(AddEditProfileUiAction.ZeroDistanceChanged("100"))
+
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Set invalid temperature (< -50)
+        viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged("-60"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_temperature, viewModel.uiState.value.zeroTemperatureErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix temperature
+        viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged("20"))
+        assertNull(viewModel.uiState.value.zeroTemperatureErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Set invalid pressure (< 300)
+        viewModel.onAction(AddEditProfileUiAction.ZeroPressureChanged("200"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_pressure, viewModel.uiState.value.zeroPressureErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix pressure
+        viewModel.onAction(AddEditProfileUiAction.ZeroPressureChanged("1013.25"))
+        assertNull(viewModel.uiState.value.zeroPressureErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Set invalid humidity (> 100)
+        viewModel.onAction(AddEditProfileUiAction.ZeroHumidityChanged("150"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_humidity, viewModel.uiState.value.zeroHumidityErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix humidity
+        viewModel.onAction(AddEditProfileUiAction.ZeroHumidityChanged("50"))
+        assertNull(viewModel.uiState.value.zeroHumidityErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+    }
 }

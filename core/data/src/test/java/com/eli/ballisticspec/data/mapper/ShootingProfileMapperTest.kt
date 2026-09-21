@@ -122,5 +122,51 @@ class ShootingProfileMapperTest {
         assertEquals(1.62f, mappedBack.bulletLengthInches)
         assertEquals(0.985f, mappedBack.trueClickValueRatio)
         assertEquals("reticle_christmas_tree", mappedBack.defaultReticleId)
+        assertEquals(50.0f, mappedBack.zeroRelativeHumidityPercent)
+        assertEquals(15.0f, mappedBack.zeroPowderTempCelsius)
+        assertEquals(0.0f, mappedBack.zeroLookAngleDegrees)
+        assertEquals(0.0f, mappedBack.zeroAzimuthDegrees)
+        assertEquals(0.0f, mappedBack.zeroLatitudeDegrees)
+        assertEquals(0.0f, mappedBack.zeroCrosswindMps)
+        assertEquals(0.0f, mappedBack.zeroOffsetElevationMeters)
+        assertEquals(0.0f, mappedBack.zeroOffsetWindageMeters)
+        assertEquals("SIMPLE", mappedBack.zeroingLevelName)
+    }
+
+    @Test
+    fun `bidirectional mapping preserves complex sniper zeroing parameters`() {
+        val original = ShootingProfile(
+            id = "sniper-prof-complex",
+            title = "ELR 300 PRC",
+            distanceYards = 1500f,
+            caliberName = "300_PRC",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MIL_TENTH",
+            rifleName = "Custom Stiller",
+            bulletGrain = "225",
+            velocityFps = "2850",
+            zeroRelativeHumidityPercent = 75.0f,
+            zeroPowderTempCelsius = 22.0f,
+            zeroLookAngleDegrees = 3.5f,
+            zeroAzimuthDegrees = 145.0f,
+            zeroLatitudeDegrees = 38.5f,
+            zeroCrosswindMps = 4.2f,
+            zeroOffsetElevationMeters = 0.025f,
+            zeroOffsetWindageMeters = -0.010f,
+            zeroingLevelName = "COMPLEX"
+        )
+
+        val entity = original.toEntity()
+        val mappedBack = entity.toShootingProfile()
+
+        assertEquals(75.0f, mappedBack.zeroRelativeHumidityPercent)
+        assertEquals(22.0f, mappedBack.zeroPowderTempCelsius)
+        assertEquals(3.5f, mappedBack.zeroLookAngleDegrees)
+        assertEquals(145.0f, mappedBack.zeroAzimuthDegrees)
+        assertEquals(38.5f, mappedBack.zeroLatitudeDegrees)
+        assertEquals(4.2f, mappedBack.zeroCrosswindMps)
+        assertEquals(0.025f, mappedBack.zeroOffsetElevationMeters)
+        assertEquals(-0.010f, mappedBack.zeroOffsetWindageMeters)
+        assertEquals("COMPLEX", mappedBack.zeroingLevelName)
     }
 }

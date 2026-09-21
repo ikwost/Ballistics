@@ -87,7 +87,30 @@ class ValidateTrajectoryTruingUseCase(
             else -> input.observedElevationClicks * clickMil
         }
 
+        // Verify baseline terminal Mach at target distance
+        val baselineSol = SniperBallisticsSolver.solve(
+            dragModel = dragModel,
+            ballisticCoefficient = origBc,
+            bulletWeightGrains = bulletWeightGr,
+            calibratedMuzzleVelocityMps = origV0Mps,
+            powderTempSensitivityFpsPerF = 0f,
+            totalSightHeightInches = totalSightHeight,
+            zeroConditions = zeroConditions,
+            currentAtmosphere = input.atmosphere,
+            targetInput = targetInput,
+            windBracket = windBracket,
+            turretIncrement = input.turretIncrement
+        )
+
         if (input.mode == TruingMode.MUZZLE_VELOCITY) {
+            check(baselineSol.remainingVelocityMach >= 1.20f) {
+                "Muzzle Velocity Calibration must be performed at Mach >= 1.20 (currently Mach %.2f at %.0f m). Use Drop Scale Factor (DSF) for transonic/subsonic ranges.".format(
+                    java.util.Locale.US,
+                    baselineSol.remainingVelocityMach,
+                    targetDistM
+                )
+            }
+
             // Higher velocity -> less drop / smaller elevation angle required
             var lowV = 300.0f
             var highV = 1500.0f

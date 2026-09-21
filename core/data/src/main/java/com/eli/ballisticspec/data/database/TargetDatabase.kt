@@ -18,7 +18,7 @@ import com.eli.ballisticspec.data.entity.TargetAnalysisEntity
         ShotTimerSessionEntity::class,
         ShotRecordEntity::class
     ],
-    version = 9,
+    version = 10,
     exportSchema = true
 )
 abstract class TargetDatabase : RoomDatabase() {
@@ -126,6 +126,20 @@ abstract class TargetDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroRelativeHumidityPercent` REAL NOT NULL DEFAULT 50.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroPowderTempCelsius` REAL NOT NULL DEFAULT 15.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroLookAngleDegrees` REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroAzimuthDegrees` REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroLatitudeDegrees` REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroCrosswindMps` REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroOffsetElevationMeters` REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroOffsetWindageMeters` REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `zeroingLevelName` TEXT NOT NULL DEFAULT 'SIMPLE'")
+            }
+        }
+
         @Volatile
         private var INSTANCE: TargetDatabase? = null
 
@@ -136,7 +150,7 @@ abstract class TargetDatabase : RoomDatabase() {
                     TargetDatabase::class.java,
                     "target_analysis_database"
                 )
-                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
+                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onOpen(db: SupportSQLiteDatabase) {
                         super.onOpen(db)

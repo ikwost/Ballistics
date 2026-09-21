@@ -48,6 +48,7 @@ import com.eli.ballisticspec.ui.favorites.components.BallisticDistanceSection
 import com.eli.ballisticspec.ui.favorites.components.BallisticFirearmPlatformSection
 import com.eli.ballisticspec.ui.favorites.components.BallisticNotesSection
 import com.eli.ballisticspec.ui.favorites.components.BallisticOpticsMountingSection
+import com.eli.ballisticspec.ui.favorites.components.BallisticSniperZeroSection
 import com.eli.ballisticspec.ui.favorites.components.BallisticSpecSectionExplanationBottomSheet
 import com.eli.ballisticspec.ui.favorites.components.BallisticSpecSectionParamInfoItem
 import com.eli.ballisticspec.ui.favorites.util.rememberProfileImageLaunchers
@@ -101,6 +102,15 @@ fun AddProfileScreen(
     val distanceErrorMessage = uiState.distanceErrorResId?.let { stringResource(it) }
     val zeroDistanceErrorMessage = uiState.zeroDistanceErrorResId?.let { stringResource(it) }
     val notesErrorMessage = uiState.notesErrorResId?.let { stringResource(it) }
+    val zeroTemperatureErrorMessage = uiState.zeroTemperatureErrorResId?.let { stringResource(it) }
+    val zeroPressureErrorMessage = uiState.zeroPressureErrorResId?.let { stringResource(it) }
+    val zeroRelativeHumidityErrorMessage = uiState.zeroHumidityErrorResId?.let { stringResource(it) }
+    val zeroPowderTempErrorMessage = uiState.zeroPowderTempErrorResId?.let { stringResource(it) }
+    val zeroLookAngleErrorMessage = uiState.zeroLookAngleErrorResId?.let { stringResource(it) }
+    val zeroAzimuthErrorMessage = uiState.zeroAzimuthErrorResId?.let { stringResource(it) }
+    val zeroCrosswindErrorMessage = uiState.zeroCrosswindErrorResId?.let { stringResource(it) }
+    val zeroOffsetElevationErrorMessage = uiState.zeroOffsetElevationErrorResId?.let { stringResource(it) }
+    val zeroOffsetWindageErrorMessage = uiState.zeroOffsetWindageErrorResId?.let { stringResource(it) }
 
     BallisticBackground {
         Scaffold(
@@ -204,6 +214,37 @@ fun AddProfileScreen(
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS)) }
                 )
 
+                BallisticSniperZeroSection(
+                    zeroTemperatureCelsius = uiState.zeroTemperatureCelsius,
+                    onZeroTemperatureChange = { viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged(it)) },
+                    zeroTemperatureErrorMessage = zeroTemperatureErrorMessage,
+                    zeroPressureHpa = uiState.zeroPressureHpa,
+                    onZeroPressureChange = { viewModel.onAction(AddEditProfileUiAction.ZeroPressureChanged(it)) },
+                    zeroPressureErrorMessage = zeroPressureErrorMessage,
+                    zeroRelativeHumidityPercent = uiState.zeroRelativeHumidityPercent,
+                    onZeroRelativeHumidityChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHumidityChanged(it)) },
+                    zeroRelativeHumidityErrorMessage = zeroRelativeHumidityErrorMessage,
+                    zeroPowderTempCelsius = uiState.zeroPowderTempCelsius,
+                    onZeroPowderTempChange = { viewModel.onAction(AddEditProfileUiAction.ZeroPowderTempChanged(it)) },
+                    zeroPowderTempErrorMessage = zeroPowderTempErrorMessage,
+                    zeroLookAngleDegrees = uiState.zeroLookAngleDegrees,
+                    onZeroLookAngleChange = { viewModel.onAction(AddEditProfileUiAction.ZeroLookAngleChanged(it)) },
+                    zeroLookAngleErrorMessage = zeroLookAngleErrorMessage,
+                    zeroAzimuthDegrees = uiState.zeroAzimuthDegrees,
+                    onZeroAzimuthChange = { viewModel.onAction(AddEditProfileUiAction.ZeroAzimuthChanged(it)) },
+                    zeroAzimuthErrorMessage = zeroAzimuthErrorMessage,
+                    zeroCrosswindMps = uiState.zeroCrosswindMps,
+                    onZeroCrosswindChange = { viewModel.onAction(AddEditProfileUiAction.ZeroCrosswindChanged(it)) },
+                    zeroCrosswindErrorMessage = zeroCrosswindErrorMessage,
+                    zeroOffsetElevationCm = uiState.zeroOffsetElevationCm,
+                    onZeroOffsetElevationChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetElevationChanged(it)) },
+                    zeroOffsetElevationErrorMessage = zeroOffsetElevationErrorMessage,
+                    zeroOffsetWindageCm = uiState.zeroOffsetWindageCm,
+                    onZeroOffsetWindageChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetWindageChanged(it)) },
+                    zeroOffsetWindageErrorMessage = zeroOffsetWindageErrorMessage,
+                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.SNIPER_ZERO)) }
+                )
+
                 BallisticNotesSection(
                     notes = uiState.notes,
                     onNotesChange = { viewModel.onAction(AddEditProfileUiAction.NotesChanged(it)) },
@@ -292,6 +333,22 @@ fun AddProfileScreen(
                             title = UiText.StringResource(R.string.muzzle_velocity),
                             description = UiText.StringResource(R.string.exp_muzzle_velocity_desc),
                             influence = UiText.StringResource(R.string.exp_muzzle_velocity_influence)
+                        )
+                    )
+                }
+                ProfileSectionInfo.SNIPER_ZERO -> {
+                    stringResource(R.string.section_sniper_zeroing) to listOf(
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.exp_sniper_zero_title),
+                            description = UiText.StringResource(R.string.exp_sniper_zero_desc)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.zero_atmosphere_header),
+                            description = UiText.StringResource(R.string.exp_zero_env_desc)
+                        ),
+                        BallisticSpecSectionParamInfoItem(
+                            title = UiText.StringResource(R.string.zero_offsets_header),
+                            description = UiText.StringResource(R.string.exp_zero_offsets_desc)
                         )
                     )
                 }

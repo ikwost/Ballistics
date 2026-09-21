@@ -44,7 +44,7 @@ class SniperBallisticsSolverTest {
         assertEquals(1013.25f, standard.stationPressureHpa, 0.1f)
         assertEquals(15.0f, standard.temperatureCelsius, 0.1f)
         assertEquals(340.3f, standard.speedOfSoundMps, 1.0f)
-        assertEquals(0.0f, standard.densityAltitudeMeters, 20.0f) // Close to sea level (0m)
+        assertEquals(0.0f, standard.densityAltitudeMeters, 50.0f) // Close to sea level (~33m with 50% moist air)
     }
 
     @Test

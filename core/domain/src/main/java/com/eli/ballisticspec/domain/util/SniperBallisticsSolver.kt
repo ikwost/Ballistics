@@ -97,57 +97,27 @@ object SniperBallisticsSolver {
      * Look up drag coefficient Cd for given Mach number and drag model.
      */
     fun getDragCoefficient(mach: Float, model: DragModel): Float {
-        val table = if (model == DragModel.G7) G7_DRAG_TABLE else G1_DRAG_TABLE
-        val clampedMach = mach.coerceIn(0.0f, 4.5f)
-
-        var i = 0
-        while (i < table.size - 2) {
-            val m1 = table[i]
-            val cd1 = table[i + 1]
-            val m2 = table[i + 2]
-            val cd2 = table[i + 3]
-
-            if (clampedMach in m1..m2) {
-                val factor = (clampedMach - m1) / (m2 - m1)
-                return cd1 + factor * (cd2 - cd1)
-            }
-            i += 2
-        }
-        return table[table.size - 1]
+        return VectorBallisticsEngine.getDragCoefficient(mach, model)
     }
 
     /**
-     * Computes atmospheric parameters (density, density altitude, speed of sound).
+     * Computes atmospheric parameters (density, density altitude, speed of sound)
+     * using CIP/ICAO moist air thermodynamics.
      */
     fun computeAtmosphere(
         stationPressureHpa: Float,
         temperatureCelsius: Float,
-        relativeHumidityPercent: Float
+        relativeHumidityPercent: Float = 50.0f
     ): AtmosphericConditions {
-        val p = stationPressureHpa.coerceIn(300f, 1200f)
-        val tC = temperatureCelsius.coerceIn(-50f, 60f)
-        val tK = tC + 273.15f
-
-        // Air density: rho = (P * 100) / (R_specific * T)
-        val density = (p * 100f) / (287.058f * tK)
-
-        // Speed of sound: Vs = 20.0468 * sqrt(T_K)
-        val vs = 20.0468f * sqrt(tK)
-
-        // Density altitude relative to standard sea level
-        val da = 44330.0f * (1.0f - (density / AIR_DENSITY_STANDARD).pow(0.234969f))
-
-        return AtmosphericConditions(
-            stationPressureHpa = p,
-            temperatureCelsius = tC,
-            relativeHumidityPercent = relativeHumidityPercent.coerceIn(0f, 100f),
-            densityAltitudeMeters = da,
-            speedOfSoundMps = vs
+        return VectorBallisticsEngine.computeMoistAtmosphere(
+            pressureHpa = stationPressureHpa,
+            tempCelsius = temperatureCelsius,
+            relativeHumidityPercent = relativeHumidityPercent
         )
     }
 
     /**
-     * Solves full sniper firing solution.
+     * Solves full sniper firing solution using unified VectorBallisticsEngine.
      */
     fun solve(
         dragModel: DragModel,
@@ -178,40 +148,53 @@ object SniperBallisticsSolver {
         val velocityShiftMps = UnitConverterUtil.fpsToMps(velocityShiftFps)
         val liveV0Mps = (calibratedMuzzleVelocityMps + velocityShiftMps).coerceIn(100f, 2000f)
 
-        // 2. Air Density and Drag Scaling
-        val liveDensity = (currentAtmosphere.stationPressureHpa * 100f) / (287.058f * (currentAtmosphere.temperatureCelsius + 273.15f))
-        val zeroDensity = (zeroConditions.stationPressureHpa * 100f) / (287.058f * (zeroConditions.temperatureCelsius + 273.15f))
+        // 2. Air Density and Drag Scaling (Moist Air)
+        val liveAtm = VectorBallisticsEngine.computeMoistAtmosphere(
+            pressureHpa = currentAtmosphere.stationPressureHpa,
+            tempCelsius = currentAtmosphere.temperatureCelsius,
+            relativeHumidityPercent = currentAtmosphere.relativeHumidityPercent
+        )
 
-        // 3. Solve initial bore angle theta_bore at Zero Conditions
-        val thetaBore = solveBoreAngle(
+        // 3. Solve initial bore angle theta_bore at Zero Conditions via VectorBallisticsEngine
+        val zeroParams = com.eli.ballisticspec.core.model.ZeroParameters(
+            zeroDistanceMeters = zeroConditions.zeroDistanceMeters,
+            sightHeightMeters = sightHeightMeters,
+            level = com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE,
+            zeroTemperatureCelsius = zeroConditions.temperatureCelsius,
+            zeroStationPressureHpa = zeroConditions.stationPressureHpa
+        )
+        val boreVector = VectorBallisticsEngine.solveBoreVector(
+            zeroParams = zeroParams,
+            v0Mps = calibratedMuzzleVelocityMps,
             dragModel = dragModel,
             bc = bc,
-            v0Mps = calibratedMuzzleVelocityMps,
-            airDensity = zeroDensity,
-            speedOfSound = 20.0468f * sqrt(zeroConditions.temperatureCelsius + 273.15f),
-            sightHeightMeters = sightHeightMeters,
-            zeroDistanceMeters = zeroConditions.zeroDistanceMeters
+            bulletMassKg = bulletMassKg,
+            bulletDiameterM = caliberDiameterInches * INCH_TO_METER,
+            barrelTwistInches = barrelTwistInches ?: 10.0f
         )
+        val thetaBore = boreVector.elevationRad
 
         // 4. Slant Range Geometry
         val lookAngleRad = Math.toRadians(targetInput.lookAngleDegrees.toDouble()).toFloat()
         val cosLook = cos(lookAngleRad)
         val sinLook = sin(lookAngleRad)
 
-        // 5. Numerical Trajectory Integration (Live Conditions)
+        // 5. Numerical Trajectory Integration (Live Conditions via RK4)
         val targetDistM = targetInput.distanceMeters.coerceAtLeast(1.0f)
-        val dt = 0.0005f // 0.5 ms step size
-        var x = 0.0f
-        var y = -sightHeightMeters
-        var vx = liveV0Mps * cos(thetaBore)
-        var vy = liveV0Mps * sin(thetaBore)
-        var t = 0.0f
+        val dt = 0.0005 // 0.5 ms step size
+        val buf = Rk4TrajectoryBuffer()
+        buf.reset(
+            0.0,
+            -sightHeightMeters.toDouble(),
+            0.0,
+            liveV0Mps.toDouble() * cos(thetaBore.toDouble()),
+            liveV0Mps.toDouble() * sin(thetaBore.toDouble()),
+            0.0
+        )
 
-        val liveDensityRatio = liveDensity / AIR_DENSITY_STANDARD
-        val vs = currentAtmosphere.speedOfSoundMps
+        val vs = liveAtm.speedOfSoundMps
 
         // Wind components:
-        // Clock hour to angle: 12h = 0Â°, 3h = 90Â°, 6h = 180Â°, 9h = 270Â°
         val windAngleRad = Math.toRadians((windBracket.directionClockHour * 30.0) % 360.0).toFloat()
         val crosswindFactor = sin(windAngleRad)
         val headwindFactor = cos(windAngleRad)
@@ -220,58 +203,70 @@ object SniperBallisticsSolver {
         val crosswindGustMps = windBracket.speedGustMps * crosswindFactor
         val headwindAvgMps = windBracket.speedAverageMps * headwindFactor
 
-        // Integrate
-        var prevX = 0.0f
-        var prevY = -sightHeightMeters
-        var prevT = 0.0f
-        var prevVx = vx
-        var prevVy = vy
+        val omega = VectorBallisticsEngine.computeCoriolisOmega(
+            latitudeDeg = targetInput.latitudeDegrees,
+            azimuthDeg = targetInput.azimuthHeadingDegrees,
+            lookAngleDeg = targetInput.lookAngleDegrees
+        )
 
-        var maxOrdinateY = -sightHeightMeters
-        var apexX = 0.0f
+        var prevX = 0.0
+        var prevY = -sightHeightMeters.toDouble()
+        var prevT = 0.0
+        var prevVx = buf.state[3]
+        var prevVy = buf.state[4]
 
-        while (x < targetDistM && t < 10.0f) {
-            prevX = x
-            prevY = y
+        var maxOrdinateY = -sightHeightMeters.toDouble()
+        var apexX = 0.0
+        var t = 0.0
+
+        val bulletAreaM2 = Math.PI * (caliberDiameterInches * INCH_TO_METER).toDouble().pow(2.0) * 0.25
+
+        while (buf.state[0] < targetDistM && t < 10.0) {
+            prevX = buf.state[0]
+            prevY = buf.state[1]
             prevT = t
-            prevVx = vx
-            prevVy = vy
+            prevVx = buf.state[3]
+            prevVy = buf.state[4]
 
-            if (y > maxOrdinateY) {
-                maxOrdinateY = y
-                apexX = x
+            if (buf.state[1] > maxOrdinateY) {
+                maxOrdinateY = buf.state[1]
+                apexX = buf.state[0]
             }
 
-            // 3DOF Relative Airspeed Vector (incorporating headwind/tailwind on aerodynamic drag)
-            val vxAir = vx + headwindAvgMps
-            val vRel = hypot(vxAir.toDouble(), vy.toDouble()).toFloat()
-            val machRel = vRel / vs
-            val dragAcc = calculateDragAcceleration(vRel, machRel, dragModel, bc, liveDensityRatio)
-
-            // Drag opposes relative velocity vector
-            val ax = -dragAcc * (vxAir / vRel) - GRAVITY_MPS2 * sinLook
-            val ay = -GRAVITY_MPS2 * cosLook - dragAcc * (vy / vRel)
-
-            vx += ax * dt
-            vy += ay * dt
-
-            x += vx * dt
-            y += vy * dt
+            VectorBallisticsEngine.stepRk4(
+                buf = buf,
+                dt = dt,
+                windX = -headwindAvgMps.toDouble(),
+                windY = 0.0,
+                windZ = crosswindAvgMps.toDouble(),
+                rho = (liveAtm.stationPressureHpa * 100.0) / (287.058 * (liveAtm.temperatureCelsius + 273.15)),
+                speedOfSound = vs.toDouble(),
+                dragModel = dragModel,
+                bc = bc.toDouble(),
+                cdfMultiplier = 1.0,
+                bulletMassKg = bulletMassKg.toDouble(),
+                bulletAreaM2 = bulletAreaM2,
+                omegaX = omega.x.toDouble(),
+                omegaY = omega.y.toDouble(),
+                omegaZ = omega.z.toDouble(),
+                lookAngleRad = lookAngleRad.toDouble(),
+                dsfMultiplier = 1.0
+            )
             t += dt
         }
 
         // Sub-millimeter Linear Interpolation on final step to eliminate overshoot drop errors
-        val fraction = if (x > prevX) ((targetDistM - prevX) / (x - prevX)).coerceIn(0.0f, 1.0f) else 1.0f
-        val exactY = prevY + fraction * (y - prevY)
-        val exactT = prevT + fraction * (t - prevT)
-        val exactVx = prevVx + fraction * (vx - prevVx)
-        val exactVy = prevVy + fraction * (vy - prevVy)
+        val fraction = if (buf.state[0] > prevX) ((targetDistM - prevX) / (buf.state[0] - prevX)).coerceIn(0.0, 1.0) else 1.0
+        val exactY = (prevY + fraction * (buf.state[1] - prevY)).toFloat()
+        val exactT = (prevT + fraction * (t - prevT)).toFloat()
+        val exactVx = (prevVx + fraction * (buf.state[3] - prevVx)).toFloat()
+        val exactVy = (prevVy + fraction * (buf.state[4] - prevVy)).toFloat()
 
         // Trajectory Apex (Max Ordinate above LOS) & Terminal Fall Angle
-        val maxOrdinateMeters = maxOrdinateY.coerceAtLeast(0.0f)
+        val maxOrdinateMeters = maxOrdinateY.coerceAtLeast(0.0).toFloat()
         val maxOrdinateInches = UnitConverterUtil.cmToInches(maxOrdinateMeters * 100f)
-        val apexDistanceMeters = apexX
-        val apexDistanceYards = apexX * 1.09361f
+        val apexDistanceMeters = apexX.toFloat()
+        val apexDistanceYards = apexDistanceMeters * 1.09361f
 
         val angleFallRad = kotlin.math.abs(atan2(exactVy.toDouble(), exactVx.toDouble())).toFloat()
         val angleFallDegrees = Math.toDegrees(angleFallRad.toDouble()).toFloat()

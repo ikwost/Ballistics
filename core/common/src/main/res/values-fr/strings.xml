@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">BallisticSpec</string>
   <string name="app_title">BallisticSpec</string>
@@ -648,4 +648,37 @@
   <string name="offset_high">%1$s HAUT</string>
   <string name="btn_expand_details">Voir les détails</string>
   <string name="coach_horizontal_stringing">Dispersion horizontale (%1$s L vs %2$s H). Vérifier le vent, le coup de doigt ou le dévers.</string>
+    <!-- Two-Level Sniper Precision Zeroing Strings -->
+    <string name="section_sniper_zeroing">Sniper Precision Zeroing</string>
+    <string name="zeroing_level_label">Zeroing Level</string>
+    <string name="zeroing_level_simple">Standard Zero</string>
+    <string name="zeroing_level_complex">Precision Zero</string>
+    <string name="zeroing_simple_description">Standard zeroing calculates trajectory assuming standard sea-level atmosphere (15°C, 1013.25 hPa, 50% RH) and no crosswind at zero range.</string>
+    <string name="zeroing_complex_description">Advanced zeroing transposes the zero baseline for real environmental atmosphere, powder temperature, zero slant, crosswind aerodynamic jump, and POI offsets.</string>
+    <string name="zero_atmosphere_header">Atmospheric Conditions at Zero</string>
+    <string name="zero_temperature_label">Zero Temperature</string>
+    <string name="zero_pressure_label">Zero Station Pressure</string>
+    <string name="zero_humidity_label">Zero Relative Humidity</string>
+    <string name="zero_powder_temp_label">Zero Powder Temperature</string>
+    <string name="zero_geometry_header">Bore &amp; Target Geometry at Zero</string>
+    <string name="zero_look_angle_label">Zero Slant / Look Angle</string>
+    <string name="zero_azimuth_label">Zero Compass Azimuth</string>
+    <string name="zero_crosswind_label">Zero Crosswind</string>
+    <string name="zero_offsets_header">Point of Impact Offsets at Zero</string>
+    <string name="zero_offset_elevation_label">Zero Elevation Offset</string>
+    <string name="zero_offset_windage_label">Zero Windage Offset</string>
+    <string name="exp_sniper_zero_title">Sniper Precision Zeroing</string>
+    <string name="exp_sniper_zero_desc">Configures complex exterior ballistics zeroing baseline. Accounts for air density differences between zero day and shooting day, powder burn rate changes, and aerodynamic jump.</string>
+    <string name="exp_zero_env_desc">Temperature, pressure, and humidity when the rifle was zeroed. Allows the solver to calculate true muzzle velocity and elevation hold at different ambient conditions.</string>
+    <string name="exp_zero_offsets_desc">Known physical offset between point of aim and point of impact at zero distance (e.g. 1.5 cm high at 100m).</string>
+    <!-- Sniper Precision Zeroing Validation Error Strings -->
+    <string name="err_invalid_zero_temperature">Temperature must be between -50°C and 60°C</string>
+    <string name="err_invalid_zero_pressure">Pressure must be between 300 and 1100 hPa</string>
+    <string name="err_invalid_zero_humidity">Humidity must be between 0% and 100%</string>
+    <string name="err_invalid_zero_powder_temp">Powder temperature must be between -50°C and 70°C</string>
+    <string name="err_invalid_zero_look_angle">Look angle must be between -85° and 85°</string>
+    <string name="err_invalid_zero_azimuth">Azimuth must be between 0° and 360°</string>
+    <string name="err_invalid_zero_crosswind">Crosswind must be between -45 and 45 m/s</string>
+    <string name="err_invalid_zero_offset_elevation">Elevation offset must be between -100 and 100 cm</string>
+    <string name="err_invalid_zero_offset_windage">Windage offset must be between -100 and 100 cm</string>
 </resources>

@@ -4,6 +4,7 @@ import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
 import com.eli.ballisticspec.core.model.BallisticTrajectoryResult
 import com.eli.ballisticspec.core.model.DenseTrajectoryPoint
 import com.eli.ballisticspec.core.model.TrajectoryPoint
+import com.eli.ballisticspec.core.model.DragModel
 import com.eli.ballisticspec.core.model.isMetric
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -82,8 +83,6 @@ object BallisticTrajectoryMath {
         var vy = v0Mps * sin(thetaBore)
         var t = 0.0f
 
-        val dragCoeff = AIR_DENSITY_FACTOR / bcG1.coerceAtLeast(0.01f)
-
         val denseCurvePoints = mutableListOf<DenseTrajectoryPoint>()
         var nextDenseDist = 0.0f
 
@@ -113,7 +112,10 @@ object BallisticTrajectoryMath {
 
         while ((x <= maxDistM + denseStepM + 1.0f) && (t < 12.0f)) {
             val v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
-            val dragAcc = dragCoeff * v * v
+            val mach = v / 340.29f
+            val cd = VectorBallisticsEngine.getDragCoefficient(mach, DragModel.G1)
+            val kDrag = 0.0000412f * (cd / 0.4124f)
+            val dragAcc = (kDrag / bcG1.coerceAtLeast(0.01f)) * (v * v)
 
             val ax = -dragAcc * (vx / v)
             val ay = -GRAVITY_MPS2 - dragAcc * (vy / v)
@@ -273,22 +275,17 @@ object BallisticTrajectoryMath {
         sightHeightMeters: Float,
         zeroDistanceMeters: Float
     ): Float {
-        var low = 0.0f
-        var high = 0.20f // ~11.5 degrees max elevation for extreme distance / subsonic
-        var bestAngle = 0.001f
-
-        for (i in 0..30) {
-            val mid = (low + high) / 2f
-            val (yAtZero, _, _) = integrateTrajectoryToDistance(zeroDistanceMeters, v0Mps, bcG1, sightHeightMeters, mid)
-
-            if (yAtZero < 0f) {
-                low = mid
-            } else {
-                high = mid
-            }
-            bestAngle = mid
-        }
-        return bestAngle
+        val zeroParams = com.eli.ballisticspec.core.model.ZeroParameters(
+            zeroDistanceMeters = zeroDistanceMeters,
+            sightHeightMeters = sightHeightMeters,
+            level = com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE
+        )
+        return VectorBallisticsEngine.solveBoreVector(
+            zeroParams = zeroParams,
+            v0Mps = v0Mps,
+            dragModel = DragModel.G1,
+            bc = bcG1
+        ).elevationRad
     }
 
     /**

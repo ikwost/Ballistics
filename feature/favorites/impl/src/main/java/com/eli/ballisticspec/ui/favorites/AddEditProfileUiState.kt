@@ -15,6 +15,7 @@ enum class ProfileSectionInfo {
     OPTICS_MOUNTING,
     DISTANCE_RANGE,
     AMMUNITION_BALLISTICS,
+    SNIPER_ZERO,
     NOTES
 }
 
@@ -43,6 +44,19 @@ data class AddEditProfileUiState(
     val notes: String = "",
     val selectedImageUri: String? = null,
 
+    // Two-Level Zeroing Parameters (Level 2: Sniper Precision)
+    val zeroingLevel: com.eli.ballisticspec.core.model.ZeroingLevel = com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE,
+    val zeroTemperatureCelsius: String = "15.0",
+    val zeroPressureHpa: String = "1013.25",
+    val zeroRelativeHumidityPercent: String = "50",
+    val zeroPowderTempCelsius: String = "15.0",
+    val zeroLookAngleDegrees: String = "0.0",
+    val zeroAzimuthDegrees: String = "0.0",
+    val zeroLatitudeDegrees: String = "0.0",
+    val zeroCrosswindMps: String = "0.0",
+    val zeroOffsetElevationCm: String = "0.0",
+    val zeroOffsetWindageCm: String = "0.0",
+
     val nameErrorResId: Int? = null,
     val velocityErrorResId: Int? = null,
     val bcErrorResId: Int? = null,
@@ -50,6 +64,15 @@ data class AddEditProfileUiState(
     val zeroDistanceErrorResId: Int? = null,
     val grainErrorResId: Int? = null,
     val notesErrorResId: Int? = null,
+    val zeroTemperatureErrorResId: Int? = null,
+    val zeroPressureErrorResId: Int? = null,
+    val zeroHumidityErrorResId: Int? = null,
+    val zeroPowderTempErrorResId: Int? = null,
+    val zeroLookAngleErrorResId: Int? = null,
+    val zeroAzimuthErrorResId: Int? = null,
+    val zeroCrosswindErrorResId: Int? = null,
+    val zeroOffsetElevationErrorResId: Int? = null,
+    val zeroOffsetWindageErrorResId: Int? = null,
     val isModified: Boolean = false,
     val isSaving: Boolean = false,
     val saveSuccess: Boolean = false,
@@ -77,7 +100,16 @@ data class AddEditProfileUiState(
                 distanceErrorResId == null &&
                 zeroDistanceErrorResId == null &&
                 grainErrorResId == null &&
-                notesErrorResId == null
+                notesErrorResId == null &&
+                zeroTemperatureErrorResId == null &&
+                zeroPressureErrorResId == null &&
+                zeroHumidityErrorResId == null &&
+                zeroPowderTempErrorResId == null &&
+                zeroLookAngleErrorResId == null &&
+                zeroAzimuthErrorResId == null &&
+                zeroCrosswindErrorResId == null &&
+                zeroOffsetElevationErrorResId == null &&
+                zeroOffsetWindageErrorResId == null
 }
 
 /**
@@ -101,6 +133,18 @@ sealed interface AddEditProfileUiAction {
     data class DistanceUnitChanged(val unit: DistanceUnit) : AddEditProfileUiAction
     data class UnitChanged(val unit: MeasurementUnit) : AddEditProfileUiAction
     data class NotesChanged(val notes: String) : AddEditProfileUiAction
+
+    // Zeroing Actions
+    data class ZeroingLevelChanged(val level: com.eli.ballisticspec.core.model.ZeroingLevel) : AddEditProfileUiAction
+    data class ZeroTempChanged(val temp: String) : AddEditProfileUiAction
+    data class ZeroPressureChanged(val pressure: String) : AddEditProfileUiAction
+    data class ZeroHumidityChanged(val humidity: String) : AddEditProfileUiAction
+    data class ZeroPowderTempChanged(val powderTemp: String) : AddEditProfileUiAction
+    data class ZeroLookAngleChanged(val angle: String) : AddEditProfileUiAction
+    data class ZeroAzimuthChanged(val azimuth: String) : AddEditProfileUiAction
+    data class ZeroCrosswindChanged(val crosswind: String) : AddEditProfileUiAction
+    data class ZeroOffsetElevationChanged(val offset: String) : AddEditProfileUiAction
+    data class ZeroOffsetWindageChanged(val offset: String) : AddEditProfileUiAction
 
     data class ImageUriSelected(val uri: String) : AddEditProfileUiAction
     data object RemoveImage : AddEditProfileUiAction

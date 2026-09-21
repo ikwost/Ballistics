@@ -51,7 +51,7 @@ class AllLanguagesStringParityTest {
         val baseFile = File(root, "core/common/src/main/res/values/strings.xml")
         assertTrue("Base strings.xml must exist", baseFile.exists())
         val baseStrings = parseStringXml(baseFile)
-        assertEquals("Base strings.xml should contain 640 keys", 640, baseStrings.size)
+        assertEquals("Base strings.xml should contain 671 keys", 671, baseStrings.size)
     }
 
     @Test

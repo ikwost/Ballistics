@@ -88,6 +88,88 @@ class AddEditProfileViewModel(
             is AddEditProfileUiAction.DistanceUnitChanged -> onDistanceUnitChanged(action.unit)
             is AddEditProfileUiAction.UnitChanged -> onUnitChanged(action.unit)
             is AddEditProfileUiAction.NotesChanged -> onNotesChanged(action.notes)
+            is AddEditProfileUiAction.ZeroingLevelChanged -> updateFormState { it.copy(zeroingLevel = action.level) }
+            is AddEditProfileUiAction.ZeroTempChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.temp, maxDecimals = 1, allowNegative = true)
+                updateFormState { state ->
+                    state.copy(
+                        zeroTemperatureCelsius = filtered,
+                        zeroTemperatureErrorResId = useCases.validateProfileInput.validateZeroTemperature(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroPressureChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.pressure, maxDecimals = 2, allowNegative = false)
+                updateFormState { state ->
+                    state.copy(
+                        zeroPressureHpa = filtered,
+                        zeroPressureErrorResId = useCases.validateProfileInput.validateZeroPressure(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroHumidityChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.humidity, maxDecimals = 1, allowNegative = false)
+                updateFormState { state ->
+                    state.copy(
+                        zeroRelativeHumidityPercent = filtered,
+                        zeroHumidityErrorResId = useCases.validateProfileInput.validateZeroHumidity(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroPowderTempChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.powderTemp, maxDecimals = 1, allowNegative = true)
+                updateFormState { state ->
+                    state.copy(
+                        zeroPowderTempCelsius = filtered,
+                        zeroPowderTempErrorResId = useCases.validateProfileInput.validateZeroPowderTemp(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroLookAngleChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.angle, maxDecimals = 1, allowNegative = true)
+                updateFormState { state ->
+                    state.copy(
+                        zeroLookAngleDegrees = filtered,
+                        zeroLookAngleErrorResId = useCases.validateProfileInput.validateZeroLookAngle(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroAzimuthChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.azimuth, maxDecimals = 1, allowNegative = false)
+                updateFormState { state ->
+                    state.copy(
+                        zeroAzimuthDegrees = filtered,
+                        zeroAzimuthErrorResId = useCases.validateProfileInput.validateZeroAzimuth(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroCrosswindChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.crosswind, maxDecimals = 1, allowNegative = true)
+                updateFormState { state ->
+                    state.copy(
+                        zeroCrosswindMps = filtered,
+                        zeroCrosswindErrorResId = useCases.validateProfileInput.validateZeroCrosswind(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroOffsetElevationChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.offset, maxDecimals = 2, allowNegative = true)
+                updateFormState { state ->
+                    state.copy(
+                        zeroOffsetElevationCm = filtered,
+                        zeroOffsetElevationErrorResId = useCases.validateProfileInput.validateZeroOffsetElevation(filtered).asStringRes()
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroOffsetWindageChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.offset, maxDecimals = 2, allowNegative = true)
+                updateFormState { state ->
+                    state.copy(
+                        zeroOffsetWindageCm = filtered,
+                        zeroOffsetWindageErrorResId = useCases.validateProfileInput.validateZeroOffsetWindage(filtered).asStringRes()
+                    )
+                }
+            }
             is AddEditProfileUiAction.ImageUriSelected -> onImageUriSelected(action.uri)
             is AddEditProfileUiAction.RemoveImage -> onRemoveImage()
             is AddEditProfileUiAction.SetGunTypePickerVisible -> setGunTypePickerVisible(action.visible)
@@ -610,9 +692,19 @@ class AddEditProfileViewModel(
                     zeroDistanceYards = finalZeroDistanceYards,
                     ballisticCoefficient = bc,
                     distanceUnitName = currentState.selectedDistanceUnit.name,
-                    velocityUnitName = if (currentState.isVelocityMps) VelocityUnit.METERS_PER_SECOND.name else VelocityUnit.FEET_PER_SECOND.name,
                     notes = currentState.notes,
-                    imageUri = currentState.selectedImageUri
+                    imageUri = currentState.selectedImageUri,
+                    zeroRelativeHumidityPercent = currentState.zeroRelativeHumidityPercent.toFloatOrNull() ?: 50.0f,
+                    zeroPowderTempCelsius = currentState.zeroPowderTempCelsius.toFloatOrNull() ?: 15.0f,
+                    zeroLookAngleDegrees = currentState.zeroLookAngleDegrees.toFloatOrNull() ?: 0.0f,
+                    zeroAzimuthDegrees = currentState.zeroAzimuthDegrees.toFloatOrNull() ?: 0.0f,
+                    zeroLatitudeDegrees = currentState.zeroLatitudeDegrees.toFloatOrNull() ?: 0.0f,
+                    zeroCrosswindMps = currentState.zeroCrosswindMps.toFloatOrNull() ?: 0.0f,
+                    zeroOffsetElevationMeters = (currentState.zeroOffsetElevationCm.toFloatOrNull() ?: 0.0f) / 100f,
+                    zeroOffsetWindageMeters = (currentState.zeroOffsetWindageCm.toFloatOrNull() ?: 0.0f) / 100f,
+                    zeroingLevelName = currentState.zeroingLevel.name,
+                    zeroTemperatureCelsius = currentState.zeroTemperatureCelsius.toFloatOrNull() ?: 15.0f,
+                    zeroPressureHpa = currentState.zeroPressureHpa.toFloatOrNull() ?: 1013.25f
                 )
 
                 val saveResult = useCases.saveFavoriteProfile(input)
@@ -638,6 +730,15 @@ class AddEditProfileViewModel(
                                 zeroDistanceErrorResId = null,
                                 grainErrorResId = null,
                                 notesErrorResId = null,
+                                zeroTemperatureErrorResId = null,
+                                zeroPressureErrorResId = null,
+                                zeroHumidityErrorResId = null,
+                                zeroPowderTempErrorResId = null,
+                                zeroLookAngleErrorResId = null,
+                                zeroAzimuthErrorResId = null,
+                                zeroCrosswindErrorResId = null,
+                                zeroOffsetElevationErrorResId = null,
+                                zeroOffsetWindageErrorResId = null,
                                 isModified = false,
                                 saveSuccess = true
                             )

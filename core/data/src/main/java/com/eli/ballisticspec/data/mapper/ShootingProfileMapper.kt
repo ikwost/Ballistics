@@ -30,7 +30,16 @@ fun TargetAnalysisEntity.toShootingProfile(): ShootingProfile = ShootingProfile(
     barrelTwistInches = barrelTwistInches,
     bulletLengthInches = bulletLengthInches,
     trueClickValueRatio = trueClickValueRatio,
-    defaultReticleId = defaultReticleId
+    defaultReticleId = defaultReticleId,
+    zeroRelativeHumidityPercent = zeroRelativeHumidityPercent,
+    zeroPowderTempCelsius = zeroPowderTempCelsius,
+    zeroLookAngleDegrees = zeroLookAngleDegrees,
+    zeroAzimuthDegrees = zeroAzimuthDegrees,
+    zeroLatitudeDegrees = zeroLatitudeDegrees,
+    zeroCrosswindMps = zeroCrosswindMps,
+    zeroOffsetElevationMeters = zeroOffsetElevationMeters,
+    zeroOffsetWindageMeters = zeroOffsetWindageMeters,
+    zeroingLevelName = zeroingLevelName
 )
 
 fun ShootingProfile.toEntity(): TargetAnalysisEntity = TargetAnalysisEntity(
@@ -66,6 +75,15 @@ fun ShootingProfile.toEntity(): TargetAnalysisEntity = TargetAnalysisEntity(
     barrelTwistInches = barrelTwistInches,
     bulletLengthInches = bulletLengthInches,
     trueClickValueRatio = trueClickValueRatio,
-    defaultReticleId = defaultReticleId
+    defaultReticleId = defaultReticleId,
+    zeroRelativeHumidityPercent = zeroRelativeHumidityPercent,
+    zeroPowderTempCelsius = zeroPowderTempCelsius,
+    zeroLookAngleDegrees = zeroLookAngleDegrees,
+    zeroAzimuthDegrees = zeroAzimuthDegrees,
+    zeroLatitudeDegrees = zeroLatitudeDegrees,
+    zeroCrosswindMps = zeroCrosswindMps,
+    zeroOffsetElevationMeters = zeroOffsetElevationMeters,
+    zeroOffsetWindageMeters = zeroOffsetWindageMeters,
+    zeroingLevelName = zeroingLevelName
 )
 

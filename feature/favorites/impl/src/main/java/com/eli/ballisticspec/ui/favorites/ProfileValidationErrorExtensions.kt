@@ -17,4 +17,13 @@ fun ProfileValidationError?.asStringRes(): Int? = when (this) {
     ProfileValidationError.INVALID_ZERO_DISTANCE_METERS -> R.string.err_invalid_zero_distance_meters
     ProfileValidationError.INVALID_ZERO_DISTANCE_YARDS -> R.string.err_invalid_zero_distance_yards
     ProfileValidationError.NOTES_TOO_LONG -> R.string.err_notes_too_long
+    ProfileValidationError.INVALID_ZERO_TEMPERATURE -> R.string.err_invalid_zero_temperature
+    ProfileValidationError.INVALID_ZERO_PRESSURE -> R.string.err_invalid_zero_pressure
+    ProfileValidationError.INVALID_ZERO_HUMIDITY -> R.string.err_invalid_zero_humidity
+    ProfileValidationError.INVALID_ZERO_POWDER_TEMP -> R.string.err_invalid_zero_powder_temp
+    ProfileValidationError.INVALID_ZERO_LOOK_ANGLE -> R.string.err_invalid_zero_look_angle
+    ProfileValidationError.INVALID_ZERO_AZIMUTH -> R.string.err_invalid_zero_azimuth
+    ProfileValidationError.INVALID_ZERO_CROSSWIND -> R.string.err_invalid_zero_crosswind
+    ProfileValidationError.INVALID_ZERO_OFFSET_ELEVATION -> R.string.err_invalid_zero_offset_elevation
+    ProfileValidationError.INVALID_ZERO_OFFSET_WINDAGE -> R.string.err_invalid_zero_offset_windage
 }
