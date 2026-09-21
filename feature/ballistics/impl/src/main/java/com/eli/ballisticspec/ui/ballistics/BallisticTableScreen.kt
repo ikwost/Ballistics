@@ -67,6 +67,11 @@ fun BallisticTableRoute(
                 BallisticTableExporter.shareTableAsImage(context, state)
             }
         },
+        onShareCsv = { state ->
+            scope.launch {
+                BallisticTableExporter.shareTableAsCsv(context, state)
+            }
+        },
         modifier = modifier
     )
 }
@@ -79,6 +84,7 @@ fun BallisticTableScreen(
     onAction: (BallisticTableUiAction) -> Unit,
     onShareTable: (BallisticTableUiState.Success) -> Unit,
     modifier: Modifier = Modifier,
+    onShareCsv: ((BallisticTableUiState.Success) -> Unit)? = null,
     onNavigateToSniperMode: (() -> Unit)? = null
 ) {
     BallisticBackground {
@@ -92,7 +98,14 @@ fun BallisticTableScreen(
                         if (uiState is BallisticTableUiState.Success) {
                             onShareTable(uiState)
                         }
-                    }
+                    },
+                    onShareCsv = if (onShareCsv != null) {
+                        {
+                            if (uiState is BallisticTableUiState.Success) {
+                                onShareCsv(uiState)
+                            }
+                        }
+                    } else null
                 )
             },
             snackbarHost = { BallisticSnackbarHost(snackbarHostState) }

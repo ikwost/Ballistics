@@ -165,6 +165,36 @@ object BallisticTrajectoryMath {
                 val clicksTenthMIL = (elevationMIL / 0.10f).roundToInt()
 
                 val energyJoules = 0.5f * bulletMassKg * interpV * interpV
+                val machNumber = interpV / 340.29f
+
+                // Crosswind deflection (10 mph = 4.4704 m/s standard crosswind, Didion formula)
+                val deltaT = (interpT - (targetM / v0Mps)).coerceAtLeast(0f)
+                val windDeflectionM = 4.4704f * deltaT
+                val windageAngleRad = if (targetM > 0.001f) atan2(windDeflectionM.toDouble(), targetM.toDouble()).toFloat() else 0f
+                val windageMOA = Math.toDegrees(windageAngleRad.toDouble()).toFloat() * 60f
+                val windageMIL = windageAngleRad * 1000f
+                val windageGustMOA = windageMOA * 1.5f
+                val windageGustMIL = windageMIL * 1.5f
+
+                // Moving target lead (3 mph = 1.34112 m/s perpendicular walker)
+                val leadDeflectionM = 1.34112f * interpT
+                val leadAngleRad = if (targetM > 0.001f) atan2(leadDeflectionM.toDouble(), targetM.toDouble()).toFloat() else 0f
+                val leadMOA = Math.toDegrees(leadAngleRad.toDouble()).toFloat() * 60f
+                val leadMIL = leadAngleRad * 1000f
+
+                // Danger space on 10-inch (0.254 m) target
+                val angleOfFallRad = atan2(abs(vy).toDouble(), abs(vx).toDouble()).toFloat()
+                val dangerSpaceM = if (angleOfFallRad > 0.001f) (0.254f / kotlin.math.tan(angleOfFallRad.toDouble()).toFloat()).coerceAtLeast(0f) else 0f
+                val dangerSpaceYds = UnitConverterUtil.convertMetersToYards(dangerSpaceM)
+
+                // Max ordinate
+                val maxOrdM = if (targetM >= apexDistMeters) maxDevMeters.coerceAtLeast(0f) else interpY.coerceAtLeast(0f)
+                val maxOrdCm = maxOrdM * 100f
+                val maxOrdIn = UnitConverterUtil.cmToInches(maxOrdCm)
+
+                // Hit probability on 10-inch diameter circle (assuming 1 MOA standard shooter dispersion)
+                val sigmaM = ((1f / 60f) * (Math.PI.toFloat() / 180f) * targetM).coerceAtLeast(0.01f)
+                val hitProbPercent = ((1.0f - kotlin.math.exp(-0.5f * (0.127f * 0.127f) / (sigmaM * sigmaM))) * 100f).coerceIn(0f, 100f)
 
                 discretePoints.add(
                     TrajectoryPoint(
@@ -180,7 +210,21 @@ object BallisticTrajectoryMath {
                         energyJoules = energyJoules,
                         flightTimeMs = interpT * 1000f,
                         isZeroDistance = spec.isZeroDistance,
-                        isCustomDistance = spec.isCustomDistance
+                        isCustomDistance = spec.isCustomDistance,
+                        windageMOA = windageMOA,
+                        windageMIL = windageMIL,
+                        windageGustMOA = windageGustMOA,
+                        windageGustMIL = windageGustMIL,
+                        leadMOA = leadMOA,
+                        leadMIL = leadMIL,
+                        dropInches = devIn,
+                        dropCm = devCm,
+                        machNumber = machNumber,
+                        hitProbabilityPercent = hitProbPercent,
+                        dangerSpaceYards = dangerSpaceYds,
+                        dangerSpaceMeters = dangerSpaceM,
+                        maxOrdinateInches = maxOrdIn,
+                        maxOrdinateCm = maxOrdCm
                     )
                 )
                 targetDistIdx++

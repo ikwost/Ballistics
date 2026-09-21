@@ -10,7 +10,9 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import androidx.core.content.FileProvider
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.BallisticColumn
+import com.eli.ballisticspec.core.model.TrajectoryPoint
 import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.deviationUnitSymbol
 import com.eli.ballisticspec.core.model.distanceUnitSymbol
@@ -22,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.util.Locale
 import kotlin.math.roundToInt
 
 private object ExportColorPalette {
@@ -39,6 +42,8 @@ private object ExportColorPalette {
     val HeaderBackground = Color.parseColor("#232938")
     val AltRowBackground = Color.parseColor("#181B26")
     val ZeroRowBackground = Color.parseColor("#1E2D4A")
+    val TransonicRowBackground = Color.parseColor("#33FF5252")
+    val SubsonicRowBackground = Color.parseColor("#229C27B0")
     val FooterText = Color.parseColor("#6C758A")
     val BadgeZero = Color.parseColor("#1976D2")
     val BadgePositive = Color.parseColor("#2E7D32")
@@ -218,14 +223,32 @@ object BallisticTableExporter {
 
         currentY += headerCardHeight + 32f
 
+        val transonicRowPaint = Paint().apply {
+            color = ExportColorPalette.TransonicRowBackground
+            style = Paint.Style.FILL
+        }
+
+        val subsonicRowPaint = Paint().apply {
+            color = ExportColorPalette.SubsonicRowBackground
+            style = Paint.Style.FILL
+        }
+
         // 4. Data Table
         val colWeights = mapOf(
             BallisticColumn.DISTANCE to 1.3f,
-            BallisticColumn.ELEVATION to 1.5f,
-            BallisticColumn.SCOPE_CORRECTION to 1.6f,
-            BallisticColumn.VELOCITY to 1.3f,
+            BallisticColumn.ELEVATION_ANGLE to 1.5f,
+            BallisticColumn.TURRET_CLICKS to 1.6f,
+            BallisticColumn.WINDAGE_AVG to 1.4f,
+            BallisticColumn.WINDAGE_GUST to 1.4f,
+            BallisticColumn.MOVING_LEAD to 1.3f,
+            BallisticColumn.DROP_OFFSET to 1.3f,
+            BallisticColumn.REMAINING_VELOCITY to 1.3f,
+            BallisticColumn.MACH_NUMBER to 1.2f,
+            BallisticColumn.FLIGHT_TIME to 1.2f,
             BallisticColumn.ENERGY to 1.3f,
-            BallisticColumn.FLIGHT_TIME to 1.2f
+            BallisticColumn.HIT_PROBABILITY to 1.2f,
+            BallisticColumn.DANGER_SPACE to 1.3f,
+            BallisticColumn.MAX_ORDINATE to 1.3f
         )
         val totalWeight = activeColumns.sumOf { (colWeights[it] ?: 1.0f).toDouble() }.toFloat()
         val colWidths = activeColumns.associateWith { col ->
@@ -249,11 +272,19 @@ object BallisticTableExporter {
             val colW = colWidths[col] ?: 100f
             val headerTitle = when (col) {
                 BallisticColumn.DISTANCE -> "${context.getString(R.string.col_distance_header)} (${state.unitSystem.distanceUnitSymbol})"
-                BallisticColumn.ELEVATION -> context.getString(R.string.col_elevation_header_format, state.unitSystem.deviationUnitSymbol)
-                BallisticColumn.SCOPE_CORRECTION -> context.getString(R.string.col_scope_header_format, state.selectedCorrectionUnit.symbol)
-                BallisticColumn.VELOCITY -> context.getString(R.string.col_speed_header_format, if (state.isMetric) "m/s" else "fps")
-                BallisticColumn.ENERGY -> context.getString(R.string.col_energy_header_format, if (state.isMetric) "J" else "ft-lb")
+                BallisticColumn.ELEVATION_ANGLE -> context.getString(R.string.col_elevation_header_format, state.unitSystem.deviationUnitSymbol)
+                BallisticColumn.TURRET_CLICKS -> context.getString(R.string.col_scope_header_format, state.selectedCorrectionUnit.symbol)
+                BallisticColumn.WINDAGE_AVG -> context.getString(R.string.col_windage_avg_header)
+                BallisticColumn.WINDAGE_GUST -> context.getString(R.string.col_windage_gust_header)
+                BallisticColumn.MOVING_LEAD -> context.getString(R.string.col_moving_lead_header)
+                BallisticColumn.DROP_OFFSET -> "${context.getString(R.string.col_drop_offset).uppercase()} (${state.unitSystem.deviationUnitSymbol})"
+                BallisticColumn.REMAINING_VELOCITY -> context.getString(R.string.col_speed_header_format, if (state.isMetric) "m/s" else "fps")
+                BallisticColumn.MACH_NUMBER -> context.getString(R.string.col_mach_header)
                 BallisticColumn.FLIGHT_TIME -> context.getString(R.string.col_time_header)
+                BallisticColumn.ENERGY -> context.getString(R.string.col_energy_header_format, if (state.isMetric) "J" else "ft-lb")
+                BallisticColumn.HIT_PROBABILITY -> context.getString(R.string.col_hit_prob_header)
+                BallisticColumn.DANGER_SPACE -> "${context.getString(R.string.col_danger_space_header)} (${state.unitSystem.distanceUnitSymbol})"
+                BallisticColumn.MAX_ORDINATE -> "${context.getString(R.string.col_max_ordinate_header)} (${state.unitSystem.deviationUnitSymbol})"
             }
             canvas.drawText(headerTitle, colX + 16f, currentY + 40f, headerTextPaint)
             colX += colW
@@ -269,6 +300,10 @@ object BallisticTableExporter {
             val rowRect = RectF(padding, rowY, width - padding, rowY + rowHeight)
             if (pt.isZeroDistance) {
                 canvas.drawRect(rowRect, zeroRowBgPaint)
+            } else if (pt.machNumber in 0.80f..1.20f) {
+                canvas.drawRect(rowRect, transonicRowPaint)
+            } else if (pt.machNumber < 0.80f) {
+                canvas.drawRect(rowRect, subsonicRowPaint)
             } else if (index % 2 == 1) {
                 canvas.drawRect(rowRect, altRowPaint)
             }
@@ -285,7 +320,7 @@ object BallisticTableExporter {
                         val p = if (pt.isZeroDistance) valuePaint else cellTextPaint
                         canvas.drawText(distStr, cellX + 16f, rowY + 38f, p)
                     }
-                    BallisticColumn.ELEVATION -> {
+                    BallisticColumn.ELEVATION_ANGLE -> {
                         val badgeColor = when {
                             pt.isZeroDistance -> ExportColorPalette.BadgeZero
                             devVal >= 0f -> ExportColorPalette.BadgePositive
@@ -303,17 +338,51 @@ object BallisticTableExporter {
                         canvas.drawRoundRect(badgeRect, 10f, 10f, badgeBgPaint)
                         canvas.drawText(badgeText, cellX + 28f, rowY + 36f, badgeTextPaint)
                     }
-                    BallisticColumn.SCOPE_CORRECTION -> {
+                    BallisticColumn.TURRET_CLICKS -> {
                         canvas.drawText(pt.displayCorrection(state.selectedCorrectionUnit), cellX + 16f, rowY + 38f, cellTextPaint)
                     }
-                    BallisticColumn.VELOCITY -> {
+                    BallisticColumn.WINDAGE_AVG -> {
+                        val wStr = String.format(Locale.US, "%.1f %s", if (state.selectedCorrectionUnit == AngularCorrectionUnit.MIL || state.selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) pt.windageMIL else pt.windageMOA, if (state.selectedCorrectionUnit == AngularCorrectionUnit.MIL || state.selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) "MIL" else "MOA")
+                        canvas.drawText(wStr, cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.WINDAGE_GUST -> {
+                        val wgStr = String.format(Locale.US, "%.1f %s", if (state.selectedCorrectionUnit == AngularCorrectionUnit.MIL || state.selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) pt.windageGustMIL else pt.windageGustMOA, if (state.selectedCorrectionUnit == AngularCorrectionUnit.MIL || state.selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) "MIL" else "MOA")
+                        canvas.drawText(wgStr, cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.MOVING_LEAD -> {
+                        val lStr = String.format(Locale.US, "%.1f %s", if (state.selectedCorrectionUnit == AngularCorrectionUnit.MIL || state.selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) pt.leadMIL else pt.leadMOA, if (state.selectedCorrectionUnit == AngularCorrectionUnit.MIL || state.selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) "MIL" else "MOA")
+                        canvas.drawText(lStr, cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.DROP_OFFSET -> {
+                        val dropStr = String.format(Locale.US, "%.1f %s", if (state.isMetric) pt.dropCm else pt.dropInches, state.unitSystem.deviationUnitSymbol)
+                        canvas.drawText(dropStr, cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.REMAINING_VELOCITY -> {
                         canvas.drawText(pt.displayVelocity(state.isMetric), cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.MACH_NUMBER -> {
+                        val mStr = String.format(Locale.US, "M %.2f", pt.machNumber)
+                        canvas.drawText(mStr, cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.FLIGHT_TIME -> {
+                        canvas.drawText("${pt.flightTimeMs.roundToInt()} ms", cellX + 16f, rowY + 38f, cellTextPaint)
                     }
                     BallisticColumn.ENERGY -> {
                         canvas.drawText(pt.displayEnergy(state.isMetric), cellX + 16f, rowY + 38f, cellTextPaint)
                     }
-                    BallisticColumn.FLIGHT_TIME -> {
-                        canvas.drawText("${pt.flightTimeMs.roundToInt()} ms", cellX + 16f, rowY + 38f, cellTextPaint)
+                    BallisticColumn.HIT_PROBABILITY -> {
+                        val hpStr = String.format(Locale.US, "%.0f%%", pt.hitProbabilityPercent)
+                        canvas.drawText(hpStr, cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.DANGER_SPACE -> {
+                        val dsVal = if (state.isMetric) pt.dangerSpaceMeters else pt.dangerSpaceYards
+                        val dsStr = String.format(Locale.US, "%.1f %s", dsVal, state.unitSystem.distanceUnitSymbol)
+                        canvas.drawText(dsStr, cellX + 16f, rowY + 38f, cellTextPaint)
+                    }
+                    BallisticColumn.MAX_ORDINATE -> {
+                        val moVal = if (state.isMetric) pt.maxOrdinateCm else pt.maxOrdinateInches
+                        val moStr = String.format(Locale.US, "%.1f %s", moVal, state.unitSystem.deviationUnitSymbol)
+                        canvas.drawText(moStr, cellX + 16f, rowY + 38f, cellTextPaint)
                     }
                 }
 
@@ -410,6 +479,81 @@ object BallisticTableExporter {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
 
+        context.startActivity(chooser)
+    }
+
+    fun exportToRfc4180Csv(
+        points: List<TrajectoryPoint>,
+        visibleColumns: List<BallisticColumn>
+    ): String {
+        val sb = StringBuilder()
+        sb.append(visibleColumns.joinToString(",") { it.name }).append("\r\n")
+
+        for (pt in points) {
+            val row = visibleColumns.joinToString(",") { col ->
+                when (col) {
+                    BallisticColumn.DISTANCE -> String.format(Locale.US, "%.0f", pt.distance)
+                    BallisticColumn.ELEVATION_ANGLE -> String.format(Locale.US, "%.2f", pt.elevationMOA)
+                    BallisticColumn.TURRET_CLICKS -> "${pt.turretClicksQuarterMOA} clk"
+                    BallisticColumn.WINDAGE_AVG -> String.format(Locale.US, "%.2f", pt.windageMOA)
+                    BallisticColumn.WINDAGE_GUST -> String.format(Locale.US, "%.2f", pt.windageGustMOA)
+                    BallisticColumn.MOVING_LEAD -> String.format(Locale.US, "%.2f", pt.leadMOA)
+                    BallisticColumn.DROP_OFFSET -> String.format(Locale.US, "%.1f", pt.dropInches)
+                    BallisticColumn.REMAINING_VELOCITY -> String.format(Locale.US, "%.1f", pt.remainingVelocityFps)
+                    BallisticColumn.MACH_NUMBER -> String.format(Locale.US, "%.2f", pt.machNumber)
+                    BallisticColumn.FLIGHT_TIME -> String.format(Locale.US, "%.3f", pt.flightTimeMs / 1000f)
+                    BallisticColumn.ENERGY -> String.format(Locale.US, "%.0f", pt.energyJoules)
+                    BallisticColumn.HIT_PROBABILITY -> String.format(Locale.US, "%.1f%%", pt.hitProbabilityPercent)
+                    BallisticColumn.DANGER_SPACE -> String.format(Locale.US, "%.1f", pt.dangerSpaceYards)
+                    BallisticColumn.MAX_ORDINATE -> String.format(Locale.US, "%.1f", pt.maxOrdinateInches)
+                }
+            }
+            sb.append(row).append("\r\n")
+        }
+        return sb.toString()
+    }
+
+    suspend fun exportTableCsv(context: Context, state: BallisticTableUiState.Success): File? = withContext(Dispatchers.IO) {
+        try {
+            val activeColumns = BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
+            val csvContent = exportToRfc4180Csv(state.result.points, activeColumns)
+            val cacheDir = context.cacheDir
+            cacheDir.listFiles()?.filter { it.name.startsWith("ballistic_table_") && it.name.endsWith(".csv") }?.forEach { it.delete() }
+            val file = File(cacheDir, "ballistic_table_${System.currentTimeMillis()}.csv")
+            file.writeText(csvContent, Charsets.UTF_8)
+            file
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
+
+    suspend fun shareTableAsCsv(context: Context, state: BallisticTableUiState.Success) {
+        val file = exportTableCsv(context, state)
+        if (file != null) {
+            withContext(Dispatchers.Main) {
+                shareCsvFile(context, file)
+            }
+        }
+    }
+
+    private fun shareCsvFile(context: Context, file: File) {
+        val uri = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            file
+        )
+        val shareTitle = context.getString(R.string.share_csv_title)
+        val tableTitle = context.getString(R.string.ballistic_table_title)
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/csv"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            putExtra(Intent.EXTRA_SUBJECT, tableTitle)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        val chooser = Intent.createChooser(shareIntent, shareTitle).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
         context.startActivity(chooser)
     }
 }

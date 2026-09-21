@@ -717,4 +717,22 @@
     <string name="err_invalid_zero_crosswind">Crosswind must be between -45 and 45 m/s</string>
     <string name="err_invalid_zero_offset_elevation">Elevation offset must be between -100 and 100 cm</string>
     <string name="err_invalid_zero_offset_windage">Windage offset must be between -100 and 100 cm</string>
+    <!-- Ballistic Table 13-Column & Transonic Extensions -->
+    <string name="col_windage_gust">Wind (Gust)</string>
+    <string name="col_moving_lead">Lead</string>
+    <string name="col_drop_offset">Drop</string>
+    <string name="col_mach_number">Mach</string>
+    <string name="col_hit_probability">Hit Prob</string>
+    <string name="col_danger_space">Danger Space</string>
+    <string name="col_windage_avg_header">WIND AVG</string>
+    <string name="col_windage_gust_header">WIND GUST</string>
+    <string name="col_moving_lead_header">LEAD</string>
+    <string name="col_mach_header">MACH</string>
+    <string name="col_hit_prob_header">HIT %</string>
+    <string name="col_danger_space_header">DANGER SP</string>
+    <string name="col_max_ordinate_header">MAX ORD</string>
+    <string name="aerodynamic_transonic_warning">Transonic</string>
+    <string name="aerodynamic_subsonic_warning">Subsonic</string>
+    <string name="export_csv_action">Export CSV</string>
+    <string name="share_csv_title">Share Ballistic Table (CSV)</string>
 </resources>

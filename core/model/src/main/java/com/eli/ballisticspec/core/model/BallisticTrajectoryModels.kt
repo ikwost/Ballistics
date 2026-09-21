@@ -23,13 +23,24 @@ enum class AngularCorrectionUnit(val symbol: String) {
  * Displayable columns in Ballistic Trajectory Table
  */
 @Serializable
-enum class BallisticColumn(val isRemovable: Boolean = true) {
-    DISTANCE(isRemovable = false),
-    ELEVATION(isRemovable = true),
-    SCOPE_CORRECTION(isRemovable = true),
-    VELOCITY(isRemovable = true),
-    ENERGY(isRemovable = true),
-    FLIGHT_TIME(isRemovable = true)
+enum class BallisticColumn(
+    val defaultVisible: Boolean = true,
+    val isRemovable: Boolean = true
+) {
+    DISTANCE(defaultVisible = true, isRemovable = false),
+    ELEVATION_ANGLE(defaultVisible = true, isRemovable = true),
+    TURRET_CLICKS(defaultVisible = true, isRemovable = true),
+    WINDAGE_AVG(defaultVisible = true, isRemovable = true),
+    WINDAGE_GUST(defaultVisible = false, isRemovable = true),
+    MOVING_LEAD(defaultVisible = false, isRemovable = true),
+    DROP_OFFSET(defaultVisible = true, isRemovable = true),
+    REMAINING_VELOCITY(defaultVisible = true, isRemovable = true),
+    MACH_NUMBER(defaultVisible = true, isRemovable = true),
+    FLIGHT_TIME(defaultVisible = true, isRemovable = true),
+    ENERGY(defaultVisible = false, isRemovable = true),
+    HIT_PROBABILITY(defaultVisible = false, isRemovable = true),
+    DANGER_SPACE(defaultVisible = false, isRemovable = true),
+    MAX_ORDINATE(defaultVisible = false, isRemovable = true)
 }
 
 /**
@@ -137,7 +148,21 @@ data class TrajectoryPoint(
     val energyJoules: Float,         // Joules
     val flightTimeMs: Float,         // milliseconds
     val isZeroDistance: Boolean = false,
-    val isCustomDistance: Boolean = false
+    val isCustomDistance: Boolean = false,
+    val windageMOA: Float = 0f,
+    val windageMIL: Float = 0f,
+    val windageGustMOA: Float = 0f,
+    val windageGustMIL: Float = 0f,
+    val leadMOA: Float = 0f,
+    val leadMIL: Float = 0f,
+    val dropInches: Float = deviationInches,
+    val dropCm: Float = deviationCm,
+    val machNumber: Float = remainingVelocityMps / 340.29f,
+    val hitProbabilityPercent: Float = 0f,
+    val dangerSpaceYards: Float = 0f,
+    val dangerSpaceMeters: Float = 0f,
+    val maxOrdinateInches: Float = 0f,
+    val maxOrdinateCm: Float = 0f
 )
 
 /**

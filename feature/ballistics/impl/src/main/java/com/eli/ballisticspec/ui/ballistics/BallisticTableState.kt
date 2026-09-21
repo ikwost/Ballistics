@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 data class BallisticTransientState(
     val params: BallisticTrajectoryParams = BallisticTrajectoryParams(),
     val customDistanceInputText: String = "",
-    val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
+    val selectedColumns: Set<BallisticColumn> = setOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION_ANGLE, BallisticColumn.TURRET_CLICKS, BallisticColumn.FLIGHT_TIME),
     val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
     val profileOverrides: Set<ProfileOverride> = emptySet()
 )
@@ -41,7 +41,7 @@ sealed interface BallisticTableUiState {
     data class Success(
         val params: BallisticTrajectoryParams,
         val result: BallisticTrajectoryResult,
-        val selectedColumns: ImmutableSet<BallisticColumn> = persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION, BallisticColumn.FLIGHT_TIME),
+        val selectedColumns: ImmutableSet<BallisticColumn> = persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION_ANGLE, BallisticColumn.TURRET_CLICKS, BallisticColumn.FLIGHT_TIME),
         val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
         val customDistanceInputText: String = "",
         val userMessages: ImmutableList<UserMessage> = persistentListOf()

@@ -4,10 +4,12 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
@@ -110,15 +112,22 @@ fun BallisticDataGrid(
             ) {
                 activeColumns.filter { it != BallisticColumn.DISTANCE }.forEach { col ->
                     val colMinWidth = when (col) {
-                        BallisticColumn.SCOPE_CORRECTION -> 135.dp
-                        BallisticColumn.ELEVATION -> 130.dp
+                        BallisticColumn.TURRET_CLICKS -> 135.dp
+                        BallisticColumn.ELEVATION_ANGLE -> 130.dp
+                        BallisticColumn.WINDAGE_AVG, BallisticColumn.WINDAGE_GUST -> 120.dp
+                        BallisticColumn.MOVING_LEAD -> 110.dp
+                        BallisticColumn.DROP_OFFSET -> 115.dp
+                        BallisticColumn.MACH_NUMBER -> 100.dp
+                        BallisticColumn.HIT_PROBABILITY -> 105.dp
+                        BallisticColumn.DANGER_SPACE -> 125.dp
+                        BallisticColumn.MAX_ORDINATE -> 125.dp
                         else -> 110.dp
                     }
                     Box(
                         modifier = Modifier.widthIn(min = colMinWidth),
                         contentAlignment = Alignment.CenterStart
                     ) {
-                        if (col == BallisticColumn.SCOPE_CORRECTION) {
+                        if (col == BallisticColumn.TURRET_CLICKS) {
                             Box {
                                 Surface(
                                     onClick = { showScopeUnitMenu = true },
@@ -164,7 +173,7 @@ fun BallisticDataGrid(
                                     }
                                 }
                             }
-                        } else if (col == BallisticColumn.ELEVATION) {
+                        } else if (col == BallisticColumn.ELEVATION_ANGLE) {
                             Text(
                                 text = stringResource(R.string.col_elevation_header_format, unitSystem.deviationUnitSymbol),
                                 style = MaterialTheme.typography.labelMedium,
@@ -173,9 +182,17 @@ fun BallisticDataGrid(
                             )
                         } else {
                             val headerText = when (col) {
-                                BallisticColumn.VELOCITY -> stringResource(R.string.col_speed_header_format, if (unitSystem.isMetric) "m/s" else "fps")
-                                BallisticColumn.ENERGY -> stringResource(R.string.col_energy_header_format, if (unitSystem.isMetric) "J" else "ft-lb")
+                                BallisticColumn.WINDAGE_AVG -> stringResource(R.string.col_windage_avg_header)
+                                BallisticColumn.WINDAGE_GUST -> stringResource(R.string.col_windage_gust_header)
+                                BallisticColumn.MOVING_LEAD -> stringResource(R.string.col_moving_lead_header)
+                                BallisticColumn.DROP_OFFSET -> "${stringResource(R.string.col_drop_offset).uppercase()} (${unitSystem.deviationUnitSymbol})"
+                                BallisticColumn.REMAINING_VELOCITY -> stringResource(R.string.col_speed_header_format, if (unitSystem.isMetric) "m/s" else "fps")
+                                BallisticColumn.MACH_NUMBER -> stringResource(R.string.col_mach_header)
                                 BallisticColumn.FLIGHT_TIME -> stringResource(R.string.col_time_header)
+                                BallisticColumn.ENERGY -> stringResource(R.string.col_energy_header_format, if (unitSystem.isMetric) "J" else "ft-lb")
+                                BallisticColumn.HIT_PROBABILITY -> stringResource(R.string.col_hit_prob_header)
+                                BallisticColumn.DANGER_SPACE -> "${stringResource(R.string.col_danger_space_header)} (${unitSystem.distanceUnitSymbol})"
+                                BallisticColumn.MAX_ORDINATE -> "${stringResource(R.string.col_max_ordinate_header)} (${unitSystem.deviationUnitSymbol})"
                                 else -> col.title.uppercase()
                             }
                             Text(
@@ -231,12 +248,22 @@ private fun TrajectoryRowItem(
         else -> BallisticSpecTagVariant.ERROR
     }
 
+    val isTransonic = pt.machNumber in 0.80f..1.20f
+    val isSubsonic = pt.machNumber < 0.80f
+
+    val rowBackgroundColor = when {
+        pt.isZeroDistance -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
+        isTransonic -> Color(0x33FF5252)
+        isSubsonic -> Color(0x229C27B0)
+        else -> Color.Transparent
+    }
+
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp),
         shape = MaterialTheme.shapes.small,
-        color = if (pt.isZeroDistance) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f) else Color.Transparent
+        color = rowBackgroundColor
     ) {
         Row(
             modifier = Modifier
@@ -256,6 +283,13 @@ private fun TrajectoryRowItem(
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (pt.isZeroDistance) FontWeight.Bold else FontWeight.Normal
                     )
+                    if (isTransonic) {
+                        Spacer(modifier = Modifier.width(4.dp))
+                        BallisticSpecTag(
+                            label = stringResource(R.string.aerodynamic_transonic_warning),
+                            variant = BallisticSpecTagVariant.ERROR
+                        )
+                    }
                     if (pt.isCustomDistance && onRemoveCustom != null) {
                         IconButton(
                             onClick = { onRemoveCustom(pt.distance) },
@@ -284,8 +318,15 @@ private fun TrajectoryRowItem(
             ) {
                 activeColumns.filter { it != BallisticColumn.DISTANCE }.forEach { col ->
                     val colMinWidth = when (col) {
-                        BallisticColumn.SCOPE_CORRECTION -> 135.dp
-                        BallisticColumn.ELEVATION -> 130.dp
+                        BallisticColumn.TURRET_CLICKS -> 135.dp
+                        BallisticColumn.ELEVATION_ANGLE -> 130.dp
+                        BallisticColumn.WINDAGE_AVG, BallisticColumn.WINDAGE_GUST -> 120.dp
+                        BallisticColumn.MOVING_LEAD -> 110.dp
+                        BallisticColumn.DROP_OFFSET -> 115.dp
+                        BallisticColumn.MACH_NUMBER -> 100.dp
+                        BallisticColumn.HIT_PROBABILITY -> 105.dp
+                        BallisticColumn.DANGER_SPACE -> 125.dp
+                        BallisticColumn.MAX_ORDINATE -> 125.dp
                         else -> 110.dp
                     }
                     Box(
@@ -293,13 +334,13 @@ private fun TrajectoryRowItem(
                         contentAlignment = Alignment.CenterStart
                     ) {
                         when (col) {
-                            BallisticColumn.ELEVATION -> {
+                            BallisticColumn.ELEVATION_ANGLE -> {
                                 BallisticSpecTag(
                                     label = badgeText,
                                     variant = tagVariant
                                 )
                             }
-                            BallisticColumn.SCOPE_CORRECTION -> {
+                            BallisticColumn.TURRET_CLICKS -> {
                                 Text(
                                     text = pt.displayCorrection(selectedCorrectionUnit),
                                     style = MaterialTheme.typography.bodyMedium,
@@ -307,9 +348,68 @@ private fun TrajectoryRowItem(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
-                            BallisticColumn.VELOCITY -> {
+                            BallisticColumn.WINDAGE_AVG -> {
+                                val wVal = if (selectedCorrectionUnit == AngularCorrectionUnit.MIL || selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) {
+                                    "${"%.1f".format(pt.windageMIL)} MIL"
+                                } else {
+                                    "${"%.1f".format(pt.windageMOA)} MOA"
+                                }
+                                Text(
+                                    text = wVal,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.WINDAGE_GUST -> {
+                                val wgVal = if (selectedCorrectionUnit == AngularCorrectionUnit.MIL || selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) {
+                                    "${"%.1f".format(pt.windageGustMIL)} MIL"
+                                } else {
+                                    "${"%.1f".format(pt.windageGustMOA)} MOA"
+                                }
+                                Text(
+                                    text = wgVal,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.MOVING_LEAD -> {
+                                val lVal = if (selectedCorrectionUnit == AngularCorrectionUnit.MIL || selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) {
+                                    "${"%.1f".format(pt.leadMIL)} MIL"
+                                } else {
+                                    "${"%.1f".format(pt.leadMOA)} MOA"
+                                }
+                                Text(
+                                    text = lVal,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.DROP_OFFSET -> {
+                                val dropVal = if (unitSystem.isMetric) pt.dropCm else pt.dropInches
+                                Text(
+                                    text = "${"%.1f".format(dropVal)} ${unitSystem.deviationUnitSymbol}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.REMAINING_VELOCITY -> {
                                 Text(
                                     text = pt.displayVelocity(unitSystem.isMetric),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.MACH_NUMBER -> {
+                                Text(
+                                    text = "M ${"%.2f".format(pt.machNumber)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = if (isTransonic) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (isTransonic) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.FLIGHT_TIME -> {
+                                Text(
+                                    text = "${pt.flightTimeMs.roundToInt()} ms",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -321,9 +421,25 @@ private fun TrajectoryRowItem(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            BallisticColumn.FLIGHT_TIME -> {
+                            BallisticColumn.HIT_PROBABILITY -> {
                                 Text(
-                                    text = "${pt.flightTimeMs.roundToInt()} ms",
+                                    text = "${pt.hitProbabilityPercent.roundToInt()}%",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.DANGER_SPACE -> {
+                                val dsVal = if (unitSystem.isMetric) pt.dangerSpaceMeters else pt.dangerSpaceYards
+                                Text(
+                                    text = "${"%.1f".format(dsVal)} ${unitSystem.distanceUnitSymbol}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            BallisticColumn.MAX_ORDINATE -> {
+                                val moVal = if (unitSystem.isMetric) pt.maxOrdinateCm else pt.maxOrdinateInches
+                                Text(
+                                    text = "${"%.1f".format(moVal)} ${unitSystem.deviationUnitSymbol}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
