@@ -7,7 +7,9 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
 import com.eli.ballisticspec.core.model.Sector
+import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.Stage
+import com.eli.ballisticspec.core.model.StageWithCards
 import com.eli.ballisticspec.core.model.TargetCard
 import com.eli.ballisticspec.core.model.TargetCardWithEntries
 import com.eli.ballisticspec.core.model.TargetEntry
@@ -98,6 +100,36 @@ data class TargetCardWithEntriesRelation(
     fun toDomain(): TargetCardWithEntries = TargetCardWithEntries(
         card = card.toDomain(),
         entries = entries.map { it.toDomain() }
+    )
+}
+
+data class StageWithCardsRelation(
+    @Embedded val stage: StageEntity,
+    @Relation(
+        entity = TargetCardEntity::class,
+        parentColumn = "id",
+        entityColumn = "stageId"
+    )
+    val cards: List<TargetCardWithEntriesRelation>
+) {
+    fun toDomain(): StageWithCards = StageWithCards(
+        stage = stage.toDomain(),
+        cards = cards.map { it.toDomain() }
+    )
+}
+
+data class SectorWithStagesRelation(
+    @Embedded val sector: SectorEntity,
+    @Relation(
+        entity = StageEntity::class,
+        parentColumn = "id",
+        entityColumn = "sectorId"
+    )
+    val stages: List<StageWithCardsRelation>
+) {
+    fun toDomain(): SectorWithStages = SectorWithStages(
+        sector = sector.toDomain(),
+        stages = stages.map { it.toDomain() }
     )
 }
 

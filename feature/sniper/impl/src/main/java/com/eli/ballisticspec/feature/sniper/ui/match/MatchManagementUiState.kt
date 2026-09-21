@@ -43,6 +43,7 @@ sealed interface MatchManagementUiAction {
     data class DeleteTargetEntry(val entryId: String) : MatchManagementUiAction
     data class ExportSector(val sector: SectorWithStages) : MatchManagementUiAction
     data class ImportSector(val encodedPayload: String) : MatchManagementUiAction
+    data object OpenImportDialog : MatchManagementUiAction
     data object DismissExportDialog : MatchManagementUiAction
     data object DismissImportDialog : MatchManagementUiAction
     data class SetCreateSectorDialogVisible(val visible: Boolean) : MatchManagementUiAction

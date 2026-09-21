@@ -4,6 +4,7 @@ param(
     [string]$Output='screen.png', [Alias('Serial')][string]$Device
 )
 $ErrorActionPreference='Stop'
+$PSNativeCommandUseErrorActionPreference = $false
 . (Join-Path $PSScriptRoot 'common.ps1')
 try {
     $Output=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
@@ -36,14 +37,14 @@ try {
     try {
         & adb -s $Device shell screencap -p $remote
         if ($LASTEXITCODE -ne 0) { throw 'Screenshot failed' }
-        & adb -s $Device pull $remote $local > $null 2>&1
+        & adb -s $Device pull $remote $local *>$null
         if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $local)) { throw 'Screenshot pull failed' }
         $bytes=[System.IO.File]::ReadAllBytes($local)
         if ($bytes.Length -lt 8 -or [BitConverter]::ToString($bytes[0..7]) -ne '89-50-4E-47-0D-0A-1A-0A') { throw 'Invalid PNG evidence' }
         [System.IO.File]::Move($local,$Output)
     } finally {
         Remove-Item -LiteralPath $local -ErrorAction SilentlyContinue
-        & adb -s $Device shell rm -f $remote > $null 2>&1
+        & adb -s $Device shell rm -f $remote *>$null
     }
     Write-Host "PASS: fresh screenshot $Output (device $Device)"
     exit 0

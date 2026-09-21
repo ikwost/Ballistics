@@ -5,6 +5,7 @@ param(
     [ValidateSet('Text','Json')][string]$Format='Text'
 )
 $ErrorActionPreference='Stop'
+$PSNativeCommandUseErrorActionPreference = $false
 . (Join-Path $PSScriptRoot 'common.ps1')
 try {
     $Device=Resolve-AgentDevice $Device
@@ -23,16 +24,16 @@ try {
         $remote="/sdcard/agent_ui_$token.xml"
         $local=Join-Path ([System.IO.Path]::GetTempPath()) "agent_ui_$token.xml"
         try {
-            & adb -s $Device shell uiautomator dump $remote > $null 2>&1
+            & adb -s $Device shell uiautomator dump $remote *>$null
             if ($LASTEXITCODE -ne 0) { throw 'UI dump failed' }
-            & adb -s $Device pull $remote $local > $null 2>&1
+            & adb -s $Device pull $remote $local *>$null
             if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $local)) { throw 'Fresh UI dump pull failed' }
             [xml]$xml=Read-AgentText $local
             $nodes=@($xml.SelectNodes('//node') | ForEach-Object { ConvertTo-AgentUiNode $_ 'Adb' })
             if ($Filter) { $nodes=@($nodes | Where-Object { "$($_.text) $($_.contentDesc) $($_.resourceId)" -match $Filter }) }
         } finally {
             Remove-Item -LiteralPath $local -ErrorAction SilentlyContinue
-            & adb -s $Device shell rm -f $remote > $null 2>&1
+            & adb -s $Device shell rm -f $remote *>$null
         }
     }
     if (-not $nodes.Count) { throw "No UI elements match: $Filter" }

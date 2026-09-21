@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.data.repository
 
 import com.eli.ballisticspec.core.model.Sector
+import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.Stage
 import com.eli.ballisticspec.core.model.TargetCard
 import com.eli.ballisticspec.core.model.TargetCardWithEntries
@@ -23,6 +24,12 @@ class OfflineFirstSectorRepository(
     override fun getSectors(): Flow<List<Sector>> {
         return sectorDao.getSectorsFlow().map { entities ->
             entities.map { it.toDomain() }
+        }
+    }
+
+    override fun getSectorsWithStages(): Flow<List<SectorWithStages>> {
+        return sectorDao.getSectorsWithStagesFlow().map { list ->
+            list.map { it.toDomain() }
         }
     }
 

@@ -2,6 +2,7 @@ package com.eli.ballisticspec.core.designsystem.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -59,8 +61,8 @@ fun BallisticSpecButton(
     variant: BallisticSpecButtonVariant = BallisticSpecButtonVariant.PRIMARY,
     loading: Boolean = false,
     enabled: Boolean = true,
-    shape: Shape = CircleShape,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+    shape: Shape = RoundedCornerShape(12.dp),
+    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
     content: (@Composable () -> Unit)? = null
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -74,7 +76,7 @@ fun BallisticSpecButton(
     }
 
     val buttonModifier = modifier
-        .defaultMinSize(minWidth = 80.dp, minHeight = 48.dp)
+        .defaultMinSize(minWidth = 64.dp, minHeight = 40.dp)
         .bounceClick(interactionSource = interactionSource, enabled = enabled && !loading, performHaptics = false)
 
     val innerContent: @Composable () -> Unit = {
@@ -94,7 +96,8 @@ fun BallisticSpecButton(
             content()
         } else {
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
             ) {
                 if (icon != null) {
                     Icon(

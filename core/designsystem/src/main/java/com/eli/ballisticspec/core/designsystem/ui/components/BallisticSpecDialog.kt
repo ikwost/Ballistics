@@ -48,6 +48,7 @@ fun BallisticSpecDialog(
     icon: ImageVector? = null,
     message: String? = null,
     confirmText: String = "OK",
+    confirmEnabled: Boolean = true,
     onConfirm: () -> Unit,
     dismissText: String? = null,
     onDismiss: (() -> Unit)? = null,
@@ -139,6 +140,7 @@ fun BallisticSpecDialog(
                         BallisticSpecButton(
                             onClick = onConfirm,
                             text = confirmText,
+                            enabled = confirmEnabled,
                             variant = BallisticSpecButtonVariant.PRIMARY
                         )
                     }

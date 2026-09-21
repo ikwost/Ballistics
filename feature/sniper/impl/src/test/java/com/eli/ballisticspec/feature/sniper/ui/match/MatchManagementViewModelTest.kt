@@ -43,10 +43,21 @@ class MatchManagementViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
 
-        every { sectorRepository.getSectors() } returns flowOf(listOf(sampleSector))
-        every { sectorRepository.getStagesForSector("sec-1") } returns flowOf(listOf(sampleStage))
-        every { sectorRepository.getTargetCardsForStage("st-1") } returns flowOf(listOf(sampleCard))
-        coEvery { sectorRepository.getTargetEntries("c-1") } returns listOf(sampleEntry)
+        val fullSector = SectorWithStages(
+            sector = sampleSector,
+            stages = listOf(
+                StageWithCards(
+                    stage = sampleStage,
+                    cards = listOf(
+                        TargetCardWithEntries(
+                            card = sampleCard,
+                            entries = listOf(sampleEntry)
+                        )
+                    )
+                )
+            )
+        )
+        every { sectorRepository.getSectorsWithStages() } returns flowOf(listOf(fullSector))
 
         viewModel = MatchManagementViewModel(
             sectorRepository = sectorRepository,

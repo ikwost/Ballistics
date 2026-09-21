@@ -38,6 +38,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,6 +60,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecIconButton
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
@@ -88,7 +91,7 @@ fun MatchManagementScreen(
                     BallisticSpecIconButton(
                         icon = Icons.Default.QrCodeScanner,
                         contentDescription = "Import Match via QR/Code",
-                        onClick = { viewModel.onAction(MatchManagementUiAction.ImportSector("")) }
+                        onClick = { viewModel.onAction(MatchManagementUiAction.OpenImportDialog) }
                     )
                     IconButton(
                         onClick = { viewModel.onAction(MatchManagementUiAction.SetCreateSectorDialogVisible(true)) }
@@ -108,27 +111,41 @@ fun MatchManagementScreen(
                 )
             } else {
                 // Horizontal Match (Sector) Tabs
-                val selectedIndex = state.sectors.indexOfFirst { it.sector.id == state.selectedSectorId }.coerceAtLeast(0)
+                val safeIndex = state.sectors.indexOfFirst { it.sector.id == state.selectedSectorId }
+                    .takeIf { it >= 0 }
+                    ?.coerceIn(0, (state.sectors.size - 1).coerceAtLeast(0))
+                    ?: 0
+
                 ScrollableTabRow(
-                    selectedTabIndex = selectedIndex,
+                    selectedTabIndex = safeIndex,
                     edgePadding = 16.dp,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    indicator = { tabPositions ->
+                        val indicatorIndex = safeIndex.coerceIn(0, (tabPositions.size - 1).coerceAtLeast(0))
+                        if (tabPositions.isNotEmpty() && indicatorIndex in tabPositions.indices) {
+                            TabRowDefaults.SecondaryIndicator(
+                                Modifier.tabIndicatorOffset(tabPositions[indicatorIndex])
+                            )
+                        }
+                    }
                 ) {
                     state.sectors.forEachIndexed { index, sectorWithStages ->
                         Tab(
-                            selected = index == selectedIndex,
+                            selected = index == safeIndex,
                             onClick = { viewModel.onAction(MatchManagementUiAction.SelectSector(sectorWithStages.sector.id)) },
                             text = {
                                 Text(
                                     text = sectorWithStages.sector.name,
-                                    fontWeight = if (index == selectedIndex) FontWeight.Bold else FontWeight.Normal
+                                    fontWeight = if (index == safeIndex) FontWeight.Bold else FontWeight.Normal
                                 )
                             }
                         )
                     }
                 }
 
-                val currentSector = state.sectors.find { it.sector.id == state.selectedSectorId } ?: state.sectors.first()
+                val currentSector = state.sectors.find { it.sector.id == state.selectedSectorId }
+                    ?: state.sectors.getOrNull(safeIndex)
+                    ?: state.sectors.first()
                 SectorDetailView(
                     sectorWithStages = currentSector,
                     expandedStageIds = state.expandedStageIds,
@@ -155,8 +172,11 @@ fun MatchManagementScreen(
     }
 
     if (state.isCreateStageDialogVisible && state.targetSectorIdForNewStage != null) {
+        val currentSector = state.sectors.find { it.sector.id == state.targetSectorIdForNewStage }
+        val nextStageNum = (currentSector?.stages?.size ?: 0) + 1
         CreateStageDialog(
             sectorId = state.targetSectorIdForNewStage!!,
+            suggestedStageName = "Stage $nextStageNum",
             onConfirm = { sectorId, name, timeLimit, desc ->
                 viewModel.onAction(MatchManagementUiAction.CreateStage(sectorId, name, timeLimit, desc))
             },
@@ -165,8 +185,11 @@ fun MatchManagementScreen(
     }
 
     if (state.isCreateTargetDialogVisible && state.targetCardIdForNewTarget != null) {
+        val currentCard = state.sectors.flatMap { it.stages }.flatMap { it.cards }.find { it.card.id == state.targetCardIdForNewTarget }
+        val nextLetter = ('A'.code + (currentCard?.entries?.size ?: 0)).toChar()
         CreateTargetDialog(
             cardId = state.targetCardIdForNewTarget!!,
+            suggestedLabel = "Target $nextLetter",
             isMetric = state.isMetric,
             onConfirm = { cardId, label, dist, inc, az, windSpd, windDir ->
                 viewModel.onAction(MatchManagementUiAction.CreateTargetEntry(cardId, label, dist, inc, az, windSpd, windDir))
@@ -286,7 +309,8 @@ private fun SectorDetailView(
                                 onClick = { onExportSector(sectorWithStages) },
                                 icon = Icons.Default.QrCode,
                                 variant = BallisticSpecButtonVariant.TONAL,
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                shape = RoundedCornerShape(10.dp),
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                             )
 
                             IconButton(onClick = { onDeleteSector(sectorWithStages.sector.id) }) {
@@ -305,6 +329,8 @@ private fun SectorDetailView(
                         onClick = { onAddStage(sectorWithStages.sector.id) },
                         icon = Icons.Default.Add,
                         variant = BallisticSpecButtonVariant.OUTLINED,
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -381,7 +407,8 @@ private fun StageCardItem(
                             onClick = onLoadStage,
                             icon = Icons.Default.PlayArrow,
                             variant = BallisticSpecButtonVariant.TONAL,
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                            shape = RoundedCornerShape(8.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                         )
                     }
 
@@ -425,7 +452,8 @@ private fun StageCardItem(
                             onClick = { onAddTarget(cardWithEntries.card.id) },
                             icon = Icons.Default.Add,
                             variant = BallisticSpecButtonVariant.TONAL,
-                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
+                            shape = RoundedCornerShape(8.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                         )
                     }
 
@@ -517,21 +545,35 @@ private fun CreateSectorDialog(
     onDismiss: () -> Unit
 ) {
     var matchName by remember { mutableStateOf("") }
+    var touched by remember { mutableStateOf(false) }
+    val isBlank = matchName.isBlank()
+    val errorText = if (touched && isBlank) "Match name cannot be empty" else null
 
     BallisticSpecDialog(
         title = "Create New Match",
         onDismissRequest = onDismiss,
         confirmText = "Create",
-        onConfirm = { if (matchName.isNotBlank()) onConfirm(matchName.trim()) },
+        confirmEnabled = !isBlank,
+        onConfirm = {
+            if (!isBlank) {
+                onConfirm(matchName.trim())
+            } else {
+                touched = true
+            }
+        },
         dismissText = "Cancel",
         onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = matchName,
-                onValueChange = { matchName = it },
-                label = { Text("Match / Sector Name") },
-                placeholder = { Text("e.g. PRS Regional Championship 2026") },
+                onValueChange = {
+                    matchName = it
+                    touched = true
+                },
+                errorText = errorText,
+                label = "Match / Sector Name",
+                placeholder = "e.g. PRS Regional Championship 2026",
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -542,50 +584,76 @@ private fun CreateSectorDialog(
 @Composable
 private fun CreateStageDialog(
     sectorId: String,
+    suggestedStageName: String = "",
     onConfirm: (sectorId: String, name: String, timeLimitSeconds: Int, description: String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var stageName by remember { mutableStateOf("") }
+    var stageName by remember { mutableStateOf(suggestedStageName) }
     var timeLimitText by remember { mutableStateOf("90") }
     var description by remember { mutableStateOf("") }
+    var touched by remember { mutableStateOf(false) }
+
+    val isStageNameValid = stageName.isNotBlank()
+    val stageNameError = if (touched && !isStageNameValid) "Stage name cannot be empty" else null
+
+    val timeLimit = timeLimitText.toIntOrNull()
+    val timeLimitError = when {
+        timeLimitText.isBlank() -> "Time limit is required"
+        timeLimit == null -> "Invalid number"
+        timeLimit <= 0 || timeLimit > 3600 -> "Time limit must be 1 to 3600 seconds"
+        else -> null
+    }
+
+    val isFormValid = isStageNameValid && timeLimitError == null
 
     BallisticSpecDialog(
         title = "Add Stage",
         onDismissRequest = onDismiss,
         confirmText = "Add",
+        confirmEnabled = isFormValid,
         onConfirm = {
-            if (stageName.isNotBlank()) {
-                val timeLimit = timeLimitText.toIntOrNull() ?: 90
+            if (isFormValid && timeLimit != null) {
                 onConfirm(sectorId, stageName.trim(), timeLimit, description.trim())
+            } else {
+                touched = true
             }
         },
         dismissText = "Cancel",
         onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = stageName,
-                onValueChange = { stageName = it },
-                label = { Text("Stage Name") },
-                placeholder = { Text("e.g. Stage 1: The Rooftop") },
+                onValueChange = {
+                    stageName = it
+                    touched = true
+                },
+                errorText = stageNameError,
+                label = "Stage Name",
+                placeholder = "e.g. Stage 1: The Rooftop",
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = timeLimitText,
                 onValueChange = { timeLimitText = it },
-                label = { Text("Time Limit (seconds)") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                label = "Time Limit",
+                unit = "s",
+                isNumericOnly = true,
+                allowDecimals = false,
+                errorText = timeLimitError,
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = description,
                 onValueChange = { description = it },
-                label = { Text("Stage Description / Props") },
-                placeholder = { Text("e.g. 5 positions, 2 rounds each at 450m and 600m") },
+                label = "Stage Description / Props",
+                placeholder = "e.g. 5 positions, 2 rounds each at 450m and 600m",
+                singleLine = false,
+                maxLines = 3,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -595,75 +663,134 @@ private fun CreateStageDialog(
 @Composable
 private fun CreateTargetDialog(
     cardId: String,
+    suggestedLabel: String = "Target A",
     isMetric: Boolean,
     onConfirm: (cardId: String, label: String, dist: Float, inc: Float, az: Float, windSpd: Float?, windDir: Float?) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var label by remember { mutableStateOf("") }
-    var distText by remember { mutableStateOf("500") }
+    var label by remember { mutableStateOf(suggestedLabel) }
+    var distText by remember { mutableStateOf(if (isMetric) "500" else "550") }
     var incText by remember { mutableStateOf("0") }
     var azText by remember { mutableStateOf("0") }
     var windSpdText by remember { mutableStateOf("") }
+    var touched by remember { mutableStateOf(false) }
+
+    val distUnit = if (isMetric) "m" else "yd"
+
+    val isLabelValid = label.isNotBlank()
+    val labelError = if (touched && !isLabelValid) "Target label cannot be empty" else null
+
+    val distVal = distText.toFloatOrNull()
+    val distError = when {
+        distText.isBlank() -> "Distance is required"
+        distVal == null -> "Invalid number"
+        distVal < 1f || distVal > 5000f -> "Distance must be 1 to 5000 $distUnit"
+        else -> null
+    }
+
+    val incVal = incText.toFloatOrNull()
+    val incError = when {
+        incText.isBlank() -> "Incline is required"
+        incVal == null -> "Invalid number"
+        incVal < -89f || incVal > 89f -> "Incline must be -89° to 89°"
+        else -> null
+    }
+
+    val azVal = azText.toFloatOrNull()
+    val azError = when {
+        azText.isBlank() -> "Azimuth is required"
+        azVal == null -> "Invalid number"
+        azVal < 0f || azVal > 360f -> "Azimuth must be 0° to 360°"
+        else -> null
+    }
+
+    val windVal = windSpdText.toFloatOrNull()
+    val windError = when {
+        windSpdText.isBlank() -> null
+        windVal == null -> "Invalid number"
+        windVal < 0f || windVal > 50f -> "Wind must be 0 to 50 m/s"
+        else -> null
+    }
+
+    val isFormValid = isLabelValid && distError == null && incError == null && azError == null && windError == null
 
     BallisticSpecDialog(
         title = "Add Target",
         onDismissRequest = onDismiss,
         confirmText = "Add",
+        confirmEnabled = isFormValid,
         onConfirm = {
-            val rawDist = distText.toFloatOrNull() ?: 500f
-            val distMeters = if (isMetric) rawDist else UnitConverterUtil.convertYardsToMeters(rawDist)
-            val inc = incText.toFloatOrNull() ?: 0f
-            val az = azText.toFloatOrNull() ?: 0f
-            val windSpd = windSpdText.toFloatOrNull()
-            onConfirm(cardId, label.ifBlank { "Target" }, distMeters, inc, az, windSpd, null)
+            if (isFormValid && distVal != null && incVal != null && azVal != null) {
+                val distMeters = if (isMetric) distVal else UnitConverterUtil.convertYardsToMeters(distVal)
+                onConfirm(cardId, label.trim(), distMeters, incVal, azVal, windVal, null)
+            } else {
+                touched = true
+            }
         },
         dismissText = "Cancel",
         onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = label,
-                onValueChange = { label = it },
-                label = { Text("Target Label / Type") },
-                placeholder = { Text("e.g. Target A (12\" Gong)") },
+                onValueChange = {
+                    label = it
+                    touched = true
+                },
+                errorText = labelError,
+                label = "Target Label / Type",
+                placeholder = "e.g. Target A (12\" Gong)",
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = distText,
                 onValueChange = { distText = it },
-                label = { Text(if (isMetric) "Distance (meters)" else "Distance (yards)") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                errorText = distError,
+                label = if (isMetric) "Distance (meters)" else "Distance (yards)",
+                unit = distUnit,
+                isNumericOnly = true,
+                allowDecimals = true,
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
+                BallisticSpecTextField(
                     value = incText,
                     onValueChange = { incText = it },
-                    label = { Text("Incline (°)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    errorText = incError,
+                    label = "Incline",
+                    unit = "°",
+                    isNumericOnly = true,
+                    allowDecimals = true,
                     singleLine = true,
                     modifier = Modifier.weight(1f)
                 )
 
-                OutlinedTextField(
+                BallisticSpecTextField(
                     value = azText,
                     onValueChange = { azText = it },
-                    label = { Text("Azimuth (°)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    errorText = azError,
+                    label = "Azimuth",
+                    unit = "°",
+                    isNumericOnly = true,
+                    allowDecimals = true,
                     singleLine = true,
                     modifier = Modifier.weight(1f)
                 )
             }
 
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = windSpdText,
                 onValueChange = { windSpdText = it },
-                label = { Text("Target Wind Override (m/s, optional)") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                errorText = windError,
+                label = "Target Wind Override",
+                unit = "m/s",
+                placeholder = "Optional",
+                isNumericOnly = true,
+                allowDecimals = true,
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -719,27 +846,40 @@ private fun ImportMatchDialog(
     onDismiss: () -> Unit
 ) {
     var payloadText by remember { mutableStateOf("") }
+    val trimmed = payloadText.trim()
+    val isPayloadValid = trimmed.startsWith("BSPEC1:")
+    val payloadError = when {
+        trimmed.isEmpty() -> null
+        !isPayloadValid -> "Code must start with BSPEC1:"
+        else -> null
+    }
 
     BallisticSpecDialog(
         title = "Import Match",
         onDismissRequest = onDismiss,
         confirmText = "Import",
-        onConfirm = { if (payloadText.isNotBlank()) onImport(payloadText.trim()) },
+        confirmEnabled = isPayloadValid,
+        onConfirm = {
+            if (isPayloadValid) {
+                onImport(trimmed)
+            }
+        },
         dismissText = "Cancel",
         onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "Paste the BSPEC1: code from a shared QR code or match export:",
+                text = "Paste the BSPEC1: code from a shared QR code or match export to import the entire match plan:",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(8.dp))
-            OutlinedTextField(
+            BallisticSpecTextField(
                 value = payloadText,
                 onValueChange = { payloadText = it },
-                label = { Text("Match Code") },
-                placeholder = { Text("BSPEC1:H4sIC...") },
+                errorText = payloadError,
+                label = "Match Code",
+                placeholder = "BSPEC1:H4sIC...",
                 modifier = Modifier.fillMaxWidth()
             )
         }

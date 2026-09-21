@@ -47,24 +47,16 @@ class MatchManagementViewModel(
 
     private fun loadSectors() {
         viewModelScope.launch(ioDispatcher) {
-            sectorRepository.getSectors().collect { sectorList ->
-                val fullSectors = sectorList.map { sector ->
-                    val stages = sectorRepository.getStagesForSector(sector.id).firstOrNull() ?: emptyList()
-                    val stagesWithCards = stages.map { stage ->
-                        val cards = sectorRepository.getTargetCardsForStage(stage.id).firstOrNull() ?: emptyList()
-                        val cardsWithEntries = cards.map { card ->
-                            val entries = sectorRepository.getTargetEntries(card.id)
-                            TargetCardWithEntries(card = card, entries = entries)
-                        }
-                        StageWithCards(stage = stage, cards = cardsWithEntries)
-                    }
-                    SectorWithStages(sector = sector, stages = stagesWithCards)
-                }
-
+            sectorRepository.getSectorsWithStages().collect { fullSectors ->
                 _uiState.update { current ->
+                    val validSelectedId = if (fullSectors.any { it.sector.id == current.selectedSectorId }) {
+                        current.selectedSectorId
+                    } else {
+                        fullSectors.firstOrNull()?.sector?.id
+                    }
                     current.copy(
                         sectors = fullSectors,
-                        selectedSectorId = current.selectedSectorId ?: fullSectors.firstOrNull()?.sector?.id
+                        selectedSectorId = validSelectedId
                     )
                 }
             }
@@ -100,12 +92,13 @@ class MatchManagementViewModel(
             }
             is MatchManagementUiAction.DeleteSector -> {
                 viewModelScope.launch(ioDispatcher) {
-                    sectorRepository.deleteSector(action.sectorId)
+                    val remainingSectors = _uiState.value.sectors.filter { it.sector.id != action.sectorId }
                     _uiState.update { current ->
                         current.copy(
-                            selectedSectorId = if (current.selectedSectorId == action.sectorId) null else current.selectedSectorId
+                            selectedSectorId = remainingSectors.firstOrNull()?.sector?.id
                         )
                     }
+                    sectorRepository.deleteSector(action.sectorId)
                 }
             }
             is MatchManagementUiAction.OpenCreateStageDialog -> {
@@ -229,6 +222,9 @@ class MatchManagementViewModel(
                         _uiState.update { it.copy(errorMessage = "Invalid QR code or match format: ${e.message}") }
                     }
                 }
+            }
+            is MatchManagementUiAction.OpenImportDialog -> {
+                _uiState.update { it.copy(isImportDialogVisible = true) }
             }
             is MatchManagementUiAction.DismissExportDialog -> {
                 _uiState.update { it.copy(isExportDialogVisible = false, qrCodeBitmap = null, qrCodePayload = null) }

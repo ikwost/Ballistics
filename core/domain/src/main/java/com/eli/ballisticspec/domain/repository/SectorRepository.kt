@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.domain.repository
 
 import com.eli.ballisticspec.core.model.Sector
+import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.Stage
 import com.eli.ballisticspec.core.model.TargetCard
 import com.eli.ballisticspec.core.model.TargetCardWithEntries
@@ -9,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface SectorRepository {
     fun getSectors(): Flow<List<Sector>>
+    fun getSectorsWithStages(): Flow<List<SectorWithStages>>
     suspend fun getSector(id: String): Sector?
     suspend fun saveSector(sector: Sector)
     suspend fun deleteSector(id: String)

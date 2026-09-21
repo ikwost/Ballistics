@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import com.eli.ballisticspec.data.entity.SectorEntity
+import com.eli.ballisticspec.data.entity.SectorWithStagesRelation
 import com.eli.ballisticspec.data.entity.StageEntity
 import com.eli.ballisticspec.data.entity.TargetCardEntity
 import com.eli.ballisticspec.data.entity.TargetCardWithEntriesRelation
@@ -85,4 +86,8 @@ interface SectorDao {
     @Transaction
     @Query("SELECT * FROM target_cards WHERE id = :cardId")
     fun getCardWithEntriesFlow(cardId: String): Flow<TargetCardWithEntriesRelation?>
+
+    @Transaction
+    @Query("SELECT * FROM sectors ORDER BY sortOrder ASC, createdAtEpochMillis DESC")
+    fun getSectorsWithStagesFlow(): Flow<List<SectorWithStagesRelation>>
 }
