@@ -97,6 +97,11 @@ fun ReticleScopeOrCardContent(
                                 showImpactMarker = uiState.showImpactMarker,
                                 showTargetSilhouette = uiState.showTargetSilhouette,
                                 targetDistanceMeters = uiState.targetInput.distanceMeters,
+                                isSubtensionRangeMode = uiState.isSubtensionRangeMode,
+                                dialedElevationMil = uiState.dialedElevationMil,
+                                dialedWindageMil = uiState.dialedWindageMil,
+                                stageTargets = uiState.stageTargets,
+                                activeStageTargetId = uiState.activeStageTargetId,
                                 modifier = Modifier
                                     .size(canvasSize)
                                     .clip(CircleShape)
@@ -109,24 +114,29 @@ fun ReticleScopeOrCardContent(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 8.dp),
+                                .padding(horizontal = 4.dp),
                             horizontalArrangement = Arrangement.SpaceEvenly
                         ) {
                             FilterChip(
                                 selected = uiState.showImpactMarker,
                                 onClick = { onAction(SniperUiAction.ToggleImpactMarker) },
-                                label = { Text("Impact Point", style = MaterialTheme.typography.labelSmall) }
+                                label = { Text("Impact", style = MaterialTheme.typography.labelSmall) }
                             )
                             FilterChip(
                                 selected = uiState.showTargetSilhouette,
                                 onClick = { onAction(SniperUiAction.ToggleTargetSilhouette) },
-                                label = { Text("Target Silhouette", style = MaterialTheme.typography.labelSmall) }
+                                label = { Text("Silhouette", style = MaterialTheme.typography.labelSmall) }
+                            )
+                            FilterChip(
+                                selected = uiState.isSubtensionRangeMode,
+                                onClick = { onAction(SniperUiAction.ToggleSubtensionRangeMode) },
+                                label = { Text("Subtension", style = MaterialTheme.typography.labelSmall) }
                             )
                             
                             val illumText = when (uiState.reticleIlluminationMode) {
-                                ReticleIlluminationMode.OFF -> "Illum: Off"
-                                ReticleIlluminationMode.RED -> "Illum: Red"
-                                ReticleIlluminationMode.GREEN -> "Illum: Green"
+                                ReticleIlluminationMode.OFF -> "Off"
+                                ReticleIlluminationMode.RED -> "Red"
+                                ReticleIlluminationMode.GREEN -> "Green"
                             }
                             
                             FilterChip(
@@ -139,7 +149,7 @@ fun ReticleScopeOrCardContent(
                                     }
                                     onAction(SniperUiAction.CycleReticleIllumination(next))
                                 },
-                                label = { Text(illumText, style = MaterialTheme.typography.labelSmall) }
+                                label = { Text("Illum: $illumText", style = MaterialTheme.typography.labelSmall) }
                             )
                         }
                     } else {

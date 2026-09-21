@@ -240,4 +240,90 @@ class SniperViewModelTest {
         assertEquals(false, viewModel.uiState.value.isStageTimerRunning)
         assertEquals(90, viewModel.uiState.value.stageTimerSecondsRemaining)
     }
+
+    @Test
+    fun `ToggleViewerExpanded toggles split screen viewer state`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        assertEquals(false, viewModel.uiState.value.isViewerExpanded)
+        viewModel.onAction(SniperUiAction.ToggleViewerExpanded)
+        assertEquals(true, viewModel.uiState.value.isViewerExpanded)
+        viewModel.onAction(SniperUiAction.ToggleViewerExpanded)
+        assertEquals(false, viewModel.uiState.value.isViewerExpanded)
+    }
+
+    @Test
+    fun `ApplyDensityAltitude computes station pressure with CALCULATED_TOOL provenance`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        // Apply DA of 1000 meters and 20°C
+        viewModel.onAction(SniperUiAction.ApplyDensityAltitude(daMeters = 1000f, temperatureCelsius = 20f))
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(DataProvenance.CALCULATED_TOOL, state.pressureProvenance)
+        assertEquals(DataProvenance.CALCULATED_TOOL, state.temperatureProvenance)
+        // 1000m DA at standard lapse rate should yield ~898 hPa
+        assertTrue("Calculated pressure should be less than sea level pressure", state.atmosphere.stationPressureHpa < 1013.25f)
+        assertTrue("Calculated pressure should be realistic", state.atmosphere.stationPressureHpa in 850f..950f)
+    }
+
+    @Test
+    fun `Wind Direction Lock invariant recalculates clock hour and aerodynamic jump when target azimuth changes`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        // Set wind to 270° (West) at 5 m/s
+        viewModel.onAction(SniperUiAction.UpdateWindSpeed(averageMps = 5f, gustMps = 6f))
+        viewModel.onAction(SniperUiAction.UpdateGeographicWindDirection(degrees = 270f))
+        viewModel.onAction(SniperUiAction.SetWindDirectionLocked(locked = true))
+        advanceUntilIdle()
+
+        // Target pointing North (360° / 0°) -> Wind from West (270°) is 9 o'clock (crosswind)
+        viewModel.onAction(SniperUiAction.UpdateAzimuthHeading(degrees = 0f))
+        advanceUntilIdle()
+
+        assertEquals(9.0f, viewModel.uiState.value.windBracket.directionClockHour, 0.1f)
+        assertTrue("Aerodynamic jump should be non-zero for crosswind", viewModel.uiState.value.aerodynamicJumpMil != 0.0f)
+
+        // Target pan to West (270°) -> Wind from West is now 12 o'clock (headwind)
+        viewModel.onAction(SniperUiAction.UpdateAzimuthHeading(degrees = 270f))
+        advanceUntilIdle()
+
+        assertEquals(12.0f, viewModel.uiState.value.windBracket.directionClockHour, 0.1f)
+        assertEquals(0.0f, viewModel.uiState.value.aerodynamicJumpMil, 0.01f)
+    }
+
+    @Test
+    fun `Moving target speed estimator applies correct speed and heading`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        // Target at 500m
+        viewModel.onAction(SniperUiAction.UpdateDistance(distanceMeters = 500f))
+        viewModel.onAction(SniperUiAction.UpdateStopwatchSubtension(value = 2.0f)) // 2 MIL
+        advanceUntilIdle()
+
+        // Apply a pre-computed speed
+        viewModel.onAction(SniperUiAction.UpdateMovingTarget(speedMps = 3.5f, headingDegrees = 90.0f))
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(3.5f, state.targetInput.targetSpeedMps, 0.01f)
+        assertEquals(90.0f, state.targetInput.targetHeadingDegrees, 0.01f)
+        assertTrue(state.solution != null)
+        assertTrue("Lead should be non-zero for moving target", state.solution!!.movingTargetLeadMil > 0.1f)
+    }
+
+    @Test
+    fun `Subtension mode toggle and dialed turret update state properly`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        assertEquals(false, viewModel.uiState.value.isSubtensionRangeMode)
+        viewModel.onAction(SniperUiAction.ToggleSubtensionRangeMode)
+        assertEquals(true, viewModel.uiState.value.isSubtensionRangeMode)
+
+        viewModel.onAction(SniperUiAction.UpdateDialedTurret(elevationMil = 3.5f, windageMil = 0.8f))
+        val state = viewModel.uiState.value
+        assertEquals(3.5f, state.dialedElevationMil, 0.01f)
+        assertEquals(0.8f, state.dialedWindageMil, 0.01f)
+    }
 }

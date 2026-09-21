@@ -85,6 +85,18 @@ fun SniperInputDeck(
                 WindRoseDial(
                     windBracket = uiState.windBracket,
                     isMetric = isMetric,
+                    windReferenceMode = uiState.windReferenceMode,
+                    isWindDirectionLocked = uiState.isWindDirectionLocked,
+                    aerodynamicJumpMil = uiState.aerodynamicJumpMil,
+                    onToggleReferenceMode = {
+                        val next = if (uiState.windReferenceMode == com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.DIRECTION_OF_FIRE) {
+                            com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.COMPASS_NORTH
+                        } else {
+                            com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.DIRECTION_OF_FIRE
+                        }
+                        onAction(SniperUiAction.SetWindReferenceMode(next))
+                    },
+                    onToggleWindLock = { onAction(SniperUiAction.SetWindDirectionLocked(it)) },
                     onWindDirectionChanged = { onAction(SniperUiAction.UpdateWindDirection(it)) },
                     onWindSpeedChanged = { avg, gust ->
                         onAction(SniperUiAction.UpdateWindSpeed(averageMps = avg, gustMps = gust))

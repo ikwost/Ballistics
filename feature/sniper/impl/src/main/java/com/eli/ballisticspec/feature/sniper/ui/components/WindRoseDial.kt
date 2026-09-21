@@ -45,7 +45,12 @@ fun WindRoseDial(
     isMetric: Boolean,
     onWindDirectionChanged: (clockHour: Float) -> Unit,
     modifier: Modifier = Modifier,
-    onWindSpeedChanged: ((averageMps: Float, gustMps: Float) -> Unit)? = null
+    onWindSpeedChanged: ((averageMps: Float, gustMps: Float) -> Unit)? = null,
+    windReferenceMode: com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode = com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.DIRECTION_OF_FIRE,
+    isWindDirectionLocked: Boolean = false,
+    aerodynamicJumpMil: Float = 0.0f,
+    onToggleReferenceMode: () -> Unit = {},
+    onToggleWindLock: (Boolean) -> Unit = {}
 ) {
     val primaryColor = MaterialTheme.colorScheme.primary
     val outlineColor = MaterialTheme.colorScheme.outlineVariant
@@ -88,18 +93,53 @@ fun WindRoseDial(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "WIND ENVIRONMENT",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.tertiary
-                )
-                Text(
-                    text = windSpeedLabel,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = "WIND",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.tertiary
+                    )
+                    Spacer(modifier = Modifier.padding(horizontal = 2.dp))
+                    androidx.compose.material3.FilterChip(
+                        selected = windReferenceMode == com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.COMPASS_NORTH,
+                        onClick = onToggleReferenceMode,
+                        label = {
+                            Text(
+                                text = if (windReferenceMode == com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.COMPASS_NORTH) "COMPASS" else "BORE",
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                    )
+                    Spacer(modifier = Modifier.padding(horizontal = 2.dp))
+                    androidx.compose.material3.FilterChip(
+                        selected = isWindDirectionLocked,
+                        onClick = { onToggleWindLock(!isWindDirectionLocked) },
+                        label = {
+                            Text(
+                                text = if (isWindDirectionLocked) "LOCKED" else "FREE",
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                    )
+                }
+
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = windSpeedLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    if (kotlin.math.abs(aerodynamicJumpMil) > 0.005f) {
+                        Text(
+                            text = String.format(Locale.US, "AJ: %+.2f MIL", aerodynamicJumpMil),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.height(4.dp))

@@ -29,7 +29,9 @@ import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import com.eli.ballisticspec.feature.sniper.ui.components.AtmosphericSensorSheet
+import com.eli.ballisticspec.feature.sniper.ui.components.DensityAltitudeDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.MirageWindGuideDialog
+import com.eli.ballisticspec.feature.sniper.ui.components.MovingTargetSpeedDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.RangeInputBottomSheet
 import com.eli.ballisticspec.feature.sniper.ui.components.ReticleChooserDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudLandscapeLayout
@@ -225,6 +227,14 @@ fun SniperHudScreen(
                     onSimulateShot = {
                         onAction(SniperUiAction.TriggerShotSimulation)
                     },
+                    onOpenDaTool = {
+                        showTacticalToolsSheet = false
+                        onAction(SniperUiAction.SetDensityAltitudeDialogVisible(true))
+                    },
+                    onOpenMovingTargetTool = {
+                        showTacticalToolsSheet = false
+                        onAction(SniperUiAction.SetMovingTargetDialogVisible(true))
+                    },
                     isSimulatingShot = uiState.isSimulatingShotTof,
                     reticleIlluminationMode = uiState.reticleIlluminationMode,
                     onCycleIllumination = {
@@ -245,6 +255,36 @@ fun SniperHudScreen(
                     selectedReticleId = uiState.selectedReticle?.id,
                     onSelectReticle = { onAction(SniperUiAction.SelectReticle(it)) },
                     onDismissRequest = { showReticleDialog = false }
+                )
+            }
+
+            // Density Altitude Tool Dialog
+            if (uiState.showDensityAltitudeDialog) {
+                DensityAltitudeDialog(
+                    initialDaFeet = uiState.atmosphere.densityAltitudeFeet,
+                    initialTempCelsius = uiState.atmosphere.temperatureCelsius,
+                    isMetric = isMetric,
+                    onDismiss = { onAction(SniperUiAction.SetDensityAltitudeDialogVisible(false)) },
+                    onApply = { daMeters, tempCelsius ->
+                        onAction(SniperUiAction.ApplyDensityAltitude(daMeters, tempCelsius))
+                    }
+                )
+            }
+
+            // Moving Target Speed Estimator Dialog
+            if (uiState.showMovingTargetDialog) {
+                MovingTargetSpeedDialog(
+                    targetDistanceMeters = uiState.targetInput.distanceMeters,
+                    isStopwatchRunning = uiState.isStopwatchRunning,
+                    elapsedSeconds = uiState.stopwatchElapsedSeconds,
+                    subtensionValue = uiState.stopwatchSubtensionValue,
+                    estimatedSpeedMps = uiState.estimatedTargetSpeedMps,
+                    isMetric = isMetric,
+                    onToggleStopwatch = { onAction(SniperUiAction.ToggleStopwatch) },
+                    onResetStopwatch = { onAction(SniperUiAction.ResetStopwatch) },
+                    onSubtensionChanged = { onAction(SniperUiAction.UpdateStopwatchSubtension(it)) },
+                    onApplySpeed = { onAction(SniperUiAction.ApplyEstimatedSpeedToTarget) },
+                    onDismiss = { onAction(SniperUiAction.SetMovingTargetDialogVisible(false)) }
                 )
             }
 
@@ -270,7 +310,14 @@ fun SniperHudScreen(
                     onMovingTargetSpeedChanged = {
                         onAction(SniperUiAction.UpdateMovingTarget(speedMps = it, headingDegrees = uiState.targetInput.targetHeadingDegrees))
                     },
-                    onMagnificationChanged = { onAction(SniperUiAction.UpdateScopeMagnification(it)) }
+                    onMagnificationChanged = { onAction(SniperUiAction.UpdateScopeMagnification(it)) },
+                    pressureProvenance = uiState.pressureProvenance,
+                    temperatureProvenance = uiState.temperatureProvenance,
+                    humidityProvenance = uiState.humidityProvenance,
+                    onOpenDaTool = {
+                        showAtmosphericSheet = false
+                        onAction(SniperUiAction.SetDensityAltitudeDialogVisible(true))
+                    }
                 )
             }
 

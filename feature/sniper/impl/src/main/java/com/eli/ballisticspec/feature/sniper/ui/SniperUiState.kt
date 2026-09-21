@@ -15,6 +15,19 @@ enum class ReticleDisplayMode {
     RANGE_CARD_VIEW
 }
 
+enum class DataProvenance {
+    MANUAL_INPUT,
+    INTERNET_WEATHER,
+    DEVICE_BLE,
+    PHONE_SENSOR,
+    CALCULATED_TOOL
+}
+
+enum class WindReferenceMode {
+    DIRECTION_OF_FIRE,
+    COMPASS_NORTH
+}
+
 data class SniperUiState(
     val activeProfile: ShootingProfile? = null,
     val targetInput: SniperTargetInput = SniperTargetInput(),
@@ -59,7 +72,27 @@ data class SniperUiState(
     val showImpactMarker: Boolean = true,
     val showTargetSilhouette: Boolean = true,
     val magneticDeclinationDegrees: Float = 0.0f,
-    val isSimulatingShotTof: Boolean = false
+    val isSimulatingShotTof: Boolean = false,
+
+    // Master Plan 2: Tactical HUD & Reticle System
+    val isViewerExpanded: Boolean = false,
+    val temperatureProvenance: DataProvenance = DataProvenance.MANUAL_INPUT,
+    val pressureProvenance: DataProvenance = DataProvenance.MANUAL_INPUT,
+    val humidityProvenance: DataProvenance = DataProvenance.MANUAL_INPUT,
+    val windProvenance: DataProvenance = DataProvenance.MANUAL_INPUT,
+    val windReferenceMode: WindReferenceMode = WindReferenceMode.DIRECTION_OF_FIRE,
+    val isWindDirectionLocked: Boolean = false,
+    val geographicWindDirectionDegrees: Float = 0.0f,
+    val aerodynamicJumpMil: Float = 0.0f,
+    val isStopwatchRunning: Boolean = false,
+    val stopwatchElapsedSeconds: Float = 0.0f,
+    val stopwatchSubtensionValue: Float = 1.0f,
+    val estimatedTargetSpeedMps: Float = 0.0f,
+    val isSubtensionRangeMode: Boolean = false,
+    val dialedElevationMil: Float = 0.0f,
+    val dialedWindageMil: Float = 0.0f,
+    val showDensityAltitudeDialog: Boolean = false,
+    val showMovingTargetDialog: Boolean = false
 )
 
 sealed interface SniperUiAction {
@@ -104,4 +137,20 @@ sealed interface SniperUiAction {
     data class ApplyTruedVelocity(val truedVelocityFps: Float, val saveToProfile: Boolean) : SniperUiAction
     data class ApplyTruedBc(val truedBc: Float, val saveToProfile: Boolean) : SniperUiAction
     data object TriggerShotSimulation : SniperUiAction
+
+    // Master Plan 2 Actions
+    data object ToggleViewerExpanded : SniperUiAction
+    data class SetViewerExpanded(val expanded: Boolean) : SniperUiAction
+    data class ApplyDensityAltitude(val daMeters: Float, val temperatureCelsius: Float) : SniperUiAction
+    data class SetDensityAltitudeDialogVisible(val visible: Boolean) : SniperUiAction
+    data class SetWindReferenceMode(val mode: WindReferenceMode) : SniperUiAction
+    data class SetWindDirectionLocked(val locked: Boolean) : SniperUiAction
+    data class UpdateGeographicWindDirection(val degrees: Float) : SniperUiAction
+    data object ToggleStopwatch : SniperUiAction
+    data object ResetStopwatch : SniperUiAction
+    data class UpdateStopwatchSubtension(val value: Float) : SniperUiAction
+    data object ApplyEstimatedSpeedToTarget : SniperUiAction
+    data class SetMovingTargetDialogVisible(val visible: Boolean) : SniperUiAction
+    data object ToggleSubtensionRangeMode : SniperUiAction
+    data class UpdateDialedTurret(val elevationMil: Float, val windageMil: Float) : SniperUiAction
 }

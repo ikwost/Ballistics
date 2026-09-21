@@ -140,12 +140,17 @@ class SniperViewModel(
 
                             current.copy(
                                 atmosphere = updatedAtmosphere,
+                                pressureProvenance = if (press != null) DataProvenance.PHONE_SENSOR else current.pressureProvenance,
                                 targetInput = updatedTarget,
                                 isBarometerAvailable = sensorSnapshot.isBarometerAvailable,
                                 isOrientationAvailable = sensorSnapshot.isOrientationAvailable
                             )
                         }
-                        recalculateSolution()
+                        if (_uiState.value.isWindDirectionLocked || _uiState.value.windReferenceMode == WindReferenceMode.COMPASS_NORTH) {
+                            updateRelativeWindAndAerodynamicJump()
+                        } else {
+                            recalculateSolution()
+                        }
                     }
                 } else {
                     _uiState.update {
@@ -158,6 +163,8 @@ class SniperViewModel(
             }
         }
     }
+
+    private var stopwatchJob: Job? = null
 
     fun onAction(action: SniperUiAction) {
         when (action) {
@@ -180,10 +187,11 @@ class SniperViewModel(
                         windBracket = it.windBracket.copy(
                             directionClockHour = action.clockHour,
                             directionDegrees = deg
-                        )
+                        ),
+                        windProvenance = DataProvenance.MANUAL_INPUT
                     )
                 }
-                recalculateSolution()
+                updateRelativeWindAndAerodynamicJump()
             }
             is SniperUiAction.UpdateWindSpeed -> {
                 _uiState.update {
@@ -191,10 +199,11 @@ class SniperViewModel(
                         windBracket = it.windBracket.copy(
                             speedAverageMps = action.averageMps,
                             speedGustMps = action.gustMps
-                        )
+                        ),
+                        windProvenance = DataProvenance.MANUAL_INPUT
                     )
                 }
-                recalculateSolution()
+                updateRelativeWindAndAerodynamicJump()
             }
             is SniperUiAction.ToggleSensorLock -> {
                 _uiState.update { it.copy(isSensorLocked = action.locked) }
@@ -212,7 +221,7 @@ class SniperViewModel(
                         temperatureCelsius = it.atmosphere.temperatureCelsius,
                         relativeHumidityPercent = it.atmosphere.relativeHumidityPercent
                     )
-                    it.copy(atmosphere = updated)
+                    it.copy(atmosphere = updated, pressureProvenance = DataProvenance.MANUAL_INPUT)
                 }
                 recalculateSolution()
             }
@@ -223,7 +232,7 @@ class SniperViewModel(
                         temperatureCelsius = action.celsius,
                         relativeHumidityPercent = it.atmosphere.relativeHumidityPercent
                     )
-                    it.copy(atmosphere = updated)
+                    it.copy(atmosphere = updated, temperatureProvenance = DataProvenance.MANUAL_INPUT)
                 }
                 recalculateSolution()
             }
@@ -234,7 +243,7 @@ class SniperViewModel(
                         temperatureCelsius = it.atmosphere.temperatureCelsius,
                         relativeHumidityPercent = action.percent
                     )
-                    it.copy(atmosphere = updated)
+                    it.copy(atmosphere = updated, humidityProvenance = DataProvenance.MANUAL_INPUT)
                 }
                 recalculateSolution()
             }
@@ -261,7 +270,11 @@ class SniperViewModel(
                 _uiState.update {
                     it.copy(targetInput = it.targetInput.copy(azimuthHeadingDegrees = action.degrees))
                 }
-                recalculateSolution()
+                if (_uiState.value.isWindDirectionLocked || _uiState.value.windReferenceMode == WindReferenceMode.COMPASS_NORTH) {
+                    updateRelativeWindAndAerodynamicJump()
+                } else {
+                    recalculateSolution()
+                }
             }
             is SniperUiAction.UpdateMovingTarget -> {
                 _uiState.update {
@@ -430,7 +443,153 @@ class SniperViewModel(
                     _uiState.update { it.copy(isSimulatingShotTof = false) }
                 }
             }
+
+            // Master Plan 2 Actions
+            is SniperUiAction.ToggleViewerExpanded -> {
+                _uiState.update { it.copy(isViewerExpanded = !it.isViewerExpanded) }
+            }
+            is SniperUiAction.SetViewerExpanded -> {
+                _uiState.update { it.copy(isViewerExpanded = action.expanded) }
+            }
+            is SniperUiAction.ApplyDensityAltitude -> {
+                val base = (1.0 - (0.0065 * action.daMeters) / 288.15).coerceAtLeast(0.01)
+                val calculatedPressureHpa = (1013.25 * Math.pow(base, 5.25588)).toFloat()
+
+                _uiState.update { current ->
+                    val updated = SniperBallisticsSolver.computeAtmosphere(
+                        stationPressureHpa = calculatedPressureHpa,
+                        temperatureCelsius = action.temperatureCelsius,
+                        relativeHumidityPercent = current.atmosphere.relativeHumidityPercent
+                    )
+                    current.copy(
+                        atmosphere = updated,
+                        pressureProvenance = DataProvenance.CALCULATED_TOOL,
+                        temperatureProvenance = DataProvenance.CALCULATED_TOOL,
+                        showDensityAltitudeDialog = false
+                    )
+                }
+                recalculateSolution()
+            }
+            is SniperUiAction.SetDensityAltitudeDialogVisible -> {
+                _uiState.update { it.copy(showDensityAltitudeDialog = action.visible) }
+            }
+            is SniperUiAction.SetWindReferenceMode -> {
+                _uiState.update { it.copy(windReferenceMode = action.mode) }
+                updateRelativeWindAndAerodynamicJump()
+            }
+            is SniperUiAction.SetWindDirectionLocked -> {
+                _uiState.update { it.copy(isWindDirectionLocked = action.locked) }
+                updateRelativeWindAndAerodynamicJump()
+            }
+            is SniperUiAction.UpdateGeographicWindDirection -> {
+                _uiState.update { it.copy(geographicWindDirectionDegrees = action.degrees) }
+                updateRelativeWindAndAerodynamicJump()
+            }
+            is SniperUiAction.ToggleStopwatch -> {
+                val isCurrentlyRunning = _uiState.value.isStopwatchRunning
+                if (isCurrentlyRunning) {
+                    stopwatchJob?.cancel()
+                    _uiState.update { it.copy(isStopwatchRunning = false) }
+                } else {
+                    _uiState.update { it.copy(isStopwatchRunning = true) }
+                    stopwatchJob?.cancel()
+                    stopwatchJob = viewModelScope.launch(defaultDispatcher) {
+                        val startTime = System.currentTimeMillis() - (_uiState.value.stopwatchElapsedSeconds * 1000f).toLong()
+                        while (true) {
+                            delay(50)
+                            val elapsedSec = (System.currentTimeMillis() - startTime) / 1000f
+                            val state = _uiState.value
+                            val rangeM = state.targetInput.distanceMeters
+                            val subtension = state.stopwatchSubtensionValue
+                            val isMoa = state.selectedReticle?.unit == com.eli.ballisticspec.core.model.AngularCorrectionUnit.MOA
+                            val subtensionRad = if (isMoa) (subtension / 3437.75f) else (subtension / 1000f)
+                            val estimatedSpeed = if (elapsedSec > 0.05f) {
+                                (rangeM * subtensionRad) / elapsedSec
+                            } else 0.0f
+
+                            _uiState.update {
+                                it.copy(
+                                    stopwatchElapsedSeconds = elapsedSec,
+                                    estimatedTargetSpeedMps = estimatedSpeed
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            is SniperUiAction.ResetStopwatch -> {
+                stopwatchJob?.cancel()
+                _uiState.update {
+                    it.copy(
+                        isStopwatchRunning = false,
+                        stopwatchElapsedSeconds = 0f,
+                        estimatedTargetSpeedMps = 0f
+                    )
+                }
+            }
+            is SniperUiAction.UpdateStopwatchSubtension -> {
+                _uiState.update { it.copy(stopwatchSubtensionValue = action.value) }
+            }
+            is SniperUiAction.ApplyEstimatedSpeedToTarget -> {
+                val speed = _uiState.value.estimatedTargetSpeedMps
+                _uiState.update {
+                    it.copy(
+                        targetInput = it.targetInput.copy(
+                            targetSpeedMps = speed,
+                            targetHeadingDegrees = 90.0f
+                        ),
+                        showMovingTargetDialog = false
+                    )
+                }
+                recalculateSolution()
+            }
+            is SniperUiAction.SetMovingTargetDialogVisible -> {
+                _uiState.update { it.copy(showMovingTargetDialog = action.visible) }
+            }
+            is SniperUiAction.ToggleSubtensionRangeMode -> {
+                _uiState.update { it.copy(isSubtensionRangeMode = !it.isSubtensionRangeMode) }
+            }
+            is SniperUiAction.UpdateDialedTurret -> {
+                _uiState.update {
+                    it.copy(
+                        dialedElevationMil = action.elevationMil,
+                        dialedWindageMil = action.windageMil
+                    )
+                }
+            }
         }
+    }
+
+    private fun updateRelativeWindAndAerodynamicJump() {
+        val state = _uiState.value
+        val geoWind = state.geographicWindDirectionDegrees
+        val targetAzimuth = state.targetInput.azimuthHeadingDegrees
+        val isLocked = state.isWindDirectionLocked || state.windReferenceMode == WindReferenceMode.COMPASS_NORTH
+
+        val effectiveClock: Float
+        if (isLocked) {
+            val relDeg = ((geoWind - targetAzimuth) % 360f + 360f) % 360f
+            val calculatedClock = (relDeg / 30f).let { if (it <= 0f) 12f else it }
+            effectiveClock = calculatedClock
+        } else {
+            effectiveClock = state.windBracket.directionClockHour
+        }
+
+        val relAngleRad = Math.toRadians((effectiveClock * 30.0) % 360.0)
+        val crosswindMps = (state.windBracket.speedAverageMps * kotlin.math.sin(relAngleRad)).toFloat()
+
+        // Aerodynamic Jump: AJ (MIL) = 0.010 * W_cross * (1.5 / Sg) * TwistDir
+        val sg = 1.5f // Nominal gyroscopic stability
+        val twistDir = 1.0f // Right-hand twist
+        val ajMil = 0.010f * crosswindMps * (1.5f / sg) * twistDir
+
+        _uiState.update { current ->
+            current.copy(
+                windBracket = current.windBracket.copy(directionClockHour = effectiveClock),
+                aerodynamicJumpMil = ajMil
+            )
+        }
+        recalculateSolution()
     }
 
     private fun fetchOnlineWeather() {
@@ -444,6 +603,9 @@ class SniperViewModel(
                     _uiState.update {
                         it.copy(
                             atmosphere = result.data,
+                            temperatureProvenance = DataProvenance.INTERNET_WEATHER,
+                            pressureProvenance = DataProvenance.INTERNET_WEATHER,
+                            humidityProvenance = DataProvenance.INTERNET_WEATHER,
                             isFetchingOnlineWeather = false
                         )
                     }

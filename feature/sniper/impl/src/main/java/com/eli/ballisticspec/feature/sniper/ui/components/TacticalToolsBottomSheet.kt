@@ -48,6 +48,8 @@ fun TacticalToolsBottomSheet(
     isSimulatingShot: Boolean,
     reticleIlluminationMode: ReticleIlluminationMode,
     onCycleIllumination: () -> Unit,
+    onOpenDaTool: () -> Unit = {},
+    onOpenMovingTargetTool: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     BallisticSpecBottomSheet(
@@ -83,6 +85,30 @@ fun TacticalToolsBottomSheet(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .clickable { onOpenMilling() }
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+
+            ListItem(
+                headlineContent = { Text("Density Altitude (DA) Inversion Tool", fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text("Compute true station pressure from DA and ambient temperature") },
+                leadingContent = { Icon(Icons.Default.Tune, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onOpenDaTool() }
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+
+            ListItem(
+                headlineContent = { Text("Moving Target Speed Estimator", fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text("Reticle subtension stopwatch crossing speed calculator") },
+                leadingContent = { Icon(Icons.Default.PlayArrow, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onOpenMovingTargetTool() }
             )
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))

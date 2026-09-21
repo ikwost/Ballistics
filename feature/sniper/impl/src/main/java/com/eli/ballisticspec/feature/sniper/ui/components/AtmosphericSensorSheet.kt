@@ -65,6 +65,10 @@ fun AtmosphericSensorSheet(
     onAzimuthChanged: (Float) -> Unit = {},
     onMovingTargetSpeedChanged: (Float) -> Unit = {},
     onMagnificationChanged: (Float) -> Unit = {},
+    pressureProvenance: com.eli.ballisticspec.feature.sniper.ui.DataProvenance = com.eli.ballisticspec.feature.sniper.ui.DataProvenance.MANUAL_INPUT,
+    temperatureProvenance: com.eli.ballisticspec.feature.sniper.ui.DataProvenance = com.eli.ballisticspec.feature.sniper.ui.DataProvenance.MANUAL_INPUT,
+    humidityProvenance: com.eli.ballisticspec.feature.sniper.ui.DataProvenance = com.eli.ballisticspec.feature.sniper.ui.DataProvenance.MANUAL_INPUT,
+    onOpenDaTool: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     BallisticSpecBottomSheet(
@@ -157,11 +161,15 @@ fun AtmosphericSensorSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = "Station Pressure",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "Station Pressure",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                            DataProvenanceBadge(pressureProvenance)
+                        }
                         Text(
                             text = "${atmosphere.stationPressureHpa.toInt()} hPa (${"%.2f".format(atmosphere.stationPressureInHg)} inHg)",
                             style = MaterialTheme.typography.labelLarge.withTabularDigits(),
@@ -175,13 +183,25 @@ fun AtmosphericSensorSheet(
                         valueRange = 600f..1100f,
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Text(
-                        text = "Density Altitude (DA): ${atmosphere.densityAltitudeFeet.roundToInt()} ft / ${atmosphere.densityAltitudeMeters.roundToInt()} m",
-                        style = MaterialTheme.typography.labelSmall.withTabularDigits(),
-                        color = MaterialTheme.colorScheme.outline
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Density Altitude (DA): ${atmosphere.densityAltitudeFeet.roundToInt()} ft / ${atmosphere.densityAltitudeMeters.roundToInt()} m",
+                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                            color = MaterialTheme.colorScheme.outline
+                        )
+                        androidx.compose.material3.TextButton(
+                            onClick = onOpenDaTool,
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
+                        ) {
+                            Text("🛠️ DA Tool", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        }
+                    }
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     // Temperature Slider
                     Row(
@@ -189,13 +209,17 @@ fun AtmosphericSensorSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "Temperature",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                            DataProvenanceBadge(temperatureProvenance)
+                        }
                         Text(
-                            text = "Temperature",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Text(
-                            text = "${atmosphere.temperatureCelsius.toInt()}Â°C (${atmosphere.temperatureFahrenheit.toInt()}Â°F)",
+                            text = "${atmosphere.temperatureCelsius.toInt()}°C (${atmosphere.temperatureFahrenheit.toInt()}°F)",
                             style = MaterialTheme.typography.labelLarge.withTabularDigits(),
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -414,4 +438,38 @@ fun AtmosphericSensorSheet(
         }
     }
 }
+
+@Composable
+fun DataProvenanceBadge(
+    provenance: com.eli.ballisticspec.feature.sniper.ui.DataProvenance,
+    modifier: Modifier = Modifier
+) {
+    val (label, icon, containerColor, contentColor) = when (provenance) {
+        com.eli.ballisticspec.feature.sniper.ui.DataProvenance.MANUAL_INPUT ->
+            listOf("MANUAL", "✏️", MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant)
+        com.eli.ballisticspec.feature.sniper.ui.DataProvenance.INTERNET_WEATHER ->
+            listOf("OPEN-METEO", "🌐", MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
+        com.eli.ballisticspec.feature.sniper.ui.DataProvenance.DEVICE_BLE ->
+            listOf("BLE", "📡", androidx.compose.ui.graphics.Color(0xFF00E5FF).copy(alpha = 0.2f), androidx.compose.ui.graphics.Color(0xFF00E5FF))
+        com.eli.ballisticspec.feature.sniper.ui.DataProvenance.PHONE_SENSOR ->
+            listOf("SENSOR", "📱", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+        com.eli.ballisticspec.feature.sniper.ui.DataProvenance.CALCULATED_TOOL ->
+            listOf("DA TOOL", "🛠️", MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
+    }
+
+    Surface(
+        shape = CircleShape,
+        color = containerColor as androidx.compose.ui.graphics.Color,
+        modifier = modifier
+    ) {
+        Text(
+            text = "$icon $label",
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = contentColor as androidx.compose.ui.graphics.Color,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+        )
+    }
+}
+
 
