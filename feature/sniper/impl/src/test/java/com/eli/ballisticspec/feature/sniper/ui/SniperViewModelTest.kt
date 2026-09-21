@@ -326,4 +326,101 @@ class SniperViewModelTest {
         assertEquals(3.5f, state.dialedElevationMil, 0.01f)
         assertEquals(0.8f, state.dialedWindageMil, 0.01f)
     }
+
+    @Test
+    fun `SelectRangeCardTarget toggles active blue selection and restores defaults on re-tap`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        viewModel.onAction(SniperUiAction.AddRangeCardTarget(name = "Target A", distanceMeters = 400f, lookAngleDegrees = 2f))
+        viewModel.onAction(SniperUiAction.AddRangeCardTarget(name = "Target B", distanceMeters = 600f, lookAngleDegrees = 5f))
+        advanceUntilIdle()
+
+        val targets = viewModel.uiState.value.rangeCardTargets
+        assertEquals(2, targets.size)
+        val targetA = targets[0]
+        val targetB = targets[1]
+
+        // Tap Target A -> Active Blue selection
+        viewModel.onAction(SniperUiAction.SelectRangeCardTarget(targetA.id))
+        advanceUntilIdle()
+        assertEquals(targetA.id, viewModel.uiState.value.activeTargetId)
+        assertEquals(400f, viewModel.uiState.value.targetInput.distanceMeters, 0.01f)
+        assertEquals(2f, viewModel.uiState.value.targetInput.lookAngleDegrees, 0.01f)
+
+        // Tap Target A again -> Deselects active selection (restores null)
+        viewModel.onAction(SniperUiAction.SelectRangeCardTarget(targetA.id))
+        advanceUntilIdle()
+        assertEquals(null, viewModel.uiState.value.activeTargetId)
+
+        // Tap Target B -> Selects Target B
+        viewModel.onAction(SniperUiAction.SelectRangeCardTarget(targetB.id))
+        advanceUntilIdle()
+        assertEquals(targetB.id, viewModel.uiState.value.activeTargetId)
+        assertEquals(600f, viewModel.uiState.value.targetInput.distanceMeters, 0.01f)
+    }
+
+    @Test
+    fun `adjustments while target is active blue apply exclusively to that target`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        viewModel.onAction(SniperUiAction.AddRangeCardTarget(name = "Target A", distanceMeters = 400f, lookAngleDegrees = 0f))
+        viewModel.onAction(SniperUiAction.AddRangeCardTarget(name = "Target B", distanceMeters = 600f, lookAngleDegrees = 0f))
+        advanceUntilIdle()
+
+        val targetA = viewModel.uiState.value.rangeCardTargets[0]
+        val targetB = viewModel.uiState.value.rangeCardTargets[1]
+
+        // Select Target A
+        viewModel.onAction(SniperUiAction.SelectRangeCardTarget(targetA.id))
+        advanceUntilIdle()
+
+        // Adjust distance and look angle
+        viewModel.onAction(SniperUiAction.UpdateDistance(distanceMeters = 450f))
+        viewModel.onAction(SniperUiAction.UpdateLookAngle(degrees = 3.5f))
+        viewModel.onAction(SniperUiAction.UpdateWindSpeed(averageMps = 6.0f, gustMps = 8.0f))
+        advanceUntilIdle()
+
+        val updatedTargets = viewModel.uiState.value.rangeCardTargets
+        val updatedA = updatedTargets.find { it.id == targetA.id }!!
+        val updatedB = updatedTargets.find { it.id == targetB.id }!!
+
+        // Target A has updated parameters
+        assertEquals(450f, updatedA.distanceMeters, 0.01f)
+        assertEquals(3.5f, updatedA.lookAngleDegrees, 0.01f)
+        assertEquals(6.0f, updatedA.windSpeedMps!!, 0.01f)
+
+        // Target B is completely unchanged
+        assertEquals(600f, updatedB.distanceMeters, 0.01f)
+        assertEquals(0f, updatedB.lookAngleDegrees, 0.01f)
+        assertEquals(null, updatedB.windSpeedMps)
+    }
+
+    @Test
+    fun `LoadMatchStageTargets populates rangeCardTargets and selects first target`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        val entries = listOf(
+            com.eli.ballisticspec.core.model.TargetEntry(
+                id = "te1", cardId = "c1", label = "Target 1", distanceMeters = 300f,
+                inclinationDegrees = 1f, azimuthDegrees = 45f, windSpeedMps = 2f,
+                windDirectionClock = 9f, targetWidthCm = 30f, targetHeightCm = 30f,
+                targetShape = "CIRCLE", sortOrder = 0
+            ),
+            com.eli.ballisticspec.core.model.TargetEntry(
+                id = "te2", cardId = "c1", label = "Target 2", distanceMeters = 550f,
+                inclinationDegrees = 2f, azimuthDegrees = 50f, windSpeedMps = 3f,
+                windDirectionClock = 10f, targetWidthCm = 40f, targetHeightCm = 40f,
+                targetShape = "CIRCLE", sortOrder = 1
+            )
+        )
+
+        viewModel.onAction(SniperUiAction.LoadMatchStageTargets(entries))
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(2, state.rangeCardTargets.size)
+        assertEquals("Target 1", state.rangeCardTargets[0].name)
+        assertEquals(300f, state.rangeCardTargets[0].distanceMeters, 0.01f)
+        assertEquals("te1", state.activeTargetId)
+    }
 }

@@ -1,10 +1,12 @@
 package com.eli.ballisticspec.data.di
 
+import com.eli.ballisticspec.data.dao.SectorDao
 import com.eli.ballisticspec.data.dao.ShotTimerDao
 import com.eli.ballisticspec.data.dao.TargetDao
 import com.eli.ballisticspec.data.database.TargetDatabase
 import com.eli.ballisticspec.data.repository.AndroidImageFileRepository
 import com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository
+import com.eli.ballisticspec.data.repository.OfflineFirstSectorRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstTargetRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstUserSettingsRepository
@@ -12,6 +14,7 @@ import com.eli.ballisticspec.data.scanner.AndroidDocumentScannerEngine
 import com.eli.ballisticspec.data.util.TargetImageFileHelper
 import com.eli.ballisticspec.domain.repository.ActiveSessionRepository
 import com.eli.ballisticspec.domain.repository.ImageFileRepository
+import com.eli.ballisticspec.domain.repository.SectorRepository
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
@@ -37,6 +40,7 @@ val dataModule = module {
     single<TargetDatabase> { TargetDatabase.getDatabase(androidContext()) }
     single<TargetDao> { get<TargetDatabase>().targetDao() }
     single<ShotTimerDao> { get<TargetDatabase>().shotTimerDao() }
+    single<SectorDao> { get<TargetDatabase>().sectorDao() }
 
     // Repositories
     single<UserSettingsRepository> {
@@ -70,6 +74,13 @@ val dataModule = module {
     single<ShotTimerRepository> {
         OfflineFirstShotTimerRepository(
             shotTimerDao = get(),
+            ioDispatcher = get(named("IoDispatcher"))
+        )
+    }
+
+    single<SectorRepository> {
+        OfflineFirstSectorRepository(
+            sectorDao = get(),
             ioDispatcher = get(named("IoDispatcher"))
         )
     }

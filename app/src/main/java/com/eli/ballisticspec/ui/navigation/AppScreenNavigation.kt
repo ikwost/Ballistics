@@ -71,6 +71,8 @@ object AppDestinations {
     ) : NavKey
     @Serializable
     data object SniperMode : NavKey
+    @Serializable
+    data object MatchManagement : NavKey
 
     fun fromIntent(intent: Intent?): NavKey {
         return fromIntentOrNull(intent) ?: TargetAnalysis
@@ -83,6 +85,7 @@ object AppDestinations {
             data.contains("hitfactor") || data.contains("scoring") -> HitFactor()
             data.contains("shottimer") || data.contains("timer") -> ShotTimer
             data.contains("sniper") -> SniperMode
+            data.contains("matches") || data.contains("match") -> MatchManagement
             data.contains("favorites") || data.contains("profiles") -> Favorites
             data.contains("settings") -> Settings
             data.contains("target") -> TargetAnalysis
@@ -361,6 +364,17 @@ fun AppScreenNavigation(
                                 },
                                 onOpenDrawer = {
                                     scope.launch { drawerState.open() }
+                                }
+                            )
+                        }
+
+                        entry<AppDestinations.MatchManagement> {
+                            com.eli.ballisticspec.feature.sniper.ui.match.MatchManagementScreen(
+                                onNavigateBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onLoadStageIntoSniperHud = { stageEntries ->
+                                    backStack.add(AppDestinations.SniperMode)
                                 }
                             )
                         }

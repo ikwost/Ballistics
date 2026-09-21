@@ -733,4 +733,6 @@
     <string name="aerodynamic_subsonic_warning">Subsonic</string>
     <string name="export_csv_action">Export CSV</string>
     <string name="share_csv_title">Share Ballistic Table (CSV)</string>
+    <string name="menu_match_management">Match Management</string>
+    <string name="match_management_title">Match Management</string>
 </resources>

@@ -87,7 +87,8 @@ fun AppNavigationDrawer(
         AppDestinations.Favorites,
         AppDestinations.ShotTimer,
         AppDestinations.Settings,
-        AppDestinations.SniperMode
+        AppDestinations.SniperMode,
+        AppDestinations.MatchManagement
     ) || currentRoute is AppDestinations.HitFactor
 
 
@@ -268,6 +269,18 @@ fun AppNavigationDrawer(
                         onClick = {
                             if (currentRoute != AppDestinations.SniperMode) {
                                 onNavigateToRoute(AppDestinations.SniperMode)
+                            }
+                            scope.launch { drawerState.close() }
+                        }
+                    )
+
+                    BallisticSpecDrawerItem(
+                        label = stringResource(R.string.menu_match_management),
+                        icon = BallisticIcons.Layers,
+                        selected = currentRoute == AppDestinations.MatchManagement,
+                        onClick = {
+                            if (currentRoute != AppDestinations.MatchManagement) {
+                                onNavigateToRoute(AppDestinations.MatchManagement)
                             }
                             scope.launch { drawerState.close() }
                         }

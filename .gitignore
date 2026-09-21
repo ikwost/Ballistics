@@ -16,3 +16,6 @@ tools/artemis/
 .venv-docs/
 __pycache__/
 *.pyc
+
+.env
+.agents/bmad-method-audit/

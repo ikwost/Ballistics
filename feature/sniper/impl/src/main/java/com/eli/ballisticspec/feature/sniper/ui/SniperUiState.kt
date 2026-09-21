@@ -134,6 +134,7 @@ sealed interface SniperUiAction {
     data object ToggleTargetSilhouette : SniperUiAction
     data class SelectStageTarget(val targetId: String) : SniperUiAction
     data class AddStageTarget(val target: com.eli.ballisticspec.core.model.StageTarget) : SniperUiAction
+    data class LoadMatchStageTargets(val targets: List<com.eli.ballisticspec.core.model.TargetEntry>) : SniperUiAction
     data class ApplyTruedVelocity(val truedVelocityFps: Float, val saveToProfile: Boolean) : SniperUiAction
     data class ApplyTruedBc(val truedBc: Float, val saveToProfile: Boolean) : SniperUiAction
     data object TriggerShotSimulation : SniperUiAction

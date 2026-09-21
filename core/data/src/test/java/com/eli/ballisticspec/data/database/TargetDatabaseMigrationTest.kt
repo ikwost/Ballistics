@@ -49,6 +49,23 @@ class TargetDatabaseMigrationTest {
     }
 
     @Test
+    fun `migration 10 to 11 creates sectors stages target_cards and target_entries tables`() {
+        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
+
+        TargetDatabase.MIGRATION_10_11.migrate(db)
+
+        verify(atLeast = 1) {
+            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `sectors`") })
+            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `stages`") })
+            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `target_cards`") })
+            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `target_entries`") })
+            db.execSQL(match { it.contains("CREATE INDEX IF NOT EXISTS `index_stages_sectorId`") })
+            db.execSQL(match { it.contains("CREATE INDEX IF NOT EXISTS `index_target_cards_stageId`") })
+            db.execSQL(match { it.contains("CREATE INDEX IF NOT EXISTS `index_target_entries_cardId`") })
+        }
+    }
+
+    @Test
     fun `all migrations are registered in database companion`() {
         assertNotNull(TargetDatabase.MIGRATION_3_4)
         assertNotNull(TargetDatabase.MIGRATION_4_5)
@@ -56,5 +73,7 @@ class TargetDatabaseMigrationTest {
         assertNotNull(TargetDatabase.MIGRATION_6_7)
         assertNotNull(TargetDatabase.MIGRATION_7_8)
         assertNotNull(TargetDatabase.MIGRATION_8_9)
+        assertNotNull(TargetDatabase.MIGRATION_9_10)
+        assertNotNull(TargetDatabase.MIGRATION_10_11)
     }
 }

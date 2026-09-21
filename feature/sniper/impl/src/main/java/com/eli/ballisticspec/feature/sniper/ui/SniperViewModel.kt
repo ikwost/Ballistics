@@ -9,6 +9,7 @@ import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.ZeroConditions
 import com.eli.ballisticspec.core.model.dragModel
+import com.eli.ballisticspec.domain.ble.BlePeripheralRepository
 import com.eli.ballisticspec.domain.usecase.ObserveActiveProfileUseCase
 import com.eli.ballisticspec.domain.sensor.DeviceSensorRepository
 import com.eli.ballisticspec.domain.usecase.CalculateSniperSolutionUseCase
@@ -42,7 +43,8 @@ class SniperViewModel(
     private val simulateWezHitProbabilityUseCase: com.eli.ballisticspec.domain.usecase.SimulateWezHitProbabilityUseCase = com.eli.ballisticspec.domain.usecase.SimulateWezHitProbabilityUseCase(defaultDispatcher),
     val validateTrajectoryTruingUseCase: com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase = com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase(defaultDispatcher),
     private val userSettingsRepository: UserSettingsRepository? = null,
-    private val targetRepository: com.eli.ballisticspec.domain.repository.TargetRepository? = null
+    private val targetRepository: com.eli.ballisticspec.domain.repository.TargetRepository? = null,
+    private val blePeripheralRepository: BlePeripheralRepository? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SniperUiState())
@@ -162,6 +164,48 @@ class SniperViewModel(
                 }
             }
         }
+
+        // Observe BLE peripherals (Laser Rangefinders & Kestrel weather meters)
+        if (blePeripheralRepository != null) {
+            viewModelScope.launch {
+                blePeripheralRepository.liveData.collect { bleData ->
+                    val rangeMeters = bleData?.targetRangeMeters ?: return@collect
+                    val state = _uiState.value
+                    val targets = state.rangeCardTargets
+                    if (targets.isNotEmpty()) {
+                        val activeId = state.activeTargetId
+                        val currentIdx = if (activeId != null) targets.indexOfFirst { it.id == activeId } else 0
+                        val validIdx = if (currentIdx >= 0) currentIdx else 0
+
+                        // 1. Populate distanceMeters of the active row
+                        val updatedTargets = targets.mapIndexed { idx, t ->
+                            if (idx == validIdx) t.copy(distanceMeters = rangeMeters) else t
+                        }
+
+                        // 2. Auto-advance active selection to next target:
+                        // activeIndex = min(activeIndex + 1, totalTargets - 1)
+                        val nextIdx = (validIdx + 1).coerceAtMost(targets.size - 1)
+                        val nextTarget = updatedTargets[nextIdx]
+
+                        _uiState.update { current ->
+                            current.copy(
+                                rangeCardTargets = updatedTargets,
+                                activeTargetId = nextTarget.id,
+                                targetInput = current.targetInput.copy(
+                                    distanceMeters = nextTarget.distanceMeters,
+                                    lookAngleDegrees = nextTarget.lookAngleDegrees,
+                                    azimuthHeadingDegrees = if (nextTarget.azimuthDegrees != 0f) nextTarget.azimuthDegrees else current.targetInput.azimuthHeadingDegrees
+                                )
+                            )
+                        }
+                        recalculateSolution()
+                    } else {
+                        _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = rangeMeters)) }
+                        recalculateSolution()
+                    }
+                }
+            }
+        }
     }
 
     private var stopwatchJob: Job? = null
@@ -169,11 +213,37 @@ class SniperViewModel(
     fun onAction(action: SniperUiAction) {
         when (action) {
             is SniperUiAction.UpdateDistance -> {
-                _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = action.distanceMeters)) }
+                val activeId = _uiState.value.activeTargetId
+                if (activeId != null) {
+                    _uiState.update { state ->
+                        val updated = state.rangeCardTargets.map {
+                            if (it.id == activeId) it.copy(distanceMeters = action.distanceMeters) else it
+                        }
+                        state.copy(
+                            rangeCardTargets = updated,
+                            targetInput = state.targetInput.copy(distanceMeters = action.distanceMeters)
+                        )
+                    }
+                } else {
+                    _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = action.distanceMeters)) }
+                }
                 recalculateSolution()
             }
             is SniperUiAction.UpdateLookAngle -> {
-                _uiState.update { it.copy(targetInput = it.targetInput.copy(lookAngleDegrees = action.degrees)) }
+                val activeId = _uiState.value.activeTargetId
+                if (activeId != null) {
+                    _uiState.update { state ->
+                        val updated = state.rangeCardTargets.map {
+                            if (it.id == activeId) it.copy(lookAngleDegrees = action.degrees) else it
+                        }
+                        state.copy(
+                            rangeCardTargets = updated,
+                            targetInput = state.targetInput.copy(lookAngleDegrees = action.degrees)
+                        )
+                    }
+                } else {
+                    _uiState.update { it.copy(targetInput = it.targetInput.copy(lookAngleDegrees = action.degrees)) }
+                }
                 recalculateSolution()
             }
             is SniperUiAction.UpdateCantAngle -> {
@@ -194,14 +264,31 @@ class SniperViewModel(
                 updateRelativeWindAndAerodynamicJump()
             }
             is SniperUiAction.UpdateWindSpeed -> {
-                _uiState.update {
-                    it.copy(
-                        windBracket = it.windBracket.copy(
-                            speedAverageMps = action.averageMps,
-                            speedGustMps = action.gustMps
-                        ),
-                        windProvenance = DataProvenance.MANUAL_INPUT
-                    )
+                val activeId = _uiState.value.activeTargetId
+                if (activeId != null) {
+                    _uiState.update { state ->
+                        val updated = state.rangeCardTargets.map {
+                            if (it.id == activeId) it.copy(windSpeedMps = action.averageMps) else it
+                        }
+                        state.copy(
+                            rangeCardTargets = updated,
+                            windBracket = state.windBracket.copy(
+                                speedAverageMps = action.averageMps,
+                                speedGustMps = action.gustMps
+                            ),
+                            windProvenance = DataProvenance.MANUAL_INPUT
+                        )
+                    }
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            windBracket = it.windBracket.copy(
+                                speedAverageMps = action.averageMps,
+                                speedGustMps = action.gustMps
+                            ),
+                            windProvenance = DataProvenance.MANUAL_INPUT
+                        )
+                    }
                 }
                 updateRelativeWindAndAerodynamicJump()
             }
@@ -267,8 +354,21 @@ class SniperViewModel(
                 _uiState.update { it.copy(displayMode = action.mode) }
             }
             is SniperUiAction.UpdateAzimuthHeading -> {
-                _uiState.update {
-                    it.copy(targetInput = it.targetInput.copy(azimuthHeadingDegrees = action.degrees))
+                val activeId = _uiState.value.activeTargetId
+                if (activeId != null) {
+                    _uiState.update { state ->
+                        val updated = state.rangeCardTargets.map {
+                            if (it.id == activeId) it.copy(azimuthDegrees = action.degrees) else it
+                        }
+                        state.copy(
+                            rangeCardTargets = updated,
+                            targetInput = state.targetInput.copy(azimuthHeadingDegrees = action.degrees)
+                        )
+                    }
+                } else {
+                    _uiState.update {
+                        it.copy(targetInput = it.targetInput.copy(azimuthHeadingDegrees = action.degrees))
+                    }
                 }
                 if (_uiState.value.isWindDirectionLocked || _uiState.value.windReferenceMode == WindReferenceMode.COMPASS_NORTH) {
                     updateRelativeWindAndAerodynamicJump()
@@ -305,29 +405,71 @@ class SniperViewModel(
                 recalculateSolution()
             }
             is SniperUiAction.SelectRangeCardTarget -> {
-                val target = _uiState.value.rangeCardTargets.find { it.id == action.targetId }
-                if (target != null) {
-                    _uiState.update {
-                        it.copy(
-                            activeTargetId = target.id,
-                            targetInput = it.targetInput.copy(
-                                distanceMeters = target.distanceMeters,
-                                lookAngleDegrees = target.lookAngleDegrees
-                            )
-                        )
-                    }
+                if (action.targetId == _uiState.value.activeTargetId) {
+                    // Deselect active blue row, restoring global defaults
+                    _uiState.update { it.copy(activeTargetId = null) }
                     recalculateSolution()
+                } else {
+                    val target = _uiState.value.rangeCardTargets.find { it.id == action.targetId }
+                    if (target != null) {
+                        val targetWind = target.windSpeedMps
+                        _uiState.update {
+                            it.copy(
+                                activeTargetId = target.id,
+                                targetInput = it.targetInput.copy(
+                                    distanceMeters = target.distanceMeters,
+                                    lookAngleDegrees = target.lookAngleDegrees,
+                                    azimuthHeadingDegrees = if (target.azimuthDegrees != 0f) target.azimuthDegrees else it.targetInput.azimuthHeadingDegrees
+                                ),
+                                windBracket = if (targetWind != null) {
+                                    it.windBracket.copy(speedAverageMps = targetWind)
+                                } else it.windBracket
+                            )
+                        }
+                        recalculateSolution()
+                    }
                 }
             }
             is SniperUiAction.DeleteRangeCardTarget -> {
                 _uiState.update {
-                    it.copy(rangeCardTargets = it.rangeCardTargets.filterNot { t -> t.id == action.targetId })
+                    val updated = it.rangeCardTargets.filterNot { t -> t.id == action.targetId }
+                    it.copy(
+                        rangeCardTargets = updated,
+                        activeTargetId = if (it.activeTargetId == action.targetId) null else it.activeTargetId
+                    )
                 }
+            }
+            is SniperUiAction.LoadMatchStageTargets -> {
+                val rangeTargets = action.targets.map { entry ->
+                    RangeCardTarget(
+                        id = entry.id,
+                        name = entry.label,
+                        distanceMeters = entry.distanceMeters,
+                        lookAngleDegrees = entry.inclinationDegrees,
+                        azimuthDegrees = entry.azimuthDegrees,
+                        windSpeedMps = entry.windSpeedMps
+                    )
+                }
+                _uiState.update { it.copy(rangeCardTargets = rangeTargets, activeTargetId = rangeTargets.firstOrNull()?.id) }
+                recalculateSolution()
             }
             is SniperUiAction.AdjustDistanceStep -> {
                 val current = _uiState.value.targetInput.distanceMeters
                 val newDist = (current + action.deltaMeters).coerceIn(10.0f, 3000.0f)
-                _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = newDist)) }
+                val activeId = _uiState.value.activeTargetId
+                if (activeId != null) {
+                    _uiState.update { state ->
+                        val updated = state.rangeCardTargets.map {
+                            if (it.id == activeId) it.copy(distanceMeters = newDist) else it
+                        }
+                        state.copy(
+                            rangeCardTargets = updated,
+                            targetInput = state.targetInput.copy(distanceMeters = newDist)
+                        )
+                    }
+                } else {
+                    _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = newDist)) }
+                }
                 recalculateSolution()
             }
             is SniperUiAction.ToggleNightVision -> {

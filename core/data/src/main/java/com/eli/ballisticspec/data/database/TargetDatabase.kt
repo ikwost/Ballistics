@@ -6,25 +6,35 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.eli.ballisticspec.data.dao.SectorDao
 import com.eli.ballisticspec.data.dao.ShotTimerDao
 import com.eli.ballisticspec.data.dao.TargetDao
+import com.eli.ballisticspec.data.entity.SectorEntity
 import com.eli.ballisticspec.data.entity.ShotRecordEntity
 import com.eli.ballisticspec.data.entity.ShotTimerSessionEntity
+import com.eli.ballisticspec.data.entity.StageEntity
 import com.eli.ballisticspec.data.entity.TargetAnalysisEntity
+import com.eli.ballisticspec.data.entity.TargetCardEntity
+import com.eli.ballisticspec.data.entity.TargetEntryEntity
 
 @Database(
     entities = [
         TargetAnalysisEntity::class,
         ShotTimerSessionEntity::class,
-        ShotRecordEntity::class
+        ShotRecordEntity::class,
+        SectorEntity::class,
+        StageEntity::class,
+        TargetCardEntity::class,
+        TargetEntryEntity::class
     ],
-    version = 10,
+    version = 11,
     exportSchema = true
 )
 abstract class TargetDatabase : RoomDatabase() {
 
     abstract fun targetDao(): TargetDao
     abstract fun shotTimerDao(): ShotTimerDao
+    abstract fun sectorDao(): SectorDao
 
     companion object {
         val MIGRATION_3_4 = object : Migration(3, 4) {
@@ -140,6 +150,62 @@ abstract class TargetDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `sectors` (
+                        `id` TEXT NOT NULL PRIMARY KEY,
+                        `name` TEXT NOT NULL,
+                        `sortOrder` INTEGER NOT NULL,
+                        `createdAtEpochMillis` INTEGER NOT NULL
+                    )
+                """.trimIndent())
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `stages` (
+                        `id` TEXT NOT NULL PRIMARY KEY,
+                        `sectorId` TEXT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `timeLimitSeconds` INTEGER NOT NULL,
+                        `description` TEXT NOT NULL,
+                        `sortOrder` INTEGER NOT NULL,
+                        FOREIGN KEY(`sectorId`) REFERENCES `sectors`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_stages_sectorId` ON `stages` (`sectorId`)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `target_cards` (
+                        `id` TEXT NOT NULL PRIMARY KEY,
+                        `stageId` TEXT NOT NULL,
+                        `profileId` TEXT,
+                        `cardName` TEXT NOT NULL,
+                        FOREIGN KEY(`stageId`) REFERENCES `stages`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_target_cards_stageId` ON `target_cards` (`stageId`)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `target_entries` (
+                        `id` TEXT NOT NULL PRIMARY KEY,
+                        `cardId` TEXT NOT NULL,
+                        `label` TEXT NOT NULL,
+                        `distanceMeters` REAL NOT NULL,
+                        `inclinationDegrees` REAL NOT NULL,
+                        `azimuthDegrees` REAL NOT NULL,
+                        `windSpeedMps` REAL,
+                        `windDirectionClock` REAL,
+                        `targetWidthCm` REAL NOT NULL,
+                        `targetHeightCm` REAL NOT NULL,
+                        `targetShape` TEXT NOT NULL,
+                        `sortOrder` INTEGER NOT NULL,
+                        FOREIGN KEY(`cardId`) REFERENCES `target_cards`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_target_entries_cardId` ON `target_entries` (`cardId`)")
+            }
+        }
+
         @Volatile
         private var INSTANCE: TargetDatabase? = null
 
@@ -150,7 +216,7 @@ abstract class TargetDatabase : RoomDatabase() {
                     TargetDatabase::class.java,
                     "target_analysis_database"
                 )
-                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
+                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11)
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onOpen(db: SupportSQLiteDatabase) {
                         super.onOpen(db)

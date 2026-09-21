@@ -12,6 +12,7 @@ import com.eli.ballisticspec.domain.usecase.GetReticleDefinitionsUseCase
 import com.eli.ballisticspec.domain.usecase.SimulateWezHitProbabilityUseCase
 import com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase
 import com.eli.ballisticspec.feature.sniper.ui.SniperViewModel
+import com.eli.ballisticspec.feature.sniper.ui.match.MatchManagementViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModelOf
@@ -40,6 +41,7 @@ val sniperFeatureModule = module {
     factory { SimulateWezHitProbabilityUseCase(defaultDispatcher = get(named("DefaultDispatcher"))) }
     factory { ValidateTrajectoryTruingUseCase(defaultDispatcher = get(named("DefaultDispatcher"))) }
 
-    // ViewModel
+    // ViewModels
     viewModelOf(::SniperViewModel)
+    viewModelOf(::MatchManagementViewModel)
 }

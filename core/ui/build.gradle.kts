@@ -40,6 +40,7 @@ dependencies {
     // Atomic UI Layer
     api(project(":core:designsystem"))
     api(libs.coil.compose)
+    implementation(libs.zxing.core)
 
 
     testImplementation(libs.junit)
