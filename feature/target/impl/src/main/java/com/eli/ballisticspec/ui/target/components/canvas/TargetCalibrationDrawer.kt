@@ -29,7 +29,7 @@ fun DrawScope.drawCalibrationOverlay(
     textMeasurer: TextMeasurer,
     dot1Label: String = "Dot 1",
     dot2Label: String = "Dot 2",
-    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
+    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.CALIPER_ARROW,
     showImpactNumbers: Boolean = true,
     isDragging: Boolean = false,
     zoomScale: Float = 1.0f
@@ -47,6 +47,9 @@ fun DrawScope.drawCalibrationOverlay(
 
     val p1 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
     val p2 = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
+
+    val dirP1 = if (p1 != null && p2 != null) Offset(p2.x - p1.x, p2.y - p1.y) else Offset(1f, 0f)
+    val dirP2 = if (p1 != null && p2 != null) Offset(p1.x - p2.x, p1.y - p2.y) else Offset(-1f, 0f)
 
     val (lineTangent, lineNormal) = if (p1 != null && p2 != null) {
         val dx = p2.x - p1.x
@@ -69,7 +72,7 @@ fun DrawScope.drawCalibrationOverlay(
     val labelFontSize = metrics.badgeFontSize(11f)
 
     p1?.let { pos ->
-        drawCalibrationDotPoint(pos = pos, style = calibrationDotStyle, color = calibrationAccentColor, shadowColor = CANVAS_SHADOW_COLOR, scale = dotScale)
+        drawCalibrationDotPoint(pos = pos, style = calibrationDotStyle, color = calibrationAccentColor, shadowColor = CANVAS_SHADOW_COLOR, scale = dotScale, direction = dirP1)
 
         if (shouldShowBadges) {
             val pillCenter = if (p2 != null) {
@@ -89,7 +92,7 @@ fun DrawScope.drawCalibrationOverlay(
     }
 
     p2?.let { pos ->
-        drawCalibrationDotPoint(pos = pos, style = calibrationDotStyle, color = calibrationAccentColor, shadowColor = CANVAS_SHADOW_COLOR, scale = dotScale)
+        drawCalibrationDotPoint(pos = pos, style = calibrationDotStyle, color = calibrationAccentColor, shadowColor = CANVAS_SHADOW_COLOR, scale = dotScale, direction = dirP2)
 
         if (shouldShowBadges) {
             val pillCenter = if (p1 != null) {

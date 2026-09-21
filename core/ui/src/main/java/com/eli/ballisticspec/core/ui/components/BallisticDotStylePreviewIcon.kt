@@ -97,6 +97,38 @@ fun BallisticCalibrationDotStyleIcon(
 
                 onDrawBehind {
                     when (style) {
+                        CalibrationDotStyle.CALIPER_ARROW -> {
+                            val datumX = center.x + w * 0.08f
+                            val datumTop = center.y - w * 0.42f
+                            val datumBottom = center.y + w * 0.42f
+                            val gap = w * 0.08f
+                            val apexX = datumX - w * 0.03f
+                            val wingX = apexX - w * 0.24f
+                            val wingYDelta = w * 0.20f
+                            val tailStartX = apexX - w * 0.42f
+
+                            val arrowPath = Path().apply {
+                                moveTo(wingX, center.y - wingYDelta)
+                                lineTo(apexX, center.y)
+                                lineTo(wingX, center.y + wingYDelta)
+                                close()
+                            }
+
+                            // Shadow
+                            drawLine(shadowColor, start = Offset(datumX, datumTop), end = Offset(datumX, center.y - gap), strokeWidth = 3.5f)
+                            drawLine(shadowColor, start = Offset(datumX, center.y + gap), end = Offset(datumX, datumBottom), strokeWidth = 3.5f)
+                            drawLine(shadowColor, start = Offset(tailStartX, center.y), end = Offset(wingX, center.y), strokeWidth = 3f)
+                            drawPath(arrowPath, shadowColor, style = Stroke(width = 3.5f))
+                            drawPath(arrowPath, shadowColor)
+                            drawCircle(shadowColor, radius = 4f, center = Offset(datumX, center.y))
+
+                            // Color
+                            drawLine(color, start = Offset(datumX, datumTop), end = Offset(datumX, center.y - gap), strokeWidth = 2f)
+                            drawLine(color, start = Offset(datumX, center.y + gap), end = Offset(datumX, datumBottom), strokeWidth = 2f)
+                            drawLine(color, start = Offset(tailStartX, center.y), end = Offset(wingX, center.y), strokeWidth = 1.5f)
+                            drawPath(arrowPath, color)
+                            drawCircle(color, radius = 2.5f, center = Offset(datumX, center.y))
+                        }
                         CalibrationDotStyle.PRECISION_RETICULE -> {
                             val r1 = w * 0.42f
                             val r2 = w * 0.20f

@@ -43,7 +43,7 @@ fun DrawScope.drawTouchPreviewIndicator(
     textMeasurer: TextMeasurer,
     loupeCenterXOverride: Float? = null,
     zoomScale: Float = 1.0f,
-    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
+    calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.CALIPER_ARROW,
     aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
     shotDotStyle: ShotDotStyle = ShotDotStyle.RING_WITH_DOT,
     aimDotColorOverride: Color? = null,
@@ -97,19 +97,21 @@ fun DrawScope.drawTouchPreviewIndicator(
         }
     }
 
+    val p1 = calibration.referenceP1
+    val p2 = calibration.referenceP2
+    val p1Canvas = if (mode == AnalysisMode.CALIBRATE_SCALE) TargetImageCoordinateUtil.normalizedPointToCanvasOrNull(p1, imgW, imgH, canvasWidth, canvasHeight) else null
+    val p2Canvas = if (mode == AnalysisMode.CALIBRATE_SCALE) TargetImageCoordinateUtil.normalizedPointToCanvasOrNull(p2, imgW, imgH, canvasWidth, canvasHeight) else null
+    val isP1Touch = p1Canvas != null && hypot((touchPos.x - p1Canvas.x).toDouble(), (touchPos.y - p1Canvas.y).toDouble()) < 96f
+    val isP2Touch = p2Canvas != null && hypot((touchPos.x - p2Canvas.x).toDouble(), (touchPos.y - p2Canvas.y).toDouble()) < 96f
+
     val contextTitle = if (isScannerMode) {
         "Corner Align"
     } else {
         when (mode) {
             AnalysisMode.CALIBRATE_SCALE -> {
-                val p1 = calibration.referenceP1
-                val p2 = calibration.referenceP2
-                val p1Canvas = TargetImageCoordinateUtil.normalizedPointToCanvasOrNull(p1, imgW, imgH, canvasWidth, canvasHeight)
-                val p2Canvas = TargetImageCoordinateUtil.normalizedPointToCanvasOrNull(p2, imgW, imgH, canvasWidth, canvasHeight)
-
-                if (p1Canvas != null && hypot((touchPos.x - p1Canvas.x).toDouble(), (touchPos.y - p1Canvas.y).toDouble()) < 96f) {
+                if (isP1Touch) {
                     "Dot 1"
-                } else if (p2Canvas != null && hypot((touchPos.x - p2Canvas.x).toDouble(), (touchPos.y - p2Canvas.y).toDouble()) < 96f) {
+                } else if (isP2Touch) {
                     "Dot 2"
                 } else if (p1 == null) {
                     "Set Dot 1"
@@ -158,7 +160,24 @@ fun DrawScope.drawTouchPreviewIndicator(
     // Render custom dot style shape inside loupe lens
     if (!isScannerMode) {
         when (mode) {
-            AnalysisMode.CALIBRATE_SCALE -> drawCalibrationDotPoint(pos = loupeCenter, style = calibrationDotStyle, color = reticleColor, shadowColor = shadowColor)
+            AnalysisMode.CALIBRATE_SCALE -> {
+                val loupeDir = if (p1Canvas != null && p2Canvas != null) {
+                    val dx = p2Canvas.x - p1Canvas.x
+                    val dy = p2Canvas.y - p1Canvas.y
+                    val len = hypot(dx.toDouble(), dy.toDouble()).toFloat().coerceAtLeast(1f)
+                    val unitDir = Offset(dx / len, dy / len)
+                    if (isP2Touch) Offset(-unitDir.x, -unitDir.y) else unitDir
+                } else {
+                    Offset(1f, 0f)
+                }
+                drawCalibrationDotPoint(
+                    pos = loupeCenter,
+                    style = calibrationDotStyle,
+                    color = reticleColor,
+                    shadowColor = shadowColor,
+                    direction = loupeDir
+                )
+            }
             AnalysisMode.SET_AIM_POINT -> drawAimDotPoint(pos = loupeCenter, style = aimDotStyle, color = reticleColor, shadowColor = shadowColor, isActiveGroup = true)
             AnalysisMode.MARK_IMPACTS -> drawShotDotPoint(pos = loupeCenter, style = shotDotStyle, groupColor = reticleColor, shadowColor = shadowColor, bulletRadiusPixels = 18f, isActiveGroup = true, index = 0, groupName = activeGroup?.name ?: "", textMeasurer = textMeasurer, showImpactNumbers = showImpactNumbers)
         }

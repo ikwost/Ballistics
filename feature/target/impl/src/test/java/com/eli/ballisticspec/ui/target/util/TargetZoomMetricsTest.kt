@@ -35,11 +35,13 @@ class TargetZoomMetricsTest {
     }
 
     @Test
-    fun dotScale_atMaxZoom_staysWithinPrecisionBounds() {
+    fun dotScale_atMaxZoom_growsNaturallyOnScreen() {
         val m5 = TargetZoomMetrics.of(5.0f)
-        // At 5x zoom, screen size = dotScale * 5x = 0.136 * 5 = 0.68x (~28.5px radius)
+        // At 5x zoom, screen size = dotScale * 5x = (1 / sqrt(5)) * 5 = sqrt(5) ≈ 2.236x
         val effectiveScreenScale = m5.dotScale * 5.0f
-        assertTrue(effectiveScreenScale in 0.5f..1.0f)
+        assertTrue(effectiveScreenScale in 2.0f..2.5f)
+        // In canvas coordinates, dotScale is properly reduced
+        assertTrue(m5.dotScale in 0.4f..0.5f)
     }
 
     @Test

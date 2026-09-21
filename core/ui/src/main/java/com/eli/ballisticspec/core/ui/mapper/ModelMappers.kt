@@ -186,6 +186,7 @@ val TopBarAction.title: String
 
 val CalibrationDotStyle.displayName: String
     get() = when (this) {
+        CalibrationDotStyle.CALIPER_ARROW -> "Dynamic Caliper"
         CalibrationDotStyle.PRECISION_RETICULE -> "Precision Reticle"
         CalibrationDotStyle.MINIMALIST_PIN -> "Minimalist Pin"
         CalibrationDotStyle.CORNER_BRACKETS -> "Corner Brackets"
@@ -318,11 +319,19 @@ val AngularCorrectionUnit.nameRes: Int
 val BallisticColumn.titleRes: Int
     @StringRes get() = when (this) {
         BallisticColumn.DISTANCE -> R.string.col_distance
-        BallisticColumn.ELEVATION -> R.string.col_elevation
-        BallisticColumn.SCOPE_CORRECTION -> R.string.col_scope
-        BallisticColumn.VELOCITY -> R.string.col_velocity
-        BallisticColumn.ENERGY -> R.string.col_energy
+        BallisticColumn.ELEVATION_ANGLE -> R.string.col_elevation
+        BallisticColumn.TURRET_CLICKS -> R.string.col_scope
+        BallisticColumn.WINDAGE_AVG -> R.string.turret_windage_title
+        BallisticColumn.WINDAGE_GUST -> R.string.col_windage_gust
+        BallisticColumn.MOVING_LEAD -> R.string.col_moving_lead
+        BallisticColumn.DROP_OFFSET -> R.string.col_drop_offset
+        BallisticColumn.REMAINING_VELOCITY -> R.string.col_velocity
+        BallisticColumn.MACH_NUMBER -> R.string.col_mach_number
         BallisticColumn.FLIGHT_TIME -> R.string.col_flight_time
+        BallisticColumn.ENERGY -> R.string.col_energy
+        BallisticColumn.HIT_PROBABILITY -> R.string.col_hit_probability
+        BallisticColumn.DANGER_SPACE -> R.string.col_danger_space
+        BallisticColumn.MAX_ORDINATE -> R.string.peak_apex
     }
 
 val AmmoTrajectoryPreset.nameRes: Int

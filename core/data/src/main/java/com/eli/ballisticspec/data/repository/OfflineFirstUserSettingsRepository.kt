@@ -147,7 +147,7 @@ private val Context.settingsDataStore: DataStore<UserSettings> by dataStore(
                         ?: listOf(TopBarAction.PHOTO_DROPDOWN, TopBarAction.BALLISTIC_TABLE, TopBarAction.GRID_TOGGLE)
                 }
 
-                val calibrationStyle = sharedPrefs.getEnum("calibration_dot_style", CalibrationDotStyle.PRECISION_RETICULE)
+                val calibrationStyle = sharedPrefs.getEnum("calibration_dot_style", CalibrationDotStyle.CALIPER_ARROW)
                 val calibrationColor = sharedPrefs.getEnum("calibration_dot_color", DotColorPreset.ELECTRIC_BLUE)
                 val aimStyle = sharedPrefs.getEnum("aim_dot_style", AimDotStyle.SCOPE_DIAMOND)
                 val aimColor = sharedPrefs.getEnum("aim_dot_color", DotColorPreset.AMBER_GOLD)

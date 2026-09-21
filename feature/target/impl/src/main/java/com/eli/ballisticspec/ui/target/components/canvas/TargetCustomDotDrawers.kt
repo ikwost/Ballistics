@@ -25,10 +25,61 @@ fun DrawScope.drawCalibrationDotPoint(
     style: CalibrationDotStyle,
     color: Color,
     shadowColor: Color,
-    scale: Float = 1.0f
+    scale: Float = 1.0f,
+    direction: Offset = Offset(1f, 0f)
 ) {
     val s = scale.coerceIn(0.05f, 2.0f)
     when (style) {
+        CalibrationDotStyle.CALIPER_ARROW -> {
+            val dirLen = kotlin.math.hypot(direction.x.toDouble(), direction.y.toDouble()).toFloat()
+            val dir = if (dirLen > 0.001f) {
+                Offset(direction.x / dirLen, direction.y / dirLen)
+            } else {
+                Offset(1f, 0f)
+            }
+            val perp = Offset(-dir.y, dir.x)
+
+            val datumLen = 44f * s
+            val gap = 5f * s
+            val arrowLen = 26f * s
+            val arrowHalfW = 18f * s
+            val tailLen = 20f * s
+            val rCenter = (2.5f * s).coerceAtLeast(1.2f)
+            val rCenterShadow = (4.5f * s).coerceAtLeast(1.8f)
+
+            val sw = (3.5f * s).coerceAtLeast(0.8f)
+            val swShadow = (5.5f * s).coerceAtLeast(1.2f)
+            val swLine = (2.5f * s).coerceAtLeast(0.8f)
+            val swLineShadow = (4.5f * s).coerceAtLeast(1.0f)
+
+            val apex = pos - dir * (gap * 0.8f)
+            val wing1 = apex - dir * arrowLen + perp * arrowHalfW
+            val wing2 = apex - dir * arrowLen - perp * arrowHalfW
+            val tailStart = apex - dir * (arrowLen + tailLen)
+            val arrowBaseCenter = apex - dir * arrowLen
+
+            val arrowPath = Path().apply {
+                moveTo(wing1.x, wing1.y)
+                lineTo(apex.x, apex.y)
+                lineTo(wing2.x, wing2.y)
+                close()
+            }
+
+            // Shadow pass
+            drawLine(color = shadowColor, start = pos - perp * datumLen, end = pos - perp * gap, strokeWidth = swShadow)
+            drawLine(color = shadowColor, start = pos + perp * gap, end = pos + perp * datumLen, strokeWidth = swShadow)
+            drawLine(color = shadowColor, start = tailStart, end = arrowBaseCenter, strokeWidth = swLineShadow)
+            drawPath(path = arrowPath, color = shadowColor, style = Stroke(width = swShadow))
+            drawPath(path = arrowPath, color = shadowColor)
+            drawCircle(color = shadowColor, radius = rCenterShadow, center = pos)
+
+            // Color pass
+            drawLine(color = color, start = pos - perp * datumLen, end = pos - perp * gap, strokeWidth = sw)
+            drawLine(color = color, start = pos + perp * gap, end = pos + perp * datumLen, strokeWidth = sw)
+            drawLine(color = color, start = tailStart, end = arrowBaseCenter, strokeWidth = swLine)
+            drawPath(path = arrowPath, color = color)
+            drawCircle(color = color, radius = rCenter, center = pos)
+        }
         CalibrationDotStyle.PRECISION_RETICULE -> {
             val r1 = 42f * s
             val r2 = 18f * s

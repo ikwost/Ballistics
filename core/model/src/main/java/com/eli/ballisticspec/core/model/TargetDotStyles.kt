@@ -4,6 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class CalibrationDotStyle {
+    CALIPER_ARROW,
     PRECISION_RETICULE,
     MINIMALIST_PIN,
     CORNER_BRACKETS,

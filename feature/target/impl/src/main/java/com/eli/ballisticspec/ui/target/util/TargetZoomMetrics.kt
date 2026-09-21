@@ -19,13 +19,18 @@ data class TargetZoomMetrics(
     /**
      * Adaptive scale factor for annotation dots (calibration, aim points, shot markers, MPI).
      *
-     * - At 1.0x: 1.0f (full 42px touch-friendly base size)
-     * - At 2.0x: ~0.46f (results in ~38.6px on screen)
-     * - At 3.0x: ~0.28f (results in ~35.2px on screen)
-     * - At 5.0x: ~0.136f (results in ~28.5px on screen with 3.5px center point for precision alignment)
+     * Uses proportional growth (Natural Reticle Model):
+     * As the canvas magnifies by `zoomScale`, the dot in canvas coordinates scales by `1.0f / sqrt(zoomScale)`.
+     * On the physical screen, the dot grows gently proportional to `sqrt(zoomScale)` so it matches
+     * enlarged target features (ruler tick marks, bullet holes) without becoming oversized.
+     *
+     * - At 1.0x: 1.00f (100% base size on screen)
+     * - At 2.0x: ~0.71f in canvas (results in ~1.41x on screen)
+     * - At 3.0x: ~0.58f in canvas (results in ~1.73x on screen)
+     * - At 5.0x: ~0.45f in canvas (results in ~2.24x on screen)
      */
     val dotScale: Float = if (zoomScale > 1.0f) {
-        ((1.0f / zoomScale) * (1.0f - 0.08f * (zoomScale - 1.0f))).coerceIn(0.68f / zoomScale, 1.0f)
+        (1.0f / kotlin.math.sqrt(zoomScale.toDouble()).toFloat())
     } else {
         1.0f
     }

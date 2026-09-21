@@ -11,7 +11,7 @@ import com.eli.ballisticspec.core.model.ShotDotStyle
  */
 @Immutable
 data class TargetCanvasStyling(
-    val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.PRECISION_RETICULE,
+    val calibrationDotStyle: CalibrationDotStyle = CalibrationDotStyle.CALIPER_ARROW,
     val calibrationDotColorHex: Long? = null,
     val aimDotStyle: AimDotStyle = AimDotStyle.SCOPE_DIAMOND,
     val aimDotColorHex: Long? = null,
