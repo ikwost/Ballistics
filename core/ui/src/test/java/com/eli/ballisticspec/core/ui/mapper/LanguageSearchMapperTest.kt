@@ -124,6 +124,48 @@ class LanguageSearchMapperTest {
 
         // Iran -> Persian
         assertTrue(AppLanguage.PERSIAN.matchesLanguageSearch("Iran"))
+
+        // Pakistan -> Urdu
+        assertTrue(AppLanguage.URDU.matchesLanguageSearch("Pakistan"))
+
+        // South Africa / Namibia -> Afrikaans
+        assertTrue(AppLanguage.AFRIKAANS.matchesLanguageSearch("South Africa"))
+        assertTrue(AppLanguage.AFRIKAANS.matchesLanguageSearch("Namibia"))
+
+        // Slovakia -> Slovak
+        assertTrue(AppLanguage.SLOVAK.matchesLanguageSearch("Slovakia"))
+
+        // Croatia -> Croatian
+        assertTrue(AppLanguage.CROATIAN.matchesLanguageSearch("Croatia"))
+
+        // Serbia -> Serbian
+        assertTrue(AppLanguage.SERBIAN.matchesLanguageSearch("Serbia"))
+
+        // Bulgaria -> Bulgarian
+        assertTrue(AppLanguage.BULGARIAN.matchesLanguageSearch("Bulgaria"))
+
+        // Slovenia -> Slovenian
+        assertTrue(AppLanguage.SLOVENIAN.matchesLanguageSearch("Slovenia"))
+
+        // Lithuania -> Lithuanian
+        assertTrue(AppLanguage.LITHUANIAN.matchesLanguageSearch("Lithuania"))
+
+        // Latvia -> Latvian
+        assertTrue(AppLanguage.LATVIAN.matchesLanguageSearch("Latvia"))
+
+        // Estonia -> Estonian
+        assertTrue(AppLanguage.ESTONIAN.matchesLanguageSearch("Estonia"))
+
+        // Catalonia / Andorra -> Catalan
+        assertTrue(AppLanguage.CATALAN.matchesLanguageSearch("Catalonia"))
+        assertTrue(AppLanguage.CATALAN.matchesLanguageSearch("Andorra"))
+
+        // Kenya / Tanzania -> Swahili
+        assertTrue(AppLanguage.SWAHILI.matchesLanguageSearch("Kenya"))
+        assertTrue(AppLanguage.SWAHILI.matchesLanguageSearch("Tanzania"))
+
+        // Kazakhstan -> Kazakh
+        assertTrue(AppLanguage.KAZAKH.matchesLanguageSearch("Kazakhstan"))
     }
 
     @Test
@@ -168,6 +210,26 @@ class LanguageSearchMapperTest {
         assertTrue(AppLanguage.FILIPINO.matchesLanguageSearch("Tagalog"))
         assertTrue(AppLanguage.BENGALI.matchesLanguageSearch("বাংলা"))
         assertTrue(AppLanguage.PERSIAN.matchesLanguageSearch("فارسی"))
+        assertTrue(AppLanguage.URDU.matchesLanguageSearch("اردو"))
+        assertTrue(AppLanguage.AFRIKAANS.matchesLanguageSearch("Afrikaans"))
+        assertTrue(AppLanguage.SLOVAK.matchesLanguageSearch("Slovenčina"))
+        assertTrue(AppLanguage.CROATIAN.matchesLanguageSearch("Hrvatski"))
+        assertTrue(AppLanguage.SERBIAN.matchesLanguageSearch("Српски"))
+        assertTrue(AppLanguage.BULGARIAN.matchesLanguageSearch("Български"))
+        assertTrue(AppLanguage.SLOVENIAN.matchesLanguageSearch("Slovenščina"))
+        assertTrue(AppLanguage.LITHUANIAN.matchesLanguageSearch("Lietuvių"))
+        assertTrue(AppLanguage.LATVIAN.matchesLanguageSearch("Latviešu"))
+        assertTrue(AppLanguage.ESTONIAN.matchesLanguageSearch("Eesti"))
+        assertTrue(AppLanguage.CATALAN.matchesLanguageSearch("Català"))
+        assertTrue(AppLanguage.MARATHI.matchesLanguageSearch("मराठी"))
+        assertTrue(AppLanguage.TELUGU.matchesLanguageSearch("తెలుగు"))
+        assertTrue(AppLanguage.TAMIL.matchesLanguageSearch("தமிழ்"))
+        assertTrue(AppLanguage.GUJARATI.matchesLanguageSearch("ગુજરાતી"))
+        assertTrue(AppLanguage.KANNADA.matchesLanguageSearch("ಕನ್ನಡ"))
+        assertTrue(AppLanguage.PUNJABI.matchesLanguageSearch("ਪੰਜਾਬੀ"))
+        assertTrue(AppLanguage.MALAYALAM.matchesLanguageSearch("മലയാളം"))
+        assertTrue(AppLanguage.SWAHILI.matchesLanguageSearch("Kiswahili"))
+        assertTrue(AppLanguage.KAZAKH.matchesLanguageSearch("Қазақша"))
     }
 
     @Test
@@ -227,6 +289,18 @@ class LanguageSearchMapperTest {
         assertTrue(AppLanguage.FILIPINO.matchesLanguageSearch("PH"))
         assertTrue(AppLanguage.BENGALI.matchesLanguageSearch("BD"))
         assertTrue(AppLanguage.PERSIAN.matchesLanguageSearch("IR"))
+        assertTrue(AppLanguage.URDU.matchesLanguageSearch("PK"))
+        assertTrue(AppLanguage.AFRIKAANS.matchesLanguageSearch("ZA"))
+        assertTrue(AppLanguage.SLOVAK.matchesLanguageSearch("SK"))
+        assertTrue(AppLanguage.CROATIAN.matchesLanguageSearch("HR"))
+        assertTrue(AppLanguage.SERBIAN.matchesLanguageSearch("RS"))
+        assertTrue(AppLanguage.BULGARIAN.matchesLanguageSearch("BG"))
+        assertTrue(AppLanguage.SLOVENIAN.matchesLanguageSearch("SI"))
+        assertTrue(AppLanguage.LITHUANIAN.matchesLanguageSearch("LT"))
+        assertTrue(AppLanguage.LATVIAN.matchesLanguageSearch("LV"))
+        assertTrue(AppLanguage.ESTONIAN.matchesLanguageSearch("EE"))
+        assertTrue(AppLanguage.SWAHILI.matchesLanguageSearch("KE"))
+        assertTrue(AppLanguage.KAZAKH.matchesLanguageSearch("KZ"))
     }
 
     @Test

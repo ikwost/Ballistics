@@ -53,7 +53,27 @@ enum class AppLanguage(val code: String) {
     MALAY("ms"),
     FILIPINO("fil"),
     BENGALI("bn"),
-    PERSIAN("fa");
+    PERSIAN("fa"),
+    URDU("ur"),
+    AFRIKAANS("af"),
+    SLOVAK("sk"),
+    CROATIAN("hr"),
+    SERBIAN("sr"),
+    BULGARIAN("bg"),
+    SLOVENIAN("sl"),
+    LITHUANIAN("lt"),
+    LATVIAN("lv"),
+    ESTONIAN("et"),
+    CATALAN("ca"),
+    MARATHI("mr"),
+    TELUGU("te"),
+    TAMIL("ta"),
+    GUJARATI("gu"),
+    KANNADA("kn"),
+    PUNJABI("pa"),
+    MALAYALAM("ml"),
+    SWAHILI("sw"),
+    KAZAKH("kk");
 
     companion object {
         @Deprecated("Use ENGLISH_US or ENGLISH_UK", ReplaceWith("AppLanguage.ENGLISH_US"))

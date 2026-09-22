@@ -195,6 +195,87 @@ val AppLanguage.searchKeywords: List<String>
             "فارسی", "Persian", "Farsi", "parsi", "fa", "fas", "per", "fa-ir",
             "ایران", "Iran", "IR", "IRN"
         )
+        AppLanguage.URDU -> listOf(
+            "اردو", "Urdu", "ur", "urd", "ur-pk", "ur-in",
+            "پاکستان", "Pakistan", "PK", "PAK", "Hindustan", "India"
+        )
+        AppLanguage.AFRIKAANS -> listOf(
+            "Afrikaans", "af", "afr", "af-za", "af-na",
+            "Suid-Afrika", "South Africa", "Namibia", "Namibië", "ZA", "ZAF", "NA", "NAM"
+        )
+        AppLanguage.SLOVAK -> listOf(
+            "Slovenčina", "Slovencina", "Slovak", "sk", "slk", "slo", "sk-sk",
+            "Slovensko", "Slovakia", "Slovak Republic", "SK", "SVK"
+        )
+        AppLanguage.CROATIAN -> listOf(
+            "Hrvatski", "Croatian", "hr", "hrv", "cro", "hr-hr",
+            "Hrvatska", "Croatia", "HR", "HRV"
+        )
+        AppLanguage.SERBIAN -> listOf(
+            "Српски", "Srpski", "Serbian", "sr", "srp", "ser", "sr-rs",
+            "Србија", "Srbija", "Serbia", "RS", "SRB"
+        )
+        AppLanguage.BULGARIAN -> listOf(
+            "Български", "Balgarski", "Bulgarian", "bg", "bul", "bg-bg",
+            "България", "Bulgaria", "BG", "BGR"
+        )
+        AppLanguage.SLOVENIAN -> listOf(
+            "Slovenščina", "Slovenscina", "Slovenian", "Slovene", "sl", "slv", "sl-si",
+            "Slovenija", "Slovenia", "SI", "SVN"
+        )
+        AppLanguage.LITHUANIAN -> listOf(
+            "Lietuvių", "Lietuviu", "Lithuanian", "lt", "lit", "lt-lt",
+            "Lietuva", "Lithuania", "LT", "LTU"
+        )
+        AppLanguage.LATVIAN -> listOf(
+            "Latviešu", "Latviesu", "Latvian", "lv", "lav", "lv-lv",
+            "Latvija", "Latvia", "LV", "LVA"
+        )
+        AppLanguage.ESTONIAN -> listOf(
+            "Eesti", "Estonian", "et", "est", "et-ee",
+            "Eesti", "Estonia", "EE", "EST"
+        )
+        AppLanguage.CATALAN -> listOf(
+            "Català", "Catala", "Catalan", "ca", "cat", "ca-es", "ca-ad",
+            "Catalunya", "Catalonia", "Andorra", "València", "Valencia", "Illes Balears", "Balearic Islands", "Spain", "España",
+            "AD", "AND", "ES", "ESP"
+        )
+        AppLanguage.MARATHI -> listOf(
+            "मराठी", "Marathi", "mr", "mar", "mr-in",
+            "महाराष्ट्र", "Maharashtra", "Mumbai", "भारत", "India", "IN", "IND"
+        )
+        AppLanguage.TELUGU -> listOf(
+            "తెలుగు", "Telugu", "te", "tel", "te-in",
+            "ఆంధ్రప్రదేశ్", "Andhra Pradesh", "తెలంగాణ", "Telangana", "Hyderabad", "भारत", "India", "IN", "IND"
+        )
+        AppLanguage.TAMIL -> listOf(
+            "தமிழ்", "Tamil", "ta", "tam", "ta-in", "ta-lk", "ta-sg", "ta-my",
+            "தமிழ்நாடு", "Tamil Nadu", "Sri Lanka", "Singapore", "Malaysia", "भारत", "India", "IN", "IND", "SG", "SGP", "LK", "LKA"
+        )
+        AppLanguage.GUJARATI -> listOf(
+            "ગુજરાતી", "Gujarati", "gu", "guj", "gu-in",
+            "ગુજરાત", "Gujarat", "Ahmedabad", "भारत", "India", "IN", "IND"
+        )
+        AppLanguage.KANNADA -> listOf(
+            "ಕನ್ನಡ", "Kannada", "kn", "kan", "kn-in",
+            "ಕರ್ನಾಟಕ", "Karnataka", "Bengaluru", "Bangalore", "भारत", "India", "IN", "IND"
+        )
+        AppLanguage.PUNJABI -> listOf(
+            "ਪੰਜਾਬੀ", "Punjabi", "Panjabi", "pa", "pan", "pa-in", "pa-pk",
+            "ਪੰਜਾਬ", "Punjab", "भारत", "India", "Pakistan", "IN", "IND", "PK", "PAK"
+        )
+        AppLanguage.MALAYALAM -> listOf(
+            "മലയാളം", "Malayalam", "ml", "mal", "ml-in",
+            "കേരളം", "Kerala", "भारत", "India", "IN", "IND"
+        )
+        AppLanguage.SWAHILI -> listOf(
+            "Kiswahili", "Swahili", "sw", "swa", "sw-ke", "sw-tz", "sw-ug",
+            "Kenya", "Tanzania", "Uganda", "Rwanda", "KE", "KEN", "TZ", "TZA", "UG", "UGA"
+        )
+        AppLanguage.KAZAKH -> listOf(
+            "Қазақша", "Qazaqsha", "Kazakh", "kk", "kaz", "kk-kz",
+            "Қазақстан", "Kazakhstan", "KZ", "KAZ"
+        )
     }
 
 /**

@@ -115,7 +115,51 @@ class AppLanguageModelTest {
         val nonSystemLanguages = AppLanguage.entries.filter { it != AppLanguage.SYSTEM }
         val distinctCodes = nonSystemLanguages.map { it.code }.toSet()
         assertEquals(nonSystemLanguages.size, distinctCodes.size)
-        // 1 (System) + 2 (en-US, en-GB) + 17 (other existing) + 15 (added) + 6 (Arabic regional) = 41 entries
-        assertEquals(41, AppLanguage.entries.size)
+        // 1 (System) + 2 (en-US, en-GB) + 17 (other existing) + 15 (added) + 6 (Arabic regional) + 20 (high-market added) = 61 entries
+        assertEquals(61, AppLanguage.entries.size)
+    }
+
+    @Test
+    fun `AppLanguage fromCode parses 20 new high-market languages and regional aliases`() {
+        assertEquals(AppLanguage.URDU, AppLanguage.fromCode("ur"))
+        assertEquals(AppLanguage.URDU, AppLanguage.fromCode("ur-PK"))
+        assertEquals(AppLanguage.AFRIKAANS, AppLanguage.fromCode("af"))
+        assertEquals(AppLanguage.AFRIKAANS, AppLanguage.fromCode("af-ZA"))
+        assertEquals(AppLanguage.SLOVAK, AppLanguage.fromCode("sk"))
+        assertEquals(AppLanguage.SLOVAK, AppLanguage.fromCode("sk-SK"))
+        assertEquals(AppLanguage.CROATIAN, AppLanguage.fromCode("hr"))
+        assertEquals(AppLanguage.CROATIAN, AppLanguage.fromCode("hr-HR"))
+        assertEquals(AppLanguage.SERBIAN, AppLanguage.fromCode("sr"))
+        assertEquals(AppLanguage.SERBIAN, AppLanguage.fromCode("sr-RS"))
+        assertEquals(AppLanguage.BULGARIAN, AppLanguage.fromCode("bg"))
+        assertEquals(AppLanguage.BULGARIAN, AppLanguage.fromCode("bg-BG"))
+        assertEquals(AppLanguage.SLOVENIAN, AppLanguage.fromCode("sl"))
+        assertEquals(AppLanguage.SLOVENIAN, AppLanguage.fromCode("sl-SI"))
+        assertEquals(AppLanguage.LITHUANIAN, AppLanguage.fromCode("lt"))
+        assertEquals(AppLanguage.LITHUANIAN, AppLanguage.fromCode("lt-LT"))
+        assertEquals(AppLanguage.LATVIAN, AppLanguage.fromCode("lv"))
+        assertEquals(AppLanguage.LATVIAN, AppLanguage.fromCode("lv-LV"))
+        assertEquals(AppLanguage.ESTONIAN, AppLanguage.fromCode("et"))
+        assertEquals(AppLanguage.ESTONIAN, AppLanguage.fromCode("et-EE"))
+        assertEquals(AppLanguage.CATALAN, AppLanguage.fromCode("ca"))
+        assertEquals(AppLanguage.CATALAN, AppLanguage.fromCode("ca-ES"))
+        assertEquals(AppLanguage.MARATHI, AppLanguage.fromCode("mr"))
+        assertEquals(AppLanguage.MARATHI, AppLanguage.fromCode("mr-IN"))
+        assertEquals(AppLanguage.TELUGU, AppLanguage.fromCode("te"))
+        assertEquals(AppLanguage.TELUGU, AppLanguage.fromCode("te-IN"))
+        assertEquals(AppLanguage.TAMIL, AppLanguage.fromCode("ta"))
+        assertEquals(AppLanguage.TAMIL, AppLanguage.fromCode("ta-IN"))
+        assertEquals(AppLanguage.GUJARATI, AppLanguage.fromCode("gu"))
+        assertEquals(AppLanguage.GUJARATI, AppLanguage.fromCode("gu-IN"))
+        assertEquals(AppLanguage.KANNADA, AppLanguage.fromCode("kn"))
+        assertEquals(AppLanguage.KANNADA, AppLanguage.fromCode("kn-IN"))
+        assertEquals(AppLanguage.PUNJABI, AppLanguage.fromCode("pa"))
+        assertEquals(AppLanguage.PUNJABI, AppLanguage.fromCode("pa-IN"))
+        assertEquals(AppLanguage.MALAYALAM, AppLanguage.fromCode("ml"))
+        assertEquals(AppLanguage.MALAYALAM, AppLanguage.fromCode("ml-IN"))
+        assertEquals(AppLanguage.SWAHILI, AppLanguage.fromCode("sw"))
+        assertEquals(AppLanguage.SWAHILI, AppLanguage.fromCode("sw-KE"))
+        assertEquals(AppLanguage.KAZAKH, AppLanguage.fromCode("kk"))
+        assertEquals(AppLanguage.KAZAKH, AppLanguage.fromCode("kk-KZ"))
     }
 }

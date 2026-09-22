@@ -746,4 +746,9 @@
     <string name="hud_hold_precision_label">Hold Precision</string>
     <string name="hud_hold_precision_precise">Precise (2 Decimals)</string>
     <string name="hud_hold_precision_rounded">Rounded (Nearest Click)</string>
+    <!-- Master Plan 6 Hardware, Chrono & E-Dope Strings -->
+    <string name="chrono_use_last_shot">USE LAST SHOT</string>
+    <string name="chrono_use_average">USE AVERAGE</string>
+    <string name="edope_export_nfc">Write to E-Dope NFC</string>
+    <string name="voice_announce_shot_velocity">Voice Announce Velocity</string>
 </resources>
