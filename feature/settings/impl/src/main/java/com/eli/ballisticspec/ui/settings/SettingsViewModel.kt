@@ -117,6 +117,17 @@ class SettingsViewModel(
                     }
                 }
             }
+            is SettingsUiAction.SelectBulletWeightUnit -> updateSettings { it.copy(bulletWeightUnit = action.bulletWeightUnit) }
+            is SettingsUiAction.SelectTemperatureUnit -> updateSettings { it.copy(temperatureUnit = action.temperatureUnit) }
+            is SettingsUiAction.SelectPressureUnit -> updateSettings { it.copy(pressureUnit = action.pressureUnit) }
+            is SettingsUiAction.SelectAltitudeUnit -> updateSettings { it.copy(altitudeUnit = action.altitudeUnit) }
+            is SettingsUiAction.SelectWindSpeedUnit -> updateSettings { it.copy(windSpeedUnit = action.windSpeedUnit) }
+            is SettingsUiAction.SelectEnergyUnit -> updateSettings { it.copy(energyUnit = action.energyUnit) }
+            is SettingsUiAction.SelectBulletDimensionUnit -> updateSettings { it.copy(bulletDimensionUnit = action.bulletDimensionUnit) }
+            is SettingsUiAction.SelectWindReferenceMode -> updateSettings { it.copy(windReference = action.windReference) }
+            is SettingsUiAction.SelectTargetDesignationMode -> updateSettings { it.copy(targetDesignation = action.targetDesignation) }
+            is SettingsUiAction.SelectHoldIndicatorStyle -> updateSettings { it.copy(holdIndicatorStyle = action.holdIndicatorStyle) }
+            is SettingsUiAction.SelectHoldPrecision -> updateSettings { it.copy(holdPrecision = action.holdPrecision) }
             is SettingsUiAction.ToggleHideInlineMetricButtons -> updateSettings { it.copy(hideInlineMetricButtons = action.hide) }
             is SettingsUiAction.UpdateVisibleTopBarActions -> {
                 updateSettings { it.copy(visibleTopBarActions = action.actions) }

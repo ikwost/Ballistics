@@ -7,6 +7,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
 import com.eli.ballisticspec.core.model.CaliberPreset
@@ -33,6 +34,10 @@ fun BallisticOpticsMountingSection(
     onTurretSelected: (TurretIncrement) -> Unit,
     selectedRiser: RiserPreset,
     onRiserSelected: (RiserPreset) -> Unit,
+    ssfElevation: String = "1.0000",
+    onSsfElevationChange: (String) -> Unit = {},
+    ssfWindage: String = "1.0000",
+    onSsfWindageChange: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     onInfoClick: (() -> Unit)? = null
 ) {
@@ -89,6 +94,30 @@ fun BallisticOpticsMountingSection(
                 }
             },
             explanation = ParameterExplanations.RISER_HEIGHT,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        BallisticSpecTextField(
+            value = ssfElevation,
+            onValueChange = onSsfElevationChange,
+            label = stringResource(R.string.ssf_elevation_label),
+            isNumericOnly = true,
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal,
+                imeAction = androidx.compose.ui.text.input.ImeAction.Next
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        BallisticSpecTextField(
+            value = ssfWindage,
+            onValueChange = onSsfWindageChange,
+            label = stringResource(R.string.ssf_windage_label),
+            isNumericOnly = true,
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal,
+                imeAction = androidx.compose.ui.text.input.ImeAction.Done
+            ),
             modifier = Modifier.fillMaxWidth()
         )
     }

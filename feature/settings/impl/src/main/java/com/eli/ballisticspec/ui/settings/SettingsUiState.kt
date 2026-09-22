@@ -2,19 +2,30 @@ package com.eli.ballisticspec.ui.settings
 
 import androidx.compose.runtime.Immutable
 import com.eli.ballisticspec.core.model.AimDotStyle
+import com.eli.ballisticspec.core.model.AltitudeUnit
 import com.eli.ballisticspec.core.model.AppLanguage
+import com.eli.ballisticspec.core.model.BulletDimensionUnit
+import com.eli.ballisticspec.core.model.BulletWeightUnit
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.DotColorPreset
+import com.eli.ballisticspec.core.model.EnergyUnit
+import com.eli.ballisticspec.core.model.HoldIndicatorStyle
+import com.eli.ballisticspec.core.model.HoldPrecision
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.MoaDotStyle
+import com.eli.ballisticspec.core.model.PressureUnit
 import com.eli.ballisticspec.core.model.ShotDotStyle
+import com.eli.ballisticspec.core.model.TargetDesignationMode
+import com.eli.ballisticspec.core.model.TemperatureUnit
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.TopBarAction
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.VelocityUnit
+import com.eli.ballisticspec.core.model.WindReferenceMode
+import com.eli.ballisticspec.core.model.WindSpeedUnit
 import com.eli.ballisticspec.core.ui.UserMessage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -73,6 +84,17 @@ sealed interface SettingsUiAction {
     data class SelectDistanceUnit(val distanceUnit: DistanceUnit) : SettingsUiAction
     data class SelectTurretIncrement(val turretIncrement: TurretIncrement) : SettingsUiAction
     data class SelectVelocityUnit(val velocityUnit: VelocityUnit) : SettingsUiAction
+    data class SelectBulletWeightUnit(val bulletWeightUnit: BulletWeightUnit) : SettingsUiAction
+    data class SelectTemperatureUnit(val temperatureUnit: TemperatureUnit) : SettingsUiAction
+    data class SelectPressureUnit(val pressureUnit: PressureUnit) : SettingsUiAction
+    data class SelectAltitudeUnit(val altitudeUnit: AltitudeUnit) : SettingsUiAction
+    data class SelectWindSpeedUnit(val windSpeedUnit: WindSpeedUnit) : SettingsUiAction
+    data class SelectEnergyUnit(val energyUnit: EnergyUnit) : SettingsUiAction
+    data class SelectBulletDimensionUnit(val bulletDimensionUnit: BulletDimensionUnit) : SettingsUiAction
+    data class SelectWindReferenceMode(val windReference: WindReferenceMode) : SettingsUiAction
+    data class SelectTargetDesignationMode(val targetDesignation: TargetDesignationMode) : SettingsUiAction
+    data class SelectHoldIndicatorStyle(val holdIndicatorStyle: HoldIndicatorStyle) : SettingsUiAction
+    data class SelectHoldPrecision(val holdPrecision: HoldPrecision) : SettingsUiAction
     data class ToggleHideInlineMetricButtons(val hide: Boolean) : SettingsUiAction
     data class UpdateVisibleTopBarActions(val actions: List<TopBarAction>) : SettingsUiAction
     data class SelectCalibrationDotStyle(val style: CalibrationDotStyle) : SettingsUiAction

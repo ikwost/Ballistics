@@ -2,7 +2,9 @@ package com.eli.ballisticspec.ui.favorites.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
@@ -17,9 +19,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSection
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun BallisticSniperZeroSection(
@@ -50,6 +54,14 @@ fun BallisticSniperZeroSection(
     zeroOffsetWindageCm: String,
     onZeroOffsetWindageChange: (String) -> Unit,
     zeroOffsetWindageErrorMessage: String? = null,
+    zeroHeightInches: String = "0.0",
+    onZeroHeightChange: (String) -> Unit = {},
+    zeroHeightDirection: com.eli.ballisticspec.core.model.VerticalDirection = com.eli.ballisticspec.core.model.VerticalDirection.UP,
+    onZeroHeightDirectionChange: (com.eli.ballisticspec.core.model.VerticalDirection) -> Unit = {},
+    zeroOffsetInches: String = "0.0",
+    onZeroOffsetChange: (String) -> Unit = {},
+    zeroOffsetDirection: com.eli.ballisticspec.core.model.HorizontalDirection = com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT,
+    onZeroOffsetDirectionChange: (com.eli.ballisticspec.core.model.HorizontalDirection) -> Unit = {},
     modifier: Modifier = Modifier,
     onInfoClick: (() -> Unit)? = null
 ) {
@@ -167,6 +179,78 @@ fun BallisticSniperZeroSection(
                 text = stringResource(R.string.zero_offsets_header),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary
+            )
+
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.zero_height_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                BallisticSpecSegmentedControl(
+                    items = persistentListOf(
+                        com.eli.ballisticspec.core.model.VerticalDirection.UP,
+                        com.eli.ballisticspec.core.model.VerticalDirection.DOWN
+                    ),
+                    selectedIndex = if (zeroHeightDirection == com.eli.ballisticspec.core.model.VerticalDirection.DOWN) 1 else 0,
+                    itemLabel = { dir ->
+                        if (dir == com.eli.ballisticspec.core.model.VerticalDirection.DOWN) stringResource(R.string.direction_down)
+                        else stringResource(R.string.direction_up)
+                    },
+                    onItemSelected = { index ->
+                        onZeroHeightDirectionChange(
+                            if (index == 1) com.eli.ballisticspec.core.model.VerticalDirection.DOWN
+                            else com.eli.ballisticspec.core.model.VerticalDirection.UP
+                        )
+                    }
+                )
+            }
+
+            BallisticSpecTextField(
+                value = zeroHeightInches,
+                onValueChange = onZeroHeightChange,
+                label = stringResource(R.string.zero_height_label),
+                unit = "in",
+                isNumericOnly = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.zero_offset_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                BallisticSpecSegmentedControl(
+                    items = persistentListOf(
+                        com.eli.ballisticspec.core.model.HorizontalDirection.LEFT,
+                        com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT
+                    ),
+                    selectedIndex = if (zeroOffsetDirection == com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT) 1 else 0,
+                    itemLabel = { dir ->
+                        if (dir == com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT) stringResource(R.string.direction_right)
+                        else stringResource(R.string.direction_left)
+                    },
+                    onItemSelected = { index ->
+                        onZeroOffsetDirectionChange(
+                            if (index == 1) com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT
+                            else com.eli.ballisticspec.core.model.HorizontalDirection.LEFT
+                        )
+                    }
+                )
+            }
+
+            BallisticSpecTextField(
+                value = zeroOffsetInches,
+                onValueChange = onZeroOffsetChange,
+                label = stringResource(R.string.zero_offset_label),
+                unit = "in",
+                isNumericOnly = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
+                modifier = Modifier.fillMaxWidth()
             )
 
             BallisticSpecTextField(

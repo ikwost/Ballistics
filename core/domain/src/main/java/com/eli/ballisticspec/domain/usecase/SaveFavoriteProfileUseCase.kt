@@ -98,7 +98,18 @@ class SaveFavoriteProfileUseCase(
             zeroOffsetWindageMeters = input.zeroOffsetWindageMeters,
             zeroingLevelName = input.zeroingLevelName,
             zeroTemperatureCelsius = input.zeroTemperatureCelsius,
-            zeroPressureHpa = input.zeroPressureHpa
+            zeroPressureHpa = input.zeroPressureHpa,
+            mvTempTable = input.mvTempTable,
+            isMvTempTableEnabled = input.isMvTempTableEnabled,
+            twistDirectionName = input.twistDirectionName,
+            barrelTwistInches = input.barrelTwistInches,
+            bulletLengthInches = input.bulletLengthInches,
+            zeroHeightInches = input.zeroHeightInches,
+            zeroHeightDirectionName = input.zeroHeightDirectionName,
+            zeroOffsetInches = input.zeroOffsetInches,
+            zeroOffsetDirectionName = input.zeroOffsetDirectionName,
+            ssfElevation = input.ssfElevation,
+            ssfWindage = input.ssfWindage
         )
 
         val saveResult = repository.saveShootingProfile(profile)

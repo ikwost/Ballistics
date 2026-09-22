@@ -18,8 +18,11 @@ import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.model.defaultDistanceUnit
 import com.eli.ballisticspec.core.model.defaultScaleUnit
 import com.eli.ballisticspec.core.model.isMetric
+import com.eli.ballisticspec.core.model.twistDirection
 import com.eli.ballisticspec.core.model.unitSystem
 import com.eli.ballisticspec.core.model.velocityUnit
+import com.eli.ballisticspec.core.model.zeroHeightDirection
+import com.eli.ballisticspec.core.model.zeroOffsetDirection
 import com.eli.ballisticspec.core.ui.savedStateJson
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import com.eli.ballisticspec.ui.favorites.util.ProfileFormSnapshot
@@ -53,7 +56,18 @@ data class ProfileFormDraft(
     val unitSymbol: String = "",
     val notes: String = "",
     val selectedImageUri: String? = null,
-    val isModified: Boolean = false
+    val isModified: Boolean = false,
+    val mvTempTable: List<com.eli.ballisticspec.core.model.MvTempNode> = emptyList(),
+    val isMvTempTableEnabled: Boolean = false,
+    val twistDirectionName: String = "RIGHT_HAND",
+    val barrelTwistInches: String = "10.0",
+    val bulletLengthInches: String = "1.25",
+    val zeroHeightInches: String = "0.0",
+    val zeroHeightDirectionName: String = "UP",
+    val zeroOffsetInches: String = "0.0",
+    val zeroOffsetDirectionName: String = "RIGHT",
+    val ssfElevation: String = "1.0000",
+    val ssfWindage: String = "1.0000"
 )
 
 class AddEditProfileViewModel(
@@ -68,6 +82,32 @@ class AddEditProfileViewModel(
     private var isInitialized = false
     private var currentLoadedProfileId: String? = null
     private val pendingImageDeletions = Collections.synchronizedList(mutableListOf<String>())
+
+    private fun calculateStability(
+        bulletGrain: String,
+        caliberPreset: CaliberPreset,
+        bulletLengthInches: String,
+        barrelTwistInches: String,
+        velocityValue: String,
+        isVelocityMps: Boolean
+    ): Pair<Float?, com.eli.ballisticspec.core.model.StabilityClassification?> {
+        val grain = bulletGrain.toFloatOrNull() ?: return null to null
+        val length = bulletLengthInches.toFloatOrNull() ?: return null to null
+        val twist = barrelTwistInches.toFloatOrNull() ?: return null to null
+        val velocityFps = if (isVelocityMps) {
+            velocityValue.toFloatOrNull()?.let { UnitConverterUtil.mpsToFps(it) } ?: 2800f
+        } else {
+            velocityValue.toFloatOrNull() ?: 2800f
+        }
+        val sg = com.eli.ballisticspec.domain.util.StabilityCalculator.calculateStabilityFactor(
+            bulletWeightGrains = grain,
+            bulletDiameterInches = caliberPreset.diameterInches,
+            bulletLengthInches = length,
+            barrelTwistInches = twist,
+            muzzleVelocityFps = velocityFps
+        )
+        return sg to com.eli.ballisticspec.domain.util.StabilityCalculator.classify(sg)
+    }
 
     fun onAction(action: AddEditProfileUiAction) {
         when (action) {
@@ -169,6 +209,73 @@ class AddEditProfileViewModel(
                         zeroOffsetWindageErrorResId = useCases.validateProfileInput.validateZeroOffsetWindage(filtered).asStringRes()
                     )
                 }
+            }
+            is AddEditProfileUiAction.ToggleMvTempTable -> updateFormState { it.copy(isMvTempTableEnabled = action.enabled) }
+            is AddEditProfileUiAction.AddMvTempNode -> updateFormState { state ->
+                val newTable = (state.mvTempTable + action.node).sortedBy { it.temperatureCelsius }
+                state.copy(mvTempTable = newTable)
+            }
+            is AddEditProfileUiAction.RemoveMvTempNode -> updateFormState { state ->
+                val newTable = state.mvTempTable.toMutableList()
+                if (action.index in newTable.indices) {
+                    newTable.removeAt(action.index)
+                }
+                state.copy(mvTempTable = newTable)
+            }
+            is AddEditProfileUiAction.TwistDirectionSelected -> updateFormState { it.copy(twistDirection = action.direction) }
+            is AddEditProfileUiAction.BarrelTwistChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.twist, maxDecimals = 2, allowNegative = false)
+                updateFormState { state ->
+                    val (sg, classification) = calculateStability(
+                        bulletGrain = state.bulletGrain,
+                        caliberPreset = state.selectedCaliber,
+                        bulletLengthInches = state.bulletLengthInches,
+                        barrelTwistInches = filtered,
+                        velocityValue = state.velocityValue,
+                        isVelocityMps = state.isVelocityMps
+                    )
+                    state.copy(
+                        barrelTwistInches = filtered,
+                        stabilityFactor = sg,
+                        stabilityClassification = classification
+                    )
+                }
+            }
+            is AddEditProfileUiAction.BulletLengthChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.length, maxDecimals = 3, allowNegative = false)
+                updateFormState { state ->
+                    val (sg, classification) = calculateStability(
+                        bulletGrain = state.bulletGrain,
+                        caliberPreset = state.selectedCaliber,
+                        bulletLengthInches = filtered,
+                        barrelTwistInches = state.barrelTwistInches,
+                        velocityValue = state.velocityValue,
+                        isVelocityMps = state.isVelocityMps
+                    )
+                    state.copy(
+                        bulletLengthInches = filtered,
+                        stabilityFactor = sg,
+                        stabilityClassification = classification
+                    )
+                }
+            }
+            is AddEditProfileUiAction.ZeroHeightChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.height, maxDecimals = 2, allowNegative = false)
+                updateFormState { it.copy(zeroHeightInches = filtered) }
+            }
+            is AddEditProfileUiAction.ZeroHeightDirectionChanged -> updateFormState { it.copy(zeroHeightDirection = action.direction) }
+            is AddEditProfileUiAction.ZeroOffsetChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.offset, maxDecimals = 2, allowNegative = false)
+                updateFormState { it.copy(zeroOffsetInches = filtered) }
+            }
+            is AddEditProfileUiAction.ZeroOffsetDirectionChanged -> updateFormState { it.copy(zeroOffsetDirection = action.direction) }
+            is AddEditProfileUiAction.SsfElevationChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.ssf, maxDecimals = 4, allowNegative = false)
+                updateFormState { it.copy(ssfElevation = filtered) }
+            }
+            is AddEditProfileUiAction.SsfWindageChanged -> {
+                val filtered = UnitConverterUtil.filterDecimal(action.ssf, maxDecimals = 4, allowNegative = false)
+                updateFormState { it.copy(ssfWindage = filtered) }
             }
             is AddEditProfileUiAction.ImageUriSelected -> onImageUriSelected(action.uri)
             is AddEditProfileUiAction.RemoveImage -> onRemoveImage()
@@ -281,6 +388,17 @@ class AddEditProfileViewModel(
                     )
                 } else baseline
 
+                val editingTwist = editingProfile?.barrelTwistInches?.toString() ?: savedDraft?.barrelTwistInches ?: "10.0"
+                val editingLength = editingProfile?.bulletLengthInches?.toString() ?: savedDraft?.bulletLengthInches ?: "1.25"
+                val (sg, classification) = calculateStability(
+                    bulletGrain = initial.bulletGrain,
+                    caliberPreset = initial.selectedCaliber,
+                    bulletLengthInches = editingLength,
+                    barrelTwistInches = editingTwist,
+                    velocityValue = initial.velocityValue,
+                    isVelocityMps = initial.isVelocityMps
+                )
+
                 val baselineState = AddEditProfileUiState(
                     id = editingProfile?.id,
                     isEditing = isEditing,
@@ -300,7 +418,20 @@ class AddEditProfileViewModel(
                     zeroDistanceValue = baseline.zeroDistanceValue,
                     selectedUnit = baseline.selectedUnit,
                     notes = baseline.notes,
-                    selectedImageUri = baseline.selectedImageUri
+                    selectedImageUri = baseline.selectedImageUri,
+                    mvTempTable = editingProfile?.mvTempTable ?: emptyList(),
+                    isMvTempTableEnabled = editingProfile?.isMvTempTableEnabled ?: false,
+                    twistDirection = editingProfile?.twistDirection ?: com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
+                    barrelTwistInches = editingTwist,
+                    bulletLengthInches = editingLength,
+                    zeroHeightInches = editingProfile?.zeroHeightInches?.toString() ?: "0.0",
+                    zeroHeightDirection = editingProfile?.zeroHeightDirection ?: com.eli.ballisticspec.core.model.VerticalDirection.UP,
+                    zeroOffsetInches = editingProfile?.zeroOffsetInches?.toString() ?: "0.0",
+                    zeroOffsetDirection = editingProfile?.zeroOffsetDirection ?: com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT,
+                    ssfElevation = editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfElevation) } ?: "1.0000",
+                    ssfWindage = editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000",
+                    stabilityFactor = sg,
+                    stabilityClassification = classification
                 )
 
                 initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
@@ -325,6 +456,19 @@ class AddEditProfileViewModel(
                     selectedUnit = initial.selectedUnit,
                     notes = initial.notes,
                     selectedImageUri = initial.selectedImageUri,
+                    mvTempTable = savedDraft?.mvTempTable ?: editingProfile?.mvTempTable ?: emptyList(),
+                    isMvTempTableEnabled = savedDraft?.isMvTempTableEnabled ?: editingProfile?.isMvTempTableEnabled ?: false,
+                    twistDirection = savedDraft?.let { com.eli.ballisticspec.core.model.TwistDirection.fromValue(it.twistDirectionName) } ?: editingProfile?.twistDirection ?: com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
+                    barrelTwistInches = savedDraft?.barrelTwistInches ?: editingTwist,
+                    bulletLengthInches = savedDraft?.bulletLengthInches ?: editingLength,
+                    zeroHeightInches = savedDraft?.zeroHeightInches ?: editingProfile?.zeroHeightInches?.toString() ?: "0.0",
+                    zeroHeightDirection = savedDraft?.let { com.eli.ballisticspec.core.model.VerticalDirection.fromValue(it.zeroHeightDirectionName) } ?: editingProfile?.zeroHeightDirection ?: com.eli.ballisticspec.core.model.VerticalDirection.UP,
+                    zeroOffsetInches = savedDraft?.zeroOffsetInches ?: editingProfile?.zeroOffsetInches?.toString() ?: "0.0",
+                    zeroOffsetDirection = savedDraft?.let { com.eli.ballisticspec.core.model.HorizontalDirection.fromValue(it.zeroOffsetDirectionName) } ?: editingProfile?.zeroOffsetDirection ?: com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT,
+                    ssfElevation = savedDraft?.ssfElevation ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfElevation) } ?: "1.0000",
+                    ssfWindage = savedDraft?.ssfWindage ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000",
+                    stabilityFactor = sg,
+                    stabilityClassification = classification,
                     nameErrorResId = if (initial.profileTitle.isBlank()) null else useCases.validateProfileInput.validateTitle(initial.profileTitle).asStringRes(),
                     grainErrorResId = if (initial.bulletGrain.isBlank()) null else useCases.validateProfileInput.validateGrain(initial.bulletGrain).asStringRes(),
                     bcErrorResId = useCases.validateProfileInput.validateBc(initial.ballisticCoefficient).asStringRes(),
@@ -365,7 +509,18 @@ class AddEditProfileViewModel(
                 unitSymbol = state.selectedUnit.name,
                 notes = state.notes,
                 selectedImageUri = state.selectedImageUri,
-                isModified = true
+                isModified = true,
+                mvTempTable = state.mvTempTable,
+                isMvTempTableEnabled = state.isMvTempTableEnabled,
+                twistDirectionName = state.twistDirection.name,
+                barrelTwistInches = state.barrelTwistInches,
+                bulletLengthInches = state.bulletLengthInches,
+                zeroHeightInches = state.zeroHeightInches,
+                zeroHeightDirectionName = state.zeroHeightDirection.name,
+                zeroOffsetInches = state.zeroOffsetInches,
+                zeroOffsetDirectionName = state.zeroOffsetDirection.name,
+                ssfElevation = state.ssfElevation,
+                ssfWindage = state.ssfWindage
             )
             savedStateHandle[DRAFT_KEY] = savedStateJson.encodeToString(draft)
         } else {
@@ -704,7 +859,18 @@ class AddEditProfileViewModel(
                     zeroOffsetWindageMeters = (currentState.zeroOffsetWindageCm.toFloatOrNull() ?: 0.0f) / 100f,
                     zeroingLevelName = currentState.zeroingLevel.name,
                     zeroTemperatureCelsius = currentState.zeroTemperatureCelsius.toFloatOrNull() ?: 15.0f,
-                    zeroPressureHpa = currentState.zeroPressureHpa.toFloatOrNull() ?: 1013.25f
+                    zeroPressureHpa = currentState.zeroPressureHpa.toFloatOrNull() ?: 1013.25f,
+                    mvTempTable = currentState.mvTempTable,
+                    isMvTempTableEnabled = currentState.isMvTempTableEnabled,
+                    twistDirectionName = currentState.twistDirection.name,
+                    barrelTwistInches = currentState.barrelTwistInches.toFloatOrNull() ?: 10.0f,
+                    bulletLengthInches = currentState.bulletLengthInches.toFloatOrNull() ?: 1.25f,
+                    zeroHeightInches = currentState.zeroHeightInches.toFloatOrNull() ?: 0.0f,
+                    zeroHeightDirectionName = currentState.zeroHeightDirection.name,
+                    zeroOffsetInches = currentState.zeroOffsetInches.toFloatOrNull() ?: 0.0f,
+                    zeroOffsetDirectionName = currentState.zeroOffsetDirection.name,
+                    ssfElevation = currentState.ssfElevation.toFloatOrNull() ?: 1.0f,
+                    ssfWindage = currentState.ssfWindage.toFloatOrNull() ?: 1.0f
                 )
 
                 val saveResult = useCases.saveFavoriteProfile(input)

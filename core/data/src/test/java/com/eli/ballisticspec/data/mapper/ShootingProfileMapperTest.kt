@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.data.mapper
 
 import com.eli.ballisticspec.core.model.ShootingProfile
+import com.eli.ballisticspec.core.model.twistDirection
 import com.eli.ballisticspec.data.entity.TargetAnalysisEntity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -168,5 +169,53 @@ class ShootingProfileMapperTest {
         assertEquals(0.025f, mappedBack.zeroOffsetElevationMeters)
         assertEquals(-0.010f, mappedBack.zeroOffsetWindageMeters)
         assertEquals("COMPLEX", mappedBack.zeroingLevelName)
+    }
+
+    @Test
+    fun `bidirectional mapping preserves mv temp table and advanced rifle parameters`() {
+        val original = ShootingProfile(
+            id = "mv-temp-prof-1",
+            title = "Custom PRS 6mm GT",
+            distanceYards = 100f,
+            caliberName = "6MM_GT",
+            unitSymbol = "INCHES",
+            turretIncrementName = "MIL_TENTH",
+            rifleName = "Impact 737R",
+            bulletGrain = "109",
+            velocityFps = "2880",
+            mvTempTable = listOf(
+                com.eli.ballisticspec.core.model.MvTempNode(-5f, 2830f),
+                com.eli.ballisticspec.core.model.MvTempNode(15f, 2880f),
+                com.eli.ballisticspec.core.model.MvTempNode(35f, 2940f)
+            ),
+            isMvTempTableEnabled = true,
+            twistDirectionName = "LEFT_HAND",
+            zeroHeightInches = 1.5f,
+            zeroHeightDirectionName = "UP",
+            zeroOffsetInches = 0.5f,
+            zeroOffsetDirectionName = "LEFT",
+            ssfElevation = 1.015f,
+            ssfWindage = 0.995f
+        )
+
+        val entity = original.toEntity()
+        val mappedBack = entity.toShootingProfile()
+
+        assertTrue(mappedBack.isMvTempTableEnabled)
+        assertEquals(3, mappedBack.mvTempTable.size)
+        assertEquals(-5f, mappedBack.mvTempTable[0].temperatureCelsius)
+        assertEquals(2830f, mappedBack.mvTempTable[0].velocityFps)
+        assertEquals(15f, mappedBack.mvTempTable[1].temperatureCelsius)
+        assertEquals(2880f, mappedBack.mvTempTable[1].velocityFps)
+        assertEquals(35f, mappedBack.mvTempTable[2].temperatureCelsius)
+        assertEquals(2940f, mappedBack.mvTempTable[2].velocityFps)
+        assertEquals("LEFT_HAND", mappedBack.twistDirectionName)
+        assertEquals(com.eli.ballisticspec.core.model.TwistDirection.LEFT_HAND, mappedBack.twistDirection)
+        assertEquals(1.5f, mappedBack.zeroHeightInches)
+        assertEquals("UP", mappedBack.zeroHeightDirectionName)
+        assertEquals(0.5f, mappedBack.zeroOffsetInches)
+        assertEquals("LEFT", mappedBack.zeroOffsetDirectionName)
+        assertEquals(1.015f, mappedBack.ssfElevation)
+        assertEquals(0.995f, mappedBack.ssfWindage)
     }
 }

@@ -31,5 +31,16 @@ data class ProfileInput(
     val zeroOffsetWindageMeters: Float = 0.0f,
     val zeroingLevelName: String = "SIMPLE",
     val zeroTemperatureCelsius: Float = 15.0f,
-    val zeroPressureHpa: Float = 1013.25f
+    val zeroPressureHpa: Float = 1013.25f,
+    val mvTempTable: List<MvTempNode> = emptyList(),
+    val isMvTempTableEnabled: Boolean = false,
+    val twistDirectionName: String = "RIGHT_HAND",
+    val barrelTwistInches: Float = 10.0f,
+    val bulletLengthInches: Float = 1.25f,
+    val zeroHeightInches: Float = 0.0f,
+    val zeroHeightDirectionName: String = "UP",
+    val zeroOffsetInches: Float = 0.0f,
+    val zeroOffsetDirectionName: String = "RIGHT",
+    val ssfElevation: Float = 1.0f,
+    val ssfWindage: Float = 1.0f
 )

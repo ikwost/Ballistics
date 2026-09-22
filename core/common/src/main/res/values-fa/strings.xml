@@ -697,4 +697,53 @@
     <string name="share_csv_title">Share Ballistic Table (CSV)</string>
     <string name="menu_match_management">Match Management</string>
     <string name="match_management_title">Match Management</string>
+    <!-- Advanced Rifle Profile & MV-Temp Strings -->
+    <string name="mv_temp_table_title">Muzzle Velocity vs. Temperature Table</string>
+    <string name="mv_temp_table_subtitle">Configure multi-node temperature sensitivity for precision ballistics</string>
+    <string name="mv_temp_table_enabled">Enable MV-Temp Table</string>
+    <string name="mv_temp_controlled_badge">Controlled by MV-Temp Table</string>
+    <string name="mv_temp_add_node">+ Add Temperature Node</string>
+    <string name="mv_temp_remove_node">Remove Node</string>
+    <string name="mv_temp_temp_label">Temp</string>
+    <string name="mv_temp_velocity_label">Velocity</string>
+
+    <!-- Gyroscopic Stability (Sg) & Rifling Strings -->
+    <string name="stability_title">Gyroscopic Stability (Sg)</string>
+    <string name="stability_optimal">Optimal (Sg â‰¥ 1.50)</string>
+    <string name="stability_marginal">Marginal (1.00 â‰¤ Sg &lt; 1.50)</string>
+    <string name="stability_unstable">Unstable (Sg &lt; 1.00)</string>
+    <string name="bullet_length_label">Bullet Length</string>
+    <string name="barrel_twist_label">Barrel Twist Rate</string>
+    <string name="twist_direction_label">Twist Direction</string>
+    <string name="twist_right_hand">Right-Hand (RH)</string>
+    <string name="twist_left_hand">Left-Hand (LH)</string>
+
+    <!-- Sight Scale Factor & Zero Offsets -->
+    <string name="ssf_elevation_label">SSF Elevation</string>
+    <string name="ssf_windage_label">SSF Windage</string>
+    <string name="zero_height_label">Zero Height Offset</string>
+    <string name="zero_offset_label">Zero Windage Offset</string>
+
+    <!-- 11-Dimension Unit Matrix & Formatting Strings -->
+    <string name="unit_bullet_weight">Bullet Weight</string>
+    <string name="unit_temperature">Temperature</string>
+    <string name="unit_pressure">Station Pressure</string>
+    <string name="unit_altitude">Altitude</string>
+    <string name="unit_wind_speed">Wind Speed</string>
+    <string name="unit_energy">Kinetic Energy</string>
+    <string name="unit_bullet_dimension">Bullet Dimensions</string>
+    <string name="unit_wind_reference">Wind Reference</string>
+    <string name="unit_wind_ref_dof">Direction of Fire</string>
+    <string name="unit_wind_ref_clock">Clock Face</string>
+    <string name="unit_target_designation">Target Designation</string>
+    <string name="unit_target_des_alpha">Alpha (T1, T2â€¦)</string>
+    <string name="unit_target_des_numeric">Numeric (1, 2â€¦)</string>
+    <string name="hud_callout_format_title">HUD &amp; Hold Callout Format</string>
+    <string name="hud_hold_style_label">Hold Direction Style</string>
+    <string name="hud_hold_style_arrows">Arrows (â–² 5.2, â—„ 1.5)</string>
+    <string name="hud_hold_style_letters">Letters (5.2 U, 1.5 L)</string>
+    <string name="hud_hold_style_plus_minus">Plus / Minus (+5.2, -1.5)</string>
+    <string name="hud_hold_precision_label">Hold Precision</string>
+    <string name="hud_hold_precision_precise">Precise (2 Decimals)</string>
+    <string name="hud_hold_precision_rounded">Rounded (Nearest Click)</string>
 </resources>

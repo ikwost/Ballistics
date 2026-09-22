@@ -57,6 +57,21 @@ data class AddEditProfileUiState(
     val zeroOffsetElevationCm: String = "0.0",
     val zeroOffsetWindageCm: String = "0.0",
 
+    // Advanced Rifle Platform & Ammunition Dynamics
+    val mvTempTable: List<com.eli.ballisticspec.core.model.MvTempNode> = emptyList(),
+    val isMvTempTableEnabled: Boolean = false,
+    val twistDirection: com.eli.ballisticspec.core.model.TwistDirection = com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
+    val barrelTwistInches: String = "10.0",
+    val bulletLengthInches: String = "1.25",
+    val zeroHeightInches: String = "0.0",
+    val zeroHeightDirection: com.eli.ballisticspec.core.model.VerticalDirection = com.eli.ballisticspec.core.model.VerticalDirection.UP,
+    val zeroOffsetInches: String = "0.0",
+    val zeroOffsetDirection: com.eli.ballisticspec.core.model.HorizontalDirection = com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT,
+    val ssfElevation: String = "1.0000",
+    val ssfWindage: String = "1.0000",
+    val stabilityFactor: Float? = null,
+    val stabilityClassification: com.eli.ballisticspec.core.model.StabilityClassification? = null,
+
     val nameErrorResId: Int? = null,
     val velocityErrorResId: Int? = null,
     val bcErrorResId: Int? = null,
@@ -145,6 +160,20 @@ sealed interface AddEditProfileUiAction {
     data class ZeroCrosswindChanged(val crosswind: String) : AddEditProfileUiAction
     data class ZeroOffsetElevationChanged(val offset: String) : AddEditProfileUiAction
     data class ZeroOffsetWindageChanged(val offset: String) : AddEditProfileUiAction
+
+    // Advanced Dynamics Actions
+    data class ToggleMvTempTable(val enabled: Boolean) : AddEditProfileUiAction
+    data class AddMvTempNode(val node: com.eli.ballisticspec.core.model.MvTempNode) : AddEditProfileUiAction
+    data class RemoveMvTempNode(val index: Int) : AddEditProfileUiAction
+    data class TwistDirectionSelected(val direction: com.eli.ballisticspec.core.model.TwistDirection) : AddEditProfileUiAction
+    data class BarrelTwistChanged(val twist: String) : AddEditProfileUiAction
+    data class BulletLengthChanged(val length: String) : AddEditProfileUiAction
+    data class ZeroHeightChanged(val height: String) : AddEditProfileUiAction
+    data class ZeroHeightDirectionChanged(val direction: com.eli.ballisticspec.core.model.VerticalDirection) : AddEditProfileUiAction
+    data class ZeroOffsetChanged(val offset: String) : AddEditProfileUiAction
+    data class ZeroOffsetDirectionChanged(val direction: com.eli.ballisticspec.core.model.HorizontalDirection) : AddEditProfileUiAction
+    data class SsfElevationChanged(val ssf: String) : AddEditProfileUiAction
+    data class SsfWindageChanged(val ssf: String) : AddEditProfileUiAction
 
     data class ImageUriSelected(val uri: String) : AddEditProfileUiAction
     data object RemoveImage : AddEditProfileUiAction

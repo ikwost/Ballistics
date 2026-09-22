@@ -111,7 +111,18 @@ data class UnitPreferences(
     val scaleUnit: MeasurementUnit = MeasurementUnit.INCHES,
     val distanceUnit: DistanceUnit = DistanceUnit.YARDS,
     val turretIncrement: TurretIncrement = TurretIncrement.MOA_QUARTER,
-    val velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND
+    val velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND,
+    val bulletWeightUnit: BulletWeightUnit = BulletWeightUnit.GRAINS,
+    val temperatureUnit: TemperatureUnit = TemperatureUnit.FAHRENHEIT,
+    val pressureUnit: PressureUnit = PressureUnit.INCHES_OF_MERCURY,
+    val altitudeUnit: AltitudeUnit = AltitudeUnit.FEET,
+    val windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
+    val energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS,
+    val bulletDimensionUnit: BulletDimensionUnit = BulletDimensionUnit.INCHES,
+    val windReference: WindReferenceMode = WindReferenceMode.DIRECTION_OF_FIRE,
+    val targetDesignation: TargetDesignationMode = TargetDesignationMode.ALPHA,
+    val holdIndicatorStyle: HoldIndicatorStyle = HoldIndicatorStyle.ARROWS,
+    val holdPrecision: HoldPrecision = HoldPrecision.PRECISE
 ) {
     val isMetricDistance: Boolean get() = distanceUnit == DistanceUnit.METERS
     val isMetricScale: Boolean get() = scaleUnit == MeasurementUnit.CENTIMETERS
@@ -130,14 +141,36 @@ data class UnitPreferences(
             scaleUnit = MeasurementUnit.INCHES,
             distanceUnit = DistanceUnit.YARDS,
             turretIncrement = TurretIncrement.MOA_QUARTER,
-            velocityUnit = VelocityUnit.FEET_PER_SECOND
+            velocityUnit = VelocityUnit.FEET_PER_SECOND,
+            bulletWeightUnit = BulletWeightUnit.GRAINS,
+            temperatureUnit = TemperatureUnit.FAHRENHEIT,
+            pressureUnit = PressureUnit.INCHES_OF_MERCURY,
+            altitudeUnit = AltitudeUnit.FEET,
+            windSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
+            energyUnit = EnergyUnit.FOOT_POUNDS,
+            bulletDimensionUnit = BulletDimensionUnit.INCHES,
+            windReference = WindReferenceMode.DIRECTION_OF_FIRE,
+            targetDesignation = TargetDesignationMode.ALPHA,
+            holdIndicatorStyle = HoldIndicatorStyle.ARROWS,
+            holdPrecision = HoldPrecision.PRECISE
         )
 
         val METRIC = UnitPreferences(
             scaleUnit = MeasurementUnit.CENTIMETERS,
             distanceUnit = DistanceUnit.METERS,
             turretIncrement = TurretIncrement.MIL_TENTH,
-            velocityUnit = VelocityUnit.METERS_PER_SECOND
+            velocityUnit = VelocityUnit.METERS_PER_SECOND,
+            bulletWeightUnit = BulletWeightUnit.GRAMS,
+            temperatureUnit = TemperatureUnit.CELSIUS,
+            pressureUnit = PressureUnit.HECTOPASCALS,
+            altitudeUnit = AltitudeUnit.METERS,
+            windSpeedUnit = WindSpeedUnit.METERS_PER_SECOND,
+            energyUnit = EnergyUnit.JOULES,
+            bulletDimensionUnit = BulletDimensionUnit.MILLIMETERS,
+            windReference = WindReferenceMode.DIRECTION_OF_FIRE,
+            targetDesignation = TargetDesignationMode.ALPHA,
+            holdIndicatorStyle = HoldIndicatorStyle.ARROWS,
+            holdPrecision = HoldPrecision.PRECISE
         )
     }
 }
@@ -201,6 +234,17 @@ data class UserSettings(
     val distanceUnit: DistanceUnit = DistanceUnit.YARDS,
     val turretIncrement: TurretIncrement = TurretIncrement.MOA_QUARTER,
     val velocityUnit: VelocityUnit = VelocityUnit.FEET_PER_SECOND,
+    val bulletWeightUnit: BulletWeightUnit = BulletWeightUnit.GRAINS,
+    val temperatureUnit: TemperatureUnit = TemperatureUnit.FAHRENHEIT,
+    val pressureUnit: PressureUnit = PressureUnit.INCHES_OF_MERCURY,
+    val altitudeUnit: AltitudeUnit = AltitudeUnit.FEET,
+    val windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
+    val energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS,
+    val bulletDimensionUnit: BulletDimensionUnit = BulletDimensionUnit.INCHES,
+    val windReference: WindReferenceMode = WindReferenceMode.DIRECTION_OF_FIRE,
+    val targetDesignation: TargetDesignationMode = TargetDesignationMode.ALPHA,
+    val holdIndicatorStyle: HoldIndicatorStyle = HoldIndicatorStyle.ARROWS,
+    val holdPrecision: HoldPrecision = HoldPrecision.PRECISE,
     val hideInlineMetricButtons: Boolean = true,
     val visibleTopBarActions: List<TopBarAction> = listOf(
         TopBarAction.PHOTO_DROPDOWN,
@@ -229,7 +273,18 @@ data class UserSettings(
             scaleUnit = scaleUnit,
             distanceUnit = distanceUnit,
             turretIncrement = turretIncrement,
-            velocityUnit = velocityUnit
+            velocityUnit = velocityUnit,
+            bulletWeightUnit = bulletWeightUnit,
+            temperatureUnit = temperatureUnit,
+            pressureUnit = pressureUnit,
+            altitudeUnit = altitudeUnit,
+            windSpeedUnit = windSpeedUnit,
+            energyUnit = energyUnit,
+            bulletDimensionUnit = bulletDimensionUnit,
+            windReference = windReference,
+            targetDesignation = targetDesignation,
+            holdIndicatorStyle = holdIndicatorStyle,
+            holdPrecision = holdPrecision
         )
 }
 

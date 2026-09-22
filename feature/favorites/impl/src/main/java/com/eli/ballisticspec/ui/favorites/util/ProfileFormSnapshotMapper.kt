@@ -29,7 +29,18 @@ data class ProfileFormSnapshot(
     val zeroDistance: String,
     val unit: MeasurementUnit,
     val notes: String,
-    val imageUri: String?
+    val imageUri: String?,
+    val mvTempTable: List<com.eli.ballisticspec.core.model.MvTempNode> = emptyList(),
+    val isMvTempTableEnabled: Boolean = false,
+    val twistDirection: com.eli.ballisticspec.core.model.TwistDirection = com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
+    val barrelTwistInches: String = "10.0",
+    val bulletLengthInches: String = "1.25",
+    val zeroHeightInches: String = "0.0",
+    val zeroHeightDirection: com.eli.ballisticspec.core.model.VerticalDirection = com.eli.ballisticspec.core.model.VerticalDirection.UP,
+    val zeroOffsetInches: String = "0.0",
+    val zeroOffsetDirection: com.eli.ballisticspec.core.model.HorizontalDirection = com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT,
+    val ssfElevation: String = "1.0000",
+    val ssfWindage: String = "1.0000"
 )
 
 /**
@@ -55,7 +66,18 @@ object ProfileFormSnapshotMapper {
             zeroDistance = state.zeroDistanceValue,
             unit = state.selectedUnit,
             notes = state.notes,
-            imageUri = state.selectedImageUri
+            imageUri = state.selectedImageUri,
+            mvTempTable = state.mvTempTable,
+            isMvTempTableEnabled = state.isMvTempTableEnabled,
+            twistDirection = state.twistDirection,
+            barrelTwistInches = state.barrelTwistInches,
+            bulletLengthInches = state.bulletLengthInches,
+            zeroHeightInches = state.zeroHeightInches,
+            zeroHeightDirection = state.zeroHeightDirection,
+            zeroOffsetInches = state.zeroOffsetInches,
+            zeroOffsetDirection = state.zeroOffsetDirection,
+            ssfElevation = state.ssfElevation,
+            ssfWindage = state.ssfWindage
         )
     }
 
@@ -65,7 +87,9 @@ object ProfileFormSnapshotMapper {
                     current.bulletGrain.isNotBlank() ||
                     current.notes.isNotBlank() ||
                     current.selectedImageUri != null ||
-                    current.selectedAmmoPreset != null
+                    current.selectedAmmoPreset != null ||
+                    current.isMvTempTableEnabled ||
+                    current.mvTempTable.isNotEmpty()
         }
         val currentSnapshot = fromState(current)
         return initial != currentSnapshot

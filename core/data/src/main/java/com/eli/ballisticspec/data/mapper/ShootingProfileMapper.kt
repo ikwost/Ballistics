@@ -1,7 +1,12 @@
 package com.eli.ballisticspec.data.mapper
 
+import com.eli.ballisticspec.core.model.MvTempNode
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.data.entity.TargetAnalysisEntity
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+
+private val json = Json { ignoreUnknownKeys = true }
 
 fun TargetAnalysisEntity.toShootingProfile(): ShootingProfile = ShootingProfile(
     id = id,
@@ -39,7 +44,18 @@ fun TargetAnalysisEntity.toShootingProfile(): ShootingProfile = ShootingProfile(
     zeroCrosswindMps = zeroCrosswindMps,
     zeroOffsetElevationMeters = zeroOffsetElevationMeters,
     zeroOffsetWindageMeters = zeroOffsetWindageMeters,
-    zeroingLevelName = zeroingLevelName
+    zeroingLevelName = zeroingLevelName,
+    mvTempTable = mvTempTableJson?.let {
+        runCatching { json.decodeFromString<List<MvTempNode>>(it) }.getOrNull()
+    } ?: emptyList(),
+    isMvTempTableEnabled = isMvTempTableEnabled,
+    twistDirectionName = twistDirectionName,
+    zeroHeightInches = zeroHeightInches,
+    zeroHeightDirectionName = zeroHeightDirection,
+    zeroOffsetInches = zeroOffsetInches,
+    zeroOffsetDirectionName = zeroOffsetDirection,
+    ssfElevation = ssfElevation,
+    ssfWindage = ssfWindage
 )
 
 fun ShootingProfile.toEntity(): TargetAnalysisEntity = TargetAnalysisEntity(
@@ -84,6 +100,15 @@ fun ShootingProfile.toEntity(): TargetAnalysisEntity = TargetAnalysisEntity(
     zeroCrosswindMps = zeroCrosswindMps,
     zeroOffsetElevationMeters = zeroOffsetElevationMeters,
     zeroOffsetWindageMeters = zeroOffsetWindageMeters,
-    zeroingLevelName = zeroingLevelName
+    zeroingLevelName = zeroingLevelName,
+    mvTempTableJson = if (mvTempTable.isNotEmpty()) json.encodeToString(mvTempTable) else null,
+    isMvTempTableEnabled = isMvTempTableEnabled,
+    twistDirectionName = twistDirectionName,
+    zeroHeightInches = zeroHeightInches,
+    zeroHeightDirection = zeroHeightDirectionName,
+    zeroOffsetInches = zeroOffsetInches,
+    zeroOffsetDirection = zeroOffsetDirectionName,
+    ssfElevation = ssfElevation,
+    ssfWindage = ssfWindage
 )
 

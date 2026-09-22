@@ -46,5 +46,14 @@ data class TargetAnalysisEntity(
     val zeroCrosswindMps: Float = 0.0f,
     val zeroOffsetElevationMeters: Float = 0.0f,
     val zeroOffsetWindageMeters: Float = 0.0f,
-    val zeroingLevelName: String = "SIMPLE"
+    val zeroingLevelName: String = "SIMPLE",
+    val mvTempTableJson: String? = null,
+    val isMvTempTableEnabled: Boolean = false,
+    val twistDirectionName: String = "RIGHT_HAND",
+    val zeroHeightInches: Float = 0.0f,
+    val zeroHeightDirection: String = "UP",
+    val zeroOffsetInches: Float = 0.0f,
+    val zeroOffsetDirection: String = "RIGHT",
+    val ssfElevation: Float = 1.0f,
+    val ssfWindage: Float = 1.0f
 )

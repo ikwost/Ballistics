@@ -50,7 +50,18 @@ class UpdateUnitPreferencesUseCase(
                 scaleUnit = newUnits.scaleUnit,
                 distanceUnit = newUnits.distanceUnit,
                 turretIncrement = newUnits.turretIncrement,
-                velocityUnit = newUnits.velocityUnit
+                velocityUnit = newUnits.velocityUnit,
+                bulletWeightUnit = newUnits.bulletWeightUnit,
+                temperatureUnit = newUnits.temperatureUnit,
+                pressureUnit = newUnits.pressureUnit,
+                altitudeUnit = newUnits.altitudeUnit,
+                windSpeedUnit = newUnits.windSpeedUnit,
+                energyUnit = newUnits.energyUnit,
+                bulletDimensionUnit = newUnits.bulletDimensionUnit,
+                windReference = newUnits.windReference,
+                targetDesignation = newUnits.targetDesignation,
+                holdIndicatorStyle = newUnits.holdIndicatorStyle,
+                holdPrecision = newUnits.holdPrecision
             )
         }
     }

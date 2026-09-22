@@ -251,6 +251,99 @@ class SettingsViewModelTest {
             assertFalse((awaitItem() as SettingsUiState.Success).showResetConfirmationDialog)
         }
     }
+
+    @Test
+    fun `SelectBulletWeightUnit updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertEquals(com.eli.ballisticspec.core.model.BulletWeightUnit.GRAINS, (awaitItem() as SettingsUiState.Success).userSettings.bulletWeightUnit)
+
+            viewModel.onAction(SettingsUiAction.SelectBulletWeightUnit(com.eli.ballisticspec.core.model.BulletWeightUnit.GRAMS))
+            assertEquals(com.eli.ballisticspec.core.model.BulletWeightUnit.GRAMS, (awaitItem() as SettingsUiState.Success).userSettings.bulletWeightUnit)
+        }
+    }
+
+    @Test
+    fun `SelectTemperatureUnit updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertEquals(com.eli.ballisticspec.core.model.TemperatureUnit.FAHRENHEIT, (awaitItem() as SettingsUiState.Success).userSettings.temperatureUnit)
+
+            viewModel.onAction(SettingsUiAction.SelectTemperatureUnit(com.eli.ballisticspec.core.model.TemperatureUnit.CELSIUS))
+            assertEquals(com.eli.ballisticspec.core.model.TemperatureUnit.CELSIUS, (awaitItem() as SettingsUiState.Success).userSettings.temperatureUnit)
+        }
+    }
+
+    @Test
+    fun `SelectPressureUnit updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertEquals(com.eli.ballisticspec.core.model.PressureUnit.INCHES_OF_MERCURY, (awaitItem() as SettingsUiState.Success).userSettings.pressureUnit)
+
+            viewModel.onAction(SettingsUiAction.SelectPressureUnit(com.eli.ballisticspec.core.model.PressureUnit.HECTOPASCALS))
+            assertEquals(com.eli.ballisticspec.core.model.PressureUnit.HECTOPASCALS, (awaitItem() as SettingsUiState.Success).userSettings.pressureUnit)
+        }
+    }
+
+    @Test
+    fun `SelectAltitudeUnit updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertEquals(com.eli.ballisticspec.core.model.AltitudeUnit.FEET, (awaitItem() as SettingsUiState.Success).userSettings.altitudeUnit)
+
+            viewModel.onAction(SettingsUiAction.SelectAltitudeUnit(com.eli.ballisticspec.core.model.AltitudeUnit.METERS))
+            assertEquals(com.eli.ballisticspec.core.model.AltitudeUnit.METERS, (awaitItem() as SettingsUiState.Success).userSettings.altitudeUnit)
+        }
+    }
+
+    @Test
+    fun `SelectWindSpeedUnit updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertEquals(com.eli.ballisticspec.core.model.WindSpeedUnit.MILES_PER_HOUR, (awaitItem() as SettingsUiState.Success).userSettings.windSpeedUnit)
+
+            viewModel.onAction(SettingsUiAction.SelectWindSpeedUnit(com.eli.ballisticspec.core.model.WindSpeedUnit.METERS_PER_SECOND))
+            assertEquals(com.eli.ballisticspec.core.model.WindSpeedUnit.METERS_PER_SECOND, (awaitItem() as SettingsUiState.Success).userSettings.windSpeedUnit)
+        }
+    }
+
+    @Test
+    fun `SelectEnergyUnit updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertEquals(com.eli.ballisticspec.core.model.EnergyUnit.FOOT_POUNDS, (awaitItem() as SettingsUiState.Success).userSettings.energyUnit)
+
+            viewModel.onAction(SettingsUiAction.SelectEnergyUnit(com.eli.ballisticspec.core.model.EnergyUnit.JOULES))
+            assertEquals(com.eli.ballisticspec.core.model.EnergyUnit.JOULES, (awaitItem() as SettingsUiState.Success).userSettings.energyUnit)
+        }
+    }
+
+    @Test
+    fun `SelectBulletDimensionUnit updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertEquals(com.eli.ballisticspec.core.model.BulletDimensionUnit.INCHES, (awaitItem() as SettingsUiState.Success).userSettings.bulletDimensionUnit)
+
+            viewModel.onAction(SettingsUiAction.SelectBulletDimensionUnit(com.eli.ballisticspec.core.model.BulletDimensionUnit.MILLIMETERS))
+            assertEquals(com.eli.ballisticspec.core.model.BulletDimensionUnit.MILLIMETERS, (awaitItem() as SettingsUiState.Success).userSettings.bulletDimensionUnit)
+        }
+    }
+
+    @Test
+    fun `SelectHoldFormatting updates userSettings`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            val initial = (awaitItem() as SettingsUiState.Success).userSettings
+            assertEquals(com.eli.ballisticspec.core.model.HoldIndicatorStyle.ARROWS, initial.holdIndicatorStyle)
+            assertEquals(com.eli.ballisticspec.core.model.HoldPrecision.PRECISE, initial.holdPrecision)
+
+            viewModel.onAction(SettingsUiAction.SelectHoldIndicatorStyle(com.eli.ballisticspec.core.model.HoldIndicatorStyle.PLUS_MINUS))
+            assertEquals(com.eli.ballisticspec.core.model.HoldIndicatorStyle.PLUS_MINUS, (awaitItem() as SettingsUiState.Success).userSettings.holdIndicatorStyle)
+
+            viewModel.onAction(SettingsUiAction.SelectHoldPrecision(com.eli.ballisticspec.core.model.HoldPrecision.ROUNDED))
+            assertEquals(com.eli.ballisticspec.core.model.HoldPrecision.ROUNDED, (awaitItem() as SettingsUiState.Success).userSettings.holdPrecision)
+        }
+    }
 }
 
 private class FakeUserSettingsRepository : UserSettingsRepository {

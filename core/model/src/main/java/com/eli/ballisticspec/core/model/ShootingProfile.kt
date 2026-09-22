@@ -40,8 +40,26 @@ data class ShootingProfile(
     val zeroCrosswindMps: Float = 0.0f,
     val zeroOffsetElevationMeters: Float = 0.0f,
     val zeroOffsetWindageMeters: Float = 0.0f,
-    val zeroingLevelName: String = "SIMPLE"
+    val zeroingLevelName: String = "SIMPLE",
+    val mvTempTable: List<MvTempNode> = emptyList(),
+    val isMvTempTableEnabled: Boolean = false,
+    val twistDirectionName: String = "RIGHT_HAND",
+    val zeroHeightInches: Float = 0.0f,
+    val zeroHeightDirectionName: String = "UP",
+    val zeroOffsetInches: Float = 0.0f,
+    val zeroOffsetDirectionName: String = "RIGHT",
+    val ssfElevation: Float = 1.0f,
+    val ssfWindage: Float = 1.0f
 )
+
+val ShootingProfile.twistDirection: TwistDirection
+    get() = TwistDirection.fromValue(twistDirectionName)
+
+val ShootingProfile.zeroHeightDirection: VerticalDirection
+    get() = VerticalDirection.fromValue(zeroHeightDirectionName)
+
+val ShootingProfile.zeroOffsetDirection: HorizontalDirection
+    get() = HorizontalDirection.fromValue(zeroOffsetDirectionName)
 
 val ShootingProfile.zeroParameters: ZeroParameters
     get() = ZeroParameters(

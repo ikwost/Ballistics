@@ -174,6 +174,12 @@ fun AddProfileScreen(
                     onGunTypeSelected = { viewModel.onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
                     isMetric = uiState.isMetric,
                     onToggleMetric = { viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem) },
+                    twistDirection = uiState.twistDirection,
+                    onTwistDirectionSelected = { viewModel.onAction(AddEditProfileUiAction.TwistDirectionSelected(it)) },
+                    barrelTwistInches = uiState.barrelTwistInches,
+                    onBarrelTwistChange = { viewModel.onAction(AddEditProfileUiAction.BarrelTwistChanged(it)) },
+                    bulletLengthInches = uiState.bulletLengthInches,
+                    onBulletLengthChange = { viewModel.onAction(AddEditProfileUiAction.BulletLengthChanged(it)) },
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY)) }
                 )
 
@@ -184,6 +190,10 @@ fun AddProfileScreen(
                     onTurretSelected = { viewModel.onAction(AddEditProfileUiAction.TurretSelected(it)) },
                     selectedRiser = uiState.selectedRiser,
                     onRiserSelected = { viewModel.onAction(AddEditProfileUiAction.RiserSelected(it)) },
+                    ssfElevation = uiState.ssfElevation,
+                    onSsfElevationChange = { viewModel.onAction(AddEditProfileUiAction.SsfElevationChanged(it)) },
+                    ssfWindage = uiState.ssfWindage,
+                    onSsfWindageChange = { viewModel.onAction(AddEditProfileUiAction.SsfWindageChanged(it)) },
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)) }
                 )
 
@@ -211,6 +221,13 @@ fun AddProfileScreen(
                     onVelocityValueChange = { viewModel.onAction(AddEditProfileUiAction.VelocityChanged(it)) },
                     velocityErrorMessage = velocityErrorMessage,
                     isVelocityMps = uiState.isVelocityMps,
+                    stabilityFactor = uiState.stabilityFactor,
+                    stabilityClassification = uiState.stabilityClassification,
+                    isMvTempTableEnabled = uiState.isMvTempTableEnabled,
+                    onToggleMvTempTable = { viewModel.onAction(AddEditProfileUiAction.ToggleMvTempTable(it)) },
+                    mvTempTable = uiState.mvTempTable,
+                    onAddMvTempNode = { viewModel.onAction(AddEditProfileUiAction.AddMvTempNode(it)) },
+                    onRemoveMvTempNode = { viewModel.onAction(AddEditProfileUiAction.RemoveMvTempNode(it)) },
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS)) }
                 )
 
@@ -242,6 +259,14 @@ fun AddProfileScreen(
                     zeroOffsetWindageCm = uiState.zeroOffsetWindageCm,
                     onZeroOffsetWindageChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetWindageChanged(it)) },
                     zeroOffsetWindageErrorMessage = zeroOffsetWindageErrorMessage,
+                    zeroHeightInches = uiState.zeroHeightInches,
+                    onZeroHeightChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHeightChanged(it)) },
+                    zeroHeightDirection = uiState.zeroHeightDirection,
+                    onZeroHeightDirectionChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHeightDirectionChanged(it)) },
+                    zeroOffsetInches = uiState.zeroOffsetInches,
+                    onZeroOffsetChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetChanged(it)) },
+                    zeroOffsetDirection = uiState.zeroOffsetDirection,
+                    onZeroOffsetDirectionChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetDirectionChanged(it)) },
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.SNIPER_ZERO)) }
                 )
 

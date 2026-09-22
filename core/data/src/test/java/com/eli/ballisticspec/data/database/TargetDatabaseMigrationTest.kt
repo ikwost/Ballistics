@@ -66,6 +66,25 @@ class TargetDatabaseMigrationTest {
     }
 
     @Test
+    fun `migration 11 to 12 alters target_analyses with advanced profile fields`() {
+        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
+
+        TargetDatabase.MIGRATION_11_12.migrate(db)
+
+        verify(atLeast = 1) {
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `mvTempTableJson`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `isMvTempTableEnabled`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `twistDirectionName`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroHeightInches`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroHeightDirection`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroOffsetInches`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroOffsetDirection`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `ssfElevation`") })
+            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `ssfWindage`") })
+        }
+    }
+
+    @Test
     fun `all migrations are registered in database companion`() {
         assertNotNull(TargetDatabase.MIGRATION_3_4)
         assertNotNull(TargetDatabase.MIGRATION_4_5)
@@ -75,5 +94,6 @@ class TargetDatabaseMigrationTest {
         assertNotNull(TargetDatabase.MIGRATION_8_9)
         assertNotNull(TargetDatabase.MIGRATION_9_10)
         assertNotNull(TargetDatabase.MIGRATION_10_11)
+        assertNotNull(TargetDatabase.MIGRATION_11_12)
     }
 }
