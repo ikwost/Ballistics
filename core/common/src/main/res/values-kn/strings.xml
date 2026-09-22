@@ -670,6 +670,12 @@
     <string name="err_invalid_zero_crosswind">ಕ್ರಾಸ್‌ವಿಂಡ್ -45 ಮತ್ತು 45 m/s ನಡುವೆ ಇರಬೇಕು</string>
     <string name="err_invalid_zero_offset_elevation">ಎಲಿವೇಶನ್ ಆಫ್‌ಸೆಟ್ -100 ಮತ್ತು 100 ಸೆಂ.ಮೀ ನಡುವೆ ಇರಬೇಕು</string>
     <string name="err_invalid_zero_offset_windage">ವಿಂಡೇಜ್ ಆಫ್‌ಸೆಟ್ -100 ಮತ್ತು 100 ಸೆಂ.ಮೀ ನಡುವೆ ಇರಬೇಕು</string>
+    <string name="err_invalid_barrel_twist">Barrel twist must be between 5.0 and 35.0 inches</string>
+    <string name="err_invalid_bullet_length">Bullet length must be between 0.20 and 3.00 inches</string>
+    <string name="err_invalid_ssf_elevation">Elevation multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_ssf_windage">Windage multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_zero_height">Zero height offset must be between 0 and 100 inches</string>
+    <string name="err_invalid_zero_offset">Zero windage offset must be between 0 and 100 inches</string>
     <string name="col_windage_gust">ಗಾಳಿ (ಗಾಳಿ)</string>
     <string name="col_moving_lead">ಮುನ್ನಡೆ</string>
     <string name="col_drop_offset">ಡ್ರಾಪ್</string>
@@ -698,8 +704,8 @@
     <string name="mv_temp_temp_label">ತಾಪ</string>
     <string name="mv_temp_velocity_label">ವೇಗ</string>
     <string name="stability_title">ಗೈರೊಸ್ಕೋಪಿಕ್ ಸ್ಥಿರತೆ (Sg)</string>
-    <string name="stability_optimal">ಆಪ್ಟಿಮಲ್ (Sg â‰¥ 1.50)</string>
-    <string name="stability_marginal">ಮಾರ್ಜಿನಲ್ (1.00 â‰¤ Sg &lt; 1.50)</string>
+    <string name="stability_optimal">ಆಪ್ಟಿಮಲ್ (Sg &gt;= 1.50)</string>
+    <string name="stability_marginal">ಮಾರ್ಜಿನಲ್ (1.00 &lt;= Sg &lt; 1.50)</string>
     <string name="stability_unstable">ಅಸ್ಥಿರ (Sg &lt; 1.00)</string>
     <string name="bullet_length_label">ಬುಲೆಟ್ ಉದ್ದ</string>
     <string name="barrel_twist_label">ಬ್ಯಾರೆಲ್ ಟ್ವಿಸ್ಟ್ ದರ</string>

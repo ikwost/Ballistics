@@ -236,6 +236,7 @@ class AddEditProfileViewModel(
                     )
                     state.copy(
                         barrelTwistInches = filtered,
+                        barrelTwistErrorResId = useCases.validateProfileInput.validateBarrelTwist(filtered).asStringRes(),
                         stabilityFactor = sg,
                         stabilityClassification = classification
                     )
@@ -254,6 +255,7 @@ class AddEditProfileViewModel(
                     )
                     state.copy(
                         bulletLengthInches = filtered,
+                        bulletLengthErrorResId = useCases.validateProfileInput.validateBulletLength(filtered).asStringRes(),
                         stabilityFactor = sg,
                         stabilityClassification = classification
                     )
@@ -261,21 +263,41 @@ class AddEditProfileViewModel(
             }
             is AddEditProfileUiAction.ZeroHeightChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.height, maxDecimals = 2, allowNegative = false)
-                updateFormState { it.copy(zeroHeightInches = filtered) }
+                updateFormState {
+                    it.copy(
+                        zeroHeightInches = filtered,
+                        zeroHeightErrorResId = useCases.validateProfileInput.validateZeroHeight(filtered).asStringRes()
+                    )
+                }
             }
             is AddEditProfileUiAction.ZeroHeightDirectionChanged -> updateFormState { it.copy(zeroHeightDirection = action.direction) }
             is AddEditProfileUiAction.ZeroOffsetChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.offset, maxDecimals = 2, allowNegative = false)
-                updateFormState { it.copy(zeroOffsetInches = filtered) }
+                updateFormState {
+                    it.copy(
+                        zeroOffsetInches = filtered,
+                        zeroOffsetErrorResId = useCases.validateProfileInput.validateZeroOffset(filtered).asStringRes()
+                    )
+                }
             }
             is AddEditProfileUiAction.ZeroOffsetDirectionChanged -> updateFormState { it.copy(zeroOffsetDirection = action.direction) }
             is AddEditProfileUiAction.SsfElevationChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.ssf, maxDecimals = 4, allowNegative = false)
-                updateFormState { it.copy(ssfElevation = filtered) }
+                updateFormState {
+                    it.copy(
+                        ssfElevation = filtered,
+                        ssfElevationErrorResId = useCases.validateProfileInput.validateSsfElevation(filtered).asStringRes()
+                    )
+                }
             }
             is AddEditProfileUiAction.SsfWindageChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.ssf, maxDecimals = 4, allowNegative = false)
-                updateFormState { it.copy(ssfWindage = filtered) }
+                updateFormState {
+                    it.copy(
+                        ssfWindage = filtered,
+                        ssfWindageErrorResId = useCases.validateProfileInput.validateSsfWindage(filtered).asStringRes()
+                    )
+                }
             }
             is AddEditProfileUiAction.ImageUriSelected -> onImageUriSelected(action.uri)
             is AddEditProfileUiAction.RemoveImage -> onRemoveImage()
@@ -388,8 +410,23 @@ class AddEditProfileViewModel(
                     )
                 } else baseline
 
-                val editingTwist = editingProfile?.barrelTwistInches?.toString() ?: savedDraft?.barrelTwistInches ?: "10.0"
-                val editingLength = editingProfile?.bulletLengthInches?.toString() ?: savedDraft?.bulletLengthInches ?: "1.25"
+                val baselineTwist = editingProfile?.barrelTwistInches?.toString() ?: baseline.selectedCaliber.defaultTwistInches.toString()
+                val baselineLength = editingProfile?.bulletLengthInches?.toString() ?: baseline.selectedCaliber.defaultBulletLengthInches.toString()
+                val (baselineSg, baselineClassification) = calculateStability(
+                    bulletGrain = baseline.bulletGrain,
+                    caliberPreset = baseline.selectedCaliber,
+                    bulletLengthInches = baselineLength,
+                    barrelTwistInches = baselineTwist,
+                    velocityValue = baseline.velocityValue,
+                    isVelocityMps = baseline.isVelocityMps
+                )
+
+                val editingTwist = editingProfile?.barrelTwistInches?.toString()
+                    ?: savedDraft?.barrelTwistInches
+                    ?: initial.selectedCaliber.defaultTwistInches.toString()
+                val editingLength = editingProfile?.bulletLengthInches?.toString()
+                    ?: savedDraft?.bulletLengthInches
+                    ?: initial.selectedCaliber.defaultBulletLengthInches.toString()
                 val (sg, classification) = calculateStability(
                     bulletGrain = initial.bulletGrain,
                     caliberPreset = initial.selectedCaliber,
@@ -422,16 +459,16 @@ class AddEditProfileViewModel(
                     mvTempTable = editingProfile?.mvTempTable ?: emptyList(),
                     isMvTempTableEnabled = editingProfile?.isMvTempTableEnabled ?: false,
                     twistDirection = editingProfile?.twistDirection ?: com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
-                    barrelTwistInches = editingTwist,
-                    bulletLengthInches = editingLength,
+                    barrelTwistInches = baselineTwist,
+                    bulletLengthInches = baselineLength,
                     zeroHeightInches = editingProfile?.zeroHeightInches?.toString() ?: "0.0",
                     zeroHeightDirection = editingProfile?.zeroHeightDirection ?: com.eli.ballisticspec.core.model.VerticalDirection.UP,
                     zeroOffsetInches = editingProfile?.zeroOffsetInches?.toString() ?: "0.0",
                     zeroOffsetDirection = editingProfile?.zeroOffsetDirection ?: com.eli.ballisticspec.core.model.HorizontalDirection.RIGHT,
                     ssfElevation = editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfElevation) } ?: "1.0000",
                     ssfWindage = editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000",
-                    stabilityFactor = sg,
-                    stabilityClassification = classification
+                    stabilityFactor = baselineSg,
+                    stabilityClassification = baselineClassification
                 )
 
                 initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
@@ -476,6 +513,12 @@ class AddEditProfileViewModel(
                     distanceErrorResId = useCases.validateProfileInput.validateDistance(initial.distanceValue, initial.selectedDistanceUnit).asStringRes(),
                     zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(initial.zeroDistanceValue, initial.selectedDistanceUnit).asStringRes(),
                     notesErrorResId = useCases.validateProfileInput.validateNotes(initial.notes).asStringRes(),
+                    barrelTwistErrorResId = useCases.validateProfileInput.validateBarrelTwist(savedDraft?.barrelTwistInches ?: editingTwist).asStringRes(),
+                    bulletLengthErrorResId = useCases.validateProfileInput.validateBulletLength(savedDraft?.bulletLengthInches ?: editingLength).asStringRes(),
+                    zeroHeightErrorResId = useCases.validateProfileInput.validateZeroHeight(savedDraft?.zeroHeightInches ?: editingProfile?.zeroHeightInches?.toString() ?: "0.0").asStringRes(),
+                    zeroOffsetErrorResId = useCases.validateProfileInput.validateZeroOffset(savedDraft?.zeroOffsetInches ?: editingProfile?.zeroOffsetInches?.toString() ?: "0.0").asStringRes(),
+                    ssfElevationErrorResId = useCases.validateProfileInput.validateSsfElevation(savedDraft?.ssfElevation ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfElevation) } ?: "1.0000").asStringRes(),
+                    ssfWindageErrorResId = useCases.validateProfileInput.validateSsfWindage(savedDraft?.ssfWindage ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000").asStringRes(),
                     isModified = savedDraft?.isModified ?: false
                 )
 
@@ -562,6 +605,17 @@ class AddEditProfileViewModel(
 
             val newBc = matchingAmmo?.defaultBCG1?.toString() ?: state.ballisticCoefficient
             val newGrain = matchingAmmo?.defaultGrain?.toString() ?: state.bulletGrain
+            val newTwist = preset.defaultCaliber.defaultTwistInches.toString()
+            val newLength = preset.defaultCaliber.defaultBulletLengthInches.toString()
+
+            val (sg, classification) = calculateStability(
+                bulletGrain = newGrain,
+                caliberPreset = preset.defaultCaliber,
+                bulletLengthInches = newLength,
+                barrelTwistInches = newTwist,
+                velocityValue = newVelocity,
+                isVelocityMps = state.isVelocityMps
+            )
 
             state.copy(
                 selectedGunType = preset,
@@ -571,7 +625,13 @@ class AddEditProfileViewModel(
                 velocityValue = newVelocity,
                 ballisticCoefficient = newBc,
                 bulletGrain = newGrain,
+                barrelTwistInches = newTwist,
+                bulletLengthInches = newLength,
+                stabilityFactor = sg,
+                stabilityClassification = classification,
                 showGunTypePicker = false,
+                barrelTwistErrorResId = null,
+                bulletLengthErrorResId = null,
                 velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
                 bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes(),
                 grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes()
@@ -589,6 +649,17 @@ class AddEditProfileViewModel(
 
             val newBc = matchingAmmo?.defaultBCG1?.toString() ?: state.ballisticCoefficient
             val newGrain = matchingAmmo?.defaultGrain?.toString() ?: state.bulletGrain
+            val newTwist = caliber.defaultTwistInches.toString()
+            val newLength = caliber.defaultBulletLengthInches.toString()
+
+            val (sg, classification) = calculateStability(
+                bulletGrain = newGrain,
+                caliberPreset = caliber,
+                bulletLengthInches = newLength,
+                barrelTwistInches = newTwist,
+                velocityValue = newVelocity,
+                isVelocityMps = state.isVelocityMps
+            )
 
             state.copy(
                 selectedCaliber = caliber,
@@ -596,7 +667,13 @@ class AddEditProfileViewModel(
                 velocityValue = newVelocity,
                 ballisticCoefficient = newBc,
                 bulletGrain = newGrain,
+                barrelTwistInches = newTwist,
+                bulletLengthInches = newLength,
+                stabilityFactor = sg,
+                stabilityClassification = classification,
                 showCaliberPicker = false,
+                barrelTwistErrorResId = null,
+                bulletLengthErrorResId = null,
                 velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
                 bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes(),
                 grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes()
@@ -621,6 +698,17 @@ class AddEditProfileViewModel(
             }
             val newGrain = preset.defaultGrain.toString()
             val newBc = preset.defaultBCG1.toString()
+            val newTwist = preset.defaultCaliber.defaultTwistInches.toString()
+            val newLength = preset.defaultCaliber.defaultBulletLengthInches.toString()
+
+            val (sg, classification) = calculateStability(
+                bulletGrain = newGrain,
+                caliberPreset = preset.defaultCaliber,
+                bulletLengthInches = newLength,
+                barrelTwistInches = newTwist,
+                velocityValue = newVelocity,
+                isVelocityMps = state.isVelocityMps
+            )
 
             state.copy(
                 selectedAmmoPreset = preset,
@@ -628,7 +716,13 @@ class AddEditProfileViewModel(
                 bulletGrain = newGrain,
                 velocityValue = newVelocity,
                 ballisticCoefficient = newBc,
+                barrelTwistInches = newTwist,
+                bulletLengthInches = newLength,
+                stabilityFactor = sg,
+                stabilityClassification = classification,
                 showAmmoPicker = false,
+                barrelTwistErrorResId = null,
+                bulletLengthErrorResId = null,
                 grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes(),
                 velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
                 bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes()
@@ -639,9 +733,19 @@ class AddEditProfileViewModel(
     fun onGrainChanged(grain: String) {
         val filtered = UnitConverterUtil.filterDecimal(grain, maxDecimals = 1)
         updateFormState { state ->
+            val (sg, classification) = calculateStability(
+                bulletGrain = filtered,
+                caliberPreset = state.selectedCaliber,
+                bulletLengthInches = state.bulletLengthInches,
+                barrelTwistInches = state.barrelTwistInches,
+                velocityValue = state.velocityValue,
+                isVelocityMps = state.isVelocityMps
+            )
             state.copy(
                 bulletGrain = filtered,
                 selectedAmmoPreset = null,
+                stabilityFactor = sg,
+                stabilityClassification = classification,
                 grainErrorResId = useCases.validateProfileInput.validateGrain(filtered).asStringRes()
             )
         }
@@ -661,9 +765,19 @@ class AddEditProfileViewModel(
     fun onVelocityChanged(velocity: String) {
         val filtered = velocity.filter { it.isDigit() }.take(5)
         updateFormState { state ->
+            val (sg, classification) = calculateStability(
+                bulletGrain = state.bulletGrain,
+                caliberPreset = state.selectedCaliber,
+                bulletLengthInches = state.bulletLengthInches,
+                barrelTwistInches = state.barrelTwistInches,
+                velocityValue = filtered,
+                isVelocityMps = state.isVelocityMps
+            )
             state.copy(
                 velocityValue = filtered,
                 selectedAmmoPreset = null,
+                stabilityFactor = sg,
+                stabilityClassification = classification,
                 velocityErrorResId = useCases.validateProfileInput.validateVelocity(filtered, state.isVelocityMps).asStringRes()
             )
         }
@@ -677,9 +791,19 @@ class AddEditProfileViewModel(
             } else {
                 UnitConverterUtil.mpsToFpsString(state.velocityValue)
             }
+            val (sg, classification) = calculateStability(
+                bulletGrain = state.bulletGrain,
+                caliberPreset = state.selectedCaliber,
+                bulletLengthInches = state.bulletLengthInches,
+                barrelTwistInches = state.barrelTwistInches,
+                velocityValue = convertedVelocity,
+                isVelocityMps = toMps
+            )
             state.copy(
                 isVelocityMps = toMps,
                 velocityValue = convertedVelocity,
+                stabilityFactor = sg,
+                stabilityClassification = classification,
                 velocityErrorResId = useCases.validateProfileInput.validateVelocity(convertedVelocity, toMps).asStringRes()
             )
         }
@@ -703,6 +827,14 @@ class AddEditProfileViewModel(
             } else {
                 state.velocityValue
             }
+            val (sg, classification) = calculateStability(
+                bulletGrain = state.bulletGrain,
+                caliberPreset = state.selectedCaliber,
+                bulletLengthInches = state.bulletLengthInches,
+                barrelTwistInches = state.barrelTwistInches,
+                velocityValue = velocity,
+                isVelocityMps = targetMetric
+            )
 
             state.copy(
                 isMetric = targetMetric,
@@ -712,6 +844,8 @@ class AddEditProfileViewModel(
                 selectedUnit = newUnit,
                 isVelocityMps = targetMetric,
                 velocityValue = velocity,
+                stabilityFactor = sg,
+                stabilityClassification = classification,
                 distanceErrorResId = useCases.validateProfileInput.validateDistance(dist, newDistanceUnit).asStringRes(),
                 zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDist, newDistanceUnit).asStringRes(),
                 velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocity, targetMetric).asStringRes()
@@ -863,8 +997,8 @@ class AddEditProfileViewModel(
                     mvTempTable = currentState.mvTempTable,
                     isMvTempTableEnabled = currentState.isMvTempTableEnabled,
                     twistDirectionName = currentState.twistDirection.name,
-                    barrelTwistInches = currentState.barrelTwistInches.toFloatOrNull() ?: 10.0f,
-                    bulletLengthInches = currentState.bulletLengthInches.toFloatOrNull() ?: 1.25f,
+                    barrelTwistInches = currentState.barrelTwistInches.toFloatOrNull() ?: currentState.selectedCaliber.defaultTwistInches,
+                    bulletLengthInches = currentState.bulletLengthInches.toFloatOrNull() ?: currentState.selectedCaliber.defaultBulletLengthInches,
                     zeroHeightInches = currentState.zeroHeightInches.toFloatOrNull() ?: 0.0f,
                     zeroHeightDirectionName = currentState.zeroHeightDirection.name,
                     zeroOffsetInches = currentState.zeroOffsetInches.toFloatOrNull() ?: 0.0f,

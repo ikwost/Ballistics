@@ -63,8 +63,14 @@ val ShootingProfile.zeroOffsetDirection: HorizontalDirection
 
 val ShootingProfile.zeroParameters: ZeroParameters
     get() = ZeroParameters(
-        zeroDistanceMeters = UnitConverterUtil.yardsToMeters(zeroDistanceYards),
-        sightHeightMeters = UnitConverterUtil.inchesToMeters(1.5f + riserHeightInches),
+        zeroDistanceMeters = if (distanceUnitName == DistanceUnit.METERS.name) {
+            zeroDistanceYards
+        } else {
+            UnitConverterUtil.yardsToMeters(zeroDistanceYards)
+        },
+        sightHeightMeters = UnitConverterUtil.inchesToMeters(
+            GunTypePreset.fromValue(gunTypeName).baseSightHeightInches + riserHeightInches
+        ),
         level = runCatching { ZeroingLevel.valueOf(zeroingLevelName) }.getOrDefault(ZeroingLevel.SIMPLE),
         zeroTemperatureCelsius = zeroTemperatureCelsius,
         zeroStationPressureHpa = zeroPressureHpa,

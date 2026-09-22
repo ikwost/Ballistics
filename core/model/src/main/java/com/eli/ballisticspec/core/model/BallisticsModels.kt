@@ -71,21 +71,25 @@ enum class TurretIncrement(val stepMOA: Float, val isMil: Boolean = false) {
  * SAAMI / CIP Compliant Bullet Caliber Presets with exact physical bullet diameter in inches
  */
 @Serializable
-enum class CaliberPreset(val diameterInches: Float) {
-    CAL_22LR(0.223f),
-    CAL_223_REM(0.224f),
-    CAL_300_BLK(0.308f),
-    CAL_65_GRENDEL(0.264f),
-    CAL_65_CREEDMOOR(0.264f),
-    CAL_68_SPC(0.277f),
-    CAL_762_39(0.311f),
-    CAL_308_WIN(0.308f),
-    CAL_300_WINMAG(0.308f),
-    CAL_338_LAPUA(0.338f),
-    CAL_9MM(0.355f),
-    CAL_40_SW(0.400f),
-    CAL_45ACP(0.451f),
-    CAL_12GA_SLUG(0.729f);
+enum class CaliberPreset(
+    val diameterInches: Float,
+    val defaultTwistInches: Float,
+    val defaultBulletLengthInches: Float
+) {
+    CAL_22LR(0.223f, defaultTwistInches = 16.0f, defaultBulletLengthInches = 0.48f),
+    CAL_223_REM(0.224f, defaultTwistInches = 8.0f, defaultBulletLengthInches = 0.85f),
+    CAL_300_BLK(0.308f, defaultTwistInches = 8.0f, defaultBulletLengthInches = 1.05f),
+    CAL_65_GRENDEL(0.264f, defaultTwistInches = 8.0f, defaultBulletLengthInches = 1.20f),
+    CAL_65_CREEDMOOR(0.264f, defaultTwistInches = 8.0f, defaultBulletLengthInches = 1.35f),
+    CAL_68_SPC(0.277f, defaultTwistInches = 10.0f, defaultBulletLengthInches = 1.05f),
+    CAL_762_39(0.311f, defaultTwistInches = 9.45f, defaultBulletLengthInches = 0.85f),
+    CAL_308_WIN(0.308f, defaultTwistInches = 10.0f, defaultBulletLengthInches = 1.25f),
+    CAL_300_WINMAG(0.308f, defaultTwistInches = 10.0f, defaultBulletLengthInches = 1.35f),
+    CAL_338_LAPUA(0.338f, defaultTwistInches = 10.0f, defaultBulletLengthInches = 1.65f),
+    CAL_9MM(0.355f, defaultTwistInches = 10.0f, defaultBulletLengthInches = 0.55f),
+    CAL_40_SW(0.400f, defaultTwistInches = 16.0f, defaultBulletLengthInches = 0.60f),
+    CAL_45ACP(0.451f, defaultTwistInches = 16.0f, defaultBulletLengthInches = 0.65f),
+    CAL_12GA_SLUG(0.729f, defaultTwistInches = 28.0f, defaultBulletLengthInches = 1.00f);
 
     companion object {
         fun default() = CAL_223_REM
@@ -237,10 +241,18 @@ data class TargetCalibration(
         get() = riserHeightInches == 0.0f
 
     val distanceYards: Float
-        get() = distanceValue
+        get() = if (distanceUnit == DistanceUnit.METERS) {
+            UnitConverterUtil.metersToYards(distanceValue)
+        } else {
+            distanceValue
+        }
 
     val zeroDistanceYards: Float
-        get() = zeroDistanceValue
+        get() = if (distanceUnit == DistanceUnit.METERS) {
+            UnitConverterUtil.metersToYards(zeroDistanceValue)
+        } else {
+            zeroDistanceValue
+        }
 
     val referenceLengthInches: Float
         get() = if (unit == MeasurementUnit.INCHES) referenceLength else referenceLength / 2.54f

@@ -670,6 +670,12 @@
     <string name="err_invalid_zero_crosswind">क्रॉसविंड -45 आणि 45 मी/से दरम्यान असणे आवश्यक आहे</string>
     <string name="err_invalid_zero_offset_elevation">उंची ऑफसेट -100 आणि 100 सेमी दरम्यान असणे आवश्यक आहे</string>
     <string name="err_invalid_zero_offset_windage">विंडेज ऑफसेट -100 आणि 100 सेमी दरम्यान असणे आवश्यक आहे</string>
+    <string name="err_invalid_barrel_twist">Barrel twist must be between 5.0 and 35.0 inches</string>
+    <string name="err_invalid_bullet_length">Bullet length must be between 0.20 and 3.00 inches</string>
+    <string name="err_invalid_ssf_elevation">Elevation multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_ssf_windage">Windage multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_zero_height">Zero height offset must be between 0 and 100 inches</string>
+    <string name="err_invalid_zero_offset">Zero windage offset must be between 0 and 100 inches</string>
     <string name="col_windage_gust">वारा (झोप)</string>
     <string name="col_moving_lead">आघाडी</string>
     <string name="col_drop_offset">टाका</string>
@@ -698,8 +704,8 @@
     <string name="mv_temp_temp_label">टेंप</string>
     <string name="mv_temp_velocity_label">वेग</string>
     <string name="stability_title">जायरोस्कोपिक स्थिरता (Sg)</string>
-    <string name="stability_optimal">इष्टतम (Sg â‰¥ 1.50)</string>
-    <string name="stability_marginal">सीमांत (1.00 â‰¤ Sg &lt; 1.50)</string>
+    <string name="stability_optimal">इष्टतम (Sg &gt;= 1.50)</string>
+    <string name="stability_marginal">सीमांत (1.00 &lt;= Sg &lt; 1.50)</string>
     <string name="stability_unstable">अस्थिर (Sg &lt; 1.00)</string>
     <string name="bullet_length_label">बुलेटची लांबी</string>
     <string name="barrel_twist_label">बॅरल ट्विस्ट दर</string>

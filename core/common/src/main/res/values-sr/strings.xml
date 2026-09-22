@@ -670,6 +670,12 @@
     <string name="err_invalid_zero_crosswind">Бочни ветар мора бити између -45 и 45 м/с</string>
     <string name="err_invalid_zero_offset_elevation">Одступање надморске висине мора бити између -100 и 100 цм</string>
     <string name="err_invalid_zero_offset_windage">Помак ветра мора бити између -100 и 100 цм</string>
+    <string name="err_invalid_barrel_twist">Barrel twist must be between 5.0 and 35.0 inches</string>
+    <string name="err_invalid_bullet_length">Bullet length must be between 0.20 and 3.00 inches</string>
+    <string name="err_invalid_ssf_elevation">Elevation multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_ssf_windage">Windage multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_zero_height">Zero height offset must be between 0 and 100 inches</string>
+    <string name="err_invalid_zero_offset">Zero windage offset must be between 0 and 100 inches</string>
     <string name="col_windage_gust">Ветар (налет)</string>
     <string name="col_moving_lead">Олово</string>
     <string name="col_drop_offset">Дроп</string>

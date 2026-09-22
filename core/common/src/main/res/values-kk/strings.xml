@@ -670,6 +670,12 @@
     <string name="err_invalid_zero_crosswind">Көлденең жел -45 пен 45 м/с аралығында болуы керек</string>
     <string name="err_invalid_zero_offset_elevation">Биіктік ауытқуы -100 мен 100 см аралығында болуы керек</string>
     <string name="err_invalid_zero_offset_windage">Желдің ауытқуы -100 мен 100 см аралығында болуы керек</string>
+    <string name="err_invalid_barrel_twist">Barrel twist must be between 5.0 and 35.0 inches</string>
+    <string name="err_invalid_bullet_length">Bullet length must be between 0.20 and 3.00 inches</string>
+    <string name="err_invalid_ssf_elevation">Elevation multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_ssf_windage">Windage multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_zero_height">Zero height offset must be between 0 and 100 inches</string>
+    <string name="err_invalid_zero_offset">Zero windage offset must be between 0 and 100 inches</string>
     <string name="col_windage_gust">Жел (дауыл)</string>
     <string name="col_moving_lead">Қорғасын</string>
     <string name="col_drop_offset">Түсіру</string>
@@ -698,7 +704,7 @@
     <string name="mv_temp_temp_label">Темп</string>
     <string name="mv_temp_velocity_label">Жылдамдық</string>
     <string name="stability_title">Гироскопиялық тұрақтылық (Sg)</string>
-    <string name="stability_optimal">Оңтайлы (Sg â‰¥ 1,50)</string>
+    <string name="stability_optimal">Оңтайлы (Sg &gt;= 1,50)</string>
     <string name="stability_marginal">Шекті (1,00 ¢ Sg &lt; 1,50)</string>
     <string name="stability_unstable">Тұрақсыз (Sg &lt; 1,00)</string>
     <string name="bullet_length_label">Оқ ұзындығы</string>

@@ -19,7 +19,13 @@ data class ProfileValidationResult(
     val zeroAzimuthError: ProfileValidationError? = null,
     val zeroCrosswindError: ProfileValidationError? = null,
     val zeroOffsetElevationError: ProfileValidationError? = null,
-    val zeroOffsetWindageError: ProfileValidationError? = null
+    val zeroOffsetWindageError: ProfileValidationError? = null,
+    val barrelTwistError: ProfileValidationError? = null,
+    val bulletLengthError: ProfileValidationError? = null,
+    val ssfElevationError: ProfileValidationError? = null,
+    val ssfWindageError: ProfileValidationError? = null,
+    val zeroHeightError: ProfileValidationError? = null,
+    val zeroOffsetError: ProfileValidationError? = null
 ) {
     val isValid: Boolean
         get() = titleError == null &&
@@ -37,7 +43,13 @@ data class ProfileValidationResult(
                 zeroAzimuthError == null &&
                 zeroCrosswindError == null &&
                 zeroOffsetElevationError == null &&
-                zeroOffsetWindageError == null
+                zeroOffsetWindageError == null &&
+                barrelTwistError == null &&
+                bulletLengthError == null &&
+                ssfElevationError == null &&
+                ssfWindageError == null &&
+                zeroHeightError == null &&
+                zeroOffsetError == null
 }
 
 /**
@@ -140,6 +152,36 @@ class ValidateProfileInputUseCase () {
         return if (value in -100f..100f) null else ProfileValidationError.INVALID_ZERO_OFFSET_WINDAGE
     }
 
+    fun validateBarrelTwist(twistStr: String): ProfileValidationError? {
+        val value = twistStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_BARREL_TWIST
+        return if (value in 5.0f..35.0f) null else ProfileValidationError.INVALID_BARREL_TWIST
+    }
+
+    fun validateBulletLength(lengthStr: String): ProfileValidationError? {
+        val value = lengthStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_BULLET_LENGTH
+        return if (value in 0.20f..3.00f) null else ProfileValidationError.INVALID_BULLET_LENGTH
+    }
+
+    fun validateSsfElevation(ssfStr: String): ProfileValidationError? {
+        val value = ssfStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_SSF_ELEVATION
+        return if (value in 0.5000f..1.5000f) null else ProfileValidationError.INVALID_SSF_ELEVATION
+    }
+
+    fun validateSsfWindage(ssfStr: String): ProfileValidationError? {
+        val value = ssfStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_SSF_WINDAGE
+        return if (value in 0.5000f..1.5000f) null else ProfileValidationError.INVALID_SSF_WINDAGE
+    }
+
+    fun validateZeroHeight(heightStr: String): ProfileValidationError? {
+        val value = heightStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_HEIGHT
+        return if (value in 0.0f..100.0f) null else ProfileValidationError.INVALID_ZERO_HEIGHT
+    }
+
+    fun validateZeroOffset(offsetStr: String): ProfileValidationError? {
+        val value = offsetStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_ZERO_OFFSET
+        return if (value in 0.0f..100.0f) null else ProfileValidationError.INVALID_ZERO_OFFSET
+    }
+
     operator fun invoke(
         title: String,
         grain: String,
@@ -149,7 +191,7 @@ class ValidateProfileInputUseCase () {
         distance: String,
         distanceUnit: DistanceUnit,
         zeroDistance: String,
-        notes: String,
+        notes: String = "",
         zeroTemperature: String = "15.0",
         zeroPressure: String = "1013.25",
         zeroHumidity: String = "50",
@@ -158,7 +200,13 @@ class ValidateProfileInputUseCase () {
         zeroAzimuth: String = "0.0",
         zeroCrosswind: String = "0.0",
         zeroOffsetElevation: String = "0.0",
-        zeroOffsetWindage: String = "0.0"
+        zeroOffsetWindage: String = "0.0",
+        barrelTwist: String = "8.0",
+        bulletLength: String = "0.85",
+        ssfElevation: String = "1.0000",
+        ssfWindage: String = "1.0000",
+        zeroHeight: String = "0.0",
+        zeroOffset: String = "0.0"
     ): ProfileValidationResult {
         return ProfileValidationResult(
             titleError = validateTitle(title),
@@ -176,7 +224,13 @@ class ValidateProfileInputUseCase () {
             zeroAzimuthError = validateZeroAzimuth(zeroAzimuth),
             zeroCrosswindError = validateZeroCrosswind(zeroCrosswind),
             zeroOffsetElevationError = validateZeroOffsetElevation(zeroOffsetElevation),
-            zeroOffsetWindageError = validateZeroOffsetWindage(zeroOffsetWindage)
+            zeroOffsetWindageError = validateZeroOffsetWindage(zeroOffsetWindage),
+            barrelTwistError = validateBarrelTwist(barrelTwist),
+            bulletLengthError = validateBulletLength(bulletLength),
+            ssfElevationError = validateSsfElevation(ssfElevation),
+            ssfWindageError = validateSsfWindage(ssfWindage),
+            zeroHeightError = validateZeroHeight(zeroHeight),
+            zeroOffsetError = validateZeroOffset(zeroOffset)
         )
     }
 }

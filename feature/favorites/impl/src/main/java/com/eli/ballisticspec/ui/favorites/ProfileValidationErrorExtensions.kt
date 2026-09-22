@@ -26,4 +26,10 @@ fun ProfileValidationError?.asStringRes(): Int? = when (this) {
     ProfileValidationError.INVALID_ZERO_CROSSWIND -> R.string.err_invalid_zero_crosswind
     ProfileValidationError.INVALID_ZERO_OFFSET_ELEVATION -> R.string.err_invalid_zero_offset_elevation
     ProfileValidationError.INVALID_ZERO_OFFSET_WINDAGE -> R.string.err_invalid_zero_offset_windage
+    ProfileValidationError.INVALID_BARREL_TWIST -> R.string.err_invalid_barrel_twist
+    ProfileValidationError.INVALID_BULLET_LENGTH -> R.string.err_invalid_bullet_length
+    ProfileValidationError.INVALID_SSF_ELEVATION -> R.string.err_invalid_ssf_elevation
+    ProfileValidationError.INVALID_SSF_WINDAGE -> R.string.err_invalid_ssf_windage
+    ProfileValidationError.INVALID_ZERO_HEIGHT -> R.string.err_invalid_zero_height
+    ProfileValidationError.INVALID_ZERO_OFFSET -> R.string.err_invalid_zero_offset
 }

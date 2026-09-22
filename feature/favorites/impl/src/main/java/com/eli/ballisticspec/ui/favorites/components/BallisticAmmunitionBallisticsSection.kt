@@ -38,6 +38,7 @@ import com.eli.ballisticspec.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.ballisticspec.core.ui.components.picker.ParameterExplanations
 import com.eli.ballisticspec.core.ui.mapper.displayName
 import kotlinx.collections.immutable.toImmutableList
+import kotlin.math.roundToInt
 
 private val AmmoPresets = AmmoTrajectoryPreset.entries.toImmutableList()
 
@@ -52,8 +53,6 @@ fun BallisticAmmunitionBallisticsSection(
     velocityValue: String,
     onVelocityValueChange: (String) -> Unit,
     isVelocityMps: Boolean,
-    stabilityFactor: Float? = null,
-    stabilityClassification: com.eli.ballisticspec.core.model.StabilityClassification? = null,
     isMvTempTableEnabled: Boolean = false,
     onToggleMvTempTable: (Boolean) -> Unit = {},
     mvTempTable: List<com.eli.ballisticspec.core.model.MvTempNode> = emptyList(),
@@ -63,6 +62,9 @@ fun BallisticAmmunitionBallisticsSection(
     grainErrorMessage: String? = null,
     bcErrorMessage: String? = null,
     velocityErrorMessage: String? = null,
+    lastChronoShotVelocity: Float? = null,
+    averageChronoVelocity: Float? = null,
+    onApplyChronoVelocity: ((Float) -> Unit)? = null,
     onInfoClick: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
@@ -95,48 +97,6 @@ fun BallisticAmmunitionBallisticsSection(
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
 
-        // Live Gyroscopic Stability Badge
-        if (stabilityFactor != null && stabilityClassification != null) {
-            val badgeColor = when (stabilityClassification) {
-                com.eli.ballisticspec.core.model.StabilityClassification.OPTIMAL -> Color(0xFF2E7D32)
-                com.eli.ballisticspec.core.model.StabilityClassification.MARGINAL -> Color(0xFFF57F17)
-                com.eli.ballisticspec.core.model.StabilityClassification.UNSTABLE -> MaterialTheme.colorScheme.error
-            }
-            val containerColor = when (stabilityClassification) {
-                com.eli.ballisticspec.core.model.StabilityClassification.OPTIMAL -> Color(0xFFE8F5E9)
-                com.eli.ballisticspec.core.model.StabilityClassification.MARGINAL -> Color(0xFFFFFDE7)
-                com.eli.ballisticspec.core.model.StabilityClassification.UNSTABLE -> MaterialTheme.colorScheme.errorContainer
-            }
-            val classificationText = when (stabilityClassification) {
-                com.eli.ballisticspec.core.model.StabilityClassification.OPTIMAL -> stringResource(R.string.stability_optimal)
-                com.eli.ballisticspec.core.model.StabilityClassification.MARGINAL -> stringResource(R.string.stability_marginal)
-                com.eli.ballisticspec.core.model.StabilityClassification.UNSTABLE -> stringResource(R.string.stability_unstable)
-            }
-
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = containerColor,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = stringResource(R.string.stability_title),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = String.format(java.util.Locale.US, "%.2f (%s)", stabilityFactor, classificationText),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = badgeColor
-                    )
-                }
-            }
-        }
-
         BallisticSpecTextField(
             value = ballisticCoefficient,
             onValueChange = onBallisticCoefficientChange,
@@ -159,6 +119,40 @@ fun BallisticAmmunitionBallisticsSection(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
+
+        val hasValidLastShot = lastChronoShotVelocity != null && !lastChronoShotVelocity.isNaN() && lastChronoShotVelocity in 100f..5000f
+        val hasValidAverage = averageChronoVelocity != null && !averageChronoVelocity.isNaN() && averageChronoVelocity in 100f..5000f
+
+        if (onApplyChronoVelocity != null && (hasValidLastShot || hasValidAverage)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (hasValidLastShot) {
+                    OutlinedButton(
+                        onClick = { onApplyChronoVelocity(lastChronoShotVelocity!!) },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "${stringResource(R.string.chrono_use_last_shot)} (${lastChronoShotVelocity!!.roundToInt()})",
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+                }
+                if (hasValidAverage) {
+                    OutlinedButton(
+                        onClick = { onApplyChronoVelocity(averageChronoVelocity!!) },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "${stringResource(R.string.chrono_use_average)} (${averageChronoVelocity!!.roundToInt()})",
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+                }
+            }
+        }
+
 
         // MV-Temp Table Card
         Card(

@@ -602,4 +602,135 @@ class AddEditProfileViewModelTest {
         assertNull(viewModel.uiState.value.zeroHumidityErrorResId)
         assertTrue(viewModel.uiState.value.isSaveEnabled)
     }
+
+    @Test
+    fun `initWithProfile on new profile initializes with optimal gyroscopic stability`() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(CaliberPreset.CAL_223_REM, state.selectedCaliber)
+        assertEquals("8.0", state.barrelTwistInches)
+        assertEquals("0.85", state.bulletLengthInches)
+        assertEquals(com.eli.ballisticspec.core.model.StabilityClassification.OPTIMAL, state.stabilityClassification)
+        assertTrue("Sg should be >= 1.50 for optimal stability, got ${state.stabilityFactor}", (state.stabilityFactor ?: 0f) >= 1.50f)
+    }
+
+    @Test
+    fun `selecting caliber updates twist length and recalculates stability`() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.onAction(AddEditProfileUiAction.CaliberSelected(CaliberPreset.CAL_308_WIN))
+        val state = viewModel.uiState.value
+
+        assertEquals(CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(CaliberPreset.CAL_308_WIN.defaultTwistInches.toString(), state.barrelTwistInches)
+        assertEquals(CaliberPreset.CAL_308_WIN.defaultBulletLengthInches.toString(), state.bulletLengthInches)
+        assertEquals(com.eli.ballisticspec.core.model.StabilityClassification.OPTIMAL, state.stabilityClassification)
+    }
+
+    @Test
+    fun `selecting ammo preset updates twist length and recalculates stability`() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(AmmoTrajectoryPreset.WIN_308_M118LR))
+        val state = viewModel.uiState.value
+
+        assertEquals(CaliberPreset.CAL_308_WIN, state.selectedCaliber)
+        assertEquals(CaliberPreset.CAL_308_WIN.defaultTwistInches.toString(), state.barrelTwistInches)
+        assertEquals(CaliberPreset.CAL_308_WIN.defaultBulletLengthInches.toString(), state.bulletLengthInches)
+        assertEquals(com.eli.ballisticspec.core.model.StabilityClassification.OPTIMAL, state.stabilityClassification)
+    }
+
+    @Test
+    fun `changing grain or velocity updates stability factor`() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val initialSg = viewModel.uiState.value.stabilityFactor
+
+        viewModel.onAction(AddEditProfileUiAction.GrainChanged("77.0"))
+        val updatedSg = viewModel.uiState.value.stabilityFactor
+
+        assertTrue(updatedSg != null && initialSg != null && updatedSg != initialSg)
+
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("3400"))
+        val higherVelocitySg = viewModel.uiState.value.stabilityFactor
+        assertTrue(higherVelocitySg != null && higherVelocitySg != updatedSg)
+    }
+
+    @Test
+    fun `sniper precision and zeroing validation updates error states and controls isSaveEnabled`() {
+        // Form with valid basic fields
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Valid Profile"))
+        viewModel.onAction(AddEditProfileUiAction.GrainChanged("168"))
+        viewModel.onAction(AddEditProfileUiAction.BcChanged("0.450"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("2650"))
+        viewModel.onAction(AddEditProfileUiAction.DistanceChanged("100"))
+        viewModel.onAction(AddEditProfileUiAction.ZeroDistanceChanged("100"))
+
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Invalid barrel twist (< 5.0)
+        viewModel.onAction(AddEditProfileUiAction.BarrelTwistChanged("3.0"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_barrel_twist, viewModel.uiState.value.barrelTwistErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix barrel twist
+        viewModel.onAction(AddEditProfileUiAction.BarrelTwistChanged("8.0"))
+        assertNull(viewModel.uiState.value.barrelTwistErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Invalid bullet length (< 0.20)
+        viewModel.onAction(AddEditProfileUiAction.BulletLengthChanged("0.10"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_bullet_length, viewModel.uiState.value.bulletLengthErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix bullet length
+        viewModel.onAction(AddEditProfileUiAction.BulletLengthChanged("0.85"))
+        assertNull(viewModel.uiState.value.bulletLengthErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Invalid SSF elevation (< 0.5000)
+        viewModel.onAction(AddEditProfileUiAction.SsfElevationChanged("0.2000"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_ssf_elevation, viewModel.uiState.value.ssfElevationErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix SSF elevation
+        viewModel.onAction(AddEditProfileUiAction.SsfElevationChanged("1.0000"))
+        assertNull(viewModel.uiState.value.ssfElevationErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Invalid SSF windage (> 1.5000)
+        viewModel.onAction(AddEditProfileUiAction.SsfWindageChanged("1.8000"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_ssf_windage, viewModel.uiState.value.ssfWindageErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix SSF windage
+        viewModel.onAction(AddEditProfileUiAction.SsfWindageChanged("1.0000"))
+        assertNull(viewModel.uiState.value.ssfWindageErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Invalid zero height (> 100.0)
+        viewModel.onAction(AddEditProfileUiAction.ZeroHeightChanged("120.0"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_height, viewModel.uiState.value.zeroHeightErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix zero height
+        viewModel.onAction(AddEditProfileUiAction.ZeroHeightChanged("0.0"))
+        assertNull(viewModel.uiState.value.zeroHeightErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+
+        // Invalid zero offset (> 100.0)
+        viewModel.onAction(AddEditProfileUiAction.ZeroOffsetChanged("120.0"))
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_offset, viewModel.uiState.value.zeroOffsetErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+
+        // Fix zero offset
+        viewModel.onAction(AddEditProfileUiAction.ZeroOffsetChanged("0.0"))
+        assertNull(viewModel.uiState.value.zeroOffsetErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+    }
 }

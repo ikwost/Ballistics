@@ -61,8 +61,8 @@ data class AddEditProfileUiState(
     val mvTempTable: List<com.eli.ballisticspec.core.model.MvTempNode> = emptyList(),
     val isMvTempTableEnabled: Boolean = false,
     val twistDirection: com.eli.ballisticspec.core.model.TwistDirection = com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
-    val barrelTwistInches: String = "10.0",
-    val bulletLengthInches: String = "1.25",
+    val barrelTwistInches: String = "8.0",
+    val bulletLengthInches: String = "0.85",
     val zeroHeightInches: String = "0.0",
     val zeroHeightDirection: com.eli.ballisticspec.core.model.VerticalDirection = com.eli.ballisticspec.core.model.VerticalDirection.UP,
     val zeroOffsetInches: String = "0.0",
@@ -88,6 +88,12 @@ data class AddEditProfileUiState(
     val zeroCrosswindErrorResId: Int? = null,
     val zeroOffsetElevationErrorResId: Int? = null,
     val zeroOffsetWindageErrorResId: Int? = null,
+    val barrelTwistErrorResId: Int? = null,
+    val bulletLengthErrorResId: Int? = null,
+    val ssfElevationErrorResId: Int? = null,
+    val ssfWindageErrorResId: Int? = null,
+    val zeroHeightErrorResId: Int? = null,
+    val zeroOffsetErrorResId: Int? = null,
     val isModified: Boolean = false,
     val isSaving: Boolean = false,
     val saveSuccess: Boolean = false,
@@ -124,7 +130,13 @@ data class AddEditProfileUiState(
                 zeroAzimuthErrorResId == null &&
                 zeroCrosswindErrorResId == null &&
                 zeroOffsetElevationErrorResId == null &&
-                zeroOffsetWindageErrorResId == null
+                zeroOffsetWindageErrorResId == null &&
+                barrelTwistErrorResId == null &&
+                bulletLengthErrorResId == null &&
+                ssfElevationErrorResId == null &&
+                ssfWindageErrorResId == null &&
+                zeroHeightErrorResId == null &&
+                zeroOffsetErrorResId == null
 }
 
 /**

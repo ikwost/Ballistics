@@ -38,12 +38,6 @@ fun BallisticFirearmPlatformSection(
     onGunTypeSelected: (GunTypePreset) -> Unit,
     isMetric: Boolean,
     onToggleMetric: () -> Unit,
-    twistDirection: com.eli.ballisticspec.core.model.TwistDirection = com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
-    onTwistDirectionSelected: (com.eli.ballisticspec.core.model.TwistDirection) -> Unit = {},
-    barrelTwistInches: String = "10.0",
-    onBarrelTwistChange: (String) -> Unit = {},
-    bulletLengthInches: String = "1.25",
-    onBulletLengthChange: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     nameErrorMessage: String? = null,
     onInfoClick: (() -> Unit)? = null
@@ -78,52 +72,6 @@ fun BallisticFirearmPlatformSection(
 
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = stringResource(R.string.twist_direction_label),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            BallisticSpecSegmentedControl(
-                items = persistentListOf(
-                    com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
-                    com.eli.ballisticspec.core.model.TwistDirection.LEFT_HAND
-                ),
-                selectedIndex = if (twistDirection == com.eli.ballisticspec.core.model.TwistDirection.LEFT_HAND) 1 else 0,
-                itemLabel = { dir ->
-                    if (dir == com.eli.ballisticspec.core.model.TwistDirection.LEFT_HAND) stringResource(R.string.twist_left_hand)
-                    else stringResource(R.string.twist_right_hand)
-                },
-                onItemSelected = { index ->
-                    onTwistDirectionSelected(
-                        if (index == 1) com.eli.ballisticspec.core.model.TwistDirection.LEFT_HAND
-                        else com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND
-                    )
-                }
-            )
-        }
-
-        BallisticSpecTextField(
-            value = barrelTwistInches,
-            onValueChange = onBarrelTwistChange,
-            label = stringResource(R.string.barrel_twist_label),
-            unit = "1:in",
-            isNumericOnly = true,
-            keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
-        )
-
-        BallisticSpecTextField(
-            value = bulletLengthInches,
-            onValueChange = onBulletLengthChange,
-            label = stringResource(R.string.bullet_length_label),
-            unit = "in",
-            isNumericOnly = true,
-            keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
-        )
-
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Text(
                 text = stringResource(R.string.unit_system),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -145,6 +93,7 @@ fun BallisticFirearmPlatformSection(
         }
     }
 }
+
 
 @Preview(name = "Light Mode", showBackground = true)
 @Composable

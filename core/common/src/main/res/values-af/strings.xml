@@ -670,6 +670,12 @@
     <string name="err_invalid_zero_crosswind">Dwarswind moet tussen -45 en 45 m/s wees</string>
     <string name="err_invalid_zero_offset_elevation">Hoogteverstelling moet tussen -100 en 100 cm wees</string>
     <string name="err_invalid_zero_offset_windage">Windweerstand moet tussen -100 en 100 cm wees</string>
+    <string name="err_invalid_barrel_twist">Barrel twist must be between 5.0 and 35.0 inches</string>
+    <string name="err_invalid_bullet_length">Bullet length must be between 0.20 and 3.00 inches</string>
+    <string name="err_invalid_ssf_elevation">Elevation multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_ssf_windage">Windage multiplier must be between 0.5000 and 1.5000</string>
+    <string name="err_invalid_zero_height">Zero height offset must be between 0 and 100 inches</string>
+    <string name="err_invalid_zero_offset">Zero windage offset must be between 0 and 100 inches</string>
     <string name="col_windage_gust">Wind (windstoot)</string>
     <string name="col_moving_lead">Lood</string>
     <string name="col_drop_offset">Laat val</string>
@@ -698,8 +704,8 @@
     <string name="mv_temp_temp_label">Temp</string>
     <string name="mv_temp_velocity_label">Snelheid</string>
     <string name="stability_title">Gyroskopiese stabiliteit (Sg)</string>
-    <string name="stability_optimal">Optimaal (Sg â‰¥ 1,50)</string>
-    <string name="stability_marginal">Marginale (1,00 â‰¤ Sg &lt; 1,50)</string>
+    <string name="stability_optimal">Optimaal (Sg &gt;= 1,50)</string>
+    <string name="stability_marginal">Marginale (1,00 &lt;= Sg &lt; 1,50)</string>
     <string name="stability_unstable">Onstabiel (Sg &lt; 1,00)</string>
     <string name="bullet_length_label">Koeëllengte</string>
     <string name="barrel_twist_label">Vatdraaikoers</string>

@@ -111,6 +111,12 @@ fun AddProfileScreen(
     val zeroCrosswindErrorMessage = uiState.zeroCrosswindErrorResId?.let { stringResource(it) }
     val zeroOffsetElevationErrorMessage = uiState.zeroOffsetElevationErrorResId?.let { stringResource(it) }
     val zeroOffsetWindageErrorMessage = uiState.zeroOffsetWindageErrorResId?.let { stringResource(it) }
+    val zeroHeightErrorMessage = uiState.zeroHeightErrorResId?.let { stringResource(it) }
+    val zeroOffsetErrorMessage = uiState.zeroOffsetErrorResId?.let { stringResource(it) }
+    val barrelTwistErrorMessage = uiState.barrelTwistErrorResId?.let { stringResource(it) }
+    val bulletLengthErrorMessage = uiState.bulletLengthErrorResId?.let { stringResource(it) }
+    val ssfElevationErrorMessage = uiState.ssfElevationErrorResId?.let { stringResource(it) }
+    val ssfWindageErrorMessage = uiState.ssfWindageErrorResId?.let { stringResource(it) }
 
     BallisticBackground {
         Scaffold(
@@ -174,12 +180,6 @@ fun AddProfileScreen(
                     onGunTypeSelected = { viewModel.onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
                     isMetric = uiState.isMetric,
                     onToggleMetric = { viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem) },
-                    twistDirection = uiState.twistDirection,
-                    onTwistDirectionSelected = { viewModel.onAction(AddEditProfileUiAction.TwistDirectionSelected(it)) },
-                    barrelTwistInches = uiState.barrelTwistInches,
-                    onBarrelTwistChange = { viewModel.onAction(AddEditProfileUiAction.BarrelTwistChanged(it)) },
-                    bulletLengthInches = uiState.bulletLengthInches,
-                    onBulletLengthChange = { viewModel.onAction(AddEditProfileUiAction.BulletLengthChanged(it)) },
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY)) }
                 )
 
@@ -190,10 +190,6 @@ fun AddProfileScreen(
                     onTurretSelected = { viewModel.onAction(AddEditProfileUiAction.TurretSelected(it)) },
                     selectedRiser = uiState.selectedRiser,
                     onRiserSelected = { viewModel.onAction(AddEditProfileUiAction.RiserSelected(it)) },
-                    ssfElevation = uiState.ssfElevation,
-                    onSsfElevationChange = { viewModel.onAction(AddEditProfileUiAction.SsfElevationChanged(it)) },
-                    ssfWindage = uiState.ssfWindage,
-                    onSsfWindageChange = { viewModel.onAction(AddEditProfileUiAction.SsfWindageChanged(it)) },
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)) }
                 )
 
@@ -221,8 +217,6 @@ fun AddProfileScreen(
                     onVelocityValueChange = { viewModel.onAction(AddEditProfileUiAction.VelocityChanged(it)) },
                     velocityErrorMessage = velocityErrorMessage,
                     isVelocityMps = uiState.isVelocityMps,
-                    stabilityFactor = uiState.stabilityFactor,
-                    stabilityClassification = uiState.stabilityClassification,
                     isMvTempTableEnabled = uiState.isMvTempTableEnabled,
                     onToggleMvTempTable = { viewModel.onAction(AddEditProfileUiAction.ToggleMvTempTable(it)) },
                     mvTempTable = uiState.mvTempTable,
@@ -261,14 +255,33 @@ fun AddProfileScreen(
                     zeroOffsetWindageErrorMessage = zeroOffsetWindageErrorMessage,
                     zeroHeightInches = uiState.zeroHeightInches,
                     onZeroHeightChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHeightChanged(it)) },
+                    zeroHeightErrorMessage = zeroHeightErrorMessage,
                     zeroHeightDirection = uiState.zeroHeightDirection,
                     onZeroHeightDirectionChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHeightDirectionChanged(it)) },
                     zeroOffsetInches = uiState.zeroOffsetInches,
                     onZeroOffsetChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetChanged(it)) },
+                    zeroOffsetErrorMessage = zeroOffsetErrorMessage,
                     zeroOffsetDirection = uiState.zeroOffsetDirection,
                     onZeroOffsetDirectionChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetDirectionChanged(it)) },
+                    twistDirection = uiState.twistDirection,
+                    onTwistDirectionSelected = { viewModel.onAction(AddEditProfileUiAction.TwistDirectionSelected(it)) },
+                    barrelTwistInches = uiState.barrelTwistInches,
+                    onBarrelTwistChange = { viewModel.onAction(AddEditProfileUiAction.BarrelTwistChanged(it)) },
+                    barrelTwistErrorMessage = barrelTwistErrorMessage,
+                    bulletLengthInches = uiState.bulletLengthInches,
+                    onBulletLengthChange = { viewModel.onAction(AddEditProfileUiAction.BulletLengthChanged(it)) },
+                    bulletLengthErrorMessage = bulletLengthErrorMessage,
+                    stabilityFactor = uiState.stabilityFactor,
+                    stabilityClassification = uiState.stabilityClassification,
+                    ssfElevation = uiState.ssfElevation,
+                    onSsfElevationChange = { viewModel.onAction(AddEditProfileUiAction.SsfElevationChanged(it)) },
+                    ssfElevationErrorMessage = ssfElevationErrorMessage,
+                    ssfWindage = uiState.ssfWindage,
+                    onSsfWindageChange = { viewModel.onAction(AddEditProfileUiAction.SsfWindageChanged(it)) },
+                    ssfWindageErrorMessage = ssfWindageErrorMessage,
                     onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.SNIPER_ZERO)) }
                 )
+
 
                 BallisticNotesSection(
                     notes = uiState.notes,
