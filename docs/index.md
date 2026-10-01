@@ -16,6 +16,10 @@ okf_version: '0.2'
 
 * [BallisticSpec OKF profile](okf-profile.md) - Defines the documentation bundle and its local validation policy.
 
+## Report
+
+* [Documentation and project skills audit, 2026-10-01](documentation-audit-2026-10-01.md) - Records coverage, evidence, repairs and verification for the phased documentation audit.
+
 ## Directories
 
 * [Architecture](architecture/index.md) - Browse architecture concepts.

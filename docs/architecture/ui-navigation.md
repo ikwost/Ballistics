@@ -17,13 +17,17 @@ modules expose contracts for app assembly. The
 [navigation decision](ADR-007-navigation3-architecture.md) records the boundary.
 
 The seven documented deep links in [AGENTS.md](../../AGENTS.md) are canonical
-launch examples, not an exhaustive URI allowlist. The manifest accepts the `app`
+launch examples, not an exhaustive URI allowlist. Additional `match`/`matches`
+substrings resolve to [Match Management](../features/match-management.md). The manifest accepts the `app`
 scheme; `AppDestinations.fromIntentOrNull` checks URI substrings (including aliases
 such as `scoring` and `profiles`) in order. Unmatched or null input falls back to
 Target Analysis through `fromIntent`. Existing tests cover resolver behavior, not
 device delivery or warm-start behavior. Verify current
 predictive-back, modal, dirty-form, and system picker behavior on a device before
 changing gestures or automation.
+
+Match Management's load-stage callback currently adds the Sniper Mode destination
+without consuming `stageEntries`; APP-12 tracks the missing payload handoff.
 
 The [Shot Timer](../features/shot-timer.md) to
 [Hit Factor](../features/hit-factor.md) route carries elapsed time, shot count,

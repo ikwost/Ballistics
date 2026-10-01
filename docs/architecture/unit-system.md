@@ -8,16 +8,18 @@ sources:
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt
+  - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt
 status: stable
 ---
 
 # Current unit-system contract
 
-Reviewed against 7290a9d on 2026-09-16. Read with
+The original four-dimension review used 7290a9d on 2026-09-16. The 2026-10-01
+source audit reconciles added preferences; no current runtime verification is implied. Read with
 [Settings](../features/settings-prefs.md) and the
 [requirements register](implementation-status.md).
 
-## Four dimensions
+## Physical unit preferences
 
 | Dimension | Type | Meaning |
 | :--- | :--- | :--- |
@@ -26,12 +28,17 @@ Reviewed against 7290a9d on 2026-09-16. Read with
 | Turret | TurretIncrement | Existing MOA/MIL click increments |
 | Velocity | VelocityUnit | Feet per second/meters per second |
 
-UnitPreferences has no weightUnit field. Bullet weight is grains. A fifth dimension
-is a proposed feature requiring serialized defaults and compatible conversion.
+`UnitPreferences` also contains `bulletWeightUnit` (grains/grams),
+`temperatureUnit`, `pressureUnit`, `altitudeUnit`, `windSpeedUnit`, `energyUnit`
+and `bulletDimensionUnit`: eleven physical unit preferences in total. Wind
+reference, target designation, hold style and hold precision are additional
+reference/presentation preferences. Serialized defaults and settings controls
+exist; stored bullet weight remains grains. APP-04 retains compatibility and
+conversion acceptance work rather than proposing an absent fifth dimension.
 
 ## Write ordering and precedence
 
-Target/settings global actions use UpdateUnitPreferencesUseCase. The actual order
+The original four target/settings global actions use UpdateUnitPreferencesUseCase. The actual order
 is active calibration, active profile if present, then settings. A profile error
 returns before settings and can leave calibration changed. This is sequential
 cross-repository synchronization, not an atomic transaction.
@@ -42,7 +49,10 @@ Ballistics table overrides are transient/local, not global preference mutations.
 
 First-install defaults are locale-dependent; ResetUserSettingsUseCase explicitly
 applies Imperial. One granular dimension should not implicitly change another.
-A DataStore-only reactive implementation remains an explicit migration requirement.
+Added granular physical-unit actions update settings directly. Presets also write
+these added preferences, but calibration/profile synchronization concerns the
+original four fields. A DataStore-only reactive implementation for those original
+fields remains an explicit migration requirement.
 
 ## Storage units
 

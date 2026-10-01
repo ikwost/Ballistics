@@ -231,5 +231,50 @@ class SourceImpactTests(unittest.TestCase):
         self.assertIn("core/util.kt", findings[0]["source"])
 
 
+class SourceImpactFailureTests(unittest.TestCase):
+    """No-commit regressions for failed versus genuinely empty comparisons."""
+
+    def test_failed_comparison_is_not_empty_success(self):
+        from check_source_impact import SourceImpactError, _changed_files
+        from unittest.mock import patch
+        failed = subprocess.CompletedProcess([], 128, "", "missing base revision")
+        with patch("check_source_impact.subprocess.run", return_value=failed):
+            with self.assertRaisesRegex(SourceImpactError, "missing base revision"):
+                _changed_files(Path("."), "missing-base")
+
+    def test_successful_empty_comparison_remains_empty(self):
+        from check_source_impact import _changed_files
+        from unittest.mock import patch
+        empty = subprocess.CompletedProcess([], 0, "", "")
+        with patch("check_source_impact.subprocess.run", return_value=empty):
+            self.assertEqual(set(), _changed_files(Path("."), "HEAD"))
+
+    def test_cli_reports_unavailable_without_no_impacts_message(self):
+        from check_source_impact import SourceImpactError, main
+        from contextlib import redirect_stderr, redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            bundle = Path(temp) / "docs"
+            bundle.mkdir()
+            args = ["check_source_impact.py", "--bundle", str(bundle), "--repo-root", temp, "--base", "missing"]
+            stdout, stderr = StringIO(), StringIO()
+            with patch.object(sys, "argv", args), patch("check_source_impact.check_source_impact", side_effect=SourceImpactError("missing base")), redirect_stdout(stdout), redirect_stderr(stderr):
+                self.assertEqual(2, main())
+            self.assertNotIn("no impacted concepts", stdout.getvalue())
+            self.assertIn("comparison unavailable", stderr.getvalue())
+
+    def test_real_missing_revision_exits_nonzero_without_commit(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp)
+            bundle = repo / "docs"
+            bundle.mkdir()
+            subprocess.run(["git", "init", "-q", str(repo)], check=True, capture_output=True)
+            result = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("check_source_impact.py")), "--bundle", str(bundle), "--repo-root", str(repo), "--base", "unavailable-base"], capture_output=True, text=True)
+            self.assertEqual(2, result.returncode)
+            self.assertIn("comparison unavailable", result.stderr)
+            self.assertNotIn("no impacted concepts", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

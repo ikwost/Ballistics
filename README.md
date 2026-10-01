@@ -44,7 +44,7 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 * **Scope Turret Correction**: Calculated turret click recommendations ($1/4\text{ MOA}$, $1/2\text{ MOA}$, or $0.1\text{ MIL}$) rounded to the nearest integer click, with directional guidance ($\text{UP}/\text{DOWN}/\text{LEFT}/\text{RIGHT}$).
 
 ### 3. G1 Exterior Ballistics Trajectory Table
-* **Aerodynamic Drag Solver**: Float state with Euler-style integration and a fixed G1-scaled drag coefficient. RK4/G1-G7 tables and percentage accuracy guarantees are not implemented for this table.
+* **Aerodynamic Drag Solver**: Float state with Euler-style trajectory integration and Mach-dependent G1 drag-table lookup. Bore zeroing uses the shared Double/RK4 engine. Main-loop RK4 migration, G7 selection, explicit impossible-zero failure and accuracy guarantees remain open requirements.
 * **Optical Sight Height Physics**: Accounts for baseline gun platform offsets (AR-15, Handgun, Bolt-Action) and optic riser mounts (Lower 1/3, 1.93", Unity FAST).
 * **Transient Table Overrides**: On-the-fly distance and unit changes isolated from global user preferences.
 
@@ -61,14 +61,16 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 * **Tactical Break-Even Analytics**: Calculations estimating split-time tradeoffs required to justify make-up shots on misses or extra aim time for Alpha vs Charlie hits.
 
 ### 6. Sniper Mode Tactical HUD & Vector Reticle
-* **3DOF Ballistics**: A 3-degree-of-freedom point-mass solver incorporating station pressure, pressure/temperature-based air density (humidity effects are not implemented), powder temperature sensitivity, rifle cant tilt correction, and transonic boundary determination ($0.9 \le \text{Mach} < 1.2$).
+* **3DOF Ballistics**: A 3-degree-of-freedom point-mass solver incorporating station pressure, humidity-dependent density altitude and sound speed (live trajectory drag still uses dry pressure/temperature density), powder temperature sensitivity, rifle cant tilt correction, and transonic boundary determination ($0.8 \le \text{Mach} \le 1.2$).
 * **Interactive Reticle Canvas**: Hardware-accelerated vector reticle rendering (MIL / MOA stadia lines, Christmas tree wind hold dots, dynamic Point of Aim holdover indicator).
-* **Weapon Employment Zone (WEZ) Simulation**: Monte Carlo stochastic simulation ($N=1000$ iterations) perturbing muzzle velocity, wind, range estimation, and rifle dispersion to compute an estimated hit probability percentage against target silhouettes.
+* **Weapon Employment Zone (WEZ) Simulation**: Monte Carlo stochastic simulation ($N=1000$ iterations) perturbing muzzle velocity, wind, range estimation, and rifle dispersion to compute an estimated hit probability percentage against target silhouettes, with a Wilson 95% confidence interval. Sampling remains fixed rather than adaptive.
 * **Trajectory Truing & Target Milling**: Empirical muzzle velocity / BC calibration at transonic distance, and stadiametric range calculation from subtended reticle MIL measurements.
 
 ### 7. Profiles & Preferences
 * **Firearm & Ammo Profiles**: Save custom rifles, calibers, bullet weights (grains), ballistic coefficients (G1), and muzzle velocities.
-* **Granular Unit Orthogonality**: Independent 4-dimensional unit controls (`scaleUnit`, `distanceUnit`, `turretIncrement`, `velocityUnit`) with sequential cross-repository synchronization (see implementation status).
+* **Granular Unit Orthogonality**: Eleven physical unit preferences, including grains/grams and environmental units. The original scale, distance, turret and velocity controls synchronize repositories sequentially; added granular controls update settings directly (see implementation status).
+
+Match Management also supports sector/stage creation, listing and deletion, default DOPE cards, target entries, and compressed payload import/export. Loading a stage currently opens Sniper Mode without transferring its entries. Optional online weather uses fixed coordinates; phone sensor inputs and partial BLE paths have separate limitations. See [Match Management](docs/features/match-management.md) and [Sniper Mode](docs/features/sniper-mode.md).
 
 ---
 
@@ -155,7 +157,7 @@ Use an Android Studio/JDK/SDK combination compatible with the current
 pwsh -NoProfile -File ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q
 
 # Assemble Debug APK
-./gradlew assembleDebug
+sh ./gradlew assembleDebug
 
 # Install and launch via ADB
 adb install -r app/build/outputs/apk/debug/app-debug.apk

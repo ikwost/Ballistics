@@ -22,10 +22,17 @@ Provide four independent unit dimensions and a global unit-system action with ex
 
 ## Consequences and alternatives
 
-Current writes are sequential, not atomic. Profile selection is another write path; DataStore-only synchronization, SI-only persistence and a fifth dimension are proposed migrations (APP-02 through APP-04).
+Current writes are sequential, not atomic. Profile selection is another write path; DataStore-only synchronization and SI-only persistence remain proposed migrations. The original four-dimension decision is historical; additional physical preferences and grains/grams controls now exist (see APP-04).
 
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
+
+## Current implementation annotation (2026-10-01)
+
+The source now exposes eleven physical unit preferences plus reference/presentation
+preferences. Original four-field cross-store synchronization remains sequential;
+added granular preferences update settings directly. This annotation preserves
+the accepted decision above rather than changing its historical scope.
 
 ## Current contract
 

@@ -1,5 +1,12 @@
 # Documentation evidence and drift-control plan
 
+## Historical handoff status
+
+This plan records the earlier evidence-improvement assignment and its starting
+inventory. The [2026-10-01 audit](docs/documentation-audit-2026-10-01.md) supersedes
+its current-behavior inventory and execution status. Historical APP examples and
+proposed work below must be reconciled with the current requirements register.
+
 ## Purpose and starting point
 
 This is an execution handoff for improving the trustworthiness of BallisticSpec's

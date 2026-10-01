@@ -1,6 +1,6 @@
 ---
 name: settings-prefs
-description: Use when changing Settings, global scale/distance/turret/velocity preferences, appearance, language, or unit synchronization.
+description: Use when changing Settings, global physical unit preferences, appearance, language, or unit synchronization.
 ---
 
 # settings-prefs
@@ -12,7 +12,8 @@ Read the [OKF contract](../../../docs/features/settings-prefs.md) and [agent wor
 
 ## Action constraints
 
-Keep granular dimensions independent and table overrides transient. Read unit ordering before changing global writes or reset.
+Keep granular dimensions independent and table overrides transient. Read unit ordering before changing global writes or reset; the original four
+fields synchronize repositories, while added granular units update settings directly.
 
 ## Verification
 

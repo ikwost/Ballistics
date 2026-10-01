@@ -273,6 +273,22 @@ function Get-AgentBoundsCenter([string]$Bounds) {
 }
 function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [string]$Kind) {
     if ($TestClass -notmatch '^[\w.$*?#]+$') { throw 'Use a class/method selector without shell characters or whitespace' }
+    # A package or method name must not make a wildcard-only class look targeted.
+    # Named test classes use the usual capitalized JVM type convention; allow a
+    # trailing class wildcard and a method filter, but never an all-class glob.
+    $classSelector = ($TestClass -split '#', 2)[0]
+    $selectorParts = @($classSelector -split '\.')
+    if ($Kind -eq 'unit' -and $selectorParts.Count -gt 1 -and
+        $selectorParts[-2] -cmatch '^[A-Z_$][\w$]*[?*\w$]*$' -and
+        $selectorParts[-1] -cnotmatch '^[A-Z_$]') {
+        $classSelector = $selectorParts[-2]
+    } else { $classSelector = $selectorParts[-1] }
+    if ($classSelector -cnotmatch '^[A-Z_$][\w$]*[?*\w$]*$') {
+        throw 'Select a named, capitalized test class; wildcard-only/all-class selectors are prohibited'
+    }
+    if ($Kind -eq 'unit' -and $TestClass.Contains('#')) {
+        throw 'Unit method selectors use ClassName.method; #method is for instrumentation'
+    }
     $sourceSet = if ($Kind -eq 'instrumentation') { 'androidTest' } else { 'test' }
     if (-not $Module) {
         $short = ($TestClass -split '\.')[-1]

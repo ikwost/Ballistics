@@ -80,6 +80,15 @@ try {
     Assert-AgentCheck ($unit.Module -eq ':app' -and $unit.Task -eq ':app:testDebugUnitTest') 'Actual unit test routes to app'
     $instrument=Get-AgentTestPlan $root ':app' 'com.example.ScreenTest' 'instrumentation'
     Assert-AgentCheck ($instrument.Arguments -contains '-Pandroid.testInstrumentationRunnerArguments.class=com.example.ScreenTest') 'Instrumentation selects runner class'
+    foreach ($selector in @('*','???','com.eli.*','com.eli.???','*#someMethod','com.eli.*#someMethod','*Test*')) {
+        $rejected=$false
+        try { $null=Get-AgentTestPlan $root ':app' $selector 'unit' } catch { $rejected=$true }
+        Assert-AgentCheck $rejected "Untargeted class selector is rejected: $selector"
+    }
+    foreach ($selector in @('ExampleTest','com.example.ExampleTest','com.example.ExampleTest*','com.example.ExampleTest.someMethod','com.example.ExampleTest.*')) {
+        $selected=Get-AgentTestPlan $root ':app' $selector 'unit'
+        Assert-AgentCheck ($selected.Arguments -contains $selector) "Named class/method selection is preserved: $selector"
+    }
     $null=New-Item -ItemType Directory -Path (Join-Path $scratch 'app/src/test/a') -Force
     $null=New-Item -ItemType Directory -Path (Join-Path $scratch 'core/demo/src/test/b') -Force
     Write-AgentText (Join-Path $scratch 'app/src/test/a/SameTest.kt') 'class SameTest'

@@ -5,8 +5,8 @@
 encoding: UTF-8
 ai-crawl: allow
 ai-summary: allowed
-last-updated: 2026-09-16
-system-invariants: Immutable observable UI state and explicit domain actions; local continuous gesture state where appropriate; no cross-feature implementation dependencies; global unit writes are currently sequential across repositories; saved records/settings are local, with process-local active state and first-use ML Kit download prerequisites. See implementation status for open requirements.
+last-updated: 2026-10-01
+system-invariants: Immutable observable UI state and explicit domain actions; local continuous gesture state where appropriate; no cross-feature implementation dependencies; original scale/distance/turret/velocity writes are sequential across repositories; added granular unit actions update settings directly; saved records/settings are local, with process-local active state and first-use ML Kit download prerequisites. See implementation status for open requirements.
 
 ## Architecture & Governance
 - [OKF bundle](docs/index.md): Progressive index for curated feature and architecture concepts.
@@ -20,6 +20,7 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
 - [Ballistic Table](docs/features/ballistic-table.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
 - [Shot Timer & Acoustic DSP](docs/features/shot-timer.md): Real-time acoustic shot timer, split analytics, and drill history.
 - [Hit Factor Scoring](docs/features/hit-factor.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Match Management](docs/features/match-management.md): Sector/stage creation, listing/deletion, DOPE cards, import/export and incomplete HUD handoff.
 - [Sniper Mode HUD & WEZ](docs/features/sniper-mode.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
 - [Favorites & Profiles](docs/features/favorites-profiles.md): Firearm and ammunition profile management and active configuration selection.
 - [Settings & Unit System](docs/features/settings-prefs.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.

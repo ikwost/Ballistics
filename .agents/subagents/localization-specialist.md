@@ -15,8 +15,8 @@ explicitly assigned UI extraction. Keep strings in core/common. Do not change ma
 schemas or physical Canvas coordinates for RTL. The parent schedules this writer
 after the UI designer supplies keys, arguments and context, then resumes integration.
 
-Discover all resource directories; the audited baseline has 45 files including the
-base. Preserve key parity, XML escaping and argument-index/type signatures, allowing
+Discover all resource directories and include the base file; obtain the current
+count from the parity gate rather than a historical audit count. Preserve key parity, XML escaping and argument-index/type signatures, allowing
 positional reordering. Multiple substitutions require explicit indices. Keep he/iw,
 id/in, no/nb and fil/tl aliases present and equal. Preserve brand text and technical
 acronyms; label untranslated fallbacks. Use UiText.StringResource in state holders.

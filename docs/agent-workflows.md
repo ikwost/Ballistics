@@ -92,6 +92,10 @@ From a Windows shell without PowerShell semantics, use
 - Unit tests: `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
 - Instrumentation: add `-Kind instrumentation -Module :app` and use the fully
   qualified test class. A connected authorized test device and Android SDK are needed.
+- Select a named, capitalized test class; wildcard-only/all-class selectors are
+  rejected even when a package or method is supplied. With explicit `-Module`, unit
+  filters may append a class wildcard or `.method`/`.*`; instrumentation uses a
+  fully qualified class and optional `#method`. Discovery requires an exact class.
 - `run_test.ps1 -Plan` prints the selected module/task/arguments without running Gradle.
 - Localization: `& ./scripts/agent/verify_strings.ps1`, plus the targeted
   `AllLanguagesStringParityTest` when application resources are changed. The Kotlin
@@ -132,7 +136,10 @@ or certify numerical accuracy. The inventory includes root docs, docs/, .agents/
 and repository adapters; third-party checkouts and build output are excluded.
 On pull requests, a nonblocking source-impact warning identifies OKF concepts
 whose cited source files changed without an accompanying concept edit; a source
-edit prompts human review but does not by itself prove a concept false.
+edit prompts human review but does not by itself prove a concept false. CI
+checkout retains history for the PR-base comparison. An unavailable Git comparison
+returns an explicit failure (exit 2), never a successful no-impact result; the CI
+warning step remains nonblocking.
 
 Each role returns this concise block with actual values; add a ledger/evidence link
 when more detail is needed. A completed audit may contain a failed verification gate.

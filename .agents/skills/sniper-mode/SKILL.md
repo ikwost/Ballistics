@@ -1,6 +1,6 @@
 ---
 name: sniper-mode
-description: Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation, environmental inputs, WEZ, or truing.
+description: Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation, environmental inputs, WEZ, truing, or sector/stage match workflows.
 ---
 
 # sniper-mode
@@ -9,6 +9,10 @@ Modules: :feature:sniper:api, :feature:sniper:impl, :core:domain
 Implementation package: com.eli.ballisticspec.feature.sniper. API package names may differ; module ownership defines boundaries.
 
 Read the [OKF contract](../../../docs/features/sniper-mode.md) and [agent workflow](../../../docs/agent-workflows.md) before editing. The contract records current shipped behavior; open APP requirements remain in the central register.
+
+Read [Match Management](../../../docs/features/match-management.md) for sector/stage,
+DOPE-card, target-entry and import/export work; inspect the incomplete HUD handoff
+before changing payloads.
 
 ## Action constraints
 

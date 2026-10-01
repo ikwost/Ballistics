@@ -29,9 +29,12 @@ def _changed_files(repo: Path, base: str) -> set[str]:
         capture_output=True, text=True, cwd=str(repo),
     )
     if result.returncode != 0:
-        print(f"git diff failed: {result.stderr.strip()}", file=sys.stderr)
-        return set()
+        raise SourceImpactError(f"git diff failed: {result.stderr.strip()}")
     return {line.strip() for line in result.stdout.splitlines() if line.strip()}
+
+
+class SourceImpactError(RuntimeError):
+    """The comparison could not be performed; this is not an empty impact report."""
 
 
 def _resolve_source(concept_path: Path, resource: str, bundle: Path, repo: Path) -> str | None:
@@ -107,7 +110,11 @@ def main() -> int:
         print(f"Missing bundle: {bundle}", file=sys.stderr)
         return 2
 
-    findings = check_source_impact(bundle, repo, args.base)
+    try:
+        findings = check_source_impact(bundle, repo, args.base)
+    except (SourceImpactError, OSError) as exc:
+        print(f"Source impact: comparison unavailable: {exc}", file=sys.stderr)
+        return 2
     if findings:
         print(f"Source impact: {len(findings)} concept(s) have changed sources without a concept edit.")
         for f in findings:

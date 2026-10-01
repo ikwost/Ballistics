@@ -22,10 +22,16 @@ Keep the richer sniper solver and uncertainty estimate separate from HUD present
 
 ## Consequences and alternatives
 
-This adds environmental/uncertainty inputs and lifecycle complexity. Humidity effects and adaptive convergence/confidence reporting are not implemented (APP-07); deterministic sampling is not proof of model accuracy.
+This adds environmental/uncertainty inputs and lifecycle complexity. Atmospheric humidity outputs and Wilson confidence reporting exist; live dry-density drag and adaptive convergence remain gaps (APP-07); deterministic sampling is not proof of model accuracy.
 
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
+
+## Current implementation annotation (2026-10-01)
+
+Moist atmosphere outputs and Wilson interval reporting are present. These code
+observations do not certify real-world accuracy or complete moist-density use in
+the live firing solution. The accepted solver/HUD separation remains unchanged.
 
 ## Current contract
 
@@ -47,8 +53,9 @@ A separate solver, environmental inputs and reticle presentation support a riche
 workflow than the simple trajectory table. Uncertainty estimates communicate the
 effect of the simulator's inputs but do not establish calibrated real-world accuracy.
 
-The current density calculation omits humidity effects; WEZ uses a fixed sample count
-and deterministic seed rather than adaptive convergence/confidence reporting.
+Current atmospheric outputs use humidity, but live trajectory integration still
+passes dry density. WEZ retains fixed sampling and a deterministic seed, and now
+returns a Wilson 95% interval; adaptive convergence remains absent.
 Keep implemented behavior distinct from desired modeling extensions; see the
 [current contract](../features/sniper-mode.md) and APP-07 in
 [implementation status](implementation-status.md).

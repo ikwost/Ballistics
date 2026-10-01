@@ -7,13 +7,15 @@ sources:
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt
 status: stable
 ---
 
 # Data layer and session lifetime
 
 Room `target_analysis_database` stores saved profiles, completed target
-summaries, and timer records. Typed DataStore with kotlinx.serialization JSON in
+summaries, timer records, and the sector/stage/target-card/entry hierarchy used by
+[Match Management](../features/match-management.md). Typed DataStore with kotlinx.serialization JSON in
 `user_settings.json` stores settings; this is not a protobuf schema. The
 [storage decision](ADR-003-data-layer.md) explains keeping saved records and
 preferences local.

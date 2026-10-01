@@ -22,10 +22,16 @@ Keep trajectory-table computation behind domain use cases with explicit input un
 
 ## Consequences and alternatives
 
-The shipped table uses Float/Euler-style G1-scaled approximation. More advanced integration/drag models and accuracy guarantees require benchmark evidence (APP-06); the listed tests do not certify a universal tolerance.
+The main table loop uses Float/Euler integration with G1 drag-table lookup, while bore zeroing uses the shared Double/RK4 engine. More advanced integration/drag models and accuracy guarantees require benchmark evidence (APP-06); the listed tests do not certify a universal tolerance.
 
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
+
+## Current implementation annotation (2026-10-01)
+
+`BallisticTrajectoryMath` now delegates G1 drag lookup and bore zeroing to
+`VectorBallisticsEngine`; its principal trajectory loop remains Float/Euler.
+This records current implementation without replacing the accepted decision.
 
 ## Current contract
 
@@ -47,8 +53,8 @@ The table needs to express optical offset, drop, velocity and flight time while
 preserving clear unit boundaries and responsive rendering. The current lightweight
 Euler-style, G1-scaled implementation is distinct from the sniper solver.
 
-A numerical approximation has model/range limitations. Claims about RK4, explicit
-G1/G7 tables, Double precision, impossible-solution detection or a percentage
-accuracy bound need implementation and reference evidence. See the
+A numerical approximation has model/range limitations. The current hybrid lookup/zeroing changes do not establish full main-loop RK4/Double
+migration, G7 selection, impossible-solution detection or a percentage accuracy
+bound. Those require separate implementation and reference evidence. See the
 [current contract](../features/ballistic-table.md) and APP-06 in
 [implementation status](implementation-status.md).
