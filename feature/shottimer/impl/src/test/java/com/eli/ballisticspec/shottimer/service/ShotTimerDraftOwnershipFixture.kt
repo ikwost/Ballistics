@@ -1,0 +1,183 @@
+package com.eli.ballisticspec.shottimer.service
+
+import android.os.SystemClock
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelStore
+import com.eli.ballisticspec.core.model.*
+import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.domain.repository.*
+import com.eli.ballisticspec.domain.usecase.*
+import com.eli.ballisticspec.shottimer.audio.*
+import com.eli.ballisticspec.shottimer.ui.*
+import io.mockk.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.test.*
+import org.junit.Assert.*
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
+import org.robolectric.Robolectric
+import org.robolectric.shadows.ShadowSystemClock
+import java.time.Duration
+import java.util.Collections
+
+internal class DraftWriteGate(val matches: (ShotTimerSession) -> Boolean) {
+    val entered = CompletableDeferred<Unit>()
+    val release = CompletableDeferred<Unit>()
+}
+
+/** Boundary recorder only: current unconditional replacement remains visible. */
+internal class RecordingDraftRepository : ShotTimerRepository {
+    val draft = MutableStateFlow<ShotTimerSession?>(null)
+    val entries = Collections.synchronizedList(mutableListOf<ShotTimerSession>())
+    val commits = Collections.synchronizedList(mutableListOf<ShotTimerSession>())
+    val saved = Collections.synchronizedList(mutableListOf<ShotTimerSession>())
+    val trace = Collections.synchronizedList(mutableListOf<String>())
+    val gates = Collections.synchronizedList(mutableListOf<DraftWriteGate>())
+    private val progress = MutableStateFlow(0)
+    var clearGate: DraftWriteGate? = null
+    var saveGate: DraftWriteGate? = null
+    var clears = 0
+        private set
+    override fun getLatestDraftStream(): Flow<ShotTimerSession?> = draft
+    override fun getSessionsStream(): Flow<List<ShotTimerSession>> = flowOf(emptyList())
+    override fun getSessionByIdStream(sessionId: String): Flow<ShotTimerSession?> = flowOf(null)
+    override suspend fun saveDraft(session: ShotTimerSession): Result<Unit, DataError.LocalDatabase> {
+        val immutable = session.copy(shots = session.shots.toList())
+        entries += immutable; trace += "draft-enter:${session.id}:${session.shots.firstOrNull()?.sessionId}"
+        synchronized(this) { progress.value++ }
+        val gate = synchronized(gates) { gates.firstOrNull { it.matches(session) } }
+        if (gate != null) { gate.entered.complete(Unit); withContext(NonCancellable) { gate.release.await() } }
+        draft.value = immutable.copy(isDraft = true); commits += immutable
+        trace += "draft-commit:${session.id}"; synchronized(this) { progress.value++ }
+        return Result.Success(Unit)
+    }
+    override suspend fun clearDraft(): Result<Unit, DataError.LocalDatabase> {
+        trace += "clear-enter"
+        clearGate?.let { it.entered.complete(Unit); withContext(NonCancellable) { it.release.await() } }
+        draft.value = null; clears++; trace += "clear-complete"; synchronized(this) { progress.value++ }
+        return Result.Success(Unit)
+    }
+    override suspend fun saveSession(session: ShotTimerSession): Result<Unit, DataError.LocalDatabase> {
+        saved += session.copy(shots = session.shots.toList()); trace += "saved-enter:${session.id}"
+        saveGate?.let { it.entered.complete(Unit); withContext(NonCancellable) { it.release.await() } }
+        trace += "saved-complete:${session.id}"; return Result.Success(Unit)
+    }
+    override suspend fun deleteSession(sessionId: String): Result<Unit, DataError.LocalDatabase> = Result.Success(Unit)
+    fun awaitEntries(count: Int) = runBlocking { withTimeout(5000) { progress.first { entries.size >= count } } }
+    fun awaitCommits(count: Int) = runBlocking { withTimeout(5000) { progress.first { commits.size >= count } } }
+    fun releaseAll() { synchronized(gates) { gates.forEach { it.release.complete(Unit) } }; clearGate?.release?.complete(Unit); saveGate?.release?.complete(Unit) }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+internal class ShotTimerDraftOwnershipFixture : AutoCloseable {
+    val scheduler = TestCoroutineScheduler()
+    val repo = RecordingDraftRepository()
+    val capture = mockk<AudioCaptureManager>(relaxed = true)
+    val buzzer = mockk<BuzzerPlayer>(relaxed = true)
+    private val controller = Robolectric.buildService(ShotTimerService::class.java)
+    val service = controller.get()
+    val binder: ShotTimerService.LocalBinder
+    val detector: ShotDetector
+    private val stores = mutableListOf<ViewModelStore>()
+    private val collectors = mutableListOf<Job>()
+    val uiTrace = Collections.synchronizedList(mutableListOf<TimerState>())
+    private val perViewModelTrace = mutableMapOf<ShotTimerViewModel, MutableList<TimerState>>()
+    var vm: ShotTimerViewModel
+    init {
+        Dispatchers.setMain(StandardTestDispatcher(scheduler)); stopKoin()
+        startKoin { modules(module {
+            single<ShotTimerRepository> { repo }
+            single<TargetRepository> { mockk(relaxed = true) }
+            single<UserSettingsRepository> { mockk(relaxed = true) }
+            single<ActiveSessionRepository> { mockk(relaxed = true) }
+            single { CalculateShotSplitsUseCase() }
+            single { SaveShotTimerSessionUseCase(get()) }
+            single { SaveShotTimerDraftUseCase(get()) }
+            single { ClearShotTimerDraftUseCase(get()) }
+            single { ObserveLatestShotTimerDraftUseCase(get()) }
+            single { ObserveShotTimerSessionsUseCase(get()) }
+            single { DeleteShotTimerSessionUseCase(get()) }
+            single { ObserveActiveProfileUseCase(get()) }
+            single { ObserveUserSettingsUseCase(get()) }
+            single { GetShootingProfilesUseCase(get()) }
+            single { SelectActiveProfileUseCase(get(), get(), get()) }
+            single { FormatShotTimerReportUseCase() }
+        }) }
+        // Only hardware resource delegates are replaced. Detector and its event stream remain real.
+        every { capture.startCapture(any()) } returns true
+        setDelegate("audioCaptureManager\$delegate", lazy { capture }); setDelegate("buzzerPlayer\$delegate", lazy { buzzer })
+        detector = read("shotDetector") as ShotDetector
+        controller.create(); binder = service.onBind(null) as ShotTimerService.LocalBinder
+        vm = newViewModel(); scheduler.runCurrent()
+    }
+    fun newViewModel(bind: Boolean = true): ShotTimerViewModel {
+        val target = mockk<TargetRepository>(relaxed = true)
+        val settings = mockk<UserSettingsRepository>(relaxed = true)
+        val active = mockk<ActiveSessionRepository>(relaxed = true)
+        every { target.activeProfile } returns flowOf(null)
+        every { target.getShootingProfiles() } returns flowOf(emptyList())
+        every { settings.userSettings } returns flowOf(UserSettings())
+        val useCases = ShotTimerUseCases(SaveShotTimerSessionUseCase(repo), SaveShotTimerDraftUseCase(repo),
+            ClearShotTimerDraftUseCase(repo), ObserveLatestShotTimerDraftUseCase(repo), CalculateShotSplitsUseCase(),
+            SelectActiveProfileUseCase(target, settings, active), GetShootingProfilesUseCase(target),
+            ObserveActiveProfileUseCase(target), ObserveUserSettingsUseCase(settings), ObserveShotTimerSessionsUseCase(repo),
+            DeleteShotTimerSessionUseCase(repo))
+        val result = ShotTimerViewModel(useCases, AppSnackbarManager(), SavedStateHandle())
+        val store = ViewModelStore(); store.put("timer", result); stores += store
+        if (bind) result.bindController(binder)
+        val ownedTrace = mutableListOf<TimerState>(); perViewModelTrace[result] = ownedTrace
+        collectors += CoroutineScope(SupervisorJob() + Dispatchers.Main).launch { result.uiState.collect {
+            val state = (it as ShotTimerUiState.Ready).timerState; uiTrace += state; ownedTrace += state
+        } }
+        scheduler.runCurrent(); return result
+    }
+    fun config() {
+        vm.onAction(ShotTimerUiAction.SelectDelayMode(StartDelayMode.INSTANT_0S))
+        vm.onAction(ShotTimerUiAction.SelectDrillPreset(DrillPreset.FREE_PRACTICE))
+        vm.onAction(ShotTimerUiAction.SelectParTime(800)); scheduler.runCurrent()
+    }
+    fun tick(ms: Long) { ShadowSystemClock.advanceBy(Duration.ofMillis(ms)); scheduler.advanceTimeBy(ms); scheduler.runCurrent() }
+    fun begin(): Long {
+        config(); vm.onAction(ShotTimerUiAction.StartTimer); scheduler.runCurrent()
+        val beep = SystemClock.elapsedRealtimeNanos(); tick(400)
+        assertTrue(service.timerState.value is TimerState.Recording); verify { capture.startCapture(any()) }; return beep
+    }
+    fun stage(a: Boolean = true): List<ShotRecord> {
+        val beep = begin(); val anchors = if (a) listOf(600L, 900L) else listOf(700L, 1100L)
+        var relative = 400L
+        for (anchor in anchors) {
+            tick(anchor - relative); relative = anchor
+            // Finite PCM at AudioCaptureManager-to-detector ingress, not AudioRecord/device evidence.
+            detector.processChunk(FloatArray(256) { i -> if (i < 128) .01f else if ((i - 128) % 2 == 0) 1f else -1f },
+                256, beep + anchor * 1_000_000, 48000)
+            scheduler.runCurrent()
+        }
+        val shots = (service.timerState.value as TimerState.Recording).currentSplits.toList()
+        assertEquals(2, shots.size); assertEquals(if (a) listOf(602L, 902L) else listOf(702L, 1102L), shots.map { it.absoluteTimeMillis })
+        assertEquals(if (a) listOf(602L, 300L) else listOf(702L, 400L), shots.map { it.splitTimeMillis })
+        assertEquals(listOf(1, 2), shots.map { it.shotNumber }); assertEquals(2, shots.map { it.id }.toSet().size)
+        assertTrue(shots.all { it.id.isNotBlank() && it.sessionId.isNotBlank() }); assertEquals(1, shots.map { it.sessionId }.toSet().size)
+        assertEquals(listOf(false, true), shots.map { it.isLate }); assertEquals(if (a) listOf(-198L, 102L) else listOf(-98L, 302L), shots.map { it.deltaToParMillis })
+        return shots
+    }
+    fun holdStage(id: String, vmOnly: Boolean = false): DraftWriteGate = DraftWriteGate {
+        it.shots.firstOrNull()?.sessionId == id && (!vmOnly || it.id != id)
+    }.also { repo.gates += it }
+    fun stopService() { binder.stopTimerStage(); scheduler.runCurrent() }
+    fun stopVm() { vm.onAction(ShotTimerUiAction.StopTimer); scheduler.runCurrent() }
+    fun reset() { vm.onAction(ShotTimerUiAction.ResetTimer); scheduler.runCurrent() }
+    fun ready() = vm.uiState.value as ShotTimerUiState.Ready
+    fun currentViewModelTrace() = perViewModelTrace.getValue(vm).toList()
+    fun evidence(label: String) { println("boundary=$label; service=${service.timerState.value}; currentVM=${ready().timerState}; draft=${repo.draft.value}; clears=${repo.clears}; trace=${repo.trace}") }
+    fun drain() { scheduler.runCurrent() }
+    fun read(name: String): Any? = ShotTimerService::class.java.getDeclaredField(name).apply { isAccessible = true }.get(service)
+    private fun setDelegate(name: String, value: Any) { ShotTimerService::class.java.getDeclaredField(name).apply { isAccessible = true }.set(service, value) }
+    override fun close() {
+        repo.releaseAll(); binder.stopTimerStage(); scheduler.runCurrent(); controller.destroy()
+        collectors.forEach { it.cancel() }; stores.forEach { it.clear() }; scheduler.runCurrent()
+        Dispatchers.resetMain(); stopKoin()
+        println("ownership trace=${repo.trace}; entries=${repo.entries.map { it.id to it.shots.map { s -> s.sessionId } }}; commits=${repo.commits.map { it.id }}; UI=$uiTrace")
+    }
+}

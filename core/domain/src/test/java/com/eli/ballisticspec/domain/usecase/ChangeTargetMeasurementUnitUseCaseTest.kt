@@ -8,7 +8,9 @@ import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.ShotGroupResult
 import com.eli.ballisticspec.core.model.TargetCalibration
+import com.eli.ballisticspec.core.model.TargetMetadata
 import com.eli.ballisticspec.core.model.UserSettings
+import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.domain.repository.ActiveSessionRepository
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
@@ -128,5 +130,52 @@ class ChangeTargetMeasurementUnitUseCaseTest {
 
         val settings = userSettingsRepository.userSettingsFlow.value
         assertEquals(MeasurementUnit.INCHES, settings.scaleUnit)
+    }
+
+    @Test
+    fun `changing inches to centimetres preserves reference length in physical space`() = runTest {
+        activeSessionRepository.updateCalibration(
+            TargetCalibration(referenceLength = 1f, unit = MeasurementUnit.INCHES)
+        )
+
+        useCase(MeasurementUnit.CENTIMETERS)
+
+        val calibration = activeSessionRepository.activeCalibration.value
+        assertEquals(MeasurementUnit.CENTIMETERS, calibration.unit)
+        assertEquals(2.54f, calibration.referenceLength, 0.0001f)
+        assertEquals(1f, calibration.referenceLengthInches, 0.0001f)
+    }
+
+    @Test
+    fun `changing feet per second to metres per second preserves velocity values`() = runTest {
+        activeSessionRepository.updateCalibration(
+            TargetCalibration(
+                velocityUnit = VelocityUnit.FEET_PER_SECOND,
+                metadata = TargetMetadata(bulletGrain = "", velocityFps = "3000")
+            )
+        )
+        targetRepository.setActiveShootingProfile(
+            ShootingProfile(
+                id = "velocity-profile",
+                title = "Velocity",
+                distanceYards = 100f,
+                caliberName = "CAL_308_WIN",
+                unitSymbol = MeasurementUnit.INCHES.symbol,
+                turretIncrementName = "MOA_QUARTER",
+                rifleName = "Rifle",
+                bulletGrain = "175",
+                velocityFps = "3000",
+                velocityUnitName = VelocityUnit.FEET_PER_SECOND.name
+            )
+        )
+
+        updateUnitPreferencesUseCase { it.copy(velocityUnit = VelocityUnit.METERS_PER_SECOND) }
+
+        val calibration = activeSessionRepository.activeCalibration.value
+        assertEquals(VelocityUnit.METERS_PER_SECOND, calibration.velocityUnit)
+        assertEquals(914.4f, calibration.metadata.velocityFps.toFloat(), 0.001f)
+        val profile = targetRepository.activeProfile.value!!
+        assertEquals(VelocityUnit.METERS_PER_SECOND.name, profile.velocityUnitName)
+        assertEquals(914.4f, profile.velocityFps.toFloat(), 0.001f)
     }
 }

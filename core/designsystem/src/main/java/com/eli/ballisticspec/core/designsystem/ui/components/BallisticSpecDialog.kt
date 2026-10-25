@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
 import com.eli.ballisticspec.core.designsystem.ui.theme.DialogShape
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Universal tactical modal popup dialog wrapper with Telegram-style elastic scale-pop entrance.
@@ -153,7 +153,7 @@ fun BallisticSpecDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecDialog(
             onDismissRequest = {},
             title = "Custom Value",
@@ -167,7 +167,7 @@ private fun BallisticSpecDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecDialog(
             onDismissRequest = {},
             title = "Custom Value",

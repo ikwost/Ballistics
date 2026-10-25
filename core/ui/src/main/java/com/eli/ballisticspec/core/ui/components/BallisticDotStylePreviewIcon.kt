@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AimDotStyle
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
 import com.eli.ballisticspec.core.model.MoaDotStyle
@@ -657,7 +657,7 @@ fun BallisticMoaDotStyleIcon(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticDotStylePreviewIconLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICULE)
     }
 }
@@ -665,7 +665,7 @@ private fun BallisticDotStylePreviewIconLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticDotStylePreviewIconDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticCalibrationDotStyleIcon(style = CalibrationDotStyle.PRECISION_RETICULE)
     }
 }

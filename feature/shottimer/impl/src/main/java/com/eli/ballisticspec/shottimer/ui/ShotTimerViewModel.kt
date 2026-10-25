@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.ballisticspec.core.model.DrillPreset
+import com.eli.ballisticspec.core.model.BulletWeightUnit
 import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.Result
@@ -28,6 +29,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CoroutineStart
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -56,7 +58,8 @@ sealed interface ShotTimerUiState {
         val drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
         val highVisHud: Boolean,
         val splits: ImmutableList<ShotRecord>,
-        val metrics: CalculateShotSplitsUseCase.SplitMetrics
+        val metrics: CalculateShotSplitsUseCase.SplitMetrics,
+        val bulletWeightUnit: BulletWeightUnit = BulletWeightUnit.GRAINS
     ) : ShotTimerUiState
 }
 
@@ -93,6 +96,7 @@ class ShotTimerViewModel(
 
     val configManager = ShotTimerConfigManager(savedStateHandle)
     val serviceCoordinator = ShotTimerServiceCoordinator()
+    private val draftOwnership = useCases.observeLatestDraft.ownership
 
     private val profilesFlow = combine(
         useCases.observeActiveProfile(),
@@ -159,6 +163,7 @@ class ShotTimerViewModel(
             operatingMode = config.operatingMode,
             drillPreset = config.drillPreset,
             highVisHud = settings.highVisRangeHudEnabled,
+            bulletWeightUnit = settings.bulletWeightUnit,
             splits = splits.toImmutableList(),
             metrics = metrics
         )
@@ -189,23 +194,26 @@ class ShotTimerViewModel(
         viewModelScope.launch {
             useCases.observeLatestDraft().collect { draft ->
                 if (draft != null && draft.shots.isNotEmpty()) {
-                    if (serviceCoordinator.serviceState.value.timerState is TimerState.Idle) {
-                        configManager.setDrillPreset(draft.drillPreset)
-                        configManager.setSensitivity(draft.sensitivityThreshold)
-                        configManager.setLockout(draft.echoLockoutMs)
-                        configManager.setParTime(draft.parTimeMillis)
-                        configManager.setRangeEnvironment(draft.rangeEnvironment)
-                        configManager.setOperatingMode(draft.operatingMode)
+                    draftOwnership.restoreIfAllowed(draft) {
+                        if (serviceCoordinator.serviceState.value.timerState is TimerState.Idle) {
+                            configManager.setDrillPreset(draft.drillPreset)
+                            configManager.setSensitivity(draft.sensitivityThreshold)
+                            configManager.setLockout(draft.echoLockoutMs)
+                            val restoredPar = draft.parTimeMillis?.takeIf { it >= 0L }
+                            configManager.setParTime(restoredPar)
+                            configManager.setRangeEnvironment(draft.rangeEnvironment)
+                            configManager.setOperatingMode(draft.operatingMode)
 
-                        val par = draft.parTimeMillis
-                        val isParExceeded = par != null && draft.totalTimeMillis > par
-                        val restoredState = TimerState.Stopped(
-                            totalTimeMillis = draft.totalTimeMillis,
-                            shotCount = draft.shots.size,
-                            splits = draft.shots,
-                            isParExceeded = isParExceeded
-                        )
-                        serviceCoordinator.restoreTimerState(restoredState)
+                            val par = configManager.config.parTimeMillis
+                            val isParExceeded = par != null && draft.totalTimeMillis > par
+                            val restoredState = TimerState.Stopped(
+                                totalTimeMillis = draft.totalTimeMillis,
+                                shotCount = draft.shots.size,
+                                splits = draft.shots,
+                                isParExceeded = isParExceeded
+                            )
+                            serviceCoordinator.restoreTimerState(restoredState)
+                        }
                     }
                 }
             }
@@ -234,47 +242,20 @@ class ShotTimerViewModel(
                     drillPreset = currentConfig.drillPreset
                 )
             }
-            ShotTimerUiAction.StopTimer -> {
-                serviceCoordinator.stopTimerStage()
-                viewModelScope.launch {
-                    val currentState = uiState.value as? ShotTimerUiState.Ready ?: return@launch
-                    if (currentState.splits.isNotEmpty()) {
-                        val draftSession = ShotTimerSession(
-                            id = UUID.randomUUID().toString(),
-                            title = "${currentState.drillPreset.displayName} Draft",
-                            timestampEpochMillis = System.currentTimeMillis(),
-                            totalTimeMillis = currentState.metrics.totalTimeMs,
-                            shotCount = currentState.splits.size,
-                            firstShotMillis = currentState.metrics.firstShotMs,
-                            averageSplitMillis = currentState.metrics.avgSplitMs,
-                            bestSplitMillis = currentState.metrics.bestSplitMs,
-                            worstSplitMillis = currentState.metrics.worstSplitMs,
-                            parTimeMillis = currentState.parTimeMillis,
-                            sensitivityThreshold = currentState.sensitivityThreshold,
-                            echoLockoutMs = currentState.echoLockoutMs,
-                            rangeEnvironment = currentState.rangeEnvironment,
-                            operatingMode = currentState.operatingMode,
-                            drillPreset = currentState.drillPreset,
-                            fkProfileId = if (currentState.isCustomRifle) null else currentState.activeProfile?.id,
-                            profileName = currentState.displayRifleName,
-                            fkTargetAnalysisId = null,
-                            notes = "",
-                            shots = currentState.splits
-                        )
-                        useCases.saveDraft(draftSession)
-                    }
-                }
-            }
+            ShotTimerUiAction.StopTimer -> serviceCoordinator.stopTimerStage()
             ShotTimerUiAction.ResetTimer -> {
+                draftOwnership.invalidate()
                 serviceCoordinator.resetTimerState()
-                viewModelScope.launch {
+                viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
                     useCases.clearDraft()
                 }
             }
             is ShotTimerUiAction.SelectDelayMode -> configManager.setDelayMode(action.mode)
             is ShotTimerUiAction.SelectSensitivity -> {
-                configManager.setSensitivity(action.threshold)
-                serviceCoordinator.startSensitivityMonitoring(action.threshold)
+                if (action.threshold.isFinite()) {
+                    configManager.setSensitivity(action.threshold)
+                    serviceCoordinator.startSensitivityMonitoring(configManager.config.sensitivityThreshold)
+                }
             }
             is ShotTimerUiAction.SelectLockout -> configManager.setLockout(action.lockoutMs)
             is ShotTimerUiAction.SelectParTime -> configManager.setParTime(action.parTimeMs)
@@ -287,23 +268,40 @@ class ShotTimerViewModel(
             is ShotTimerUiAction.SetCustomRifle -> configManager.setCustomRifle(action.rifleName, action.caliberName)
             ShotTimerUiAction.ClearRifleSelection -> configManager.clearRifleSelection()
             is ShotTimerUiAction.SelectProfile -> {
-                configManager.clearRifleSelection()
                 viewModelScope.launch {
-                    useCases.selectActiveProfile(action.profile)
+                    try {
+                        when (useCases.selectActiveProfile(action.profile)) {
+                            is Result.Success -> configManager.clearRifleSelection()
+                            is Result.Error -> appSnackbarManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles)
+                        }
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        appSnackbarManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles)
+                    }
                 }
             }
             is ShotTimerUiAction.SaveSession -> {
                 val currentState = uiState.value as? ShotTimerUiState.Ready ?: return
+                val owner = draftOwnership.currentOwner()
+                val timerState = serviceCoordinator.timerController?.timerState?.value
+                    ?: serviceCoordinator.serviceState.value.timerState
+                val shots = when (timerState) {
+                    is TimerState.Recording -> timerState.currentSplits
+                    is TimerState.Stopped -> timerState.splits
+                    else -> emptyList()
+                }.toList()
+                val metrics = useCases.calculateShotSplits.calculate(shots)
                 val session = ShotTimerSession(
-                    id = UUID.randomUUID().toString(),
+                    id = shots.firstOrNull()?.sessionId ?: UUID.randomUUID().toString(),
                     title = action.title.ifBlank { "${currentState.drillPreset.displayName} ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}" },
                     timestampEpochMillis = System.currentTimeMillis(),
-                    totalTimeMillis = currentState.metrics.totalTimeMs,
-                    shotCount = currentState.splits.size,
-                    firstShotMillis = currentState.metrics.firstShotMs,
-                    averageSplitMillis = currentState.metrics.avgSplitMs,
-                    bestSplitMillis = currentState.metrics.bestSplitMs,
-                    worstSplitMillis = currentState.metrics.worstSplitMs,
+                    totalTimeMillis = metrics.totalTimeMs,
+                    shotCount = shots.size,
+                    firstShotMillis = metrics.firstShotMs,
+                    averageSplitMillis = metrics.avgSplitMs,
+                    bestSplitMillis = metrics.bestSplitMs,
+                    worstSplitMillis = metrics.worstSplitMs,
                     parTimeMillis = currentState.parTimeMillis,
                     sensitivityThreshold = currentState.sensitivityThreshold,
                     echoLockoutMs = currentState.echoLockoutMs,
@@ -314,14 +312,15 @@ class ShotTimerViewModel(
                     profileName = currentState.displayRifleName,
                     fkTargetAnalysisId = action.linkTargetAnalysisId,
                     notes = action.notes,
-                    shots = currentState.splits
+                    shots = shots
                 )
-                viewModelScope.launch {
+                viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
                     when (useCases.saveSession(session)) {
                         is Result.Success -> {
                             appSnackbarManager.showMessage(AppSnackbar.ShotTimer.SessionSaved)
-                            useCases.clearDraft()
-                            onAction(ShotTimerUiAction.ResetTimer)
+                            if (useCases.clearDraft.clearIfOwned(owner) is Result.Success) {
+                                draftOwnership.ifCurrent(owner) { serviceCoordinator.resetTimerState() }
+                            }
                         }
                         is Result.Error -> {
                             appSnackbarManager.showMessage(AppSnackbar.ShotTimer.SessionSaveFailed)

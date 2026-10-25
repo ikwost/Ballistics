@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -27,22 +30,24 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.model.WindBracket
+import com.eli.ballisticspec.core.model.WindSpeedUnit
+import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import java.util.Locale
 import kotlin.math.PI
-import kotlin.math.atan2
+import com.eli.ballisticspec.feature.sniper.ui.WindClockMath
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
- * Interactive 360Â° Tactical Wind Rose Dial (Needle-Drag Selector).
+ * Interactive 360° Tactical Wind Rose Dial (Needle-Drag Selector).
  * Touch-drag the wind needle relative to the 12 o'clock bore line.
  * Completely eliminates cramped chips for clean, spacious ergonomics on middle phone screens.
  */
 @Composable
 fun WindRoseDial(
     windBracket: WindBracket,
-    isMetric: Boolean,
+    windSpeedUnit: WindSpeedUnit,
     onWindDirectionChanged: (clockHour: Float) -> Unit,
     modifier: Modifier = Modifier,
     onWindSpeedChanged: ((averageMps: Float, gustMps: Float) -> Unit)? = null,
@@ -57,23 +62,30 @@ fun WindRoseDial(
     val windColor = MaterialTheme.colorScheme.tertiary
     val gustColor = MaterialTheme.colorScheme.error
 
-    val currentClock = windBracket.directionClockHour
-    val currentAngleDeg = (currentClock * 30.0f) % 360f
+    val currentClock = WindClockMath.normalizeClockHour(windBracket.directionClockHour)
+    val currentAngleDeg = currentClock?.let(WindClockMath::clockToDegrees)
 
-    val windSpeedLabel = if (isMetric) {
-        String.format(Locale.US, "%.1f / %.1f m/s", windBracket.speedAverageMps, windBracket.speedGustMps)
-    } else {
-        String.format(Locale.US, "%.1f / %.1f mph", windBracket.speedAverageMph, windBracket.speedGustMph)
+    fun displaySpeed(mps: Float): Float = when (windSpeedUnit) {
+        WindSpeedUnit.METERS_PER_SECOND -> mps
+        WindSpeedUnit.MILES_PER_HOUR -> UnitConverterUtil.mpsToMph(mps)
+        WindSpeedUnit.KNOTS -> UnitConverterUtil.mphToKnots(UnitConverterUtil.mpsToMph(mps))
+        WindSpeedUnit.KILOMETERS_PER_HOUR -> UnitConverterUtil.mphToKmh(UnitConverterUtil.mpsToMph(mps))
     }
+    val averageDisplay = displaySpeed(windBracket.speedAverageMps)
+    val gustDisplay = displaySpeed(windBracket.speedGustMps)
+    val windSpeedLabel = String.format(
+        Locale.US, "%.1f / %.1f %s", averageDisplay, gustDisplay, windSpeedUnit.symbol
+    )
 
-    val clockInt = currentClock.roundToInt().let { if (it <= 0 || it > 12) 12 else it }
+    val clockInt = currentClock?.roundToInt()?.let { if (it <= 0 || it > 12) 12 else it }
     val directionLabel = when (clockInt) {
-        12 -> "12:00 Headwind"
-        6 -> "6:00 Tailwind"
-        3 -> "3:00 Full Crosswind (R to L)"
-        9 -> "9:00 Full Crosswind (L to R)"
-        in 1..2, in 4..5 -> "${clockInt}:00 Right Oblique"
-        else -> "${clockInt}:00 Left Oblique"
+        null -> "\u2014"
+        12 -> stringResource(R.string.sniper_wind_headwind)
+        6 -> stringResource(R.string.sniper_wind_tailwind)
+        3 -> stringResource(R.string.sniper_wind_crosswind_right_to_left)
+        9 -> stringResource(R.string.sniper_wind_crosswind_left_to_right)
+        in 1..2, in 4..5 -> stringResource(R.string.sniper_wind_right_oblique_format, clockInt)
+        else -> stringResource(R.string.sniper_wind_left_oblique_format, clockInt)
     }
 
     Surface(
@@ -95,7 +107,7 @@ fun WindRoseDial(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "WIND",
+                        text = stringResource(R.string.sniper_wind_title),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.tertiary
@@ -106,7 +118,7 @@ fun WindRoseDial(
                         onClick = onToggleReferenceMode,
                         label = {
                             Text(
-                                text = if (windReferenceMode == com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.COMPASS_NORTH) "COMPASS" else "BORE",
+                                text = if (windReferenceMode == com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.COMPASS_NORTH) stringResource(R.string.sniper_wind_compass) else stringResource(R.string.sniper_wind_bore),
                                 style = MaterialTheme.typography.labelSmall
                             )
                         }
@@ -117,7 +129,7 @@ fun WindRoseDial(
                         onClick = { onToggleWindLock(!isWindDirectionLocked) },
                         label = {
                             Text(
-                                text = if (isWindDirectionLocked) "LOCKED" else "FREE",
+                                text = if (isWindDirectionLocked) stringResource(R.string.sniper_wind_locked) else stringResource(R.string.sniper_wind_free),
                                 style = MaterialTheme.typography.labelSmall
                             )
                         }
@@ -156,6 +168,7 @@ fun WindRoseDial(
             Box(
                 modifier = Modifier
                     .size(160.dp)
+                    .testTag("wind_rose_dial")
                     .pointerInput(Unit) {
                         awaitPointerEventScope {
                             while (true) {
@@ -163,13 +176,10 @@ fun WindRoseDial(
                                 down.consume()
                                 val center = Offset(size.width / 2f, size.height / 2f)
 
-                                val initialDx = down.position.x - center.x
-                                val initialDy = down.position.y - center.y
-                                val initialAngleRad = atan2(initialDy.toDouble(), initialDx.toDouble())
-                                var initialClockAngleDeg = Math.toDegrees(initialAngleRad) + 90.0
-                                if (initialClockAngleDeg < 0) initialClockAngleDeg += 360.0
-                                val initialHour = (initialClockAngleDeg / 30.0).toFloat().coerceIn(0.1f, 12.0f)
-                                onWindDirectionChanged(initialHour)
+                                val initialHour = WindClockMath.clockHourFromPoint(
+                                    down.position.x, down.position.y, center.x, center.y
+                                )
+                                initialHour?.let(onWindDirectionChanged)
 
                                 while (true) {
                                     val event = awaitPointerEvent()
@@ -177,13 +187,10 @@ fun WindRoseDial(
                                     if (!change.pressed) break
                                     change.consume()
 
-                                    val dx = change.position.x - center.x
-                                    val dy = change.position.y - center.y
-                                    val angleRad = atan2(dy.toDouble(), dx.toDouble())
-                                    var clockAngleDeg = Math.toDegrees(angleRad) + 90.0
-                                    if (clockAngleDeg < 0) clockAngleDeg += 360.0
-                                    val hour = (clockAngleDeg / 30.0).toFloat().coerceIn(0.1f, 12.0f)
-                                    onWindDirectionChanged(hour)
+                                    val hour = WindClockMath.clockHourFromPoint(
+                                        change.position.x, change.position.y, center.x, center.y
+                                    )
+                                    hour?.let(onWindDirectionChanged)
                                 }
                             }
                         }
@@ -244,50 +251,52 @@ fun WindRoseDial(
                     }
                     drawPath(boreArrowPath, color = primaryColor)
 
-                    // Draw Wind Vector Arrow pointing inwards from origin clock angle
-                    val windOriginRad = (currentAngleDeg - 90.0) * (PI / 180.0)
-                    val startX = center.x + radius * cos(windOriginRad).toFloat()
-                    val startY = center.y + radius * sin(windOriginRad).toFloat()
+                    if (currentAngleDeg != null) {
+                        // Draw Wind Vector Arrow pointing inwards from origin clock angle
+                        val windOriginRad = (currentAngleDeg - 90.0) * (PI / 180.0)
+                        val startX = center.x + radius * cos(windOriginRad).toFloat()
+                        val startY = center.y + radius * sin(windOriginRad).toFloat()
 
-                    val endX = center.x + (radius * 0.35f) * cos(windOriginRad).toFloat()
-                    val endY = center.y + (radius * 0.35f) * sin(windOriginRad).toFloat()
+                        val endX = center.x + (radius * 0.35f) * cos(windOriginRad).toFloat()
+                        val endY = center.y + (radius * 0.35f) * sin(windOriginRad).toFloat()
 
-                    // Wind 1 Average line
-                    drawLine(
-                        color = windColor,
-                        start = Offset(startX, startY),
-                        end = Offset(endX, endY),
-                        strokeWidth = 4.dp.toPx()
-                    )
+                        // Wind 1 Average line
+                        drawLine(
+                            color = windColor,
+                            start = Offset(startX, startY),
+                            end = Offset(endX, endY),
+                            strokeWidth = 4.dp.toPx()
+                        )
 
-                    // Arrow head at target inward point
-                    val arrowHeadRad1 = windOriginRad + PI - 0.35
-                    val arrowHeadRad2 = windOriginRad + PI + 0.35
-                    val headLen = 14.dp.toPx()
+                        // Arrow head at target inward point
+                        val arrowHeadRad1 = windOriginRad + PI - 0.35
+                        val arrowHeadRad2 = windOriginRad + PI + 0.35
+                        val headLen = 14.dp.toPx()
 
-                    val p1 = Offset(
-                        endX + headLen * cos(arrowHeadRad1).toFloat(),
-                        endY + headLen * sin(arrowHeadRad1).toFloat()
-                    )
-                    val p2 = Offset(
-                        endX + headLen * cos(arrowHeadRad2).toFloat(),
-                        endY + headLen * sin(arrowHeadRad2).toFloat()
-                    )
+                        val p1 = Offset(
+                            endX + headLen * cos(arrowHeadRad1).toFloat(),
+                            endY + headLen * sin(arrowHeadRad1).toFloat()
+                        )
+                        val p2 = Offset(
+                            endX + headLen * cos(arrowHeadRad2).toFloat(),
+                            endY + headLen * sin(arrowHeadRad2).toFloat()
+                        )
 
-                    val arrowPath = Path().apply {
-                        moveTo(endX, endY)
-                        lineTo(p1.x, p1.y)
-                        lineTo(p2.x, p2.y)
-                        close()
+                        val arrowPath = Path().apply {
+                            moveTo(endX, endY)
+                            lineTo(p1.x, p1.y)
+                            lineTo(p2.x, p2.y)
+                            close()
+                        }
+                        drawPath(arrowPath, color = windColor)
+
+                        // Wind 2 Gust indicator (outer dot)
+                        drawCircle(
+                            color = gustColor.copy(alpha = 0.85f),
+                            radius = 5.dp.toPx(),
+                            center = Offset(startX, startY)
+                        )
                     }
-                    drawPath(arrowPath, color = windColor)
-
-                    // Wind 2 Gust indicator (outer dot)
-                    drawCircle(
-                        color = gustColor.copy(alpha = 0.85f),
-                        radius = 5.dp.toPx(),
-                        center = Offset(startX, startY)
-                    )
                 }
             }
 
@@ -295,11 +304,12 @@ fun WindRoseDial(
             if (onWindSpeedChanged != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 val avgSpeedMps = windBracket.speedAverageMps
-                val speedDisplay = if (isMetric) {
-                    String.format(Locale.US, "%.1f m/s (Gust: %.1f)", avgSpeedMps, avgSpeedMps * 1.5f)
-                } else {
-                    String.format(Locale.US, "%.1f mph (Gust: %.1f)", windBracket.speedAverageMph, windBracket.speedGustMph)
-                }
+                val speedDisplay = stringResource(
+                    R.string.sniper_wind_speed_gust_format,
+                    String.format(Locale.US, "%.1f", averageDisplay),
+                    windSpeedUnit.symbol,
+                    String.format(Locale.US, "%.1f", gustDisplay)
+                )
 
                 Row(
                     modifier = Modifier
@@ -309,7 +319,7 @@ fun WindRoseDial(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Speed (Avg / Gust)",
+                        text = stringResource(R.string.sniper_wind_speed_label),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

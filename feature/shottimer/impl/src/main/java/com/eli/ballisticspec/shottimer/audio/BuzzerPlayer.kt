@@ -8,6 +8,8 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -15,7 +17,10 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-class BuzzerPlayer(private val context: Context) {
+class BuzzerPlayer(
+    private val context: Context,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default
+) {
 
     private val vibrator: Vibrator? by lazy {
         try {
@@ -64,8 +69,17 @@ class BuzzerPlayer(private val context: Context) {
         } catch (_: Exception) {}
     }
 
+    private fun checkedSampleCount(durationMs: Int): Int {
+        require(durationMs > 0) { "Buzzer duration must be positive" }
+        val samples = durationMs.toLong() * sampleRate.toLong() / 1000L
+        require(samples > 0L && samples <= Int.MAX_VALUE.toLong()) { "Buzzer sample count is unrepresentable" }
+        val bytes = samples * 2L
+        require(bytes > 0L && bytes <= Int.MAX_VALUE.toLong()) { "Buzzer PCM byte count is unrepresentable" }
+        return samples.toInt()
+    }
+
     private fun generateDualTone(freq1: Double, freq2: Double, durationMs: Int, attackSec: Double, decaySec: Double, amplitude: Double): ShortArray {
-        val numSamples = (durationMs * sampleRate) / 1000
+        val numSamples = checkedSampleCount(durationMs)
         val buffer = ShortArray(numSamples)
         val attackSamples = (attackSec * sampleRate).toInt().coerceAtLeast(1)
         val decaySamples = (decaySec * sampleRate).toInt().coerceAtLeast(1)
@@ -85,7 +99,7 @@ class BuzzerPlayer(private val context: Context) {
     }
 
     private fun generateSingleTone(freq: Double, durationMs: Int, attackSec: Double, decaySec: Double, amplitude: Double): ShortArray {
-        val numSamples = (durationMs * sampleRate) / 1000
+        val numSamples = checkedSampleCount(durationMs)
         val buffer = ShortArray(numSamples)
         val attackSamples = (attackSec * sampleRate).toInt().coerceAtLeast(1)
         val decaySamples = (decaySec * sampleRate).toInt().coerceAtLeast(1)
@@ -104,7 +118,7 @@ class BuzzerPlayer(private val context: Context) {
         return buffer
     }
 
-    suspend fun playStartBuzzer(durationMs: Int = 200) = withContext(Dispatchers.Default) {
+    suspend fun playStartBuzzer(durationMs: Int = 200) = withContext(dispatcher) {
         checkAlarmVolume()
         val buffer = if (durationMs == 200) startBuffer200ms else generateDualTone(2800.0, 3600.0, durationMs, 0.015, 0.025, 28000.0)
 
@@ -135,6 +149,8 @@ class BuzzerPlayer(private val context: Context) {
             try {
                 track.stop()
             } catch (_: Exception) {}
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             triggerHapticBurst(120)
             playToneGeneratorFallback(durationMs)
@@ -145,7 +161,7 @@ class BuzzerPlayer(private val context: Context) {
         }
     }
 
-    suspend fun playParBuzzer(durationMs: Int = 150) = withContext(Dispatchers.Default) {
+    suspend fun playParBuzzer(durationMs: Int = 150) = withContext(dispatcher) {
         val buffer = if (durationMs == 150) parBuffer150ms else generateSingleTone(2200.0, durationMs, 0.012, 0.020, 26000.0)
 
         var track: AudioTrack? = null
@@ -175,6 +191,8 @@ class BuzzerPlayer(private val context: Context) {
             try {
                 track.stop()
             } catch (_: Exception) {}
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             triggerHapticBurst(80)
             playToneGeneratorFallback(durationMs)
@@ -185,7 +203,7 @@ class BuzzerPlayer(private val context: Context) {
         }
     }
 
-    suspend fun playCompletionBuzzer() = withContext(Dispatchers.Default) {
+    suspend fun playCompletionBuzzer() = withContext(dispatcher) {
         val buffer = completionBuffer80ms
         for (burst in 1..2) {
             var track: AudioTrack? = null
@@ -215,6 +233,8 @@ class BuzzerPlayer(private val context: Context) {
                 try {
                     track.stop()
                 } catch (_: Exception) {}
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
             } finally {
                 try {
@@ -231,6 +251,8 @@ class BuzzerPlayer(private val context: Context) {
             tg = android.media.ToneGenerator(android.media.AudioManager.STREAM_ALARM, 100)
             tg.startTone(android.media.ToneGenerator.TONE_CDMA_ALERT_NETWORK_LITE, durationMs)
             delay(durationMs.toLong())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
         } finally {
             try {

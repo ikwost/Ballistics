@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -67,7 +69,7 @@ fun StickyTacticalHudHeader(
                 ) {
                     Icon(
                         imageVector = if (isStageTimerRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        contentDescription = if (isStageTimerRunning) "Pause Stage Timer" else "Start Stage Timer",
+                        contentDescription = if (isStageTimerRunning) stringResource(R.string.sniper_pause_stage_timer_cd) else stringResource(R.string.sniper_start_stage_timer_cd),
                         tint = timerColor
                     )
                 }
@@ -90,7 +92,7 @@ fun StickyTacticalHudHeader(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Reset Stage Timer",
+                        contentDescription = stringResource(R.string.sniper_reset_stage_timer_cd),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }

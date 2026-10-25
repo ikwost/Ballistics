@@ -5,6 +5,7 @@ import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.ShotRecord
+import com.eli.ballisticspec.core.model.ShotTimerSession
 import com.eli.ballisticspec.core.model.StartDelayMode
 import com.eli.ballisticspec.core.model.TimerOperatingMode
 import com.eli.ballisticspec.core.model.TimerState
@@ -54,6 +55,7 @@ class ShotTimerViewModelTest {
     private val getShootingProfilesUseCase: GetShootingProfilesUseCase = mockk()
     private val observeActiveProfileUseCase: ObserveActiveProfileUseCase = mockk()
     private val observeUserSettingsUseCase: ObserveUserSettingsUseCase = mockk()
+    private val settings = MutableStateFlow(UserSettings())
     private val observeSessionsUseCase: ObserveShotTimerSessionsUseCase = mockk()
     private val deleteSessionUseCase: DeleteShotTimerSessionUseCase = mockk()
 
@@ -77,12 +79,15 @@ class ShotTimerViewModelTest {
         Dispatchers.setMain(testDispatcher)
         every { observeActiveProfileUseCase() } returns flowOf(null)
         every { getShootingProfilesUseCase() } returns flowOf(listOf(testProfile))
-        every { observeUserSettingsUseCase() } returns flowOf(UserSettings())
+        every { observeUserSettingsUseCase() } returns settings
         every { observeLatestDraftUseCase() } returns flowOf(null)
+        every { observeLatestDraftUseCase.ownership } returns
+            com.eli.ballisticspec.domain.usecase.ShotTimerDraftOwnership.forRepository(mockk(relaxed = true))
         every { observeSessionsUseCase() } returns flowOf(emptyList())
         coEvery { saveSessionUseCase(any()) } returns Result.Success(Unit)
         coEvery { saveDraftUseCase(any()) } returns Result.Success(Unit)
         coEvery { clearDraftUseCase() } returns Result.Success(Unit)
+        coEvery { selectActiveProfileUseCase(any()) } returns Result.Success(Unit)
 
         useCases = ShotTimerUseCases(
             saveSession = saveSessionUseCase,
@@ -111,6 +116,33 @@ class ShotTimerViewModelTest {
     @After
     fun tearDown() {
         Dispatchers.resetMain()
+    }
+
+    @Test
+    fun bulletWeightPreferenceUpdatesOnlyReadoutStateWithoutTimerOrProfileSideEffects() = runTest(testDispatcher) {
+        val controller = mockk<ShotTimerController>(relaxed = true)
+        every { controller.timerState } returns MutableStateFlow<TimerState>(TimerState.Recording(1500L, 0))
+        every { controller.liveRmsFlow } returns MutableStateFlow(.42f)
+        viewModel.bindController(controller)
+        val originalConfig = viewModel.configManager.config
+        viewModel.uiState.test {
+            awaitItem()
+            val before = awaitItem() as ShotTimerUiState.Ready
+            settings.value = settings.value.copy(bulletWeightUnit = com.eli.ballisticspec.core.model.BulletWeightUnit.GRAMS)
+            val grams = awaitItem() as ShotTimerUiState.Ready
+            assertEquals(before.copy(bulletWeightUnit = com.eli.ballisticspec.core.model.BulletWeightUnit.GRAMS), grams)
+            assertEquals(originalConfig, viewModel.configManager.config)
+            settings.value = settings.value.copy(bulletWeightUnit = com.eli.ballisticspec.core.model.BulletWeightUnit.GRAINS)
+            assertEquals(before, awaitItem())
+        }
+        coVerify(exactly = 0) { selectActiveProfileUseCase(any()) }
+        io.mockk.verify(exactly = 0) {
+            controller.startTimerStage(any(), any(), any(), any(), any(), any(), any(), any())
+            controller.startSensitivityMonitoring(any())
+            controller.stopSensitivityMonitoring()
+            controller.stopTimerStage()
+            controller.resetTimerStage()
+        }
     }
 
     @Test
@@ -189,6 +221,60 @@ class ShotTimerViewModelTest {
             val state4 = awaitItem() as ShotTimerUiState.Ready
             assertEquals(2500L, state4.parTimeMillis)
         }
+    }
+
+    @Test
+    fun invalidSensitivityActionDoesNotReachLiveMonitor() = runTest(testDispatcher) {
+        val controller = mockk<ShotTimerController>(relaxed = true)
+        every { controller.timerState } returns MutableStateFlow(TimerState.Idle)
+        every { controller.liveRmsFlow } returns MutableStateFlow(0f)
+        viewModel.bindController(controller)
+
+        viewModel.onAction(ShotTimerUiAction.SelectSensitivity(0.65f))
+        viewModel.onAction(ShotTimerUiAction.SelectSensitivity(Float.NaN))
+
+        io.mockk.verify(exactly = 1) { controller.startSensitivityMonitoring(0.65f) }
+        io.mockk.verify(exactly = 0) {
+            controller.startSensitivityMonitoring(match { it.isNaN() })
+        }
+        assertEquals(0.65f, viewModel.configManager.config.sensitivityThreshold, 0f)
+    }
+
+    @Test
+    fun restoredDraftWithNegativeParIsNotMarkedLate() = runTest(testDispatcher) {
+        val shot = ShotRecord(
+            id = "shot-1",
+            sessionId = "draft-1",
+            shotNumber = 1,
+            splitTimeMillis = 1_000L,
+            absoluteTimeMillis = 1_000L
+        )
+        val draft = ShotTimerSession(
+            id = "draft-1",
+            title = "Draft",
+            timestampEpochMillis = 1L,
+            totalTimeMillis = 1_000L,
+            shotCount = 1,
+            firstShotMillis = 1_000L,
+            averageSplitMillis = 0L,
+            bestSplitMillis = 0L,
+            worstSplitMillis = 0L,
+            parTimeMillis = -1L,
+            isDraft = true,
+            shots = listOf(shot)
+        )
+        every { observeLatestDraftUseCase() } returns flowOf(draft)
+        val restored = ShotTimerViewModel(
+            useCases = useCases,
+            appSnackbarManager = com.eli.ballisticspec.core.ui.AppSnackbarManager(),
+            savedStateHandle = androidx.lifecycle.SavedStateHandle()
+        )
+
+        testDispatcher.scheduler.advanceUntilIdle()
+        val state = restored.serviceCoordinator.serviceState.value.timerState as TimerState.Stopped
+        assertEquals(1_000L, state.totalTimeMillis)
+        assertEquals(false, state.isParExceeded)
+        assertNull(restored.configManager.config.parTimeMillis)
     }
 
     @Test

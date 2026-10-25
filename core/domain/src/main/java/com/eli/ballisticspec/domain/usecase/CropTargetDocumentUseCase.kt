@@ -4,16 +4,17 @@ import com.eli.ballisticspec.core.model.DataError
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.domain.scanner.DocumentScannerEngine
 import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 
 /**
  * Domain Use Case to execute document scanner perspective cropping on a target paper image.
- * Guarantees main-safety by executing on [ioDispatcher].
+ * The production scanner engine performs IO and rendering on its own dispatchers.
+ * Returning directly preserves its ownership of an output URI through final delivery.
  */
 class CropTargetDocumentUseCase(
     private val scannerEngine: DocumentScannerEngine,
-    private val ioDispatcher: CoroutineDispatcher
+    @Suppress("UNUSED_PARAMETER") ioDispatcher: CoroutineDispatcher
 ) {
     suspend operator fun invoke(
         sourceImageUri: String,
@@ -22,7 +23,7 @@ class CropTargetDocumentUseCase(
         canvasHeight: Float,
         imageRotationDegrees: Float = 0f,
         applyMagicColor: Boolean
-    ): Result<String, DataError.LocalDatabase> = withContext(ioDispatcher) {
+    ): Result<String, DataError.LocalDatabase> {
         try {
             val croppedUri = scannerEngine.applyDocumentScan(
                 sourceImageUri = sourceImageUri,
@@ -32,9 +33,11 @@ class CropTargetDocumentUseCase(
                 imageRotationDegrees = imageRotationDegrees,
                 applyMagicColor = applyMagicColor
             )
-            Result.Success(croppedUri)
+            return Result.Success(croppedUri)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            Result.Error(DataError.LocalDatabase.WRITE_FAILED)
+            return Result.Error(DataError.LocalDatabase.WRITE_FAILED)
         }
     }
 }

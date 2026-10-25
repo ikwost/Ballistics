@@ -94,7 +94,7 @@ private val DarkGradientColors = GradientColors(
  * Defaults to curated tactical high-contrast palettes for maximum shooting range visibility.
  */
 @Composable
-fun TestAiTheme(
+fun BallisticSpecTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit

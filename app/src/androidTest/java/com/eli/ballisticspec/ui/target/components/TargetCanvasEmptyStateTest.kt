@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasEmptyState
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -21,7 +21,7 @@ class TargetCanvasEmptyStateTest {
     @Test
     fun emptyState_displaysTitleAndSubtitle() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasEmptyState(
                     onLaunchMlKitScanner = {},
                     onPickGalleryPhoto = {},
@@ -37,7 +37,7 @@ class TargetCanvasEmptyStateTest {
     @Test
     fun emptyState_displaysAllThreeButtons() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasEmptyState(
                     onLaunchMlKitScanner = {},
                     onPickGalleryPhoto = {},
@@ -55,7 +55,7 @@ class TargetCanvasEmptyStateTest {
     fun emptyState_clickAddTargetPhoto_triggersMlKitScanner() {
         var scannerLaunched = false
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasEmptyState(
                     onLaunchMlKitScanner = { scannerLaunched = true },
                     onPickGalleryPhoto = {},
@@ -72,7 +72,7 @@ class TargetCanvasEmptyStateTest {
     fun emptyState_clickGallery_triggersPickGalleryPhoto() {
         var galleryPicked = false
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasEmptyState(
                     onLaunchMlKitScanner = {},
                     onPickGalleryPhoto = { galleryPicked = true },
@@ -89,7 +89,7 @@ class TargetCanvasEmptyStateTest {
     fun emptyState_clickCamera_triggersTakeCameraPhoto() {
         var cameraTaken = false
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasEmptyState(
                     onLaunchMlKitScanner = {},
                     onPickGalleryPhoto = {},

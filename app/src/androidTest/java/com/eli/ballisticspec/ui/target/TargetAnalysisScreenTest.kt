@@ -5,8 +5,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.GunTypePreset
+import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.core.model.ShotGroup
@@ -26,7 +27,7 @@ class TargetAnalysisScreenTest {
     @Test
     fun modeSegmentedButtons_displayAllThreeModes() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(),
                     onAction = {}, onOpenDrawer = {}
@@ -44,7 +45,7 @@ class TargetAnalysisScreenTest {
         var dispatchedAction: TargetAnalysisUiAction? = null
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(
                         targetImageUri = "file:///test.jpg",
@@ -70,7 +71,7 @@ class TargetAnalysisScreenTest {
     @Test
     fun modeInstructionBanner_displaysCalibrateHelpText() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(mode = AnalysisMode.CALIBRATE_SCALE),
                     onAction = {}, onOpenDrawer = {}
@@ -90,7 +91,7 @@ class TargetAnalysisScreenTest {
         val p2 = PointF(200f, 100f)
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(
                         mode = AnalysisMode.CALIBRATE_SCALE,
@@ -116,7 +117,7 @@ class TargetAnalysisScreenTest {
         val aim = PointF(150f, 150f)
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(
                         mode = AnalysisMode.SET_AIM_POINT,
@@ -139,7 +140,7 @@ class TargetAnalysisScreenTest {
     @Test
     fun calibrateParametersRow_displaysGunTypeAndUnitControls() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisScreen(
                     uiState = TargetAnalysisUiState.Success(
                         mode = AnalysisMode.CALIBRATE_SCALE,
@@ -155,7 +156,6 @@ class TargetAnalysisScreenTest {
         composeTestRule.onNodeWithText("in").assertIsDisplayed()
             }
 }
-
 
 
 

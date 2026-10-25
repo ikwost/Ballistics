@@ -7,6 +7,8 @@ import com.eli.ballisticspec.core.model.WezUncertainties
 import com.eli.ballisticspec.domain.util.MonteCarloWezSimulator
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 /**
@@ -21,11 +23,14 @@ class SimulateWezHitProbabilityUseCase(
         targetDimensions: TargetDimensions,
         uncertainties: WezUncertainties = WezUncertainties()
     ): WezSimulationResult = withContext(defaultDispatcher) {
-        MonteCarloWezSimulator.simulate(
+        val context = currentCoroutineContext()
+        val checkActive: () -> Unit = { context.ensureActive() }
+        MonteCarloWezSimulator.simulateCancellable(
             nominalSolution = nominalSolution,
             targetDistanceMeters = targetDistanceMeters,
             targetDimensions = targetDimensions,
-            uncertainties = uncertainties
+            uncertainties = uncertainties,
+            checkActive = checkActive
         )
     }
 }

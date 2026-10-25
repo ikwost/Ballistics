@@ -20,7 +20,8 @@ import kotlin.math.sin
 object BallisticTrajectoryMath {
 
     private const val GRAVITY_MPS2 = 9.80665f // m/s^2
-    private const val AIR_DENSITY_FACTOR = 0.0000412f // G1 baseline drag coefficient scaling
+    private const val STANDARD_AIR_DENSITY_KG_M3 = 1.225
+    private const val BC_LB_IN2_TO_KG_M2 = 703.069579639159
     private const val GRAIN_TO_KG = 0.00006479891f // 1 grain = 6.479891e-5 kg
 
     /**
@@ -28,13 +29,19 @@ object BallisticTrajectoryMath {
      * using a single-pass continuous numerical integration.
      */
     fun calculateTrajectory(params: BallisticTrajectoryParams): BallisticTrajectoryResult {
+        require(params.muzzleVelocityMps.isFinite() && params.muzzleVelocityMps > 0f)
+        require(params.ballisticCoefficientG1.isFinite() && params.ballisticCoefficientG1 > 0f)
+        require(params.zeroDistance.isFinite() && params.zeroDistance > 0f)
+        require(params.totalSightHeightInches.isFinite() && params.totalSightHeightInches >= 0f)
+        require(params.customDistances.all { it.isFinite() && it > 0f })
         // Clamp parameters to realistic physical bounds for safe math
         val v0Mps = params.muzzleVelocityMps.coerceIn(50f, 2000f)
         val bcG1 = params.ballisticCoefficientG1.coerceIn(0.01f, 1.5f)
         val sightHeightInches = params.totalSightHeightInches.coerceIn(0.1f, 10f)
         val sightHeightMeters = UnitConverterUtil.inchesToCm(sightHeightInches) / 100f
 
-        val zeroDistanceMeters = params.zeroDistanceMeters.coerceAtLeast(1.0f)
+        val zeroDistanceMeters = params.zeroDistanceMeters
+        require(zeroDistanceMeters.isFinite() && zeroDistanceMeters >= 0.001f)
         val isMetric = params.unitSystem.isMetric
 
         // Bullet mass in kg from exact bulletWeightGrains
@@ -44,6 +51,7 @@ object BallisticTrajectoryMath {
             params.ammoPreset.defaultGrain.toFloat()
         }
         val bulletMassKg = bulletWeightGrains * GRAIN_TO_KG
+        require(bulletMassKg.isFinite() && bulletMassKg > 0f) { "Bullet mass is not representable" }
 
         // 1. Solve initial bore angle theta_bore so bullet hits LOS (y=0) at zeroDistanceMeters
         val thetaBore = solveBoreAngle(v0Mps, bcG1, sightHeightMeters, zeroDistanceMeters)
@@ -68,7 +76,7 @@ object BallisticTrajectoryMath {
                 distanceMeters = distM,
                 displayDistance = userDist,
                 isZeroDistance = abs(userDist - params.zeroDistance) < 0.05f,
-                isCustomDistance = params.customDistances.any { abs(it - userDist) < 0.05f }
+                isCustomDistance = userDist in params.customDistances
             )
         }
 
@@ -76,12 +84,13 @@ object BallisticTrajectoryMath {
         val denseStepM = (maxDistM / 120f).coerceIn(0.5f, 5f)
 
         // 3. Single-pass Continuous Simulation
-        val dt = 0.0005f // 0.5 ms step size
+        val dt = 0.00025f // 0.25 ms keeps Euler outputs within the pinned range tolerances
         var x = 0.0f
         var y = -sightHeightMeters
         var vx = v0Mps * cos(thetaBore)
         var vy = v0Mps * sin(thetaBore)
         var t = 0.0f
+        var stepCount = 0
 
         val denseCurvePoints = mutableListOf<DenseTrajectoryPoint>()
         var nextDenseDist = 0.0f
@@ -114,8 +123,8 @@ object BallisticTrajectoryMath {
             val v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
             val mach = v / 340.29f
             val cd = VectorBallisticsEngine.getDragCoefficient(mach, DragModel.G1)
-            val kDrag = 0.0000412f * (cd / 0.4124f)
-            val dragAcc = (kDrag / bcG1.coerceAtLeast(0.01f)) * (v * v)
+            val dragAcc = (Math.PI * STANDARD_AIR_DENSITY_KG_M3 * cd.toDouble() *
+                v.toDouble() * v.toDouble() / (8.0 * BC_LB_IN2_TO_KG_M2 * bcG1)).toFloat()
 
             val ax = -dragAcc * (vx / v)
             val ay = -GRAVITY_MPS2 - dragAcc * (vy / v)
@@ -130,7 +139,8 @@ object BallisticTrajectoryMath {
 
             x += vx * dt
             y += vy * dt
-            t += dt
+            stepCount++
+            t = stepCount * dt
 
             val currV = hypot(vx.toDouble(), vy.toDouble()).toFloat()
 
@@ -141,8 +151,8 @@ object BallisticTrajectoryMath {
             }
 
             // Track Near Zero crossover
-            if (nearZeroMeters == null && prevY < 0f && y >= 0f && x > 0.5f && x < zeroDistanceMeters - 1.0f) {
-                nearZeroMeters = x
+            if (nearZeroMeters == null) {
+                nearZeroMeters = nearZeroCrossingMeters(prevX, prevY, x, y, zeroDistanceMeters)
             }
 
             // Interpolate and record discrete target distances
@@ -165,6 +175,7 @@ object BallisticTrajectoryMath {
                 val clicksTenthMIL = (elevationMIL / 0.10f).roundToInt()
 
                 val energyJoules = 0.5f * bulletMassKg * interpV * interpV
+                require(energyJoules.isFinite() && energyJoules >= 0f) { "Trajectory energy is not representable" }
                 val machNumber = interpV / 340.29f
 
                 // Crosswind deflection (10 mph = 4.4704 m/s standard crosswind, Didion formula)
@@ -260,36 +271,8 @@ object BallisticTrajectoryMath {
             }
         }
 
-        // Fallback for any remaining un-evaluated discrete points
-        while (targetDistIdx < targetSpecs.size) {
-            val spec = targetSpecs[targetDistIdx]
-            val targetM = spec.distanceMeters
-            val devCm = y * 100f
-            val devIn = UnitConverterUtil.cmToInches(devCm)
-            val angleRad = if (targetM > 0.001f) atan2(-y.toDouble(), targetM.toDouble()).toFloat() else 0f
-            val elevationMOA = Math.toDegrees(angleRad.toDouble()).toFloat() * 60f
-            val elevationMIL = angleRad * 1000f
-            val currV = hypot(vx.toDouble(), vy.toDouble()).toFloat()
+        check(targetDistIdx == targetSpecs.size) { "Trajectory did not reach every requested distance within 12 seconds" }
 
-            discretePoints.add(
-                TrajectoryPoint(
-                    distance = spec.displayDistance,
-                    deviationCm = devCm,
-                    deviationInches = devIn,
-                    elevationMOA = elevationMOA,
-                    elevationMIL = elevationMIL,
-                    turretClicksQuarterMOA = (elevationMOA / 0.25f).roundToInt(),
-                    turretClicksTenthMIL = (elevationMIL / 0.10f).roundToInt(),
-                    remainingVelocityMps = currV,
-                    remainingVelocityFps = UnitConverterUtil.mpsToFps(currV),
-                    energyJoules = 0.5f * bulletMassKg * currV * currV,
-                    flightTimeMs = t * 1000f,
-                    isZeroDistance = spec.isZeroDistance,
-                    isCustomDistance = spec.isCustomDistance
-                )
-            )
-            targetDistIdx++
-        }
 
         val toDisplayDistance = { distM: Float ->
             if (isMetric) distM else UnitConverterUtil.convertMetersToYards(distM)
@@ -308,6 +291,25 @@ object BallisticTrajectoryMath {
             apexDistance = toDisplayDistance(apexDistMeters),
             apexHeightDeviation = toDisplayDeviation(maxDevMeters)
         )
+    }
+
+    internal fun nearZeroCrossingMeters(
+        previousX: Float,
+        previousY: Float,
+        currentX: Float,
+        currentY: Float,
+        farZeroMeters: Float
+    ): Float? {
+        if (!previousX.isFinite() || !previousY.isFinite() || !currentX.isFinite() ||
+            !currentY.isFinite() || !farZeroMeters.isFinite()
+        ) return null
+        if (previousY >= 0f || currentY < 0f || currentX <= previousX) return null
+
+        val fraction = -previousY.toDouble() / (currentY.toDouble() - previousY.toDouble())
+        val crossing = (previousX.toDouble() +
+            fraction * (currentX.toDouble() - previousX.toDouble())).toFloat()
+        if (!crossing.isFinite()) return null
+        return crossing.takeIf { it > 0.5f && it < farZeroMeters - 1.0f }
     }
 
     /**
@@ -349,11 +351,12 @@ object BallisticTrajectoryMath {
         var vy = v0Mps * sin(thetaBore)
         var t = 0.0f
 
-        val dragCoeff = AIR_DENSITY_FACTOR / bcG1.coerceAtLeast(0.01f)
+        val dragCoeff = (Math.PI * STANDARD_AIR_DENSITY_KG_M3 / (8.0 * BC_LB_IN2_TO_KG_M2 * bcG1)).toFloat()
 
         while (x < xTarget && t < 12.0f && y > -200f) {
             val v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
-            val dragAcc = dragCoeff * v * v
+            val cd = VectorBallisticsEngine.getDragCoefficient(v / 340.29f, DragModel.G1)
+            val dragAcc = dragCoeff * cd * v * v
 
             val ax = -dragAcc * (vx / v)
             val ay = -GRAVITY_MPS2 - dragAcc * (vy / v)

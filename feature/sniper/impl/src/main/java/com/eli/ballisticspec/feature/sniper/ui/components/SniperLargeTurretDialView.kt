@@ -37,6 +37,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,6 +47,8 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.core.model.SniperFiringSolution
+import com.eli.ballisticspec.core.common.R
+import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -61,6 +64,16 @@ fun SniperLargeTurretDialView(
     isMetric: Boolean,
     modifier: Modifier = Modifier
 ) {
+    if (solution == null) {
+        BallisticSpecCard(modifier = modifier.fillMaxWidth()) {
+            Text(
+                text = stringResource(R.string.sniper_solution_unavailable),
+                modifier = Modifier.padding(16.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        return
+    }
     val view = LocalView.current
     var isElevationDialed by remember { mutableStateOf(false) }
     var isWindageDialed by remember { mutableStateOf(false) }
@@ -70,26 +83,23 @@ fun SniperLargeTurretDialView(
 
     // Elevation metrics
     val elevClicks = solution?.dialClicksElevation ?: 0
-    val elevDir = solution?.dialDirectionElevation ?: "UP"
+    val elevDir = sniperElevationDirection(solution?.dialDirectionElevation ?: "UP")
     val elevAngle = if (isMil) (solution?.elevationMil ?: 0f) else (solution?.elevationMoa ?: 0f)
-    val clicksPerRev = if (isMil) 100 else 60 // 10 MIL/rev (0.1 MIL clicks) or 15 MOA/rev (1/4 MOA clicks)
-    val elevRevs = abs(elevClicks) / clicksPerRev
-    val elevRemainder = abs(elevClicks) % clicksPerRev
 
     // Windage metrics
     val windClicks = solution?.dialClicksWindageAvg ?: 0
-    val windDir = solution?.dialDirectionWindage ?: "R"
+    val windDir = sniperWindDirection(solution?.dialDirectionWindage ?: "R")
     val windAngle = if (isMil) (solution?.windageMilAvg ?: 0f) else (solution?.windageMoaAvg ?: 0f)
     val windGustClicks = solution?.dialClicksWindageGust ?: 0
     val windGustAngle = if (isMil) (solution?.windageMilGust ?: 0f) else (solution?.windageMoaGust ?: 0f)
 
     val turretLabel = when (solution?.turretIncrement) {
-        com.eli.ballisticspec.core.model.TurretIncrement.MOA_QUARTER -> "1/4 MOA"
-        com.eli.ballisticspec.core.model.TurretIncrement.MOA_HALF -> "1/2 MOA"
-        com.eli.ballisticspec.core.model.TurretIncrement.MOA_EIGHTH -> "1/8 MOA"
-        com.eli.ballisticspec.core.model.TurretIncrement.MIL_TENTH -> "0.1 MIL"
-        com.eli.ballisticspec.core.model.TurretIncrement.MIL_HALF_TENTH -> "0.05 MIL"
-        else -> if (isMil) "0.1 MIL" else "1/4 MOA"
+        com.eli.ballisticspec.core.model.TurretIncrement.MOA_QUARTER -> stringResource(R.string.turret_quarter_moa)
+        com.eli.ballisticspec.core.model.TurretIncrement.MOA_HALF -> stringResource(R.string.turret_half_moa)
+        com.eli.ballisticspec.core.model.TurretIncrement.MOA_EIGHTH -> stringResource(R.string.turret_eighth_moa)
+        com.eli.ballisticspec.core.model.TurretIncrement.MIL_TENTH -> stringResource(R.string.turret_tenth_mil)
+        com.eli.ballisticspec.core.model.TurretIncrement.MIL_HALF_TENTH -> stringResource(R.string.turret_half_tenth_mil)
+        else -> if (isMil) stringResource(R.string.turret_tenth_mil) else stringResource(R.string.turret_quarter_moa)
     }
 
     BallisticSpecCard(
@@ -109,7 +119,7 @@ fun SniperLargeTurretDialView(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "OPTIC TURRET COCKPIT",
+                    text = stringResource(R.string.sniper_turret_cockpit_title),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
@@ -119,7 +129,7 @@ fun SniperLargeTurretDialView(
                     color = MaterialTheme.colorScheme.surfaceContainerHigh
                 ) {
                     Text(
-                        text = "$turretLabel Clicks",
+                        text = sniperHudText(R.string.sniper_turret_increment_clicks_format, turretLabel),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -136,16 +146,16 @@ fun SniperLargeTurretDialView(
             ) {
                 // Elevation Turret Knob
                 TurretKnobCard(
-                    title = "ELEVATION",
+                    title = stringResource(R.string.turret_elevation_title),
                     direction = elevDir,
                     clicks = abs(elevClicks),
                     angularValue = abs(elevAngle),
                     angularUnit = angularUnit,
-                    revLabel = if (elevRevs > 0) "REV $elevRevs + $elevRemainder clk" else "REV 0 ($elevRemainder clk)",
+                    revLabel = "",
                     subLabel = if (isMetric) {
-                        "${"%.1f".format(solution?.linearDropCm ?: 0f)} cm drop"
+                        sniperHudText(R.string.sniper_turret_drop_format, "${"%.1f".format(Locale.US, solution?.linearDropCm ?: 0f)} cm")
                     } else {
-                        "${"%.1f".format(solution?.linearDropInches ?: 0f)}\" drop"
+                        sniperHudText(R.string.sniper_turret_drop_format, "${"%.1f".format(Locale.US, solution?.linearDropInches ?: 0f)}\"")
                     },
                     isDialed = isElevationDialed,
                     onToggleDialed = {
@@ -157,13 +167,13 @@ fun SniperLargeTurretDialView(
 
                 // Windage Turret Knob
                 TurretKnobCard(
-                    title = "WINDAGE",
+                    title = stringResource(R.string.turret_windage_title),
                     direction = windDir,
                     clicks = abs(windClicks),
                     angularValue = abs(windAngle),
                     angularUnit = angularUnit,
-                    revLabel = "GUST: $windDir ${abs(windGustClicks)} clk",
-                    subLabel = "Hold: ${"%.1f".format(abs(windGustAngle))} $angularUnit",
+                    revLabel = sniperHudText(R.string.sniper_turret_gust_clicks_format, windDir, abs(windGustClicks)),
+                    subLabel = sniperHudText(R.string.sniper_turret_hold_format, "%.1f".format(Locale.US, abs(windGustAngle)), angularUnit),
                     isDialed = isWindageDialed,
                     onToggleDialed = {
                         isWindageDialed = !isWindageDialed
@@ -198,7 +208,7 @@ fun SniperLargeTurretDialView(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (allDialed) "All Turrets Dialed" else "Ready to Dial",
+                        text = stringResource(if (allDialed) R.string.sniper_turrets_all_dialed else R.string.sniper_turrets_ready),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = statusTint
@@ -217,7 +227,7 @@ fun SniperLargeTurretDialView(
                         ),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                     ) {
-                        Text("Reset Turrets", style = MaterialTheme.typography.labelSmall)
+                        Text(stringResource(R.string.sniper_turrets_reset), style = MaterialTheme.typography.labelSmall)
                     }
                 }
             }
@@ -274,7 +284,6 @@ private fun TurretKnobCard(
                 contentAlignment = Alignment.Center
             ) {
                 val knobDiameter = (maxWidth * 0.65f).coerceIn(70.dp, 88.dp)
-                val primaryColor = MaterialTheme.colorScheme.primary
                 val outlineColor = MaterialTheme.colorScheme.outlineVariant
 
                 Box(
@@ -310,17 +319,6 @@ private fun TurretKnobCard(
                             )
                         }
 
-                        // Progress arc indicating fraction of revolution
-                        val fraction = (clicks % 100) / 100f
-                        drawArc(
-                            color = primaryColor,
-                            startAngle = -90f,
-                            sweepAngle = fraction * 360f,
-                            useCenter = false,
-                            topLeft = Offset(center.x - radius, center.y - radius),
-                            size = androidx.compose.ui.geometry.Size(radius * 2f, radius * 2f),
-                            style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round)
-                        )
                     }
 
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -338,7 +336,7 @@ private fun TurretKnobCard(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "CLK",
+                            text = stringResource(R.string.sniper_turret_clicks_short),
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -351,19 +349,21 @@ private fun TurretKnobCard(
 
             // Angle representation with tabular digits
             Text(
-                text = "${"%.1f".format(angularValue)} $angularUnit",
+                text = "${"%.1f".format(Locale.US, angularValue)} $angularUnit",
                 style = MaterialTheme.typography.titleSmall.withTabularDigits(),
                 fontWeight = FontWeight.ExtraBold,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.primary
             )
 
-            Text(
-                text = revLabel,
-                style = MaterialTheme.typography.labelSmall.withTabularDigits(),
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            if (revLabel.isNotEmpty()) {
+                Text(
+                    text = revLabel,
+                    style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
 
             Text(
                 text = subLabel,
@@ -375,7 +375,7 @@ private fun TurretKnobCard(
 
             // "Dialed" Toggle Button
             BallisticSpecButton(
-                text = if (isDialed) "DIALED âœ“" else "TAP DIALED",
+                text = stringResource(if (isDialed) R.string.sniper_turret_dialed else R.string.sniper_turret_tap_dialed),
                 onClick = onToggleDialed,
                 variant = if (isDialed) BallisticSpecButtonVariant.PRIMARY else BallisticSpecButtonVariant.TONAL,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
@@ -384,4 +384,3 @@ private fun TurretKnobCard(
         }
     }
 }
-

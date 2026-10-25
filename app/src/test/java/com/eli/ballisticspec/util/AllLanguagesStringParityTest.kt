@@ -46,12 +46,14 @@ class AllLanguagesStringParityTest {
     }
 
     @Test
-    fun testBaseStringsHasExpectedKeyCount() {
+    fun testBaseStringsContainsRequiredSharedKeys() {
         val root = findProjectRoot()
         val baseFile = File(root, "core/common/src/main/res/values/strings.xml")
         assertTrue("Base strings.xml must exist", baseFile.exists())
         val baseStrings = parseStringXml(baseFile)
-        assertEquals("Base strings.xml should contain 736 keys", 736, baseStrings.size)
+        assertTrue("Base strings.xml lost established keys", baseStrings.size >= 736)
+        assertTrue("Sniper unavailable text must be a shared resource", baseStrings.containsKey("sniper_solution_unavailable"))
+        assertTrue("Trajectory failure text must remain distinct", baseStrings.containsKey("err_failed_calculate_trajectory"))
     }
 
     @Test
@@ -62,8 +64,8 @@ class AllLanguagesStringParityTest {
         val usStrings = parseStringXml(File(resDir, "values-en-rUS/strings.xml"))
         val gbStrings = parseStringXml(File(resDir, "values-en-rGB/strings.xml"))
 
-        assertEquals("values-en-rUS must have 640 keys", baseStrings.size, usStrings.size)
-        assertEquals("values-en-rGB must have 640 keys", baseStrings.size, gbStrings.size)
+        assertEquals("values-en-rUS must match base keys", baseStrings.size, usStrings.size)
+        assertEquals("values-en-rGB must match base keys", baseStrings.size, gbStrings.size)
 
         // Verify distinct regional terminology
         assertEquals("Caliber", usStrings["label_caliber"])

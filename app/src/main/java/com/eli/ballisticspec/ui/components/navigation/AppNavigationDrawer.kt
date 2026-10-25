@@ -210,7 +210,7 @@ fun AppNavigationDrawer(
                                     val gunTypePreset = GunTypePreset.entries.find { it.name == activeProfile.gunTypeName }
                                     val gunTypeName = (gunTypePreset?.displayName ?: activeProfile.gunTypeName).substringBefore(" / ")
                                     val caliberLabel = activeProfile.caliberName.substringBefore(" / ").substringBefore(" (")
-                                    "$gunTypeName Â· $caliberLabel"
+                                    "$gunTypeName · $caliberLabel"
                                 } else {
                                     stringResource(R.string.menu_tap_select_profile)
                                 }
@@ -263,7 +263,7 @@ fun AppNavigationDrawer(
                     )
 
                     BallisticSpecDrawerItem(
-                        label = "Sniper Mode",
+                        label = stringResource(R.string.menu_sniper_mode),
                         icon = BallisticIcons.Adjust,
                         selected = currentRoute == AppDestinations.SniperMode,
                         onClick = {
@@ -460,7 +460,7 @@ fun AppNavigationDrawer(
 
                     // --- Footer: App Version Info ---
                     Text(
-                        text = "v1.0.0 Â· Test AI Ballistics",
+                        text = stringResource(R.string.drawer_footer_format, "1.0.0"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier.padding(start = 12.dp, bottom = 8.dp)

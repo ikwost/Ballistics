@@ -2,6 +2,10 @@ package com.eli.ballisticspec.ui.favorites.components
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.test.platform.app.InstrumentationRegistry
+import com.eli.ballisticspec.core.ui.components.BallisticPhotoAttachmentHeader
+import com.eli.ballisticspec.core.common.R
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -16,7 +20,7 @@ class BallisticProfilePhotoHeaderTest {
         var pickerRequested = false
 
         composeTestRule.setContent {
-            BallisticProfilePhotoHeader(
+            BallisticPhotoAttachmentHeader(
                 selectedImageUri = null,
                 onRequestImagePicker = { pickerRequested = true },
                 onRemoveImage = {}
@@ -35,7 +39,7 @@ class BallisticProfilePhotoHeaderTest {
         var pickerRequested = false
 
         composeTestRule.setContent {
-            BallisticProfilePhotoHeader(
+            BallisticPhotoAttachmentHeader(
                 selectedImageUri = "https://example.com/image.jpg",
                 onRequestImagePicker = { pickerRequested = true },
                 onRemoveImage = {}
@@ -43,7 +47,8 @@ class BallisticProfilePhotoHeaderTest {
         }
 
         // The edit button surface is clickable.
-        composeTestRule.onNode(androidx.compose.ui.test.hasClickAction()).performClick()
+        val changeLabel = InstrumentationRegistry.getInstrumentation().targetContext.getString(R.string.btn_change)
+        composeTestRule.onNodeWithContentDescription(changeLabel).performClick()
         
         assertTrue(pickerRequested)
     }

@@ -34,6 +34,7 @@ interface ShotTimerDao {
 
     @Transaction
     suspend fun upsertSessionWithShots(session: ShotTimerSessionEntity, shots: List<ShotRecordEntity>) {
+        if (session.isDraft) clearDraftSessions()
         upsertSession(session)
         deleteShotsBySessionId(session.id)
         upsertShots(shots)

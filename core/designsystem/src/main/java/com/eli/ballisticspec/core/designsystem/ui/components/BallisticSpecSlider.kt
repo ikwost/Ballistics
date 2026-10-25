@@ -24,7 +24,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlin.math.abs
 
 /**
@@ -120,7 +120,7 @@ fun BallisticSpecSlider(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSliderLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Column(modifier = Modifier.padding(16.dp)) {
             BallisticSpecSlider(
                 value = 300f,
@@ -136,7 +136,7 @@ private fun BallisticSpecSliderLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSliderDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Column(modifier = Modifier.padding(16.dp)) {
             BallisticSpecSlider(
                 value = 300f,

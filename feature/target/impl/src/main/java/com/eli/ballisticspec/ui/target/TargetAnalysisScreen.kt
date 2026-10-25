@@ -35,7 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.core.model.TopBarAction
@@ -339,7 +339,7 @@ private fun TargetAnalysisSuccessContent(
 @Preview(name = "Target Analysis Screen - Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun TargetAnalysisScreenPreview() {
-    TestAiTheme {
+    BallisticSpecTheme {
         TargetAnalysisScreen(
             uiState = TargetAnalysisUiState.Success(),
             onAction = {},

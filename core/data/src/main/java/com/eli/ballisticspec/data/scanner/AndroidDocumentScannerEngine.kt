@@ -4,11 +4,10 @@ import android.content.Context
 import com.eli.ballisticspec.domain.scanner.DocumentScannerEngine
 import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 
 class AndroidDocumentScannerEngine (
     private val context: Context,
-    private val ioDispatcher: CoroutineDispatcher
+    @Suppress("UNUSED_PARAMETER") ioDispatcher: CoroutineDispatcher
 ) : DocumentScannerEngine {
 
     override suspend fun applyDocumentScan(
@@ -18,7 +17,9 @@ class AndroidDocumentScannerEngine (
         canvasHeight: Float,
         imageRotationDegrees: Float,
         applyMagicColor: Boolean
-    ): String = withContext(ioDispatcher) {
+    ): String {
+        // The utility owns its IO/Default dispatch and JPEG until the caller receives the URI.
+        // A second dispatcher return here could drop that URI on cancellation after publication.
         val resultUri = PerspectiveWarpUtil.applyDocumentScan(
             context = context,
             sourceImageUri = sourceImageUri,
@@ -28,6 +29,6 @@ class AndroidDocumentScannerEngine (
             imageRotationDegrees = imageRotationDegrees,
             applyMagicColor = applyMagicColor
         )
-        resultUri.toString()
+        return resultUri.toString()
     }
 }

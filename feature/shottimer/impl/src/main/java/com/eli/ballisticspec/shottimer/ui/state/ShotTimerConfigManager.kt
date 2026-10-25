@@ -34,6 +34,18 @@ class ShotTimerConfigManager(
     }
         private set
 
+    init {
+        val restored = config
+        val defaults = ShotTimerConfig()
+        val normalized = restored.copy(
+            sensitivityThreshold = restored.sensitivityThreshold.takeIf { it.isFinite() }
+                ?: defaults.sensitivityThreshold,
+            echoLockoutMs = restored.echoLockoutMs.takeIf { it >= 0 } ?: defaults.echoLockoutMs,
+            parTimeMillis = restored.parTimeMillis?.takeIf { it >= 0 }
+        )
+        if (normalized != restored) config = normalized
+    }
+
     val configFlow: StateFlow<ShotTimerConfig>
         field = MutableStateFlow(config)
 
@@ -47,11 +59,20 @@ class ShotTimerConfigManager(
 
     fun setDelayMode(mode: StartDelayMode) = updateConfig { it.copy(delayMode = mode) }
 
-    fun setSensitivity(threshold: Float) = updateConfig { it.copy(sensitivityThreshold = threshold) }
+    fun setSensitivity(threshold: Float) {
+        if (!threshold.isFinite()) return
+        updateConfig { it.copy(sensitivityThreshold = threshold) }
+    }
 
-    fun setLockout(lockoutMs: Int) = updateConfig { it.copy(echoLockoutMs = lockoutMs) }
+    fun setLockout(lockoutMs: Int) {
+        if (lockoutMs < 0) return
+        updateConfig { it.copy(echoLockoutMs = lockoutMs) }
+    }
 
-    fun setParTime(parTimeMs: Long?) = updateConfig { it.copy(parTimeMillis = parTimeMs) }
+    fun setParTime(parTimeMs: Long?) {
+        if (parTimeMs != null && parTimeMs < 0L) return
+        updateConfig { it.copy(parTimeMillis = parTimeMs) }
+    }
 
     fun setRangeEnvironment(env: RangeEnvironment) = updateConfig { it.copy(rangeEnvironment = env) }
 

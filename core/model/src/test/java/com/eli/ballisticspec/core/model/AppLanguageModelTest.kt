@@ -115,8 +115,8 @@ class AppLanguageModelTest {
         val nonSystemLanguages = AppLanguage.entries.filter { it != AppLanguage.SYSTEM }
         val distinctCodes = nonSystemLanguages.map { it.code }.toSet()
         assertEquals(nonSystemLanguages.size, distinctCodes.size)
-        // 1 (System) + 2 (en-US, en-GB) + 17 (other existing) + 15 (added) + 6 (Arabic regional) + 20 (high-market added) = 61 entries
-        assertEquals(61, AppLanguage.entries.size)
+        // 1 (System) + 2 (en-US, en-GB) + 17 (other existing) + 15 (added) + 6 (Arabic regional) + 20 (high-market added) + 10 (Play Store added) = 71 entries
+        assertEquals(71, AppLanguage.entries.size)
     }
 
     @Test
@@ -161,5 +161,29 @@ class AppLanguageModelTest {
         assertEquals(AppLanguage.SWAHILI, AppLanguage.fromCode("sw-KE"))
         assertEquals(AppLanguage.KAZAKH, AppLanguage.fromCode("kk"))
         assertEquals(AppLanguage.KAZAKH, AppLanguage.fromCode("kk-KZ"))
+    }
+
+    @Test
+    fun `AppLanguage fromCode parses 10 new Play Store languages and regional aliases`() {
+        assertEquals(AppLanguage.BURMESE, AppLanguage.fromCode("my"))
+        assertEquals(AppLanguage.BURMESE, AppLanguage.fromCode("my-MM"))
+        assertEquals(AppLanguage.UZBEK, AppLanguage.fromCode("uz"))
+        assertEquals(AppLanguage.UZBEK, AppLanguage.fromCode("uz-UZ"))
+        assertEquals(AppLanguage.AMHARIC, AppLanguage.fromCode("am"))
+        assertEquals(AppLanguage.AMHARIC, AppLanguage.fromCode("am-ET"))
+        assertEquals(AppLanguage.NEPALI, AppLanguage.fromCode("ne"))
+        assertEquals(AppLanguage.NEPALI, AppLanguage.fromCode("ne-NP"))
+        assertEquals(AppLanguage.SINHALA, AppLanguage.fromCode("si"))
+        assertEquals(AppLanguage.SINHALA, AppLanguage.fromCode("si-LK"))
+        assertEquals(AppLanguage.KHMER, AppLanguage.fromCode("km"))
+        assertEquals(AppLanguage.KHMER, AppLanguage.fromCode("km-KH"))
+        assertEquals(AppLanguage.AZERBAIJANI, AppLanguage.fromCode("az"))
+        assertEquals(AppLanguage.AZERBAIJANI, AppLanguage.fromCode("az-AZ"))
+        assertEquals(AppLanguage.BELARUSIAN, AppLanguage.fromCode("be"))
+        assertEquals(AppLanguage.BELARUSIAN, AppLanguage.fromCode("be-BY"))
+        assertEquals(AppLanguage.GEORGIAN, AppLanguage.fromCode("ka"))
+        assertEquals(AppLanguage.GEORGIAN, AppLanguage.fromCode("ka-GE"))
+        assertEquals(AppLanguage.ARMENIAN, AppLanguage.fromCode("hy"))
+        assertEquals(AppLanguage.ARMENIAN, AppLanguage.fromCode("hy-AM"))
     }
 }

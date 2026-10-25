@@ -43,7 +43,8 @@ class TargetCalibrationMappersTest {
 
         assertEquals(PointF(10f, 20f), updated.referenceP1)
         assertEquals(PointF(100f, 20f), updated.referenceP2)
-        assertEquals(1.0f, updated.referenceLength)
+        assertEquals(2.54f, updated.referenceLength, 0.0001f)
+        assertEquals(1.0f, updated.referenceLengthInches, 0.0001f)
         assertEquals(GunTypePreset.BOLT_ACTION, updated.gunType)
         assertEquals(CaliberPreset.CAL_65_CREEDMOOR, updated.caliber)
         assertEquals(TurretIncrement.MIL_TENTH, updated.turretIncrement)
@@ -79,6 +80,8 @@ class TargetCalibrationMappersTest {
         assertEquals(MeasurementUnit.CENTIMETERS, updated.unit)
         assertEquals(DistanceUnit.METERS, updated.distanceUnit)
         assertEquals(TurretIncrement.MIL_TENTH, updated.turretIncrement)
+        assertEquals(2.54f, updated.referenceLength, 0.0001f)
+        assertEquals(91.44f, updated.distanceValue, 0.001f)
         assertEquals(PointF(5f, 5f), updated.referenceP1)
     }
 

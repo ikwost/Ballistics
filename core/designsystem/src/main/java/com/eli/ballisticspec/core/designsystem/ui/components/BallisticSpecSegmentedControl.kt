@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -136,7 +136,7 @@ fun <T> BallisticSpecSegmentedControl(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSegmentedControlLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Box(modifier = Modifier.padding(16.dp)) {
             BallisticSpecSegmentedControl(
                 items = persistentListOf("Group 1", "Group 2", "Combined"),
@@ -150,7 +150,7 @@ private fun BallisticSpecSegmentedControlLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSegmentedControlDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Box(modifier = Modifier.padding(16.dp)) {
             BallisticSpecSegmentedControl(
                 items = persistentListOf("Group 1", "Group 2", "Combined"),

@@ -16,8 +16,9 @@ class GetShotTimerSessionByIdUseCase(private val repository: ShotTimerRepository
 }
 
 class SaveShotTimerSessionUseCase(private val repository: ShotTimerRepository) {
+    private val ownership = ShotTimerDraftOwnership.forRepository(repository)
     suspend operator fun invoke(session: ShotTimerSession): Result<Unit, DataError.LocalDatabase> =
-        repository.saveSession(session)
+        ownership.saveSession { repository.saveSession(session) }
 }
 
 class DeleteShotTimerSessionUseCase(private val repository: ShotTimerRepository) {
@@ -26,17 +27,26 @@ class DeleteShotTimerSessionUseCase(private val repository: ShotTimerRepository)
 }
 
 class SaveShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
+    val ownership = ShotTimerDraftOwnership.forRepository(repository)
     suspend operator fun invoke(session: ShotTimerSession): Result<Unit, DataError.LocalDatabase> =
-        repository.saveDraft(session)
+        saveOwned(ownership.currentOwner(), session)
+
+    suspend fun saveOwned(owner: ShotTimerDraftOwnership.Owner, session: ShotTimerSession): Result<Unit, DataError.LocalDatabase> =
+        ownership.saveDraft(owner, session) { repository.saveDraft(session) }
 }
 
 class ObserveLatestShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
-    operator fun invoke(): Flow<ShotTimerSession?> = repository.getLatestDraftStream()
+    val ownership = ShotTimerDraftOwnership.forRepository(repository)
+    operator fun invoke(): Flow<ShotTimerSession?> = ownership.observeRestorable(repository.getLatestDraftStream())
 }
 
 class ClearShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
+    private val ownership = ShotTimerDraftOwnership.forRepository(repository)
     suspend operator fun invoke(): Result<Unit, DataError.LocalDatabase> =
-        repository.clearDraft()
+        ownership.clear { repository.clearDraft() }
+
+    suspend fun clearIfOwned(owner: ShotTimerDraftOwnership.Owner): Result<Unit, DataError.LocalDatabase>? =
+        ownership.clearIfOwned(owner) { repository.clearDraft() }
 }
 
 

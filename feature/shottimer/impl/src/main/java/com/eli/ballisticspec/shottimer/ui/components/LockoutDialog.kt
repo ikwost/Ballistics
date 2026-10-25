@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
@@ -47,7 +47,7 @@ fun LockoutDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun LockoutDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         LockoutDialog(
             currentLockoutMs = 100,
             onSelectLockout = {},
@@ -59,7 +59,7 @@ private fun LockoutDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun LockoutDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         LockoutDialog(
             currentLockoutMs = 150,
             onSelectLockout = {},

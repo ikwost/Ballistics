@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.RotateRight
+import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Analytics
@@ -28,7 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AnalysisMode
 
 @Composable
@@ -115,7 +115,7 @@ fun TargetCanvasActionSidebar(
                     onClick = onRotatePhoto,
                     contentDescription = rotate90Str
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
                 SidebarIconButton(
                     onClick = onStartScannerEdit,
@@ -163,7 +163,7 @@ private fun SidebarIconButton(
 @Preview(showBackground = true)
 @Composable
 private fun TargetCanvasActionSidebarPreview() {
-    TestAiTheme {
+    BallisticSpecTheme {
         TargetCanvasActionSidebar(
             mode = AnalysisMode.CALIBRATE_SCALE,
             targetBitmap = ImageBitmap(1, 1),

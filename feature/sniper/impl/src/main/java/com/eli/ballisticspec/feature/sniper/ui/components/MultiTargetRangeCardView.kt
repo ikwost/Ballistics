@@ -30,9 +30,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
@@ -42,6 +44,7 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.core.model.RangeCardTarget
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import kotlin.math.roundToInt
+import java.util.Locale
 
 /**
  * Multi-Target Engagement Matrix / DOPE Range Card.
@@ -71,14 +74,14 @@ fun MultiTargetRangeCardView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Target Engagement Matrix (${targets.size}/10)",
+                text = stringResource(R.string.range_matrix_title_format, targets.size),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
 
             BallisticSpecButton(
-                text = "Add Target",
+                text = stringResource(R.string.range_add_target),
                 onClick = { showAddDialog = true },
                 icon = Icons.Default.Add,
                 variant = BallisticSpecButtonVariant.TONAL,
@@ -108,13 +111,13 @@ fun MultiTargetRangeCardView(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "No targets programmed",
+                        text = stringResource(R.string.range_no_targets),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = "Add up to 10 targets for rapid match / tactical stage DOPE",
+                        text = stringResource(R.string.range_empty_description),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.outline
                     )
@@ -127,11 +130,7 @@ fun MultiTargetRangeCardView(
             ) {
                 targets.forEach { target ->
                     val isActive = target.id == activeTargetId
-                    val distLabel = if (isMetric) {
-                        "${target.distanceMeters.roundToInt()}m"
-                    } else {
-                        "${UnitConverterUtil.convertMetersToYards(target.distanceMeters).roundToInt()}yd"
-                    }
+                    val distLabel = rangeLabel(target.distanceMeters, isMetric)
 
                     val sol = target.solution
                     val elevText = if (sol != null) {
@@ -213,7 +212,7 @@ fun MultiTargetRangeCardView(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Delete,
-                                        contentDescription = "Delete target",
+                                        contentDescription = stringResource(R.string.range_delete_target_cd),
                                         tint = if (isActive) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.outline
                                     )
                                 }
@@ -247,7 +246,7 @@ fun MultiTargetRangeCardView(
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Text(
-                                            text = "ELEV",
+                                            text = stringResource(R.string.range_elevation),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.primary
@@ -283,7 +282,7 @@ fun MultiTargetRangeCardView(
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Text(
-                                            text = "WIND",
+                                            text = stringResource(R.string.range_wind),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.tertiary
@@ -312,17 +311,18 @@ fun MultiTargetRangeCardView(
 
         BallisticSpecDialog(
             onDismissRequest = { showAddDialog = false },
-            title = "Add Target Stage",
+            title = stringResource(R.string.range_add_stage_title),
             icon = BallisticIcons.Target,
-            confirmText = "Add",
+            confirmText = stringResource(R.string.range_add),
             onConfirm = {
                 val rawDist = distInput.toFloatOrNull() ?: 500f
                 val distMeters = if (isMetric) rawDist else UnitConverterUtil.convertYardsToMeters(rawDist)
                 val angle = angleInput.toFloatOrNull() ?: 0f
+                if (!rawDist.isFinite() || rawDist <= 0f || !distMeters.isFinite() || distMeters <= 0f || !angle.isFinite()) return@BallisticSpecDialog
                 onAddTarget(nameInput, distMeters, angle)
                 showAddDialog = false
             },
-            dismissText = "Cancel",
+            dismissText = stringResource(R.string.cancel),
             onDismiss = { showAddDialog = false }
         ) {
             Column(
@@ -333,15 +333,16 @@ fun MultiTargetRangeCardView(
                 OutlinedTextField(
                     value = nameInput,
                     onValueChange = { nameInput = it },
-                    label = { Text("Target Name (e.g. T1, Alpha)") },
+                    label = { Text(stringResource(R.string.range_target_name)) },
                     shape = MaterialTheme.shapes.small,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(8.dp))
+                val unitLabel = if (isMetric) stringResource(R.string.unit_meters_label).lowercase() else stringResource(R.string.unit_yards_label).lowercase()
                 OutlinedTextField(
                     value = distInput,
                     onValueChange = { distInput = it },
-                    label = { Text("Distance (${if (isMetric) "meters" else "yards"})") },
+                    label = { Text(stringResource(R.string.range_distance_label_format, unitLabel)) },
                     shape = MaterialTheme.shapes.small,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -349,7 +350,7 @@ fun MultiTargetRangeCardView(
                 OutlinedTextField(
                     value = angleInput,
                     onValueChange = { angleInput = it },
-                    label = { Text("Look Angle / Incline (degrees)") },
+                    label = { Text(stringResource(R.string.range_look_angle)) },
                     shape = MaterialTheme.shapes.small,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -358,3 +359,14 @@ fun MultiTargetRangeCardView(
     }
 }
 
+
+private fun rangeLabel(distanceMeters: Float, isMetric: Boolean): String {
+    val suffix = if (isMetric) "m" else "yd"
+    if (!distanceMeters.isFinite() || distanceMeters <= 0f) return "\u2014$suffix"
+    val converted = if (isMetric) distanceMeters else UnitConverterUtil.convertMetersToYards(distanceMeters)
+    if (converted.isFinite() && converted.toDouble() < Int.MAX_VALUE.toDouble()) {
+        return "${converted.roundToInt()}$suffix"
+    }
+    val wide = if (isMetric) distanceMeters.toDouble() else distanceMeters.toDouble() / 0.9144
+    return String.format(Locale.US, "%.3e%s", wide, suffix)
+}

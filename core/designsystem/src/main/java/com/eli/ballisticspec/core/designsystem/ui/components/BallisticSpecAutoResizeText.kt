@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Modern App Standard text composable that auto-scales font size down to [minFontSize]
@@ -91,7 +91,7 @@ fun BallisticSpecAutoResizeText(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecAutoResizeTextLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecAutoResizeText(
             text = "Long Ballistic Parameter Title Example That Scales Down",
             style = MaterialTheme.typography.titleLarge
@@ -102,7 +102,7 @@ private fun BallisticSpecAutoResizeTextLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecAutoResizeTextDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecAutoResizeText(
             text = "Long Ballistic Parameter Title Example That Scales Down",
             style = MaterialTheme.typography.titleLarge

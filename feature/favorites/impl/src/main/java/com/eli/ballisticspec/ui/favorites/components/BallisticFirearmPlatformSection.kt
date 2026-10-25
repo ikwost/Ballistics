@@ -20,7 +20,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSectio
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.ballisticspec.core.ui.mapper.displayName
@@ -98,7 +98,7 @@ fun BallisticFirearmPlatformSection(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticFirearmPlatformSectionLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticFirearmPlatformSection(
             profileTitle = "AR-15 Precision Setup",
             onTitleChange = {},
@@ -114,7 +114,7 @@ private fun BallisticFirearmPlatformSectionLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticFirearmPlatformSectionDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticFirearmPlatformSection(
             profileTitle = "AR-15 Precision Setup",
             onTitleChange = {},

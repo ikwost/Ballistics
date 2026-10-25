@@ -104,6 +104,6 @@ class MonteCarloWezSimulatorTest {
             uncertainties = highWindUncertainty
         )
 
-        assertTrue("Wind should be identified as primary miss factor", result.primaryMissFactor.contains("Wind"))
+        assertEquals("wez_variance_wind", result.primaryMissFactor)
     }
 }

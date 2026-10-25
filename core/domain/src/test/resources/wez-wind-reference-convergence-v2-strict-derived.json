@@ -1,0 +1,5058 @@
+{
+  "metadata": {
+    "derived": true,
+    "selected_mode": "strict",
+    "all21_not_subset": true,
+    "scope": "conditional-model-only",
+    "generator_not_rerun": true,
+    "serialization": "binary64 values and leaf types retained; decimal spellings not retained",
+    "sources": {
+      "review-manifest.json": {
+        "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/review-manifest.json",
+        "sha256": "1CCFA64146E3A179A852192CC459804C8AE9D420F1A433091AAC72B12D34FF6A",
+        "bytes": 4803
+      },
+      "reference-raw.json": {
+        "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/reference-raw.json",
+        "sha256": "59321B374ED95FA71FA0BDAEC6529DE89CABE33E60EE7EFD4CD07513924808B0",
+        "bytes": 42015442
+      },
+      "protocol.json": {
+        "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/protocol.json",
+        "sha256": "F49F4EFF8D1DB1CD1E9A674CC98F61BC858C07B032F363A246039168C9940DAB",
+        "bytes": 11471
+      },
+      "source-register.json": {
+        "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/source-register.json",
+        "sha256": "A8001F05A85D11CBC9485F660FE562F27EC5021A63DF11280317EE1C9DC56920",
+        "bytes": 24043
+      },
+      "independent_reference.py": {
+        "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/independent_reference.py",
+        "sha256": "8910705DC62A05D5139AA2D4C25CA402C5F89A1331FAE2848994E714A0F3C6A7",
+        "bytes": 13997
+      },
+      "comparison.json": {
+        "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/comparison.json",
+        "sha256": "3EFAAB9409204F60F64F974AD5BBDBAC1EC5DBBA173DA4B363107E6CA3C6FF75",
+        "bytes": 34407
+      }
+    },
+    "omissions": [
+      "normal",
+      "strict/zero_root_trials",
+      "remaining accepted meshes",
+      "per-segment mechanics",
+      "unselected integration diagnostics",
+      "incremental_lateral_minus_rotating_calm_m",
+      "comparison residuals"
+    ],
+    "case_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "case_order": [
+      "r100_calm_control",
+      "r100_u4.47_clock0",
+      "r100_u4.47_clock3",
+      "r100_u4.47_clock9",
+      "r100_u30_clock0",
+      "r100_u30_clock3",
+      "r100_u30_clock9",
+      "r800_calm_control",
+      "r800_u4.47_clock0",
+      "r800_u4.47_clock3",
+      "r800_u4.47_clock9",
+      "r800_u30_clock0",
+      "r800_u30_clock3",
+      "r800_u30_clock9",
+      "r1000_calm_control",
+      "r1000_u4.47_clock0",
+      "r1000_u4.47_clock3",
+      "r1000_u4.47_clock9",
+      "r1000_u30_clock0",
+      "r1000_u30_clock3",
+      "r1000_u30_clock9"
+    ]
+  },
+  "raw": {
+    "schema": "ballisticspec.s1.precision-raw.v2",
+    "protocol_sha256": "F49F4EFF8D1DB1CD1E9A674CC98F61BC858C07B032F363A246039168C9940DAB",
+    "source_register_sha256": "A8001F05A85D11CBC9485F660FE562F27EC5021A63DF11280317EE1C9DC56920",
+    "environment": {
+      "python": "3.14.7",
+      "numpy": "2.5.3",
+      "scipy": "1.18.0"
+    }
+  },
+  "strict": {
+    "mode": "strict",
+    "settings": {
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step_s": 0.000625
+    },
+    "zero_density_kg_m3": 1.2249781262066513,
+    "zero_sound_mps": 340.29745594604435,
+    "live_density_kg_m3": 1.2210819742834165,
+    "live_sound_mps": 340.7541614011652,
+    "bore_rad": 0.0011876181890447292,
+    "zero_status": "PASS",
+    "zero_residual_m": 1.3812965646910506e-14
+  },
+  "physical_contract": {
+    "bc": 0.5,
+    "mass_grains": 168,
+    "muzzle_mps": 800,
+    "sight_m": 0.0381,
+    "constants": {
+      "gravity_mps2": 9.80665,
+      "omega_earth_rad_s": 7.2921159e-05,
+      "kg_per_lb": 0.45359237,
+      "metres_per_inch": 0.0254,
+      "kg_per_grain": 6.479891e-05,
+      "Rd": 287.058,
+      "Rv": 461.495,
+      "kelvin_offset": 273.15,
+      "magnus_hpa": 6.1078,
+      "magnus_a": 7.5,
+      "magnus_b_c": 237.3,
+      "sound_multiplier": 20.047,
+      "humidity_sound_coefficient": 0.3192
+    },
+    "dry_zero": {
+      "distance_m": 100,
+      "temperature_c": 15,
+      "pressure_hpa": 1013.25,
+      "rh_percent": 0,
+      "wind_xyz_mps": [
+        0,
+        0,
+        0
+      ],
+      "omega_xyz_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "root_bracket_rad": [
+        -0.05,
+        0.15
+      ],
+      "brent_xtol_rad": 1e-14,
+      "brent_rtol": 9e-16
+    },
+    "live": {
+      "temperature_c": 15,
+      "pressure_hpa": 1013.25,
+      "rh_percent": 50,
+      "look_degrees": 0,
+      "latitude_degrees": 0,
+      "azimuth_degrees": 0,
+      "omega_xyz_rad_s": [
+        7.2921159e-05,
+        0,
+        0
+      ]
+    },
+    "main_grid": {
+      "range_m": [
+        100,
+        800,
+        1000
+      ],
+      "wind_speed_mps": [
+        4.47,
+        30
+      ],
+      "clock": [
+        0,
+        3,
+        9
+      ],
+      "count": 18
+    },
+    "controls": {
+      "range_m": [
+        100,
+        800,
+        1000
+      ],
+      "wind_xyz_mps": [
+        0,
+        0,
+        0
+      ],
+      "count": 3,
+      "purpose": "Independently integrated rotating-frame calm controls separate baseline Coriolis lateral from wind-induced difference; no silent disabling"
+    },
+    "future_S2_engineering_application_bounds": {
+      "rule": "max(absolute,relative*abs(reference))",
+      "drop_m": [
+        0.002,
+        2e-05
+      ],
+      "speed_mps": [
+        0.02,
+        2e-05
+      ],
+      "time_s": [
+        2e-05,
+        1e-05
+      ],
+      "mach": [
+        0.0001,
+        2e-05
+      ],
+      "energy_j": [
+        0.15,
+        4e-05
+      ],
+      "lateral_m": [
+        0.002,
+        2e-05
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "r100_calm_control",
+      "range_m": 100,
+      "wind_speed_mps": 0.0,
+      "clock": null,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": 1.1081176499759494e-05,
+      "lateral_m": -6.077083754000983e-07,
+      "speed_mps": 740.9621082220154,
+      "air_relative_speed_mps": 740.9621082220154,
+      "time_s": 0.12988891872771055,
+      "mach": 2.1744770633914308,
+      "energy_j": 2988.4017720569695,
+      "integration": {
+        "range_m": 100,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 0.12988891872771055,
+        "terminal_state": [
+          99.99999999999999,
+          1.1081176499759494e-05,
+          -6.077083754000983e-07,
+          740.9620271872021,
+          -0.3465363555408197,
+          -5.200982216094446e-06
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r100_u4.47_clock0",
+      "range_m": 100,
+      "wind_speed_mps": 4.47,
+      "clock": 0,
+      "wind_xyz_mps": [
+        -4.47,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -1.2836897738218695e-05,
+      "lateral_m": -6.078277317659799e-07,
+      "speed_mps": 740.4342511253078,
+      "air_relative_speed_mps": 744.9042506372566,
+      "time_s": 0.12993482695217226,
+      "mach": 2.186045938732619,
+      "energy_j": 2984.145448601506,
+      "integration": {
+        "range_m": 100,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          -4.47,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 0.12993482695217226,
+        "terminal_state": [
+          99.99999999999983,
+          -1.2836897738218695e-05,
+          -6.078277317659799e-07,
+          740.4341697939012,
+          -0.347046267202201,
+          -5.196320968623315e-06
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r100_u4.47_clock3",
+      "range_m": 100,
+      "wind_speed_mps": 4.47,
+      "clock": 3,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        -4.47
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": 1.0906437983371353e-05,
+      "lateral_m": -0.021853883424226752,
+      "speed_mps": 740.9616677437928,
+      "air_relative_speed_mps": 740.9731606745414,
+      "time_s": 0.1298889641515995,
+      "mach": 2.174509498659369,
+      "energy_j": 2988.398219039898,
+      "integration": {
+        "range_m": 100,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          -4.47
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 0.1298889641515995,
+        "terminal_state": [
+          100.0,
+          1.0906437983371353e-05,
+          -0.021853883424226752,
+          740.9615132751015,
+          -0.34654009121564616,
+          -0.32987982583686337
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r100_u4.47_clock9",
+      "range_m": 100,
+      "wind_speed_mps": 4.47,
+      "clock": 9,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        4.47
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": 1.1179912269368902e-05,
+      "lateral_m": 0.02185266800838277,
+      "speed_mps": 740.9616677340314,
+      "air_relative_speed_mps": 740.973160727531,
+      "time_s": 0.12988896415175927,
+      "mach": 2.1745094988148757,
+      "energy_j": 2988.3982189611597,
+      "integration": {
+        "range_m": 100,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          4.47
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 0.12988896415175927,
+        "terminal_state": [
+          100.0,
+          1.1179912269368902e-05,
+          0.02185266800838277,
+          740.9615132728775,
+          -0.3465338766222354,
+          0.3298694239019963
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r100_u30_clock0",
+      "range_m": 100,
+      "wind_speed_mps": 30,
+      "clock": 0,
+      "wind_xyz_mps": [
+        -30.0,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -0.0001530754966952114,
+      "lateral_m": -6.085246995630855e-07,
+      "speed_mps": 737.3633635059972,
+      "air_relative_speed_mps": 767.3633602580762,
+      "time_s": 0.13020320381942851,
+      "mach": 2.2519559470754924,
+      "energy_j": 2959.443803864799,
+      "integration": {
+        "range_m": 100,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 0.13020320381942851,
+        "terminal_state": [
+          99.99999999999999,
+          -0.0001530754966952114,
+          -6.085246995630855e-07,
+          737.3632804281465,
+          -0.3500244562813783,
+          -5.16912057244161e-06
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r100_u30_clock3",
+      "range_m": 100,
+      "wind_speed_mps": 30,
+      "clock": 3,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        -30.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": 8.452148079068043e-06,
+      "lateral_m": -0.14672688148884044,
+      "speed_mps": 740.9422789159056,
+      "air_relative_speed_mps": 741.4597588852013,
+      "time_s": 0.12989096394533273,
+      "mach": 2.1759375023810517,
+      "energy_j": 2988.2418255767316,
+      "integration": {
+        "range_m": 100,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          -30.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 0.12989096394533273,
+        "terminal_state": [
+          100.0,
+          8.452148079068043e-06,
+          -0.14672688148884044,
+          740.9388877127573,
+          -0.34658551001102705,
+          -2.2147773165826523
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r100_u30_clock9",
+      "range_m": 100,
+      "wind_speed_mps": 30,
+      "clock": 9,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": 1.0288320605356967e-05,
+      "lateral_m": 0.14672566611299456,
+      "speed_mps": 740.9422788503647,
+      "air_relative_speed_mps": 741.4597592405232,
+      "time_s": 0.12989096394640756,
+      "mach": 2.1759375034238033,
+      "energy_j": 2988.2418250480755,
+      "integration": {
+        "range_m": 100,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          30.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 0.12989096394640756,
+        "terminal_state": [
+          100.00000000000001,
+          1.0288320605356967e-05,
+          0.14672566611299456,
+          740.9388876978215,
+          -0.34654378468508734,
+          2.214766915950031
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r800_calm_control",
+      "range_m": 800,
+      "wind_speed_mps": 0.0,
+      "clock": null,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -7.0453937477355515,
+      "lateral_m": 0.00040222703082065756,
+      "speed_mps": 405.4703038278459,
+      "air_relative_speed_mps": 405.4703038278459,
+      "time_s": 1.418004820876138,
+      "mach": 1.1899203289567204,
+      "energy_j": 894.8805967438155,
+      "integration": {
+        "range_m": 800,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.418004820876138,
+        "terminal_state": [
+          800.0,
+          -7.0453937477355515,
+          0.00040222703082065756,
+          405.3493435920889,
+          -9.903379977451118,
+          0.0008546972681247338
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r800_u4.47_clock0",
+      "range_m": 800,
+      "wind_speed_mps": 4.47,
+      "clock": 0,
+      "wind_xyz_mps": [
+        -4.47,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -7.107318211134542,
+      "lateral_m": 0.0004075706806839886,
+      "speed_mps": 401.3633321380199,
+      "air_relative_speed_mps": 405.8319773845012,
+      "time_s": 1.4246904699948353,
+      "mach": 1.1909817204160884,
+      "energy_j": 876.8440791005427,
+      "integration": {
+        "range_m": 800,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          -4.47,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.4246904699948353,
+        "terminal_state": [
+          800.0,
+          -7.107318211134542,
+          0.0004075706806839886,
+          401.24033365545665,
+          -9.935745178430578,
+          0.000861178525301417
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r800_u4.47_clock3",
+      "range_m": 800,
+      "wind_speed_mps": 4.47,
+      "clock": 3,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        -4.47
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -7.045556568767947,
+      "lateral_m": -1.8681012903453227,
+      "speed_mps": 405.4728560558848,
+      "air_relative_speed_mps": 405.47319478994416,
+      "time_s": 1.4180104427986884,
+      "mach": 1.1899288129678514,
+      "energy_j": 894.8918624099667,
+      "integration": {
+        "range_m": 800,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          -4.47
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.4180104427986884,
+        "terminal_state": [
+          800.0,
+          -7.045556568767947,
+          -1.8681012903453227,
+          405.34589758456843,
+          -9.903609840959483,
+          -2.204273484593147
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r800_u4.47_clock9",
+      "range_m": 800,
+      "wind_speed_mps": 4.47,
+      "clock": 9,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        4.47
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -7.045317748579482,
+      "lateral_m": 1.8689057421564608,
+      "speed_mps": 405.4728579053711,
+      "air_relative_speed_mps": 405.47317779493505,
+      "time_s": 1.4180104406339578,
+      "mach": 1.1899287630931585,
+      "energy_j": 894.8918705737204,
+      "integration": {
+        "range_m": 800,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          4.47
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.4180104406339578,
+        "terminal_state": [
+          800.0,
+          -7.045317748579482,
+          1.8689057421564608,
+          405.3459009800972,
+          -9.903165967271256,
+          2.205982866465465
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r800_u30_clock0",
+      "range_m": 800,
+      "wind_speed_mps": 30,
+      "clock": 0,
+      "wind_xyz_mps": [
+        -30.0,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -7.491848172432864,
+      "lateral_m": 0.0004412631764396822,
+      "speed_mps": 377.31782987976385,
+      "air_relative_speed_mps": 407.30780152145337,
+      "time_s": 1.4655446404397925,
+      "mach": 1.1953127728407562,
+      "energy_j": 774.9285161146644,
+      "integration": {
+        "range_m": 800,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.4655446404397925,
+        "terminal_state": [
+          800.0,
+          -7.491848172432864,
+          0.0004412631764396822,
+          377.18167391775364,
+          -10.135561403450142,
+          0.0009014870849577114
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r800_u30_clock3",
+      "range_m": 800,
+      "wind_speed_mps": 30,
+      "clock": 3,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        -30.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -7.04815034922145,
+      "lateral_m": -12.547313036762276,
+      "speed_mps": 405.5856505336441,
+      "air_relative_speed_mps": 405.60012214022555,
+      "time_s": 1.4182578875709972,
+      "mach": 1.1903013024768847,
+      "energy_j": 895.3898138676525,
+      "integration": {
+        "range_m": 800,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          -30.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.4182578875709972,
+        "terminal_state": [
+          800.0,
+          -7.04815034922145,
+          -12.547313036762276,
+          405.1943208995664,
+          -9.905227420252256,
+          -14.804347310556508
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r800_u30_clock9",
+      "range_m": 800,
+      "wind_speed_mps": 30,
+      "clock": 9,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -7.046546406965224,
+      "lateral_m": 12.548117389695307,
+      "speed_mps": 405.5856628675995,
+      "air_relative_speed_mps": 405.60000808135845,
+      "time_s": 1.418257873054094,
+      "mach": 1.1903009677520888,
+      "energy_j": 895.3898683256846,
+      "integration": {
+        "range_m": 800,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          30.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.418257873054094,
+        "terminal_state": [
+          800.0,
+          -7.046546406965224,
+          12.548117389695307,
+          405.1943436548326,
+          -9.902246996569,
+          14.80605613586778
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r1000_calm_control",
+      "range_m": 1000,
+      "wind_speed_mps": 0.0,
+      "clock": null,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -13.269772044922641,
+      "lateral_m": 0.0010438972873490207,
+      "speed_mps": 346.38153127899284,
+      "air_relative_speed_mps": 346.38153127899284,
+      "time_s": 1.954139743268775,
+      "mach": 1.016514456799847,
+      "energy_j": 653.0650498935676,
+      "integration": {
+        "range_m": 1000,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.954139743268775,
+        "terminal_state": [
+          1000.0,
+          -13.269772044922641,
+          0.0010438972873490207,
+          346.12436814591103,
+          -13.344923539922227,
+          0.0015771343056025671
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r1000_u4.47_clock0",
+      "range_m": 1000,
+      "wind_speed_mps": 4.47,
+      "clock": 0,
+      "wind_xyz_mps": [
+        -4.47,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -13.434918875763094,
+      "lateral_m": 0.0010634005159500476,
+      "speed_mps": 341.5858029461186,
+      "air_relative_speed_mps": 346.05240000970457,
+      "time_s": 1.9674019564841676,
+      "mach": 1.0155485661180284,
+      "energy_j": 635.1065780672997,
+      "integration": {
+        "range_m": 1000,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          -4.47,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.9674019564841676,
+        "terminal_state": [
+          1000.0,
+          -13.434918875763094,
+          0.0010634005159500476,
+          341.32235773288625,
+          -13.413011722389193,
+          0.0015947528285368729
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r1000_u4.47_clock3",
+      "range_m": 1000,
+      "wind_speed_mps": 4.47,
+      "clock": 3,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        -4.47
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -13.270162408761571,
+      "lateral_m": -3.146506775578051,
+      "speed_mps": 346.3866174283476,
+      "air_relative_speed_mps": 346.3827527845078,
+      "time_s": 1.954150927359148,
+      "mach": 1.0165180415117985,
+      "energy_j": 653.084228807388,
+      "integration": {
+        "range_m": 1000,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          -4.47
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.954150927359148,
+        "terminal_state": [
+          1000.0,
+          -13.270162408761571,
+          -3.146506775578051,
+          346.12016410011745,
+          -13.345305280122862,
+          -2.5344750423962568
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r1000_u4.47_clock9",
+      "range_m": 1000,
+      "wind_speed_mps": 4.47,
+      "clock": 9,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        4.47
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -13.269611670598255,
+      "lateral_m": 3.1485945383658986,
+      "speed_mps": 346.38662574304124,
+      "air_relative_speed_mps": 346.38272039482297,
+      "time_s": 1.9541509142576234,
+      "mach": 1.0165179464588587,
+      "energy_j": 653.0842601607662,
+      "integration": {
+        "range_m": 1000,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          4.47
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.9541509142576234,
+        "terminal_state": [
+          1000.0,
+          -13.269611670598255,
+          3.1485945383658986,
+          346.1201773129651,
+          -13.344578983994928,
+          2.537629254097364
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r1000_u30_clock0",
+      "range_m": 1000,
+      "wind_speed_mps": 30,
+      "clock": 0,
+      "wind_xyz_mps": [
+        -30.0,
+        0.0,
+        0.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -14.491967552092005,
+      "lateral_m": 0.001190997528473805,
+      "speed_mps": 313.5409465962622,
+      "air_relative_speed_mps": 343.5142300346332,
+      "time_s": 2.0502932420024784,
+      "mach": 1.0080998823965017,
+      "energy_j": 535.1006973340773,
+      "integration": {
+        "range_m": 1000,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 2.0502932420024784,
+        "terminal_state": [
+          1000.0,
+          -14.491967552092005,
+          0.001190997528473805,
+          313.2350173967793,
+          -13.847348699348593,
+          0.0017082603575268303
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r1000_u30_clock3",
+      "range_m": 1000,
+      "wind_speed_mps": 30,
+      "clock": 3,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        -30.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -13.276799759075931,
+      "lateral_m": -21.13822003841304,
+      "speed_mps": 346.6112688004482,
+      "air_relative_speed_mps": 346.4358837923252,
+      "time_s": 1.9546430369831143,
+      "mach": 1.0166739633282746,
+      "energy_j": 653.9316278558847,
+      "integration": {
+        "range_m": 1000,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          -30.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.9546430369831143,
+        "terminal_state": [
+          1000.0,
+          -13.276799759075931,
+          -21.13822003841304,
+          345.93542487076496,
+          -13.348199600200823,
+          -17.02583467478456
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    },
+    {
+      "name": "r1000_u30_clock9",
+      "range_m": 1000,
+      "wind_speed_mps": 30,
+      "clock": 9,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "status": "RANGE_REACHED",
+      "drop_m": -13.27310038132856,
+      "lateral_m": 21.140306401572094,
+      "speed_mps": 346.61132427231894,
+      "air_relative_speed_mps": 346.4356663665745,
+      "time_s": 1.9546429490749906,
+      "mach": 1.0166733252560942,
+      "energy_j": 653.9318371671039,
+      "integration": {
+        "range_m": 1000,
+        "angle_rad": 0.0011876181890447292,
+        "rho_kg_m3": 1.2210819742834165,
+        "sound_mps": 340.7541614011652,
+        "wind_xyz_mps": [
+          0.0,
+          0.0,
+          30.0
+        ],
+        "omega_xyz_rad_s": [
+          7.2921159e-05,
+          0,
+          0
+        ],
+        "terminal_time_s": 1.9546429490749906,
+        "terminal_state": [
+          1000.0000000000001,
+          -13.27310038132856,
+          21.140306401572094,
+          345.9355134718535,
+          -13.343322508121334,
+          17.028986382635413
+        ]
+      },
+      "initial_state": [
+        0.0,
+        -0.0381,
+        0.0,
+        799.9994358252811,
+        0.950094327894387,
+        0.0
+      ]
+    }
+  ],
+  "integration_override": {
+    "method": "DOP853, full six-state ODE, explicit restart at each crossed strictly lower Mach table knot",
+    "normal": {
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step_s": 0.00125
+    },
+    "strict": {
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step_s": 0.000625
+    },
+    "Cd_policy": "Exactly the same 79-node G1 table, numpy linear interpolation and endpoint clamping. No smoothing, node alteration or force/context change.",
+    "events": [
+      {
+        "name": "downrange",
+        "equation": "state.x-requested_range",
+        "direction": 1,
+        "terminal": true,
+        "priority": "first event in solve_ivp events list"
+      },
+      {
+        "name": "Mach_knot",
+        "equation": "norm(v_ground-wind)/sound-active_node",
+        "direction": -1,
+        "terminal": true
+      },
+      {
+        "name": "monotonic_domain_boundary",
+        "equation": "norm(v_ground-wind)-critical_speed",
+        "direction": -1,
+        "terminal": true,
+        "outcome": "UNSUPPORTED_MONOTONIC_DOMAIN; whole reference acceptance FAIL; retain partial raw arrays, never silently omit case"
+      }
+    ],
+    "initial_node": "Use searchsorted(Mach_nodes, initial_air_Mach, side=left)-1: strictly below initial Mach; if initial value equals a node, select the next lower node.",
+    "restart": "At a terminal Mach event retain the complete six-state event root state and absolute event time unchanged; decrement the existing node index exactly once rather than recomputing from rounded Mach. Reinstall downrange and the next strictly lower Mach event. No time/state nudge and no artificial Cd change. Event at downrange ends the case; an event coincidence is resolved by downrange priority when returned. Otherwise a subsequent initial downrange zero ends without a Mach loop.",
+    "root_mechanics": "solve_ivp locates event roots using its DOP853 continuous interpolant and internal root solver, as in S1; final output uses y_events/t_events, never station/state linear interpolation. The event-root interpolant is explicitly preregistered. Crossing residuals recorded for every terminal event.",
+    "monotonic_domain_proof": "Let u=v-w, k=pi*rho/(8*BC_SI), Cd_min=min(all fixed table nodes)>0 including clamped ends. d|u|/dt=-k*Cd*|u|^2+u_hat dot gravity-2*u_hat dot (Omega cross w) <= -k*Cd_min*|u|^2+g+2*|Omega|*|w|. Set critical_speed=sqrt((g+2*|Omega|*|w|)/(k*Cd_min)). Above that boundary derivative is strictly negative, so only descending Mach knots can be crossed. Stop with an explicit unsupported-domain failure if the trajectory reaches the boundary before range. Log the bound, speed margins and actual derivative on every accepted mesh; no silent assumption of globally monotone physics.",
+    "guard_policy": "Both modes, every zero-root trial and all21 live cases must start above critical_speed and remain finite. Unsupported initial/domain/horizon/segment-loop conditions are FAIL, not removed cases. No fallback numerical method or tuning after failure.",
+    "time_domain_s": [
+      0,
+      10
+    ],
+    "maximum_segment_guard": "len(Mach_nodes)+2, exact monotonic index decrease required at Mach restarts",
+    "logging": "Per segment preserve absolute t mesh, all six accepted states, air Mach, actual Mach rate, conservative speed margin; nfev/njev/nlu/status/message and event arrays/root residuals; retain all bore root trials with their segment traces/endstates and final residual for both modes.",
+    "zero_root": "Identical S1 dry-zero model/bracket/Brent xtol/rtol; solve independently in both precision modes, preserve all root trials and final residual <=1e-9m in each.",
+    "channels": "Exactly original drop_m,lateral_m,speed_mps,air_relative_speed_mps,time_s,mach,energy_j; preserve every signed and absolute per-case residual even on FAIL.",
+    "acceptance": "All21 cases, both zero residuals, all original channel limits required. Reproduction is a separate check and does not confer convergence or empirical accuracy."
+  },
+  "pointer_map": {
+    "/raw/schema": {
+      "source": "raw",
+      "pointer": "/schema"
+    },
+    "/raw/protocol_sha256": {
+      "source": "raw",
+      "pointer": "/protocol_sha256"
+    },
+    "/raw/source_register_sha256": {
+      "source": "raw",
+      "pointer": "/source_register_sha256"
+    },
+    "/raw/environment/python": {
+      "source": "raw",
+      "pointer": "/environment/python"
+    },
+    "/raw/environment/numpy": {
+      "source": "raw",
+      "pointer": "/environment/numpy"
+    },
+    "/raw/environment/scipy": {
+      "source": "raw",
+      "pointer": "/environment/scipy"
+    },
+    "/strict/mode": {
+      "source": "raw",
+      "pointer": "/strict/mode"
+    },
+    "/strict/settings/rtol": {
+      "source": "raw",
+      "pointer": "/strict/settings/rtol"
+    },
+    "/strict/settings/atol": {
+      "source": "raw",
+      "pointer": "/strict/settings/atol"
+    },
+    "/strict/settings/max_step_s": {
+      "source": "raw",
+      "pointer": "/strict/settings/max_step_s"
+    },
+    "/strict/zero_density_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/zero_density_kg_m3"
+    },
+    "/strict/zero_sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/zero_sound_mps"
+    },
+    "/strict/live_density_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/live_density_kg_m3"
+    },
+    "/strict/live_sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/live_sound_mps"
+    },
+    "/strict/bore_rad": {
+      "source": "raw",
+      "pointer": "/strict/bore_rad"
+    },
+    "/strict/zero_status": {
+      "source": "raw",
+      "pointer": "/strict/zero_status"
+    },
+    "/strict/zero_residual_m": {
+      "source": "raw",
+      "pointer": "/strict/zero_residual_m"
+    },
+    "/physical_contract/bc": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/bc"
+    },
+    "/physical_contract/mass_grains": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/mass_grains"
+    },
+    "/physical_contract/muzzle_mps": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/muzzle_mps"
+    },
+    "/physical_contract/sight_m": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/sight_m"
+    },
+    "/physical_contract/constants/gravity_mps2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/gravity_mps2"
+    },
+    "/physical_contract/constants/omega_earth_rad_s": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/omega_earth_rad_s"
+    },
+    "/physical_contract/constants/kg_per_lb": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/kg_per_lb"
+    },
+    "/physical_contract/constants/metres_per_inch": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/metres_per_inch"
+    },
+    "/physical_contract/constants/kg_per_grain": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/kg_per_grain"
+    },
+    "/physical_contract/constants/Rd": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/Rd"
+    },
+    "/physical_contract/constants/Rv": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/Rv"
+    },
+    "/physical_contract/constants/kelvin_offset": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/kelvin_offset"
+    },
+    "/physical_contract/constants/magnus_hpa": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/magnus_hpa"
+    },
+    "/physical_contract/constants/magnus_a": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/magnus_a"
+    },
+    "/physical_contract/constants/magnus_b_c": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/magnus_b_c"
+    },
+    "/physical_contract/constants/sound_multiplier": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/sound_multiplier"
+    },
+    "/physical_contract/constants/humidity_sound_coefficient": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/constants/humidity_sound_coefficient"
+    },
+    "/physical_contract/dry_zero/distance_m": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/distance_m"
+    },
+    "/physical_contract/dry_zero/temperature_c": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/temperature_c"
+    },
+    "/physical_contract/dry_zero/pressure_hpa": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/pressure_hpa"
+    },
+    "/physical_contract/dry_zero/rh_percent": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/rh_percent"
+    },
+    "/physical_contract/dry_zero/wind_xyz_mps/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/wind_xyz_mps/0"
+    },
+    "/physical_contract/dry_zero/wind_xyz_mps/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/wind_xyz_mps/1"
+    },
+    "/physical_contract/dry_zero/wind_xyz_mps/2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/wind_xyz_mps/2"
+    },
+    "/physical_contract/dry_zero/omega_xyz_rad_s/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/omega_xyz_rad_s/0"
+    },
+    "/physical_contract/dry_zero/omega_xyz_rad_s/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/omega_xyz_rad_s/1"
+    },
+    "/physical_contract/dry_zero/omega_xyz_rad_s/2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/omega_xyz_rad_s/2"
+    },
+    "/physical_contract/dry_zero/root_bracket_rad/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/root_bracket_rad/0"
+    },
+    "/physical_contract/dry_zero/root_bracket_rad/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/root_bracket_rad/1"
+    },
+    "/physical_contract/dry_zero/brent_xtol_rad": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/brent_xtol_rad"
+    },
+    "/physical_contract/dry_zero/brent_rtol": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/dry_zero/brent_rtol"
+    },
+    "/physical_contract/live/temperature_c": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/temperature_c"
+    },
+    "/physical_contract/live/pressure_hpa": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/pressure_hpa"
+    },
+    "/physical_contract/live/rh_percent": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/rh_percent"
+    },
+    "/physical_contract/live/look_degrees": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/look_degrees"
+    },
+    "/physical_contract/live/latitude_degrees": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/latitude_degrees"
+    },
+    "/physical_contract/live/azimuth_degrees": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/azimuth_degrees"
+    },
+    "/physical_contract/live/omega_xyz_rad_s/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/omega_xyz_rad_s/0"
+    },
+    "/physical_contract/live/omega_xyz_rad_s/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/omega_xyz_rad_s/1"
+    },
+    "/physical_contract/live/omega_xyz_rad_s/2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/live/omega_xyz_rad_s/2"
+    },
+    "/physical_contract/main_grid/range_m/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/range_m/0"
+    },
+    "/physical_contract/main_grid/range_m/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/range_m/1"
+    },
+    "/physical_contract/main_grid/range_m/2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/range_m/2"
+    },
+    "/physical_contract/main_grid/wind_speed_mps/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/wind_speed_mps/0"
+    },
+    "/physical_contract/main_grid/wind_speed_mps/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/wind_speed_mps/1"
+    },
+    "/physical_contract/main_grid/clock/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/clock/0"
+    },
+    "/physical_contract/main_grid/clock/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/clock/1"
+    },
+    "/physical_contract/main_grid/clock/2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/clock/2"
+    },
+    "/physical_contract/main_grid/count": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/main_grid/count"
+    },
+    "/physical_contract/controls/range_m/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/range_m/0"
+    },
+    "/physical_contract/controls/range_m/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/range_m/1"
+    },
+    "/physical_contract/controls/range_m/2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/range_m/2"
+    },
+    "/physical_contract/controls/wind_xyz_mps/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/wind_xyz_mps/0"
+    },
+    "/physical_contract/controls/wind_xyz_mps/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/wind_xyz_mps/1"
+    },
+    "/physical_contract/controls/wind_xyz_mps/2": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/wind_xyz_mps/2"
+    },
+    "/physical_contract/controls/count": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/count"
+    },
+    "/physical_contract/controls/purpose": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/controls/purpose"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/rule": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/rule"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/drop_m/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/drop_m/0"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/drop_m/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/drop_m/1"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/speed_mps/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/speed_mps/0"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/speed_mps/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/speed_mps/1"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/time_s/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/time_s/0"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/time_s/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/time_s/1"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/mach/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/mach/0"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/mach/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/mach/1"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/energy_j/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/energy_j/0"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/energy_j/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/energy_j/1"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/lateral_m/0": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/lateral_m/0"
+    },
+    "/physical_contract/future_S2_engineering_application_bounds/lateral_m/1": {
+      "source": "protocol",
+      "pointer": "/frozen_S1_point_mass_contract/future_S2_engineering_application_bounds/lateral_m/1"
+    },
+    "/integration_override/method": {
+      "source": "protocol",
+      "pointer": "/integration_override/method"
+    },
+    "/integration_override/normal/rtol": {
+      "source": "protocol",
+      "pointer": "/integration_override/normal/rtol"
+    },
+    "/integration_override/normal/atol": {
+      "source": "protocol",
+      "pointer": "/integration_override/normal/atol"
+    },
+    "/integration_override/normal/max_step_s": {
+      "source": "protocol",
+      "pointer": "/integration_override/normal/max_step_s"
+    },
+    "/integration_override/strict/rtol": {
+      "source": "protocol",
+      "pointer": "/integration_override/strict/rtol"
+    },
+    "/integration_override/strict/atol": {
+      "source": "protocol",
+      "pointer": "/integration_override/strict/atol"
+    },
+    "/integration_override/strict/max_step_s": {
+      "source": "protocol",
+      "pointer": "/integration_override/strict/max_step_s"
+    },
+    "/integration_override/Cd_policy": {
+      "source": "protocol",
+      "pointer": "/integration_override/Cd_policy"
+    },
+    "/integration_override/events/0/name": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/0/name"
+    },
+    "/integration_override/events/0/equation": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/0/equation"
+    },
+    "/integration_override/events/0/direction": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/0/direction"
+    },
+    "/integration_override/events/0/terminal": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/0/terminal"
+    },
+    "/integration_override/events/0/priority": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/0/priority"
+    },
+    "/integration_override/events/1/name": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/1/name"
+    },
+    "/integration_override/events/1/equation": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/1/equation"
+    },
+    "/integration_override/events/1/direction": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/1/direction"
+    },
+    "/integration_override/events/1/terminal": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/1/terminal"
+    },
+    "/integration_override/events/2/name": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/2/name"
+    },
+    "/integration_override/events/2/equation": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/2/equation"
+    },
+    "/integration_override/events/2/direction": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/2/direction"
+    },
+    "/integration_override/events/2/terminal": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/2/terminal"
+    },
+    "/integration_override/events/2/outcome": {
+      "source": "protocol",
+      "pointer": "/integration_override/events/2/outcome"
+    },
+    "/integration_override/initial_node": {
+      "source": "protocol",
+      "pointer": "/integration_override/initial_node"
+    },
+    "/integration_override/restart": {
+      "source": "protocol",
+      "pointer": "/integration_override/restart"
+    },
+    "/integration_override/root_mechanics": {
+      "source": "protocol",
+      "pointer": "/integration_override/root_mechanics"
+    },
+    "/integration_override/monotonic_domain_proof": {
+      "source": "protocol",
+      "pointer": "/integration_override/monotonic_domain_proof"
+    },
+    "/integration_override/guard_policy": {
+      "source": "protocol",
+      "pointer": "/integration_override/guard_policy"
+    },
+    "/integration_override/time_domain_s/0": {
+      "source": "protocol",
+      "pointer": "/integration_override/time_domain_s/0"
+    },
+    "/integration_override/time_domain_s/1": {
+      "source": "protocol",
+      "pointer": "/integration_override/time_domain_s/1"
+    },
+    "/integration_override/maximum_segment_guard": {
+      "source": "protocol",
+      "pointer": "/integration_override/maximum_segment_guard"
+    },
+    "/integration_override/logging": {
+      "source": "protocol",
+      "pointer": "/integration_override/logging"
+    },
+    "/integration_override/zero_root": {
+      "source": "protocol",
+      "pointer": "/integration_override/zero_root"
+    },
+    "/integration_override/channels": {
+      "source": "protocol",
+      "pointer": "/integration_override/channels"
+    },
+    "/integration_override/acceptance": {
+      "source": "protocol",
+      "pointer": "/integration_override/acceptance"
+    },
+    "/cases/0/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/name"
+    },
+    "/cases/0/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/range_m"
+    },
+    "/cases/0/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/wind_speed_mps"
+    },
+    "/cases/0/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/clock"
+    },
+    "/cases/0/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/wind_xyz_mps/0"
+    },
+    "/cases/0/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/wind_xyz_mps/1"
+    },
+    "/cases/0/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/wind_xyz_mps/2"
+    },
+    "/cases/0/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/status"
+    },
+    "/cases/0/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/drop_m"
+    },
+    "/cases/0/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/lateral_m"
+    },
+    "/cases/0/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/speed_mps"
+    },
+    "/cases/0/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/air_relative_speed_mps"
+    },
+    "/cases/0/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/time_s"
+    },
+    "/cases/0/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/mach"
+    },
+    "/cases/0/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/energy_j"
+    },
+    "/cases/0/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/range_m"
+    },
+    "/cases/0/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/angle_rad"
+    },
+    "/cases/0/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/rho_kg_m3"
+    },
+    "/cases/0/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/sound_mps"
+    },
+    "/cases/0/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/wind_xyz_mps/0"
+    },
+    "/cases/0/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/wind_xyz_mps/1"
+    },
+    "/cases/0/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/wind_xyz_mps/2"
+    },
+    "/cases/0/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/0/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/0/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/0/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/terminal_time_s"
+    },
+    "/cases/0/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/terminal_state/0"
+    },
+    "/cases/0/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/terminal_state/1"
+    },
+    "/cases/0/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/terminal_state/2"
+    },
+    "/cases/0/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/terminal_state/3"
+    },
+    "/cases/0/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/terminal_state/4"
+    },
+    "/cases/0/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/terminal_state/5"
+    },
+    "/cases/0/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/0/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/0/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/0/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/0/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/0/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/0/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/1/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/name"
+    },
+    "/cases/1/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/range_m"
+    },
+    "/cases/1/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/wind_speed_mps"
+    },
+    "/cases/1/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/clock"
+    },
+    "/cases/1/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/wind_xyz_mps/0"
+    },
+    "/cases/1/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/wind_xyz_mps/1"
+    },
+    "/cases/1/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/wind_xyz_mps/2"
+    },
+    "/cases/1/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/status"
+    },
+    "/cases/1/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/drop_m"
+    },
+    "/cases/1/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/lateral_m"
+    },
+    "/cases/1/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/speed_mps"
+    },
+    "/cases/1/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/air_relative_speed_mps"
+    },
+    "/cases/1/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/time_s"
+    },
+    "/cases/1/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/mach"
+    },
+    "/cases/1/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/energy_j"
+    },
+    "/cases/1/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/range_m"
+    },
+    "/cases/1/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/angle_rad"
+    },
+    "/cases/1/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/rho_kg_m3"
+    },
+    "/cases/1/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/sound_mps"
+    },
+    "/cases/1/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/wind_xyz_mps/0"
+    },
+    "/cases/1/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/wind_xyz_mps/1"
+    },
+    "/cases/1/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/wind_xyz_mps/2"
+    },
+    "/cases/1/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/1/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/1/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/1/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/terminal_time_s"
+    },
+    "/cases/1/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/terminal_state/0"
+    },
+    "/cases/1/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/terminal_state/1"
+    },
+    "/cases/1/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/terminal_state/2"
+    },
+    "/cases/1/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/terminal_state/3"
+    },
+    "/cases/1/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/terminal_state/4"
+    },
+    "/cases/1/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/terminal_state/5"
+    },
+    "/cases/1/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/1/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/1/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/1/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/1/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/1/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/1/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/2/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/name"
+    },
+    "/cases/2/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/range_m"
+    },
+    "/cases/2/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/wind_speed_mps"
+    },
+    "/cases/2/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/clock"
+    },
+    "/cases/2/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/wind_xyz_mps/0"
+    },
+    "/cases/2/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/wind_xyz_mps/1"
+    },
+    "/cases/2/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/wind_xyz_mps/2"
+    },
+    "/cases/2/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/status"
+    },
+    "/cases/2/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/drop_m"
+    },
+    "/cases/2/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/lateral_m"
+    },
+    "/cases/2/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/speed_mps"
+    },
+    "/cases/2/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/air_relative_speed_mps"
+    },
+    "/cases/2/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/time_s"
+    },
+    "/cases/2/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/mach"
+    },
+    "/cases/2/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/energy_j"
+    },
+    "/cases/2/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/range_m"
+    },
+    "/cases/2/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/angle_rad"
+    },
+    "/cases/2/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/rho_kg_m3"
+    },
+    "/cases/2/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/sound_mps"
+    },
+    "/cases/2/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/wind_xyz_mps/0"
+    },
+    "/cases/2/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/wind_xyz_mps/1"
+    },
+    "/cases/2/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/wind_xyz_mps/2"
+    },
+    "/cases/2/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/2/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/2/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/2/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/terminal_time_s"
+    },
+    "/cases/2/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/terminal_state/0"
+    },
+    "/cases/2/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/terminal_state/1"
+    },
+    "/cases/2/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/terminal_state/2"
+    },
+    "/cases/2/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/terminal_state/3"
+    },
+    "/cases/2/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/terminal_state/4"
+    },
+    "/cases/2/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/terminal_state/5"
+    },
+    "/cases/2/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/2/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/2/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/2/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/2/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/2/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/2/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/3/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/name"
+    },
+    "/cases/3/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/range_m"
+    },
+    "/cases/3/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/wind_speed_mps"
+    },
+    "/cases/3/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/clock"
+    },
+    "/cases/3/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/wind_xyz_mps/0"
+    },
+    "/cases/3/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/wind_xyz_mps/1"
+    },
+    "/cases/3/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/wind_xyz_mps/2"
+    },
+    "/cases/3/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/status"
+    },
+    "/cases/3/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/drop_m"
+    },
+    "/cases/3/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/lateral_m"
+    },
+    "/cases/3/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/speed_mps"
+    },
+    "/cases/3/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/air_relative_speed_mps"
+    },
+    "/cases/3/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/time_s"
+    },
+    "/cases/3/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/mach"
+    },
+    "/cases/3/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/energy_j"
+    },
+    "/cases/3/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/range_m"
+    },
+    "/cases/3/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/angle_rad"
+    },
+    "/cases/3/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/rho_kg_m3"
+    },
+    "/cases/3/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/sound_mps"
+    },
+    "/cases/3/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/wind_xyz_mps/0"
+    },
+    "/cases/3/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/wind_xyz_mps/1"
+    },
+    "/cases/3/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/wind_xyz_mps/2"
+    },
+    "/cases/3/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/3/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/3/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/3/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/terminal_time_s"
+    },
+    "/cases/3/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/terminal_state/0"
+    },
+    "/cases/3/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/terminal_state/1"
+    },
+    "/cases/3/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/terminal_state/2"
+    },
+    "/cases/3/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/terminal_state/3"
+    },
+    "/cases/3/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/terminal_state/4"
+    },
+    "/cases/3/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/terminal_state/5"
+    },
+    "/cases/3/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/3/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/3/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/3/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/3/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/3/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/3/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/4/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/name"
+    },
+    "/cases/4/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/range_m"
+    },
+    "/cases/4/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/wind_speed_mps"
+    },
+    "/cases/4/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/clock"
+    },
+    "/cases/4/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/wind_xyz_mps/0"
+    },
+    "/cases/4/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/wind_xyz_mps/1"
+    },
+    "/cases/4/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/wind_xyz_mps/2"
+    },
+    "/cases/4/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/status"
+    },
+    "/cases/4/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/drop_m"
+    },
+    "/cases/4/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/lateral_m"
+    },
+    "/cases/4/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/speed_mps"
+    },
+    "/cases/4/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/air_relative_speed_mps"
+    },
+    "/cases/4/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/time_s"
+    },
+    "/cases/4/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/mach"
+    },
+    "/cases/4/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/energy_j"
+    },
+    "/cases/4/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/range_m"
+    },
+    "/cases/4/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/angle_rad"
+    },
+    "/cases/4/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/rho_kg_m3"
+    },
+    "/cases/4/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/sound_mps"
+    },
+    "/cases/4/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/wind_xyz_mps/0"
+    },
+    "/cases/4/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/wind_xyz_mps/1"
+    },
+    "/cases/4/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/wind_xyz_mps/2"
+    },
+    "/cases/4/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/4/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/4/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/4/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/terminal_time_s"
+    },
+    "/cases/4/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/terminal_state/0"
+    },
+    "/cases/4/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/terminal_state/1"
+    },
+    "/cases/4/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/terminal_state/2"
+    },
+    "/cases/4/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/terminal_state/3"
+    },
+    "/cases/4/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/terminal_state/4"
+    },
+    "/cases/4/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/terminal_state/5"
+    },
+    "/cases/4/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/4/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/4/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/4/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/4/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/4/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/4/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/5/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/name"
+    },
+    "/cases/5/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/range_m"
+    },
+    "/cases/5/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/wind_speed_mps"
+    },
+    "/cases/5/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/clock"
+    },
+    "/cases/5/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/wind_xyz_mps/0"
+    },
+    "/cases/5/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/wind_xyz_mps/1"
+    },
+    "/cases/5/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/wind_xyz_mps/2"
+    },
+    "/cases/5/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/status"
+    },
+    "/cases/5/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/drop_m"
+    },
+    "/cases/5/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/lateral_m"
+    },
+    "/cases/5/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/speed_mps"
+    },
+    "/cases/5/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/air_relative_speed_mps"
+    },
+    "/cases/5/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/time_s"
+    },
+    "/cases/5/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/mach"
+    },
+    "/cases/5/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/energy_j"
+    },
+    "/cases/5/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/range_m"
+    },
+    "/cases/5/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/angle_rad"
+    },
+    "/cases/5/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/rho_kg_m3"
+    },
+    "/cases/5/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/sound_mps"
+    },
+    "/cases/5/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/wind_xyz_mps/0"
+    },
+    "/cases/5/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/wind_xyz_mps/1"
+    },
+    "/cases/5/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/wind_xyz_mps/2"
+    },
+    "/cases/5/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/5/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/5/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/5/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/terminal_time_s"
+    },
+    "/cases/5/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/terminal_state/0"
+    },
+    "/cases/5/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/terminal_state/1"
+    },
+    "/cases/5/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/terminal_state/2"
+    },
+    "/cases/5/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/terminal_state/3"
+    },
+    "/cases/5/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/terminal_state/4"
+    },
+    "/cases/5/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/terminal_state/5"
+    },
+    "/cases/5/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/5/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/5/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/5/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/5/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/5/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/5/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/6/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/name"
+    },
+    "/cases/6/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/range_m"
+    },
+    "/cases/6/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/wind_speed_mps"
+    },
+    "/cases/6/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/clock"
+    },
+    "/cases/6/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/wind_xyz_mps/0"
+    },
+    "/cases/6/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/wind_xyz_mps/1"
+    },
+    "/cases/6/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/wind_xyz_mps/2"
+    },
+    "/cases/6/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/status"
+    },
+    "/cases/6/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/drop_m"
+    },
+    "/cases/6/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/lateral_m"
+    },
+    "/cases/6/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/speed_mps"
+    },
+    "/cases/6/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/air_relative_speed_mps"
+    },
+    "/cases/6/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/time_s"
+    },
+    "/cases/6/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/mach"
+    },
+    "/cases/6/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/energy_j"
+    },
+    "/cases/6/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/range_m"
+    },
+    "/cases/6/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/angle_rad"
+    },
+    "/cases/6/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/rho_kg_m3"
+    },
+    "/cases/6/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/sound_mps"
+    },
+    "/cases/6/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/wind_xyz_mps/0"
+    },
+    "/cases/6/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/wind_xyz_mps/1"
+    },
+    "/cases/6/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/wind_xyz_mps/2"
+    },
+    "/cases/6/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/6/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/6/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/6/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/terminal_time_s"
+    },
+    "/cases/6/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/terminal_state/0"
+    },
+    "/cases/6/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/terminal_state/1"
+    },
+    "/cases/6/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/terminal_state/2"
+    },
+    "/cases/6/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/terminal_state/3"
+    },
+    "/cases/6/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/terminal_state/4"
+    },
+    "/cases/6/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/terminal_state/5"
+    },
+    "/cases/6/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/6/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/6/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/6/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/6/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/6/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/6/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/7/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/name"
+    },
+    "/cases/7/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/range_m"
+    },
+    "/cases/7/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/wind_speed_mps"
+    },
+    "/cases/7/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/clock"
+    },
+    "/cases/7/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/wind_xyz_mps/0"
+    },
+    "/cases/7/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/wind_xyz_mps/1"
+    },
+    "/cases/7/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/wind_xyz_mps/2"
+    },
+    "/cases/7/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/status"
+    },
+    "/cases/7/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/drop_m"
+    },
+    "/cases/7/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/lateral_m"
+    },
+    "/cases/7/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/speed_mps"
+    },
+    "/cases/7/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/air_relative_speed_mps"
+    },
+    "/cases/7/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/time_s"
+    },
+    "/cases/7/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/mach"
+    },
+    "/cases/7/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/energy_j"
+    },
+    "/cases/7/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/range_m"
+    },
+    "/cases/7/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/angle_rad"
+    },
+    "/cases/7/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/rho_kg_m3"
+    },
+    "/cases/7/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/sound_mps"
+    },
+    "/cases/7/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/wind_xyz_mps/0"
+    },
+    "/cases/7/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/wind_xyz_mps/1"
+    },
+    "/cases/7/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/wind_xyz_mps/2"
+    },
+    "/cases/7/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/7/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/7/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/7/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/terminal_time_s"
+    },
+    "/cases/7/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/terminal_state/0"
+    },
+    "/cases/7/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/terminal_state/1"
+    },
+    "/cases/7/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/terminal_state/2"
+    },
+    "/cases/7/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/terminal_state/3"
+    },
+    "/cases/7/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/terminal_state/4"
+    },
+    "/cases/7/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/terminal_state/5"
+    },
+    "/cases/7/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/7/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/7/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/7/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/7/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/7/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/7/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/8/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/name"
+    },
+    "/cases/8/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/range_m"
+    },
+    "/cases/8/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/wind_speed_mps"
+    },
+    "/cases/8/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/clock"
+    },
+    "/cases/8/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/wind_xyz_mps/0"
+    },
+    "/cases/8/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/wind_xyz_mps/1"
+    },
+    "/cases/8/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/wind_xyz_mps/2"
+    },
+    "/cases/8/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/status"
+    },
+    "/cases/8/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/drop_m"
+    },
+    "/cases/8/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/lateral_m"
+    },
+    "/cases/8/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/speed_mps"
+    },
+    "/cases/8/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/air_relative_speed_mps"
+    },
+    "/cases/8/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/time_s"
+    },
+    "/cases/8/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/mach"
+    },
+    "/cases/8/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/energy_j"
+    },
+    "/cases/8/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/range_m"
+    },
+    "/cases/8/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/angle_rad"
+    },
+    "/cases/8/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/rho_kg_m3"
+    },
+    "/cases/8/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/sound_mps"
+    },
+    "/cases/8/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/wind_xyz_mps/0"
+    },
+    "/cases/8/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/wind_xyz_mps/1"
+    },
+    "/cases/8/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/wind_xyz_mps/2"
+    },
+    "/cases/8/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/8/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/8/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/8/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/terminal_time_s"
+    },
+    "/cases/8/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/terminal_state/0"
+    },
+    "/cases/8/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/terminal_state/1"
+    },
+    "/cases/8/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/terminal_state/2"
+    },
+    "/cases/8/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/terminal_state/3"
+    },
+    "/cases/8/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/terminal_state/4"
+    },
+    "/cases/8/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/terminal_state/5"
+    },
+    "/cases/8/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/8/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/8/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/8/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/8/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/8/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/8/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/9/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/name"
+    },
+    "/cases/9/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/range_m"
+    },
+    "/cases/9/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/wind_speed_mps"
+    },
+    "/cases/9/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/clock"
+    },
+    "/cases/9/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/wind_xyz_mps/0"
+    },
+    "/cases/9/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/wind_xyz_mps/1"
+    },
+    "/cases/9/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/wind_xyz_mps/2"
+    },
+    "/cases/9/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/status"
+    },
+    "/cases/9/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/drop_m"
+    },
+    "/cases/9/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/lateral_m"
+    },
+    "/cases/9/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/speed_mps"
+    },
+    "/cases/9/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/air_relative_speed_mps"
+    },
+    "/cases/9/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/time_s"
+    },
+    "/cases/9/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/mach"
+    },
+    "/cases/9/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/energy_j"
+    },
+    "/cases/9/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/range_m"
+    },
+    "/cases/9/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/angle_rad"
+    },
+    "/cases/9/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/rho_kg_m3"
+    },
+    "/cases/9/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/sound_mps"
+    },
+    "/cases/9/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/wind_xyz_mps/0"
+    },
+    "/cases/9/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/wind_xyz_mps/1"
+    },
+    "/cases/9/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/wind_xyz_mps/2"
+    },
+    "/cases/9/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/9/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/9/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/9/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/terminal_time_s"
+    },
+    "/cases/9/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/terminal_state/0"
+    },
+    "/cases/9/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/terminal_state/1"
+    },
+    "/cases/9/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/terminal_state/2"
+    },
+    "/cases/9/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/terminal_state/3"
+    },
+    "/cases/9/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/terminal_state/4"
+    },
+    "/cases/9/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/terminal_state/5"
+    },
+    "/cases/9/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/9/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/9/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/9/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/9/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/9/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/9/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/10/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/name"
+    },
+    "/cases/10/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/range_m"
+    },
+    "/cases/10/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/wind_speed_mps"
+    },
+    "/cases/10/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/clock"
+    },
+    "/cases/10/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/wind_xyz_mps/0"
+    },
+    "/cases/10/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/wind_xyz_mps/1"
+    },
+    "/cases/10/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/wind_xyz_mps/2"
+    },
+    "/cases/10/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/status"
+    },
+    "/cases/10/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/drop_m"
+    },
+    "/cases/10/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/lateral_m"
+    },
+    "/cases/10/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/speed_mps"
+    },
+    "/cases/10/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/air_relative_speed_mps"
+    },
+    "/cases/10/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/time_s"
+    },
+    "/cases/10/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/mach"
+    },
+    "/cases/10/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/energy_j"
+    },
+    "/cases/10/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/range_m"
+    },
+    "/cases/10/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/angle_rad"
+    },
+    "/cases/10/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/rho_kg_m3"
+    },
+    "/cases/10/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/sound_mps"
+    },
+    "/cases/10/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/wind_xyz_mps/0"
+    },
+    "/cases/10/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/wind_xyz_mps/1"
+    },
+    "/cases/10/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/wind_xyz_mps/2"
+    },
+    "/cases/10/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/10/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/10/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/10/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/terminal_time_s"
+    },
+    "/cases/10/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/terminal_state/0"
+    },
+    "/cases/10/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/terminal_state/1"
+    },
+    "/cases/10/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/terminal_state/2"
+    },
+    "/cases/10/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/terminal_state/3"
+    },
+    "/cases/10/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/terminal_state/4"
+    },
+    "/cases/10/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/terminal_state/5"
+    },
+    "/cases/10/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/10/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/10/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/10/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/10/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/10/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/10/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/11/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/name"
+    },
+    "/cases/11/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/range_m"
+    },
+    "/cases/11/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/wind_speed_mps"
+    },
+    "/cases/11/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/clock"
+    },
+    "/cases/11/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/wind_xyz_mps/0"
+    },
+    "/cases/11/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/wind_xyz_mps/1"
+    },
+    "/cases/11/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/wind_xyz_mps/2"
+    },
+    "/cases/11/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/status"
+    },
+    "/cases/11/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/drop_m"
+    },
+    "/cases/11/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/lateral_m"
+    },
+    "/cases/11/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/speed_mps"
+    },
+    "/cases/11/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/air_relative_speed_mps"
+    },
+    "/cases/11/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/time_s"
+    },
+    "/cases/11/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/mach"
+    },
+    "/cases/11/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/energy_j"
+    },
+    "/cases/11/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/range_m"
+    },
+    "/cases/11/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/angle_rad"
+    },
+    "/cases/11/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/rho_kg_m3"
+    },
+    "/cases/11/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/sound_mps"
+    },
+    "/cases/11/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/wind_xyz_mps/0"
+    },
+    "/cases/11/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/wind_xyz_mps/1"
+    },
+    "/cases/11/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/wind_xyz_mps/2"
+    },
+    "/cases/11/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/11/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/11/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/11/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/terminal_time_s"
+    },
+    "/cases/11/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/terminal_state/0"
+    },
+    "/cases/11/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/terminal_state/1"
+    },
+    "/cases/11/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/terminal_state/2"
+    },
+    "/cases/11/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/terminal_state/3"
+    },
+    "/cases/11/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/terminal_state/4"
+    },
+    "/cases/11/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/terminal_state/5"
+    },
+    "/cases/11/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/11/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/11/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/11/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/11/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/11/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/11/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/12/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/name"
+    },
+    "/cases/12/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/range_m"
+    },
+    "/cases/12/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/wind_speed_mps"
+    },
+    "/cases/12/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/clock"
+    },
+    "/cases/12/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/wind_xyz_mps/0"
+    },
+    "/cases/12/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/wind_xyz_mps/1"
+    },
+    "/cases/12/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/wind_xyz_mps/2"
+    },
+    "/cases/12/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/status"
+    },
+    "/cases/12/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/drop_m"
+    },
+    "/cases/12/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/lateral_m"
+    },
+    "/cases/12/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/speed_mps"
+    },
+    "/cases/12/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/air_relative_speed_mps"
+    },
+    "/cases/12/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/time_s"
+    },
+    "/cases/12/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/mach"
+    },
+    "/cases/12/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/energy_j"
+    },
+    "/cases/12/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/range_m"
+    },
+    "/cases/12/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/angle_rad"
+    },
+    "/cases/12/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/rho_kg_m3"
+    },
+    "/cases/12/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/sound_mps"
+    },
+    "/cases/12/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/wind_xyz_mps/0"
+    },
+    "/cases/12/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/wind_xyz_mps/1"
+    },
+    "/cases/12/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/wind_xyz_mps/2"
+    },
+    "/cases/12/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/12/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/12/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/12/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/terminal_time_s"
+    },
+    "/cases/12/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/terminal_state/0"
+    },
+    "/cases/12/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/terminal_state/1"
+    },
+    "/cases/12/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/terminal_state/2"
+    },
+    "/cases/12/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/terminal_state/3"
+    },
+    "/cases/12/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/terminal_state/4"
+    },
+    "/cases/12/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/terminal_state/5"
+    },
+    "/cases/12/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/12/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/12/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/12/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/12/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/12/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/12/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/13/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/name"
+    },
+    "/cases/13/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/range_m"
+    },
+    "/cases/13/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/wind_speed_mps"
+    },
+    "/cases/13/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/clock"
+    },
+    "/cases/13/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/wind_xyz_mps/0"
+    },
+    "/cases/13/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/wind_xyz_mps/1"
+    },
+    "/cases/13/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/wind_xyz_mps/2"
+    },
+    "/cases/13/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/status"
+    },
+    "/cases/13/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/drop_m"
+    },
+    "/cases/13/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/lateral_m"
+    },
+    "/cases/13/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/speed_mps"
+    },
+    "/cases/13/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/air_relative_speed_mps"
+    },
+    "/cases/13/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/time_s"
+    },
+    "/cases/13/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/mach"
+    },
+    "/cases/13/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/energy_j"
+    },
+    "/cases/13/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/range_m"
+    },
+    "/cases/13/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/angle_rad"
+    },
+    "/cases/13/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/rho_kg_m3"
+    },
+    "/cases/13/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/sound_mps"
+    },
+    "/cases/13/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/wind_xyz_mps/0"
+    },
+    "/cases/13/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/wind_xyz_mps/1"
+    },
+    "/cases/13/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/wind_xyz_mps/2"
+    },
+    "/cases/13/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/13/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/13/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/13/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/terminal_time_s"
+    },
+    "/cases/13/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/terminal_state/0"
+    },
+    "/cases/13/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/terminal_state/1"
+    },
+    "/cases/13/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/terminal_state/2"
+    },
+    "/cases/13/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/terminal_state/3"
+    },
+    "/cases/13/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/terminal_state/4"
+    },
+    "/cases/13/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/terminal_state/5"
+    },
+    "/cases/13/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/13/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/13/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/13/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/13/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/13/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/13/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/14/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/name"
+    },
+    "/cases/14/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/range_m"
+    },
+    "/cases/14/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/wind_speed_mps"
+    },
+    "/cases/14/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/clock"
+    },
+    "/cases/14/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/wind_xyz_mps/0"
+    },
+    "/cases/14/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/wind_xyz_mps/1"
+    },
+    "/cases/14/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/wind_xyz_mps/2"
+    },
+    "/cases/14/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/status"
+    },
+    "/cases/14/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/drop_m"
+    },
+    "/cases/14/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/lateral_m"
+    },
+    "/cases/14/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/speed_mps"
+    },
+    "/cases/14/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/air_relative_speed_mps"
+    },
+    "/cases/14/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/time_s"
+    },
+    "/cases/14/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/mach"
+    },
+    "/cases/14/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/energy_j"
+    },
+    "/cases/14/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/range_m"
+    },
+    "/cases/14/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/angle_rad"
+    },
+    "/cases/14/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/rho_kg_m3"
+    },
+    "/cases/14/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/sound_mps"
+    },
+    "/cases/14/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/wind_xyz_mps/0"
+    },
+    "/cases/14/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/wind_xyz_mps/1"
+    },
+    "/cases/14/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/wind_xyz_mps/2"
+    },
+    "/cases/14/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/14/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/14/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/14/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/terminal_time_s"
+    },
+    "/cases/14/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/terminal_state/0"
+    },
+    "/cases/14/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/terminal_state/1"
+    },
+    "/cases/14/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/terminal_state/2"
+    },
+    "/cases/14/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/terminal_state/3"
+    },
+    "/cases/14/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/terminal_state/4"
+    },
+    "/cases/14/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/terminal_state/5"
+    },
+    "/cases/14/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/14/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/14/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/14/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/14/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/14/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/14/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/15/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/name"
+    },
+    "/cases/15/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/range_m"
+    },
+    "/cases/15/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/wind_speed_mps"
+    },
+    "/cases/15/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/clock"
+    },
+    "/cases/15/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/wind_xyz_mps/0"
+    },
+    "/cases/15/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/wind_xyz_mps/1"
+    },
+    "/cases/15/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/wind_xyz_mps/2"
+    },
+    "/cases/15/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/status"
+    },
+    "/cases/15/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/drop_m"
+    },
+    "/cases/15/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/lateral_m"
+    },
+    "/cases/15/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/speed_mps"
+    },
+    "/cases/15/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/air_relative_speed_mps"
+    },
+    "/cases/15/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/time_s"
+    },
+    "/cases/15/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/mach"
+    },
+    "/cases/15/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/energy_j"
+    },
+    "/cases/15/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/range_m"
+    },
+    "/cases/15/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/angle_rad"
+    },
+    "/cases/15/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/rho_kg_m3"
+    },
+    "/cases/15/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/sound_mps"
+    },
+    "/cases/15/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/wind_xyz_mps/0"
+    },
+    "/cases/15/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/wind_xyz_mps/1"
+    },
+    "/cases/15/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/wind_xyz_mps/2"
+    },
+    "/cases/15/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/15/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/15/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/15/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/terminal_time_s"
+    },
+    "/cases/15/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/terminal_state/0"
+    },
+    "/cases/15/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/terminal_state/1"
+    },
+    "/cases/15/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/terminal_state/2"
+    },
+    "/cases/15/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/terminal_state/3"
+    },
+    "/cases/15/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/terminal_state/4"
+    },
+    "/cases/15/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/terminal_state/5"
+    },
+    "/cases/15/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/15/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/15/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/15/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/15/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/15/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/15/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/16/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/name"
+    },
+    "/cases/16/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/range_m"
+    },
+    "/cases/16/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/wind_speed_mps"
+    },
+    "/cases/16/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/clock"
+    },
+    "/cases/16/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/wind_xyz_mps/0"
+    },
+    "/cases/16/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/wind_xyz_mps/1"
+    },
+    "/cases/16/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/wind_xyz_mps/2"
+    },
+    "/cases/16/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/status"
+    },
+    "/cases/16/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/drop_m"
+    },
+    "/cases/16/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/lateral_m"
+    },
+    "/cases/16/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/speed_mps"
+    },
+    "/cases/16/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/air_relative_speed_mps"
+    },
+    "/cases/16/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/time_s"
+    },
+    "/cases/16/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/mach"
+    },
+    "/cases/16/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/energy_j"
+    },
+    "/cases/16/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/range_m"
+    },
+    "/cases/16/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/angle_rad"
+    },
+    "/cases/16/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/rho_kg_m3"
+    },
+    "/cases/16/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/sound_mps"
+    },
+    "/cases/16/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/wind_xyz_mps/0"
+    },
+    "/cases/16/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/wind_xyz_mps/1"
+    },
+    "/cases/16/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/wind_xyz_mps/2"
+    },
+    "/cases/16/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/16/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/16/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/16/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/terminal_time_s"
+    },
+    "/cases/16/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/terminal_state/0"
+    },
+    "/cases/16/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/terminal_state/1"
+    },
+    "/cases/16/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/terminal_state/2"
+    },
+    "/cases/16/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/terminal_state/3"
+    },
+    "/cases/16/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/terminal_state/4"
+    },
+    "/cases/16/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/terminal_state/5"
+    },
+    "/cases/16/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/16/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/16/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/16/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/16/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/16/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/16/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/17/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/name"
+    },
+    "/cases/17/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/range_m"
+    },
+    "/cases/17/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/wind_speed_mps"
+    },
+    "/cases/17/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/clock"
+    },
+    "/cases/17/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/wind_xyz_mps/0"
+    },
+    "/cases/17/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/wind_xyz_mps/1"
+    },
+    "/cases/17/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/wind_xyz_mps/2"
+    },
+    "/cases/17/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/status"
+    },
+    "/cases/17/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/drop_m"
+    },
+    "/cases/17/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/lateral_m"
+    },
+    "/cases/17/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/speed_mps"
+    },
+    "/cases/17/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/air_relative_speed_mps"
+    },
+    "/cases/17/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/time_s"
+    },
+    "/cases/17/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/mach"
+    },
+    "/cases/17/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/energy_j"
+    },
+    "/cases/17/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/range_m"
+    },
+    "/cases/17/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/angle_rad"
+    },
+    "/cases/17/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/rho_kg_m3"
+    },
+    "/cases/17/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/sound_mps"
+    },
+    "/cases/17/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/wind_xyz_mps/0"
+    },
+    "/cases/17/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/wind_xyz_mps/1"
+    },
+    "/cases/17/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/wind_xyz_mps/2"
+    },
+    "/cases/17/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/17/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/17/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/17/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/terminal_time_s"
+    },
+    "/cases/17/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/terminal_state/0"
+    },
+    "/cases/17/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/terminal_state/1"
+    },
+    "/cases/17/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/terminal_state/2"
+    },
+    "/cases/17/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/terminal_state/3"
+    },
+    "/cases/17/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/terminal_state/4"
+    },
+    "/cases/17/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/terminal_state/5"
+    },
+    "/cases/17/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/17/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/17/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/17/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/17/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/17/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/17/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/18/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/name"
+    },
+    "/cases/18/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/range_m"
+    },
+    "/cases/18/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/wind_speed_mps"
+    },
+    "/cases/18/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/clock"
+    },
+    "/cases/18/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/wind_xyz_mps/0"
+    },
+    "/cases/18/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/wind_xyz_mps/1"
+    },
+    "/cases/18/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/wind_xyz_mps/2"
+    },
+    "/cases/18/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/status"
+    },
+    "/cases/18/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/drop_m"
+    },
+    "/cases/18/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/lateral_m"
+    },
+    "/cases/18/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/speed_mps"
+    },
+    "/cases/18/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/air_relative_speed_mps"
+    },
+    "/cases/18/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/time_s"
+    },
+    "/cases/18/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/mach"
+    },
+    "/cases/18/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/energy_j"
+    },
+    "/cases/18/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/range_m"
+    },
+    "/cases/18/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/angle_rad"
+    },
+    "/cases/18/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/rho_kg_m3"
+    },
+    "/cases/18/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/sound_mps"
+    },
+    "/cases/18/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/wind_xyz_mps/0"
+    },
+    "/cases/18/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/wind_xyz_mps/1"
+    },
+    "/cases/18/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/wind_xyz_mps/2"
+    },
+    "/cases/18/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/18/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/18/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/18/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/terminal_time_s"
+    },
+    "/cases/18/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/terminal_state/0"
+    },
+    "/cases/18/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/terminal_state/1"
+    },
+    "/cases/18/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/terminal_state/2"
+    },
+    "/cases/18/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/terminal_state/3"
+    },
+    "/cases/18/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/terminal_state/4"
+    },
+    "/cases/18/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/terminal_state/5"
+    },
+    "/cases/18/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/18/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/18/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/18/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/18/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/18/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/18/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/19/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/name"
+    },
+    "/cases/19/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/range_m"
+    },
+    "/cases/19/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/wind_speed_mps"
+    },
+    "/cases/19/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/clock"
+    },
+    "/cases/19/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/wind_xyz_mps/0"
+    },
+    "/cases/19/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/wind_xyz_mps/1"
+    },
+    "/cases/19/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/wind_xyz_mps/2"
+    },
+    "/cases/19/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/status"
+    },
+    "/cases/19/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/drop_m"
+    },
+    "/cases/19/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/lateral_m"
+    },
+    "/cases/19/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/speed_mps"
+    },
+    "/cases/19/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/air_relative_speed_mps"
+    },
+    "/cases/19/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/time_s"
+    },
+    "/cases/19/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/mach"
+    },
+    "/cases/19/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/energy_j"
+    },
+    "/cases/19/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/range_m"
+    },
+    "/cases/19/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/angle_rad"
+    },
+    "/cases/19/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/rho_kg_m3"
+    },
+    "/cases/19/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/sound_mps"
+    },
+    "/cases/19/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/wind_xyz_mps/0"
+    },
+    "/cases/19/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/wind_xyz_mps/1"
+    },
+    "/cases/19/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/wind_xyz_mps/2"
+    },
+    "/cases/19/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/19/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/19/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/19/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/terminal_time_s"
+    },
+    "/cases/19/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/terminal_state/0"
+    },
+    "/cases/19/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/terminal_state/1"
+    },
+    "/cases/19/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/terminal_state/2"
+    },
+    "/cases/19/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/terminal_state/3"
+    },
+    "/cases/19/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/terminal_state/4"
+    },
+    "/cases/19/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/terminal_state/5"
+    },
+    "/cases/19/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/19/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/19/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/19/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/19/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/19/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/19/integration/segments/0/accepted_mesh/0/state/5"
+    },
+    "/cases/20/name": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/name"
+    },
+    "/cases/20/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/range_m"
+    },
+    "/cases/20/wind_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/wind_speed_mps"
+    },
+    "/cases/20/clock": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/clock"
+    },
+    "/cases/20/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/wind_xyz_mps/0"
+    },
+    "/cases/20/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/wind_xyz_mps/1"
+    },
+    "/cases/20/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/wind_xyz_mps/2"
+    },
+    "/cases/20/status": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/status"
+    },
+    "/cases/20/drop_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/drop_m"
+    },
+    "/cases/20/lateral_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/lateral_m"
+    },
+    "/cases/20/speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/speed_mps"
+    },
+    "/cases/20/air_relative_speed_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/air_relative_speed_mps"
+    },
+    "/cases/20/time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/time_s"
+    },
+    "/cases/20/mach": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/mach"
+    },
+    "/cases/20/energy_j": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/energy_j"
+    },
+    "/cases/20/integration/range_m": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/range_m"
+    },
+    "/cases/20/integration/angle_rad": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/angle_rad"
+    },
+    "/cases/20/integration/rho_kg_m3": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/rho_kg_m3"
+    },
+    "/cases/20/integration/sound_mps": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/sound_mps"
+    },
+    "/cases/20/integration/wind_xyz_mps/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/wind_xyz_mps/0"
+    },
+    "/cases/20/integration/wind_xyz_mps/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/wind_xyz_mps/1"
+    },
+    "/cases/20/integration/wind_xyz_mps/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/wind_xyz_mps/2"
+    },
+    "/cases/20/integration/omega_xyz_rad_s/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/omega_xyz_rad_s/0"
+    },
+    "/cases/20/integration/omega_xyz_rad_s/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/omega_xyz_rad_s/1"
+    },
+    "/cases/20/integration/omega_xyz_rad_s/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/omega_xyz_rad_s/2"
+    },
+    "/cases/20/integration/terminal_time_s": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/terminal_time_s"
+    },
+    "/cases/20/integration/terminal_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/terminal_state/0"
+    },
+    "/cases/20/integration/terminal_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/terminal_state/1"
+    },
+    "/cases/20/integration/terminal_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/terminal_state/2"
+    },
+    "/cases/20/integration/terminal_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/terminal_state/3"
+    },
+    "/cases/20/integration/terminal_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/terminal_state/4"
+    },
+    "/cases/20/integration/terminal_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/terminal_state/5"
+    },
+    "/cases/20/initial_state/0": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/segments/0/accepted_mesh/0/state/0"
+    },
+    "/cases/20/initial_state/1": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/segments/0/accepted_mesh/0/state/1"
+    },
+    "/cases/20/initial_state/2": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/segments/0/accepted_mesh/0/state/2"
+    },
+    "/cases/20/initial_state/3": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/segments/0/accepted_mesh/0/state/3"
+    },
+    "/cases/20/initial_state/4": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/segments/0/accepted_mesh/0/state/4"
+    },
+    "/cases/20/initial_state/5": {
+      "source": "raw",
+      "pointer": "/strict/cases/20/integration/segments/0/accepted_mesh/0/state/5"
+    }
+  }
+}

@@ -301,6 +301,36 @@ class LanguageSearchMapperTest {
         assertTrue(AppLanguage.ESTONIAN.matchesLanguageSearch("EE"))
         assertTrue(AppLanguage.SWAHILI.matchesLanguageSearch("KE"))
         assertTrue(AppLanguage.KAZAKH.matchesLanguageSearch("KZ"))
+
+        assertTrue(AppLanguage.BURMESE.matchesLanguageSearch("Myanmar"))
+        assertTrue(AppLanguage.BURMESE.matchesLanguageSearch("MM"))
+
+        assertTrue(AppLanguage.UZBEK.matchesLanguageSearch("Uzbekistan"))
+        assertTrue(AppLanguage.UZBEK.matchesLanguageSearch("UZ"))
+
+        assertTrue(AppLanguage.AMHARIC.matchesLanguageSearch("Ethiopia"))
+        assertTrue(AppLanguage.AMHARIC.matchesLanguageSearch("ET"))
+
+        assertTrue(AppLanguage.NEPALI.matchesLanguageSearch("Nepal"))
+        assertTrue(AppLanguage.NEPALI.matchesLanguageSearch("NP"))
+
+        assertTrue(AppLanguage.SINHALA.matchesLanguageSearch("Sri Lanka"))
+        assertTrue(AppLanguage.SINHALA.matchesLanguageSearch("LK"))
+
+        assertTrue(AppLanguage.KHMER.matchesLanguageSearch("Cambodia"))
+        assertTrue(AppLanguage.KHMER.matchesLanguageSearch("KH"))
+
+        assertTrue(AppLanguage.AZERBAIJANI.matchesLanguageSearch("Azerbaijan"))
+        assertTrue(AppLanguage.AZERBAIJANI.matchesLanguageSearch("AZ"))
+
+        assertTrue(AppLanguage.BELARUSIAN.matchesLanguageSearch("Belarus"))
+        assertTrue(AppLanguage.BELARUSIAN.matchesLanguageSearch("BY"))
+
+        assertTrue(AppLanguage.GEORGIAN.matchesLanguageSearch("Georgia"))
+        assertTrue(AppLanguage.GEORGIAN.matchesLanguageSearch("GE"))
+
+        assertTrue(AppLanguage.ARMENIAN.matchesLanguageSearch("Armenia"))
+        assertTrue(AppLanguage.ARMENIAN.matchesLanguageSearch("AM"))
     }
 
     @Test

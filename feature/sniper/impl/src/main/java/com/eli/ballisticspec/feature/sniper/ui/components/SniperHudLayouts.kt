@@ -53,6 +53,7 @@ fun SniperHudLandscapeLayout(
         ) {
             SniperElevationWindCard(
                 solution = uiState.solution,
+                energyUnit = uiState.energyUnit,
                 isMetric = isMetric,
                 onTriggerFire = { onAction(SniperUiAction.TriggerShotSimulation) },
                 isSimulatingShot = uiState.isSimulatingShotTof,
@@ -73,7 +74,7 @@ fun SniperHudLandscapeLayout(
 
             WindRoseDial(
                 windBracket = uiState.windBracket,
-                isMetric = isMetric,
+                windSpeedUnit = uiState.windSpeedUnit,
                 windReferenceMode = uiState.windReferenceMode,
                 isWindDirectionLocked = uiState.isWindDirectionLocked,
                 aerodynamicJumpMil = uiState.aerodynamicJumpMil,
@@ -198,6 +199,7 @@ fun SniperHudPortraitLayout(
                         // High-Visibility Hero DOPE Readout (Elevation + Wind + Clicks + TOF/Vel)
                         SniperElevationWindCard(
                             solution = uiState.solution,
+                            energyUnit = uiState.energyUnit,
                             isMetric = isMetric,
                             isCompact = true,
                             onTriggerFire = { onAction(SniperUiAction.TriggerShotSimulation) },
@@ -241,7 +243,7 @@ fun SniperHudPortraitLayout(
                         ) {
                             MultiTargetRangeCardView(
                                 targets = uiState.rangeCardTargets,
-                                activeTargetId = uiState.activeStageTargetId,
+                                activeTargetId = uiState.activeTargetId,
                                 isMetric = isMetric,
                                 onSelectTarget = { targetId: String -> onAction(SniperUiAction.SelectRangeCardTarget(targetId)) },
                                 onDeleteTarget = { targetId: String -> onAction(SniperUiAction.DeleteRangeCardTarget(targetId)) },

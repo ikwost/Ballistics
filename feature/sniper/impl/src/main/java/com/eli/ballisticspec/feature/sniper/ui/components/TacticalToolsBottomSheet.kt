@@ -27,8 +27,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.ballisticspec.core.model.ReticleIlluminationMode
 
@@ -54,7 +56,7 @@ fun TacticalToolsBottomSheet(
 ) {
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
-        title = "Tactical Mission Tools",
+        title = stringResource(R.string.tools_title),
         modifier = modifier
     ) {
         Column(
@@ -66,8 +68,8 @@ fun TacticalToolsBottomSheet(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             ListItem(
-                headlineContent = { Text("Monte Carlo WEZ Simulation", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("1,000-pass Weapon Employment Zone statistical hit probability") },
+                headlineContent = { Text(stringResource(R.string.tools_wez_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_wez_description)) },
                 leadingContent = { Icon(Icons.Default.Casino, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier
@@ -78,8 +80,8 @@ fun TacticalToolsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
             ListItem(
-                headlineContent = { Text("Optical Reticle Milling Ranging", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("Stadia mil-relation range estimation for known targets") },
+                headlineContent = { Text(stringResource(R.string.tools_milling_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_milling_description)) },
                 leadingContent = { Icon(Icons.Default.Straighten, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier
@@ -90,8 +92,8 @@ fun TacticalToolsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
             ListItem(
-                headlineContent = { Text("Density Altitude (DA) Inversion Tool", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("Compute true station pressure from DA and ambient temperature") },
+                headlineContent = { Text(stringResource(R.string.sniper_da_tool_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_da_description)) },
                 leadingContent = { Icon(Icons.Default.Tune, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier
@@ -102,8 +104,8 @@ fun TacticalToolsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
             ListItem(
-                headlineContent = { Text("Moving Target Speed Estimator", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("Reticle subtension stopwatch crossing speed calculator") },
+                headlineContent = { Text(stringResource(R.string.tools_moving_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_moving_description)) },
                 leadingContent = { Icon(Icons.Default.PlayArrow, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier
@@ -114,8 +116,8 @@ fun TacticalToolsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
             ListItem(
-                headlineContent = { Text("Trajectory Validation (Truing)", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("Calibrate actual velocity or BC against observed drops") },
+                headlineContent = { Text(stringResource(R.string.tools_truing_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_truing_description)) },
                 leadingContent = { Icon(Icons.Default.Tune, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier
@@ -126,8 +128,8 @@ fun TacticalToolsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
             ListItem(
-                headlineContent = { Text("Mirage & Foliage Wind Guide", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("Estimate crosswind speed from heat waves and vegetation") },
+                headlineContent = { Text(stringResource(R.string.tools_mirage_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_mirage_description)) },
                 leadingContent = { Icon(Icons.Default.Air, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier
@@ -138,8 +140,8 @@ fun TacticalToolsBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
             ListItem(
-                headlineContent = { Text("Select Scope Reticle Pattern", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("Switch between Mil-Dot, Christmas Tree, MOA Hash, BDC") },
+                headlineContent = { Text(stringResource(R.string.tools_reticle_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_reticle_description)) },
                 leadingContent = { Icon(Icons.Default.Adjust, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier
@@ -149,9 +151,18 @@ fun TacticalToolsBottomSheet(
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
 
+            val currentModeText = when (reticleIlluminationMode) {
+                ReticleIlluminationMode.OFF -> stringResource(R.string.shot_timer_chip_off)
+                ReticleIlluminationMode.RED -> stringResource(R.string.tools_illumination_red)
+                ReticleIlluminationMode.GREEN -> stringResource(R.string.tools_illumination_green)
+            }
+            val offLabel = stringResource(R.string.shot_timer_chip_off)
+            val redLabel = stringResource(R.string.tools_illumination_red)
+            val greenLabel = stringResource(R.string.tools_illumination_green)
+
             ListItem(
-                headlineContent = { Text("Cycle Reticle Illumination", fontWeight = FontWeight.SemiBold) },
-                supportingContent = { Text("Mode: ${reticleIlluminationMode.name} (Off / Red / Green)") },
+                headlineContent = { Text(stringResource(R.string.tools_illumination_title), fontWeight = FontWeight.SemiBold) },
+                supportingContent = { Text(stringResource(R.string.tools_illumination_format, currentModeText, offLabel, redLabel, greenLabel)) },
                 leadingContent = { Icon(Icons.Default.Highlight, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier

@@ -7,7 +7,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasActionSidebar
 import org.junit.Assert.assertTrue
@@ -26,7 +26,7 @@ class TargetCanvasActionSidebarTest {
     @Test
     fun calibrateMode_displaysZoomRotateCropButtons() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasActionSidebar(
                     mode = AnalysisMode.CALIBRATE_SCALE,
                     targetBitmap = dummyBitmap,
@@ -45,7 +45,7 @@ class TargetCanvasActionSidebarTest {
 
         composeTestRule.onNodeWithContentDescription("Zoom In").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Zoom Out").assertIsDisplayed()
-        composeTestRule.onNodeWithContentDescription("Rotate Photo 90Â°").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Rotate Photo 90°").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Manual Crop & Perspective").assertIsDisplayed()
     }
 
@@ -53,7 +53,7 @@ class TargetCanvasActionSidebarTest {
     fun clickZoomIn_triggersOnZoomIn() {
         var zoomInTriggered = false
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasActionSidebar(
                     mode = AnalysisMode.CALIBRATE_SCALE,
                     targetBitmap = dummyBitmap,
@@ -78,7 +78,7 @@ class TargetCanvasActionSidebarTest {
     fun clickRotate_triggersOnRotatePhoto() {
         var rotateTriggered = false
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasActionSidebar(
                     mode = AnalysisMode.CALIBRATE_SCALE,
                     targetBitmap = dummyBitmap,
@@ -95,14 +95,14 @@ class TargetCanvasActionSidebarTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Rotate Photo 90Â°").performClick()
+        composeTestRule.onNodeWithContentDescription("Rotate Photo 90°").performClick()
         assertTrue(rotateTriggered)
     }
 
     @Test
     fun whenZoomedIn_displaysResetZoomButton() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasActionSidebar(
                     mode = AnalysisMode.CALIBRATE_SCALE,
                     targetBitmap = dummyBitmap,
@@ -125,7 +125,7 @@ class TargetCanvasActionSidebarTest {
     @Test
     fun setAimPointMode_displaysUndoButton() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasActionSidebar(
                     mode = AnalysisMode.SET_AIM_POINT,
                     targetBitmap = dummyBitmap,
@@ -148,7 +148,7 @@ class TargetCanvasActionSidebarTest {
     @Test
     fun markImpactsMode_displaysUndoAndAnalyticsButtons() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasActionSidebar(
                     mode = AnalysisMode.MARK_IMPACTS,
                     targetBitmap = dummyBitmap,

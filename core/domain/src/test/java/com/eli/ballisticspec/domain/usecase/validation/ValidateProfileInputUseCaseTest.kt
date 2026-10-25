@@ -10,6 +10,23 @@ import org.junit.Test
 
 class ValidateProfileInputUseCaseTest {
 
+    @Test fun b13InternalNodePredicateUsesExactFinitePositiveUniqueInvariants() {
+        val validate = ValidateProfileInputUseCase()
+        val n = com.eli.ballisticspec.core.model.MvTempNode(15f,2800f)
+        val invalid = listOf(listOf(n,n),listOf(n,n.copy(velocityFps=2900f)),
+            listOf(n.copy(temperatureCelsius=-0f),n.copy(temperatureCelsius=0f))) +
+            listOf(Float.NaN,Float.POSITIVE_INFINITY,Float.NEGATIVE_INFINITY).flatMap { v ->
+                listOf(listOf(n.copy(temperatureCelsius=v)),listOf(n.copy(velocityFps=v)))
+            } + listOf(listOf(n.copy(velocityFps=0f)),listOf(n.copy(velocityFps=-1f)))
+        for(table in invalid) org.junit.Assert.assertFalse(validate.validateMvTempTable(table))
+        for(table in listOf(emptyList(),listOf(n),listOf(n.copy(temperatureCelsius=Float.MAX_VALUE,velocityFps=Float.MIN_VALUE),
+            n.copy(temperatureCelsius=-Float.MAX_VALUE,velocityFps=Float.MAX_VALUE)))) {
+            val before = table.toList()
+            org.junit.Assert.assertTrue(validate.validateMvTempTable(table))
+            org.junit.Assert.assertEquals(before,table)
+        }
+    }
+
     private lateinit var useCase: ValidateProfileInputUseCase
 
     @Before

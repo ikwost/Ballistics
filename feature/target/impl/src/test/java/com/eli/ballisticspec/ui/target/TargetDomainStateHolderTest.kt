@@ -3,9 +3,11 @@ package com.eli.ballisticspec.ui.target
 import app.cash.turbine.test
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.DistanceUnit
+import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.UserSettings
+import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.domain.usecase.AddTargetGroupUseCase
 import com.eli.ballisticspec.domain.usecase.AddTargetImpactUseCase
 import com.eli.ballisticspec.domain.usecase.CalculateShotGroupUseCase
@@ -27,6 +29,48 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TargetDomainStateHolderTest {
+
+    @Test
+    fun `profile calibration survives impact emission without a manual edit`() = testScope.runTest {
+        userSettingsFlow.value = UserSettings().copy(
+            scaleUnit = MeasurementUnit.CENTIMETERS,
+            distanceUnit = DistanceUnit.METERS,
+            velocityUnit = VelocityUnit.METERS_PER_SECOND
+        )
+        val profile = ShootingProfile(
+            id = "metric_profile",
+            title = "Metric rifle",
+            caliberName = "CAL_308_WIN",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Metric rifle",
+            distanceYards = 300f,
+            zeroDistanceYards = 200f,
+            distanceUnitName = "METERS",
+            velocityUnitName = "METERS_PER_SECOND",
+            velocityFps = "800",
+            unitSymbol = "cm",
+            bulletGrain = "168"
+        )
+        stateHolder.domainCalculationsFlow.test {
+            testDispatcher.scheduler.advanceUntilIdle()
+            awaitItem()
+            activeProfileFlow.value = profile
+            testDispatcher.scheduler.advanceUntilIdle()
+            val selected = awaitItem()
+            assertEquals(300f, selected.calibration.distanceValue, 0f)
+            assertEquals(200f, selected.calibration.zeroDistanceValue, 0f)
+            assertEquals("800", selected.calibration.metadata.velocityFps)
+
+            stateHolder.addImpact(0, PointF(0.5f, 0.5f))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val afterImpact = awaitItem()
+            assertEquals(300f, afterImpact.calibration.distanceValue, 0f)
+            assertEquals(200f, afterImpact.calibration.zeroDistanceValue, 0f)
+            assertEquals("800", afterImpact.calibration.metadata.velocityFps)
+            assertEquals(1, afterImpact.groups[0].impacts.size)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
 
     private val testDispatcher = StandardTestDispatcher()
     private val testScope = TestScope(testDispatcher)

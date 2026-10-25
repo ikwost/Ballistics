@@ -4,16 +4,16 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
 
 /**
- * # ðŸ“¢ `AppSnackbar`: Single Source of Truth (SSOT) Notification Catalog
+ * # 📢 `AppSnackbar`: Single Source of Truth (SSOT) Notification Catalog
  *
- * ## ðŸ§  Guidelines for AI Agents & Developers
+ * ## 🧠 Guidelines for AI Agents & Developers
  *
  * All user-facing snackbars, banner messages, and transient alerts across the entire application
  * **MUST** be registered here in this catalog under their respective feature namespace.
  *
  * ---
  *
- * ### 1. ðŸš€ How to Emit a Snackbar from a ViewModel
+ * ### 1. 🚀 How to Emit a Snackbar from a ViewModel
  * ```kotlin
  * // Inside your ViewModel:
  * messageManager.showMessage(AppSnackbar.Target.CalibrateScaleFirst)
@@ -21,7 +21,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
  * messageManager.showMessage(AppSnackbar.Common.ActionFailed(e.localizedMessage ?: "Unknown error"))
  * ```
  *
- * ### 2. âž• How to Add a New Snackbar
+ * ### 2. ➕ How to Add a New Snackbar
  * 
  * * **Static message (from `R.string`):**
  *   ```kotlin
@@ -61,10 +61,10 @@ import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
  *
  * ---
  *
- * ### 3. ðŸ›¡ï¸ Invariants & Rules for AI Agents
+ * ### 3. 🛡️ Invariants & Rules for AI Agents
  * 1. **String Resources**: All string resources (`R.string.*`) used here **must** live in `:core:common/src/main/res/values/strings.xml` (since `:core:ui` depends on `:core:common`).
  * 2. **Types & Boundaries**: Never import private feature-internal classes into `AppSnackbar.kt`. Dynamic parameters must be Kotlin primitives (`String`, `Int`, `Long`, etc.) or domain models from `:core:model`.
- * 3. **Immutability & Singletons**: Static snackbars must be `data object` subclasses implementing both `UiSnackbar(...)` and their feature sealed interface. Do not assign runtime stateful IDs to snackbar objectsâ€”the `UserMessage` envelope in `UiMessageManager` automatically assigns unique queue IDs upon emission.
+ * 3. **Immutability & Singletons**: Static snackbars must be `data object` subclasses implementing both `UiSnackbar(...)` and their feature sealed interface. Do not assign runtime stateful IDs to snackbar objects—the `UserMessage` envelope in `UiMessageManager` automatically assigns unique queue IDs upon emission.
  * 4. **Visual Types**: Always specify the semantic [SnackbarVisualType]:
  *    - `SUCCESS` $\rightarrow$ Green tactical border with checkmark icon.
  *    - `WARNING` $\rightarrow$ Amber gold border with warning triangle icon.
@@ -73,7 +73,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
  *
  * ---
  *
- * ### 4. ðŸ§ª How to Assert in Unit Tests
+ * ### 4. 🧪 How to Assert in Unit Tests
  * ```kotlin
  * viewModel.onAction(TargetAnalysisUiAction.SaveSession)
  * testDispatcher.scheduler.advanceUntilIdle()
@@ -83,7 +83,14 @@ import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
  */
 sealed interface AppSnackbar {
 
-    // ðŸŽ¯ Target Analysis Feature
+    sealed interface Sniper : AppSnackbar {
+        data object ProfileSaveFailed : UiSnackbar(
+            resId = R.string.err_profile_save_failed,
+            visualType = SnackbarVisualType.ERROR
+        ), Sniper
+    }
+
+    // 🎯 Target Analysis Feature
     sealed interface Target : AppSnackbar {
         data object CalibrateScaleFirst : UiSnackbar(
             resId = R.string.msg_calibrate_scale_first,
@@ -142,7 +149,7 @@ sealed interface AppSnackbar {
         ), Target
     }
 
-    // ðŸŽ¯ Ballistics Feature
+    // 🎯 Ballistics Feature
     sealed interface Ballistics : AppSnackbar {
         data object InvalidCustomDistance : UiSnackbar(
             resId = R.string.err_invalid_custom_distance,
@@ -155,7 +162,7 @@ sealed interface AppSnackbar {
         ), Ballistics
     }
 
-    // ðŸŽ¯ Favorites Feature
+    // 🎯 Favorites Feature
     sealed interface Favorites : AppSnackbar {
         data object FailedToLoadProfiles : UiSnackbar(
             resId = R.string.err_failed_load_profiles,
@@ -185,7 +192,7 @@ sealed interface AppSnackbar {
         ), Favorites
     }
 
-    // ðŸŽ¯ Settings Feature
+    // 🎯 Settings Feature
     sealed interface Settings : AppSnackbar {
         data object SaveFailed : UiSnackbar(
             resId = R.string.err_settings_save_failed,
@@ -198,7 +205,7 @@ sealed interface AppSnackbar {
         ), Settings
     }
 
-    // ðŸŽ¯ Shot Timer Feature
+    // 🎯 Shot Timer Feature
     sealed interface ShotTimer : AppSnackbar {
         data object SessionSaved : UiSnackbar(
             resId = R.string.shot_timer_save_success,
@@ -217,6 +224,16 @@ sealed interface AppSnackbar {
 
         data object SessionDeleteFailed : UiSnackbar(
             resId = R.string.shot_timer_delete_error,
+            visualType = SnackbarVisualType.ERROR
+        ), ShotTimer
+
+        data object RecordingStartFailed : UiSnackbar(
+            resId = R.string.shot_timer_recording_start_failed,
+            visualType = SnackbarVisualType.ERROR
+        ), ShotTimer
+
+        data object RecordingInterrupted : UiSnackbar(
+            resId = R.string.shot_timer_recording_interrupted,
             visualType = SnackbarVisualType.ERROR
         ), ShotTimer
 

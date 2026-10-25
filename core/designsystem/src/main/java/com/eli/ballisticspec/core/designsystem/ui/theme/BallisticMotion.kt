@@ -23,7 +23,7 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion.DepthSca
  * BallisticSpec Motion Design Tokens.
  *
  * Centralized, physics-based animation presets for navigation transitions,
- * content switches, and overlay entrances/exits â€” following modern
+ * content switches, and overlay entrances/exits — following modern
  * Telegram, iOS, and Material 3 Expressive motion dynamics.
  *
  * All spatial animations use tuned spring physics specs, which are interruptible,
@@ -31,24 +31,24 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion.DepthSca
  */
 object BallisticMotion {
 
-    /** Parallax divisor â€” outgoing screen slides 33% of its width. */
+    /** Parallax divisor — outgoing screen slides 33% of its width. */
     const val ParallaxDivisor: Int = 3
 
     /** Depth scale factor for outgoing screens during layered navigation (0.95 = subtle depth recede). */
     const val DepthScale: Float = 0.95f
 
-    // â”€â”€ Motion Physics Tuning Constants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Motion Physics Tuning Constants ────────────────────────────────
 
     /** Default spatial stiffness for responsive screen transitions and drawer animations. */
     const val DefaultSpatialStiffness: Float = 380f
 
-    /** Default spatial damping ratio â€” elastic overshoot & settling for visible screen bounce (+30% bounce). */
+    /** Default spatial damping ratio — elastic overshoot & settling for visible screen bounce (+30% bounce). */
     const val DefaultSpatialDampingRatio: Float = 0.70f
 
     /** Fast spatial stiffness for dismissals and responsive springs. */
     const val FastSpatialStiffness: Float = 950f
 
-    /** Damping ratio for fast spatial transitions â€” critically damped to eliminate bounce. */
+    /** Damping ratio for fast spatial transitions — critically damped to eliminate bounce. */
     const val FastSpatialDampingRatio: Float = 1.0f
 
     /** Stiffness for ambient / full-screen slow transitions. */
@@ -57,18 +57,18 @@ object BallisticMotion {
     /** Damping ratio for slow ambient transitions. */
     const val SlowSpatialDampingRatio: Float = 1.0f
 
-    /** Stiffness for alpha/fade effects â€” harmonized with the spatial slide duration. */
+    /** Stiffness for alpha/fade effects — harmonized with the spatial slide duration. */
     const val EffectsStiffness: Float = 500f
 
     /** Damping ratio for alpha/fade effects. */
     const val EffectsDampingRatio: Float = 1.0f
 
-    // â”€â”€ Telegram & Modern iOS Physics Presets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Telegram & Modern iOS Physics Presets ──────────────────────────
 
     /** Telegram/iOS snappy spatial stiffness for screen transitions and drawer animations. */
     const val TelegramSpatialStiffness: Float = 380f
 
-    /** Telegram/iOS spatial damping ratio â€” elastic overshoot & settling for visible screen bounce (+30% bounce). */
+    /** Telegram/iOS spatial damping ratio — elastic overshoot & settling for visible screen bounce (+30% bounce). */
     const val TelegramSpatialDampingRatio: Float = 0.70f
 
     /** Telegram-style tactile bouncy stiffness for press feedback, pops, and badges. */
@@ -83,7 +83,7 @@ object BallisticMotion {
     /** Velvet deceleration damping ratio. */
     const val TelegramDecelDampingRatio: Float = 1.0f
 
-    // â”€â”€ Spring Specification Factories â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Spring Specification Factories ────────────────────────────────
 
     /**
      * Standard navigation spring for spatial movements (slide/offset).
@@ -188,7 +188,7 @@ object BallisticMotion {
         stiffness = EffectsStiffness
     )
 
-    // â”€â”€ Navigation Transitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Navigation Transitions ───────────────────────────────────────
 
     /**
      * Standard forward (push) navigation:
@@ -299,7 +299,7 @@ object BallisticMotion {
         return transform
     }
 
-    // â”€â”€ Overlay / Modal Transitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Overlay / Modal Transitions ──────────────────────────────────
 
     /**
      * Scale-and-pop entrance for modals and dialog cards.
@@ -393,7 +393,7 @@ object BallisticMotion {
         easing = FastOutSlowInEasing
     )
 
-    // â”€â”€ Drawer Navigation Transitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Drawer Navigation Transitions ─────────────────────────────────
 
     /**
      * Drawer Synchronized Reveal Navigation Transition:
@@ -414,7 +414,7 @@ object BallisticMotion {
     fun drawerDissolveAndSlide(isRtl: Boolean = false): ContentTransform = drawerCurtainReveal(isRtl)
     fun drawerTrailingReveal(isRtl: Boolean = false): ContentTransform = drawerCurtainReveal(isRtl)
 
-    // â”€â”€ Utility Transitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Utility Transitions ──────────────────────────────────────────
 
     /**
      * Shared Axis X transition: ideal for switching between top-level peer tabs or drawer destinations.

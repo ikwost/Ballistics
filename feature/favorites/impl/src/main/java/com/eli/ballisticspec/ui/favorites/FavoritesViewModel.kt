@@ -8,6 +8,8 @@ import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.UiMessageManager
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.CancellationException
+import com.eli.ballisticspec.core.model.ShootingProfile
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,6 +29,8 @@ class FavoritesViewModel(
 
     private val isRefreshing = MutableStateFlow(false)
     private val retryTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    private val appliedProfile = MutableStateFlow<ShootingProfile?>(null)
+    private val deleteRetryOwnership = ProfileDeleteRetryOwnership()
     val messageManager = UiMessageManager()
 
     val uiState: StateFlow<FavoritesUiState> = retryTrigger
@@ -35,13 +39,17 @@ class FavoritesViewModel(
             combine(
                 useCases.getFavorites(),
                 isRefreshing,
-                messageManager.messages
-            ) { profiles, refreshing, messages ->
+                messageManager.messages,
+                appliedProfile,
+                deleteRetryOwnership.retryId
+            ) { profiles, refreshing, messages, applied, deleteRetryId ->
                 val activeProfileId = profiles.firstOrNull { it.isActive }?.id
                 FavoritesUiState.Loaded(
                     profiles = profiles.toImmutableList(),
                     activeProfileId = activeProfileId,
                     isRefreshing = refreshing,
+                    appliedProfile = applied,
+                    deleteRetryProfileId = deleteRetryId,
                     userMessages = messages.toImmutableList()
                 ) as FavoritesUiState
             }
@@ -56,26 +64,30 @@ class FavoritesViewModel(
     fun onAction(action: FavoritesUiAction) {
         when (action) {
             is FavoritesUiAction.SelectProfile -> {
+                appliedProfile.value = null
                 viewModelScope.launch {
                     try {
-                        useCases.selectActiveProfile(action.profile)
-                        messageManager.showMessage(AppSnackbar.Favorites.ProfileApplied(action.profile.title))
+                        when (useCases.selectActiveProfile(action.profile)) {
+                            is Result.Success -> {
+                                deleteRetryOwnership.selectionSucceeded()
+                                appliedProfile.value = action.profile
+                                messageManager.showMessage(AppSnackbar.Favorites.ProfileApplied(action.profile.title))
+                            }
+                            is Result.Error -> messageManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles)
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
                     } catch (_: Exception) {
                         messageManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles)
                     }
                 }
             }
             is FavoritesUiAction.DeleteProfile -> {
-                viewModelScope.launch {
-                    try {
-                        val result = useCases.deleteFavoriteProfile(action.id)
-                        if (result is Result.Error) {
-                            messageManager.showMessage(AppSnackbar.Favorites.FailedToDeleteProfile)
-                        }
-                    } catch (_: Exception) {
-                        messageManager.showMessage(AppSnackbar.Favorites.FailedToDeleteProfile)
-                    }
-                }
+                deleteProfile(action.id)
+            }
+            FavoritesUiAction.RetryDelete -> deleteRetryOwnership.retryId.value?.let(::deleteProfile)
+            is FavoritesUiAction.ProfileAppliedConsumed -> {
+                if (appliedProfile.value?.id == action.profileId) appliedProfile.value = null
             }
             is FavoritesUiAction.Refresh -> {
                 viewModelScope.launch {
@@ -92,6 +104,21 @@ class FavoritesViewModel(
             }
             is FavoritesUiAction.MessageConsumed -> {
                 messageManager.onMessageConsumed(action.messageId)
+            }
+        }
+    }
+
+    private fun deleteProfile(id: String) {
+        appliedProfile.value = null
+        viewModelScope.launch {
+            try {
+                if (deleteRetryOwnership.delete(id, useCases.deleteFavoriteProfile) is Result.Error) {
+                    messageManager.showMessage(AppSnackbar.Favorites.FailedToDeleteProfile)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                messageManager.showMessage(AppSnackbar.Favorites.FailedToDeleteProfile)
             }
         }
     }

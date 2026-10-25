@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -43,16 +45,16 @@ fun TransonicWarningBanner(
         when (transonicState) {
             TransonicState.TRANSONIC -> {
                 BallisticSpecNoticeBanner(
-                    title = "TRANSONIC BOUNDARY Â· Mach ${"%.2f".format(mach)}",
-                    subtitle = "Destabilization risk: center of pressure shift & shockwaves",
+                    title = stringResource(R.string.sniper_transonic_title_format, "%.2f".format(mach)),
+                    subtitle = stringResource(R.string.sniper_transonic_description),
                     icon = BallisticIcons.Warning,
                     variant = BallisticSpecNoticeBannerVariant.WARNING
                 )
             }
             TransonicState.SUBSONIC -> {
                 BallisticSpecNoticeBanner(
-                    title = "SUBSONIC FLIGHT Â· Mach ${"%.2f".format(mach)}",
-                    subtitle = "Severe bullet drop & extreme crosswind deflection",
+                    title = stringResource(R.string.sniper_subsonic_title_format, "%.2f".format(mach)),
+                    subtitle = stringResource(R.string.sniper_subsonic_description),
                     icon = BallisticIcons.Warning,
                     variant = BallisticSpecNoticeBannerVariant.ERROR
                 )

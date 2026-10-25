@@ -12,6 +12,7 @@ import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.model.getOrNull
 import com.eli.ballisticspec.domain.mapper.applyToCalibration
+import com.eli.ballisticspec.domain.mapper.withDisplayUnits
 import com.eli.ballisticspec.domain.usecase.AddTargetGroupUseCase
 import com.eli.ballisticspec.domain.usecase.AddTargetImpactUseCase
 import com.eli.ballisticspec.domain.usecase.CalculateShotGroupUseCase
@@ -68,6 +69,9 @@ internal class TargetDomainStateHolder(
     @Volatile
     private var lastAppliedProfile: ShootingProfile? = null
 
+    @Volatile
+    private var lastUnitSettings: TargetUnitPreferencesSnapshot? = null
+
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
@@ -87,24 +91,31 @@ internal class TargetDomainStateHolder(
         activeProfileFlow,
         unitSettingsFlow
     ) { domain, activeProfile, unitSettings ->
+        lastUnitSettings = unitSettings
         val baseCalibration = if (activeProfile != null) {
             if (activeProfile != lastAppliedProfile) {
+                // Adopt the selected profile into the state that subsequent impact and
+                // calibration edits read. Applying it only to this calculation would
+                // lose the profile on the next domainState emission.
+                domainState.update { current ->
+                    current.copy(calibration = activeProfile.applyToCalibration(current.calibration))
+                }
                 lastAppliedProfile = activeProfile
-                activeProfile.applyToCalibration(domain.calibration)
+                domainState.value.calibration
             } else {
-                domain.calibration.copy(
-                    unit = unitSettings.scaleUnit,
-                    distanceUnit = unitSettings.distanceUnit,
-                    velocityUnit = unitSettings.velocityUnit
+                domain.calibration.withDisplayUnits(
+                    unitSettings.scaleUnit,
+                    unitSettings.distanceUnit,
+                    unitSettings.velocityUnit
                 )
             }
         } else {
             lastAppliedProfile = null
-            domain.calibration.copy(
-                unit = unitSettings.scaleUnit,
-                distanceUnit = unitSettings.distanceUnit,
-                velocityUnit = unitSettings.velocityUnit,
-                turretIncrement = unitSettings.turretIncrement
+            domain.calibration.withDisplayUnits(
+                unitSettings.scaleUnit,
+                unitSettings.distanceUnit,
+                unitSettings.velocityUnit,
+                unitSettings.turretIncrement
             )
         }
 
@@ -137,6 +148,11 @@ internal class TargetDomainStateHolder(
                 } else current
             }
         }
+    }
+
+    /** Accepted byte-for-byte persistence changes location without reinitializing the image. */
+    internal fun promoteTargetImageCopy(uriString: String) {
+        domainState.update { it.copy(targetImageUri = uriString) }
     }
 
     fun setTargetImageUri(uriString: String?) {
@@ -191,7 +207,12 @@ internal class TargetDomainStateHolder(
 
     fun updateCalibration(updater: (TargetCalibration) -> TargetCalibration) {
         domainState.update { current ->
-            current.copy(calibration = updater(current.calibration))
+            val normalized = lastUnitSettings?.let { units ->
+                current.calibration.withDisplayUnits(
+                    units.scaleUnit, units.distanceUnit, units.velocityUnit, units.turretIncrement
+                )
+            } ?: current.calibration
+            current.copy(calibration = updater(normalized))
         }
     }
 

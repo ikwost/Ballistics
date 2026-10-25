@@ -31,14 +31,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.core.model.TargetMillingPreset
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -56,38 +59,36 @@ fun TargetMillingDialog(
     var isMilUnit by remember { mutableStateOf(true) }
     var measuredSubtension by remember { mutableFloatStateOf(1.5f) }
 
-    val effectiveHeightCm = if (isCustom) {
-        customHeightCmText.toFloatOrNull() ?: 76.2f
-    } else {
-        selectedPreset.heightCm
-    }
-
-    // Mil-Relation formula: Range (m) = (Height in cm * 10) / MIL
-    // MOA formula: Range (m) = (Height in cm * 34.3775) / MOA
-    val calculatedRangeMeters = if (measuredSubtension > 0.05f) {
-        if (isMilUnit) {
-            (effectiveHeightCm * 10f) / measuredSubtension
-        } else {
-            (effectiveHeightCm * 34.3775f) / measuredSubtension
-        }
-    } else {
-        0.0f
-    }
+    val calculatedRangeMeters = calculateTargetMillingRange(
+        customHeightCmText, isCustom, selectedPreset.heightCm, measuredSubtension, isMilUnit
+    )
 
     val calculatedRangeYards = calculatedRangeMeters * 1.09361f
 
+
+    fun roundedRangeLabel(value: Float, promotedValue: Double = value.toDouble()): String {
+        if (!calculatedRangeMeters.isFinite() || calculatedRangeMeters <= 0f) return "—"
+        return if (value.isFinite() && value.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()) {
+            value.roundToInt().toString()
+        } else {
+            String.format(Locale.US, "%.3e", promotedValue)
+        }
+    }
+    val metersLabel = roundedRangeLabel(calculatedRangeMeters)
+    val yardsLabel = roundedRangeLabel(calculatedRangeYards, calculatedRangeMeters.toDouble() * 1.09361)
+
     BallisticSpecDialog(
         onDismissRequest = onDismissRequest,
-        title = "Optical Reticle Milling Ranging",
+        title = stringResource(R.string.tools_milling_title),
         icon = BallisticIcons.Target,
-        confirmText = "Engage Range",
+        confirmText = stringResource(R.string.milling_engage_range),
         onConfirm = {
-            if (calculatedRangeMeters > 10f) {
+            if (calculatedRangeMeters.isFinite() && calculatedRangeMeters > 10f) {
                 onApplyRange(calculatedRangeMeters)
             }
             onDismissRequest()
         },
-        dismissText = "Cancel",
+        dismissText = stringResource(R.string.cancel),
         onDismiss = onDismissRequest,
         modifier = modifier
     ) {
@@ -99,7 +100,7 @@ fun TargetMillingDialog(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                text = "Select Known Target Dimensions:",
+                text = stringResource(R.string.milling_select_dimensions),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -111,20 +112,29 @@ fun TargetMillingDialog(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 items(presets) { preset ->
+                    val presetName = when (preset.id) {
+                        "ipsc_full" -> stringResource(R.string.milling_preset_ipsc_full)
+                        "ipsc_a" -> stringResource(R.string.milling_preset_ipsc_a)
+                        "gong_12" -> stringResource(R.string.milling_preset_gong_12)
+                        "gong_10" -> stringResource(R.string.milling_preset_gong_10)
+                        "nato_e" -> stringResource(R.string.milling_preset_nato_e)
+                        "tank_trap" -> stringResource(R.string.milling_preset_tank_trap)
+                        else -> preset.name
+                    }
                     FilterChip(
                         selected = !isCustom && selectedPreset.id == preset.id,
                         onClick = {
                             isCustom = false
                             selectedPreset = preset
                         },
-                        label = { Text(preset.name, style = MaterialTheme.typography.labelSmall) }
+                        label = { Text(presetName, style = MaterialTheme.typography.labelSmall) }
                     )
                 }
                 item {
                     FilterChip(
                         selected = isCustom,
                         onClick = { isCustom = true },
-                        label = { Text("Custom", style = MaterialTheme.typography.labelSmall) }
+                        label = { Text(stringResource(R.string.shot_timer_tab_custom), style = MaterialTheme.typography.labelSmall) }
                     )
                 }
             }
@@ -133,14 +143,19 @@ fun TargetMillingDialog(
                 OutlinedTextField(
                     value = customHeightCmText,
                     onValueChange = { customHeightCmText = it },
-                    label = { Text("Target Height (cm)") },
+                    label = { Text(stringResource(R.string.milling_target_height)) },
                     shape = MaterialTheme.shapes.small,
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
             } else {
                 Text(
-                    text = "Height: ${"%.1f".format(selectedPreset.heightCm)} cm (${"%.1f".format(selectedPreset.heightInches)}\") | Width: ${"%.1f".format(selectedPreset.widthCm)} cm",
+                    text = stringResource(
+                        R.string.milling_dimensions_format,
+                        "%.1f".format(selectedPreset.heightCm),
+                        "%.1f".format(selectedPreset.heightInches),
+                        "%.1f".format(selectedPreset.widthCm)
+                    ),
                     style = MaterialTheme.typography.bodySmall.withTabularDigits(),
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold
@@ -154,7 +169,7 @@ fun TargetMillingDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Measured Reticle Subtension:",
+                    text = stringResource(R.string.milling_measured_subtension),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -182,7 +197,7 @@ fun TargetMillingDialog(
                 FilledTonalIconButton(
                     onClick = { measuredSubtension = (measuredSubtension - 0.1f).coerceAtLeast(0.1f) }
                 ) {
-                    Icon(Icons.Default.Remove, contentDescription = "Decrease Subtension")
+                    Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.milling_decrease_subtension_cd))
                 }
 
                 Spacer(modifier = Modifier.width(16.dp))
@@ -200,7 +215,7 @@ fun TargetMillingDialog(
                 FilledTonalIconButton(
                     onClick = { measuredSubtension = (measuredSubtension + 0.1f).coerceAtMost(if (isMilUnit) 15.0f else 50.0f) }
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "Increase Subtension")
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.milling_increase_subtension_cd))
                 }
             }
 
@@ -223,16 +238,16 @@ fun TargetMillingDialog(
                         .padding(12.dp)
                 ) {
                     Text(
-                        text = "ESTIMATED TARGET DISTANCE",
+                        text = stringResource(R.string.milling_estimated_distance),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     val distDisplay = if (isMetricPreferred) {
-                        "${calculatedRangeMeters.roundToInt()}m (${calculatedRangeYards.roundToInt()} yd)"
+                        "${metersLabel}m (${yardsLabel} yd)"
                     } else {
-                        "${calculatedRangeYards.roundToInt()} yd (${calculatedRangeMeters.roundToInt()} m)"
+                        "${yardsLabel} yd (${metersLabel} m)"
                     }
                     Text(
                         text = distDisplay,
@@ -247,3 +262,30 @@ fun TargetMillingDialog(
     }
 }
 
+
+internal fun calculateTargetMillingRange(
+    customHeightCmText: String,
+    isCustom: Boolean,
+    presetHeightCm: Float,
+    measuredSubtension: Float,
+    isMilUnit: Boolean
+): Float {
+    val effectiveHeightCm = if (isCustom) customHeightCmText.toDoubleOrNull() else presetHeightCm.toDouble()
+    if (effectiveHeightCm == null || !effectiveHeightCm.isFinite() || effectiveHeightCm <= 0.0 ||
+        !measuredSubtension.isFinite() || measuredSubtension <= 0.05f
+    ) return Float.NaN
+
+    // Retain the declared MIL and rounded MOA angular relations in metres.
+    val numerator = effectiveHeightCm * if (isMilUnit) 10.0 else 34.3775
+    if (!numerator.isFinite() || numerator <= 0.0) return Float.NaN
+    val rangeMeters = numerator / measuredSubtension.toDouble()
+    if (!rangeMeters.isFinite() || rangeMeters <= 0.0) return Float.NaN
+    val representedMeters = rangeMeters.toFloat()
+    if (!representedMeters.isFinite() || representedMeters <= 0f) return Float.NaN
+    if (!isCustom) {
+        // Preserve ordinary stored-preset Float arithmetic after validation; promote unsafe intermediates.
+        val presetRangeMeters = (presetHeightCm * if (isMilUnit) 10f else 34.3775f) / measuredSubtension
+        if (presetRangeMeters.isFinite() && presetRangeMeters > 0f) return presetRangeMeters
+    }
+    return representedMeters
+}

@@ -27,7 +27,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecEmptyState
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 @Composable
 fun TargetCanvasEmptyState(
@@ -154,7 +154,7 @@ fun TargetCanvasEmptyState(
 @Preview(showBackground = true)
 @Composable
 private fun TargetCanvasEmptyStatePreview() {
-    TestAiTheme {
+    BallisticSpecTheme {
         TargetCanvasEmptyState(
             onLaunchMlKitScanner = {},
             onPickGalleryPhoto = {},

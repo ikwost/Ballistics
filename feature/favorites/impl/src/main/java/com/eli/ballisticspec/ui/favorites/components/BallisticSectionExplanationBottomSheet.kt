@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheet
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.designsystem.ui.util.UiText
 
 data class BallisticSpecSectionParamInfoItem(
@@ -100,7 +100,7 @@ fun BallisticSpecSectionExplanationBottomSheet(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSectionExplanationBottomSheetLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecSectionExplanationBottomSheet(
             title = "Profile Identity Info",
             items = listOf(
@@ -117,7 +117,7 @@ private fun BallisticSpecSectionExplanationBottomSheetLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSectionExplanationBottomSheetDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecSectionExplanationBottomSheet(
             title = "Profile Identity Info",
             items = listOf(

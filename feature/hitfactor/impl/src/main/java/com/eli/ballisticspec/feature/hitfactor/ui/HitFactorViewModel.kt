@@ -14,6 +14,8 @@ private fun roundToTwoDecimals(value: Double): Double {
     return (value * 100.0).roundToLong() / 100.0
 }
 
+private fun Int.incrementScoreCounter(): Int = if (this == Int.MAX_VALUE) this else this + 1
+
 class HitFactorViewModel(
     private val useCases: HitFactorUseCases
 ) : ViewModel() {
@@ -28,7 +30,8 @@ class HitFactorViewModel(
     ) {
         if (_uiState.value is HitFactorUiState.Ready) return
 
-        val normalizedTime = if (initialTimeSeconds > 0.0) roundToTwoDecimals(initialTimeSeconds) else 5.00
+        val timerTime = initialTimeSeconds.takeIf { it.isFinite() && it > 0.0 }
+        val normalizedTime = timerTime?.let { roundToTwoDecimals(it.coerceIn(0.01, 999.99)) } ?: 5.00
         val initialScore = useCases.calculateHitFactor(
             powerFactor = ScoringPowerFactor.MINOR,
             aHits = initialShotsCount,
@@ -45,7 +48,7 @@ class HitFactorViewModel(
             score = initialScore,
             rawTimeString = String.format(Locale.US, "%.2f", normalizedTime),
             initialShotsCount = initialShotsCount,
-            initialTimerSeconds = if (initialTimeSeconds > 0.0) roundToTwoDecimals(initialTimeSeconds) else null,
+            initialTimerSeconds = timerTime?.let { normalizedTime },
             sessionId = sessionId,
             tacticalAnalysis = tactical,
             isTacticalExpanded = false
@@ -60,7 +63,8 @@ class HitFactorViewModel(
                 updateScore(currentState, currentState.score.copy(powerFactor = action.powerFactor))
             }
             is HitFactorUiAction.SetStageTime -> {
-                val clamped = maxOf(0.01, minOf(999.99, roundToTwoDecimals(action.timeSeconds)))
+                if (!action.timeSeconds.isFinite()) return
+                val clamped = roundToTwoDecimals(action.timeSeconds.coerceIn(0.01, 999.99))
                 _uiState.update {
                     currentState.copy(
                         score = recalculateScore(currentState.score.copy(stageTimeSeconds = clamped)),
@@ -71,7 +75,7 @@ class HitFactorViewModel(
             }
             is HitFactorUiAction.SetRawTimeString -> {
                 val parsed = action.rawString.replace(',', '.').toDoubleOrNull()
-                val updatedTime = if (parsed != null && parsed >= 0.0) {
+                val updatedTime = if (parsed != null && parsed.isFinite() && parsed >= 0.0) {
                     roundToTwoDecimals(parsed.coerceIn(0.0, 999.99))
                 } else {
                     currentState.score.stageTimeSeconds
@@ -85,7 +89,7 @@ class HitFactorViewModel(
                 }
             }
             is HitFactorUiAction.IncrementA -> {
-                updateScore(currentState, currentState.score.copy(aHits = currentState.score.aHits + 1))
+                updateScore(currentState, currentState.score.copy(aHits = currentState.score.aHits.incrementScoreCounter()))
             }
             is HitFactorUiAction.DecrementA -> {
                 if (currentState.score.aHits > 0) {
@@ -93,7 +97,7 @@ class HitFactorViewModel(
                 }
             }
             is HitFactorUiAction.IncrementC -> {
-                updateScore(currentState, currentState.score.copy(cHits = currentState.score.cHits + 1))
+                updateScore(currentState, currentState.score.copy(cHits = currentState.score.cHits.incrementScoreCounter()))
             }
             is HitFactorUiAction.DecrementC -> {
                 if (currentState.score.cHits > 0) {
@@ -101,7 +105,7 @@ class HitFactorViewModel(
                 }
             }
             is HitFactorUiAction.IncrementD -> {
-                updateScore(currentState, currentState.score.copy(dHits = currentState.score.dHits + 1))
+                updateScore(currentState, currentState.score.copy(dHits = currentState.score.dHits.incrementScoreCounter()))
             }
             is HitFactorUiAction.DecrementD -> {
                 if (currentState.score.dHits > 0) {
@@ -109,7 +113,7 @@ class HitFactorViewModel(
                 }
             }
             is HitFactorUiAction.IncrementMiss -> {
-                updateScore(currentState, currentState.score.copy(misses = currentState.score.misses + 1))
+                updateScore(currentState, currentState.score.copy(misses = currentState.score.misses.incrementScoreCounter()))
             }
             is HitFactorUiAction.DecrementMiss -> {
                 if (currentState.score.misses > 0) {
@@ -117,7 +121,7 @@ class HitFactorViewModel(
                 }
             }
             is HitFactorUiAction.IncrementNoShoot -> {
-                updateScore(currentState, currentState.score.copy(noShoots = currentState.score.noShoots + 1))
+                updateScore(currentState, currentState.score.copy(noShoots = currentState.score.noShoots.incrementScoreCounter()))
             }
             is HitFactorUiAction.DecrementNoShoot -> {
                 if (currentState.score.noShoots > 0) {
@@ -125,7 +129,7 @@ class HitFactorViewModel(
                 }
             }
             is HitFactorUiAction.IncrementProcedural -> {
-                updateScore(currentState, currentState.score.copy(procedurals = currentState.score.procedurals + 1))
+                updateScore(currentState, currentState.score.copy(procedurals = currentState.score.procedurals.incrementScoreCounter()))
             }
             is HitFactorUiAction.DecrementProcedural -> {
                 if (currentState.score.procedurals > 0) {

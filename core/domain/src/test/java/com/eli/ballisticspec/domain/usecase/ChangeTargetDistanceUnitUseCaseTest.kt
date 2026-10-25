@@ -116,6 +116,38 @@ class ChangeTargetDistanceUnitUseCaseTest {
     }
 
     @Test
+    fun `changing yards to metres preserves physical calibration and profile distances`() = runTest {
+        activeSessionRepository.updateCalibration(
+            TargetCalibration(distanceUnit = DistanceUnit.YARDS, distanceValue = 100f, zeroDistanceValue = 100f)
+        )
+        targetRepository.setActiveShootingProfile(
+            ShootingProfile(
+                id = "physical-distance",
+                title = "Physical distance",
+                distanceYards = 100f,
+                caliberName = "CAL_308_WIN",
+                unitSymbol = MeasurementUnit.INCHES.symbol,
+                turretIncrementName = "MOA_QUARTER",
+                rifleName = "Rifle",
+                bulletGrain = "175",
+                velocityFps = "2600",
+                distanceUnitName = DistanceUnit.YARDS.name,
+                zeroDistanceYards = 100f
+            )
+        )
+
+        useCase(DistanceUnit.METERS)
+
+        val calibration = activeSessionRepository.activeCalibration.value
+        assertEquals(91.44f, calibration.distanceValue, 0.001f)
+        assertEquals(91.44f, calibration.zeroDistanceValue, 0.001f)
+        val profile = targetRepository.activeProfile.value!!
+        assertEquals(91.44f, profile.distanceYards, 0.001f)
+        assertEquals(91.44f, profile.zeroDistanceYards, 0.001f)
+        assertEquals(DistanceUnit.METERS.name, profile.distanceUnitName)
+    }
+
+    @Test
     fun `invoke with YARDS updates calibration and user settings distanceUnit`() = runTest {
         useCase(DistanceUnit.YARDS)
 

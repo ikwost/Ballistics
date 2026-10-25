@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.pulseBeacon
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Universal Empty State Screen Placeholder.
@@ -103,7 +103,7 @@ fun BallisticSpecEmptyState(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecEmptyStateLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecEmptyState(
             title = "No Profiles Saved",
             subtitle = "Create your first shooting profile to store ballistic data and zeroing setups.",
@@ -118,7 +118,7 @@ private fun BallisticSpecEmptyStateLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecEmptyStateDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecEmptyState(
             title = "No Profiles Saved",
             subtitle = "Create your first shooting profile to store ballistic data and zeroing setups.",

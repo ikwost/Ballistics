@@ -9,7 +9,6 @@ import com.eli.ballisticspec.core.model.MeasurementUnit
 class ChangeTargetMeasurementUnitUseCase(
     private val updateUnitPreferences: UpdateUnitPreferencesUseCase
 ) {
-    suspend operator fun invoke(unit: MeasurementUnit) {
+    suspend operator fun invoke(unit: MeasurementUnit) =
         updateUnitPreferences { it.copy(scaleUnit = unit) }
-    }
 }

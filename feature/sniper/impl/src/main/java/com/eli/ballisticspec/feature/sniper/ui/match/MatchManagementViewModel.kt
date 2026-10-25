@@ -37,7 +37,10 @@ class MatchManagementViewModel(
         if (userSettingsRepository != null) {
             viewModelScope.launch {
                 userSettingsRepository.userSettings.collect { settings ->
-                    _uiState.update { it.copy(isMetric = settings.unitPreferences.isMetricDistance) }
+                    _uiState.update { it.copy(
+                        isMetric = settings.unitPreferences.isMetricDistance,
+                        windSpeedUnit = settings.unitPreferences.windSpeedUnit
+                    ) }
                 }
             }
         }
@@ -126,7 +129,7 @@ class MatchManagementViewModel(
                     val defaultCard = TargetCard(
                         id = UUID.randomUUID().toString(),
                         stageId = stageId,
-                        cardName = "DOPE Card"
+                        cardName = action.defaultCardName
                     )
                     sectorRepository.saveTargetCard(defaultCard)
 

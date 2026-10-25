@@ -37,7 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 enum class BallisticSpecButtonVariant {
     PRIMARY,
@@ -269,7 +269,7 @@ fun BallisticSpecIconButton(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecButtonLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Row(modifier = Modifier.padding(16.dp)) {
             BallisticSpecButton(onClick = {}, text = "Save Profile", variant = BallisticSpecButtonVariant.PRIMARY)
             Spacer(modifier = Modifier.width(8.dp))
@@ -281,7 +281,7 @@ private fun BallisticSpecButtonLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecButtonDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Row(modifier = Modifier.padding(16.dp)) {
             BallisticSpecButton(onClick = {}, text = "Save Profile", variant = BallisticSpecButtonVariant.PRIMARY)
             Spacer(modifier = Modifier.width(8.dp))

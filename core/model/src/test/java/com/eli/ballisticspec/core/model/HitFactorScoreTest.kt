@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.core.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HitFactorScoreTest {
@@ -128,5 +129,68 @@ class HitFactorScoreTest {
         assertEquals(156.0 / 32.00, score.hitFactor, 0.0001)
         // Major C to A is 1 pt: 1.0 / 4.8750 = ~0.205s
         assertEquals(1.0 / 4.8750, score.cToABreakEvenTimeSeconds, 0.0001)
+    }
+
+    @Test
+    fun `major and minor nominal hit values retain calculator penalty policy`() {
+        val major = HitFactorScore(
+            powerFactor = ScoringPowerFactor.MAJOR,
+            aHits = 5, cHits = 1, dHits = 1,
+            misses = 1, noShoots = 1, procedurals = 1,
+            stageTimeSeconds = 2.0
+        )
+        val minor = major.copy(powerFactor = ScoringPowerFactor.MINOR)
+
+        assertEquals(31, major.grossPoints)
+        assertEquals(29, minor.grossPoints)
+        assertEquals(30, major.totalPenalties)
+        assertEquals(1, major.rawPoints)
+        assertEquals(0, minor.rawPoints)
+        assertEquals(.5, major.hitFactor, 1e-12)
+        assertEquals(0.0, minor.hitFactor, 1e-12)
+    }
+
+    @Test
+    fun `large miss penalty cannot wrap into positive raw points`() {
+        val score = HitFactorScore(misses = 214_748_365, stageTimeSeconds = 2.0)
+
+        // 214,748,365 × 10 exceeds Int.MAX_VALUE; the public Int display caps.
+        assertEquals(Int.MAX_VALUE, score.totalPenalties)
+        assertEquals(0, score.rawPoints)
+        assertEquals(0.0, score.hitFactor, 0.0)
+        assertEquals(0.0, score.pointsPercentage, 0.0)
+        assertEquals(0.0, score.accuracyPercentage, 0.0)
+    }
+
+    @Test
+    fun `large gross and penalty values subtract before public Int caps`() {
+        val hits = 500_000_000
+        val misses = 249_999_999
+        val score = HitFactorScore(aHits = hits, misses = misses, stageTimeSeconds = 2.0)
+        val exactShots = hits.toLong() + misses
+
+        // Gross 2,500,000,000 − penalty 2,499,999,990 = 10 exact points.
+        assertEquals(Int.MAX_VALUE, score.grossPoints)
+        assertEquals(Int.MAX_VALUE, score.totalPenalties)
+        assertEquals(10, score.rawPoints)
+        assertEquals(Int.MAX_VALUE, score.maxPossiblePoints)
+        assertEquals(5.0, score.hitFactor, 1e-12)
+        assertEquals(hits.toDouble() / exactShots * 100.0, score.accuracyPercentage, 1e-12)
+        assertEquals(10.0 / (exactShots * 5L) * 100.0, score.pointsPercentage, 1e-12)
+    }
+
+    @Test
+    fun `count totals cap instead of becoming negative and factor retains full precision`() {
+        val score = HitFactorScore(aHits = Int.MAX_VALUE, cHits = 1, stageTimeSeconds = 2.0)
+        val exactGross = Int.MAX_VALUE.toLong() * 5L + 3L
+
+        assertEquals(Int.MAX_VALUE, score.totalHits)
+        assertEquals(Int.MAX_VALUE, score.totalShots)
+        assertEquals(Int.MAX_VALUE, score.grossPoints)
+        assertEquals(Int.MAX_VALUE, score.rawPoints)
+        assertEquals(Int.MAX_VALUE, score.maxPossiblePoints)
+        assertEquals(exactGross / 2.0, score.hitFactor, 1e-6)
+        assertEquals(100.0, score.accuracyPercentage, 1e-12)
+        assertTrue(score.pointsPercentage in 0.0..100.0)
     }
 }

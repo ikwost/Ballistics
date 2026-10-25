@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Tactical selection chip composable with active highlights, bouncy tactile feedback, and haptics.
@@ -137,7 +137,7 @@ fun BallisticSpecDropdownChip(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecChipLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Row(modifier = Modifier.padding(16.dp)) {
             BallisticSpecChip(label = "100m", onClick = {}, isSelected = true)
             Spacer(modifier = Modifier.width(8.dp))
@@ -149,7 +149,7 @@ private fun BallisticSpecChipLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecChipDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Row(modifier = Modifier.padding(16.dp)) {
             BallisticSpecChip(label = "100m", onClick = {}, isSelected = true)
             Spacer(modifier = Modifier.width(8.dp))

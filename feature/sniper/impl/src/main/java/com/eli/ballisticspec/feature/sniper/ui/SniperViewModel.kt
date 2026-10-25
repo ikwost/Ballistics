@@ -1,5 +1,8 @@
 package com.eli.ballisticspec.feature.sniper.ui
 
+import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.util.UiText
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.ballisticspec.core.model.DataError
@@ -9,6 +12,9 @@ import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.ZeroConditions
 import com.eli.ballisticspec.core.model.dragModel
+import com.eli.ballisticspec.core.model.zeroParameters
+import com.eli.ballisticspec.core.model.VelocityUnit
+import com.eli.ballisticspec.core.model.velocityUnit
 import com.eli.ballisticspec.domain.ble.BlePeripheralRepository
 import com.eli.ballisticspec.domain.usecase.ObserveActiveProfileUseCase
 import com.eli.ballisticspec.domain.sensor.DeviceSensorRepository
@@ -16,12 +22,15 @@ import com.eli.ballisticspec.domain.usecase.CalculateSniperSolutionUseCase
 import com.eli.ballisticspec.domain.usecase.FetchOnlineAtmosphericDataUseCase
 import com.eli.ballisticspec.domain.usecase.GetReticleDefinitionsUseCase
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
-import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
+import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +38,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+
+internal interface MovingTargetClock {
+    fun wallTimeMillis(): Long
+    fun elapsedRealtimeMillis(): Long
+}
+
+private object AndroidMovingTargetClock : MovingTargetClock {
+    override fun wallTimeMillis() = System.currentTimeMillis()
+    override fun elapsedRealtimeMillis() = android.os.SystemClock.elapsedRealtime()
+}
 
 /**
  * MVI ViewModel governing Sniper Mode tactical HUD, reticle rendering, and ballistic calculations.
@@ -44,14 +63,31 @@ class SniperViewModel(
     val validateTrajectoryTruingUseCase: com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase = com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase(defaultDispatcher),
     private val userSettingsRepository: UserSettingsRepository? = null,
     private val targetRepository: com.eli.ballisticspec.domain.repository.TargetRepository? = null,
-    private val blePeripheralRepository: BlePeripheralRepository? = null
+    private val blePeripheralRepository: BlePeripheralRepository? = null,
+    private val stageCountdownClock: StageCountdownClock = AndroidStageCountdownClock,
+    private val appSnackbarManager: AppSnackbarManager = AppSnackbarManager()
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SniperUiState())
     val uiState: StateFlow<SniperUiState> = _uiState.asStateFlow()
+    private val densityAltitudeCoordinator = DensityAltitudeCoordinator(_uiState)
+    private val truingProfileSave = TruingProfileSaveCoordinator(
+        viewModelScope, targetRepository, appSnackbarManager
+    ) { _uiState.value.activeProfile }
 
     private var calculationJob: Job? = null
-    private var stageTimerJob: Job? = null
+    @Volatile private var calculationGeneration = 0L
+    private var wezJob: Job? = null
+    @Volatile private var wezGeneration = 0L
+    @Volatile private var globalWindBracket = com.eli.ballisticspec.core.model.WindBracket()
+    private val stageCountdown = StageCountdownController(viewModelScope, stageCountdownClock) { seconds, running ->
+        _uiState.update { it.copy(stageTimerSecondsRemaining = seconds, isStageTimerRunning = running) }
+    }
+    private val stopwatchLock = Any()
+    @Volatile private var stopwatchGeneration = 0L
+    @Volatile private var stopwatchElapsedMillis = 0L
+    private var stopwatchPausedMillis = 0L
+    private var stopwatchAnchorMillis = 0L
 
     init {
         // Load vector reticles
@@ -63,11 +99,20 @@ class SniperViewModel(
             )
         }
 
-        // Observe global user settings for metric unit preferences
+        // Observe independent display preferences without changing canonical inputs
         if (userSettingsRepository != null) {
             viewModelScope.launch {
                 userSettingsRepository.userSettings.collect { settings ->
-                    _uiState.update { it.copy(isMetric = settings.unitPreferences.isMetricDistance) }
+                    _uiState.update {
+                        it.copy(
+                            isMetric = settings.unitPreferences.isMetricDistance,
+                            energyUnit = settings.unitPreferences.energyUnit,
+                            windSpeedUnit = settings.unitPreferences.windSpeedUnit,
+                            temperatureUnit = settings.unitPreferences.temperatureUnit,
+                            pressureUnit = settings.unitPreferences.pressureUnit,
+                            altitudeUnit = settings.unitPreferences.altitudeUnit
+                        )
+                    }
                 }
             }
         }
@@ -75,9 +120,10 @@ class SniperViewModel(
         // Observe active rifle/ammo profile
         viewModelScope.launch {
             observeActiveProfileUseCase().collect { profile ->
-                _uiState.update { current ->
+                truingProfileSave.invalidate()
+                updateStopwatchInputs { current ->
                     val zeroDistMeters = if (profile != null) {
-                        UnitConverterUtil.convertYardsToMeters(profile.zeroDistanceYards)
+                        profile.zeroParameters.zeroDistanceMeters
                     } else 91.44f
 
                     val zeroConditions = ZeroConditions(
@@ -111,6 +157,7 @@ class SniperViewModel(
                     val newPitch = sensorSnapshot.pitchInclineDegrees
                     val newRoll = sensorSnapshot.rollCantDegrees
                     val newAzimuth = sensorSnapshot.azimuthHeadingDegrees
+                    if (!newPitch.isFinite() || !newAzimuth.isFinite()) return@collect
                     val newPressure = sensorSnapshot.stationPressureHpa ?: lastPressure
 
                     val hasSignificantDelta = abs(newPitch - lastPitch) > 0.4f ||
@@ -170,6 +217,7 @@ class SniperViewModel(
             viewModelScope.launch {
                 blePeripheralRepository.liveData.collect { bleData ->
                     val rangeMeters = bleData?.targetRangeMeters ?: return@collect
+                    if (!validRange(rangeMeters)) return@collect
                     val state = _uiState.value
                     val targets = state.rangeCardTargets
                     if (targets.isNotEmpty()) {
@@ -186,21 +234,23 @@ class SniperViewModel(
                         // activeIndex = min(activeIndex + 1, totalTargets - 1)
                         val nextIdx = (validIdx + 1).coerceAtMost(targets.size - 1)
                         val nextTarget = updatedTargets[nextIdx]
+                        if (!validTarget(nextTarget.distanceMeters, nextTarget.lookAngleDegrees, nextTarget.azimuthDegrees)) return@collect
 
-                        _uiState.update { current ->
+                        updateStopwatchInputs { current ->
                             current.copy(
                                 rangeCardTargets = updatedTargets,
                                 activeTargetId = nextTarget.id,
                                 targetInput = current.targetInput.copy(
                                     distanceMeters = nextTarget.distanceMeters,
                                     lookAngleDegrees = nextTarget.lookAngleDegrees,
-                                    azimuthHeadingDegrees = if (nextTarget.azimuthDegrees != 0f) nextTarget.azimuthDegrees else current.targetInput.azimuthHeadingDegrees
-                                )
+                                    azimuthHeadingDegrees = nextTarget.azimuthDegrees
+                                ),
+                                windBracket = windForCard(current, nextTarget, globalWindBracket)
                             )
                         }
                         recalculateSolution()
                     } else {
-                        _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = rangeMeters)) }
+                        updateStopwatchInputs { it.copy(targetInput = it.targetInput.copy(distanceMeters = rangeMeters)) }
                         recalculateSolution()
                     }
                 }
@@ -208,14 +258,51 @@ class SniperViewModel(
         }
     }
 
+    private fun validRange(distanceMeters: Float): Boolean = distanceMeters.isFinite() && distanceMeters > 0f
+
+    private fun validTarget(distanceMeters: Float, incline: Float, azimuth: Float): Boolean =
+        validRange(distanceMeters) && incline.isFinite() && azimuth.isFinite()
+
     private var stopwatchJob: Job? = null
+    internal var stopwatchClock: MovingTargetClock = AndroidMovingTargetClock
+
+    private fun elapsedStopwatchMillis(now: Long): Long {
+        val delta = now - stopwatchAnchorMillis
+        return if (delta < 0L || stopwatchPausedMillis < 0L || delta > Long.MAX_VALUE - stopwatchPausedMillis) -1L
+        else stopwatchPausedMillis + delta
+    }
+
+    private fun representedStopwatchSeconds(elapsedMillis: Long): Float =
+        if (elapsedMillis < 0L) Float.NaN else (elapsedMillis / 1000.0).toFloat()
+
+    private fun movingTargetSpeed(state: SniperUiState, elapsedMillis: Long): Float {
+        val range = state.targetInput.distanceMeters
+        val angle = state.stopwatchSubtensionValue
+        if (!range.isFinite() || range <= 0f || !angle.isFinite() || angle <= 0f || elapsedMillis <= 50L) return Float.NaN
+        val divisor = when (state.selectedReticle?.unit) {
+            com.eli.ballisticspec.core.model.AngularCorrectionUnit.MIL -> 1000.0
+            com.eli.ballisticspec.core.model.AngularCorrectionUnit.MOA -> 3437.75
+            else -> return Float.NaN
+        }
+        val speed = (range.toDouble() * angle.toDouble() / divisor / (elapsedMillis / 1000.0)).toFloat()
+        return if (speed.isFinite() && speed > 0f) speed else Float.NaN
+    }
+
+    private inline fun updateStopwatchInputs(transform: (SniperUiState) -> SniperUiState) {
+        _uiState.update { current ->
+            val updated = transform(current)
+            val elapsed = stopwatchElapsedMillis
+            if (elapsed == 0L) updated else updated.copy(estimatedTargetSpeedMps = movingTargetSpeed(updated, elapsed))
+        }
+    }
 
     fun onAction(action: SniperUiAction) {
         when (action) {
             is SniperUiAction.UpdateDistance -> {
+                if (!validRange(action.distanceMeters)) return
                 val activeId = _uiState.value.activeTargetId
                 if (activeId != null) {
-                    _uiState.update { state ->
+                    updateStopwatchInputs { state ->
                         val updated = state.rangeCardTargets.map {
                             if (it.id == activeId) it.copy(distanceMeters = action.distanceMeters) else it
                         }
@@ -225,11 +312,12 @@ class SniperViewModel(
                         )
                     }
                 } else {
-                    _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = action.distanceMeters)) }
+                    updateStopwatchInputs { it.copy(targetInput = it.targetInput.copy(distanceMeters = action.distanceMeters)) }
                 }
                 recalculateSolution()
             }
             is SniperUiAction.UpdateLookAngle -> {
+                if (!action.degrees.isFinite()) return
                 val activeId = _uiState.value.activeTargetId
                 if (activeId != null) {
                     _uiState.update { state ->
@@ -251,11 +339,12 @@ class SniperViewModel(
                 recalculateSolution()
             }
             is SniperUiAction.UpdateWindDirection -> {
-                val deg = (action.clockHour * 30.0f) % 360f
+                val clockHour = WindClockMath.normalizeClockHour(action.clockHour) ?: return
+                val deg = WindClockMath.clockToDegrees(clockHour)
                 _uiState.update {
                     it.copy(
                         windBracket = it.windBracket.copy(
-                            directionClockHour = action.clockHour,
+                            directionClockHour = clockHour,
                             directionDegrees = deg
                         ),
                         windProvenance = DataProvenance.MANUAL_INPUT
@@ -266,6 +355,8 @@ class SniperViewModel(
             is SniperUiAction.UpdateWindSpeed -> {
                 val activeId = _uiState.value.activeTargetId
                 if (activeId != null) {
+                    // Range cards store average wind only; gust is shared across cards.
+                    globalWindBracket = globalWindBracket.copy(speedGustMps = action.gustMps)
                     _uiState.update { state ->
                         val updated = state.rangeCardTargets.map {
                             if (it.id == activeId) it.copy(windSpeedMps = action.averageMps) else it
@@ -280,6 +371,10 @@ class SniperViewModel(
                         )
                     }
                 } else {
+                    globalWindBracket = _uiState.value.windBracket.copy(
+                        speedAverageMps = action.averageMps,
+                        speedGustMps = action.gustMps
+                    )
                     _uiState.update {
                         it.copy(
                             windBracket = it.windBracket.copy(
@@ -337,7 +432,7 @@ class SniperViewModel(
             is SniperUiAction.SelectReticle -> {
                 val reticle = _uiState.value.reticleDefinitions.find { it.id == action.reticleId }
                 if (reticle != null) {
-                    _uiState.update { it.copy(selectedReticle = reticle) }
+                    updateStopwatchInputs { it.copy(selectedReticle = reticle) }
                 }
             }
             is SniperUiAction.ToggleDisplayMode -> {
@@ -354,6 +449,7 @@ class SniperViewModel(
                 _uiState.update { it.copy(displayMode = action.mode) }
             }
             is SniperUiAction.UpdateAzimuthHeading -> {
+                if (!action.degrees.isFinite()) return
                 val activeId = _uiState.value.activeTargetId
                 if (activeId != null) {
                     _uiState.update { state ->
@@ -395,6 +491,7 @@ class SniperViewModel(
                 }
             }
             is SniperUiAction.AddRangeCardTarget -> {
+                if (!validRange(action.distanceMeters) || !action.lookAngleDegrees.isFinite()) return
                 val newTarget = RangeCardTarget(
                     id = java.util.UUID.randomUUID().toString(),
                     name = action.name,
@@ -405,25 +502,26 @@ class SniperViewModel(
                 recalculateSolution()
             }
             is SniperUiAction.SelectRangeCardTarget -> {
+                val candidate = _uiState.value.rangeCardTargets.find { it.id == action.targetId }
+                if (candidate != null && !validTarget(candidate.distanceMeters, candidate.lookAngleDegrees, candidate.azimuthDegrees)) return
                 if (action.targetId == _uiState.value.activeTargetId) {
                     // Deselect active blue row, restoring global defaults
-                    _uiState.update { it.copy(activeTargetId = null) }
+                    updateStopwatchInputs {
+                        it.copy(activeTargetId = null, windBracket = globalWindForHeading(it))
+                    }
                     recalculateSolution()
                 } else {
                     val target = _uiState.value.rangeCardTargets.find { it.id == action.targetId }
                     if (target != null) {
-                        val targetWind = target.windSpeedMps
-                        _uiState.update {
+                        updateStopwatchInputs {
                             it.copy(
                                 activeTargetId = target.id,
                                 targetInput = it.targetInput.copy(
                                     distanceMeters = target.distanceMeters,
                                     lookAngleDegrees = target.lookAngleDegrees,
-                                    azimuthHeadingDegrees = if (target.azimuthDegrees != 0f) target.azimuthDegrees else it.targetInput.azimuthHeadingDegrees
+                                    azimuthHeadingDegrees = target.azimuthDegrees
                                 ),
-                                windBracket = if (targetWind != null) {
-                                    it.windBracket.copy(speedAverageMps = targetWind)
-                                } else it.windBracket
+                                windBracket = windForCard(it, target, globalWindBracket)
                             )
                         }
                         recalculateSolution()
@@ -433,13 +531,18 @@ class SniperViewModel(
             is SniperUiAction.DeleteRangeCardTarget -> {
                 _uiState.update {
                     val updated = it.rangeCardTargets.filterNot { t -> t.id == action.targetId }
+                    val deletedActive = it.activeTargetId == action.targetId
                     it.copy(
                         rangeCardTargets = updated,
-                        activeTargetId = if (it.activeTargetId == action.targetId) null else it.activeTargetId
+                        activeTargetId = if (deletedActive) null else it.activeTargetId,
+                        windBracket = if (deletedActive) globalWindForHeading(it) else it.windBracket
                     )
                 }
+                recalculateSolution()
             }
             is SniperUiAction.LoadMatchStageTargets -> {
+                if (action.targets.any { !validTarget(it.distanceMeters, it.inclinationDegrees, it.azimuthDegrees) }) return
+                if (_uiState.value.activeTargetId == null) globalWindBracket = _uiState.value.windBracket
                 val rangeTargets = action.targets.map { entry ->
                     RangeCardTarget(
                         id = entry.id,
@@ -450,15 +553,29 @@ class SniperViewModel(
                         windSpeedMps = entry.windSpeedMps
                     )
                 }
-                _uiState.update { it.copy(rangeCardTargets = rangeTargets, activeTargetId = rangeTargets.firstOrNull()?.id) }
+                updateStopwatchInputs { current ->
+                    val first = rangeTargets.firstOrNull()
+                    current.copy(
+                        rangeCardTargets = rangeTargets,
+                        activeTargetId = first?.id,
+                        targetInput = first?.let { target -> current.targetInput.copy(
+                            distanceMeters = target.distanceMeters,
+                            lookAngleDegrees = target.lookAngleDegrees,
+                            azimuthHeadingDegrees = target.azimuthDegrees
+                        ) } ?: current.targetInput,
+                        windBracket = first?.let { windForCard(current, it, globalWindBracket) }
+                            ?: globalWindForHeading(current)
+                    )
+                }
                 recalculateSolution()
             }
             is SniperUiAction.AdjustDistanceStep -> {
                 val current = _uiState.value.targetInput.distanceMeters
+                if (!current.isFinite() || !action.deltaMeters.isFinite()) return
                 val newDist = (current + action.deltaMeters).coerceIn(10.0f, 3000.0f)
                 val activeId = _uiState.value.activeTargetId
                 if (activeId != null) {
-                    _uiState.update { state ->
+                    updateStopwatchInputs { state ->
                         val updated = state.rangeCardTargets.map {
                             if (it.id == activeId) it.copy(distanceMeters = newDist) else it
                         }
@@ -468,7 +585,7 @@ class SniperViewModel(
                         )
                     }
                 } else {
-                    _uiState.update { it.copy(targetInput = it.targetInput.copy(distanceMeters = newDist)) }
+                    updateStopwatchInputs { it.copy(targetInput = it.targetInput.copy(distanceMeters = newDist)) }
                 }
                 recalculateSolution()
             }
@@ -478,39 +595,39 @@ class SniperViewModel(
             is SniperUiAction.CycleReticleIllumination -> {
                 _uiState.update { it.copy(reticleIlluminationMode = action.mode) }
             }
-            is SniperUiAction.ToggleStageTimer -> {
-                if (_uiState.value.isStageTimerRunning) {
-                    stageTimerJob?.cancel()
-                    _uiState.update { it.copy(isStageTimerRunning = false) }
-                } else {
-                    val startSec = _uiState.value.stageTimerSecondsRemaining ?: 90
-                    _uiState.update { it.copy(isStageTimerRunning = true, stageTimerSecondsRemaining = startSec) }
-                    stageTimerJob?.cancel()
-                    stageTimerJob = viewModelScope.launch {
-                        var remaining = startSec
-                        while (remaining > 0) {
-                            delay(1000)
-                            remaining--
-                            _uiState.update { it.copy(stageTimerSecondsRemaining = remaining) }
-                        }
-                        _uiState.update { it.copy(isStageTimerRunning = false) }
-                    }
-                }
-            }
-            is SniperUiAction.ResetStageTimer -> {
-                stageTimerJob?.cancel()
-                _uiState.update { it.copy(isStageTimerRunning = false, stageTimerSecondsRemaining = 90) }
-            }
+            is SniperUiAction.ToggleStageTimer -> stageCountdown.toggle()
+            is SniperUiAction.ResetStageTimer -> stageCountdown.reset()
             is SniperUiAction.RunWezSimulation -> {
-                val currentSolution = _uiState.value.solution ?: return
-                viewModelScope.launch(defaultDispatcher) {
-                    val result = simulateWezHitProbabilityUseCase(
+                val snapshot = _uiState.value
+                val currentSolution = snapshot.solution ?: return
+                val targetDistance = snapshot.targetInput.distanceMeters
+                val solutionGeneration = calculationGeneration
+                val requestGeneration = ++wezGeneration
+                wezJob?.cancel()
+                _uiState.update { current ->
+                    if (current.solution === currentSolution && hasSameCalculationInputs(current, snapshot)) {
+                        current.copy(wezSimulationResult = null)
+                    } else current
+                }
+                wezJob = viewModelScope.launch(defaultDispatcher) {
+                    val result = try { simulateWezHitProbabilityUseCase(
                         nominalSolution = currentSolution,
-                        targetDistanceMeters = _uiState.value.targetInput.distanceMeters,
+                        targetDistanceMeters = targetDistance,
                         targetDimensions = action.targetDimensions,
                         uncertainties = action.uncertainties
-                    )
-                    _uiState.update { it.copy(wezSimulationResult = result) }
+                    ) } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        // The current request was already marked unavailable at launch.
+                        // Failure must not clear a newer success or the valid trajectory.
+                        return@launch
+                    }
+                    currentCoroutineContext().ensureActive()
+                    _uiState.update { current ->
+                        if (requestGeneration == wezGeneration && solutionGeneration == calculationGeneration &&
+                            current.solution === currentSolution && hasSameCalculationInputs(current, snapshot)
+                        ) current.copy(wezSimulationResult = result) else current
+                    }
                 }
             }
             is SniperUiAction.SetMillingDialogVisible -> {
@@ -530,14 +647,15 @@ class SniperViewModel(
             }
             is SniperUiAction.SelectStageTarget -> {
                 val target = _uiState.value.stageTargets.find { it.id == action.targetId }
+                if (target != null && !validTarget(target.distanceMeters, target.lookAngleDegrees, target.azimuthHeadingDegrees)) return
                 if (target != null) {
-                    _uiState.update {
+                    updateStopwatchInputs {
                         it.copy(
                             activeStageTargetId = target.id,
                             targetInput = it.targetInput.copy(
                                 distanceMeters = target.distanceMeters,
                                 lookAngleDegrees = target.lookAngleDegrees,
-                                azimuthHeadingDegrees = if (target.azimuthHeadingDegrees > 0f) target.azimuthHeadingDegrees else it.targetInput.azimuthHeadingDegrees
+                                azimuthHeadingDegrees = target.azimuthHeadingDegrees
                             )
                         )
                     }
@@ -545,33 +663,31 @@ class SniperViewModel(
                 }
             }
             is SniperUiAction.AddStageTarget -> {
+                if (!validTarget(action.target.distanceMeters, action.target.lookAngleDegrees, action.target.azimuthHeadingDegrees)) return
                 _uiState.update { it.copy(stageTargets = it.stageTargets + action.target) }
             }
             is SniperUiAction.ApplyTruedVelocity -> {
+                if (!action.truedVelocityFps.isFinite() || action.truedVelocityFps <= 0f) return
                 val activeProf = _uiState.value.activeProfile
                 if (activeProf != null) {
-                    val updatedProfile = activeProf.copy(velocityFps = kotlin.math.round(action.truedVelocityFps).toInt().toString())
-                    _uiState.update { it.copy(activeProfile = updatedProfile) }
-                    if (action.saveToProfile && targetRepository != null) {
-                        viewModelScope.launch {
-                            targetRepository.saveShootingProfile(updatedProfile)
-                            targetRepository.setActiveShootingProfile(updatedProfile)
-                        }
+                    val rawVelocity = if (activeProf.velocityUnit == VelocityUnit.METERS_PER_SECOND) {
+                        (action.truedVelocityFps * 0.3048f).toString()
+                    } else {
+                        kotlin.math.round(action.truedVelocityFps).toInt().toString()
                     }
+                    val updatedProfile = activeProf.copy(velocityFps = rawVelocity)
+                    _uiState.update { it.copy(activeProfile = updatedProfile) }
+                    truingProfileSave.apply(updatedProfile, action.saveToProfile)
                 }
                 recalculateSolution()
             }
             is SniperUiAction.ApplyTruedBc -> {
+                if (!action.truedBc.isFinite() || action.truedBc <= 0f) return
                 val activeProf = _uiState.value.activeProfile
                 if (activeProf != null) {
                     val updatedProfile = activeProf.copy(ballisticCoefficient = action.truedBc)
                     _uiState.update { it.copy(activeProfile = updatedProfile) }
-                    if (action.saveToProfile && targetRepository != null) {
-                        viewModelScope.launch {
-                            targetRepository.saveShootingProfile(updatedProfile)
-                            targetRepository.setActiveShootingProfile(updatedProfile)
-                        }
-                    }
+                    truingProfileSave.apply(updatedProfile, action.saveToProfile)
                 }
                 recalculateSolution()
             }
@@ -593,27 +709,16 @@ class SniperViewModel(
             is SniperUiAction.SetViewerExpanded -> {
                 _uiState.update { it.copy(isViewerExpanded = action.expanded) }
             }
+            SniperUiAction.EditDensityAltitudeDraft -> {
+                _uiState.update { it.copy(densityAltitudeRejection = null) }
+            }
             is SniperUiAction.ApplyDensityAltitude -> {
-                val base = (1.0 - (0.0065 * action.daMeters) / 288.15).coerceAtLeast(0.01)
-                val calculatedPressureHpa = (1013.25 * Math.pow(base, 5.25588)).toFloat()
-
-                _uiState.update { current ->
-                    val updated = SniperBallisticsSolver.computeAtmosphere(
-                        stationPressureHpa = calculatedPressureHpa,
-                        temperatureCelsius = action.temperatureCelsius,
-                        relativeHumidityPercent = current.atmosphere.relativeHumidityPercent
-                    )
-                    current.copy(
-                        atmosphere = updated,
-                        pressureProvenance = DataProvenance.CALCULATED_TOOL,
-                        temperatureProvenance = DataProvenance.CALCULATED_TOOL,
-                        showDensityAltitudeDialog = false
-                    )
+                if (densityAltitudeCoordinator.apply(action.daMeters, action.temperatureCelsius)) {
+                    recalculateSolution()
                 }
-                recalculateSolution()
             }
             is SniperUiAction.SetDensityAltitudeDialogVisible -> {
-                _uiState.update { it.copy(showDensityAltitudeDialog = action.visible) }
+                _uiState.update { it.copy(showDensityAltitudeDialog = action.visible, densityAltitudeRejection = null) }
             }
             is SniperUiAction.SetWindReferenceMode -> {
                 _uiState.update { it.copy(windReferenceMode = action.mode) }
@@ -628,62 +733,76 @@ class SniperViewModel(
                 updateRelativeWindAndAerodynamicJump()
             }
             is SniperUiAction.ToggleStopwatch -> {
-                val isCurrentlyRunning = _uiState.value.isStopwatchRunning
-                if (isCurrentlyRunning) {
+                synchronized(stopwatchLock) {
+                    val now = stopwatchClock.elapsedRealtimeMillis()
+                    stopwatchGeneration++
                     stopwatchJob?.cancel()
-                    _uiState.update { it.copy(isStopwatchRunning = false) }
-                } else {
-                    _uiState.update { it.copy(isStopwatchRunning = true) }
-                    stopwatchJob?.cancel()
-                    stopwatchJob = viewModelScope.launch(defaultDispatcher) {
-                        val startTime = System.currentTimeMillis() - (_uiState.value.stopwatchElapsedSeconds * 1000f).toLong()
-                        while (true) {
-                            delay(50)
-                            val elapsedSec = (System.currentTimeMillis() - startTime) / 1000f
-                            val state = _uiState.value
-                            val rangeM = state.targetInput.distanceMeters
-                            val subtension = state.stopwatchSubtensionValue
-                            val isMoa = state.selectedReticle?.unit == com.eli.ballisticspec.core.model.AngularCorrectionUnit.MOA
-                            val subtensionRad = if (isMoa) (subtension / 3437.75f) else (subtension / 1000f)
-                            val estimatedSpeed = if (elapsedSec > 0.05f) {
-                                (rangeM * subtensionRad) / elapsedSec
-                            } else 0.0f
-
-                            _uiState.update {
-                                it.copy(
-                                    stopwatchElapsedSeconds = elapsedSec,
-                                    estimatedTargetSpeedMps = estimatedSpeed
-                                )
+                    if (_uiState.value.isStopwatchRunning) {
+                        val elapsed = elapsedStopwatchMillis(now)
+                        stopwatchPausedMillis = elapsed
+                        stopwatchElapsedMillis = elapsed
+                        _uiState.update { current ->
+                            current.copy(
+                                isStopwatchRunning = false,
+                                stopwatchElapsedSeconds = representedStopwatchSeconds(elapsed),
+                                estimatedTargetSpeedMps = movingTargetSpeed(current, elapsed)
+                            )
+                        }
+                    } else {
+                        stopwatchAnchorMillis = now
+                        val generation = stopwatchGeneration
+                        _uiState.update { it.copy(isStopwatchRunning = true) }
+                        stopwatchJob = viewModelScope.launch(defaultDispatcher) {
+                            while (true) {
+                                delay(50)
+                                synchronized(stopwatchLock) {
+                                    val tickTime = stopwatchClock.elapsedRealtimeMillis()
+                                    if (generation == stopwatchGeneration && _uiState.value.isStopwatchRunning) {
+                                        val elapsed = elapsedStopwatchMillis(tickTime)
+                                        stopwatchElapsedMillis = elapsed
+                                        _uiState.update { current ->
+                                            if (generation == stopwatchGeneration && current.isStopwatchRunning) {
+                                                current.copy(
+                                                    stopwatchElapsedSeconds = representedStopwatchSeconds(elapsed),
+                                                    estimatedTargetSpeedMps = movingTargetSpeed(current, elapsed)
+                                                )
+                                            } else current
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
                 }
             }
             is SniperUiAction.ResetStopwatch -> {
-                stopwatchJob?.cancel()
-                _uiState.update {
-                    it.copy(
-                        isStopwatchRunning = false,
-                        stopwatchElapsedSeconds = 0f,
-                        estimatedTargetSpeedMps = 0f
-                    )
+                synchronized(stopwatchLock) {
+                    stopwatchGeneration++
+                    stopwatchJob?.cancel()
+                    stopwatchPausedMillis = 0L
+                    stopwatchElapsedMillis = 0L
+                    _uiState.update {
+                        it.copy(isStopwatchRunning = false, stopwatchElapsedSeconds = 0f, estimatedTargetSpeedMps = 0f)
+                    }
                 }
             }
             is SniperUiAction.UpdateStopwatchSubtension -> {
-                _uiState.update { it.copy(stopwatchSubtensionValue = action.value) }
+                updateStopwatchInputs { it.copy(stopwatchSubtensionValue = action.value) }
             }
             is SniperUiAction.ApplyEstimatedSpeedToTarget -> {
-                val speed = _uiState.value.estimatedTargetSpeedMps
-                _uiState.update {
-                    it.copy(
-                        targetInput = it.targetInput.copy(
-                            targetSpeedMps = speed,
-                            targetHeadingDegrees = 90.0f
-                        ),
-                        showMovingTargetDialog = false
-                    )
+                var applied = false
+                synchronized(stopwatchLock) {
+                    _uiState.update { current ->
+                        val speed = movingTargetSpeed(current, stopwatchElapsedMillis)
+                        applied = !current.isStopwatchRunning && speed.isFinite() && speed > 0.1f
+                        if (applied) current.copy(
+                            estimatedTargetSpeedMps = speed,
+                            targetInput = current.targetInput.copy(targetSpeedMps = speed, targetHeadingDegrees = 90f),
+                            showMovingTargetDialog = false
+                        ) else current
+                    }
                 }
-                recalculateSolution()
+                if (applied) recalculateSolution()
             }
             is SniperUiAction.SetMovingTargetDialogVisible -> {
                 _uiState.update { it.copy(showMovingTargetDialog = action.visible) }
@@ -704,35 +823,39 @@ class SniperViewModel(
 
     private fun updateRelativeWindAndAerodynamicJump() {
         val state = _uiState.value
-        val geoWind = state.geographicWindDirectionDegrees
-        val targetAzimuth = state.targetInput.azimuthHeadingDegrees
-        val isLocked = state.isWindDirectionLocked || state.windReferenceMode == WindReferenceMode.COMPASS_NORTH
-
-        val effectiveClock: Float
-        if (isLocked) {
-            val relDeg = ((geoWind - targetAzimuth) % 360f + 360f) % 360f
-            val calculatedClock = (relDeg / 30f).let { if (it <= 0f) 12f else it }
-            effectiveClock = calculatedClock
-        } else {
-            effectiveClock = state.windBracket.directionClockHour
-        }
-
-        val relAngleRad = Math.toRadians((effectiveClock * 30.0) % 360.0)
-        val crosswindMps = (state.windBracket.speedAverageMps * kotlin.math.sin(relAngleRad)).toFloat()
-
-        // Aerodynamic Jump: AJ (MIL) = 0.010 * W_cross * (1.5 / Sg) * TwistDir
-        val sg = 1.5f // Nominal gyroscopic stability
-        val twistDir = 1.0f // Right-hand twist
-        val ajMil = 0.010f * crosswindMps * (1.5f / sg) * twistDir
+        val effectiveClock = windClockForHeading(state, state.targetInput.azimuthHeadingDegrees)
 
         _uiState.update { current ->
             current.copy(
-                windBracket = current.windBracket.copy(directionClockHour = effectiveClock),
-                aerodynamicJumpMil = ajMil
+                windBracket = current.windBracket.copy(directionClockHour = effectiveClock)
             )
         }
         recalculateSolution()
     }
+
+    private fun windClockForHeading(state: SniperUiState, azimuthDegrees: Float): Float {
+        if (!state.isWindDirectionLocked && state.windReferenceMode != WindReferenceMode.COMPASS_NORTH) {
+            return state.windBracket.directionClockHour
+        }
+        val relativeDegrees = ((state.geographicWindDirectionDegrees - azimuthDegrees) % 360f + 360f) % 360f
+        return if (relativeDegrees == 0f) 12f else relativeDegrees / 30f
+    }
+
+    private fun windForCard(
+        state: SniperUiState,
+        target: RangeCardTarget,
+        baselineWind: com.eli.ballisticspec.core.model.WindBracket
+    ) = state.windBracket.copy(
+        speedAverageMps = target.windSpeedMps ?: baselineWind.speedAverageMps,
+        speedGustMps = baselineWind.speedGustMps,
+        directionClockHour = windClockForHeading(state, target.azimuthDegrees)
+    )
+
+    private fun globalWindForHeading(state: SniperUiState) = globalWindBracket.copy(
+        directionClockHour = if (state.isWindDirectionLocked || state.windReferenceMode == WindReferenceMode.COMPASS_NORTH) {
+            windClockForHeading(state, state.targetInput.azimuthHeadingDegrees)
+        } else state.windBracket.directionClockHour
+    )
 
     private fun fetchOnlineWeather() {
         viewModelScope.launch {
@@ -755,9 +878,9 @@ class SniperViewModel(
                 }
                 is Result.Error -> {
                     val msg = when (result.error) {
-                        DataError.Network.NO_INTERNET -> "No internet connection"
-                        DataError.Network.TIMEOUT -> "Weather fetch timed out"
-                        else -> "Failed to sync weather"
+                        DataError.Network.NO_INTERNET -> UiText.StringResource(R.string.sniper_weather_error_no_connection)
+                        DataError.Network.TIMEOUT -> UiText.StringResource(R.string.sniper_weather_error_timeout)
+                        else -> UiText.StringResource(R.string.sniper_weather_error_generic)
                     }
                     _uiState.update {
                         it.copy(
@@ -770,41 +893,103 @@ class SniperViewModel(
         }
     }
 
+    /** Compare the immutable physical request, ignoring previously computed card answers. */
+    private fun hasSameCalculationInputs(current: SniperUiState, requested: SniperUiState): Boolean {
+        if (current.activeProfile != requested.activeProfile ||
+            current.zeroConditions != requested.zeroConditions ||
+            current.atmosphere != requested.atmosphere ||
+            current.targetInput != requested.targetInput ||
+            current.windBracket != requested.windBracket ||
+            current.windReferenceMode != requested.windReferenceMode ||
+            current.isWindDirectionLocked != requested.isWindDirectionLocked ||
+            current.geographicWindDirectionDegrees != requested.geographicWindDirectionDegrees ||
+            current.activeTargetId != requested.activeTargetId ||
+            current.rangeCardTargets.size != requested.rangeCardTargets.size
+        ) return false
+        return current.rangeCardTargets.indices.all { index ->
+            val now = current.rangeCardTargets[index]
+            val then = requested.rangeCardTargets[index]
+            now.id == then.id && now.name == then.name &&
+                now.distanceMeters == then.distanceMeters &&
+                now.lookAngleDegrees == then.lookAngleDegrees &&
+                now.azimuthDegrees == then.azimuthDegrees &&
+                now.windSpeedMps == then.windSpeedMps
+        }
+    }
+
     private fun recalculateSolution() {
+        val generation = ++calculationGeneration
+        val baselineWind = globalWindBracket
         calculationJob?.cancel()
+        ++wezGeneration
+        wezJob?.cancel()
+        _uiState.update { current ->
+            current.copy(
+                solution = null,
+                aerodynamicJumpMil = 0f,
+                wezSimulationResult = null,
+                rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
+            )
+        }
         calculationJob = viewModelScope.launch(defaultDispatcher) {
             delay(30)
             val state = _uiState.value
             val profile = state.activeProfile
-
-            val solution = calculateSniperSolutionUseCase(
-                profile = profile,
-                zeroConditions = state.zeroConditions,
-                currentAtmosphere = state.atmosphere,
-                targetInput = state.targetInput,
-                windBracket = state.windBracket
-            )
-
-            // Calculate solutions for all Range Card targets
-            val updatedRangeCards = state.rangeCardTargets.map { target ->
-                val cardSolution = calculateSniperSolutionUseCase(
+            try {
+                val solution = calculateSniperSolutionUseCase(
                     profile = profile,
                     zeroConditions = state.zeroConditions,
                     currentAtmosphere = state.atmosphere,
-                    targetInput = state.targetInput.copy(
-                        distanceMeters = target.distanceMeters,
-                        lookAngleDegrees = target.lookAngleDegrees
-                    ),
+                    targetInput = state.targetInput,
                     windBracket = state.windBracket
                 )
-                target.copy(solution = cardSolution)
-            }
+                currentCoroutineContext().ensureActive()
 
-            _uiState.update {
-                it.copy(
-                    solution = solution,
-                    rangeCardTargets = updatedRangeCards
-                )
+                // An unsupported card does not invalidate the primary target's solution.
+                val updatedRangeCards = state.rangeCardTargets.map { target ->
+                    currentCoroutineContext().ensureActive()
+                    val cardSolution = try {
+                        calculateSniperSolutionUseCase(
+                            profile = profile,
+                            zeroConditions = state.zeroConditions,
+                            currentAtmosphere = state.atmosphere,
+                            targetInput = state.targetInput.copy(
+                                distanceMeters = target.distanceMeters,
+                                lookAngleDegrees = target.lookAngleDegrees,
+                                azimuthHeadingDegrees = target.azimuthDegrees
+                            ),
+                            windBracket = windForCard(state, target, baselineWind)
+                        )
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        null
+                    }
+                    target.copy(solution = cardSolution)
+                }
+
+                _uiState.update { current ->
+                    if (generation == calculationGeneration && hasSameCalculationInputs(current, state)) {
+                        current.copy(solution = solution, aerodynamicJumpMil = solution.aerodynamicJumpMil, rangeCardTargets = updatedRangeCards)
+                    } else {
+                        current
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _uiState.update { current ->
+                    if (generation == calculationGeneration && hasSameCalculationInputs(current, state)) {
+                        current.copy(
+                            solution = null,
+                            aerodynamicJumpMil = 0f,
+                            wezSimulationResult = null,
+                            rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
+                        )
+                    } else {
+                        current
+                    }
+                }
             }
         }
     }

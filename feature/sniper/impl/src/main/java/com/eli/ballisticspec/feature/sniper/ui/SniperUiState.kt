@@ -1,5 +1,10 @@
 package com.eli.ballisticspec.feature.sniper.ui
 
+import com.eli.ballisticspec.core.model.EnergyUnit
+import com.eli.ballisticspec.core.model.TemperatureUnit
+import com.eli.ballisticspec.core.model.PressureUnit
+import com.eli.ballisticspec.core.designsystem.ui.util.UiText
+import com.eli.ballisticspec.core.model.AltitudeUnit
 import com.eli.ballisticspec.core.model.AtmosphericConditions
 import com.eli.ballisticspec.core.model.RangeCardTarget
 import com.eli.ballisticspec.core.model.ReticleDefinition
@@ -7,6 +12,7 @@ import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.core.model.WindBracket
+import com.eli.ballisticspec.core.model.WindSpeedUnit
 import com.eli.ballisticspec.core.model.ZeroConditions
 
 enum class ReticleDisplayMode {
@@ -28,6 +34,8 @@ enum class WindReferenceMode {
     COMPASS_NORTH
 }
 
+enum class DensityAltitudeRejection { InvalidInput, InvalidHumidity, UnsupportedCombination }
+
 data class SniperUiState(
     val activeProfile: ShootingProfile? = null,
     val targetInput: SniperTargetInput = SniperTargetInput(),
@@ -42,7 +50,7 @@ data class SniperUiState(
     val isBarometerAvailable: Boolean = false,
     val isOrientationAvailable: Boolean = false,
     val isFetchingOnlineWeather: Boolean = false,
-    val weatherErrorMessage: String? = null,
+    val weatherErrorMessage: UiText? = null,
 
     // Phase 2: Multi-Target Cards & SFP Magnification
     val rangeCardTargets: List<RangeCardTarget> = emptyList(),
@@ -54,6 +62,11 @@ data class SniperUiState(
 
     // Phase 4: Tactical UI, Night Vision & Units
     val isMetric: Boolean = false,
+    val energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS,
+    val windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
+    val temperatureUnit: TemperatureUnit = TemperatureUnit.FAHRENHEIT,
+    val pressureUnit: PressureUnit = PressureUnit.INCHES_OF_MERCURY,
+    val altitudeUnit: AltitudeUnit = AltitudeUnit.FEET,
     val isNightVisionMode: Boolean = false,
     val reticleIlluminationMode: com.eli.ballisticspec.core.model.ReticleIlluminationMode = com.eli.ballisticspec.core.model.ReticleIlluminationMode.OFF,
     val stageTimerSecondsRemaining: Int? = null,
@@ -92,6 +105,7 @@ data class SniperUiState(
     val dialedElevationMil: Float = 0.0f,
     val dialedWindageMil: Float = 0.0f,
     val showDensityAltitudeDialog: Boolean = false,
+    val densityAltitudeRejection: DensityAltitudeRejection? = null,
     val showMovingTargetDialog: Boolean = false
 )
 
@@ -142,6 +156,7 @@ sealed interface SniperUiAction {
     // Master Plan 2 Actions
     data object ToggleViewerExpanded : SniperUiAction
     data class SetViewerExpanded(val expanded: Boolean) : SniperUiAction
+    data object EditDensityAltitudeDraft : SniperUiAction
     data class ApplyDensityAltitude(val daMeters: Float, val temperatureCelsius: Float) : SniperUiAction
     data class SetDensityAltitudeDialogVisible(val visible: Boolean) : SniperUiAction
     data class SetWindReferenceMode(val mode: WindReferenceMode) : SniperUiAction

@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.MeasurementUnit
@@ -41,7 +41,7 @@ class ModeInstructionBannerTest {
     @Test
     fun banner_uncalibrated_displays_instruction_calibrate() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 ModeInstructionBanner(
                     mode = AnalysisMode.CALIBRATE_SCALE,
                     calibration = uncalibratedState,
@@ -63,7 +63,7 @@ class ModeInstructionBannerTest {
         var actionEmitted: TargetAnalysisUiAction? = null
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 ModeInstructionBanner(
                     mode = AnalysisMode.CALIBRATE_SCALE,
                     calibration = calibratedState,
@@ -91,7 +91,7 @@ class ModeInstructionBannerTest {
         var actionEmitted: TargetAnalysisUiAction? = null
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 ModeInstructionBanner(
                     mode = AnalysisMode.SET_AIM_POINT,
                     calibration = uncalibratedState,

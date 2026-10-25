@@ -9,7 +9,7 @@
 -keepclasseswithmembers class * {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep @kotlinx.serialization.Serializable class com.eli.testai.** { *; }
+-keep @kotlinx.serialization.Serializable class com.eli.ballisticspec.** { *; }
 
 # Kotlin Coroutines
 -keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
@@ -41,8 +41,8 @@
 -dontwarn androidx.compose.animation.tooling.**
 
 # Open-Meteo JSON response DTOs
--keep class com.eli.testai.core.model.OpenMeteoResponse** { *; }
--keep class com.eli.testai.core.model.OpenMeteoHourly** { *; }
+-keep class com.eli.ballisticspec.core.model.OpenMeteoResponse** { *; }
+-keep class com.eli.ballisticspec.core.model.OpenMeteoHourly** { *; }
 
 # Suppress warnings for internal reflection usages
 -dontwarn kotlin.reflect.jvm.internal.**

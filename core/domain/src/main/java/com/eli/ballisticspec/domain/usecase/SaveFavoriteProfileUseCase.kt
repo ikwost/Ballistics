@@ -1,6 +1,8 @@
 package com.eli.ballisticspec.domain.usecase
 
 import com.eli.ballisticspec.core.model.DistanceUnit
+import com.eli.ballisticspec.core.model.ProfileTitlePolicy
+import com.eli.ballisticspec.core.model.DataError
 import com.eli.ballisticspec.core.model.ProfileInput
 import com.eli.ballisticspec.core.model.ProfileSaveError
 import com.eli.ballisticspec.core.model.Result
@@ -12,7 +14,7 @@ import kotlinx.coroutines.flow.first
 import java.util.UUID
 
 /**
- * Domain Use Case encapsulating strict validation, FPS unit normalization,
+ * Domain Use Case encapsulating strict tagged-input validation,
  * auto-activation, and profile persistence.
  */
 class SaveFavoriteProfileUseCase(
@@ -26,9 +28,11 @@ class SaveFavoriteProfileUseCase(
             return Result.Error(ProfileSaveError.EmptyTitle)
         }
 
+        if (input.title.length > ProfileTitlePolicy.MAX_LENGTH) return Result.Error(ProfileSaveError.DatabaseError)
+
         val existingProfiles = repository.getShootingProfiles().first()
         val duplicateExists = existingProfiles.any { existing ->
-            existing.id != input.id && existing.title.equals(trimmedTitle, ignoreCase = true)
+            existing.id != input.id && ProfileTitlePolicy.key(existing.title) == ProfileTitlePolicy.key(trimmedTitle)
         }
         if (duplicateExists) {
             return Result.Error(ProfileSaveError.DuplicateTitle)
@@ -37,16 +41,9 @@ class SaveFavoriteProfileUseCase(
         val isMps = input.velocityUnitName == VelocityUnit.METERS_PER_SECOND.name
         val distanceUnit = DistanceUnit.fromValue(input.distanceUnitName)
 
-        val distanceDisplay = if (distanceUnit == DistanceUnit.METERS) {
-            com.eli.ballisticspec.domain.util.UnitConverterUtil.formatDistanceValue(input.distanceYards, DistanceUnit.METERS)
-        } else {
-            input.distanceYards.toString()
-        }
-        val zeroDistanceDisplay = if (distanceUnit == DistanceUnit.METERS) {
-            com.eli.ballisticspec.domain.util.UnitConverterUtil.formatDistanceValue(input.zeroDistanceYards, DistanceUnit.METERS)
-        } else {
-            input.zeroDistanceYards.toString()
-        }
+        // Validate the exact tagged values that will be stored, never rounded UI text.
+        val distanceDisplay = input.distanceYards.toString()
+        val zeroDistanceDisplay = input.zeroDistanceYards.toString()
 
         val validationResult = validateProfileInput(
             title = trimmedTitle,
@@ -57,7 +54,22 @@ class SaveFavoriteProfileUseCase(
             distance = distanceDisplay,
             distanceUnit = distanceUnit,
             zeroDistance = zeroDistanceDisplay,
-            notes = input.notes
+            notes = input.notes,
+            zeroTemperature = input.zeroTemperatureCelsius.toString(),
+            zeroPressure = input.zeroPressureHpa.toString(),
+            zeroHumidity = input.zeroRelativeHumidityPercent.toString(),
+            zeroPowderTemp = input.zeroPowderTempCelsius.toString(),
+            zeroLookAngle = input.zeroLookAngleDegrees.toString(),
+            zeroAzimuth = input.zeroAzimuthDegrees.toString(),
+            zeroCrosswind = input.zeroCrosswindMps.toString(),
+            zeroOffsetElevation = (input.zeroOffsetElevationMeters * 100f).toString(),
+            zeroOffsetWindage = (input.zeroOffsetWindageMeters * 100f).toString(),
+            barrelTwist = input.barrelTwistInches.toString(),
+            bulletLength = input.bulletLengthInches.toString(),
+            ssfElevation = input.ssfElevation.toString(),
+            ssfWindage = input.ssfWindage.toString(),
+            zeroHeight = input.zeroHeightInches.toString(),
+            zeroOffset = input.zeroOffsetInches.toString()
         )
 
         if (validationResult.titleError != null) return Result.Error(ProfileSaveError.EmptyTitle)
@@ -68,6 +80,17 @@ class SaveFavoriteProfileUseCase(
         if (validationResult.zeroDistanceError != null) return Result.Error(ProfileSaveError.InvalidZeroDistance)
         if (validationResult.notesError != null) return Result.Error(ProfileSaveError.NotesTooLong)
 
+        // The existing sealed save contract has no advanced-input category. Preserve
+        // its generic failed-save presentation rather than mislabeling velocity errors.
+        if (!validationResult.isValid || !input.zeroLatitudeDegrees.isFinite() ||
+            input.zeroLatitudeDegrees !in -90f..90f || !input.riserHeightInches.isFinite() ||
+            input.riserHeightInches < 0f) return Result.Error(ProfileSaveError.DatabaseError)
+
+        if (!validateProfileInput.validateMvTempTable(input.mvTempTable)) {
+            return Result.Error(ProfileSaveError.DatabaseError)
+        }
+
+        val existingProfile = input.id?.let { id -> existingProfiles.firstOrNull { it.id == id } }
         val profile = ShootingProfile(
             id = input.id ?: UUID.randomUUID().toString(),
             title = trimmedTitle,
@@ -109,16 +132,25 @@ class SaveFavoriteProfileUseCase(
             zeroOffsetInches = input.zeroOffsetInches,
             zeroOffsetDirectionName = input.zeroOffsetDirectionName,
             ssfElevation = input.ssfElevation,
-            ssfWindage = input.ssfWindage
+            ssfWindage = input.ssfWindage,
+            dragModelName = existingProfile?.dragModelName ?: "G1",
+            powderTempSensitivityFpsPerF = existingProfile?.powderTempSensitivityFpsPerF ?: 0f,
+            trueClickValueRatio = existingProfile?.trueClickValueRatio ?: 1f,
+            defaultReticleId = existingProfile?.defaultReticleId ?: "mil_dot"
         )
 
         val saveResult = repository.saveShootingProfile(profile)
         return when (saveResult) {
             is Result.Success -> {
-                selectActiveProfile(profile)
-                Result.Success(Unit)
+                when (selectActiveProfile(profile)) {
+                    is Result.Success -> Result.Success(Unit)
+                    is Result.Error -> Result.Error(ProfileSaveError.DatabaseError)
+                }
             }
-            is Result.Error -> Result.Error(ProfileSaveError.DatabaseError)
+            is Result.Error -> Result.Error(
+                if (saveResult.error == DataError.LocalDatabase.DUPLICATE_PROFILE_TITLE) ProfileSaveError.DuplicateTitle
+                else ProfileSaveError.DatabaseError
+            )
         }
     }
 }

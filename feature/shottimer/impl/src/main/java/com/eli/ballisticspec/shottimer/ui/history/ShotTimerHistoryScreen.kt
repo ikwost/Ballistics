@@ -34,8 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,7 +49,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecIconBu
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.ShotRecord
 import com.eli.ballisticspec.core.model.ShotTimerSession
 import kotlinx.collections.immutable.persistentListOf
@@ -167,6 +166,46 @@ fun ShotTimerHistoryScreen(
     }
 }
 
+internal fun buildShotTimerHistoryReport(
+    session: ShotTimerSession,
+    format: (Int, Array<out Any>) -> String
+): String {
+    fun text(key: Int, vararg args: Any): String = format(key, args)
+    val sb = StringBuilder()
+    sb.appendLine(text(R.string.shot_timer_report_title))
+    sb.appendLine(text(R.string.shot_timer_drill_prefix, session.title))
+    if (!session.profileName.isNullOrBlank()) {
+        sb.appendLine(text(R.string.shot_timer_report_firearm_format, checkNotNull(session.profileName)))
+    }
+    val totalSec = String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0)
+    sb.appendLine(text(R.string.shot_timer_report_summary_format, totalSec, session.shotCount))
+    if (session.firstShotMillis > 0) {
+        sb.appendLine(text(R.string.shot_timer_report_draw_format, String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0)))
+    }
+    if (session.bestSplitMillis > 0) {
+        sb.appendLine(text(R.string.shot_timer_report_split_summary_format,
+            String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0),
+            String.format(Locale.US, "%.2fs", session.averageSplitMillis / 1000.0)))
+    }
+    val par = session.parTimeMillis
+    if (par != null) {
+        sb.appendLine(text(R.string.shot_timer_par_time) + ": " + String.format(Locale.US, "%.2fs", par / 1000.0))
+    }
+    sb.appendLine("\n" + text(R.string.shot_timer_detailed_splits))
+    session.shots.forEach { shot ->
+        val splitSec = if (shot.shotNumber == 1) {
+            text(R.string.shot_timer_first_shot_split_format, shot.splitTimeMillis / 1000.0)
+        } else {
+            text(R.string.shot_timer_subsequent_split_format, shot.splitTimeMillis / 1000.0)
+        }
+        val totalTime = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
+        val lateTag = if (shot.isLate) " [" + text(R.string.shot_timer_badge_late) + "]" else ""
+        sb.appendLine(text(R.string.shot_timer_report_shot_line_format,
+            text(R.string.shot_timer_shot_num_format, shot.shotNumber), splitSec, totalTime, lateTag))
+    }
+    return sb.toString()
+}
+
 @Composable
 private fun ShotHistorySessionCard(
     session: ShotTimerSession,
@@ -176,52 +215,26 @@ private fun ShotHistorySessionCard(
     var expanded by remember { mutableStateOf(false) }
 
     val formattedDate = remember(session.timestampEpochMillis) {
-        SimpleDateFormat("MMM dd, yyyy Â· HH:mm", Locale.getDefault()).format(Date(session.timestampEpochMillis))
+        SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.getDefault()).format(Date(session.timestampEpochMillis))
     }
 
     val context = LocalContext.current
     val onShareClick: () -> Unit = {
-        val sb = StringBuilder()
-        sb.appendLine("ðŸŽ¯ BallisticSpec Shot Timer Report")
-        sb.appendLine("Drill: ${session.title}")
-        if (!session.profileName.isNullOrBlank()) {
-            sb.appendLine("Firearm: ${session.profileName}")
-        }
-        val totalSec = String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0)
-        sb.appendLine("Total Time: $totalSec | Shots: ${session.shotCount}")
-        if (session.firstShotMillis > 0) {
-            sb.appendLine("Draw (1st Shot): ${String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0)}")
-        }
-        if (session.bestSplitMillis > 0) {
-            sb.appendLine("Best Split: ${String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0)} | Avg Split: ${String.format(Locale.US, "%.2fs", session.averageSplitMillis / 1000.0)}")
-        }
-        val par = session.parTimeMillis
-        if (par != null) {
-            sb.appendLine("Par Time: ${String.format(Locale.US, "%.2fs", par / 1000.0)}")
-        }
-        sb.appendLine("\nSplits Breakdown:")
-        session.shots.forEach { shot ->
-            val splitSec = if (shot.shotNumber == 1) {
-                String.format(Locale.US, "%.2fs (1st)", shot.splitTimeMillis / 1000.0)
-            } else {
-                String.format(Locale.US, "+%.2fs", shot.splitTimeMillis / 1000.0)
-            }
-            val totalTime = String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
-            val lateTag = if (shot.isLate) " [LATE]" else ""
-            sb.appendLine("Shot #${shot.shotNumber}: $splitSec -> Total: $totalTime$lateTag")
+        val report = buildShotTimerHistoryReport(session) { key, args ->
+            String.format(Locale.US, context.getString(key), *args)
         }
         val sendIntent = Intent(Intent.ACTION_SEND).apply {
-            putExtra(Intent.EXTRA_TEXT, sb.toString())
+            putExtra(Intent.EXTRA_TEXT, report)
             type = "text/plain"
         }
-        context.startActivity(Intent.createChooser(sendIntent, "Share Shot Drill"))
+        context.startActivity(Intent.createChooser(sendIntent, context.getString(R.string.shot_timer_share_drill_title)))
     }
 
     BallisticSpecCard(
         onClick = { expanded = !expanded },
         modifier = Modifier
             .fillMaxWidth()
-            .semantics { contentDescription = "session_card_${session.id}" }
+            .testTag("session_card_${session.id}")
     ) {
         Column(
             modifier = Modifier
@@ -252,16 +265,14 @@ private fun ShotHistorySessionCard(
                         icon = BallisticIcons.Share,
                         contentDescription = stringResource(R.string.shot_timer_share_cd),
                         tint = MaterialTheme.colorScheme.primary,
-                        onClick = onShareClick,
-                        modifier = Modifier.semantics { contentDescription = "Share Session" }
+                        onClick = onShareClick
                     )
 
                     BallisticSpecIconButton(
                         icon = BallisticIcons.Delete,
                         contentDescription = stringResource(R.string.delete),
                         tint = MaterialTheme.colorScheme.error,
-                        onClick = onDeleteClick,
-                        modifier = Modifier.semantics { contentDescription = "Delete Session" }
+                        onClick = onDeleteClick
                     )
                 }
             }
@@ -354,7 +365,7 @@ private fun ShotHistorySessionCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = stringResource(R.string.shot_timer_shot_num_format, shot.shotNumber),
+                                text = String.format(Locale.US, stringResource(R.string.shot_timer_shot_num_format), shot.shotNumber),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -384,7 +395,7 @@ private fun ShotHistorySessionCard(
                                             color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f)
                                         ) {
                                             Text(
-                                                text = "1st",
+                                                text = stringResource(R.string.shot_timer_badge_first),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -478,7 +489,7 @@ private fun MetricColumn(label: String, value: String) {
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun ShotTimerHistoryScreenLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ShotTimerHistoryScreen(
             uiState = ShotTimerHistoryUiState.Success(
                 sessions = persistentListOf(
@@ -513,7 +524,7 @@ private fun ShotTimerHistoryScreenLightPreview() {
 @Preview(name = "Dark Mode - Empty", showBackground = true)
 @Composable
 private fun ShotTimerHistoryScreenEmptyDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerHistoryScreen(
             uiState = ShotTimerHistoryUiState.Success(
                 sessions = persistentListOf()

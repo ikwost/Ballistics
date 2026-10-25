@@ -15,6 +15,8 @@ sealed interface FavoritesUiState {
         val profiles: ImmutableList<ShootingProfile> = persistentListOf(),
         val activeProfileId: String? = null,
         val isRefreshing: Boolean = false,
+        val appliedProfile: ShootingProfile? = null,
+        val deleteRetryProfileId: String? = null,
         val userMessages: ImmutableList<UserMessage> = persistentListOf()
     ) : FavoritesUiState
     
@@ -27,7 +29,8 @@ sealed interface FavoritesUiAction {
     data class DeleteProfile(val id: String) : FavoritesUiAction
     data object Refresh : FavoritesUiAction
     data object Retry : FavoritesUiAction
+    data object RetryDelete : FavoritesUiAction
+    data class ProfileAppliedConsumed(val profileId: String) : FavoritesUiAction
     data class MessageConsumed(val messageId: Long) : FavoritesUiAction
 }
-
 

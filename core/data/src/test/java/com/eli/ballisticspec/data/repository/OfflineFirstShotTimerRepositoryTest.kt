@@ -102,7 +102,7 @@ class OfflineFirstShotTimerRepositoryTest {
     }
 
     @Test
-    fun testSaveDraftClearsOldDraftsAndCallsDao() = runTest(testDispatcher) {
+    fun testSaveDraftUsesAtomicDaoCompoundOperation() = runTest(testDispatcher) {
         val session = ShotTimerSession(
             id = "draft_1",
             title = "Active Draft",
@@ -121,10 +121,10 @@ class OfflineFirstShotTimerRepositoryTest {
 
         val result = repository.saveDraft(session)
         assertEquals(com.eli.ballisticspec.core.model.Result.Success(Unit), result)
-        coVerify(ordering = io.mockk.Ordering.ORDERED) {
-            dao.clearDraftSessions()
+        coVerify {
             dao.upsertSessionWithShots(match { it.id == "draft_1" && it.isDraft }, match { it.size == 1 })
         }
+        coVerify(exactly = 0) { dao.clearDraftSessions() }
     }
 
     @Test

@@ -9,7 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControl
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AnalysisMode
 import kotlinx.collections.immutable.persistentListOf
 
@@ -49,7 +49,7 @@ fun BallisticAnalysisModeSegmentedRow(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticAnalysisModeSegmentedRowLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticAnalysisModeSegmentedRow(
             currentMode = AnalysisMode.MARK_IMPACTS,
             onModeSelected = {}
@@ -60,7 +60,7 @@ private fun BallisticAnalysisModeSegmentedRowLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticAnalysisModeSegmentedRowDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticAnalysisModeSegmentedRow(
             currentMode = AnalysisMode.MARK_IMPACTS,
             onModeSelected = {}

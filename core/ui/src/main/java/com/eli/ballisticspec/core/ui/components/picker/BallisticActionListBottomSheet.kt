@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheet
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 data class BallisticActionListItem(
     val id: String,
@@ -86,7 +86,7 @@ fun BallisticActionListBottomSheet(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticActionListBottomSheetLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticActionListBottomSheet(
             title = "Profile Actions",
             actions = listOf(
@@ -103,7 +103,7 @@ private fun BallisticActionListBottomSheetLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticActionListBottomSheetDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticActionListBottomSheet(
             title = "Profile Actions",
             actions = listOf(

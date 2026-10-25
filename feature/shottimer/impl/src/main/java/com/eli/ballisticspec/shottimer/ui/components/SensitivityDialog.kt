@@ -30,7 +30,7 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSlider
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import java.util.Locale
 
 @Composable
@@ -147,7 +147,7 @@ fun SensitivityDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun SensitivityDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         SensitivityDialog(
             currentThreshold = 0.80f,
             liveRms = 0.35f,
@@ -162,7 +162,7 @@ private fun SensitivityDialogLightPreview() {
 @Preview(name = "Dark Mode - Triggered", showBackground = true)
 @Composable
 private fun SensitivityDialogTriggeredDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         SensitivityDialog(
             currentThreshold = 0.65f,
             liveRms = 0.85f,

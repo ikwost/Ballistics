@@ -6,6 +6,7 @@ import com.eli.ballisticspec.core.model.BallisticTrajectoryResult
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.domain.util.BallisticTrajectoryMath
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 /**
  * Domain Use Case to calculate full exterior ballistic trajectory data.
@@ -20,6 +21,8 @@ class CalculateBallisticTrajectoryUseCase (
         try {
             val result = BallisticTrajectoryMath.calculateTrajectory(params)
             Result.Success(result)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.Error(BallisticError.CalculationFailed)
         }

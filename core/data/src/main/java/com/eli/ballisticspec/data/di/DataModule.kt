@@ -1,9 +1,17 @@
 package com.eli.ballisticspec.data.di
 
+import com.eli.ballisticspec.data.ble.AndroidBlePeripheralDataSource
+import com.eli.ballisticspec.data.sensor.AndroidDeviceSensorDataSource
+import com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSource
+import com.eli.ballisticspec.domain.ble.BlePeripheralRepository
+import com.eli.ballisticspec.domain.repository.WeatherRepository
+import com.eli.ballisticspec.domain.sensor.DeviceSensorRepository
 import com.eli.ballisticspec.data.dao.SectorDao
 import com.eli.ballisticspec.data.dao.ShotTimerDao
 import com.eli.ballisticspec.data.dao.TargetDao
 import com.eli.ballisticspec.data.database.TargetDatabase
+import com.eli.ballisticspec.data.repository.AndroidImageAcquisitionRepository
+import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.data.repository.AndroidImageFileRepository
 import com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstSectorRepository
@@ -41,6 +49,20 @@ val dataModule = module {
     single<TargetDao> { get<TargetDatabase>().targetDao() }
     single<ShotTimerDao> { get<TargetDatabase>().shotTimerDao() }
     single<SectorDao> { get<TargetDatabase>().sectorDao() }
+
+    // Sensor, Weather, & BLE Repositories
+    single<DeviceSensorRepository> {
+        AndroidDeviceSensorDataSource(context = androidContext())
+    }
+    single<WeatherRepository> {
+        OpenMeteoWeatherDataSource()
+    }
+    single<BlePeripheralRepository> {
+        AndroidBlePeripheralDataSource(
+            context = androidContext(),
+            externalScope = get(named("ApplicationScope"))
+        )
+    }
 
     // Repositories
     single<UserSettingsRepository> {
@@ -86,6 +108,8 @@ val dataModule = module {
     }
 
     single<ActiveSessionRepository> { DefaultActiveSessionRepository() }
+
+    factory<ImageAcquisitionRepository> { AndroidImageAcquisitionRepository(imageFileHelper = get()) }
 
     // Helpers
     factory { TargetImageFileHelper(context = androidContext(), ioDispatcher = get(named("IoDispatcher"))) }

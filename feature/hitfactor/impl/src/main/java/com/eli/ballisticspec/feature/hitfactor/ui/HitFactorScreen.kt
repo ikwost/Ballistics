@@ -55,14 +55,14 @@ fun generateHitFactorShareText(context: Context, score: HitFactorScore, majorLab
         appendLine("${context.getString(R.string.shot_timer_hf_time_summary, score.stageTimeSeconds)}")
         appendLine("${context.getString(R.string.shot_timer_hf_accuracy_summary, score.accuracyPercentage)}")
         appendLine("â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”")
-        appendLine("â€¢ A: ${score.aHits} (${score.aHits * 5} pts)")
-        val cPts = if (score.powerFactor == ScoringPowerFactor.MAJOR) 4 else 3
-        appendLine("â€¢ C: ${score.cHits} (${score.cHits * cPts} pts)")
-        val dPts = if (score.powerFactor == ScoringPowerFactor.MAJOR) 2 else 1
-        appendLine("â€¢ D: ${score.dHits} (${score.dHits * dPts} pts)")
-        appendLine("â€¢ Misses: ${score.misses} (-${score.misses * 10} pts)")
-        appendLine("â€¢ No-Shoots: ${score.noShoots} (-${score.noShoots * 10} pts)")
-        appendLine("â€¢ Procedurals: ${score.procedurals} (-${score.procedurals * 10} pts)")
+        appendLine("• A: ${score.aHits} (${score.aHits.toLong() * 5L} pts)")
+        val cPts = if (score.powerFactor == ScoringPowerFactor.MAJOR) 4L else 3L
+        appendLine("• C: ${score.cHits} (${score.cHits.toLong() * cPts} pts)")
+        val dPts = if (score.powerFactor == ScoringPowerFactor.MAJOR) 2L else 1L
+        appendLine("• D: ${score.dHits} (${score.dHits.toLong() * dPts} pts)")
+        appendLine("• Misses: ${score.misses} (-${score.misses.toLong() * 10L} pts)")
+        appendLine("• No-Shoots: ${score.noShoots} (-${score.noShoots.toLong() * 10L} pts)")
+        appendLine("• Procedurals: ${score.procedurals} (-${score.procedurals.toLong() * 10L} pts)")
         if (score.hitFactor > 0.0) {
             appendLine("â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”")
             appendLine("âš¡ ${context.getString(R.string.shot_timer_hf_break_even_ca, score.cToABreakEvenTimeSeconds)}")
@@ -78,7 +78,9 @@ fun HitFactorScreen(
     sessionId: String? = null,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HitFactorViewModel = koinViewModel()
+    viewModel: HitFactorViewModel = koinViewModel(
+        key = hitFactorTransferKey(sessionId, initialTimeSeconds, initialShotsCount)
+    )
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -237,5 +239,16 @@ fun HitFactorScreen(
                 }
             }
         }
+    }
+}
+
+private fun hitFactorTransferKey(sessionId: String?, initialTimeSeconds: Double, initialShotsCount: Int): String {
+    val timeBits = initialTimeSeconds.toRawBits().toString()
+    val count = initialShotsCount.toString()
+    return buildString {
+        append("HitFactor|T").append(timeBits.length).append(':').append(timeBits)
+        append("|C").append(count.length).append(':').append(count)
+        if (sessionId == null) append("|N")
+        else append("|S").append(sessionId.length).append(':').append(sessionId)
     }
 }

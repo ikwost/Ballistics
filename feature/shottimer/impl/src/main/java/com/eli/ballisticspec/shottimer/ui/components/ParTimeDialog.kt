@@ -25,7 +25,9 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecChip
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.util.Locale
 
 @Composable
@@ -35,7 +37,7 @@ fun ParTimeDialog(
     onDismiss: () -> Unit
 ) {
     var textValue by rememberSaveable {
-        mutableStateOf(if (currentParTimeMillis != null) String.format(Locale.US, "%.2f", currentParTimeMillis / 1000.0) else "")
+        mutableStateOf(currentParTimeMillis?.let(::formatParSeconds) ?: "")
     }
 
     val presets = listOf(1.5, 2.0, 2.5, 3.0, 4.0, 5.0)
@@ -46,10 +48,9 @@ fun ParTimeDialog(
         icon = BallisticIcons.Tune,
         message = stringResource(R.string.shot_timer_par_desc),
         confirmText = stringResource(R.string.shot_timer_apply),
-        onConfirm = {
-            val cleaned = textValue.replace(',', '.').trim()
-            val parsed = cleaned.toDoubleOrNull()
-            val parMs = if (parsed != null && parsed > 0.0) (parsed * 1000).toLong() else null
+        confirmEnabled = textValue.isBlank() || parseParMillis(textValue) != null,
+        onConfirm = confirm@ {
+            val parMs = if (textValue.isBlank()) null else parseParMillis(textValue) ?: return@confirm
             onSelectParTime(parMs)
             onDismiss()
         },
@@ -90,10 +91,23 @@ fun ParTimeDialog(
     }
 }
 
+private fun formatParSeconds(millis: Long): String =
+    BigDecimal.valueOf(millis, 3).stripTrailingZeros().toPlainString()
+
+private fun parseParMillis(raw: String): Long? = try {
+    val seconds = BigDecimal(raw.trim().replace(',', '.'))
+    if (seconds < BigDecimal.valueOf(1L, 3) || seconds > BigDecimal.valueOf(Long.MAX_VALUE, 3)) null
+    else seconds.movePointRight(3).setScale(0, RoundingMode.DOWN).longValueExact()
+} catch (_: NumberFormatException) {
+    null
+} catch (_: ArithmeticException) {
+    null
+}
+
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun ParTimeDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ParTimeDialog(
             currentParTimeMillis = 2500L,
             onSelectParTime = {},
@@ -105,7 +119,7 @@ private fun ParTimeDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun ParTimeDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ParTimeDialog(
             currentParTimeMillis = null,
             onSelectParTime = {},

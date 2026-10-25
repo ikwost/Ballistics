@@ -27,9 +27,32 @@ import kotlin.math.tan
 object SniperBallisticsSolver {
 
     private const val GRAVITY_MPS2 = 9.80665f
-    private const val AIR_DENSITY_STANDARD = 1.225f // kg/m^3 at 1013.25 hPa, 15Â°C
+    private const val AIR_DENSITY_STANDARD = 1.225f // kg/m^3 at 1013.25 hPa, 15°C
     private const val GRAIN_TO_KG = 0.00006479891f
     private const val INCH_TO_METER = 0.0254f
+
+    internal data class ClockWindComponents(
+        val headwindMps: Float,
+        val crosswindMps: Float,
+        val crosswindFactor: Float,
+        val airVelocityXMps: Float,
+        val airVelocityZMps: Float
+    )
+
+    /** Clock positions denote wind-from direction; x is forward and z is right. */
+    internal fun clockWindComponents(speedMps: Float, clockHour: Float): ClockWindComponents {
+        val angleRad = Math.toRadians((clockHour * 30.0) % 360.0).toFloat()
+        val crosswindFactor = sin(angleRad)
+        val headwindMps = speedMps * cos(angleRad)
+        val crosswindMps = speedMps * crosswindFactor
+        return ClockWindComponents(
+            headwindMps = headwindMps,
+            crosswindMps = crosswindMps,
+            crosswindFactor = crosswindFactor,
+            airVelocityXMps = -headwindMps,
+            airVelocityZMps = -crosswindMps
+        )
+    }
 
     /**
      * Standard G1 Drag Table: (Mach, Cd)
@@ -137,7 +160,35 @@ object SniperBallisticsSolver {
         caliberDiameterInches: Float = 0.308f,
         twistDirectionRight: Boolean = true,
         turretIncrement: TurretIncrement = TurretIncrement.MIL_TENTH
+    ): SniperFiringSolution = solveCancellable(
+        dragModel, ballisticCoefficient, bulletWeightGrains, calibratedMuzzleVelocityMps,
+        powderTempSensitivityFpsPerF, totalSightHeightInches, zeroConditions, currentAtmosphere,
+        targetInput, windBracket, turretClickValueMil, trueClickValueRatio, barrelTwistInches,
+        bulletLengthInches, caliberDiameterInches, twistDirectionRight, turretIncrement,
+        checkActive = {}
+    )
+
+    internal fun solveCancellable(
+        dragModel: DragModel,
+        ballisticCoefficient: Float,
+        bulletWeightGrains: Float,
+        calibratedMuzzleVelocityMps: Float,
+        powderTempSensitivityFpsPerF: Float,
+        totalSightHeightInches: Float,
+        zeroConditions: ZeroConditions,
+        currentAtmosphere: AtmosphericConditions,
+        targetInput: SniperTargetInput,
+        windBracket: WindBracket,
+        turretClickValueMil: Float = 0.10f,
+        trueClickValueRatio: Float = 1.000f,
+        barrelTwistInches: Float? = null,
+        bulletLengthInches: Float? = null,
+        caliberDiameterInches: Float = 0.308f,
+        twistDirectionRight: Boolean = true,
+        turretIncrement: TurretIncrement = TurretIncrement.MIL_TENTH,
+        checkActive: () -> Unit
     ): SniperFiringSolution {
+        checkActive()
         val bc = ballisticCoefficient.coerceIn(0.01f, 1.50f)
         val sightHeightMeters = totalSightHeightInches.coerceIn(0.1f, 10.0f) * INCH_TO_METER
         val bulletMassKg = bulletWeightGrains.coerceIn(10f, 1000f) * GRAIN_TO_KG
@@ -154,6 +205,7 @@ object SniperBallisticsSolver {
             tempCelsius = currentAtmosphere.temperatureCelsius,
             relativeHumidityPercent = currentAtmosphere.relativeHumidityPercent
         )
+        val liveDensityKgM3 = VectorBallisticsEngine.computeMoistAirDensity(liveAtm).toDouble()
 
         // 3. Solve initial bore angle theta_bore at Zero Conditions via VectorBallisticsEngine
         val zeroParams = com.eli.ballisticspec.core.model.ZeroParameters(
@@ -163,14 +215,12 @@ object SniperBallisticsSolver {
             zeroTemperatureCelsius = zeroConditions.temperatureCelsius,
             zeroStationPressureHpa = zeroConditions.stationPressureHpa
         )
-        val boreVector = VectorBallisticsEngine.solveBoreVector(
+        val boreVector = VectorBallisticsEngine.solveBoreVectorAtDryZeroAtmosphereCancellable(
             zeroParams = zeroParams,
             v0Mps = calibratedMuzzleVelocityMps,
             dragModel = dragModel,
             bc = bc,
-            bulletMassKg = bulletMassKg,
-            bulletDiameterM = caliberDiameterInches * INCH_TO_METER,
-            barrelTwistInches = barrelTwistInches ?: 10.0f
+            checkActive = checkActive
         )
         val thetaBore = boreVector.elevationRad
 
@@ -180,6 +230,9 @@ object SniperBallisticsSolver {
         val sinLook = sin(lookAngleRad)
 
         // 5. Numerical Trajectory Integration (Live Conditions via RK4)
+        require(targetInput.distanceMeters.isFinite() && targetInput.distanceMeters > 0f) {
+            "Target distance must be finite and positive"
+        }
         val targetDistM = targetInput.distanceMeters.coerceAtLeast(1.0f)
         val dt = 0.0005 // 0.5 ms step size
         val buf = Rk4TrajectoryBuffer()
@@ -195,13 +248,10 @@ object SniperBallisticsSolver {
         val vs = liveAtm.speedOfSoundMps
 
         // Wind components:
-        val windAngleRad = Math.toRadians((windBracket.directionClockHour * 30.0) % 360.0).toFloat()
-        val crosswindFactor = sin(windAngleRad)
-        val headwindFactor = cos(windAngleRad)
-
-        val crosswindAvgMps = windBracket.speedAverageMps * crosswindFactor
-        val crosswindGustMps = windBracket.speedGustMps * crosswindFactor
-        val headwindAvgMps = windBracket.speedAverageMps * headwindFactor
+        val wind = clockWindComponents(windBracket.speedAverageMps, windBracket.directionClockHour)
+        val crosswindAvgMps = wind.crosswindMps
+        val crosswindGustMps = windBracket.speedGustMps * wind.crosswindFactor
+        val headwindAvgMps = wind.headwindMps
 
         val omega = VectorBallisticsEngine.computeCoriolisOmega(
             latitudeDeg = targetInput.latitudeDegrees,
@@ -214,6 +264,7 @@ object SniperBallisticsSolver {
         var prevT = 0.0
         var prevVx = buf.state[3]
         var prevVy = buf.state[4]
+        var prevVz = buf.state[5]
 
         var maxOrdinateY = -sightHeightMeters.toDouble()
         var apexX = 0.0
@@ -222,11 +273,13 @@ object SniperBallisticsSolver {
         val bulletAreaM2 = Math.PI * (caliberDiameterInches * INCH_TO_METER).toDouble().pow(2.0) * 0.25
 
         while (buf.state[0] < targetDistM && t < 10.0) {
+            checkActive()
             prevX = buf.state[0]
             prevY = buf.state[1]
             prevT = t
             prevVx = buf.state[3]
             prevVy = buf.state[4]
+            prevVz = buf.state[5]
 
             if (buf.state[1] > maxOrdinateY) {
                 maxOrdinateY = buf.state[1]
@@ -236,10 +289,10 @@ object SniperBallisticsSolver {
             VectorBallisticsEngine.stepRk4(
                 buf = buf,
                 dt = dt,
-                windX = -headwindAvgMps.toDouble(),
+                windX = wind.airVelocityXMps.toDouble(),
                 windY = 0.0,
-                windZ = crosswindAvgMps.toDouble(),
-                rho = (liveAtm.stationPressureHpa * 100.0) / (287.058 * (liveAtm.temperatureCelsius + 273.15)),
+                windZ = wind.airVelocityZMps.toDouble(),
+                rho = liveDensityKgM3,
                 speedOfSound = vs.toDouble(),
                 dragModel = dragModel,
                 bc = bc.toDouble(),
@@ -252,7 +305,14 @@ object SniperBallisticsSolver {
                 lookAngleRad = lookAngleRad.toDouble(),
                 dsfMultiplier = 1.0
             )
+            check(buf.state.all(Double::isFinite) && buf.state[0] > prevX) {
+                "Sniper trajectory lost finite forward progress"
+            }
             t += dt
+        }
+        checkActive()
+        check(buf.state[0] >= targetDistM) {
+            "Sniper trajectory did not reach requested distance within 10 seconds"
         }
 
         // Sub-millimeter Linear Interpolation on final step to eliminate overshoot drop errors
@@ -261,6 +321,7 @@ object SniperBallisticsSolver {
         val exactT = (prevT + fraction * (t - prevT)).toFloat()
         val exactVx = (prevVx + fraction * (buf.state[3] - prevVx)).toFloat()
         val exactVy = (prevVy + fraction * (buf.state[4] - prevVy)).toFloat()
+        val exactVz = (prevVz + fraction * (buf.state[5] - prevVz)).toFloat()
 
         // Trajectory Apex (Max Ordinate above LOS) & Terminal Fall Angle
         val maxOrdinateMeters = maxOrdinateY.coerceAtLeast(0.0).toFloat()
@@ -273,8 +334,17 @@ object SniperBallisticsSolver {
         val dangerSpaceMeters = if (angleFallRad > 0.001f) (0.50f / tan(angleFallRad)) else 500f
         val dangerSpaceYards = dangerSpaceMeters * 1.09361f
 
-        val terminalV = hypot(exactVx.toDouble(), exactVy.toDouble()).toFloat()
-        val terminalMach = terminalV / vs
+        val terminalV = sqrt(
+            exactVx.toDouble() * exactVx + exactVy.toDouble() * exactVy + exactVz.toDouble() * exactVz
+        ).toFloat()
+        // Aerodynamic Mach is relative to the moving air. Keep reported speed
+        // and ground-frame kinetic energy tied to the projectile's ground velocity.
+        val terminalAirSpeed = sqrt(
+            (exactVx.toDouble() + headwindAvgMps.toDouble()).pow(2.0) +
+                exactVy.toDouble().pow(2.0) +
+                (exactVz.toDouble() - wind.airVelocityZMps.toDouble()).pow(2.0)
+        ).toFloat()
+        val terminalMach = terminalAirSpeed / vs
 
         // Linear drop relative to Line of Sight
         val linearDropMeters = -exactY
@@ -361,7 +431,8 @@ object SniperBallisticsSolver {
 
         // Apply dynamic aerodynamic additions to total holdover values
         // Aerodynamic jump from right-to-left crosswind strikes high -> elevation hold is reduced
-        val totalElevationMil = elevationMil - eotvosVerticalMil - aerodynamicJumpMil
+        // RK4's vertical position already includes Coriolis/Eotvos acceleration.
+        val totalElevationMil = elevationMil - aerodynamicJumpMil
         val totalElevationMoa = totalElevationMil * 3.43775f
 
         // Static Windage Holdover (For physical turret dialing and static reticle hold):
@@ -399,6 +470,7 @@ object SniperBallisticsSolver {
         // If static deflection is positive (left), dial must be turned RIGHT to steer bullet back to center
         val dialDirectionWind = if (staticWindageMilAvg >= 0f) "R" else "L"
 
+        checkActive()
         return SniperFiringSolution(
             elevationMil = totalElevationMil,
             elevationMoa = totalElevationMoa,
@@ -549,9 +621,18 @@ object SniperBallisticsSolver {
         bc: Float,
         densityRatio: Float
     ): Float {
-        val cd = getDragCoefficient(mach, dragModel)
-        val kDrag = 0.0000412f * (cd / 0.4124f)
-        return (densityRatio * kDrag / bc.coerceAtLeast(0.01f)) * (v * v)
+        require(v.isFinite() && v >= 0f) { "Speed must be finite and nonnegative" }
+        require(mach.isFinite() && mach >= 0f) { "Mach must be finite and nonnegative" }
+        require(densityRatio.isFinite() && densityRatio >= 0f) { "Density ratio must be finite and nonnegative" }
+        require(bc.isFinite() && bc > 0f) { "Ballistic coefficient must be finite and positive" }
+        if (v == 0f || densityRatio == 0f) return 0f
+        val cd = getDragCoefficient(mach, dragModel).toDouble()
+        val effectiveBc = bc.coerceAtLeast(0.01f).toDouble()
+        val speed = v.toDouble()
+        val acceleration = (Math.PI * (1.225 * densityRatio.toDouble()) * cd * speed * speed /
+            (8.0 * 703.069579639159 * effectiveBc)).toFloat()
+        require(acceleration.isFinite() && acceleration >= 0f) { "Drag acceleration must be finite and nonnegative" }
+        return acceleration
     }
 
     /**

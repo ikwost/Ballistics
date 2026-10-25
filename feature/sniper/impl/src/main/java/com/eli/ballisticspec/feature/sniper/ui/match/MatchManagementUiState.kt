@@ -3,6 +3,7 @@ package com.eli.ballisticspec.feature.sniper.ui.match
 import android.graphics.Bitmap
 import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.TargetEntry
+import com.eli.ballisticspec.core.model.WindSpeedUnit
 
 data class MatchManagementUiState(
     val sectors: List<SectorWithStages> = emptyList(),
@@ -18,6 +19,7 @@ data class MatchManagementUiState(
     val isCreateTargetDialogVisible: Boolean = false,
     val targetCardIdForNewTarget: String? = null,
     val isMetric: Boolean = false,
+    val windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
     val errorMessage: String? = null,
     val successMessage: String? = null
 )
@@ -28,7 +30,13 @@ sealed interface MatchManagementUiAction {
     data class CreateSector(val name: String) : MatchManagementUiAction
     data class DeleteSector(val sectorId: String) : MatchManagementUiAction
     data class OpenCreateStageDialog(val sectorId: String) : MatchManagementUiAction
-    data class CreateStage(val sectorId: String, val name: String, val timeLimitSeconds: Int, val description: String) : MatchManagementUiAction
+    data class CreateStage(
+        val sectorId: String,
+        val name: String,
+        val timeLimitSeconds: Int,
+        val description: String,
+        val defaultCardName: String = "DOPE Card"
+    ) : MatchManagementUiAction
     data class DeleteStage(val stageId: String) : MatchManagementUiAction
     data class OpenCreateTargetDialog(val cardId: String) : MatchManagementUiAction
     data class CreateTargetEntry(

@@ -8,7 +8,6 @@ import com.eli.ballisticspec.core.model.VelocityUnit
 class ChangeTargetVelocityUnitUseCase(
     private val updateUnitPreferences: UpdateUnitPreferencesUseCase
 ) {
-    suspend operator fun invoke(velocityUnit: VelocityUnit) {
+    suspend operator fun invoke(velocityUnit: VelocityUnit) =
         updateUnitPreferences { it.copy(velocityUnit = velocityUnit) }
-    }
 }

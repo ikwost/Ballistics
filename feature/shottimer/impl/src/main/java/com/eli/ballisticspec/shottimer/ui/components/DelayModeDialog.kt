@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.StartDelayMode
 import kotlinx.collections.immutable.toImmutableList
 
@@ -61,7 +61,7 @@ fun DelayModeDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun DelayModeDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         DelayModeDialog(
             currentMode = StartDelayMode.RANDOM_1_3S,
             onSelectMode = {},
@@ -73,7 +73,7 @@ private fun DelayModeDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun DelayModeDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         DelayModeDialog(
             currentMode = StartDelayMode.FIXED_2S,
             onSelectMode = {},

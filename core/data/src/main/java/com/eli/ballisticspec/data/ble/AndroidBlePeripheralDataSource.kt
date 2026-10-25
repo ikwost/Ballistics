@@ -178,31 +178,35 @@ class AndroidBlePeripheralDataSource(
             PRESSURE_CHARACTERISTIC -> {
                 // Pressure in 0.1 Pa -> hPa = val / 1000
                 if (data.size >= 4) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).int
-                    val hpa = raw / 1000f
+                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).int.toLong() and 0xffffffffL
+                    val hpa = (raw / 1000.0).toFloat()
                     _liveData.value = current.copy(stationPressureHpa = hpa)
                 }
             }
             TEMPERATURE_CHARACTERISTIC -> {
                 // Temp in 0.01 deg C
                 if (data.size >= 2) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short
-                    val celsius = raw / 100f
-                    _liveData.value = current.copy(temperatureCelsius = celsius)
+                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt()
+                    if (raw != Short.MIN_VALUE.toInt()) {
+                        val celsius = raw / 100f
+                        _liveData.value = current.copy(temperatureCelsius = celsius)
+                    }
                 }
             }
             HUMIDITY_CHARACTERISTIC -> {
                 // Humidity in 0.01 %
                 if (data.size >= 2) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short
-                    val humidity = raw / 100f
-                    _liveData.value = current.copy(humidityPercent = humidity)
+                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xffff
+                    if (raw != 0xffff) {
+                        val humidity = raw / 100f
+                        _liveData.value = current.copy(humidityPercent = humidity)
+                    }
                 }
             }
             WIND_SPEED_CHARACTERISTIC -> {
                 // Wind speed in 0.01 m/s
                 if (data.size >= 2) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short
+                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xffff
                     val windMps = raw / 100f
                     _liveData.value = current.copy(windSpeedMps = windMps)
                 }

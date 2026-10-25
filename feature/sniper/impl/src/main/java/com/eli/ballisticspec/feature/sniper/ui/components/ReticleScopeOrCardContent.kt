@@ -21,8 +21,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.feature.sniper.ui.ReticleDisplayMode
 import com.eli.ballisticspec.core.model.ReticleIlluminationMode
@@ -61,7 +63,7 @@ fun ReticleScopeOrCardContent(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Reticle: ${uiState.selectedReticle.name}",
+                                text = "${stringResource(R.string.sniper_mode_reticle)}: ${uiState.selectedReticle.name}",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -70,10 +72,10 @@ fun ReticleScopeOrCardContent(
                                 onClick = onOpenReticlePicker,
                                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 0.dp)
                             ) {
-                                Text("Change", style = MaterialTheme.typography.labelSmall)
+                                Text(stringResource(R.string.btn_change), style = MaterialTheme.typography.labelSmall)
                             }
                             Text(
-                                text = "${String.format(java.util.Locale.US, "%.1f", uiState.selectedReticle.currentMagnification)}x zoom",
+                                text = "${String.format(java.util.Locale.US, "%.1f", uiState.selectedReticle.currentMagnification)}x",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
@@ -120,23 +122,17 @@ fun ReticleScopeOrCardContent(
                             FilterChip(
                                 selected = uiState.showImpactMarker,
                                 onClick = { onAction(SniperUiAction.ToggleImpactMarker) },
-                                label = { Text("Impact", style = MaterialTheme.typography.labelSmall) }
+                                label = { Text(stringResource(R.string.sniper_reticle_impact), style = MaterialTheme.typography.labelSmall) }
                             )
                             FilterChip(
                                 selected = uiState.showTargetSilhouette,
                                 onClick = { onAction(SniperUiAction.ToggleTargetSilhouette) },
-                                label = { Text("Silhouette", style = MaterialTheme.typography.labelSmall) }
+                                label = { Text(stringResource(R.string.sniper_reticle_silhouette), style = MaterialTheme.typography.labelSmall) }
                             )
-                            FilterChip(
-                                selected = uiState.isSubtensionRangeMode,
-                                onClick = { onAction(SniperUiAction.ToggleSubtensionRangeMode) },
-                                label = { Text("Subtension", style = MaterialTheme.typography.labelSmall) }
-                            )
-                            
                             val illumText = when (uiState.reticleIlluminationMode) {
-                                ReticleIlluminationMode.OFF -> "Off"
-                                ReticleIlluminationMode.RED -> "Red"
-                                ReticleIlluminationMode.GREEN -> "Green"
+                                ReticleIlluminationMode.OFF -> stringResource(R.string.shot_timer_chip_off)
+                                ReticleIlluminationMode.RED -> stringResource(R.string.tools_illumination_red)
+                                ReticleIlluminationMode.GREEN -> stringResource(R.string.tools_illumination_green)
                             }
                             
                             FilterChip(
@@ -149,7 +145,7 @@ fun ReticleScopeOrCardContent(
                                     }
                                     onAction(SniperUiAction.CycleReticleIllumination(next))
                                 },
-                                label = { Text("Illum: $illumText", style = MaterialTheme.typography.labelSmall) }
+                                label = { Text(stringResource(R.string.sniper_reticle_illumination_format, illumText), style = MaterialTheme.typography.labelSmall) }
                             )
                         }
                     } else {
@@ -161,7 +157,7 @@ fun ReticleScopeOrCardContent(
                             contentAlignment = Alignment.Center
                         ) {
                             Button(onClick = onOpenReticlePicker) {
-                                Text("Select a Reticle")
+                                Text(stringResource(R.string.reticle_chooser_title))
                             }
                         }
                     }

@@ -9,7 +9,6 @@ import com.eli.ballisticspec.core.model.DistanceUnit
 class ChangeTargetDistanceUnitUseCase(
     private val updateUnitPreferences: UpdateUnitPreferencesUseCase
 ) {
-    suspend operator fun invoke(distanceUnit: DistanceUnit) {
+    suspend operator fun invoke(distanceUnit: DistanceUnit) =
         updateUnitPreferences { it.copy(distanceUnit = distanceUnit) }
-    }
 }

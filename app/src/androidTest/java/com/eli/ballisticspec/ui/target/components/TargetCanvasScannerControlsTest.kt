@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasScannerControls
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -21,7 +21,7 @@ class TargetCanvasScannerControlsTest {
     @Test
     fun scannerControls_displaysDiscardAndApproveButtons() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasScannerControls(
                     isScannerProcessing = false,
                     isQuadValid = true,
@@ -39,7 +39,7 @@ class TargetCanvasScannerControlsTest {
     fun scannerControls_clickDiscard_triggersOnDiscardScanner() {
         var discardTriggered = false
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasScannerControls(
                     isScannerProcessing = false,
                     isQuadValid = true,
@@ -57,7 +57,7 @@ class TargetCanvasScannerControlsTest {
     fun scannerControls_clickApprove_triggersOnApproveScanner() {
         var approveTriggered = false
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetCanvasScannerControls(
                     isScannerProcessing = false,
                     isQuadValid = true,

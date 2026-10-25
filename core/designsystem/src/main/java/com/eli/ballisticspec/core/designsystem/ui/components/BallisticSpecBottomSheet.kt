@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BottomSheetShape
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Universal Modal Bottom Sheet container featuring standard top corner shape tokens,
@@ -132,7 +132,7 @@ fun BallisticSpecBottomSheet(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecBottomSheetLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Surface {
             BallisticSpecBottomSheet(
                 onDismissRequest = {},
@@ -148,7 +148,7 @@ private fun BallisticSpecBottomSheetLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecBottomSheetDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Surface {
             BallisticSpecBottomSheet(
                 onDismissRequest = {},

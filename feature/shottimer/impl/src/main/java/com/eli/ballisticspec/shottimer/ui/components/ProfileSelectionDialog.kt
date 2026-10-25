@@ -45,8 +45,10 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.CaliberPreset
+import com.eli.ballisticspec.core.model.BulletWeightUnit
+import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.ui.components.picker.BallisticSpecPickerField
@@ -54,6 +56,7 @@ import com.eli.ballisticspec.core.ui.mapper.displayName
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import java.util.Locale
 
 private val GunTypes = GunTypePreset.entries.toImmutableList()
 private val CaliberPresets = CaliberPreset.entries.toImmutableList()
@@ -67,6 +70,7 @@ fun ProfileSelectionDialog(
     onSelectProfile: (ShootingProfile) -> Unit,
     onClearSelection: () -> Unit,
     onNavigateToFavorites: (() -> Unit)? = null,
+    bulletWeightUnit: BulletWeightUnit = BulletWeightUnit.GRAINS,
     onDismiss: () -> Unit
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
@@ -350,7 +354,9 @@ fun ProfileSelectionDialog(
                                                 overflow = TextOverflow.Ellipsis
                                             )
                                             Text(
-                                                text = "${profile.caliberName} â€¢ ${profile.bulletGrain} gr",
+                                                text = stringResource(R.string.shot_timer_profile_mass_format,
+                                                    profile.caliberName,
+                                                    profileMassReadout(profile.bulletGrain, bulletWeightUnit)),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 maxLines = 1
@@ -375,10 +381,20 @@ fun ProfileSelectionDialog(
     }
 }
 
+/** Invalid legacy strings stay visible in their stored unit rather than becoming a valid mass. */
+private fun profileMassReadout(grains: String, unit: BulletWeightUnit): String {
+    val parsed = grains.toFloatOrNull()?.takeIf { it.isFinite() && it in 1f..1000f }
+    return if (unit == BulletWeightUnit.GRAMS && parsed != null) {
+        String.format(Locale.US, "%.2f %s", UnitConverterUtil.grainsToGrams(parsed), unit.symbol)
+    } else {
+        "$grains ${BulletWeightUnit.GRAINS.symbol}"
+    }
+}
+
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun ProfileSelectionDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ProfileSelectionDialog(
             availableProfiles = persistentListOf(),
             currentRifleName = "AR-15 / M4",
@@ -394,7 +410,7 @@ private fun ProfileSelectionDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun ProfileSelectionDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ProfileSelectionDialog(
             availableProfiles = persistentListOf(),
             currentRifleName = null,
@@ -406,4 +422,3 @@ private fun ProfileSelectionDialogDarkPreview() {
         )
     }
 }
-

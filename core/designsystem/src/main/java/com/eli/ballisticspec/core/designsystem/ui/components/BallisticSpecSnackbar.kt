@@ -24,7 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Visual semantic type for snackbar messages and toasts.
@@ -169,7 +169,7 @@ fun BallisticSpecSnackbar(
 @Preview(name = "Light Mode - Success", showBackground = true)
 @Composable
 private fun BallisticSpecSnackbarLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecSnackbar(
             message = "Profile saved successfully to favorites.",
             visualType = SnackbarVisualType.SUCCESS,
@@ -183,7 +183,7 @@ private fun BallisticSpecSnackbarLightPreview() {
 @Preview(name = "Dark Mode - Warning", showBackground = true)
 @Composable
 private fun BallisticSpecSnackbarDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecSnackbar(
             message = "Please calibrate scale first by tapping 2 points.",
             visualType = SnackbarVisualType.WARNING,
@@ -195,7 +195,7 @@ private fun BallisticSpecSnackbarDarkPreview() {
 @Preview(name = "Dark Mode - Error", showBackground = true)
 @Composable
 private fun BallisticSpecSnackbarErrorPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecSnackbar(
             message = "Invalid custom distance. Please enter between 1 and 2000.",
             visualType = SnackbarVisualType.ERROR,

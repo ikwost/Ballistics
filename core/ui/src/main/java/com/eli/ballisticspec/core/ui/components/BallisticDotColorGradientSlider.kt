@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DotColorPreset
 import kotlin.math.roundToInt
 
@@ -185,7 +185,7 @@ fun BallisticDotColorGradientSlider(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticDotColorGradientSliderLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticDotColorGradientSlider(
             title = "Calibration Dot Color",
             selectedColor = DotColorPreset.ELECTRIC_BLUE,
@@ -197,7 +197,7 @@ private fun BallisticDotColorGradientSliderLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticDotColorGradientSliderDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticDotColorGradientSlider(
             title = "Calibration Dot Color",
             selectedColor = DotColorPreset.ELECTRIC_BLUE,

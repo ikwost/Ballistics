@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.ShootingProfile
 
 @Composable
@@ -111,7 +111,7 @@ fun ShotTimerRifleCard(
 @Preview(name = "Light Mode - Selected Rifle", showBackground = true)
 @Composable
 private fun ShotTimerRifleCardSelectedLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ShotTimerRifleCard(
             displayRifleName = "AR-15 Precision",
             displayCaliberName = "5.56 NATO",
@@ -124,7 +124,7 @@ private fun ShotTimerRifleCardSelectedLightPreview() {
 @Preview(name = "Dark Mode - Unselected", showBackground = true)
 @Composable
 private fun ShotTimerRifleCardUnselectedDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerRifleCard(
             displayRifleName = null,
             displayCaliberName = null,

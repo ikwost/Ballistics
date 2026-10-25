@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDropdownChip
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -77,7 +77,7 @@ fun <T> BallisticParameterDropdownChip(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticParameterDropdownChipLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticParameterDropdownChip(
             label = "Distance",
             selectedValueText = "100.0 yd",
@@ -91,7 +91,7 @@ private fun BallisticParameterDropdownChipLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticParameterDropdownChipDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticParameterDropdownChip(
             label = "Distance",
             selectedValueText = "100.0 yd",

@@ -16,12 +16,12 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 
-class TestAiApplication : Application() {
+class BallisticSpecApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         if (GlobalContext.getOrNull() == null) {
             val koinApp = startKoin {
-                androidContext(this@TestAiApplication)
+                androidContext(this@BallisticSpecApplication)
                 modules(appModule)
             }
             warmUpAppAsync(koinApp.koin)

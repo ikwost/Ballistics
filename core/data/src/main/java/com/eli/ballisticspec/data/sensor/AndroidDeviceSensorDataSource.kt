@@ -10,7 +10,8 @@ import com.eli.ballisticspec.domain.sensor.DeviceSensorSnapshot
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlin.math.abs
+import kotlin.math.hypot
+import kotlin.math.atan2
 
 /**
  * Android SensorManager implementation of DeviceSensorRepository.
@@ -47,11 +48,14 @@ class AndroidDeviceSensorDataSource(
 
                 when (event.sensor.type) {
                     Sensor.TYPE_PRESSURE -> {
+                        if (event.values.isEmpty() || !event.values[0].isFinite()) return
                         currentPressure = event.values[0]
                     }
                     Sensor.TYPE_ROTATION_VECTOR -> {
+                        if (event.values.size < 3 || event.values.any { !it.isFinite() }) return
                         SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
                         SensorManager.getOrientation(rotationMatrix, orientationAngles)
+                        if (orientationAngles.any { !it.isFinite() }) return
 
                         // orientationAngles: [0] = azimuth (-pi to pi), [1] = pitch (-pi/2 to pi/2), [2] = roll (-pi to pi)
                         val azimuthDeg = (Math.toDegrees(orientationAngles[0].toDouble()).toFloat() + 360f) % 360f
@@ -64,13 +68,18 @@ class AndroidDeviceSensorDataSource(
                     }
                     Sensor.TYPE_ACCELEROMETER -> {
                         if (rotationSensor == null) {
+                            if (event.values.size < 3) return
                             val ax = event.values[0]
                             val ay = event.values[1]
                             val az = event.values[2]
+                            if (!ax.isFinite() || !ay.isFinite() || !az.isFinite() ||
+                                (ax == 0f && ay == 0f && az == 0f)) return
 
-                            // Pitch incline estimation
-                            val pitchDeg = Math.toDegrees(kotlin.math.atan2(ay.toDouble(), az.toDouble())).toFloat()
-                            val rollDeg = Math.toDegrees(kotlin.math.atan2(-ax.toDouble(), az.toDouble())).toFloat()
+                            // Match getOrientation pitch: top edge toward ground is positive.
+                            val pitchDeg = Math.toDegrees(
+                                atan2(-ay.toDouble(), hypot(ax.toDouble(), az.toDouble()))
+                            ).toFloat()
+                            val rollDeg = Math.toDegrees(atan2(-ax.toDouble(), az.toDouble())).toFloat()
 
                             currentPitch = pitchDeg
                             currentRoll = rollDeg

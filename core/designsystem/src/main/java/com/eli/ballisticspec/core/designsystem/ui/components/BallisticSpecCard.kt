@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Standard container card with glassmorphism surface styling, bouncy touch response, and Material 3 large shape tokens.
@@ -183,7 +183,7 @@ fun BallisticSpecStatCard(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecStatCardLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Column(modifier = Modifier.padding(16.dp)) {
             BallisticSpecStatCard(
                 label = "Muzzle Velocity",
@@ -198,7 +198,7 @@ private fun BallisticSpecStatCardLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecStatCardDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Column(modifier = Modifier.padding(16.dp)) {
             BallisticSpecStatCard(
                 label = "Muzzle Velocity",

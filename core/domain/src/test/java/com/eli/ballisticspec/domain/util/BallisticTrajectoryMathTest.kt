@@ -3,6 +3,7 @@ package com.eli.ballisticspec.domain.util
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -129,5 +130,18 @@ class BallisticTrajectoryMathTest {
         assertEquals(0f, originDense.distance, 0.001f)
         assertEquals(0f, originDense.elevationMOA, 0.001f)
         assertEquals(0f, originDense.elevationMIL, 0.001f)
+    }
+
+    @Test fun nearCustomDistanceDoesNotClassifyDefaultAsCustom() {
+        val result = BallisticTrajectoryMath.calculateTrajectory(BallisticTrajectoryParams(
+            unitSystem = MeasurementUnitSystem.METRIC, customDistances = listOf(100.02f)))
+        assertFalse(result.points.single { it.distance == 100f }.isCustomDistance)
+        assertTrue(result.points.single { it.distance == 100.02f }.isCustomDistance)
+    }
+    @Test fun duplicateExactCustomDistanceMergesAndRetainsClassification() {
+        val result = BallisticTrajectoryMath.calculateTrajectory(BallisticTrajectoryParams(
+            unitSystem = MeasurementUnitSystem.METRIC, customDistances = listOf(100f, 100f)))
+        assertEquals(1, result.points.count { it.distance == 100f })
+        assertTrue(result.points.single { it.distance == 100f }.isCustomDistance)
     }
 }

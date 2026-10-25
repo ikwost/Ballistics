@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import kotlinx.collections.immutable.toImmutableList
 
@@ -57,7 +57,7 @@ fun RangeEnvDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun RangeEnvDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         RangeEnvDialog(
             currentEnv = RangeEnvironment.OUTDOOR_FAST,
             onSelectEnv = {},
@@ -69,7 +69,7 @@ private fun RangeEnvDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun RangeEnvDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         RangeEnvDialog(
             currentEnv = RangeEnvironment.INDOOR_REVERB,
             onSelectEnv = {},

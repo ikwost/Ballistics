@@ -28,7 +28,7 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
@@ -119,7 +119,7 @@ fun <T> BallisticMultiSelectBottomSheet(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticMultiSelectBottomSheetLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticMultiSelectBottomSheet(
             title = "Select Columns",
             items = persistentListOf("Drop", "Windage", "Velocity", "Energy", "Time"),
@@ -134,7 +134,7 @@ private fun BallisticMultiSelectBottomSheetLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticMultiSelectBottomSheetDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticMultiSelectBottomSheet(
             title = "Select Columns",
             items = persistentListOf("Drop", "Windage", "Velocity", "Energy", "Time"),

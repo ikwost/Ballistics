@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Minimalist, polished Material 3 Circular Loading Overlay centered in the target canvas.
@@ -40,7 +40,7 @@ fun TargetCanvasLoadingOverlay(
 @Preview(showBackground = true)
 @Composable
 private fun TargetCanvasLoadingOverlayPreview() {
-    TestAiTheme {
+    BallisticSpecTheme {
         TargetCanvasLoadingOverlay()
     }
 }

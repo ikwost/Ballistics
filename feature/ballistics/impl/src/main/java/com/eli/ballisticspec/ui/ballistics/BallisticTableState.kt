@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.ui.ballistics
 
+import com.eli.ballisticspec.core.model.EnergyUnit
 import androidx.compose.runtime.Immutable
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.AngularCorrectionUnit
@@ -35,12 +36,16 @@ sealed interface BallisticTableUiState {
     data object Loading : BallisticTableUiState
 
     @Immutable
-    data class Error(val message: String) : BallisticTableUiState
+    data class Error(
+        val message: String,
+        val params: BallisticTrajectoryParams = BallisticTrajectoryParams()
+    ) : BallisticTableUiState
 
     @Immutable
     data class Success(
         val params: BallisticTrajectoryParams,
         val result: BallisticTrajectoryResult,
+        val energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS,
         val selectedColumns: ImmutableSet<BallisticColumn> = persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ELEVATION_ANGLE, BallisticColumn.TURRET_CLICKS, BallisticColumn.FLIGHT_TIME),
         val selectedCorrectionUnit: AngularCorrectionUnit = AngularCorrectionUnit.MOA,
         val customDistanceInputText: String = "",

@@ -27,6 +27,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,6 +79,13 @@ fun FavoritesRoute(
     viewModel: FavoritesViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val appliedProfile = (uiState as? FavoritesUiState.Loaded)?.appliedProfile
+    LaunchedEffect(appliedProfile) {
+        appliedProfile?.let { profile ->
+            viewModel.onAction(FavoritesUiAction.ProfileAppliedConsumed(profile.id))
+            onProfileApplied(profile)
+        }
+    }
 
     FavoritesScreen(
         uiState = uiState,
@@ -86,7 +94,6 @@ fun FavoritesRoute(
         onNavigateToEditProfile = onNavigateToEditProfile,
         onSelectProfile = { profile ->
             viewModel.onAction(FavoritesUiAction.SelectProfile(profile))
-            onProfileApplied(profile)
         },
         onAction = viewModel::onAction,
         modifier = modifier
@@ -182,17 +189,28 @@ fun FavoritesScreen(
                     }
                     is FavoritesUiState.Loaded -> {
                         if (uiState.profiles.isEmpty()) {
-                            BallisticSpecEmptyState(
-                                icon = BallisticIcons.Star,
-                                title = stringResource(R.string.empty_favorites_title),
-                                subtitle = stringResource(R.string.empty_favorites_subtitle),
-                                primaryActionText = stringResource(R.string.add_profile_title),
-                                onPrimaryAction = onNavigateToAddProfile,
-                                primaryActionIcon = BallisticIcons.Add,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(24.dp)
-                            )
+                            Column(modifier = Modifier.fillMaxSize()) {
+                                if (uiState.deleteRetryProfileId != null) {
+                                    BallisticSpecButton(
+                                        onClick = { onAction(FavoritesUiAction.RetryDelete) },
+                                        text = stringResource(R.string.btn_continue),
+                                        icon = BallisticIcons.Refresh,
+                                        variant = BallisticSpecButtonVariant.SECONDARY,
+                                        modifier = Modifier.padding(16.dp)
+                                    )
+                                }
+                                BallisticSpecEmptyState(
+                                    icon = BallisticIcons.Star,
+                                    title = stringResource(R.string.empty_favorites_title),
+                                    subtitle = stringResource(R.string.empty_favorites_subtitle),
+                                    primaryActionText = stringResource(R.string.add_profile_title),
+                                    onPrimaryAction = onNavigateToAddProfile,
+                                    primaryActionIcon = BallisticIcons.Add,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(24.dp)
+                                )
+                            }
                         } else {
                             LazyColumn(
                                 state = lazyListState,
@@ -201,6 +219,16 @@ fun FavoritesScreen(
                                     .padding(horizontal = 16.dp, vertical = 12.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
+                                if (uiState.deleteRetryProfileId != null) {
+                                    item(key = "delete_retry") {
+                                        BallisticSpecButton(
+                                            onClick = { onAction(FavoritesUiAction.RetryDelete) },
+                                            text = stringResource(R.string.btn_continue),
+                                            icon = BallisticIcons.Refresh,
+                                            variant = BallisticSpecButtonVariant.SECONDARY
+                                        )
+                                    }
+                                }
                                 items(
                                     items = uiState.profiles,
                                     key = { it.id },
@@ -393,10 +421,10 @@ private fun ProfileCardTagsRow(
 
         val combinedMetricSummary = buildString {
             append(distanceText)
-            append(" Â· ")
+            append(" · ")
             append(formattedTurret)
             if (velText != null) {
-                append(" Â· ")
+                append(" · ")
                 append(velText)
             }
         }

@@ -165,7 +165,6 @@ class BryanLitzWezBenchmarkTest {
 
         // Distance curve validation
         val curve = result.distanceCurve
-        assertTrue("Distance curve should contain points from 100y to 1500y", curve.size >= 50)
-        assertTrue("Close range P(Hit) should be higher than long range P(Hit)", curve.first().hitProbabilityPercent >= curve.last().hitProbabilityPercent)
+        assertTrue("Unsupported distance curve remains unavailable", curve.isEmpty())
     }
 }

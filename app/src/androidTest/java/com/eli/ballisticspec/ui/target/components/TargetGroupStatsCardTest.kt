@@ -1,7 +1,14 @@
 package com.eli.ballisticspec.ui.target.components
 
+import android.content.ClipboardManager
+import android.content.Context
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.ShotGroup
@@ -11,12 +18,113 @@ import com.eli.ballisticspec.core.model.TurretIncrement
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.junit.Assert.assertTrue
 
 @RunWith(AndroidJUnit4::class)
 class TargetGroupStatsCardTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
+
+    @Test
+    fun metricElevationDiagnosticUsesElevationOffsetRatherThanGroupSpread() {
+        val calibration = TargetCalibration(
+            distanceValue = 100f,
+            distanceUnit = DistanceUnit.METERS,
+            unit = MeasurementUnit.CENTIMETERS,
+            turretIncrement = TurretIncrement.MIL_TENTH
+        )
+        val result = ShotGroupResult(
+            extremeSpreadInches = 0f,
+            extremeSpreadMOA = 0f,
+            extremeSpreadMIL = 0f,
+            meanPointOfImpactXInches = 0f,
+            meanPointOfImpactYInches = 3.9370079f,
+            elevationOffsetMOA = 3.4377468f,
+            windageOffsetMOA = 0f,
+            elevationClicks = -10,
+            windageClicks = 0,
+            turretIncrement = TurretIncrement.MIL_TENTH,
+            shotCount = 1,
+            furthestShotIndexA = 0,
+            furthestShotIndexB = 0
+        )
+        composeTestRule.setContent {
+            TargetGroupStatsCard(calibration = calibration, activeGroup = null, result = result)
+        }
+        composeTestRule.onNodeWithContentDescription("View Details").performClick()
+        composeTestRule.onNodeWithText("+1.00 MIL (10.00 cm)").performScrollTo().assertExists()
+        composeTestRule.onNodeWithText("+0.00 MIL (10.00 cm)").assertDoesNotExist()
+    }
+
+    @Test
+    fun compactIronPrescriptionShowsFrontSightClicksRatherThanScopeEquivalent() {
+        val calibration = TargetCalibration(
+            distanceValue = 100f,
+            gunType = com.eli.ballisticspec.core.model.GunTypePreset.AR15,
+            riserHeightInches = 0f,
+            turretIncrement = TurretIncrement.MOA_HALF
+        )
+        val result = ShotGroupResult(
+            extremeSpreadInches = 0f,
+            extremeSpreadMOA = 0f,
+            extremeSpreadMIL = 0f,
+            meanPointOfImpactXInches = 0f,
+            meanPointOfImpactYInches = 2.6179938f,
+            elevationOffsetMOA = 2.5f,
+            windageOffsetMOA = 0f,
+            elevationClicks = -5,
+            windageClicks = 0,
+            frontSightElevationClicks = -2,
+            turretIncrement = TurretIncrement.MOA_HALF,
+            shotCount = 1,
+            furthestShotIndexA = 0,
+            furthestShotIndexB = 0
+        )
+        composeTestRule.setContent {
+            TargetGroupStatsCard(calibration = calibration, activeGroup = null, result = result)
+        }
+        composeTestRule.onNodeWithText("2").assertExists()
+        composeTestRule.onNodeWithText("5").assertDoesNotExist()
+        composeTestRule.onNodeWithText("DOWN").assertExists()
+    }
+
+    @Test
+    fun expandedIronPrescriptionAndSharedReportUseFrontSightClicks() {
+        val calibration = TargetCalibration(
+            distanceValue = 100f,
+            gunType = com.eli.ballisticspec.core.model.GunTypePreset.AR15,
+            riserHeightInches = 0f,
+            turretIncrement = TurretIncrement.MOA_HALF
+        )
+        val result = ShotGroupResult(
+            extremeSpreadInches = 0f,
+            extremeSpreadMOA = 0f,
+            extremeSpreadMIL = 0f,
+            meanPointOfImpactXInches = 0f,
+            meanPointOfImpactYInches = 2.6179938f,
+            elevationOffsetMOA = 2.5f,
+            windageOffsetMOA = 0f,
+            elevationClicks = -5,
+            windageClicks = 0,
+            frontSightElevationClicks = -2,
+            turretIncrement = TurretIncrement.MOA_HALF,
+            shotCount = 1,
+            furthestShotIndexA = 0,
+            furthestShotIndexB = 0
+        )
+        composeTestRule.setContent {
+            TargetGroupStatsCard(calibration = calibration, activeGroup = null, result = result)
+        }
+        composeTestRule.onNodeWithContentDescription("View Details").performClick()
+        composeTestRule.onNodeWithText("2").assertExists()
+        composeTestRule.onNodeWithText("Copy Adjustments").performScrollTo().performClick()
+
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val report = clipboard.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+        assertTrue(report, report.contains("ELEVATION: 2 CLICKS DOWN"))
+    }
 
     @Test
     fun targetGroupStatsCard_rendersWithValidData() {

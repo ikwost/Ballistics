@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,7 +49,7 @@ fun SniperHudTopAppBar(
         title = {
             Column {
                 Text(
-                    text = "Sniper Tactical HUD",
+                    text = stringResource(R.string.sniper_hud_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -61,11 +63,11 @@ fun SniperHudTopAppBar(
         navigationIcon = {
             if (onOpenDrawer != null) {
                 IconButton(onClick = onOpenDrawer) {
-                    Icon(imageVector = Icons.Default.Menu, contentDescription = "Navigation Menu")
+                    Icon(imageVector = Icons.Default.Menu, contentDescription = stringResource(R.string.sniper_navigation_menu_cd))
                 }
             } else {
                 IconButton(onClick = onNavigateBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                 }
             }
         },
@@ -74,7 +76,7 @@ fun SniperHudTopAppBar(
             IconButton(onClick = onToggleNightVision) {
                 Icon(
                     imageVector = if (isNightVisionMode) Icons.Default.NightsStay else Icons.Default.LightMode,
-                    contentDescription = "Toggle Night Vision Mode",
+                    contentDescription = stringResource(R.string.sniper_toggle_night_vision_cd),
                     tint = if (isNightVisionMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -82,7 +84,7 @@ fun SniperHudTopAppBar(
             // 2. Atmosphere & Sensor Controls Button with Status Dot
             IconButton(onClick = onOpenAtmosphereSheet) {
                 Box(contentAlignment = Alignment.TopEnd) {
-                    Icon(imageVector = Icons.Default.Sensors, contentDescription = "Sensors & Weather")
+                    Icon(imageVector = Icons.Default.Sensors, contentDescription = stringResource(R.string.sniper_sensors_weather_cd))
                     val dotColor = if (isSensorLocked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                     Box(
                         modifier = Modifier
@@ -97,7 +99,7 @@ fun SniperHudTopAppBar(
             IconButton(onClick = onOpenTacticalToolsSheet) {
                 Icon(
                     imageVector = Icons.Default.Widgets,
-                    contentDescription = "Tactical Mission Tools"
+                    contentDescription = stringResource(R.string.sniper_mission_tools_cd)
                 )
             }
         },

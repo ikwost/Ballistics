@@ -162,5 +162,45 @@ class ModelMappersLanguageTest {
         assertEquals("Kazakh", AppLanguage.KAZAKH.displayName)
         assertEquals("Қазақша", AppLanguage.KAZAKH.nativeName)
         assertEquals("🇰🇿", AppLanguage.KAZAKH.flagEmoji)
+
+        assertEquals("Burmese", AppLanguage.BURMESE.displayName)
+        assertEquals("မြန်မာစာ", AppLanguage.BURMESE.nativeName)
+        assertEquals("🇲🇲", AppLanguage.BURMESE.flagEmoji)
+
+        assertEquals("Uzbek", AppLanguage.UZBEK.displayName)
+        assertEquals("Oʻzbekcha", AppLanguage.UZBEK.nativeName)
+        assertEquals("🇺🇿", AppLanguage.UZBEK.flagEmoji)
+
+        assertEquals("Amharic", AppLanguage.AMHARIC.displayName)
+        assertEquals("አማርኛ", AppLanguage.AMHARIC.nativeName)
+        assertEquals("🇪🇹", AppLanguage.AMHARIC.flagEmoji)
+
+        assertEquals("Nepali", AppLanguage.NEPALI.displayName)
+        assertEquals("नेपाली", AppLanguage.NEPALI.nativeName)
+        assertEquals("🇳🇵", AppLanguage.NEPALI.flagEmoji)
+
+        assertEquals("Sinhala", AppLanguage.SINHALA.displayName)
+        assertEquals("සිංහල", AppLanguage.SINHALA.nativeName)
+        assertEquals("🇱🇰", AppLanguage.SINHALA.flagEmoji)
+
+        assertEquals("Khmer", AppLanguage.KHMER.displayName)
+        assertEquals("ភាសាខ្មែរ", AppLanguage.KHMER.nativeName)
+        assertEquals("🇰🇭", AppLanguage.KHMER.flagEmoji)
+
+        assertEquals("Azerbaijani", AppLanguage.AZERBAIJANI.displayName)
+        assertEquals("Azərbaycan", AppLanguage.AZERBAIJANI.nativeName)
+        assertEquals("🇦🇿", AppLanguage.AZERBAIJANI.flagEmoji)
+
+        assertEquals("Belarusian", AppLanguage.BELARUSIAN.displayName)
+        assertEquals("Беларуская", AppLanguage.BELARUSIAN.nativeName)
+        assertEquals("🇧🇾", AppLanguage.BELARUSIAN.flagEmoji)
+
+        assertEquals("Georgian", AppLanguage.GEORGIAN.displayName)
+        assertEquals("ქართული", AppLanguage.GEORGIAN.nativeName)
+        assertEquals("🇬🇪", AppLanguage.GEORGIAN.flagEmoji)
+
+        assertEquals("Armenian", AppLanguage.ARMENIAN.displayName)
+        assertEquals("Հայերեն", AppLanguage.ARMENIAN.nativeName)
+        assertEquals("🇦🇲", AppLanguage.ARMENIAN.flagEmoji)
     }
 }

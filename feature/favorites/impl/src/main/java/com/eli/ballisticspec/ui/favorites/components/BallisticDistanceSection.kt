@@ -9,7 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.ballisticspec.core.ui.components.picker.ParameterExplanations
@@ -89,7 +89,7 @@ fun BallisticDistanceSection(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticDistanceSectionLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticDistanceSection(
             distanceValue = "100",
             onDistanceValueChange = {},
@@ -103,7 +103,7 @@ private fun BallisticDistanceSectionLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticDistanceSectionDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticDistanceSection(
             distanceValue = "100",
             onDistanceValueChange = {},

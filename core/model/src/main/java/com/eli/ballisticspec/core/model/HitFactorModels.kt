@@ -8,6 +8,10 @@ enum class ScoringPowerFactor {
     MINOR
 }
 
+// The existing score API exposes Int totals. Cap only their presentation values;
+// calculate points and ratios from Long intermediates before narrowing.
+private fun Long.toScoreInt(): Int = coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
+
 @Serializable
 data class HitFactorScore(
     val powerFactor: ScoringPowerFactor = ScoringPowerFactor.MINOR,
@@ -19,37 +23,52 @@ data class HitFactorScore(
     val procedurals: Int = 0,
     val stageTimeSeconds: Double = 0.0
 ) {
+    private val totalHitsLong: Long
+        get() = aHits.toLong() + cHits + dHits
+
+    private val totalShotsLong: Long
+        get() = totalHitsLong + misses
+
+    private val grossPointsLong: Long
+        get() = aHits.toLong() * 5L +
+            cHits.toLong() * (if (powerFactor == ScoringPowerFactor.MAJOR) 4L else 3L) +
+            dHits.toLong() * (if (powerFactor == ScoringPowerFactor.MAJOR) 2L else 1L)
+
+    private val totalPenaltiesLong: Long
+        get() = (misses.toLong() + noShoots + procedurals) * 10L
+
+    private val rawPointsLong: Long
+        get() = maxOf(0L, grossPointsLong - totalPenaltiesLong)
+
+    private val maxPossiblePointsLong: Long
+        get() = totalShotsLong * 5L
+
     val totalHits: Int
-        get() = aHits + cHits + dHits
+        get() = totalHitsLong.toScoreInt()
 
     val totalShots: Int
-        get() = aHits + cHits + dHits + misses
+        get() = totalShotsLong.toScoreInt()
 
     val grossPoints: Int
-        get() {
-            val aPoints = aHits * 5
-            val cPoints = cHits * (if (powerFactor == ScoringPowerFactor.MAJOR) 4 else 3)
-            val dPoints = dHits * (if (powerFactor == ScoringPowerFactor.MAJOR) 2 else 1)
-            return aPoints + cPoints + dPoints
-        }
+        get() = grossPointsLong.toScoreInt()
 
     val totalPenalties: Int
-        get() = (misses * 10) + (noShoots * 10) + (procedurals * 10)
+        get() = totalPenaltiesLong.toScoreInt()
 
     val rawPoints: Int
-        get() = maxOf(0, grossPoints - totalPenalties)
+        get() = rawPointsLong.toScoreInt()
 
     val maxPossiblePoints: Int
-        get() = totalShots * 5
+        get() = maxPossiblePointsLong.toScoreInt()
 
     val hitFactor: Double
-        get() = if (stageTimeSeconds > 0.0) rawPoints / stageTimeSeconds else 0.0
+        get() = if (stageTimeSeconds > 0.0) rawPointsLong / stageTimeSeconds else 0.0
 
     val accuracyPercentage: Double
-        get() = if (totalShots > 0) (totalHits.toDouble() / totalShots) * 100.0 else 0.0
+        get() = if (totalShotsLong > 0L) (totalHitsLong.toDouble() / totalShotsLong) * 100.0 else 0.0
 
     val pointsPercentage: Double
-        get() = if (maxPossiblePoints > 0) (rawPoints.toDouble() / maxPossiblePoints) * 100.0 else 0.0
+        get() = if (maxPossiblePointsLong > 0L) (rawPointsLong.toDouble() / maxPossiblePointsLong) * 100.0 else 0.0
 
     val cToABreakEvenTimeSeconds: Double
         get() {

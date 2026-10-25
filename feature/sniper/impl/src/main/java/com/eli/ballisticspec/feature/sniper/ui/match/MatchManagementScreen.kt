@@ -41,6 +41,8 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -68,6 +71,8 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.StageWithCards
 import com.eli.ballisticspec.core.model.TargetEntry
+import com.eli.ballisticspec.core.model.WindSpeedUnit
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import org.koin.androidx.compose.koinViewModel
 import kotlin.math.roundToInt
@@ -85,12 +90,12 @@ fun MatchManagementScreen(
     BallisticBackground(modifier = modifier) {
         Column(modifier = Modifier.fillMaxSize()) {
             BallisticSpecTopAppBar(
-                title = "Match Management",
+                title = stringResource(R.string.match_management_title),
                 onBackClick = onNavigateBack,
                 actions = {
                     BallisticSpecIconButton(
                         icon = Icons.Default.QrCodeScanner,
-                        contentDescription = "Import Match via QR/Code",
+                        contentDescription = stringResource(R.string.match_import_qr_cd),
                         onClick = { viewModel.onAction(MatchManagementUiAction.OpenImportDialog) }
                     )
                     IconButton(
@@ -98,7 +103,7 @@ fun MatchManagementScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "New Match",
+                            contentDescription = stringResource(R.string.match_new_match_cd),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -150,6 +155,7 @@ fun MatchManagementScreen(
                     sectorWithStages = currentSector,
                     expandedStageIds = state.expandedStageIds,
                     isMetric = state.isMetric,
+                    windSpeedUnit = state.windSpeedUnit,
                     onToggleStageExpanded = { viewModel.onAction(MatchManagementUiAction.ToggleStageExpanded(it)) },
                     onDeleteSector = { viewModel.onAction(MatchManagementUiAction.DeleteSector(it)) },
                     onExportSector = { viewModel.onAction(MatchManagementUiAction.ExportSector(it)) },
@@ -174,11 +180,12 @@ fun MatchManagementScreen(
     if (state.isCreateStageDialogVisible && state.targetSectorIdForNewStage != null) {
         val currentSector = state.sectors.find { it.sector.id == state.targetSectorIdForNewStage }
         val nextStageNum = (currentSector?.stages?.size ?: 0) + 1
+        val defaultCardName = stringResource(R.string.match_default_dope_card_name)
         CreateStageDialog(
             sectorId = state.targetSectorIdForNewStage!!,
-            suggestedStageName = "Stage $nextStageNum",
+            suggestedStageName = stringResource(R.string.match_suggested_stage_format, nextStageNum),
             onConfirm = { sectorId, name, timeLimit, desc ->
-                viewModel.onAction(MatchManagementUiAction.CreateStage(sectorId, name, timeLimit, desc))
+                viewModel.onAction(MatchManagementUiAction.CreateStage(sectorId, name, timeLimit, desc, defaultCardName))
             },
             onDismiss = { viewModel.onAction(MatchManagementUiAction.SetCreateStageDialogVisible(false)) }
         )
@@ -189,8 +196,9 @@ fun MatchManagementScreen(
         val nextLetter = ('A'.code + (currentCard?.entries?.size ?: 0)).toChar()
         CreateTargetDialog(
             cardId = state.targetCardIdForNewTarget!!,
-            suggestedLabel = "Target $nextLetter",
+            suggestedLabel = stringResource(R.string.match_suggested_target_format, nextLetter.toString()),
             isMetric = state.isMetric,
+            windSpeedUnit = state.windSpeedUnit,
             onConfirm = { cardId, label, dist, inc, az, windSpd, windDir ->
                 viewModel.onAction(MatchManagementUiAction.CreateTargetEntry(cardId, label, dist, inc, az, windSpd, windDir))
             },
@@ -204,7 +212,7 @@ fun MatchManagementScreen(
             payload = state.qrCodePayload!!,
             onCopy = {
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText("Match QR Code", state.qrCodePayload))
+                clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.match_qr_clipboard_label), state.qrCodePayload))
             },
             onDismiss = { viewModel.onAction(MatchManagementUiAction.DismissExportDialog) }
         )
@@ -238,21 +246,21 @@ private fun EmptyMatchView(
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "No Matches Created",
+            text = stringResource(R.string.match_empty_title),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Create a multi-stage PRS or NRL match to build DOPE cards, manage target sequences, and share plans via QR code.",
+            text = stringResource(R.string.match_empty_description),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         Spacer(modifier = Modifier.height(24.dp))
         BallisticSpecButton(
-            text = "Create First Match",
+            text = stringResource(R.string.match_create_first_button),
             onClick = onCreateMatch,
             icon = Icons.Default.Add
         )
@@ -264,6 +272,7 @@ private fun SectorDetailView(
     sectorWithStages: SectorWithStages,
     expandedStageIds: Set<String>,
     isMetric: Boolean,
+    windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
     onToggleStageExpanded: (String) -> Unit,
     onDeleteSector: (String) -> Unit,
     onExportSector: (SectorWithStages) -> Unit,
@@ -297,7 +306,7 @@ private fun SectorDetailView(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "${sectorWithStages.stages.size} Stages programmed",
+                                text = stringResource(R.string.match_stages_programmed_format, sectorWithStages.stages.size),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -305,7 +314,7 @@ private fun SectorDetailView(
 
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             BallisticSpecButton(
-                                text = "Export QR",
+                                text = stringResource(R.string.match_export_qr_button),
                                 onClick = { onExportSector(sectorWithStages) },
                                 icon = Icons.Default.QrCode,
                                 variant = BallisticSpecButtonVariant.TONAL,
@@ -316,7 +325,7 @@ private fun SectorDetailView(
                             IconButton(onClick = { onDeleteSector(sectorWithStages.sector.id) }) {
                                 Icon(
                                     imageVector = Icons.Default.Delete,
-                                    contentDescription = "Delete Match",
+                                    contentDescription = stringResource(R.string.match_delete_match_cd),
                                     tint = MaterialTheme.colorScheme.error
                                 )
                             }
@@ -325,7 +334,7 @@ private fun SectorDetailView(
 
                     Spacer(modifier = Modifier.height(12.dp))
                     BallisticSpecButton(
-                        text = "Add Stage",
+                        text = stringResource(R.string.match_add_stage_button),
                         onClick = { onAddStage(sectorWithStages.sector.id) },
                         icon = Icons.Default.Add,
                         variant = BallisticSpecButtonVariant.OUTLINED,
@@ -344,6 +353,7 @@ private fun SectorDetailView(
                 stageWithCards = stageWithCards,
                 isExpanded = isExpanded,
                 isMetric = isMetric,
+                windSpeedUnit = windSpeedUnit,
                 onToggleExpand = { onToggleStageExpanded(stageWithCards.stage.id) },
                 onDeleteStage = { onDeleteStage(stageWithCards.stage.id) },
                 onAddTarget = { cardId -> onAddTarget(cardId) },
@@ -362,6 +372,7 @@ private fun StageCardItem(
     stageWithCards: StageWithCards,
     isExpanded: Boolean,
     isMetric: Boolean,
+    windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
     onToggleExpand: () -> Unit,
     onDeleteStage: () -> Unit,
     onAddTarget: (String) -> Unit,
@@ -387,7 +398,7 @@ private fun StageCardItem(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Time Limit: ${stage.timeLimitSeconds}s • $totalTargets targets",
+                        text = stringResource(R.string.match_stage_time_targets_format, stage.timeLimitSeconds, totalTargets),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -403,7 +414,7 @@ private fun StageCardItem(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (totalTargets > 0) {
                         BallisticSpecButton(
-                            text = "Engage",
+                            text = stringResource(R.string.match_stage_engage_button),
                             onClick = onLoadStage,
                             icon = Icons.Default.PlayArrow,
                             variant = BallisticSpecButtonVariant.TONAL,
@@ -415,7 +426,7 @@ private fun StageCardItem(
                     IconButton(onClick = onDeleteStage) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Delete Stage",
+                            contentDescription = stringResource(R.string.match_delete_stage_cd),
                             tint = MaterialTheme.colorScheme.outline
                         )
                     }
@@ -423,7 +434,7 @@ private fun StageCardItem(
                     IconButton(onClick = onToggleExpand) {
                         Icon(
                             imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                            contentDescription = if (isExpanded) "Collapse" else "Expand"
+                            contentDescription = if (isExpanded) stringResource(R.string.match_stage_collapse_cd) else stringResource(R.string.match_stage_expand_cd)
                         )
                     }
                 }
@@ -448,7 +459,7 @@ private fun StageCardItem(
                         )
 
                         BallisticSpecButton(
-                            text = "Add Target",
+                            text = stringResource(R.string.match_add_target_button),
                             onClick = { onAddTarget(cardWithEntries.card.id) },
                             icon = Icons.Default.Add,
                             variant = BallisticSpecButtonVariant.TONAL,
@@ -461,7 +472,7 @@ private fun StageCardItem(
 
                     if (cardWithEntries.entries.isEmpty()) {
                         Text(
-                            text = "No targets in this card. Tap 'Add Target' to add an engagement.",
+                            text = stringResource(R.string.match_no_targets_in_card),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.outline,
                             modifier = Modifier.padding(vertical = 8.dp)
@@ -472,6 +483,7 @@ private fun StageCardItem(
                                 TargetEntryRow(
                                     entry = entry,
                                     isMetric = isMetric,
+                                    windSpeedUnit = windSpeedUnit,
                                     onDelete = { onDeleteTarget(entry.id) }
                                 )
                             }
@@ -484,9 +496,10 @@ private fun StageCardItem(
 }
 
 @Composable
-private fun TargetEntryRow(
+internal fun TargetEntryRow(
     entry: TargetEntry,
     isMetric: Boolean,
+    windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -496,6 +509,7 @@ private fun TargetEntryRow(
         "${UnitConverterUtil.convertMetersToYards(entry.distanceMeters).roundToInt()}yd"
     }
 
+    val windLabel = stringResource(R.string.unit_wind_speed)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),
@@ -519,7 +533,7 @@ private fun TargetEntryRow(
                     append(distLabel)
                     if (entry.inclinationDegrees != 0f) append(" • ${entry.inclinationDegrees.toInt()}°")
                     if (entry.azimuthDegrees != 0f) append(" • Az ${entry.azimuthDegrees.toInt()}°")
-                    if (entry.windSpeedMps != null) append(" • Wind ${entry.windSpeedMps}m/s")
+                    entry.windSpeedMps?.let { wind -> append(" \u2022 $windLabel ${formatMatchWind(wind, windSpeedUnit)} ${windSpeedUnit.symbol}") }
                 }
                 Text(
                     text = angleInfo,
@@ -531,7 +545,7 @@ private fun TargetEntryRow(
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Delete target entry",
+                    contentDescription = stringResource(R.string.match_delete_target_cd),
                     tint = MaterialTheme.colorScheme.outline
                 )
             }
@@ -547,12 +561,12 @@ private fun CreateSectorDialog(
     var matchName by remember { mutableStateOf("") }
     var touched by remember { mutableStateOf(false) }
     val isBlank = matchName.isBlank()
-    val errorText = if (touched && isBlank) "Match name cannot be empty" else null
+    val errorText = if (touched && isBlank) stringResource(R.string.match_name_empty_error) else null
 
     BallisticSpecDialog(
-        title = "Create New Match",
+        title = stringResource(R.string.match_create_match_title),
         onDismissRequest = onDismiss,
-        confirmText = "Create",
+        confirmText = stringResource(R.string.match_create_button),
         confirmEnabled = !isBlank,
         onConfirm = {
             if (!isBlank) {
@@ -561,7 +575,7 @@ private fun CreateSectorDialog(
                 touched = true
             }
         },
-        dismissText = "Cancel",
+        dismissText = stringResource(R.string.cancel),
         onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -572,8 +586,8 @@ private fun CreateSectorDialog(
                     touched = true
                 },
                 errorText = errorText,
-                label = "Match / Sector Name",
-                placeholder = "e.g. PRS Regional Championship 2026",
+                label = stringResource(R.string.match_name_label),
+                placeholder = stringResource(R.string.match_name_placeholder),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -594,22 +608,22 @@ private fun CreateStageDialog(
     var touched by remember { mutableStateOf(false) }
 
     val isStageNameValid = stageName.isNotBlank()
-    val stageNameError = if (touched && !isStageNameValid) "Stage name cannot be empty" else null
+    val stageNameError = if (touched && !isStageNameValid) stringResource(R.string.match_stage_name_empty_error) else null
 
     val timeLimit = timeLimitText.toIntOrNull()
     val timeLimitError = when {
-        timeLimitText.isBlank() -> "Time limit is required"
-        timeLimit == null -> "Invalid number"
-        timeLimit <= 0 || timeLimit > 3600 -> "Time limit must be 1 to 3600 seconds"
+        timeLimitText.isBlank() -> stringResource(R.string.match_time_limit_required_error)
+        timeLimit == null -> stringResource(R.string.match_invalid_number_error)
+        timeLimit <= 0 || timeLimit > 3600 -> stringResource(R.string.match_time_limit_range_error)
         else -> null
     }
 
     val isFormValid = isStageNameValid && timeLimitError == null
 
     BallisticSpecDialog(
-        title = "Add Stage",
+        title = stringResource(R.string.match_add_stage_title),
         onDismissRequest = onDismiss,
-        confirmText = "Add",
+        confirmText = stringResource(R.string.match_add_button),
         confirmEnabled = isFormValid,
         onConfirm = {
             if (isFormValid && timeLimit != null) {
@@ -618,7 +632,7 @@ private fun CreateStageDialog(
                 touched = true
             }
         },
-        dismissText = "Cancel",
+        dismissText = stringResource(R.string.cancel),
         onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -629,8 +643,8 @@ private fun CreateStageDialog(
                     touched = true
                 },
                 errorText = stageNameError,
-                label = "Stage Name",
-                placeholder = "e.g. Stage 1: The Rooftop",
+                label = stringResource(R.string.match_stage_name_label),
+                placeholder = stringResource(R.string.match_stage_name_placeholder),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -638,7 +652,7 @@ private fun CreateStageDialog(
             BallisticSpecTextField(
                 value = timeLimitText,
                 onValueChange = { timeLimitText = it },
-                label = "Time Limit",
+                label = stringResource(R.string.match_time_limit_label),
                 unit = "s",
                 isNumericOnly = true,
                 allowDecimals = false,
@@ -650,8 +664,8 @@ private fun CreateStageDialog(
             BallisticSpecTextField(
                 value = description,
                 onValueChange = { description = it },
-                label = "Stage Description / Props",
-                placeholder = "e.g. 5 positions, 2 rounds each at 450m and 600m",
+                label = stringResource(R.string.match_stage_description_label),
+                placeholder = stringResource(R.string.match_stage_description_placeholder),
                 singleLine = false,
                 maxLines = 3,
                 modifier = Modifier.fillMaxWidth()
@@ -661,74 +675,89 @@ private fun CreateStageDialog(
 }
 
 @Composable
-private fun CreateTargetDialog(
+internal fun CreateTargetDialog(
     cardId: String,
     suggestedLabel: String = "Target A",
     isMetric: Boolean,
+    windSpeedUnit: WindSpeedUnit = WindSpeedUnit.MILES_PER_HOUR,
     onConfirm: (cardId: String, label: String, dist: Float, inc: Float, az: Float, windSpd: Float?, windDir: Float?) -> Unit,
+    onDismiss: () -> Unit
+) {
+    key(cardId) {
+        CreateTargetDialogContent(cardId, suggestedLabel, isMetric, windSpeedUnit, onConfirm, onDismiss)
+    }
+}
+
+@Composable
+private fun CreateTargetDialogContent(
+    cardId: String,
+    suggestedLabel: String,
+    isMetric: Boolean,
+    windSpeedUnit: WindSpeedUnit,
+    onConfirm: (String, String, Float, Float, Float, Float?, Float?) -> Unit,
     onDismiss: () -> Unit
 ) {
     var label by remember { mutableStateOf(suggestedLabel) }
     var distText by remember { mutableStateOf(if (isMetric) "500" else "550") }
     var incText by remember { mutableStateOf("0") }
     var azText by remember { mutableStateOf("0") }
-    var windSpdText by remember { mutableStateOf("") }
+    val windDraft = remember { MatchWindDraft(windSpeedUnit) }
+    windDraft.represent(windSpeedUnit)
+    DisposableEffect(windDraft) { onDispose { windDraft.invalidate() } }
+    val windSnapshot = windDraft.snapshot
+    val windToken = windDraft.token()
     var touched by remember { mutableStateOf(false) }
 
     val distUnit = if (isMetric) "m" else "yd"
 
     val isLabelValid = label.isNotBlank()
-    val labelError = if (touched && !isLabelValid) "Target label cannot be empty" else null
+    val labelError = if (touched && !isLabelValid) stringResource(R.string.match_target_empty_error) else null
 
     val distVal = distText.toFloatOrNull()
     val distError = when {
-        distText.isBlank() -> "Distance is required"
-        distVal == null -> "Invalid number"
-        distVal < 1f || distVal > 5000f -> "Distance must be 1 to 5000 $distUnit"
+        distText.isBlank() -> stringResource(R.string.match_distance_required_error)
+        distVal == null -> stringResource(R.string.match_invalid_number_error)
+        distVal < 1f || distVal > 5000f -> stringResource(R.string.match_distance_range_format, distUnit)
         else -> null
     }
 
     val incVal = incText.toFloatOrNull()
     val incError = when {
-        incText.isBlank() -> "Incline is required"
-        incVal == null -> "Invalid number"
-        incVal < -89f || incVal > 89f -> "Incline must be -89° to 89°"
+        incText.isBlank() -> stringResource(R.string.match_incline_required_error)
+        incVal == null -> stringResource(R.string.match_invalid_number_error)
+        incVal < -89f || incVal > 89f -> stringResource(R.string.match_incline_range_error)
         else -> null
     }
 
     val azVal = azText.toFloatOrNull()
     val azError = when {
-        azText.isBlank() -> "Azimuth is required"
-        azVal == null -> "Invalid number"
-        azVal < 0f || azVal > 360f -> "Azimuth must be 0° to 360°"
+        azText.isBlank() -> stringResource(R.string.match_azimuth_required_error)
+        azVal == null -> stringResource(R.string.match_invalid_number_error)
+        azVal < 0f || azVal > 360f -> stringResource(R.string.match_azimuth_range_error)
         else -> null
     }
 
-    val windVal = windSpdText.toFloatOrNull()
-    val windError = when {
-        windSpdText.isBlank() -> null
-        windVal == null -> "Invalid number"
-        windVal < 0f || windVal > 50f -> "Wind must be 0 to 50 m/s"
-        else -> null
-    }
+    val windError = if (windSnapshot.valid) null else stringResource(R.string.match_wind_range_error)
 
     val isFormValid = isLabelValid && distError == null && incError == null && azError == null && windError == null
 
     BallisticSpecDialog(
-        title = "Add Target",
-        onDismissRequest = onDismiss,
-        confirmText = "Add",
+        title = stringResource(R.string.match_add_target_title),
+        onDismissRequest = { windDraft.invalidate(); onDismiss() },
+        confirmText = stringResource(R.string.match_add_button),
         confirmEnabled = isFormValid,
         onConfirm = {
             if (isFormValid && distVal != null && incVal != null && azVal != null) {
                 val distMeters = if (isMetric) distVal else UnitConverterUtil.convertYardsToMeters(distVal)
-                onConfirm(cardId, label.trim(), distMeters, incVal, azVal, windVal, null)
+                windDraft.confirm(windToken) { canonicalMps ->
+                    onConfirm(cardId, label.trim(), distMeters, incVal, azVal, canonicalMps, null)
+                }
             } else {
                 touched = true
             }
         },
-        dismissText = "Cancel",
-        onDismiss = onDismiss
+        dismissText = stringResource(R.string.cancel),
+        onDismiss = { windDraft.invalidate(); onDismiss() }
     ) {
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             BallisticSpecTextField(
@@ -738,8 +767,8 @@ private fun CreateTargetDialog(
                     touched = true
                 },
                 errorText = labelError,
-                label = "Target Label / Type",
-                placeholder = "e.g. Target A (12\" Gong)",
+                label = stringResource(R.string.match_target_label),
+                placeholder = stringResource(R.string.match_target_placeholder),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -748,7 +777,7 @@ private fun CreateTargetDialog(
                 value = distText,
                 onValueChange = { distText = it },
                 errorText = distError,
-                label = if (isMetric) "Distance (meters)" else "Distance (yards)",
+                label = if (isMetric) stringResource(R.string.match_distance_meters_label) else stringResource(R.string.match_distance_yards_label),
                 unit = distUnit,
                 isNumericOnly = true,
                 allowDecimals = true,
@@ -761,7 +790,7 @@ private fun CreateTargetDialog(
                     value = incText,
                     onValueChange = { incText = it },
                     errorText = incError,
-                    label = "Incline",
+                    label = stringResource(R.string.match_incline_label),
                     unit = "°",
                     isNumericOnly = true,
                     allowDecimals = true,
@@ -773,7 +802,7 @@ private fun CreateTargetDialog(
                     value = azText,
                     onValueChange = { azText = it },
                     errorText = azError,
-                    label = "Azimuth",
+                    label = stringResource(R.string.match_azimuth_label),
                     unit = "°",
                     isNumericOnly = true,
                     allowDecimals = true,
@@ -783,12 +812,12 @@ private fun CreateTargetDialog(
             }
 
             BallisticSpecTextField(
-                value = windSpdText,
-                onValueChange = { windSpdText = it },
+                value = windSnapshot.rawText,
+                onValueChange = { windDraft.edit(it, windToken) },
                 errorText = windError,
-                label = "Target Wind Override",
-                unit = "m/s",
-                placeholder = "Optional",
+                label = stringResource(R.string.unit_wind_speed),
+                unit = windSpeedUnit.symbol,
+                placeholder = stringResource(R.string.match_wind_optional_placeholder),
                 isNumericOnly = true,
                 allowDecimals = true,
                 singleLine = true,
@@ -806,11 +835,11 @@ private fun ExportQrDialog(
     onDismiss: () -> Unit
 ) {
     BallisticSpecDialog(
-        title = "Match QR Code",
+        title = stringResource(R.string.match_qr_dialog_title),
         onDismissRequest = onDismiss,
-        confirmText = "Copy Code",
+        confirmText = stringResource(R.string.match_qr_copy_button),
         onConfirm = onCopy,
-        dismissText = "Close",
+        dismissText = stringResource(R.string.shot_timer_close),
         onDismiss = onDismiss
     ) {
         Column(
@@ -826,13 +855,13 @@ private fun ExportQrDialog(
             ) {
                 Image(
                     bitmap = qrBitmap.asImageBitmap(),
-                    contentDescription = "Match QR Code",
+                    contentDescription = stringResource(R.string.match_qr_clipboard_label),
                     modifier = Modifier.fillMaxSize()
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Scan this QR code from another device with BallisticSpec to instantly load this match plan.",
+                text = stringResource(R.string.match_qr_instructions),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -850,26 +879,26 @@ private fun ImportMatchDialog(
     val isPayloadValid = trimmed.startsWith("BSPEC1:")
     val payloadError = when {
         trimmed.isEmpty() -> null
-        !isPayloadValid -> "Code must start with BSPEC1:"
+        !isPayloadValid -> stringResource(R.string.match_import_prefix_error)
         else -> null
     }
 
     BallisticSpecDialog(
-        title = "Import Match",
+        title = stringResource(R.string.match_import_dialog_title),
         onDismissRequest = onDismiss,
-        confirmText = "Import",
+        confirmText = stringResource(R.string.match_import_button),
         confirmEnabled = isPayloadValid,
         onConfirm = {
             if (isPayloadValid) {
                 onImport(trimmed)
             }
         },
-        dismissText = "Cancel",
+        dismissText = stringResource(R.string.cancel),
         onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "Paste the BSPEC1: code from a shared QR code or match export to import the entire match plan:",
+                text = stringResource(R.string.match_import_instructions),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -878,7 +907,7 @@ private fun ImportMatchDialog(
                 value = payloadText,
                 onValueChange = { payloadText = it },
                 errorText = payloadError,
-                label = "Match Code",
+                label = stringResource(R.string.match_import_code_label),
                 placeholder = "BSPEC1:H4sIC...",
                 modifier = Modifier.fillMaxWidth()
             )

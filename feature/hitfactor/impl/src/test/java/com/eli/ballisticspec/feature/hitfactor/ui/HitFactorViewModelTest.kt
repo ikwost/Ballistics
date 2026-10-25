@@ -110,4 +110,16 @@ class HitFactorViewModelTest {
         assertEquals(0, state.score.rawPoints)
         assertEquals(0.0, state.score.hitFactor, 0.0001)
     }
+
+    @Test
+    fun `incrementing a hit counter at Int limit keeps its maximum value`() = runTest {
+        viewModel.initialize(initialTimeSeconds = 2.0, initialShotsCount = Int.MAX_VALUE)
+
+        viewModel.onAction(HitFactorUiAction.IncrementA)
+
+        val state = viewModel.uiState.value as HitFactorUiState.Ready
+        assertEquals(Int.MAX_VALUE, state.score.aHits)
+        assertEquals(Int.MAX_VALUE, state.score.totalHits)
+        assertTrue(state.score.hitFactor > 0.0)
+    }
 }

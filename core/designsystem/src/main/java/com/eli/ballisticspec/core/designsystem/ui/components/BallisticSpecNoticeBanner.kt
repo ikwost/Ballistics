@@ -26,7 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 enum class BallisticSpecNoticeBannerVariant {
     PRIMARY,
@@ -154,7 +154,7 @@ fun BallisticSpecNoticeBanner(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecNoticeBannerLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             BallisticSpecNoticeBanner(
                 title = "Scale Calibrated (1.0 in)",
@@ -169,7 +169,7 @@ private fun BallisticSpecNoticeBannerLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecNoticeBannerDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             BallisticSpecNoticeBanner(
                 title = "Scale Calibrated (1.0 in)",

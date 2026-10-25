@@ -39,22 +39,29 @@ fun BallisticUnitTextField(
     
     // Tracking state to distinguish between user typing and external data changes
     var lastEmittedCanonical by remember(externalResetKey) { mutableStateOf<Float?>(canonicalValue) }
+    var lastObservedCanonical by remember(externalResetKey) { mutableStateOf(canonicalValue) }
     var lastIsMetric by remember(externalResetKey) { mutableStateOf(isMetric) }
 
     // Synchronously sync external changes to internal text state when unit changes or canonical value is externally updated
     if (isMetric != lastIsMetric) {
         lastIsMetric = isMetric
         lastEmittedCanonical = canonicalValue
+        lastObservedCanonical = canonicalValue
         val displayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
         textInput = formatDisplay(displayVal)
-    } else if (canonicalValue != lastEmittedCanonical) {
-        lastEmittedCanonical = canonicalValue
-        val displayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
-        textInput = formatDisplay(displayVal)
+    } else if (canonicalValue != lastObservedCanonical) {
+        lastObservedCanonical = canonicalValue
+        // An unchanged incoming value can remain on screen while a calculation is
+        // pending. Only a new incoming value can acknowledge or replace the draft.
+        if (canonicalValue != lastEmittedCanonical) {
+            lastEmittedCanonical = canonicalValue
+            val displayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
+            textInput = formatDisplay(displayVal)
+        }
     }
 
     // Validation always uses the synchronously updated textInput and isMetric
-    val errorText = remember(textInput, isMetric) {
+    val errorText = run {
         val sanitized = textInput.trim().replace(',', '.')
         val parsed = sanitized.toFloatOrNull()
         validateDisplay(textInput, parsed, isMetric)
@@ -68,6 +75,7 @@ fun BallisticUnitTextField(
             val parsed = sanitized.toFloatOrNull()
             if (parsed != null && !parsed.isNaN() && !parsed.isInfinite()) {
                 val canonical = if (isMetric) parsed else imperialToMetric(parsed)
+                if (!canonical.isFinite()) return@BallisticSpecTextField
                 // Record what we emitted so we know NOT to overwrite the text field if the ViewModel
                 // just echoes this value back during the next recomposition.
                 lastEmittedCanonical = canonical

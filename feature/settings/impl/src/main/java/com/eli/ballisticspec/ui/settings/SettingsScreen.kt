@@ -31,7 +31,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecEmptyS
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
 import com.eli.ballisticspec.ui.settings.components.LanguagePickerBottomSheet
@@ -252,7 +252,7 @@ fun SettingsScreen(
 @Preview(name = "Settings Screen Light Mode", showBackground = true)
 @Composable
 private fun SettingsScreenLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         SettingsScreen(
             uiState = SettingsUiState.Success(userSettings = UserSettings()),
             onAction = {},
@@ -264,7 +264,7 @@ private fun SettingsScreenLightPreview() {
 @Preview(name = "Settings Screen Dark Mode", showBackground = true)
 @Composable
 private fun SettingsScreenDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         SettingsScreen(
             uiState = SettingsUiState.Success(userSettings = UserSettings()),
             onAction = {},

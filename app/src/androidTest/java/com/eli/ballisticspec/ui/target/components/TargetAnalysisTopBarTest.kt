@@ -6,7 +6,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.ui.target.TargetAnalysisUiAction
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -22,7 +22,7 @@ class TargetAnalysisTopBarTest {
     @Test
     fun topBar_displays_app_title() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisTopBar(
                     targetImageUri = null,
                     showTargetGrid = false,
@@ -41,7 +41,7 @@ class TargetAnalysisTopBarTest {
     @Test
     fun topBar_photoIconClick_opensDropdownWithPhotoOptions() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisTopBar(
                     targetImageUri = null,
                     showTargetGrid = false,
@@ -65,7 +65,7 @@ class TargetAnalysisTopBarTest {
     fun topBar_toggleGroupRow_emits_ToggleGroupRow_action() {
         var actionReceived: TargetAnalysisUiAction? = null
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisTopBar(
                     targetImageUri = null,
                     showTargetGrid = false,
@@ -88,7 +88,7 @@ class TargetAnalysisTopBarTest {
     fun topBar_toggleGrid_emits_ToggleTargetGrid_action() {
         var actionReceived: TargetAnalysisUiAction? = null
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 TargetAnalysisTopBar(
                     targetImageUri = null,
                     showTargetGrid = false,

@@ -7,6 +7,7 @@ import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.ShotGroupResult
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.data.dao.TargetDao
+import com.eli.ballisticspec.data.dao.DuplicateProfileTitleException
 import com.eli.ballisticspec.data.entity.TargetAnalysisEntity
 import com.eli.ballisticspec.data.mapper.toEntity
 import com.eli.ballisticspec.data.mapper.toShootingProfile
@@ -49,6 +50,10 @@ class OfflineFirstTargetRepository(
             try {
                 targetDao.replaceActiveProfile(profile.toEntity().copy(isActive = true, isSession = false))
                 Result.Success(Unit)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: DuplicateProfileTitleException) {
+                Result.Error(DataError.LocalDatabase.DUPLICATE_PROFILE_TITLE)
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)
             }

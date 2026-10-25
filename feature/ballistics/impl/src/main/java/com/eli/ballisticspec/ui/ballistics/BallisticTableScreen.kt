@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -21,9 +22,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarHost
+import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.model.UnitConverterUtil
+import com.eli.ballisticspec.core.model.distanceUnitSymbol
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
 import com.eli.ballisticspec.core.ui.components.chart.BallisticTrajectoryChart
@@ -121,18 +126,42 @@ fun BallisticTableScreen(
                     is BallisticTableUiState.Loading -> {
                         CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                     }
-                    is BallisticTableUiState.Error -> {
-                        Text(
-                            text = uiState.message,
-                            color = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.align(Alignment.Center)
-                        )
-                    }
-                    is BallisticTableUiState.Success -> {
-                        BallisticTableSuccessContent(
-                            state = uiState,
-                            onAction = onAction
-                        )
+                    else -> {
+                        val params = when (uiState) {
+                            is BallisticTableUiState.Success -> uiState.params
+                            is BallisticTableUiState.Error -> uiState.params
+                            BallisticTableUiState.Loading -> error("Loading is handled above")
+                        }
+                        Column(
+                            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            if (uiState is BallisticTableUiState.Error) {
+                                val errorText = uiState.message.ifBlank {
+                                    stringResource(R.string.err_failed_calculate_trajectory)
+                                }
+                                Text(text = errorText, color = MaterialTheme.colorScheme.error)
+                            }
+                            // Keep the editor at one composition callsite while calculation
+                            // publications alternate between successful and failed results.
+                            BallisticTableSetupCard(params = params, onAction = onAction)
+                            if (uiState is BallisticTableUiState.Success) {
+                                BallisticTableSuccessContent(state = uiState, onAction = onAction)
+                            } else if (params.customDistances.isNotEmpty()) {
+                                Text(text = stringResource(R.string.custom_distances))
+                                params.customDistances.forEach { distance ->
+                                    TextButton(onClick = {
+                                        onAction(BallisticTableUiAction.RemoveCustomDistance(distance))
+                                    }) {
+                                        Text(
+                                            "${UnitConverterUtil.formatWholeOrDecimal(distance)} " +
+                                                "${params.unitSystem.distanceUnitSymbol} " +
+                                                stringResource(R.string.delete)
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -143,49 +172,33 @@ fun BallisticTableScreen(
 @Composable
 private fun BallisticTableSuccessContent(
     state: BallisticTableUiState.Success,
-    onAction: (BallisticTableUiAction) -> Unit,
-    modifier: Modifier = Modifier
+    onAction: (BallisticTableUiAction) -> Unit
 ) {
-    val scrollState = rememberScrollState()
+    // Custom Distance & Add Column Controls
+    BallisticCustomDistanceSection(
+        state = state,
+        onAction = onAction
+    )
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        // 1. Ammunition & Rifle Parameters Card
-        BallisticTableSetupCard(
-            state = state,
-            onAction = onAction
-        )
+    // Dynamic Trajectory Table (Reusable core:ui data grid)
+    BallisticDataGrid(
+        points = state.result.points.toImmutableList(),
+        selectedColumns = state.selectedColumns.toImmutableSet(),
+        unitSystem = state.unitSystem,
+        energyUnit = state.energyUnit,
+        selectedCorrectionUnit = state.selectedCorrectionUnit,
+        onCorrectionUnitChanged = { onAction(BallisticTableUiAction.SelectCorrectionUnit(it)) },
+        onRemoveCustomDistance = { onAction(BallisticTableUiAction.RemoveCustomDistance(it)) }
+    )
 
-        // 2. Custom Distance & Add Column Controls
-        BallisticCustomDistanceSection(
-            state = state,
-            onAction = onAction
-        )
+    // Summary Metrics Card
+    BallisticSummaryCard(
+        state = state
+    )
 
-        // 3. Dynamic Trajectory Table (Reusable core:ui data grid)
-        BallisticDataGrid(
-            points = state.result.points.toImmutableList(),
-            selectedColumns = state.selectedColumns.toImmutableSet(),
-            unitSystem = state.unitSystem,
-            selectedCorrectionUnit = state.selectedCorrectionUnit,
-            onCorrectionUnitChanged = { onAction(BallisticTableUiAction.SelectCorrectionUnit(it)) },
-            onRemoveCustomDistance = { onAction(BallisticTableUiAction.RemoveCustomDistance(it)) }
-        )
-
-        // 4. Summary Metrics Card
-        BallisticSummaryCard(
-            state = state
-        )
-
-        // 5. Visual Trajectory Mini-Chart (Reusable core:ui canvas chart)
-        BallisticTrajectoryChart(
-            result = state.result,
-            selectedCorrectionUnit = state.selectedCorrectionUnit
-        )
-    }
+    // Visual Trajectory Mini-Chart (Reusable core:ui canvas chart)
+    BallisticTrajectoryChart(
+        result = state.result,
+        selectedCorrectionUnit = state.selectedCorrectionUnit
+    )
 }

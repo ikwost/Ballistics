@@ -1,6 +1,19 @@
 package com.eli.ballisticspec.ui.ballistics
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelStore
+import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
+import com.eli.ballisticspec.core.model.BallisticTrajectoryResult
+import com.eli.ballisticspec.core.model.BallisticError
+import io.mockk.coEvery
+import io.mockk.mockk
+import kotlin.coroutines.Continuation
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import app.cash.turbine.test
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.CaliberPreset
@@ -130,6 +143,48 @@ class BallisticTableViewModelTest {
     }
 
     @Test
+    fun `unsupported zero shows error and a later valid zero recovers`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.uiState.collect {}
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(viewModel.uiState.value is BallisticTableUiState.Success)
+
+        viewModel.onAction(BallisticTableUiAction.UpdateSightHeight(10f))
+        viewModel.onAction(BallisticTableUiAction.UpdateZeroDistance(1f))
+        testDispatcher.scheduler.advanceUntilIdle()
+        val failure = viewModel.uiState.value
+        assertTrue("An unbracketed zero must be reported", failure is BallisticTableUiState.Error)
+        assertEquals(1f, (failure as BallisticTableUiState.Error).params.zeroDistance, 0.001f)
+        assertEquals(10f, failure.params.sightHeightInches, 0.001f)
+
+        viewModel.onAction(BallisticTableUiAction.UpdateZeroDistance(100f))
+        testDispatcher.scheduler.advanceUntilIdle()
+        val recovered = viewModel.uiState.value
+        assertTrue("A later valid input must resume the stream", recovered is BallisticTableUiState.Success)
+        assertEquals(100f, (recovered as BallisticTableUiState.Success).params.zeroDistance, 0.001f)
+    }
+
+    @Test
+    fun `failed custom distance can be removed and the table recalculates`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.uiState.collect {}
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.trajectoryCoordinator.addCustomDistance(100_000f)
+        testDispatcher.scheduler.advanceUntilIdle()
+        val failure = viewModel.uiState.value
+        assertTrue(failure is BallisticTableUiState.Error)
+        assertEquals(listOf(100_000f), (failure as BallisticTableUiState.Error).params.customDistances)
+
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(100_000f))
+        testDispatcher.scheduler.advanceUntilIdle()
+        val recovered = viewModel.uiState.value
+        assertTrue(recovered is BallisticTableUiState.Success)
+        assertTrue((recovered as BallisticTableUiState.Success).params.customDistances.isEmpty())
+    }
+
+    @Test
     fun `SelectAmmoPreset updates ammo preset and recalculates`() = runTest {
         backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         testDispatcher.scheduler.advanceUntilIdle()
@@ -164,6 +219,57 @@ class BallisticTableViewModelTest {
         assertEquals(initialVelocity, imperialState.params.muzzleVelocityMps, 0.01f)
         assertEquals(listOf(25f, 50f, 100f, 200f, 300f), imperialState.result.points.map { it.distance })
         assertEquals(100f, imperialState.result.farZeroDistance, 0.001f)
+    }
+
+    @Test
+    fun `local unit toggle preserves zero and custom distance physically`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onAction(BallisticTableUiAction.UpdateCustomDistanceInput("175"))
+        viewModel.onAction(BallisticTableUiAction.AddCustomDistance)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val original = (viewModel.uiState.value as BallisticTableUiState.Success).params
+        assertEquals(MeasurementUnitSystem.IMPERIAL, original.unitSystem)
+        assertEquals(100f, original.zeroDistance, 0.01f)
+        assertTrue(original.customDistances.contains(175f))
+
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.METRIC))
+        testDispatcher.scheduler.advanceUntilIdle()
+        val metric = (viewModel.uiState.value as BallisticTableUiState.Success).params
+        assertEquals(91.44f, metric.zeroDistance, 0.01f)
+        assertTrue(metric.customDistances.any { kotlin.math.abs(it - 160.02f) < 0.01f })
+
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.IMPERIAL))
+        testDispatcher.scheduler.advanceUntilIdle()
+        val back = (viewModel.uiState.value as BallisticTableUiState.Success).params
+        assertEquals(100f, back.zeroDistance, 0.01f)
+        assertTrue(back.customDistances.any { kotlin.math.abs(it - 175f) < 0.01f })
+    }
+
+    @Test
+    fun `upstream settings unit change converts manual zero and custom distance`() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.uiState.collect {}
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onAction(BallisticTableUiAction.UpdateZeroDistance(100f))
+        viewModel.onAction(BallisticTableUiAction.UpdateCustomDistanceInput("175"))
+        viewModel.onAction(BallisticTableUiAction.AddCustomDistance)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.METRIC) }
+        testDispatcher.scheduler.advanceUntilIdle()
+        val metric = (viewModel.uiState.value as BallisticTableUiState.Success).params
+        assertEquals(MeasurementUnitSystem.METRIC, metric.unitSystem)
+        assertEquals(91.44f, metric.zeroDistance, 0.01f)
+        assertTrue(metric.customDistances.any { kotlin.math.abs(it - 160.02f) < 0.01f })
+
+        settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.IMPERIAL) }
+        testDispatcher.scheduler.advanceUntilIdle()
+        val imperial = (viewModel.uiState.value as BallisticTableUiState.Success).params
+        assertEquals(100f, imperial.zeroDistance, 0.01f)
+        assertTrue(imperial.customDistances.any { kotlin.math.abs(it - 175f) < 0.01f })
     }
 
     @Test
@@ -307,7 +413,7 @@ class BallisticTableViewModelTest {
 
         val state = viewModel.uiState.value as BallisticTableUiState.Success
         assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.params.ammoPreset)
-        assertEquals(50f, state.params.zeroDistance, 0.1f)
+        assertEquals(50f / 0.9144f, state.params.zeroDistance, 0.1f)
         assertEquals(0.49f, state.params.riserHeightInches, 0.01f)
         assertEquals(GunTypePreset.AR10.baseSightHeightInches, state.params.sightHeightInches, 0.01f)
         assertEquals(MeasurementUnitSystem.IMPERIAL, state.params.unitSystem)
@@ -521,5 +627,209 @@ class BallisticTableViewModelTest {
         assertEquals(MeasurementUnitSystem.METRIC, state.unitSystem)
         assertTrue(state.isMetric)
         assertEquals(AmmoTrajectoryPreset.WIN_308_M118LR, state.params.ammoPreset)
+    }
+
+    private fun publicationVm(calculator: CalculateBallisticTrajectoryUseCase) = BallisticTableViewModel(
+        BallisticUseCases(calculator, ObserveActiveProfileUseCase(repository),
+            ObserveUserSettingsUseCase(settingsRepository), ObserveActiveCalibrationUseCase(activeSessionRepository)), SavedStateHandle())
+
+    private fun publicationResult(params: BallisticTrajectoryParams) = Result.Success(
+        BallisticTrajectoryResult(params, emptyList(), emptyList(), null, params.zeroDistance, 0f, 0f))
+
+    private suspend fun kotlinx.coroutines.test.TestScope.noncooperativePublication(outcome: String) {
+        val calculator = mockk<CalculateBallisticTrajectoryUseCase>()
+        var release: Continuation<Unit>? = null
+        var returnedUnderCancellation = false
+        val entered = CompletableDeferred<Unit>()
+        val called = mutableListOf<Float>()
+        coEvery { calculator(any()) } coAnswers {
+            val params = firstArg<BallisticTrajectoryParams>()
+            called += params.muzzleVelocityMps
+            if (params.muzzleVelocityMps == 901f) {
+                entered.complete(Unit)
+                suspendCoroutine<Unit> { release = it } // Deliberately has no cancellation registration.
+                returnedUnderCancellation = !currentCoroutineContext().isActive
+                when (outcome) {
+                    "error" -> Result.Error(BallisticError.CalculationFailed)
+                    "throw" -> throw IllegalStateException("ordinary obsolete failure")
+                    else -> publicationResult(params)
+                }
+            } else publicationResult(params)
+        }
+        val vm = publicationVm(calculator)
+        val store = ViewModelStore().apply { put("publication", vm) }
+        val emissions = mutableListOf<BallisticTableUiState>()
+        try {
+            backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect { emissions += it } }
+            testDispatcher.scheduler.runCurrent()
+            assertTrue(vm.uiState.value is BallisticTableUiState.Success)
+            vm.onAction(BallisticTableUiAction.UpdateMuzzleVelocity(901f))
+            testDispatcher.scheduler.runCurrent()
+            assertTrue(entered.isCompleted)
+            vm.onAction(BallisticTableUiAction.UpdateMuzzleVelocity(902f))
+            testDispatcher.scheduler.runCurrent()
+            assertFalse("Cancel-and-join must wait for the held noncooperative attempt", called.contains(902f))
+            release!!.resume(Unit); release = null
+            testDispatcher.scheduler.runCurrent()
+            val obsoletePublished = emissions.any {
+                when (it) {
+                    is BallisticTableUiState.Success -> it.result.params.muzzleVelocityMps == 901f
+                    is BallisticTableUiState.Error -> it.params.muzzleVelocityMps == 901f
+                    else -> false
+                }
+            }
+            assertFalse("Canceled B must not publish success or error", obsoletePublished)
+            assertTrue("Latest C must survive an obsolete success/error/ordinary throw", vm.uiState.value is BallisticTableUiState.Success)
+            assertEquals(902f, (vm.uiState.value as BallisticTableUiState.Success).result.params.muzzleVelocityMps, 0f)
+            assertTrue("Fixture must actually return from B under cancellation", returnedUnderCancellation)
+            vm.onAction(BallisticTableUiAction.UpdateMuzzleVelocity(903f))
+            testDispatcher.scheduler.runCurrent()
+            assertEquals(903f, (vm.uiState.value as BallisticTableUiState.Success).result.params.muzzleVelocityMps, 0f)
+        } finally {
+            release?.resume(Unit)
+            store.clear()
+            testDispatcher.scheduler.runCurrent()
+        }
+    }
+    @Test fun obsoleteNoncooperativeSuccessCannotPublish() = runTest { noncooperativePublication("success") }
+    @Test fun obsoleteNoncooperativeErrorCannotPublish() = runTest { noncooperativePublication("error") }
+    @Test fun obsoleteNoncooperativeThrowCannotEndLatestStream() = runTest { noncooperativePublication("throw") }
+
+    @Test fun cooperativeOldAttemptCancelsAndLatestCompletes() = runTest {
+        val calculator = mockk<CalculateBallisticTrajectoryUseCase>()
+        var cancelled = false
+        val entered = CompletableDeferred<Unit>()
+        coEvery { calculator(any()) } coAnswers {
+            val params = firstArg<BallisticTrajectoryParams>()
+            if (params.muzzleVelocityMps == 901f) {
+                entered.complete(Unit)
+                try { awaitCancellation() } finally { cancelled = true }
+            } else publicationResult(params)
+        }
+        val vm = publicationVm(calculator)
+        val store = ViewModelStore().apply { put("cooperative", vm) }
+        try {
+            backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+            testDispatcher.scheduler.runCurrent()
+            vm.onAction(BallisticTableUiAction.UpdateMuzzleVelocity(901f)); testDispatcher.scheduler.runCurrent()
+            assertTrue(entered.isCompleted)
+            vm.onAction(BallisticTableUiAction.UpdateMuzzleVelocity(902f)); testDispatcher.scheduler.runCurrent()
+            assertTrue("Cooperative B must receive cancellation", cancelled)
+            assertEquals(902f, (vm.uiState.value as BallisticTableUiState.Success).result.params.muzzleVelocityMps, 0f)
+        } finally { store.clear(); testDispatcher.scheduler.runCurrent() }
+    }
+    @Test fun latestOrdinaryThrowPublishesAttemptedParamsAndRecovers() = runTest {
+        val calculator = mockk<CalculateBallisticTrajectoryUseCase>()
+        coEvery { calculator(any()) } coAnswers {
+            val params = firstArg<BallisticTrajectoryParams>()
+            if (params.muzzleVelocityMps == 901f) throw IllegalStateException("latest ordinary failure")
+            publicationResult(params)
+        }
+        val vm = publicationVm(calculator)
+        val store = ViewModelStore().apply { put("latest-failure", vm) }
+        try {
+            backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+            testDispatcher.scheduler.runCurrent()
+            vm.onAction(BallisticTableUiAction.UpdateMuzzleVelocity(901f)); testDispatcher.scheduler.runCurrent()
+            assertEquals(901f, (vm.uiState.value as BallisticTableUiState.Error).params.muzzleVelocityMps, 0f)
+            vm.onAction(BallisticTableUiAction.UpdateMuzzleVelocity(902f)); testDispatcher.scheduler.runCurrent()
+            assertEquals(902f, (vm.uiState.value as BallisticTableUiState.Success).result.params.muzzleVelocityMps, 0f)
+        } finally { store.clear(); testDispatcher.scheduler.runCurrent() }
+    }
+    @Test fun remove100Keeps100Point02() {
+        viewModel.trajectoryCoordinator.addCustomDistance(100f)
+        viewModel.trajectoryCoordinator.addCustomDistance(100.02f)
+        viewModel.trajectoryCoordinator.removeCustomDistance(100f)
+        assertEquals(listOf(100.02f), viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
+    }
+    @Test fun remove100Point02Keeps100() {
+        viewModel.trajectoryCoordinator.addCustomDistance(100f)
+        viewModel.trajectoryCoordinator.addCustomDistance(100.02f)
+        viewModel.trajectoryCoordinator.removeCustomDistance(100.02f)
+        assertEquals(listOf(100f), viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
+    }
+    @Test fun exactDuplicateAndAbsentRemovalRemainStable() {
+        viewModel.trajectoryCoordinator.addCustomDistance(100f)
+        viewModel.trajectoryCoordinator.addCustomDistance(100f)
+        assertEquals(listOf(100f), viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
+        viewModel.trajectoryCoordinator.removeCustomDistance(100.02f)
+        assertEquals(listOf(100f), viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
+    }
+    @Test fun oldDisplayedMetricRemovalCannotDeleteConvertedImperialEntry() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.METRIC))
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.trajectoryCoordinator.addCustomDistance(91.44f)
+        viewModel.trajectoryCoordinator.addCustomDistance(100f)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(MeasurementUnitSystem.METRIC, (viewModel.uiState.value as BallisticTableUiState.Success).result.params.unitSystem)
+        viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.IMPERIAL))
+        val converted = viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances.toList()
+        assertEquals(MeasurementUnitSystem.IMPERIAL, viewModel.trajectoryCoordinator.manualParamsFlow.value.unitSystem)
+        assertEquals(MeasurementUnitSystem.METRIC, (viewModel.uiState.value as BallisticTableUiState.Success).result.params.unitSystem)
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(100f))
+        assertEquals("Old metric display must not delete a100yd converted entry", converted, viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(MeasurementUnitSystem.IMPERIAL, (viewModel.uiState.value as BallisticTableUiState.Success).result.params.unitSystem)
+        val representedRow = (viewModel.uiState.value as BallisticTableUiState.Success).result.points
+            .single { it.distance == converted.first() }
+        assertTrue(representedRow.isCustomDistance)
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(representedRow.distance))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(listOf(converted.last()), viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
+    }
+    @Test fun loadingRemovalIsIgnored() {
+        viewModel.trajectoryCoordinator.addCustomDistance(100f)
+        assertTrue(viewModel.uiState.value is BallisticTableUiState.Loading)
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(100f))
+        assertEquals(listOf(100f), viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
+    }
+
+    @Test fun invalidNaNErrorRowCanBeRemovedByItsExactIdentity() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.trajectoryCoordinator.addCustomDistance(Float.NaN)
+        testDispatcher.scheduler.advanceUntilIdle()
+        val error = viewModel.uiState.value as BallisticTableUiState.Error
+        assertTrue(error.params.customDistances.single().isNaN())
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(error.params.customDistances.single()))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue("Removing the representedNaN Error row must recover", viewModel.uiState.value is BallisticTableUiState.Success)
+        assertTrue(viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances.isEmpty())
+    }
+    @Test fun invalidInfinityErrorRowCanBeRemovedByItsExactIdentity() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.trajectoryCoordinator.addCustomDistance(Float.POSITIVE_INFINITY)
+        testDispatcher.scheduler.advanceUntilIdle()
+        val error = viewModel.uiState.value as BallisticTableUiState.Error
+        assertEquals(Float.POSITIVE_INFINITY, error.params.customDistances.single(), 0f)
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(error.params.customDistances.single()))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(viewModel.uiState.value is BallisticTableUiState.Success)
+        assertTrue(viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances.isEmpty())
+    }
+    @Test fun signedZeroErrorRowsHaveSeparateBoxedFloatIdentity() = runTest {
+        backgroundScope.launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.trajectoryCoordinator.addCustomDistance(-0f)
+        viewModel.trajectoryCoordinator.addCustomDistance(0f)
+        testDispatcher.scheduler.advanceUntilIdle()
+        val error = viewModel.uiState.value as BallisticTableUiState.Error
+        assertEquals(listOf(Int.MIN_VALUE, 0), error.params.customDistances.map { it.toRawBits() })
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(error.params.customDistances.first()))
+        testDispatcher.scheduler.advanceUntilIdle()
+        val remaining = viewModel.uiState.value as BallisticTableUiState.Error
+        assertEquals(listOf(0), remaining.params.customDistances.map { it.toRawBits() })
+        viewModel.onAction(BallisticTableUiAction.RemoveCustomDistance(remaining.params.customDistances.single()))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(viewModel.uiState.value is BallisticTableUiState.Success)
+    }
+    @Test fun unmatchedNaNRemovalKeepsBothValidNeighbors() {
+        viewModel.trajectoryCoordinator.addCustomDistance(100f)
+        viewModel.trajectoryCoordinator.addCustomDistance(100.02f)
+        viewModel.trajectoryCoordinator.removeCustomDistance(Float.NaN)
+        assertEquals(listOf(100f, 100.02f), viewModel.trajectoryCoordinator.manualParamsFlow.value.customDistances)
     }
 }

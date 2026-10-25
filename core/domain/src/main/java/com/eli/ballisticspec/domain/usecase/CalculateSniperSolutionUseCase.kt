@@ -11,11 +11,15 @@ import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.dragModel
+import com.eli.ballisticspec.core.model.TwistDirection
+import com.eli.ballisticspec.core.model.twistDirection
 import com.eli.ballisticspec.core.model.velocityMps
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 /**
@@ -58,6 +62,7 @@ class CalculateSniperSolutionUseCase(
             barrelTwistInches = profile?.barrelTwistInches,
             bulletLengthInches = profile?.bulletLengthInches,
             caliberDiameterInches = caliberDiameter,
+            twistDirectionRight = (profile?.twistDirection ?: TwistDirection.RIGHT_HAND) == TwistDirection.RIGHT_HAND,
             turretIncrement = turretIncrement
         )
     }
@@ -81,7 +86,9 @@ class CalculateSniperSolutionUseCase(
         twistDirectionRight: Boolean = true,
         turretIncrement: TurretIncrement = TurretIncrement.MIL_TENTH
     ): SniperFiringSolution = withContext(defaultDispatcher) {
-        SniperBallisticsSolver.solve(
+        val context = currentCoroutineContext()
+        val checkActive: () -> Unit = { context.ensureActive() }
+        SniperBallisticsSolver.solveCancellable(
             dragModel = dragModel,
             ballisticCoefficient = ballisticCoefficient,
             bulletWeightGrains = bulletWeightGrains,
@@ -98,7 +105,8 @@ class CalculateSniperSolutionUseCase(
             bulletLengthInches = bulletLengthInches,
             caliberDiameterInches = caliberDiameterInches,
             twistDirectionRight = twistDirectionRight,
-            turretIncrement = turretIncrement
+            turretIncrement = turretIncrement,
+            checkActive = checkActive
         )
     }
 }

@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -32,14 +33,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.abs
 
 /**
- * Authentic iOS-style 3D Wheel Drum Carousel with endless circular looping.
+ * 3D wheel with bounded repeated virtual cycles; very large option lists use one cycle.
  * Fully phase-deferred graphics layer transformations for jitter-free 120Hz scrolling.
  */
 @Composable
@@ -59,13 +60,9 @@ fun <T> BallisticWheelPicker(
     val haptic = LocalHapticFeedback.current
     val safeInitialIndex = initialSelectedIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))
 
-    // Endless circular scroll bounds
-    val count = if (isInfinite && items.size > 1) items.size * 10_000 else items.size
-    val startIndex = if (isInfinite && items.size > 1) {
-        (5_000) * items.size + safeInitialIndex
-    } else {
-        safeInitialIndex
-    }
+    // Complete virtual cycles bounded by the framework's Int item count.
+    val count = WheelPickerIndexMath.virtualCount(items.size, isInfinite)
+    val startIndex = WheelPickerIndexMath.initialVirtualIndex(items.size, isInfinite, safeInitialIndex)
 
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = startIndex)
     val snapFlingBehavior = rememberSnapFlingBehavior(lazyListState = listState)
@@ -74,6 +71,7 @@ fun <T> BallisticWheelPicker(
     val verticalPadding = itemHeight * ((visibleItemsCount - 1) / 2)
 
     var isInitialMount by remember { mutableStateOf(true) }
+    val latestOnSelectedIndexChanged by rememberUpdatedState(onSelectedIndexChanged)
 
     // Decoupled snapshotFlow selection listener (Zero composition churn during scrolls)
     LaunchedEffect(listState, items.size) {
@@ -91,14 +89,14 @@ fun <T> BallisticWheelPicker(
                     closestVirtualIndex = itemInfo.index
                 }
             }
-            ((closestVirtualIndex % items.size) + items.size) % items.size
+            WheelPickerIndexMath.realIndex(closestVirtualIndex, items.size)
         }
             .distinctUntilChanged()
             .collect { newIndex ->
                 if (isInitialMount) {
                     isInitialMount = false
                 } else {
-                    onSelectedIndexChanged(newIndex)
+                    latestOnSelectedIndexChanged(newIndex)
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 }
             }
@@ -142,7 +140,7 @@ fun <T> BallisticWheelPicker(
                 key = { it },
                 contentType = { "wheel_item" }
             ) { index ->
-                val realIndex = ((index % items.size) + items.size) % items.size
+                val realIndex = WheelPickerIndexMath.realIndex(index, items.size)
                 val item = items[realIndex]
                 val labelText = itemLabel(item)
 
@@ -197,7 +195,7 @@ fun <T> BallisticWheelPicker(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticWheelPickerLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticWheelPicker(
             items = persistentListOf("100 m", "200 m", "300 m", "400 m", "500 m"),
             initialSelectedIndex = 2
@@ -208,7 +206,7 @@ private fun BallisticWheelPickerLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticWheelPickerDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticWheelPicker(
             items = persistentListOf("100 m", "200 m", "300 m", "400 m", "500 m"),
             initialSelectedIndex = 2

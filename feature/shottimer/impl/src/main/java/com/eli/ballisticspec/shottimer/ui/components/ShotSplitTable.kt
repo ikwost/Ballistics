@@ -34,7 +34,7 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecEmptyState
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.ShotRecord
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -188,7 +188,7 @@ fun ShotSplitTable(
                                             color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f)
                                         ) {
                                             Text(
-                                                text = "1st",
+                                                text = stringResource(R.string.shot_timer_badge_first),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -249,10 +249,10 @@ fun ShotSplitTable(
                             val lateLabel = stringResource(R.string.shot_timer_badge_late)
                             val totalTimeText = when {
                                 shot.isOvertimePenalty && deltaToPar != null -> {
-                                    String.format(Locale.US, "%.2fs (+%.2fs OT)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                    String.format(Locale.US, stringResource(R.string.shot_timer_total_overtime_format), shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
                                 }
                                 shot.isWithinGraceWindow && deltaToPar != null -> {
-                                    String.format(Locale.US, "%.2fs (+%.2fs Grace)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                    String.format(Locale.US, stringResource(R.string.shot_timer_total_grace_format), shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
                                 }
                                 shot.isLate && deltaToPar != null -> {
                                     String.format(Locale.US, "%.2fs (+%.2fs)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
@@ -338,7 +338,7 @@ private fun SplitCadenceSparkline(
 @Preview(name = "Light Mode - Empty", showBackground = true)
 @Composable
 private fun ShotSplitTableEmptyLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ShotSplitTable(
             splits = persistentListOf()
         )
@@ -348,7 +348,7 @@ private fun ShotSplitTableEmptyLightPreview() {
 @Preview(name = "Dark Mode - Populated Splits", showBackground = true)
 @Composable
 private fun ShotSplitTablePopulatedDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotSplitTable(
             splits = persistentListOf(
                 ShotRecord(id = "1", sessionId = "1", shotNumber = 1, absoluteTimeMillis = 1200L, splitTimeMillis = 1200L),

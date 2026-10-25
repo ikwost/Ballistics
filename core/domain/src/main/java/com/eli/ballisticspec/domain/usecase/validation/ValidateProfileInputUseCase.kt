@@ -57,6 +57,9 @@ data class ProfileValidationResult(
  */
 class ValidateProfileInputUseCase () {
 
+    internal fun validateMvTempTable(table: List<com.eli.ballisticspec.core.model.MvTempNode>): Boolean =
+        com.eli.ballisticspec.domain.util.isMvTempTableValid(table)
+
     fun validateTitle(title: String): ProfileValidationError? {
         val trimmed = title.trim()
         return when {

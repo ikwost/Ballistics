@@ -22,10 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
@@ -55,7 +57,7 @@ fun RangeInputBottomSheet(
 
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
-        title = "Direct Range Entry ($unit)",
+        title = stringResource(R.string.range_direct_entry_format, unit),
         modifier = modifier
     ) {
         Column(
@@ -185,7 +187,7 @@ fun RangeInputBottomSheet(
 
             // Confirm Button
             BallisticSpecButton(
-                text = "Apply Distance",
+                text = stringResource(R.string.range_apply_distance),
                 onClick = {
                     val num = textValue.toFloatOrNull()
                     if (num != null && num in 10f..3000f) {

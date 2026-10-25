@@ -173,12 +173,12 @@ class PrepareProfileDraftUseCase {
 
         val rawDistanceYards = when {
             editingProfile != null -> editingProfile.distanceYards
-            activeCalibration != null -> activeCalibration.distanceYards
+            activeCalibration != null -> activeCalibration.distanceValue
             else -> 100f
         }
         val rawZeroDistanceYards = when {
             editingProfile != null -> editingProfile.zeroDistanceYards
-            activeCalibration != null -> activeCalibration.zeroDistanceYards
+            activeCalibration != null -> activeCalibration.zeroDistanceValue
             else -> 100f
         }
 

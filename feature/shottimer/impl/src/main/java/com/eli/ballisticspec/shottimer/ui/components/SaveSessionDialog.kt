@@ -17,7 +17,7 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DrillPreset
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -68,7 +68,7 @@ fun SaveSessionDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun SaveSessionDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         SaveSessionDialog(
             shotCount = 6,
             onSave = { _, _ -> },
@@ -80,7 +80,7 @@ private fun SaveSessionDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun SaveSessionDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         SaveSessionDialog(
             shotCount = 10,
             onSave = { _, _ -> },

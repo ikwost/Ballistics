@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import com.eli.ballisticspec.core.model.EnergyUnit
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,6 +22,8 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -30,6 +33,8 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.core.model.SniperFiringSolution
+import com.eli.ballisticspec.core.common.R
+import java.util.Locale
 import kotlin.math.abs
 
 /**
@@ -46,8 +51,19 @@ fun SniperElevationWindCard(
     modifier: Modifier = Modifier,
     isCompact: Boolean = false,
     onTriggerFire: (() -> Unit)? = null,
-    isSimulatingShot: Boolean = false
+    isSimulatingShot: Boolean = false,
+    energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS
 ) {
+    if (solution == null) {
+        BallisticSpecCard(modifier = modifier.fillMaxWidth()) {
+            Text(
+                text = stringResource(R.string.sniper_solution_unavailable),
+                modifier = Modifier.padding(16.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        return
+    }
     val isMilOptic = solution?.isMilOptic ?: true
     val angularUnitLabel = if (isMilOptic) "MIL" else "MOA"
 
@@ -75,27 +91,31 @@ fun SniperElevationWindCard(
                         horizontalAlignment = Alignment.Start
                     ) {
                         Text(
-                            text = "ELEVATION",
+                            text = stringResource(R.string.turret_elevation_title),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
                         val elevVal = if (isMilOptic) (solution?.elevationMil ?: 0.0f) else (solution?.elevationMoa ?: 0.0f)
-                        val elevSign = if (elevVal >= 0f) "U" else "D"
+                        val elevSign = stringResource(if (elevVal >= 0f) R.string.sniper_direction_up_short else R.string.sniper_direction_down_short)
                         Row(verticalAlignment = Alignment.Bottom) {
                             Text(
-                                text = "$elevSign ${"%.1f".format(abs(elevVal))}",
+                                text = "$elevSign ${"%.1f".format(Locale.US, abs(elevVal))}",
                                 style = MaterialTheme.typography.titleMedium.withTabularDigits(),
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                softWrap = false,
+                                maxLines = 1
                             )
                             Spacer(modifier = Modifier.width(3.dp))
                             Text(
                                 text = angularUnitLabel,
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                softWrap = false,
+                                maxLines = 1
                             )
                         }
                         Spacer(modifier = Modifier.height(2.dp))
@@ -105,7 +125,7 @@ fun SniperElevationWindCard(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                         ) {
                             Text(
-                                text = solution?.dialElevationCallout ?: "DIAL: UP 0 clk",
+                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperElevationDirection(solution?.dialDirectionElevation ?: "UP"), abs(solution?.dialClicksElevation ?: 0)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontFamily = FontFamily.Monospace,
@@ -128,28 +148,32 @@ fun SniperElevationWindCard(
                         horizontalAlignment = Alignment.Start
                     ) {
                         Text(
-                            text = "WIND BRACKET",
+                            text = stringResource(R.string.sniper_wind_bracket_title),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary
                         )
                         val windAvg = if (isMilOptic) (solution?.windageMilAvg ?: 0.0f) else (solution?.windageMoaAvg ?: 0.0f)
                         val windGust = if (isMilOptic) (solution?.windageMilGust ?: 0.0f) else (solution?.windageMoaGust ?: 0.0f)
-                        val windSign = if (windAvg >= 0f) "L" else "R"
+                        val windSign = stringResource(if (windAvg >= 0f) R.string.sniper_direction_left_short else R.string.sniper_direction_right_short)
                         Row(verticalAlignment = Alignment.Bottom) {
                             Text(
-                                text = "$windSign ${"%.1f".format(abs(windAvg))}-${"%.1f".format(abs(windGust))}",
+                                text = "$windSign ${"%.1f".format(Locale.US, abs(windAvg))}-${"%.1f".format(Locale.US, abs(windGust))}",
                                 style = MaterialTheme.typography.titleMedium.withTabularDigits(),
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                softWrap = false,
+                                maxLines = 1
                             )
                             Spacer(modifier = Modifier.width(3.dp))
                             Text(
                                 text = angularUnitLabel,
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                softWrap = false,
+                                maxLines = 1
                             )
                         }
                         Spacer(modifier = Modifier.height(2.dp))
@@ -159,7 +183,7 @@ fun SniperElevationWindCard(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f))
                         ) {
                             Text(
-                                text = solution?.dialWindageCallout ?: "DIAL: R 0 clk",
+                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperWindDirection(solution?.dialDirectionWindage ?: "R"), abs(solution?.dialClicksWindageAvg ?: 0)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontFamily = FontFamily.Monospace,
@@ -171,38 +195,67 @@ fun SniperElevationWindCard(
                 }
 
                 // Compact secondary ballistic metrics
-                val tofText = "${"%.2f".format(solution?.flightTimeSeconds ?: 0f)}s"
+                val tofText = "${"%.2f".format(Locale.US, solution?.flightTimeSeconds ?: 0f)}s"
                 val velText = if (isMetric) {
                     "${(solution?.remainingVelocityMps ?: 0f).toInt()} m/s"
                 } else {
                     "${(solution?.remainingVelocityFps ?: 0f).toInt()} fps"
                 }
-                val energyText = if (isMetric) {
-                    "${(solution?.kineticEnergyJoules ?: 0f).toInt()} J"
-                } else {
-                    "${(solution?.kineticEnergyFtLbs ?: 0f).toInt()} ft-lb"
+                val energyValue = when (energyUnit) {
+                    EnergyUnit.JOULES -> solution.kineticEnergyJoules
+                    EnergyUnit.FOOT_POUNDS -> solution.kineticEnergyFtLbs
                 }
+                val energyText = "${energyValue.toInt()} ${energyUnit.symbol}"
 
+                val compactFontScale = LocalDensity.current.fontScale
                 Spacer(modifier = Modifier.height(4.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = "TOF: $tofText",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "VEL: $velText",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "ENG: $energyText",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                if (compactFontScale >= 1.3f) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = sniperHudText(R.string.sniper_flight_time_format, tofText),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = sniperHudText(R.string.sniper_velocity_format, velText),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(
+                            text = sniperHudText(R.string.sniper_energy_format, energyText),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = sniperHudText(R.string.sniper_flight_time_format, tofText),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = sniperHudText(R.string.sniper_velocity_format, velText),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = sniperHudText(R.string.sniper_energy_format, energyText),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }
@@ -226,7 +279,7 @@ fun SniperElevationWindCard(
                         horizontalAlignment = Alignment.Start
                     ) {
                         Text(
-                            text = "ELEVATION",
+                            text = stringResource(R.string.turret_elevation_title),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -235,7 +288,7 @@ fun SniperElevationWindCard(
                         Spacer(modifier = Modifier.height(2.dp))
 
                         val elevVal = if (isMilOptic) (solution?.elevationMil ?: 0.0f) else (solution?.elevationMoa ?: 0.0f)
-                        val elevSign = if (elevVal >= 0f) "U" else "D"
+                        val elevSign = stringResource(if (elevVal >= 0f) R.string.sniper_direction_up_short else R.string.sniper_direction_down_short)
                         val elevAbs = abs(elevVal)
 
                         Row(verticalAlignment = Alignment.Bottom) {
@@ -245,11 +298,12 @@ fun SniperElevationWindCard(
                                 MaterialTheme.typography.headlineSmall.withTabularDigits()
                             }
                             Text(
-                                text = "$elevSign ${"%.1f".format(elevAbs)}",
+                                text = "$elevSign ${"%.1f".format(Locale.US, elevAbs)}",
                                 style = textStyle,
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.onSurface,
+                                softWrap = false,
                                 maxLines = 1
                             )
                             Spacer(modifier = Modifier.width(4.dp))
@@ -259,6 +313,7 @@ fun SniperElevationWindCard(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(bottom = 4.dp),
+                                softWrap = false,
                                 maxLines = 1
                             )
                         }
@@ -272,7 +327,7 @@ fun SniperElevationWindCard(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                         ) {
                             Text(
-                                text = solution?.dialElevationCallout ?: "DIAL: UP 0 clk",
+                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperElevationDirection(solution?.dialDirectionElevation ?: "UP"), abs(solution?.dialClicksElevation ?: 0)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontFamily = FontFamily.Monospace,
@@ -284,17 +339,17 @@ fun SniperElevationWindCard(
                         Spacer(modifier = Modifier.height(4.dp))
 
                         val dropText = if (isMetric) {
-                            "${"%.1f".format(solution?.linearDropCm ?: 0f)} cm"
+                            "${"%.1f".format(Locale.US, solution?.linearDropCm ?: 0f)} cm"
                         } else {
-                            "${"%.1f".format(solution?.linearDropInches ?: 0f)}\""
+                            "${"%.1f".format(Locale.US, solution?.linearDropInches ?: 0f)}\""
                         }
                         val altAngleText = if (isMilOptic) {
-                            "${"%.1f".format(solution?.elevationMoa ?: 0f)} MOA"
+                            "${"%.1f".format(Locale.US, solution?.elevationMoa ?: 0f)} MOA"
                         } else {
-                            "${"%.2f".format(solution?.elevationMil ?: 0f)} MIL"
+                            "${"%.2f".format(Locale.US, solution?.elevationMil ?: 0f)} MIL"
                         }
                         Text(
-                            text = "Drop: $dropText ($altAngleText)",
+                            text = sniperHudText(R.string.sniper_drop_format, dropText, altAngleText),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.outline
                         )
@@ -313,7 +368,7 @@ fun SniperElevationWindCard(
                         horizontalAlignment = Alignment.Start
                     ) {
                         Text(
-                            text = "WIND BRACKET",
+                            text = stringResource(R.string.sniper_wind_bracket_title),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary
@@ -323,7 +378,7 @@ fun SniperElevationWindCard(
 
                         val windAvg = if (isMilOptic) (solution?.windageMilAvg ?: 0.0f) else (solution?.windageMoaAvg ?: 0.0f)
                         val windGust = if (isMilOptic) (solution?.windageMilGust ?: 0.0f) else (solution?.windageMoaGust ?: 0.0f)
-                        val windSign = if (windAvg >= 0f) "L" else "R"
+                        val windSign = stringResource(if (windAvg >= 0f) R.string.sniper_direction_left_short else R.string.sniper_direction_right_short)
                         val wAvgAbs = abs(windAvg)
                         val wGustAbs = abs(windGust)
 
@@ -334,11 +389,12 @@ fun SniperElevationWindCard(
                                 MaterialTheme.typography.headlineSmall.withTabularDigits()
                             }
                             Text(
-                                text = "$windSign ${"%.1f".format(wAvgAbs)}-${"%.1f".format(wGustAbs)}",
+                                text = "$windSign ${"%.1f".format(Locale.US, wAvgAbs)}-${"%.1f".format(Locale.US, wGustAbs)}",
                                 style = textStyle,
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.onSurface,
+                                softWrap = false,
                                 maxLines = 1
                             )
                             Spacer(modifier = Modifier.width(4.dp))
@@ -348,6 +404,7 @@ fun SniperElevationWindCard(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(bottom = 4.dp),
+                                softWrap = false,
                                 maxLines = 1
                             )
                         }
@@ -361,7 +418,7 @@ fun SniperElevationWindCard(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f))
                         ) {
                             Text(
-                                text = solution?.dialWindageCallout ?: "DIAL: R 0 clk",
+                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperWindDirection(solution?.dialDirectionWindage ?: "R"), abs(solution?.dialClicksWindageAvg ?: 0)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontFamily = FontFamily.Monospace,
@@ -375,7 +432,7 @@ fun SniperElevationWindCard(
                         val clicksWindGust = solution?.dialClicksWindageGust ?: 0
                         val dirWind = solution?.dialDirectionWindage ?: "R"
                         Text(
-                            text = "Gust: $dirWind ${abs(clicksWindGust)} clk",
+                            text = sniperHudText(R.string.sniper_gust_clicks_format, sniperWindDirection(dirWind), abs(clicksWindGust)),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.outline
                         )
@@ -387,82 +444,146 @@ fun SniperElevationWindCard(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // TIER 2: SECONDARY BALLISTICS 3-COLUMN MICRO-GRID
-                val tofText = "${"%.2f".format(solution?.flightTimeSeconds ?: 0f)}s"
+                val tofText = "${"%.2f".format(Locale.US, solution?.flightTimeSeconds ?: 0f)}s"
                 val velText = if (isMetric) {
                     "${(solution?.remainingVelocityMps ?: 0f).toInt()} m/s"
                 } else {
                     "${(solution?.remainingVelocityFps ?: 0f).toInt()} fps"
                 }
-                val energyText = if (isMetric) {
-                    "${(solution?.kineticEnergyJoules ?: 0f).toInt()} J"
-                } else {
-                    "${(solution?.kineticEnergyFtLbs ?: 0f).toInt()} ft-lb"
+                val energyValue = when (energyUnit) {
+                    EnergyUnit.JOULES -> solution.kineticEnergyJoules
+                    EnergyUnit.FOOT_POUNDS -> solution.kineticEnergyFtLbs
                 }
+                val energyText = "${energyValue.toInt()} ${energyUnit.symbol}"
                 val apexText = if (isMetric) {
-                    "${"%.1f".format((solution?.maxOrdinateMeters ?: 0f) * 100f)}cm"
+                    "${"%.1f".format(Locale.US, (solution?.maxOrdinateMeters ?: 0f) * 100f)}cm"
                 } else {
-                    "${"%.1f".format(solution?.maxOrdinateInches ?: 0f)}\""
+                    "${"%.1f".format(Locale.US, solution?.maxOrdinateInches ?: 0f)}\""
                 }
                 val dangerText = if (isMetric) {
-                    "${"%.1f".format(solution?.dangerSpaceMeters ?: 0f)}m"
+                    "${"%.1f".format(Locale.US, solution?.dangerSpaceMeters ?: 0f)}m"
                 } else {
-                    "${"%.1f".format(solution?.dangerSpaceYards ?: 0f)}y"
+                    "${"%.1f".format(Locale.US, solution?.dangerSpaceYards ?: 0f)}y"
                 }
                 val sgVal = solution?.gyroscopicStabilityFactorSg ?: 0f
                 val machVal = solution?.remainingVelocityMach ?: 0f
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    // Column 1: Time & Apex
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "TOF: $tofText",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = "Apex: $apexText",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.outline
-                        )
+                val expandedFontScale = LocalDensity.current.fontScale
+                if (expandedFontScale >= 1.3f) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column {
+                                Text(
+                                    text = sniperHudText(R.string.sniper_flight_time_format, tofText),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = sniperHudText(R.string.sniper_apex_format, apexText),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text(
+                                    text = sniperHudText(R.string.sniper_velocity_format, velText),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = sniperHudText(R.string.sniper_danger_format, dangerText),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                            }
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column {
+                                Text(
+                                    text = sniperHudText(R.string.sniper_energy_format, energyText),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            val sgColor = if (sgVal >= 1.4f) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text(
+                                    text = "Sg: ${"%.2f".format(Locale.US, sgVal)} \u2022 M${"%.2f".format(Locale.US, machVal)}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = sgColor
+                                )
+                            }
+                        }
                     }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        // Column 1: Time & Apex
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = sniperHudText(R.string.sniper_flight_time_format, tofText),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = sniperHudText(R.string.sniper_apex_format, apexText),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.outline
+                            )
+                        }
 
-                    // Column 2: Velocity & Danger Space
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "VEL: $velText",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = "Danger: $dangerText",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.outline
-                        )
-                    }
+                        // Column 2: Velocity & Danger Space
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = sniperHudText(R.string.sniper_velocity_format, velText),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = sniperHudText(R.string.sniper_danger_format, dangerText),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.outline
+                            )
+                        }
 
-                    // Column 3: Energy & Stability / Mach
-                    Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                        Text(
-                            text = "ENG: $energyText",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        val sgColor = if (sgVal >= 1.4f) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-                        Text(
-                            text = "Sg: ${"%.2f".format(sgVal)} \u2022 M${"%.2f".format(machVal)}",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = sgColor
-                        )
+                        // Column 3: Energy & Stability / Mach
+                        Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                            Text(
+                                text = sniperHudText(R.string.sniper_energy_format, energyText),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            val sgColor = if (sgVal >= 1.4f) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                            Text(
+                                text = "Sg: ${"%.2f".format(Locale.US, sgVal)} \u2022 M${"%.2f".format(Locale.US, machVal)}",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = sgColor
+                            )
+                        }
                     }
                 }
 
@@ -475,21 +596,21 @@ fun SniperElevationWindCard(
                     ) {
                         if (solution.spinDriftMil > 0.01f) {
                             Text(
-                                text = "Spin: ${"%.2f".format(solution.spinDriftMil)} MIL",
+                                text = sniperHudText(R.string.sniper_spin_format, "%.2f".format(Locale.US, solution.spinDriftMil)),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.outline
                             )
                         }
                         if (solution.coriolisHorizontalMil != 0f) {
                             Text(
-                                text = "Coriolis: ${"%.2f".format(solution.coriolisHorizontalMil)} MIL",
+                                text = sniperHudText(R.string.sniper_coriolis_format, "%.2f".format(Locale.US, solution.coriolisHorizontalMil)),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.outline
                             )
                         }
                         if (solution.movingTargetLeadMil > 0.01f) {
                             Text(
-                                text = "Lead: ${"%.1f".format(solution.movingTargetLeadMil)} MIL",
+                                text = sniperHudText(R.string.sniper_lead_format, "%.1f".format(Locale.US, solution.movingTargetLeadMil)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.secondary

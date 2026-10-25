@@ -33,18 +33,21 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 private class FakeTargetRepository : TargetRepository {
+    var saveWrites = 0; var activationWrites = 0
     val items = mutableListOf<ShootingProfile>(); fun addSync(p: ShootingProfile) { items.add(p); flow.value = items.toList() }
     private val flow = MutableStateFlow<List<ShootingProfile>>(emptyList())
     private val _activeProfile = MutableStateFlow<ShootingProfile?>(null)
     override val activeProfile: Flow<ShootingProfile?> = _activeProfile
 
     override suspend fun setActiveShootingProfile(profile: ShootingProfile?) {
+        activationWrites++
         _activeProfile.value = profile
     }
 
     override fun getShootingProfiles(): Flow<List<ShootingProfile>> = flow
 
     override suspend fun saveShootingProfile(profile: ShootingProfile): Result<Unit, DataError.LocalDatabase> {
+        saveWrites++
         items.removeAll { it.id == profile.id }
         items.add(profile)
         flow.value = items.toList()
@@ -80,6 +83,8 @@ class AddEditProfileViewModelTest {
     private lateinit var activeSessionRepository: com.eli.ballisticspec.domain.repository.ActiveSessionRepository
     private lateinit var saveFavoriteProfileUseCase: SaveFavoriteProfileUseCase
     private lateinit var viewModel: AddEditProfileViewModel
+    private lateinit var profileUseCases: AddEditProfileUseCases
+    private lateinit var savedHandle: androidx.lifecycle.SavedStateHandle
 
     @Before
     fun setUp() {
@@ -101,17 +106,16 @@ class AddEditProfileViewModelTest {
         saveFavoriteProfileUseCase = SaveFavoriteProfileUseCase(repository, selectActiveProfileUseCase, validateUseCase)
         val observeActiveCalibration = com.eli.ballisticspec.domain.usecase.ObserveActiveCalibrationUseCase(activeSessionRepository)
         val observeUserSettings = com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase(fakeUserSettingsRepo)
-        viewModel = AddEditProfileViewModel(
-            useCases = AddEditProfileUseCases(
+        profileUseCases = AddEditProfileUseCases(
                 saveFavoriteProfile = saveFavoriteProfileUseCase,
                 validateProfileInput = validateUseCase,
                 getProfileById = GetProfileByIdUseCase(repository),
                 cleanUpTempImage = CleanUpTempImageUseCase(com.eli.ballisticspec.data.repository.AndroidImageFileRepository(androidx.test.core.app.ApplicationProvider.getApplicationContext(), testDispatcher)),
                 observeActiveCalibration = observeActiveCalibration,
                 observeUserSettings = observeUserSettings
-            ),
-            savedStateHandle = androidx.lifecycle.SavedStateHandle()
         )
+        savedHandle = androidx.lifecycle.SavedStateHandle()
+        viewModel = AddEditProfileViewModel(profileUseCases, savedHandle)
     }
 
     @After
@@ -733,4 +737,428 @@ class AddEditProfileViewModelTest {
         assertNull(viewModel.uiState.value.zeroOffsetErrorResId)
         assertTrue(viewModel.uiState.value.isSaveEnabled)
     }
+
+    private fun latitudeProfile() = ShootingProfile("latitude", "Latitude Rifle", 100f,
+        "CAL_308_WIN", "INCHES", "MOA_QUARTER", "Latitude Rifle", "168", "2800",
+        zeroLatitudeDegrees = 42.5f)
+    @Test fun metricVelocitySaveRetainsRawValueUnitAndCanonicalCalibration() = runTest {
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Metric Rifle"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(true))
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged("800"))
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        val saved = repository.items.single()
+        assertEquals("800", saved.velocityFps)
+        assertEquals(com.eli.ballisticspec.core.model.VelocityUnit.METERS_PER_SECOND.name, saved.velocityUnitName)
+        assertEquals("800", activeSessionRepository.activeCalibration.value.metadata.velocityFps)
+        assertEquals(com.eli.ballisticspec.core.model.VelocityUnit.METERS_PER_SECOND,
+            activeSessionRepository.activeCalibration.value.velocityUnit)
+    }
+    @Test fun editingUneditableZeroLatitudeSurvivesSave() = runTest {
+        val p = latitudeProfile(); repository.addSync(p)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(p.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals("42.5", viewModel.uiState.value.zeroLatitudeDegrees)
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Edited Latitude"))
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(42.5f, repository.items.single().zeroLatitudeDegrees, 0f)
+    }
+    @Test fun restoredDraftReloadsUneditableLatitudeFromExistingProfile() = runTest {
+        val p = latitudeProfile(); repository.addSync(p)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(p.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Unsaved draft title"))
+        assertTrue(savedHandle.contains("profile_form_draft"))
+        val restored = AddEditProfileViewModel(profileUseCases, savedHandle)
+        restored.onAction(AddEditProfileUiAction.InitWithProfile(p.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals("Unsaved draft title", restored.uiState.value.profileTitle)
+        assertEquals("42.5", restored.uiState.value.zeroLatitudeDegrees)
+        restored.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(42.5f, repository.items.single().zeroLatitudeDegrees, 0f)
+    }
+
+    private fun complexZeroProfile() = latitudeProfile().copy(id = "complex-zero", title = "Complex Zero Rifle",
+        zeroingLevelName = "COMPLEX", zeroTemperatureCelsius = 30f, zeroPressureHpa = 850f,
+        zeroRelativeHumidityPercent = 75f, zeroPowderTempCelsius = 25f,
+        zeroLookAngleDegrees = -12.5f, zeroAzimuthDegrees = 123.4f,
+        zeroCrosswindMps = -4.5f, zeroOffsetElevationMeters = .1234f, zeroOffsetWindageMeters = -.2345f)
+    private fun initComplex(p: ShootingProfile = complexZeroProfile()): ShootingProfile {
+        repository.addSync(p)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(p.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+        return p
+    }
+    private fun assertComplexState(state: AddEditProfileUiState) {
+        assertEquals(com.eli.ballisticspec.core.model.ZeroingLevel.COMPLEX, state.zeroingLevel)
+        assertEquals("30.0", state.zeroTemperatureCelsius)
+        assertEquals("850.0", state.zeroPressureHpa)
+        assertEquals("75.0", state.zeroRelativeHumidityPercent)
+        assertEquals("25.0", state.zeroPowderTempCelsius)
+        assertEquals("-12.5", state.zeroLookAngleDegrees)
+        assertEquals("123.4", state.zeroAzimuthDegrees)
+        assertEquals("-4.5", state.zeroCrosswindMps)
+        assertEquals(12.34f, state.zeroOffsetElevationCm.toFloat(), .0001f)
+        assertEquals(-23.45f, state.zeroOffsetWindageCm.toFloat(), .0001f)
+        assertEquals("42.5", state.zeroLatitudeDegrees)
+    }
+    private fun assertComplexStored(p: ShootingProfile) {
+        assertEquals("COMPLEX", p.zeroingLevelName)
+        assertEquals(30f, p.zeroTemperatureCelsius, 0f)
+        assertEquals(850f, p.zeroPressureHpa, 0f)
+        assertEquals(75f, p.zeroRelativeHumidityPercent, 0f)
+        assertEquals(25f, p.zeroPowderTempCelsius, 0f)
+        assertEquals(-12.5f, p.zeroLookAngleDegrees, 0f)
+        assertEquals(123.4f, p.zeroAzimuthDegrees, 0f)
+        assertEquals(-4.5f, p.zeroCrosswindMps, 0f)
+        assertEquals(.1234f, p.zeroOffsetElevationMeters, .000001f)
+        assertEquals(-.2345f, p.zeroOffsetWindageMeters, .000001f)
+        assertEquals(42.5f, p.zeroLatitudeDegrees, 0f)
+    }
+    @Test fun editInitializesStoredZeroLevel() { initComplex(); assertEquals(com.eli.ballisticspec.core.model.ZeroingLevel.COMPLEX, viewModel.uiState.value.zeroingLevel) }
+    @Test fun zeroLevelDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroingLevelChanged(com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroingLevelChanged(com.eli.ballisticspec.core.model.ZeroingLevel.COMPLEX))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroTemperature() { initComplex(); assertEquals("30.0", viewModel.uiState.value.zeroTemperatureCelsius) }
+    @Test fun zeroTemperatureDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged("31.0"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged(original.zeroTemperatureCelsius))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroPressure() { initComplex(); assertEquals("850.0", viewModel.uiState.value.zeroPressureHpa) }
+    @Test fun zeroPressureDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroPressureChanged("851.0"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroPressureChanged(original.zeroPressureHpa))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroHumidity() { initComplex(); assertEquals("75.0", viewModel.uiState.value.zeroRelativeHumidityPercent) }
+    @Test fun zeroHumidityDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroHumidityChanged("76.0"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroHumidityChanged(original.zeroRelativeHumidityPercent))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroPowderTemperature() { initComplex(); assertEquals("25.0", viewModel.uiState.value.zeroPowderTempCelsius) }
+    @Test fun zeroPowderTemperatureDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroPowderTempChanged("26.0"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroPowderTempChanged(original.zeroPowderTempCelsius))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroLookAngle() { initComplex(); assertEquals("-12.5", viewModel.uiState.value.zeroLookAngleDegrees) }
+    @Test fun zeroLookAngleDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroLookAngleChanged("-11.5"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroLookAngleChanged(original.zeroLookAngleDegrees))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroAzimuth() { initComplex(); assertEquals("123.4", viewModel.uiState.value.zeroAzimuthDegrees) }
+    @Test fun zeroAzimuthDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroAzimuthChanged("124.4"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroAzimuthChanged(original.zeroAzimuthDegrees))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroCrosswind() { initComplex(); assertEquals("-4.5", viewModel.uiState.value.zeroCrosswindMps) }
+    @Test fun zeroCrosswindDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroCrosswindChanged("-3.5"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroCrosswindChanged(original.zeroCrosswindMps))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroElevationOffset() { initComplex(); assertEquals(12.34f, viewModel.uiState.value.zeroOffsetElevationCm.toFloat(), .0001f) }
+    @Test fun zeroElevationOffsetDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroOffsetElevationChanged("13.34"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroOffsetElevationChanged(original.zeroOffsetElevationCm))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun editInitializesStoredZeroWindageOffset() { initComplex(); assertEquals(-23.45f, viewModel.uiState.value.zeroOffsetWindageCm.toFloat(), .0001f) }
+    @Test fun zeroWindageOffsetDirtyStateCanReverseToStoredBaseline() {
+        initComplex(); val original = viewModel.uiState.value
+        assertFalse(original.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroOffsetWindageChanged("-22.45"))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroOffsetWindageChanged(original.zeroOffsetWindageCm))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+
+    @Test fun titleOnlySaveAndRecreatedEditRetainAllStoredComplexZeroFields() = runTest {
+        val p = initComplex()
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Title-only edit"))
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(repository.saveWrites > 0)
+        assertComplexStored(repository.items.single())
+        val recreated = AddEditProfileViewModel(profileUseCases, androidx.lifecycle.SavedStateHandle())
+        recreated.onAction(AddEditProfileUiAction.InitWithProfile(p.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertComplexState(recreated.uiState.value)
+        assertFalse(recreated.uiState.value.isModified)
+    }
+    @Test fun savedTitleDraftRestoresPersistedComplexZeroBaseline() = runTest {
+        val p = initComplex()
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Draft title"))
+        val recreated = AddEditProfileViewModel(profileUseCases, savedHandle)
+        recreated.onAction(AddEditProfileUiAction.InitWithProfile(p.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals("Draft title", recreated.uiState.value.profileTitle)
+        assertComplexState(recreated.uiState.value)
+        recreated.onAction(AddEditProfileUiAction.TitleChanged(p.title))
+        assertFalse(recreated.uiState.value.isModified)
+    }
+    @Test fun titleReversalDoesNotClearOutstandingZeroEdit() {
+        val p = initComplex()
+        viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged("31.0"))
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged("Temporary title"))
+        viewModel.onAction(AddEditProfileUiAction.TitleChanged(p.title))
+        assertTrue(viewModel.uiState.value.isModified)
+        viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged("30.0"))
+        assertFalse(viewModel.uiState.value.isModified)
+    }
+    @Test fun newProfileZeroDefaultsRemainUnchanged() {
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(null))
+        testDispatcher.scheduler.advanceUntilIdle()
+        val state = viewModel.uiState.value
+        assertEquals(com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE, state.zeroingLevel)
+        assertEquals("15.0", state.zeroTemperatureCelsius)
+        assertEquals("1013.25", state.zeroPressureHpa)
+        assertEquals("50", state.zeroRelativeHumidityPercent)
+        assertEquals("15.0", state.zeroPowderTempCelsius)
+        assertEquals("0.0", state.zeroOffsetElevationCm)
+        assertFalse(state.isModified)
+    }
+    @Test fun storedInvalidZeroTemperatureIsVisibleBlocksSaveAndRecovers() = runTest {
+        initComplex(complexZeroProfile().copy(zeroTemperatureCelsius = 70f))
+        assertEquals("70.0", viewModel.uiState.value.zeroTemperatureCelsius)
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_temperature, viewModel.uiState.value.zeroTemperatureErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(0, repository.saveWrites)
+        assertEquals(0, repository.activationWrites)
+        viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged("30.0"))
+        assertNull(viewModel.uiState.value.zeroTemperatureErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(repository.saveWrites > 0)
+        assertComplexStored(repository.items.single())
+    }
+    @Test fun storedInvalidZeroPressureIsVisibleBlocksSaveAndRecovers() = runTest {
+        initComplex(complexZeroProfile().copy(zeroPressureHpa = Float.NaN))
+        assertEquals("NaN", viewModel.uiState.value.zeroPressureHpa)
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_pressure, viewModel.uiState.value.zeroPressureErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(0, repository.saveWrites)
+        assertEquals(0, repository.activationWrites)
+        viewModel.onAction(AddEditProfileUiAction.ZeroPressureChanged("850.0"))
+        assertNull(viewModel.uiState.value.zeroPressureErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(repository.saveWrites > 0)
+        assertComplexStored(repository.items.single())
+    }
+    @Test fun storedInvalidZeroElevationOffsetIsVisibleBlocksSaveAndRecovers() = runTest {
+        initComplex(complexZeroProfile().copy(zeroOffsetElevationMeters = 1.0001f))
+        assertEquals(100.01f, viewModel.uiState.value.zeroOffsetElevationCm.toFloat(), .0001f)
+        assertEquals(com.eli.ballisticspec.core.common.R.string.err_invalid_zero_offset_elevation, viewModel.uiState.value.zeroOffsetElevationErrorResId)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(0, repository.saveWrites)
+        assertEquals(0, repository.activationWrites)
+        viewModel.onAction(AddEditProfileUiAction.ZeroOffsetElevationChanged("12.34"))
+        assertNull(viewModel.uiState.value.zeroOffsetElevationErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(repository.saveWrites > 0)
+        assertComplexStored(repository.items.single())
+    }
+
+    private fun initVelocityBoundary(raw: String, mps: Boolean) {
+        val p = latitudeProfile().copy(velocityFps = raw,
+            unitSymbol = if (mps) "CENTIMETERS" else "INCHES",
+            distanceUnitName = if (mps) com.eli.ballisticspec.core.model.DistanceUnit.METERS.name else com.eli.ballisticspec.core.model.DistanceUnit.YARDS.name,
+            velocityUnitName = if (mps) com.eli.ballisticspec.core.model.VelocityUnit.METERS_PER_SECOND.name else com.eli.ballisticspec.core.model.VelocityUnit.FEET_PER_SECOND.name)
+        repository.addSync(p)
+        viewModel.onAction(AddEditProfileUiAction.InitWithProfile(p.id))
+        testDispatcher.scheduler.advanceUntilIdle()
+    }
+    private fun invalidVelocityUnitRetention(raw: String, system: Boolean, mps: Boolean = false) {
+        initVelocityBoundary(raw, mps)
+        val original = viewModel.uiState.value
+        assertEquals(mps, original.isVelocityMps)
+        assertEquals(if (mps) com.eli.ballisticspec.core.common.R.string.err_invalid_velocity_mps else com.eli.ballisticspec.core.common.R.string.err_invalid_velocity, original.velocityErrorResId)
+        if (system) viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
+        else viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(!mps))
+        val rejected = viewModel.uiState.value
+        assertEquals(raw, rejected.velocityValue)
+        assertEquals(mps, rejected.isVelocityMps)
+        assertEquals(original.velocityErrorResId, rejected.velocityErrorResId)
+        if (system) {
+            assertTrue(rejected.isMetric != original.isMetric)
+            assertEquals(if (mps) com.eli.ballisticspec.core.model.DistanceUnit.YARDS else com.eli.ballisticspec.core.model.DistanceUnit.METERS, rejected.selectedDistanceUnit)
+        }
+        assertFalse(rejected.isSaveEnabled)
+        viewModel.onAction(AddEditProfileUiAction.SaveProfile)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(0, repository.saveWrites)
+        assertEquals(0, repository.activationWrites)
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged(if (mps) "800" else "3000"))
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(!mps))
+        assertEquals(if (mps) "2625" else "914", viewModel.uiState.value.velocityValue)
+        assertEquals(!mps, viewModel.uiState.value.isVelocityMps)
+        assertNull(viewModel.uiState.value.velocityErrorResId)
+        assertTrue(viewModel.uiState.value.isSaveEnabled)
+    }
+    @Test fun u04ManualNaNRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("NaN", false, false) }
+    @Test fun u04ManualPositiveInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("Infinity", false, false) }
+    @Test fun u04ManualNegativeInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("-Infinity", false, false) }
+    @Test fun u04ManualFiniteOverflowRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("1e30", false, false) }
+    @Test fun u04FormSystemNaNRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("NaN", true, false) }
+    @Test fun u04FormSystemPositiveInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("Infinity", true, false) }
+    @Test fun u04FormSystemNegativeInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("-Infinity", true, false) }
+    @Test fun u04FormSystemFiniteOverflowRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("1e30", true, false) }
+    @Test fun u04ManualMpsNaNRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("NaN", false, true) }
+    @Test fun u04ManualMpsPositiveInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("Infinity", false, true) }
+    @Test fun u04ManualMpsNegativeInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("-Infinity", false, true) }
+    @Test fun u04ManualMpsFiniteOverflowRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("1e30", false, true) }
+    @Test fun u04FormSystemMpsNaNRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("NaN", true, true) }
+    @Test fun u04FormSystemMpsPositiveInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("Infinity", true, true) }
+    @Test fun u04FormSystemMpsNegativeInfinityRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("-Infinity", true, true) }
+    @Test fun u04FormSystemMpsFiniteOverflowRetainsInvalidVelocityAndRecovers() { invalidVelocityUnitRetention("1e30", true, true) }
+
+    @Test fun u04ManualMalformedKeepsExistingEmptyNewTag() {
+        initVelocityBoundary("bad", false)
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(true))
+        assertEquals("", viewModel.uiState.value.velocityValue)
+        assertTrue(viewModel.uiState.value.isVelocityMps)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+    }
+    @Test fun u04FormSystemMalformedKeepsExistingEmptyNewTag() {
+        initVelocityBoundary("bad", false)
+        viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
+        assertEquals("", viewModel.uiState.value.velocityValue)
+        assertTrue(viewModel.uiState.value.isVelocityMps)
+        assertTrue(viewModel.uiState.value.isMetric)
+    }
+    @Test fun u04ManualBlankTakesRequestedTagWithoutInventedValue() {
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged(""))
+        viewModel.onAction(AddEditProfileUiAction.VelocityUnitToggled(true))
+        assertEquals("", viewModel.uiState.value.velocityValue)
+        assertTrue(viewModel.uiState.value.isVelocityMps)
+        assertFalse(viewModel.uiState.value.isSaveEnabled)
+    }
+    @Test fun u04FormSystemBlankTakesRequestedTagAndOtherUnits() {
+        viewModel.onAction(AddEditProfileUiAction.VelocityChanged(""))
+        viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem)
+        assertEquals("", viewModel.uiState.value.velocityValue)
+        assertTrue(viewModel.uiState.value.isVelocityMps)
+        assertTrue(viewModel.uiState.value.isMetric)
+        assertEquals(com.eli.ballisticspec.core.model.DistanceUnit.METERS, viewModel.uiState.value.selectedDistanceUnit)
+    }
+
+    @Test fun b13InvalidAddPreservesListModificationAndSerializedDraftThenRecovers() {
+        initComplex()
+        val before = viewModel.uiState.value
+        val priorDraft = savedHandle.get<String>("profile_form_draft")
+        val n = com.eli.ballisticspec.core.model.MvTempNode(15f,2800f)
+        val invalid = listOf(Float.NaN,Float.POSITIVE_INFINITY,Float.NEGATIVE_INFINITY).flatMap { v ->
+            listOf(n.copy(temperatureCelsius=v),n.copy(velocityFps=v))
+        } + listOf(n.copy(velocityFps=0f),n.copy(velocityFps=-1f))
+        for(node in invalid) {
+            viewModel.onAction(AddEditProfileUiAction.AddMvTempNode(node))
+            assertEquals(before.mvTempTable,viewModel.uiState.value.mvTempTable)
+            assertEquals(before.isModified,viewModel.uiState.value.isModified)
+            assertEquals(priorDraft,savedHandle.get<String>("profile_form_draft"))
+        }
+        viewModel.onAction(AddEditProfileUiAction.AddMvTempNode(n))
+        val validDraft = savedHandle.get<String>("profile_form_draft")
+        viewModel.onAction(AddEditProfileUiAction.AddMvTempNode(n.copy(velocityFps=2900f)))
+        assertEquals(listOf(n),viewModel.uiState.value.mvTempTable)
+        assertEquals(validDraft,savedHandle.get<String>("profile_form_draft"))
+    }
+    @Test fun b13InvalidLegacyTableStaysVisiblePreservesDraftBlocksSaveAndRemovalRecovers() = runTest {
+        val n = com.eli.ballisticspec.core.model.MvTempNode(15f,2800f)
+        val stored = initComplex(complexZeroProfile().copy(mvTempTable=listOf(n,n),isMvTempTableEnabled=false))
+        val priorDraft = savedHandle.get<String>("profile_form_draft")
+        viewModel.onTitleChanged("Temperature corrected")
+        assertEquals(stored.mvTempTable,viewModel.uiState.value.mvTempTable)
+        assertEquals(priorDraft,savedHandle.get<String>("profile_form_draft"))
+        viewModel.saveProfile(); testDispatcher.scheduler.advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.isSaving)
+        assertFalse(viewModel.uiState.value.saveSuccess)
+        assertEquals(0,repository.saveWrites); assertEquals(0,repository.activationWrites)
+        viewModel.onAction(AddEditProfileUiAction.RemoveMvTempNode(1))
+        assertTrue(savedHandle.get<String>("profile_form_draft") != null)
+        viewModel.saveProfile(); testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(2,repository.saveWrites)
+        assertEquals(listOf(n),repository.items.single().mvTempTable)
+    }
+    @Test fun b13NonfiniteLegacyTablesStayVisibleWithoutJsonEncodingAndRecover() = runTest {
+        val n = com.eli.ballisticspec.core.model.MvTempNode(15f,2800f)
+        for(enabled in listOf(false,true)) for(v in listOf(Float.NaN,Float.POSITIVE_INFINITY,Float.NEGATIVE_INFINITY)) {
+            for(bad in listOf(n.copy(temperatureCelsius=v),n.copy(velocityFps=v))) {
+                val stored = complexZeroProfile().copy(id="legacy-$enabled-$v-$bad",mvTempTable=listOf(n,bad),isMvTempTableEnabled=enabled)
+                repository.addSync(stored)
+                val handle = androidx.lifecycle.SavedStateHandle()
+                val vm = AddEditProfileViewModel(profileUseCases,handle)
+                vm.initWithProfile(stored.id); testDispatcher.scheduler.advanceUntilIdle()
+                assertEquals(stored.mvTempTable,vm.uiState.value.mvTempTable)
+                vm.onTitleChanged("Recovered ${repository.items.size}")
+                assertNull(handle.get<String>("profile_form_draft"))
+                val writes = repository.saveWrites; val activations = repository.activationWrites
+                vm.saveProfile(); testDispatcher.scheduler.advanceUntilIdle()
+                assertEquals(writes,repository.saveWrites); assertEquals(activations,repository.activationWrites)
+                vm.onAction(AddEditProfileUiAction.RemoveMvTempNode(1))
+                assertTrue(handle.get<String>("profile_form_draft") != null)
+                vm.saveProfile(); testDispatcher.scheduler.advanceUntilIdle()
+                assertEquals(writes+2,repository.saveWrites)
+            }
+        }
+    }
+    @Test fun b13InactiveUnsortedRawNodesRoundTripThroughDraftAndSave() = runTest {
+        val raw = listOf(com.eli.ballisticspec.core.model.MvTempNode(35f,2800.125f),
+            com.eli.ballisticspec.core.model.MvTempNode(-10f,2700.25f))
+        val stored = initComplex(complexZeroProfile().copy(mvTempTable=raw,isMvTempTableEnabled=false))
+        viewModel.onTitleChanged("Raw node draft")
+        val recreated = AddEditProfileViewModel(profileUseCases,savedHandle)
+        recreated.initWithProfile(stored.id); testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(raw,recreated.uiState.value.mvTempTable)
+        assertFalse(recreated.uiState.value.isMvTempTableEnabled)
+        recreated.saveProfile(); testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(raw,repository.items.single().mvTempTable)
+        assertFalse(repository.items.single().isMvTempTableEnabled)
+    }
+
 }

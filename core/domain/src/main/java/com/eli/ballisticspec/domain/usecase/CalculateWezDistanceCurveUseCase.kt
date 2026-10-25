@@ -10,7 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Calculates continuous 100y-1500y probability of hit vs distance curve analytically.
+ * Compatibility entry point for the currently unavailable distance-dependent WEZ curve.
  */
 class CalculateWezDistanceCurveUseCase(
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default

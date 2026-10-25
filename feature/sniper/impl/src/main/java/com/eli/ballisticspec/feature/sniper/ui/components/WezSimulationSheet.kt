@@ -1,5 +1,8 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.CenterFocusStrong
-import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -40,12 +42,11 @@ import com.eli.ballisticspec.core.model.*
 import kotlin.math.*
 
 /**
- * 4-View Monte Carlo WEZ (Weapon Employment Zone) statistical hit probability simulation sheet.
+ * 3-View Monte Carlo WEZ (Weapon Employment Zone) statistical hit probability simulation sheet.
  * Features:
  * 1. 2D Dispersion Scatter Plot with 50% and 90% Confidence Dispersion Ellipses
  * 2. Horizontal Uncertainty Pareto Breakdown
  * 3. Vertical Uncertainty Pareto Breakdown
- * 4. Continuous Probability of Hit vs Distance Curve (100y-1500y) with Mach Bands
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,6 +72,8 @@ fun WezSimulationSheet(
     var aspectAngleDeg by remember { mutableFloatStateOf(0.0f) }
     var aimingMethod by remember { mutableStateOf(AimingMethod.TURRET_DIAL) }
     var terrainClutterEnabled by remember { mutableStateOf(false) }
+    var lastRequestedTarget by remember { mutableStateOf<TargetDimensions?>(null) }
+    var lastRequestedUncertainties by remember { mutableStateOf<WezUncertainties?>(null) }
 
     // Apply confidence preset helper
     fun applyPreset(preset: WezConfidencePreset) {
@@ -110,16 +113,33 @@ fun WezSimulationSheet(
         }
     }
 
+    val currentTarget = TargetDimensions.forSilhouette(selectedSilhouette).copy(
+        aspectAngleDegrees = aspectAngleDeg
+    )
+    val currentUncertainties = WezUncertainties(
+        muzzleVelocitySdFps = mvSdFps,
+        rangeErrorSdPercent = rangeSdPercent,
+        windSpeedSdMps = windSdMps,
+        downrangeWindSdMps = downrangeWindSdMps,
+        riflePrecisionMoa = rifleMoa,
+        cantErrorSdDegrees = cantSdDeg,
+        ballisticCoefficientSdPercent = bcSdPercent,
+        powderTempSdFahrenheit = powderTempSdF,
+        aimingMethod = aimingMethod,
+        targetAspectAngleDegrees = aspectAngleDeg,
+        terrainClutterEnabled = terrainClutterEnabled
+    )
+
     BallisticSpecBottomSheet(
         onDismissRequest = onDismiss,
-        title = "Weapon Employment Zone (WEZ)",
+        title = stringResource(R.string.wez_sheet_title),
         trailingAction = {
             Surface(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.primaryContainer
             ) {
                 Text(
-                    text = "1,000 PASS",
+                    text = stringResource(R.string.wez_pass_count),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -142,39 +162,35 @@ fun WezSimulationSheet(
                 SegmentedButton(
                     selected = activeViewTab == 0,
                     onClick = { activeViewTab = 0 },
-                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 4),
+                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 3),
                     icon = { Icon(Icons.Default.CenterFocusStrong, contentDescription = null) }
                 ) {
-                    Text("Scatter", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.wez_scatter_tab), style = MaterialTheme.typography.labelSmall)
                 }
                 SegmentedButton(
                     selected = activeViewTab == 1,
                     onClick = { activeViewTab = 1 },
-                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 4),
+                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
                     icon = { Icon(Icons.Default.BarChart, contentDescription = null) }
                 ) {
-                    Text("H-Pareto", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.wez_horizontal_pareto_tab), style = MaterialTheme.typography.labelSmall)
                 }
                 SegmentedButton(
                     selected = activeViewTab == 2,
                     onClick = { activeViewTab = 2 },
-                    shape = SegmentedButtonDefaults.itemShape(index = 2, count = 4),
+                    shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
                     icon = { Icon(Icons.Default.BarChart, contentDescription = null) }
                 ) {
-                    Text("V-Pareto", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.wez_vertical_pareto_tab), style = MaterialTheme.typography.labelSmall)
                 }
-                SegmentedButton(
-                    selected = activeViewTab == 3,
-                    onClick = { activeViewTab = 3 },
-                    shape = SegmentedButtonDefaults.itemShape(index = 3, count = 4),
-                    icon = { Icon(Icons.Default.ShowChart, contentDescription = null) }
-                ) {
-                    Text("Range", style = MaterialTheme.typography.labelSmall)
-                }
+
             }
 
             // HIT PROBABILITY GAUGE & ACTIVE GRAPH CARD
-            if (simulationResult != null) {
+            if (simulationResult != null &&
+                lastRequestedTarget == currentTarget &&
+                lastRequestedUncertainties == currentUncertainties
+            ) {
                 val hitProb = simulationResult.hitProbabilityPercent
                 val probColor = when {
                     hitProb >= 75f -> MaterialTheme.colorScheme.primary
@@ -203,7 +219,7 @@ fun WezSimulationSheet(
 
                         // Wilson Confidence Interval Callout
                         Text(
-                            text = "Hit Probability: ${simulationResult.wilsonInterval.displayText}",
+                            text = stringResource(R.string.wez_hit_probability_format, simulationResult.wilsonInterval.displayText),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -222,7 +238,7 @@ fun WezSimulationSheet(
                         ) {
                             Column {
                                 Text(
-                                    text = "Danger Space",
+                                    text = stringResource(R.string.col_danger_space),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.outline
                                 )
@@ -237,12 +253,12 @@ fun WezSimulationSheet(
 
                             Column(horizontalAlignment = Alignment.End) {
                                 Text(
-                                    text = "Primary Miss Driver",
+                                    text = stringResource(R.string.wez_variance_primary_caption),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.outline
                                 )
                                 Text(
-                                    text = simulationResult.primaryMissFactor,
+                                    text = wezVarianceDriverLabel(simulationResult.primaryMissFactor),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.error
@@ -253,14 +269,10 @@ fun WezSimulationSheet(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         // ACTIVE GRAPH VIEW CONTENT
-                        val currentTarget = TargetDimensions.forSilhouette(selectedSilhouette).copy(
-                            aspectAngleDegrees = aspectAngleDeg
-                        )
-
                         when (activeViewTab) {
                             0 -> {
                                 Text(
-                                    text = "2D Dispersion & 50%/90% Confidence Ellipses",
+                                    text = stringResource(R.string.wez_ellipses_title_format, "50%/90%"),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -276,7 +288,7 @@ fun WezSimulationSheet(
                             }
                             1 -> {
                                 Text(
-                                    text = "Horizontal Miss Budget (Pareto Attribution)",
+                                    text = stringResource(R.string.wez_variance_horizontal_caption),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -288,10 +300,16 @@ fun WezSimulationSheet(
                                         .fillMaxWidth()
                                         .height(180.dp)
                                 )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = stringResource(R.string.wez_variance_wind_angle_note),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                             2 -> {
                                 Text(
-                                    text = "Vertical Miss Budget (Pareto Attribution)",
+                                    text = stringResource(R.string.wez_variance_vertical_caption),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -303,23 +321,21 @@ fun WezSimulationSheet(
                                         .fillMaxWidth()
                                         .height(200.dp)
                                 )
-                            }
-                            3 -> {
-                                Text(
-                                    text = "Probability of Hit vs Distance (100y - 1500y)",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
                                 Spacer(modifier = Modifier.height(6.dp))
-                                WezDistanceCurveCanvas(
-                                    points = simulationResult.distanceCurve,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(180.dp)
+                                Text(
+                                    text = stringResource(R.string.wez_variance_vertical_cant_note),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
+
                         }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = stringResource(R.string.wez_variance_fixed_bias_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -331,7 +347,7 @@ fun WezSimulationSheet(
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = "FIELD CONFIDENCE PRESET",
+                        text = stringResource(R.string.wez_confidence_title),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -344,10 +360,16 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         WezConfidencePreset.entries.forEach { preset ->
+                            val presetLabel = when (preset) {
+                                WezConfidencePreset.HIGH -> stringResource(R.string.wez_confidence_high)
+                                WezConfidencePreset.MEDIUM -> stringResource(R.string.wez_confidence_medium)
+                                WezConfidencePreset.LOW -> stringResource(R.string.wez_confidence_low)
+                                WezConfidencePreset.CUSTOM -> stringResource(R.string.wez_confidence_custom)
+                            }
                             FilterChip(
                                 selected = selectedPreset == preset,
                                 onClick = { applyPreset(preset) },
-                                label = { Text(preset.name, style = MaterialTheme.typography.labelSmall) }
+                                label = { Text(presetLabel, style = MaterialTheme.typography.labelSmall) }
                             )
                         }
                     }
@@ -361,7 +383,7 @@ fun WezSimulationSheet(
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = "TARGET SILHOUETTE & ANGLE",
+                        text = stringResource(R.string.wez_silhouette_title),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -374,10 +396,19 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         WezTargetSilhouette.entries.forEach { sil ->
+                            val silLabel = when (sil) {
+                                WezTargetSilhouette.GONG_12_INCH -> stringResource(R.string.wez_silhouette_gong_12)
+                                WezTargetSilhouette.IPSC_A_ZONE -> stringResource(R.string.wez_silhouette_ipsc_a)
+                                WezTargetSilhouette.IPSC_FULL -> stringResource(R.string.wez_silhouette_ipsc_full)
+                                WezTargetSilhouette.NATO_E_TYPE -> stringResource(R.string.wez_silhouette_nato_e)
+                                WezTargetSilhouette.COYOTE_VITALS -> stringResource(R.string.wez_silhouette_coyote)
+                                WezTargetSilhouette.WHITETAIL_DEER_VITALS -> stringResource(R.string.wez_silhouette_whitetail)
+                                WezTargetSilhouette.ELK_VITALS -> stringResource(R.string.wez_silhouette_elk)
+                            }
                             FilterChip(
                                 selected = selectedSilhouette == sil,
                                 onClick = { selectedSilhouette = sil },
-                                label = { Text(sil.displayName, style = MaterialTheme.typography.labelSmall) }
+                                label = { Text(silLabel, style = MaterialTheme.typography.labelSmall) }
                             )
                         }
                     }
@@ -388,9 +419,9 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(text = "Target Aspect Angle", style = MaterialTheme.typography.labelMedium)
+                        Text(text = stringResource(R.string.wez_aspect_angle), style = MaterialTheme.typography.labelMedium)
                         Text(
-                            text = "${aspectAngleDeg.roundToInt()}° (Yaw)",
+                            text = stringResource(R.string.wez_yaw_format, aspectAngleDeg.roundToInt()),
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.labelMedium.withTabularDigits()
@@ -415,7 +446,7 @@ fun WezSimulationSheet(
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = "FIELD UNCERTAINTY MARGINS",
+                        text = stringResource(R.string.wez_uncertainty_title),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -428,7 +459,7 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(text = "Muzzle Velocity SD", style = MaterialTheme.typography.labelMedium)
+                        Text(text = stringResource(R.string.wez_muzzle_velocity_sd), style = MaterialTheme.typography.labelMedium)
                         Text(
                             text = "±${mvSdFps.roundToInt()} fps",
                             fontWeight = FontWeight.Bold,
@@ -452,7 +483,7 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(text = "Range Error SD", style = MaterialTheme.typography.labelMedium)
+                        Text(text = stringResource(R.string.wez_range_error_sd), style = MaterialTheme.typography.labelMedium)
                         Text(
                             text = "±${"%.1f".format(rangeSdPercent)}%",
                             fontWeight = FontWeight.Bold,
@@ -476,7 +507,7 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(text = "Wind Speed Uncertainty", style = MaterialTheme.typography.labelMedium)
+                        Text(text = stringResource(R.string.wez_wind_speed_uncertainty), style = MaterialTheme.typography.labelMedium)
                         Text(
                             text = "±${"%.1f".format(windSdMps)} m/s",
                             fontWeight = FontWeight.Bold,
@@ -500,7 +531,7 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(text = "Rifle Mechanical Precision", style = MaterialTheme.typography.labelMedium)
+                        Text(text = stringResource(R.string.wez_rifle_precision), style = MaterialTheme.typography.labelMedium)
                         Text(
                             text = "${"%.2f".format(rifleMoa)} MOA",
                             fontWeight = FontWeight.Bold,
@@ -524,7 +555,7 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(text = "Bullet BC / Drag SD", style = MaterialTheme.typography.labelMedium)
+                        Text(text = stringResource(R.string.wez_bc_sd), style = MaterialTheme.typography.labelMedium)
                         Text(
                             text = "±${"%.1f".format(bcSdPercent)}%",
                             fontWeight = FontWeight.Bold,
@@ -548,7 +579,7 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Turret Click Truncation Bias", style = MaterialTheme.typography.labelMedium)
+                        Text(stringResource(R.string.wez_click_bias), style = MaterialTheme.typography.labelMedium)
                         Switch(
                             checked = aimingMethod == AimingMethod.TURRET_DIAL,
                             onCheckedChange = {
@@ -562,7 +593,7 @@ fun WezSimulationSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("LRF Terrain Clutter (Bimodal)", style = MaterialTheme.typography.labelMedium)
+                        Text(stringResource(R.string.wez_terrain_clutter), style = MaterialTheme.typography.labelMedium)
                         Switch(
                             checked = terrainClutterEnabled,
                             onCheckedChange = { terrainClutterEnabled = it }
@@ -573,25 +604,11 @@ fun WezSimulationSheet(
 
             // RUN SIMULATION ACTION BUTTON
             BallisticSpecButton(
-                text = "Run 1,000-Shot Monte Carlo WEZ",
+                text = stringResource(R.string.wez_run_simulation),
                 onClick = {
-                    val targetDims = TargetDimensions.forSilhouette(selectedSilhouette).copy(
-                        aspectAngleDegrees = aspectAngleDeg
-                    )
-                    val uncertainties = WezUncertainties(
-                        muzzleVelocitySdFps = mvSdFps,
-                        rangeErrorSdPercent = rangeSdPercent,
-                        windSpeedSdMps = windSdMps,
-                        downrangeWindSdMps = downrangeWindSdMps,
-                        riflePrecisionMoa = rifleMoa,
-                        cantErrorSdDegrees = cantSdDeg,
-                        ballisticCoefficientSdPercent = bcSdPercent,
-                        powderTempSdFahrenheit = powderTempSdF,
-                        aimingMethod = aimingMethod,
-                        targetAspectAngleDegrees = aspectAngleDeg,
-                        terrainClutterEnabled = terrainClutterEnabled
-                    )
-                    onRunSimulation(targetDims, uncertainties)
+                    lastRequestedTarget = currentTarget
+                    lastRequestedUncertainties = currentUncertainties
+                    onRunSimulation(currentTarget, currentUncertainties)
                 },
                 icon = Icons.Default.Casino,
                 variant = BallisticSpecButtonVariant.PRIMARY,
@@ -617,91 +634,72 @@ private fun WezScatterPlotCanvas(
     val centerLineColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
     val ellipse50Color = MaterialTheme.colorScheme.tertiary
     val ellipse90Color = MaterialTheme.colorScheme.error.copy(alpha = 0.70f)
+    val packed = simulationResult.impactCoordinatesPacked
+    val centroid = remember(packed) { validatedWezCentroid(packed) }
 
-    Canvas(modifier = modifier) {
+    Canvas(modifier = modifier.testTag("wez_target_plot")) {
         val center = Offset(size.width / 2f, size.height / 2f)
-        val maxTargetDimCm = max(targetDimensions.widthCm, targetDimensions.heightCm).coerceAtLeast(40f)
-        val viewExtentCm = maxTargetDimCm * 2.2f
-        val pixelsPerCm = size.minDimension / viewExtentCm
+        val targetContour = TargetContour.prepare(targetDimensions)
+        val maxTargetDimCm = max(targetDimensions.widthCm.toDouble(), targetDimensions.heightCm.toDouble()).coerceAtLeast(40.0)
+        val viewExtentCm = maxTargetDimCm * 2.2
+        val pixelsPerCm = size.minDimension.toDouble() / viewExtentCm
 
         // Crosshairs
         drawLine(centerLineColor, Offset(center.x, 0f), Offset(center.x, size.height), 1.dp.toPx())
         drawLine(centerLineColor, Offset(0f, center.y), Offset(size.width, center.y), 1.dp.toPx())
 
-        // Draw Target Silhouette (Polygonal or Circular)
-        val halfWCm = targetDimensions.widthCm / 2f
-        val halfHCm = targetDimensions.heightCm / 2f
-        val cosAspect = cos(Math.toRadians(targetDimensions.aspectAngleDegrees.toDouble())).toFloat().coerceAtLeast(0.05f)
-        val targetWidthPx = (targetDimensions.widthCm * cosAspect) * pixelsPerCm
-        val targetHeightPx = targetDimensions.heightCm * pixelsPerCm
-
-        if (targetDimensions.isCircular) {
-            val radiusXPx = (halfWCm * cosAspect) * pixelsPerCm
-            val radiusYPx = halfHCm * pixelsPerCm
-            drawOval(
-                color = targetFillColor,
-                topLeft = Offset(center.x - radiusXPx, center.y - radiusYPx),
-                size = Size(radiusXPx * 2f, radiusYPx * 2f)
-            )
-            drawOval(
-                color = targetBorderColor,
-                topLeft = Offset(center.x - radiusXPx, center.y - radiusYPx),
-                size = Size(radiusXPx * 2f, radiusYPx * 2f),
-                style = Stroke(1.5.dp.toPx())
-            )
-        } else {
-            val left = center.x - (targetWidthPx / 2f)
-            val top = center.y - (targetHeightPx / 2f)
-            drawRoundRect(
-                color = targetFillColor,
-                topLeft = Offset(left, top),
-                size = Size(targetWidthPx, targetHeightPx),
-                cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
-            )
-            drawRoundRect(
-                color = targetBorderColor,
-                topLeft = Offset(left, top),
-                size = Size(targetWidthPx, targetHeightPx),
-                cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
-                style = Stroke(1.5.dp.toPx())
-            )
-        }
-
-        // Draw 50% and 90% Confidence Dispersion Ellipses
-        val e50 = simulationResult.ellipse50
-        val e90 = simulationResult.ellipse90
-        if (e90.semiMajorAxisCm > 0.1f) {
-            withTransform({
-                rotate(degrees = e90.tiltAngleDegrees, pivot = center)
-            }) {
-                // 90% Ellipse
-                drawOval(
-                    color = ellipse90Color,
-                    topLeft = Offset(center.x - (e90.semiMajorAxisCm * pixelsPerCm), center.y - (e90.semiMinorAxisCm * pixelsPerCm)),
-                    size = Size(e90.semiMajorAxisCm * 2f * pixelsPerCm, e90.semiMinorAxisCm * 2f * pixelsPerCm),
-                    style = Stroke(1.5.dp.toPx())
-                )
-                // 50% Ellipse
-                drawOval(
-                    color = ellipse50Color,
-                    topLeft = Offset(center.x - (e50.semiMajorAxisCm * pixelsPerCm), center.y - (e50.semiMinorAxisCm * pixelsPerCm)),
-                    size = Size(e50.semiMajorAxisCm * 2f * pixelsPerCm, e50.semiMinorAxisCm * 2f * pixelsPerCm),
-                    style = Stroke(1.5.dp.toPx())
-                )
+        // Shared projected app template; unsupported geometry suppresses only the target.
+        if (targetContour != null) {
+            val halfW = (targetContour.projectedHalfWidthCm * pixelsPerCm).toFloat()
+            val halfH = (targetContour.halfHeightCm * pixelsPerCm).toFloat()
+            if (targetContour.isEllipse) {
+                val topLeft = Offset(center.x - halfW, center.y - halfH)
+                val targetSize = Size(halfW * 2f, halfH * 2f)
+                drawOval(targetFillColor, topLeft, targetSize)
+                drawOval(targetBorderColor, topLeft, targetSize, style = Stroke(1.5.dp.toPx()))
+            } else {
+                val path = Path()
+                for (i in 0 until targetContour.vertexCount) {
+                    val x = center.x + (targetContour.vertexX(i) * halfW).toFloat()
+                    val y = center.y - (targetContour.vertexY(i) * halfH).toFloat()
+                    if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                path.close()
+                drawPath(path, targetFillColor)
+                drawPath(path, targetBorderColor, style = Stroke(1.5.dp.toPx()))
             }
         }
 
+        // Each ellipse has its own validated geometry and signed local-frame rotation.
+        fun drawEllipse(ellipse: WezConfidenceEllipse, color: Color) {
+            val mean = centroid ?: return
+            val projected = projectWezEllipse(mean, ellipse, center.x.toDouble(), center.y.toDouble(), pixelsPerCm) ?: return
+            if (projected.isLine) {
+                drawLine(color, Offset(projected.lineStartX, projected.lineStartY),
+                    Offset(projected.lineEndX, projected.lineEndY), 1.5.dp.toPx())
+            } else {
+                withTransform({
+                    translate(projected.centerX, projected.centerY)
+                    rotate(projected.canvasAngleDeg, pivot = Offset.Zero)
+                }) {
+                    drawOval(color, Offset(projected.localLeft, projected.localTop),
+                        Size(projected.fullWidthPx, projected.fullHeightPx), style = Stroke(1.5.dp.toPx()))
+                }
+            }
+        }
+        drawEllipse(simulationResult.ellipse90, ellipse90Color)
+        drawEllipse(simulationResult.ellipse50, ellipse50Color)
+
         // Draw Monte Carlo Dispersion Impact Dots
-        val packed = simulationResult.impactCoordinatesPacked
         val numPoints = packed.size / 2
 
         for (i in 0 until numPoints) {
             val xCm = packed[i * 2]
             val yCm = packed[i * 2 + 1]
-            val isHit = targetDimensions.isHit(xCm, yCm)
+            val isHit = targetContour?.contains(xCm, yCm) ?: false
 
-            val px = center.x + (xCm * pixelsPerCm)
-            val py = center.y - (yCm * pixelsPerCm)
+            val px = center.x + (xCm * pixelsPerCm).toFloat()
+            val py = center.y - (yCm * pixelsPerCm).toFloat()
 
             if (px in 0f..size.width && py in 0f..size.height) {
                 drawCircle(
@@ -831,69 +829,22 @@ private fun WezVerticalParetoCanvas(
     }
 }
 
-// -----------------------------------------------------------------------------
-// VIEW 4: DISTANCE CURVE CANVAS WITH MACH BANDS
-// -----------------------------------------------------------------------------
+/** Stable summary tokens plus historical labels; preserve unknown stored text. */
 @Composable
-private fun WezDistanceCurveCanvas(
-    points: List<WezDistanceCurvePoint>,
-    modifier: Modifier = Modifier
-) {
-    val curveColor = MaterialTheme.colorScheme.primary
-    val outlineColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-    val transonicBandColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.15f)
-    val subsonicBandColor = MaterialTheme.colorScheme.error.copy(alpha = 0.15f)
-
-    Canvas(modifier = modifier) {
-        if (points.isEmpty()) return@Canvas
-
-        val startX = 0f
-        val endX = size.width
-        val minY = 0f
-        val maxY = size.height
-
-        // Background Mach bands
-        var transonicStartX = -1f
-        var subsonicStartX = -1f
-
-        points.forEachIndexed { i, p ->
-            val x = (i.toFloat() / (points.size - 1)) * size.width
-            if (p.transonicState == TransonicState.TRANSONIC && transonicStartX < 0f) {
-                transonicStartX = x
-            }
-            if (p.transonicState == TransonicState.SUBSONIC && subsonicStartX < 0f) {
-                subsonicStartX = x
-            }
-        }
-
-        if (transonicStartX >= 0f) {
-            val transW = if (subsonicStartX >= 0f) subsonicStartX - transonicStartX else size.width - transonicStartX
-            drawRect(
-                color = transonicBandColor,
-                topLeft = Offset(transonicStartX, 0f),
-                size = Size(transW, size.height)
-            )
-        }
-        if (subsonicStartX >= 0f) {
-            drawRect(
-                color = subsonicBandColor,
-                topLeft = Offset(subsonicStartX, 0f),
-                size = Size(size.width - subsonicStartX, size.height)
-            )
-        }
-
-        // Grid lines at 50% and 100%
-        drawLine(outlineColor, Offset(0f, size.height * 0.5f), Offset(size.width, size.height * 0.5f), 1.dp.toPx())
-        drawLine(outlineColor, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
-
-        // P(Hit) Curve Path
-        val path = Path()
-        points.forEachIndexed { i, p ->
-            val x = (i.toFloat() / (points.size - 1)) * size.width
-            val y = size.height - (p.hitProbabilityPercent / 100f) * size.height
-            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-        }
-
-        drawPath(path, curveColor, style = Stroke(2.5.dp.toPx()))
+private fun wezVarianceDriverLabel(value: String): String {
+    val resource = when (value) {
+        "wez_variance_wind", "Wind Speed & Direction Estimation" -> R.string.wez_variance_wind
+        "wez_variance_cant" -> R.string.wez_variance_cant
+        "wez_variance_precision", "Rifle Mechanical Cone of Fire" -> R.string.wez_variance_precision
+        "wez_variance_azimuth" -> R.string.wez_variance_azimuth
+        "wez_variance_range", "Target Distance Uncertainty" -> R.string.wez_variance_range
+        "wez_variance_muzzle_velocity", "Muzzle Velocity Variation (ES/SD)" -> R.string.wez_variance_muzzle_velocity
+        "wez_variance_drag" -> R.string.wez_variance_drag
+        "wez_variance_temperature" -> R.string.wez_variance_temperature
+        "wez_variance_pressure" -> R.string.wez_variance_pressure
+        "wez_variance_inclination" -> R.string.wez_variance_inclination
+        "wez_variance_none" -> R.string.wez_variance_none
+        else -> null
     }
+    return resource?.let { stringResource(it) } ?: value
 }

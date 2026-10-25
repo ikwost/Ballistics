@@ -111,4 +111,73 @@ class ShotTimerConfigManagerTest {
         assertEquals(DrillPreset.CUSTOM, manager.config.drillPreset)
         assertEquals(4500L, manager.config.parTimeMillis)
     }
+
+    @Test
+    fun nonfiniteSensitivityLeavesConfigAndSavedStateUnchanged() {
+        val handle = SavedStateHandle()
+        val manager = ShotTimerConfigManager(handle)
+        manager.setSensitivity(0.65f)
+        val before = handle.get<String>("shot_timer_config")
+
+        for (invalid in listOf(Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY)) {
+            manager.setSensitivity(invalid)
+            assertEquals(0.65f, manager.config.sensitivityThreshold, 0f)
+            assertEquals(manager.config, manager.configFlow.value)
+            assertEquals(before, handle.get<String>("shot_timer_config"))
+        }
+
+        manager.setSensitivity(0.75f)
+        assertEquals(0.75f, ShotTimerConfigManager(handle).config.sensitivityThreshold, 0f)
+    }
+
+    @Test
+    fun negativeLockoutLeavesConfigAndSavedStateUnchanged() {
+        val handle = SavedStateHandle()
+        val manager = ShotTimerConfigManager(handle)
+        manager.setLockout(150)
+        val before = handle.get<String>("shot_timer_config")
+
+        manager.setLockout(-1)
+        assertEquals(150, manager.config.echoLockoutMs)
+        assertEquals(manager.config, manager.configFlow.value)
+        assertEquals(before, handle.get<String>("shot_timer_config"))
+
+        manager.setLockout(50_000)
+        assertEquals(50_000, ShotTimerConfigManager(handle).config.echoLockoutMs)
+    }
+
+    @Test
+    fun negativeParTimeLeavesConfigAndSavedStateUnchanged() {
+        val handle = SavedStateHandle()
+        val manager = ShotTimerConfigManager(handle)
+        manager.setParTime(2_500L)
+        val before = handle.get<String>("shot_timer_config")
+
+        manager.setParTime(-1L)
+        assertEquals(2_500L, manager.config.parTimeMillis)
+        assertEquals(manager.config, manager.configFlow.value)
+        assertEquals(before, handle.get<String>("shot_timer_config"))
+
+        manager.setParTime(null)
+        assertNull(ShotTimerConfigManager(handle).config.parTimeMillis)
+    }
+
+    @Test
+    fun restoredNegativeTimingValuesUseSafeDefaultsAndKeepValidSensitivity() {
+        val handle = SavedStateHandle(
+            mapOf(
+                "shot_timer_config" to
+                    """{"sensitivityThreshold":0.65,"echoLockoutMs":-1,"parTimeMillis":-1}"""
+            )
+        )
+
+        val manager = ShotTimerConfigManager(handle)
+        assertEquals(0.65f, manager.config.sensitivityThreshold, 0f)
+        assertEquals(100, manager.config.echoLockoutMs)
+        assertNull(manager.config.parTimeMillis)
+        assertEquals(manager.config, manager.configFlow.value)
+
+        val secondRestore = ShotTimerConfigManager(handle)
+        assertEquals(manager.config, secondRestore.config)
+    }
 }

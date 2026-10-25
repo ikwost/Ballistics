@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.TimerState
 import com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCase
 import java.util.Locale
@@ -231,7 +231,7 @@ private fun MetricItem(
 @Preview(name = "Light Mode - Idle", showBackground = true)
 @Composable
 private fun ShotTimerLiveDisplayIdleLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ShotTimerLiveDisplay(
             timerState = TimerState.Idle,
             metrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L),
@@ -245,7 +245,7 @@ private fun ShotTimerLiveDisplayIdleLightPreview() {
 @Preview(name = "Dark Mode - Recording", showBackground = true)
 @Composable
 private fun ShotTimerLiveDisplayRecordingDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerLiveDisplay(
             timerState = TimerState.Recording(elapsedMillis = 2450L, shotCount = 3),
             metrics = CalculateShotSplitsUseCase.SplitMetrics(2450L, 1200L, 625L, 550L, 700L),
@@ -259,7 +259,7 @@ private fun ShotTimerLiveDisplayRecordingDarkPreview() {
 @Preview(name = "Dark Mode - Stopped Over Par", showBackground = true)
 @Composable
 private fun ShotTimerLiveDisplayStoppedOverParDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerLiveDisplay(
             timerState = TimerState.Stopped(totalTimeMillis = 3450L, shotCount = 5, splits = emptyList(), isParExceeded = true),
             metrics = CalculateShotSplitsUseCase.SplitMetrics(3450L, 1100L, 580L, 450L, 750L),

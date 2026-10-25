@@ -25,26 +25,25 @@ fun DrawScope.drawPhysicalTargetGrid(
     if (!showTargetGrid) return
     val canvasWidth = size.width
     val canvasHeight = size.height
-    val bitmapW = targetBitmap?.width?.toFloat() ?: canvasWidth
-    val bitmapH = targetBitmap?.height?.toFloat() ?: canvasHeight
+    val bitmap = targetBitmap ?: return
+    if (!canvasWidth.isFinite() || !canvasHeight.isFinite() || canvasWidth <= 0f || canvasHeight <= 0f) return
+    if (!calibration.referenceLength.isFinite() || calibration.referenceLength <= 0f) return
+    val p1 = calibration.referenceP1 ?: return
+    val p2 = calibration.referenceP2 ?: return
+    if (!p1.x.isFinite() || !p1.y.isFinite() || !p2.x.isFinite() || !p2.y.isFinite()) return
+    val bitmapW = bitmap.width.toFloat()
+    val bitmapH = bitmap.height.toFloat()
 
-    val p1Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP1?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
-    val p2Dot = TargetImageCoordinateUtil.normalizedToCanvasOrNull(calibration.referenceP2?.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p1Dot = TargetImageCoordinateUtil.normalizedToCanvas(p1.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
+    val p2Dot = TargetImageCoordinateUtil.normalizedToCanvas(p2.toOffset(), bitmapW, bitmapH, canvasWidth, canvasHeight)
+    if (!p1Dot.x.isFinite() || !p1Dot.y.isFinite() || !p2Dot.x.isFinite() || !p2Dot.y.isFinite()) return
 
-    val (gridSpacing, startX, startY) = if (p1Dot != null && p2Dot != null && calibration.referenceLength > 0f) {
-        val dist = hypot((p2Dot.x - p1Dot.x).toDouble(), (p2Dot.y - p1Dot.y).toDouble()).toFloat()
-        val spacing = (dist / calibration.referenceLength).coerceAtLeast(10f)
-        val offsetX = ((p1Dot.x % spacing) + spacing) % spacing
-        val offsetY = ((p1Dot.y % spacing) + spacing) % spacing
-        Triple(spacing, offsetX, offsetY)
-    } else if (p1Dot != null) {
-        val spacing = 100f
-        val offsetX = ((p1Dot.x % spacing) + spacing) % spacing
-        val offsetY = ((p1Dot.y % spacing) + spacing) % spacing
-        Triple(spacing, offsetX, offsetY)
-    } else {
-        Triple(100f, 0f, 0f)
-    }
+    val dist = hypot((p2Dot.x - p1Dot.x).toDouble(), (p2Dot.y - p1Dot.y).toDouble()).toFloat()
+    if (!dist.isFinite() || dist <= 0f) return
+    val gridSpacing = dist / calibration.referenceLength
+    if (!gridSpacing.isFinite() || gridSpacing <= 0f || gridSpacing * zoomScale < 10f) return
+    val startX = ((p1Dot.x % gridSpacing) + gridSpacing) % gridSpacing
+    val startY = ((p1Dot.y % gridSpacing) + gridSpacing) % gridSpacing
 
     val metrics = TargetZoomMetrics.of(zoomScale)
     val minorGridColor = gridTertiaryColor.copy(alpha = 0.47f)

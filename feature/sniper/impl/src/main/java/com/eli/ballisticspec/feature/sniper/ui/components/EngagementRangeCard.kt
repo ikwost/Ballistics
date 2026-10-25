@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
+import java.util.Locale
 
 /**
  * Unified Engagement Range Card consolidating quick chips, continuous slider, and micro-steppers.
@@ -63,10 +66,21 @@ fun EngagementRangeCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val primaryLabel = if (isMetric) "${targetDistM.toInt()} m (${targetDistYards} yd)" else "${targetDistYards} yd (${targetDistM.toInt()} m)"
+                val metersLabel = when {
+                    !targetDistM.isFinite() -> "—"
+                    targetDistM.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble() -> targetDistM.toInt().toString()
+                    else -> String.format(Locale.US, "%.3e", targetDistM.toDouble())
+                }
+                val ordinaryYards = UnitConverterUtil.convertMetersToYards(targetDistM)
+                val yardsLabel = when {
+                    !targetDistM.isFinite() -> "—"
+                    ordinaryYards.isFinite() && ordinaryYards.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble() -> targetDistYards.toString()
+                    else -> String.format(Locale.US, "%.3e", targetDistM.toDouble() / 0.9144)
+                }
+                val primaryLabel = if (isMetric) "$metersLabel m ($yardsLabel yd)" else "$yardsLabel yd ($metersLabel m)"
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "RANGE: ",
+                        text = stringResource(R.string.sniper_range_prefix),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -85,14 +99,14 @@ fun EngagementRangeCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Direct Keypad Input"
+                        contentDescription = stringResource(R.string.sniper_direct_keypad_input_cd)
                     )
                 }
             }
 
             // Continuous Distance Slider
             Slider(
-                value = targetDistM,
+                value = if (targetDistM.isFinite()) targetDistM else 25f,
                 onValueChange = onUpdateDistance,
                 valueRange = 25f..2000f,
                 modifier = Modifier.fillMaxWidth()

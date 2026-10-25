@@ -13,7 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDropdownChip
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.StartDelayMode
@@ -84,7 +84,7 @@ fun ShotTimerSetupBar(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun ShotTimerSetupBarLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ShotTimerSetupBar(
             operatingMode = TimerOperatingMode.LIVE_FIRE,
             delayMode = StartDelayMode.RANDOM_1_3S,
@@ -106,7 +106,7 @@ private fun ShotTimerSetupBarLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun ShotTimerSetupBarDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerSetupBar(
             operatingMode = TimerOperatingMode.DRY_FIRE,
             delayMode = StartDelayMode.FIXED_2S,

@@ -43,7 +43,6 @@
     <string name="direction_right">向右</string>
     <string name="direction_left">向左</string>
     <string name="label_turret">轉塔: %1$s</string>
-
     <!-- 瞄具與轉塔歸零 (ATZ) 介面字串 -->
     <string name="atz_title">旋鈕歸零調整 (ATZ)</string>
     <string name="turret_elevation_title">高低 (ELEVATION)</string>
@@ -93,7 +92,6 @@
     <string name="cancel">取消</string>
     <string name="label_target_distance">目標距離</string>
     <string name="label_turret_clicks">轉塔步進刻度</string>
-
     <!-- 彈道軌跡表介面字串 -->
     <string name="ballistic_table_title">彈道軌跡表</string>
     <string name="ammo_preset">彈藥預設</string>
@@ -112,7 +110,6 @@
     <string name="enter_custom_distance">輸入自訂距離</string>
     <string name="invalid_distance_error">請輸入 1 至 2000 之間的距離。</string>
     <string name="back">返回</string>
-
     <!-- 列舉項目在地化名稱 -->
     <string name="gun_type_ar15">AR-15 / M4 / M16</string>
     <string name="gun_type_ar10">AR-10 / SR-25 (.308 平台)</string>
@@ -123,35 +120,29 @@
     <string name="gun_type_pcc">手槍口徑卡賓槍 (PCC)</string>
     <string name="gun_type_rimfire">邊緣發火步槍 (.22 LR)</string>
     <string name="gun_type_shotgun_slug">散彈槍 (獨頭彈 Slug)</string>
-
     <string name="unit_inches_label">英吋</string>
     <string name="unit_cm_label">公分</string>
     <string name="unit_yards_label">碼</string>
     <string name="unit_meters_label">公尺</string>
     <string name="unit_symbol_yds">碼</string>
     <string name="unit_symbol_m">公尺</string>
-
     <string name="turret_quarter_moa">1/4 MOA</string>
     <string name="turret_half_moa">1/2 MOA</string>
     <string name="turret_eighth_moa">1/8 MOA</string>
     <string name="turret_tenth_mil">0.1 MIL</string>
     <string name="turret_half_tenth_mil">0.05 MIL</string>
-
     <string name="unit_system_metric">公制 (m / cm)</string>
     <string name="unit_system_imperial">英制 (yd / in)</string>
-
     <string name="unit_moa">MOA</string>
     <string name="unit_mil">MIL (MRAD)</string>
     <string name="unit_clicks_moa">1/4 MOA 響數</string>
     <string name="unit_clicks_mil">0.1 MIL 響數</string>
-
     <string name="col_distance">靶距</string>
     <string name="col_elevation">彈墜</string>
     <string name="col_scope">轉塔調節</string>
     <string name="col_velocity">彈速</string>
     <string name="col_energy">動能</string>
     <string name="col_flight_time">飛行時間</string>
-
     <string name="ammo_preset_nato_556_m855">5.56 NATO (62gr M855)</string>
     <string name="ammo_preset_nato_556_m193">5.56 NATO (55gr M193)</string>
     <string name="ammo_preset_win_308_m118lr">.308 Win (175gr M118LR)</string>
@@ -161,7 +152,6 @@
     <string name="ammo_preset_creedmoor_65">6.5 Creedmoor (140gr ELD-M)</string>
     <string name="ammo_preset_luger_9mm">9mm Luger (115gr FMJ)</string>
     <string name="ammo_preset_rimfire_22lr">.22 LR (40gr LRN)</string>
-
     <string name="riser_preset_absent">增高座: 無 (0.0\")</string>
     <string name="riser_preset_absent_short">無</string>
     <string name="riser_preset_absolute_cowitness">同軸共瞄 Absolute Cowitness (+0.20\")</string>
@@ -169,7 +159,6 @@
     <string name="riser_preset_badger_c1">1.70\" Badger C1 (+0.49\")</string>
     <string name="riser_preset_tall_193">1.93\" 高位鏡座 (+0.72\")</string>
     <string name="riser_preset_unity_fast">2.26\" Unity FAST (+1.05\")</string>
-
     <!-- 額外介面標籤與按鈕 -->
     <string name="label_gun">槍械</string>
     <string name="label_reference">參考線</string>
@@ -315,7 +304,6 @@
     <string name="export_table_title">彈道軌跡表</string>
     <string name="export_setup_title">彈藥與步槍配置</string>
     <string name="export_footer">由 Ballistic Pro 計算器生成</string>
-
     <!-- 無障礙內容描述 -->
     <string name="cd_undo_back">復原 / 返回</string>
     <string name="cd_toggle_bottom_info">切換底部資訊視圖</string>
@@ -331,48 +319,40 @@
     <string name="scale_canvas_format">%1$s %2$s</string>
     <string name="poa_group_format">瞄準點 %1$s</string>
     <string name="es_group_format">[%1$s] 極限散佈 ES: %2$.2f MOA</string>
-
     <!-- 參數詳細說明字串 -->
     <string name="exp_gun_type_title">槍械類型</string>
     <string name="exp_gun_type_what">用于靶紙射擊分析的槍械分類（例如 AR-15 卡賓槍、手槍、高精栓動步槍或霰彈槍）。</string>
-    <string name="exp_gun_type_influence">根據槍械幾何構型設定默認口徑配置、預期散佈散度指標及靶紙參考標尺默認值。</string>
+    <string name="exp_gun_type_influence">套用預設的口徑與調整旋鈕預設值，使用槍械預設的基準瞄具高度，並將額外增高座高度重設為零。</string>
     <string name="exp_gun_type_tips">現代運動步槍請選擇 AR-15 / 卡賓槍，手槍彈著群分析請選擇手槍。</string>
-
     <string name="exp_scale_title">參考標尺</string>
     <string name="exp_scale_what">靶紙上已知的物理長度（例如 1.0 英吋方格、2.5 公分方框或 10 公分靶心圓圈）。</string>
-    <string name="exp_scale_influence">校準照片的精確像素與英吋/公分比率，實現亞公釐級精度的彈著群直徑、MOA 和 MRAD 計算。</string>
+    <string name="exp_scale_influence">校準照片的像素與英吋/公分比率，用於彈著群直徑、MOA 和 MRAD 計算。精度取決於照片品質、校準參照物和彈著點標記。</string>
     <string name="exp_scale_tips">在靶紙網格上已知長度的兩點之間畫一條線，并選擇對應的精確參考長度。</string>
-
     <string name="exp_riser_title">瞄具增高架 / 鏡橋高度</string>
     <string name="exp_riser_what">紅點或瞄準鏡光學中心線高出機匣/機瞄基線的高度偏移量。</string>
     <string name="exp_riser_influence">對于近距離瞄準線高出槍膛（Height-Over-Bore）的彈道計算至關重要。決定近戰射擊與歸零距離相比的機械預瞄量。</string>
     <string name="exp_riser_tips">標準下 1/3 共軸鏡架使用 +0.36\"，1.93\" 增高架使用 +0.72\"，Unity FAST 2.26\" 增高架使用 +1.05\"。</string>
-
     <string name="exp_caliber_title">口徑</string>
     <string name="exp_caliber_what">所射擊彈頭的直徑規格（例如 5.56mm / .223、9mm Luger、.308 Win、6.5 Creedmoor）。</string>
-    <string name="exp_caliber_influence">按比例縮放靶紙圖像上的物理彈孔覆蓋圖層，并決定空氣動力學阻力參數。</string>
+    <string name="exp_caliber_influence">提供預設直徑，用於決定靶圖上彈著標記的大小。顯示尺寸限制可能使標記與校準後的直徑不同。</string>
+    <string name="exp_caliber_preset_specs">目前選擇：%1$s\n• 預設直徑：%2$.3f in (%3$.2f mm)\n• 視覺疊加層：標記大小使用此預設直徑，並受顯示尺寸限制。</string>
     <string name="exp_caliber_tips">請與彈藥包裝盒上標注的精確口徑保持一致。</string>
-
     <string name="exp_turret_title">瞄準鏡調節旋鈕響數</string>
     <string name="exp_turret_what">瞄準鏡或紅點高低/風偏調節旋鈕每咔嗒轉動 1 響的角度調整量（例如 0.1 MIL、1/4 MOA）。</string>
     <string name="exp_turret_influence">計算將彈著群中心校正至靶心所需的精確旋鈕調節響數。</string>
-    <string name="exp_turret_tips">查看瞄準鏡高低調節旋鈕蓋標示：0.1 MIL（100米處為 1 公分）或 1/4 MOA（100碼處為 0.25 英吋）。</string>
-
+    <string name="exp_turret_tips">查看瞄準鏡高低調節旋鈕蓋標示：0.1 MIL（100米處為 ≈1 公分）或 1/4 MOA（100碼處為 ≈0.26 英吋）。</string>
     <string name="exp_target_dist_title">目標距離</string>
     <string name="exp_target_dist_what">從步槍槍口到靶紙的視線直線距離（例如 100 碼、300 米）。</string>
     <string name="exp_target_dist_influence">換算角分散佈（MOA / MRAD），并計算對應距離下的彈道下墜、速度衰減及飛行時間。</string>
     <string name="exp_target_dist_tips">高精度步槍散佈測試建議使用 100 碼/米，戰術卡賓槍歸零測試建議使用 25-50 碼。</string>
-
     <string name="exp_zero_dist_title">歸零距離</string>
     <string name="exp_zero_dist_what">彈頭彈道軌跡與視線瞄準點在無需任何垂直補償時相交的射程距離。</string>
     <string name="exp_zero_dist_influence">確立彈道曲線的基礎瞄準基準點。在歸零距離前彈道高于瞄準線，超過歸零距離后彈道下墜至瞄準線下方。</string>
     <string name="exp_zero_dist_tips">AR-15 5.56 NATO 步槍常用 50碼 / 200碼歸零；高精度栓動步槍常用 100碼歸零。</string>
-
     <string name="exp_unit_sys_title">單位制</string>
     <string name="exp_unit_sys_what">應用程序全局采用的度量衡系統（英制: 碼、英吋、MOA 對比 公制: 米、公分、MRAD）。</string>
     <string name="exp_unit_sys_influence">決定彈道數據表、圖表坐標軸、旋鈕調節量及導出卡片中的顯示單位。</string>
     <string name="exp_unit_sys_tips">若瞄具為 MOA 且以碼為靶場射程請選擇英制；若瞄具為 MRAD 且以米為射程請選擇公制。</string>
-
     <string name="exp_ammo_title">彈藥彈道預設</string>
     <string name="exp_ammo_what">包含彈頭質量、槍口初速和 G1 彈道系數的預配置彈藥數據檔案。</string>
     <string name="exp_ammo_influence">驅動空氣動力學飛行方程、彈道下墜曲線、存速、動能衰減及風偏計算。</string>
@@ -392,7 +372,6 @@
     <string name="unit_system_metric_label">公制 (米, 公分, m/s)</string>
     <string name="badge_metric_summary_imperial">%1$s 碼 · %2$s · %3$s fps</string>
     <string name="badge_metric_summary_metric">%1$s 公尺 · %2$s · %3$s m/s</string>
-
     <!-- 設定功能字串 -->
     <string name="settings_title">設定</string>
     <string name="settings_category_appearance">外觀與語言</string>
@@ -401,15 +380,12 @@
     <string name="settings_category_canvas">靶紙畫布與視覺風格</string>
     <string name="settings_category_export">匯出與分享</string>
     <string name="settings_category_system">系統與資料</string>
-
     <string name="theme_mode_label">主題模式</string>
     <string name="theme_system">跟隨系統</string>
     <string name="theme_light">淺色模式</string>
     <string name="theme_dark">深色模式</string>
-
     <string name="language_label">語言</string>
     <string name="cd_select_language">選擇應用語言</string>
-
     <string name="unit_system_global_label">全局單位制</string>
     <string name="unit_system_global_desc">設置所有靶紙分析功能的默認單位預設</string>
     <string name="unit_system_imperial_desc">英吋、碼、MOA</string>
@@ -422,34 +398,26 @@
     <string name="unit_meters_with_symbol">公尺 (m)</string>
     <string name="unit_fps_with_symbol">英呎/秒 (fps)</string>
     <string name="unit_mps_with_symbol">公尺/秒 (m/s)</string>
-
     <string name="scale_unit_override_label">靶紙標尺單位</string>
     <string name="distance_unit_override_label">目標距離單位</string>
     <string name="turret_unit_override_label">瞄具旋鈕步長單位</string>
     <string name="velocity_unit_override_label">初速 / 速度單位</string>
-
     <string name="hide_inline_metric_buttons_label">隱藏主螢幕公制切換按鈕</string>
     <string name="hide_inline_metric_buttons_desc">隱藏參數欄上的內聯單位切換按鈕以保持主螢幕簡潔</string>
-
     <string name="customize_top_bar_label">自訂頂端列捷徑</string>
     <string name="customize_top_bar_desc">選擇要顯示在應用程式頂端列的操作圖示</string>
     <string name="customize_top_bar_dialog_title">選取頂端列操作捷徑</string>
     <string name="customize_top_bar_dialog_subtitle">前 3 個選取的捷徑會直接顯示在頂端列；其餘項目移至更多選單 (⋮)。</string>
-
     <string name="impact_marker_style_label">彈著點標記視覺樣式</string>
     <string name="impact_marker_color_label">彈著點標記主色調</string>
-
     <string name="show_impact_numbers_label">彈著點文字與編號標簽</string>
     <string name="haptic_feedback_label">觸覺振動反饋</string>
     <string name="auto_magnifier_label">拖動時自動顯示放大鏡</string>
-
     <string name="include_export_summary_label">在導出的圖片中包含數據匯總卡片</string>
     <string name="include_export_summary_desc">在分享的靶紙圖片頂部附帶步槍與彈著群匯總抬頭</string>
-
     <string name="btn_reset_defaults">將所有設定重設為預設值</string>
     <string name="reset_defaults_dialog_title">重設所有設定？</string>
     <string name="reset_defaults_dialog_msg">這將還原所有偏好設定（外觀主題、單位、頂端列項目與畫布選項）為原廠預設值。</string>
-
     <string name="language_picker_sheet_title">應用語言</string>
     <string name="language_picker_sheet_subtitle">選擇您偏好的應用語言</string>
     <string name="language_search_hint">搜尋語言、國家或代碼…</string>
@@ -682,8 +650,6 @@
     <string name="menu_hit_factor">命中因數計分</string>
     <string name="hit_factor_title">命中因數計分</string>
     <string name="hit_factor_description">IPSC 與 USPSA 實用射擊計分及戰術損益平衡計算機</string>
-
-
     <!-- Two-Level Sniper Precision Zeroing Strings -->
     <string name="section_sniper_zeroing">Sniper Precision Zeroing</string>
     <string name="zeroing_level_label">Zeroing Level</string>
@@ -725,7 +691,7 @@
     <string name="err_invalid_zero_offset">Zero windage offset must be between 0 and 100 inches</string>
     <!-- Ballistic Table 13-Column & Transonic Extensions -->
     <string name="col_windage_gust">Wind (Gust)</string>
-    <string name="col_moving_lead">Lead</string>
+    <string name="col_moving_lead">前置量</string>
     <string name="col_drop_offset">Drop</string>
     <string name="col_mach_number">Mach</string>
     <string name="col_hit_probability">Hit Prob</string>
@@ -752,7 +718,6 @@
     <string name="mv_temp_remove_node">Remove Node</string>
     <string name="mv_temp_temp_label">Temp</string>
     <string name="mv_temp_velocity_label">Velocity</string>
-
     <!-- Gyroscopic Stability (Sg) & Rifling Strings -->
     <string name="stability_title">Gyroscopic Stability (Sg)</string>
     <string name="stability_optimal">Optimal (Sg &gt;= 1.50)</string>
@@ -763,13 +728,11 @@
     <string name="twist_direction_label">Twist Direction</string>
     <string name="twist_right_hand">Right-Hand (RH)</string>
     <string name="twist_left_hand">Left-Hand (LH)</string>
-
     <!-- Sight Scale Factor & Zero Offsets -->
     <string name="ssf_elevation_label">SSF Elevation</string>
     <string name="ssf_windage_label">SSF Windage</string>
     <string name="zero_height_label">Zero Height Offset</string>
     <string name="zero_offset_label">Zero Windage Offset</string>
-
     <!-- 11-Dimension Unit Matrix & Formatting Strings -->
     <string name="unit_bullet_weight">Bullet Weight</string>
     <string name="unit_temperature">Temperature</string>
@@ -782,11 +745,11 @@
     <string name="unit_wind_ref_dof">Direction of Fire</string>
     <string name="unit_wind_ref_clock">Clock Face</string>
     <string name="unit_target_designation">Target Designation</string>
-    <string name="unit_target_des_alpha">Alpha (T1, T2â€¦)</string>
-    <string name="unit_target_des_numeric">Numeric (1, 2â€¦)</string>
+    <string name="unit_target_des_alpha">Alpha (T1, T2…)</string>
+    <string name="unit_target_des_numeric">Numeric (1, 2…)</string>
     <string name="hud_callout_format_title">HUD &amp; Hold Callout Format</string>
     <string name="hud_hold_style_label">Hold Direction Style</string>
-    <string name="hud_hold_style_arrows">Arrows (â–² 5.2, â—„ 1.5)</string>
+    <string name="hud_hold_style_arrows">Arrows (▲ 5.2, ◄ 1.5)</string>
     <string name="hud_hold_style_letters">Letters (5.2 U, 1.5 L)</string>
     <string name="hud_hold_style_plus_minus">Plus / Minus (+5.2, -1.5)</string>
     <string name="hud_hold_precision_label">Hold Precision</string>
@@ -797,4 +760,344 @@
     <string name="chrono_use_average">USE AVERAGE</string>
     <string name="edope_export_nfc">Write to E-Dope NFC</string>
     <string name="voice_announce_shot_velocity">Voice Announce Velocity</string>
+    <string name="sniper_solution_unavailable">射擊解算不可用</string>
+    <!-- W08 modeled variance summary: additive new keys only -->
+    <string name="wez_variance_primary_caption">最大的模型變異數來源</string>
+    <string name="wez_variance_horizontal_caption">模型水平方向變異數</string>
+    <string name="wez_variance_vertical_caption">顯示的垂直方向變異數分量</string>
+    <string name="wez_variance_wind">風</string>
+    <string name="wez_variance_cant">側傾</string>
+    <string name="wez_variance_precision">步槍精度</string>
+    <string name="wez_variance_azimuth">方位角</string>
+    <string name="wez_variance_range">距離</string>
+    <string name="wez_variance_muzzle_velocity">初速</string>
+    <string name="wez_variance_drag">阻力</string>
+    <string name="wez_variance_temperature">溫度</string>
+    <string name="wez_variance_pressure">氣壓</string>
+    <string name="wez_variance_inclination">傾角</string>
+    <string name="wez_variance_none">無</string>
+    <string name="wez_variance_wind_angle_note">風向角的不確定性未被取樣。</string>
+    <string name="wez_variance_vertical_cant_note">側傾計入垂直方向總變異數，但沒有顯示對應分量。顯示的分量總和可能低於百分之100。</string>
+    <string name="wez_variance_fixed_bias_note">固定旋鈕點擊偏差不計入變異數。</string>
+    <!-- End W08 modeled variance summary -->
+    <string name="shot_timer_permission_title">麥克風存取權限</string>
+    <string name="shot_timer_permission_rationale">射擊計時器使用麥克風偵測槍聲並測試靈敏度。請允許存取以繼續。</string>
+    <string name="shot_timer_permission_settings">麥克風存取已遭封鎖。請在系統設定中為 BallisticSpec 啟用麥克風權限，然後再試一次。</string>
+    <string name="shot_timer_permission_open_settings">開啟設定</string>
+    <string name="shot_timer_recording_start_failed">無法開始麥克風錄音。請再試一次。</string>
+    <string name="shot_timer_recording_interrupted">麥克風錄音意外停止。請再試一次。</string>
+    <string name="mv_temp_node_readout_format">%1$s: %2$s | %3$s: %4$s</string>
+    <string name="shot_timer_profile_mass_format">%1$s • %2$s</string>
+    <string name="sniper_da_tool_title">密度高度（DA）工具</string>
+    <string name="sniper_da_density_altitude_label">密度高度</string>
+    <string name="sniper_da_ambient_temperature_label">環境溫度</string>
+    <string name="sniper_da_apply_to_environment">套用至環境</string>
+    <string name="sniper_da_error_invalid_input">套用前請調整密度高度和溫度滑桿。</string>
+    <string name="sniper_da_error_unsupported_combination">此組合超出支援的氣壓範圍。請調整密度高度或溫度。</string>
+    <string name="sniper_da_error_invalid_humidity">目前的濕度無效，無法套用密度高度。</string>
+    <string name="menu_sniper_mode">"狙擊模式"</string>
+    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="export_preset_format">"預設: %1$s"</string>
+    <string name="export_system_format">"單位制: %1$s"</string>
+    <string name="export_zero_velocity_format">"歸零距離: %1$s  ·  V0: %2$s | BC: %3$s"</string>
+    <string name="export_sight_riser_format">"瞄準鏡高度: %1$s  ·  增高座: %2$s"</string>
+    <string name="export_value_unavailable">"不適用"</string>
+    <string name="shot_timer_report_title">"🎯 BallisticSpec 射擊計時器報告"</string>
+    <string name="shot_timer_report_firearm_format">"槍械: %1$s"</string>
+    <string name="shot_timer_report_summary_format">"總時間: %1$s | 發數 (SHOTS): %2$d"</string>
+    <string name="shot_timer_report_draw_format">"(拔槍（首發）): %1$s"</string>
+    <string name="shot_timer_report_split_summary_format">"最佳間隔: %1$s | 平均間隔: %2$s"</string>
+    <string name="shot_timer_report_shot_line_format">"%1$s: %2$s -&gt; 累計: %3$s%4$s"</string>
+    <string name="shot_timer_share_drill_title">"分享射擊訓練"</string>
+    <string name="shot_timer_badge_first">"首發"</string>
+    <string name="shot_timer_total_overtime_format">"%1$.2fs (+%2$.2fs 超時)"</string>
+    <string name="shot_timer_total_grace_format">"%1$.2fs (+%2$.2fs 寬限)"</string>
+    <string name="target_zero_report_title_format">"BallisticSpec 靶紙歸零報告: %1$s (%2$d 發)"</string>
+    <string name="target_zero_report_range_turret_format">"%1$s: %2$d %3$s | %4$s"</string>
+    <string name="target_zero_report_dial_format">"%1$s: %2$s %3$s (%4$s)"</string>
+    <string name="target_zero_report_spread_format">"最大散布: %1$s (%2$s)"</string>
+    <string name="target_turret_increment_explanation_format">"%1$s / 調整格 • %2$s @ %3$s"</string>
+    <string name="sniper_default_profile">預設 .308 Win</string>
+    <string name="sniper_simulate_shot_cd">模擬射擊</string>
+    <string name="sniper_hud_title">狙擊戰術HUD</string>
+    <string name="sniper_navigation_menu_cd">Menu - 狙擊戰術HUD</string>
+    <string name="sniper_toggle_night_vision_cd">切換夜視模式</string>
+    <string name="sniper_sensors_weather_cd">感測器與天氣</string>
+    <string name="sniper_mission_tools_cd">戰術任務工具</string>
+    <string name="sniper_collapse_viewer_cd">收合檢視</string>
+    <string name="sniper_expand_viewer_cd">展開全螢幕</string>
+    <string name="sniper_mode_reticle">分劃線</string>
+    <string name="sniper_mode_turrets">調整旋鈕</string>
+    <string name="sniper_mode_table">表格</string>
+    <string name="sniper_range_prefix">"距離: "</string>
+    <string name="sniper_direct_keypad_input_cd">直接鍵盤輸入</string>
+    <string name="sniper_target_range_tab">距離</string>
+    <string name="sniper_wind_environment_tab">風況環境</string>
+    <string name="sniper_direction_up_short">上</string>
+    <string name="sniper_direction_down_short">下</string>
+    <string name="sniper_direction_left_short">左</string>
+    <string name="sniper_direction_right_short">右</string>
+    <string name="sniper_wind_bracket_title">風速區間</string>
+    <string name="sniper_dial_clicks_format">調整: %1$s %2$d clk</string>
+    <string name="sniper_gust_clicks_format">陣風: %1$s %2$d clk</string>
+    <string name="sniper_flight_time_format">TOF: %1$s</string>
+    <string name="sniper_velocity_format">VEL: %1$s</string>
+    <string name="sniper_energy_format">ENG: %1$s</string>
+    <string name="sniper_drop_format">落差：%1$s (%2$s)</string>
+    <string name="sniper_apex_format">彈道頂點：%1$s</string>
+    <string name="sniper_danger_format">危險區：%1$s</string>
+    <string name="sniper_spin_format">旋轉: %1$s MIL</string>
+    <string name="sniper_coriolis_format">科里奧利：%1$s MIL</string>
+    <string name="sniper_lead_format">前置量：%1$s MIL</string>
+    <string name="sniper_turret_cockpit_title">調整旋鈕 - Cockpit</string>
+    <string name="sniper_turret_increment_clicks_format">%1$s 刻度</string>
+    <string name="sniper_turret_drop_format">%1$s 降幅</string>
+    <string name="sniper_turret_gust_clicks_format">陣風: %1$s %2$d clk</string>
+    <string name="sniper_turret_hold_format">瞄準補償: %1$s %2$s</string>
+    <string name="sniper_turrets_all_dialed">所有旋鈕已調整</string>
+    <string name="sniper_turrets_ready">準備調整</string>
+    <string name="sniper_turrets_reset">重設旋鈕</string>
+    <string name="sniper_turret_clicks_short">CLK</string>
+    <string name="sniper_turret_dialed">調整 ✓</string>
+    <string name="sniper_turret_tap_dialed">標記為已調整</string>
+    <string name="sniper_pause_stage_timer_cd">暫停階段計時器</string>
+    <string name="sniper_start_stage_timer_cd">啟動階段計時器</string>
+    <string name="sniper_reset_stage_timer_cd">重設階段計時器</string>
+    <string name="sniper_transonic_title_format">穿音速邊界 • Mach %1$s</string>
+    <string name="sniper_transonic_description">失穩風險：壓力中心偏移與震波</string>
+    <string name="sniper_subsonic_title_format">次音速飛行 • Mach %1$s</string>
+    <string name="sniper_subsonic_description">嚴重彈丸下墜與極端側風偏移</string>
+    <string name="sniper_wind_title">風況環境</string>
+    <string name="sniper_wind_compass">羅盤</string>
+    <string name="sniper_wind_bore">膛軸</string>
+    <string name="sniper_wind_locked">已鎖定</string>
+    <string name="sniper_wind_free">自由</string>
+    <string name="sniper_wind_headwind">12:00 逆風</string>
+    <string name="sniper_wind_tailwind">6:00 順風</string>
+    <string name="sniper_wind_crosswind_right_to_left">3:00 全側風 (R-&gt;L)</string>
+    <string name="sniper_wind_crosswind_left_to_right">9:00 全側風 (L-&gt;R)</string>
+    <string name="sniper_wind_right_oblique_format">%1$d:00 右側斜風</string>
+    <string name="sniper_wind_left_oblique_format">%1$d:00 左側斜風</string>
+    <string name="sniper_wind_speed_label">速度 (平均 / 陣風)</string>
+    <string name="sniper_wind_speed_gust_format">%1$s %2$s (陣風: %3$s)</string>
+    <string name="sniper_atmosphere_sensor_title">大氣與感測器控制</string>
+    <string name="sniper_sensor_manual">手動</string>
+    <string name="sniper_sensor_live">即時</string>
+    <string name="sniper_sensor_estimated">估算</string>
+    <string name="sniper_sensor_manual_detail">手動覆寫已啟用</string>
+    <string name="sniper_sensor_live_detail">硬體氣壓計已啟用</string>
+    <string name="sniper_sensor_estimated_detail">回退至ISA標準模型</string>
+    <string name="sniper_sensor_unlock">解鎖感測器</string>
+    <string name="sniper_sensor_lock">鎖定感測器</string>
+    <string name="sniper_atmosphere_section">大氣 &amp; DA</string>
+    <string name="sniper_density_altitude_readout_format">密度高度 (DA)：%1$s</string>
+    <string name="sniper_da_tool_button">DA 工具</string>
+    <string name="sniper_rifle_attitude_section">步槍姿態與傾角</string>
+    <string name="sniper_look_angle_label">瞄準角（傾角）</string>
+    <string name="sniper_rifle_cant_label">步槍傾側角 (Cant)</string>
+    <string name="sniper_engagement_azimuth_label">交戰方位角</string>
+    <string name="sniper_target_optic_section">目標與光學動態</string>
+    <string name="sniper_moving_target_speed_label">移動目標速度</string>
+    <string name="sniper_optic_magnification_label">光學放大倍率</string>
+    <string name="sniper_cardinal_north_short">北</string>
+    <string name="sniper_cardinal_east_short">東</string>
+    <string name="sniper_cardinal_south_short">南</string>
+    <string name="sniper_cardinal_west_short">西</string>
+    <string name="sniper_cardinal_heading_format">%1$s (%2$d°)</string>
+    <string name="sniper_weather_querying">正在查詢Open-Meteo…</string>
+    <string name="sniper_weather_sync">同步線上天氣（Open-Meteo）</string>
+    <string name="sniper_source_sensor">感測器</string>
+    <string name="sniper_source_da_tool">DA 工具</string>
+    <string name="sniper_weather_error_no_connection">無網際網路連線</string>
+    <string name="sniper_weather_error_timeout">取得天氣逾時</string>
+    <string name="sniper_weather_error_generic">天氣同步失敗</string>
+    <string name="match_add_button">新增</string>
+    <string name="match_add_stage_button">新增賽段</string>
+    <string name="match_add_stage_title">新增賽段</string>
+    <string name="match_add_target_button">新增目標</string>
+    <string name="match_add_target_title">新增目標</string>
+    <string name="match_azimuth_label">方位角</string>
+    <string name="match_azimuth_range_error">方位角必須介於 0° 到 360° 之間</string>
+    <string name="match_azimuth_required_error">必須填寫方位角</string>
+    <string name="match_create_button">建立</string>
+    <string name="match_create_first_button">建立首場比賽</string>
+    <string name="match_create_match_title">建立新比賽</string>
+    <string name="match_default_dope_card_name">DOPE 卡</string>
+    <string name="match_delete_match_cd">刪除比賽</string>
+    <string name="match_delete_stage_cd">刪除賽段</string>
+    <string name="match_delete_target_cd">刪除目標紀錄</string>
+    <string name="match_distance_meters_label">距離（公尺）</string>
+    <string name="match_distance_range_format">距離必須介於 1 到 5000 %1$s 之間</string>
+    <string name="match_distance_required_error">必須填寫距離</string>
+    <string name="match_distance_yards_label">距離（碼）</string>
+    <string name="match_empty_description">建立多賽段 PRS 或 NRL 比賽以建置 DOPE 射擊卡、管理目標順序並透過 QR 碼分享計畫。</string>
+    <string name="match_empty_title">尚未建立比賽</string>
+    <string name="match_export_failed_format">匯出比賽失敗：%1$s</string>
+    <string name="match_export_qr_button">匯出 QR 碼</string>
+    <string name="match_import_button">匯入</string>
+    <string name="match_import_code_label">比賽代碼</string>
+    <string name="match_import_dialog_title">匯入比賽</string>
+    <string name="match_import_instructions">貼上來自共享 QR 碼或匯出檔案的 BSPEC1: 代碼以匯入完整比賽計畫：</string>
+    <string name="match_import_invalid_format">無效的 QR 碼或比賽格式：%1$s</string>
+    <string name="match_import_prefix_error">代碼必須以 BSPEC1: 開頭</string>
+    <string name="match_import_qr_cd">透過 QR 碼/代碼匯入比賽</string>
+    <string name="match_import_success_format">比賽匯入成功：%1$s</string>
+    <string name="match_incline_label">仰俯角</string>
+    <string name="match_incline_range_error">仰俯角必須介於 -89° 到 89° 之間</string>
+    <string name="match_incline_required_error">必須填寫仰俯角</string>
+    <string name="match_invalid_number_error">無效數字</string>
+    <string name="match_name_empty_error">比賽名稱不可為空</string>
+    <string name="match_name_label">比賽 / 靶區名稱</string>
+    <string name="match_name_placeholder">例如：2026 PRS 區域錦標賽</string>
+    <string name="match_new_match_cd">新比賽</string>
+    <string name="match_no_targets_in_card">此卡中尚無目標。點擊「新增目標」以加入射擊目標。</string>
+    <string name="match_qr_clipboard_label">比賽 QR 碼</string>
+    <string name="match_qr_copy_button">複製代碼</string>
+    <string name="match_qr_dialog_title">比賽 QR 碼</string>
+    <string name="match_qr_instructions">在裝有 BallisticSpec 的另一部裝置上掃描此 QR 碼，即可立即載入此比賽計畫。</string>
+    <string name="match_stage_collapse_cd">收合</string>
+    <string name="match_stage_description_label">賽段說明 / 道具設定</string>
+    <string name="match_stage_description_placeholder">例如：5 個射擊位置，在 450 公尺與 600 公尺各射擊 2 發</string>
+    <string name="match_stage_engage_button">開始射擊</string>
+    <string name="match_stage_expand_cd">展開</string>
+    <string name="match_stage_name_empty_error">賽段名稱不可為空</string>
+    <string name="match_stage_name_label">賽段名稱</string>
+    <string name="match_stage_name_placeholder">例如：賽段 1：屋頂射擊台</string>
+    <string name="match_stage_time_targets_format">時間限制：%1$ds · %2$d 個目標</string>
+    <string name="match_stages_programmed_format">已排定 %1$d 個賽段</string>
+    <string name="match_suggested_stage_format">賽段 %1$d</string>
+    <string name="match_suggested_target_format">目標 %1$s</string>
+    <string name="match_target_empty_error">目標標籤不可為空</string>
+    <string name="match_target_label">目標標籤 / 類型</string>
+    <string name="match_target_placeholder">例如：目標 A (12吋鑼靶)</string>
+    <string name="match_time_limit_label">時間限制</string>
+    <string name="match_time_limit_range_error">時間限制必須介於 1 到 3600 秒之間</string>
+    <string name="match_time_limit_required_error">必須填寫時間限制</string>
+    <string name="match_wind_optional_placeholder">選填</string>
+    <string name="match_wind_range_error">風速必須介於 0 到 50 m/s 之間</string>
+    <string name="milling_decrease_subtension_cd">減小分劃格值</string>
+    <string name="milling_dimensions_format">高度: %1$s cm (%2$s\") | 寬度: %3$s cm</string>
+    <string name="milling_engage_range">射擊交戰距離</string>
+    <string name="milling_estimated_distance">預估目標距離</string>
+    <string name="milling_increase_subtension_cd">增加分劃格值</string>
+    <string name="milling_measured_subtension">測得的分劃格值:</string>
+    <string name="milling_preset_gong_10">鋼靶鑼 10\"</string>
+    <string name="milling_preset_gong_12">鋼靶鑼 12\"</string>
+    <string name="milling_preset_ipsc_a">IPSC A區半身靶</string>
+    <string name="milling_preset_ipsc_full">IPSC 全身靶</string>
+    <string name="milling_preset_nato_e">北約 E型全身靶</string>
+    <string name="milling_preset_tank_trap">PRS 反坦克拒馬靶板</string>
+    <string name="milling_select_dimensions">選擇已知目標尺寸:</string>
+    <string name="milling_target_height">目標高度 (cm)</string>
+    <string name="mirage_boiling_foliage">完全無風或風向與瞄準線平行 (12點/6點方向)。</string>
+    <string name="mirage_boiling_optical">熱浪呈垂直向上沸騰狀，無側向漂移。</string>
+    <string name="mirage_boiling_title">沸騰熱浪 (無側風修正值)</string>
+    <string name="mirage_diagonal_foliage">樹葉與細枝持續晃動；輕型風旗低垂。</string>
+    <string name="mirage_diagonal_optical">熱浪呈約45°角穩定流經目標上方。</string>
+    <string name="mirage_diagonal_title">快速傾斜 (~45° 熱浪角)</string>
+    <string name="mirage_foliage_format">植被狀態: %1$s</string>
+    <string name="mirage_horizontal_foliage">小樹枝晃動；塵土與碎紙揚起；風旗展開。</string>
+    <string name="mirage_horizontal_optical">熱浪幾乎與地面平行橫流，如流水般平緩。</string>
+    <string name="mirage_horizontal_title">水平平流 (橫向)</string>
+    <string name="mirage_light_foliage">面頰可感知微風；樹葉輕微沙沙作響。</string>
+    <string name="mirage_light_optical">熱浪與水平面夾角約60°明顯傾斜。</string>
+    <string name="mirage_light_title">輕微傾斜 (~60° 熱浪角)</string>
+    <string name="mirage_optical_format">光學觀測: %1$s</string>
+    <string name="mirage_washout_foliage">大樹枝搖晃；耳邊呼嘯；雨傘難以撐開。</string>
+    <string name="mirage_washout_optical">強湍流空氣混合導致光學熱浪完全消失消散。</string>
+    <string name="mirage_washout_title">湍流消散 (熱浪消失)</string>
+    <string name="moving_target_apply_lead">應用目標提前量</string>
+    <string name="moving_target_estimated_speed">預估目標速度</string>
+    <string name="moving_target_instructions">在分劃線刻度間跟蹤移動目標。目標觸及第一刻度時開始計時，到達第二刻度時停止。</string>
+    <string name="moving_target_observed_subtension">觀測分劃格值</string>
+    <string name="range_add">新增</string>
+    <string name="range_add_stage_title">新增目標射擊賽段</string>
+    <string name="range_add_target">新增目標</string>
+    <string name="range_apply_distance">套用距離</string>
+    <string name="range_delete_target_cd">刪除目標</string>
+    <string name="range_direct_entry_format">直接輸入距離 (%1$s)</string>
+    <string name="range_distance_label_format">距離 (%1$s)</string>
+    <string name="range_elevation">高低</string>
+    <string name="range_empty_description">新增最多10個目標以生成快速比賽或戰術賽段DOPE卡</string>
+    <string name="range_key_backspace_cd">退格</string>
+    <string name="range_key_clear">清除</string>
+    <string name="range_look_angle">視界俯仰角 (度)</string>
+    <string name="range_matrix_title_format">目標交戰矩陣 (%1$d/10)</string>
+    <string name="range_no_targets">未設定目標</string>
+    <string name="range_target_name">目標名稱 (如 T1, Alpha)</string>
+    <string name="range_wind">方向風偏</string>
+    <string name="reticle_chooser_title">選擇瞄準鏡分劃線</string>
+    <string name="reticle_elements_format">%1$s · %2$d 個元素</string>
+    <string name="tools_da_description">透過密度高度與環境溫度計算真實氣壓站壓力</string>
+    <string name="tools_illumination_format">模式: %1$s (%2$s / %3$s / %4$s)</string>
+    <string name="tools_illumination_green">綠光</string>
+    <string name="tools_illumination_red">紅光</string>
+    <string name="tools_illumination_title">切換分劃照明</string>
+    <string name="tools_milling_description">利用密位比例為已知尺寸目標進行光學測距</string>
+    <string name="tools_milling_title">光學分劃測距</string>
+    <string name="tools_mirage_description">利用熱浪與植被運動估算側風速度</string>
+    <string name="tools_mirage_title">熱浪與植被風向速查指南</string>
+    <string name="tools_moving_description">基於分劃格值與秒表時間的移動目標測速計算器</string>
+    <string name="tools_moving_title">移動目標測速估算器</string>
+    <string name="tools_reticle_description">在密位點、聖誕樹、MOA分劃與BDC之間切換</string>
+    <string name="tools_reticle_title">選擇瞄準鏡分劃圖案</string>
+    <string name="tools_stop">停止</string>
+    <string name="tools_title">戰術任務工具箱</string>
+    <string name="tools_truing_description">依據實彈彈著點落差校準真實初速或彈道係數</string>
+    <string name="tools_truing_title">彈道校準與驗證 (Truing)</string>
+    <string name="tools_wez_description">1,000次蒙特卡洛統計模擬武器交戰區命中機率</string>
+    <string name="tools_wez_title">蒙特卡洛 WEZ 模擬</string>
+    <string name="truing_actual_elevation">擊中中心所需的實際調整高低角:</string>
+    <string name="truing_apply_profile">套用到設定檔</string>
+    <string name="truing_apply_session">套用到目前工作階段</string>
+    <string name="truing_baseline_bc_format">基準BC: %1$s (%2$s)</string>
+    <string name="truing_baseline_velocity_format">基準初速: %1$s FPS (修正 %2$s FPS)</string>
+    <string name="truing_bc_description">根據跨音速延伸射程 (700公尺+) 的實際彈降校準空氣動力學彈道係數。</string>
+    <string name="truing_bc_mode">校準BC (阻力)</string>
+    <string name="truing_calculate">計算校準值</string>
+    <string name="truing_calculating">正在計算校準...</string>
+    <string name="truing_calibrated_bc">校準後BC</string>
+    <string name="truing_calibrated_velocity">校準後初速</string>
+    <string name="truing_clicks_format">%1$d 刻度</string>
+    <string name="truing_converged_cd">已收斂</string>
+    <string name="truing_decrease_clicks_cd">減少刻度</string>
+    <string name="truing_increase_clicks_cd">增加刻度</string>
+    <string name="truing_simulated_elevation_format">目標處模擬高低: %1$s MIL</string>
+    <string name="truing_target_distance">目標距離 (公尺)</string>
+    <string name="truing_velocity_description">根據超音速中距離 (300 - 600公尺) 的實際彈降校準真實槍口初速。</string>
+    <string name="truing_velocity_mode">校準初速 (V0)</string>
+    <string name="wez_aspect_angle">目標方位角</string>
+    <string name="wez_bc_sd">彈頭彈道係數標準差</string>
+    <string name="wez_click_bias">瞄具刻度截斷偏差</string>
+    <string name="wez_confidence_custom">自訂</string>
+    <string name="wez_confidence_high">高</string>
+    <string name="wez_confidence_low">低</string>
+    <string name="wez_confidence_medium">中</string>
+    <string name="wez_confidence_title">實戰信賴度預設</string>
+    <string name="wez_ellipses_title_format">2D 散布與 %1$s 信賴橢圓</string>
+    <string name="wez_hit_probability_format">命中機率：%1$s</string>
+    <string name="wez_horizontal_pareto_tab">H-Pareto</string>
+    <string name="wez_muzzle_velocity_sd">槍口初速標準差</string>
+    <string name="wez_pass_count">1,000 次模擬</string>
+    <string name="wez_range_error_sd">測距誤差標準差</string>
+    <string name="wez_rifle_precision">步槍機械精度</string>
+    <string name="wez_run_simulation">執行 1,000 次蒙特卡洛 WEZ 模擬</string>
+    <string name="wez_scatter_tab">散布</string>
+    <string name="wez_sheet_title">武器運用區 (WEZ)</string>
+    <string name="wez_silhouette_coyote">土狼要害區 (6 英吋)</string>
+    <string name="wez_silhouette_elk">麋鹿要害區 (15 英吋)</string>
+    <string name="wez_silhouette_gong_12">鋼靶鑼 12 英吋</string>
+    <string name="wez_silhouette_ipsc_a">IPSC A 區</string>
+    <string name="wez_silhouette_ipsc_full">IPSC 全尺寸輪廓</string>
+    <string name="wez_silhouette_nato_e">北約 E 型軀幹</string>
+    <string name="wez_silhouette_title">目標外廓與角度</string>
+    <string name="wez_silhouette_whitetail">白尾鹿要害區 (10 英吋)</string>
+    <string name="wez_terrain_clutter">雷射測距地形雜波（雙峰）</string>
+    <string name="wez_uncertainty_title">實戰不確定度裕量</string>
+    <string name="wez_vertical_pareto_tab">V-Pareto</string>
+    <string name="wez_wind_speed_uncertainty">風速不確定度</string>
+    <string name="wez_yaw_format">%1$d° (偏航)</string>
+    <string name="sniper_reticle_impact">彈著點</string>
+    <string name="sniper_reticle_silhouette">輪廓</string>
+    <string name="sniper_reticle_illumination_format">照明: %1$s</string>
 </resources>

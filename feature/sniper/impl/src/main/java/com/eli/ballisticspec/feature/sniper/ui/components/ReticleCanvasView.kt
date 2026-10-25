@@ -1,12 +1,6 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
 import android.graphics.Paint
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,20 +17,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.ReticleDefinition
 import com.eli.ballisticspec.core.model.ReticleElement
 import com.eli.ballisticspec.core.model.ReticleIlluminationMode
 import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.StageTarget
+import com.eli.ballisticspec.core.model.TargetContour
 import com.eli.ballisticspec.core.model.TargetDimensions
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -47,8 +41,7 @@ import kotlin.math.hypot
  * - Direct pinch-to-zoom and pan gestures with double-tap-to-reset (chained pointerInput).
  * - MIL and MOA optical subtensions.
  * - Turret Dial Interlock (re-indexes reticle origin when elevation/windage is dialed).
- * - Subtension Range Mode (inverts trajectory drop to display ranges on stadia marks).
- * - Multi-Target Reticle Overlay with pulsing cyan active target indicator.
+ * - Angular stadia marks; unsupported inferred range labels are omitted.
  * - Variable tactical reticle illumination (Off/Red/Green) mapped to theme tokens.
  * - Proportional scaled target silhouettes and dynamic Point of Aim (POA) holdover dots.
  * - 100% semantic Material 3 colors with zero Night Vision leakage.
@@ -73,17 +66,6 @@ fun ReticleCanvasView(
     var zoomScale by remember { mutableFloatStateOf(1.0f) }
     var panOffset by remember { mutableStateOf(Offset.Zero) }
 
-    val infiniteTransition = rememberInfiniteTransition(label = "pulseTransition")
-    val pulseAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.95f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(800, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "pulseAlpha"
-    )
-
     val effectiveReticleColor = when (illuminationMode) {
         ReticleIlluminationMode.OFF -> reticleColor
         ReticleIlluminationMode.RED -> MaterialTheme.colorScheme.error
@@ -98,14 +80,6 @@ fun ReticleCanvasView(
         Paint().apply {
             color = effectiveReticleColor.copy(alpha = 0.85f).toArgb()
             textAlign = Paint.Align.LEFT
-            isAntiAlias = true
-        }
-    }
-
-    val rangeSubtensionPaint = remember(effectiveReticleColor) {
-        Paint().apply {
-            color = effectiveReticleColor.copy(alpha = 0.7f).toArgb()
-            textAlign = Paint.Align.RIGHT
             isAntiAlias = true
         }
     }
@@ -136,7 +110,6 @@ fun ReticleCanvasView(
                 val center = Offset(size.width / 2f + panOffset.x, size.height / 2f + panOffset.y)
                 val ocularRadius = size.minDimension / 2f
                 textPaint.textSize = 9.dp.toPx()
-                rangeSubtensionPaint.textSize = 8.dp.toPx()
 
                 // Outer Optical Scope Tube Ring (Fixed ocular boundary)
                 drawCircle(
@@ -147,68 +120,48 @@ fun ReticleCanvasView(
                 )
 
                 // Scale factor: MOA reticles span ~80 MOA across lens; MIL reticles span 26 MILs
-                val isMoa = reticle.unit == AngularCorrectionUnit.MOA
-                val totalLensUnits = if (isMoa) 80f else 26f
-                val pixelsPerUnit = (size.minDimension / totalLensUnits) * reticle.zoomStadiaScale * zoomScale
+                val geometry = ReticleCanvasGeometry.create(reticle, size.minDimension, zoomScale, center) ?: return@Canvas
 
                 // Render Vector Elements centered at optical axis with pan offset
                 for (element in reticle.elements) {
                     when (element) {
                         is ReticleElement.Line -> {
-                            val startX = center.x + element.startXMil * pixelsPerUnit
-                            val startY = center.y + element.startYMil * pixelsPerUnit
-                            val endX = center.x + element.endXMil * pixelsPerUnit
-                            val endY = center.y + element.endYMil * pixelsPerUnit
+                            val start = geometry.mark(element.startXMil, element.startYMil)
+                            val end = geometry.mark(element.endXMil, element.endYMil)
 
                             drawLine(
                                 color = effectiveReticleColor,
-                                start = Offset(startX, startY),
-                                end = Offset(endX, endY),
+                                start = start,
+                                end = end,
                                 strokeWidth = element.strokeWidthDp.dp.toPx()
                             )
                         }
                         is ReticleElement.Dot -> {
-                            val dotX = center.x + element.xMil * pixelsPerUnit
-                            val dotY = center.y + element.yMil * pixelsPerUnit
+                            val dot = geometry.mark(element.xMil, element.yMil)
 
                             drawCircle(
                                 color = effectiveReticleColor,
                                 radius = element.radiusDp.dp.toPx(),
-                                center = Offset(dotX, dotY)
+                                center = dot
                             )
                         }
                         is ReticleElement.Label -> {
-                            val textX = center.x + element.xMil * pixelsPerUnit
-                            val textY = center.y + element.yMil * pixelsPerUnit + 3.dp.toPx()
+                            val label = geometry.mark(element.xMil, element.yMil)
 
                             drawContext.canvas.nativeCanvas.drawText(
                                 element.text,
-                                textX,
-                                textY,
+                                label.x,
+                                label.y + 3.dp.toPx(),
                                 textPaint
                             )
                         }
                     }
                 }
 
-                // Subtension Range Mapping (Displays yardages/meters along vertical stadia)
-                if (isSubtensionRangeMode) {
-                    val stadiaSteps = if (isMoa) listOf(4f, 8f, 12f, 16f, 20f) else listOf(1f, 2f, 3f, 4f, 5f, 6f)
-                    for (step in stadiaSteps) {
-                        val stadiaY = center.y + step * pixelsPerUnit
-                        val approxRangeM = if (isMoa) (step * 35f).toInt() else (step * 135f).toInt()
-                        drawContext.canvas.nativeCanvas.drawText(
-                            "${approxRangeM}m",
-                            center.x - 6.dp.toPx(),
-                            stadiaY + 3.dp.toPx(),
-                            rangeSubtensionPaint
-                        )
-                    }
-                }
+                // isSubtensionRangeMode is retained for API compatibility. Angular
+                // marks cannot imply range without a supported target/trajectory inverse.
 
                 // Turret Dial Interlock Readout at Center
-                val dialedElevUnits = if (isMoa) dialedElevationMil * 3.43775f else dialedElevationMil
-                val dialedWindUnits = if (isMoa) dialedWindageMil * 3.43775f else dialedWindageMil
 
                 if (abs(dialedElevationMil) > 0.05f || abs(dialedWindageMil) > 0.05f) {
                     val dialText = String.format(
@@ -225,91 +178,45 @@ fun ReticleCanvasView(
                     )
                 }
 
-                // Multi-Target Reticle Overlay
-                if (stageTargets.isNotEmpty()) {
-                    for (target in stageTargets) {
-                        val distRatio = target.distanceMeters / targetDistanceMeters.coerceAtLeast(10f)
-                        val targetDropUnits = if (solution != null) {
-                            val baseElev = if (isMoa) solution.elevationMoa else solution.elevationMil
-                            baseElev * distRatio * distRatio - dialedElevUnits
-                        } else 0f
-
-                        val targetX = center.x
-                        val targetY = center.y + targetDropUnits * pixelsPerUnit
-
-                        if (hypot(targetX - size.width / 2f, targetY - size.height / 2f) < ocularRadius - 10.dp.toPx()) {
-                            // Target Label
-                            drawContext.canvas.nativeCanvas.drawText(
-                                target.name,
-                                targetX + 10.dp.toPx(),
-                                targetY + 3.dp.toPx(),
-                                textPaint
-                            )
-
-                            // Active target pulsing indicator
-                            if (target.id == activeStageTargetId) {
-                                drawCircle(
-                                    color = Color(0xFF00E5FF).copy(alpha = pulseAlpha),
-                                    radius = 12.dp.toPx(),
-                                    center = Offset(targetX, targetY),
-                                    style = Stroke(width = 2.dp.toPx())
-                                )
-                            }
-                        }
-                    }
-                }
+                // Stage props remain for API compatibility. Stage records have no
+                // computed solution; they cannot supply a physical reticle hold.
 
                 // Render Dynamic Point-of-Aim (POA) Holdover Dot & Scaled Target Silhouette
                 if (solution != null) {
-                    val rawHoldElevation = if (isMoa) solution.elevationMoa else solution.elevationMil
-                    val rawHoldWindage = if (isMoa) -solution.windageMoaAvg else -solution.windageMilAvg
-
-                    // Re-index origin with Turret Dial Interlock
-                    val holdElevation = rawHoldElevation - dialedElevUnits
-                    val holdWindage = rawHoldWindage + dialedWindUnits
-
-                    val holdX = center.x + holdWindage * pixelsPerUnit
-                    val holdY = center.y + holdElevation * pixelsPerUnit
+                    val hold = geometry.hold(solution, dialedElevationMil, dialedWindageMil)
+                    val holdX = hold.x
+                    val holdY = hold.y
 
                     val distFromOcularCenter = hypot(holdX - size.width / 2f, holdY - size.height / 2f)
                     val isInOcular = distFromOcularCenter < ocularRadius - 6.dp.toPx()
 
                     // 1. Proportional Scaled Target Silhouette at Holdover Point
-                    if (showTargetSilhouette && isInOcular && targetDistanceMeters > 10f) {
-                        val targetHeightMil = (targetDimensions.heightCm * 10f) / targetDistanceMeters
-                        val targetWidthMil = (targetDimensions.widthCm * 10f) / targetDistanceMeters
-                        val targetUnitsH = if (isMoa) targetHeightMil * 3.43775f else targetHeightMil
-                        val targetUnitsW = if (isMoa) targetWidthMil * 3.43775f else targetWidthMil
-
-                        val targetH = (targetUnitsH * pixelsPerUnit).coerceIn(4.dp.toPx(), ocularRadius * 1.5f)
-                        val targetW = (targetUnitsW * pixelsPerUnit).coerceIn(4.dp.toPx(), ocularRadius * 1.5f)
-
-                        if (targetDimensions.isCircular) {
-                            drawCircle(
-                                color = silhouetteColor.copy(alpha = 0.22f),
-                                radius = targetW / 2f,
-                                center = Offset(holdX, holdY)
-                            )
-                            drawCircle(
-                                color = silhouetteColor.copy(alpha = 0.75f),
-                                radius = targetW / 2f,
-                                center = Offset(holdX, holdY),
-                                style = Stroke(width = 1.2.dp.toPx())
-                            )
-                        } else {
-                            drawRoundRect(
-                                color = silhouetteColor.copy(alpha = 0.22f),
-                                topLeft = Offset(holdX - targetW / 2f, holdY - targetH / 2f),
-                                size = Size(targetW, targetH),
-                                cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx())
-                            )
-                            drawRoundRect(
-                                color = silhouetteColor.copy(alpha = 0.75f),
-                                topLeft = Offset(holdX - targetW / 2f, holdY - targetH / 2f),
-                                size = Size(targetW, targetH),
-                                cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
-                                style = Stroke(width = 1.2.dp.toPx())
-                            )
+                    if (showTargetSilhouette && isInOcular && targetDistanceMeters.isFinite() && targetDistanceMeters > 10f) {
+                        val contour = TargetContour.prepare(targetDimensions)
+                        if (contour != null) {
+                            // Double physical projection precedes the existing artistic size bounds.
+                            val pixelsPerCm = 10.0 / targetDistanceMeters.toDouble() *
+                                geometry.milUnits(1f).toDouble() * geometry.physicalPixelsPerUnit.toDouble()
+                            val minSize = 4.dp.toPx().toDouble()
+                            val maxSize = ocularRadius.toDouble() * 1.5
+                            val targetW = (contour.projectedHalfWidthCm * 2.0 * pixelsPerCm).coerceIn(minSize, maxSize).toFloat()
+                            val targetH = (contour.halfHeightCm * 2.0 * pixelsPerCm).coerceIn(minSize, maxSize).toFloat()
+                            if (contour.isEllipse) {
+                                val topLeft = Offset(holdX - targetW / 2f, holdY - targetH / 2f)
+                                val targetSize = Size(targetW, targetH)
+                                drawOval(silhouetteColor.copy(alpha = .22f), topLeft, targetSize)
+                                drawOval(silhouetteColor.copy(alpha = .75f), topLeft, targetSize, style = Stroke(1.2.dp.toPx()))
+                            } else {
+                                val path = Path()
+                                for (i in 0 until contour.vertexCount) {
+                                    val x = holdX + (contour.vertexX(i) * targetW / 2.0).toFloat()
+                                    val y = holdY - (contour.vertexY(i) * targetH / 2.0).toFloat()
+                                    if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                                }
+                                path.close()
+                                drawPath(path, silhouetteColor.copy(alpha = .22f))
+                                drawPath(path, silhouetteColor.copy(alpha = .75f), style = Stroke(1.2.dp.toPx()))
+                            }
                         }
                     }
 
@@ -328,9 +235,9 @@ fun ReticleCanvasView(
                     }
 
                     // 3. Render Moving Target Lead Indicator along horizontal stadia
-                    if (solution.movingTargetLeadMil > 0.05f) {
-                        val leadUnits = if (isMoa) solution.movingTargetLeadMil * 3.43775f else solution.movingTargetLeadMil
-                        val leadX = center.x + leadUnits * pixelsPerUnit
+                    val lead = geometry.lead(solution.movingTargetLeadMil)
+                    if (lead != null) {
+                        val leadX = lead.x
                         if (abs(leadX - size.width / 2f) < ocularRadius - 10.dp.toPx()) {
                             drawCircle(
                                 color = leadColor,

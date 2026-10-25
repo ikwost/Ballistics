@@ -7,8 +7,39 @@ import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.VelocityUnit
+
+/** Changes display units while preserving the calibrated physical quantities. */
+fun TargetCalibration.withDisplayUnits(
+    scaleUnit: MeasurementUnit,
+    distanceUnit: DistanceUnit,
+    velocityUnit: VelocityUnit,
+    turretIncrement: TurretIncrement = this.turretIncrement
+): TargetCalibration {
+    val scale = when {
+        unit == scaleUnit -> referenceLength
+        unit == MeasurementUnit.INCHES -> UnitConverterUtil.inchesToCm(referenceLength)
+        else -> UnitConverterUtil.cmToInches(referenceLength)
+    }
+    fun distance(value: Float): Float = when {
+        this.distanceUnit == distanceUnit -> value
+        this.distanceUnit == DistanceUnit.YARDS -> UnitConverterUtil.yardsToMeters(value)
+        else -> UnitConverterUtil.metersToYards(value)
+    }
+    val velocityText = convertVelocityDisplayText(metadata.velocityFps, this.velocityUnit, velocityUnit)
+    return copy(
+        referenceLength = scale,
+        unit = scaleUnit,
+        distanceValue = distance(distanceValue),
+        zeroDistanceValue = distance(zeroDistanceValue),
+        distanceUnit = distanceUnit,
+        metadata = metadata.copy(velocityFps = velocityText ?: metadata.velocityFps),
+        velocityUnit = if (velocityText != null) velocityUnit else this.velocityUnit,
+        turretIncrement = turretIncrement
+    )
+}
 
 /**
  * Maps properties from a [ShootingProfile] onto a [TargetCalibration], preserving any existing reference points.
@@ -21,7 +52,9 @@ fun ShootingProfile.applyToCalibration(current: TargetCalibration): TargetCalibr
     val matchedDistanceUnit = DistanceUnit.fromValue(distanceUnitName)
     val matchedVelocityUnit = VelocityUnit.fromValue(velocityUnitName)
 
-    return current.copy(
+    return current.withDisplayUnits(
+        matchedUnit, current.distanceUnit, current.velocityUnit
+    ).copy(
         gunType = matchedGunType,
         caliber = matchedCaliber,
         turretIncrement = matchedTurret,
@@ -46,18 +79,8 @@ fun ShootingProfile.applyToCalibration(current: TargetCalibration): TargetCalibr
  * If [hasActiveProfile] is true, preserves rifle-specific turret clicks.
  */
 fun UserSettings.applyToCalibration(current: TargetCalibration, hasActiveProfile: Boolean = false): TargetCalibration {
-    return if (hasActiveProfile) {
-        current.copy(
-            unit = scaleUnit,
-            distanceUnit = distanceUnit,
-            velocityUnit = velocityUnit
-        )
-    } else {
-        current.copy(
-            unit = scaleUnit,
-            distanceUnit = distanceUnit,
-            turretIncrement = turretIncrement,
-            velocityUnit = velocityUnit
-        )
-    }
+    return current.withDisplayUnits(
+        scaleUnit, distanceUnit, velocityUnit,
+        if (hasActiveProfile) current.turretIncrement else turretIncrement
+    )
 }

@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DrillPreset
 import kotlinx.collections.immutable.toImmutableList
 import java.util.Locale
@@ -37,7 +37,7 @@ fun DrillPresetsDialog(
         itemSupportingText = { preset ->
             val defaultPar = preset.defaultParMs
             val parInfo = if (defaultPar != null) {
-                " â€¢ Par: ${String.format(Locale.US, "%.1fs", defaultPar / 1000.0)}" +
+                " • Par: ${String.format(Locale.US, "%.1fs", defaultPar / 1000.0)}" +
                         (preset.targetShots?.let { " ($it shots)" } ?: "")
             } else ""
             "${preset.description}$parInfo"
@@ -57,7 +57,7 @@ fun DrillPresetsDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun DrillPresetsDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         DrillPresetsDialog(
             currentPreset = DrillPreset.BILL_DRILL,
             onSelectPreset = {},
@@ -69,7 +69,7 @@ private fun DrillPresetsDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun DrillPresetsDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         DrillPresetsDialog(
             currentPreset = DrillPreset.EL_PRESIDENTE,
             onSelectPreset = {},

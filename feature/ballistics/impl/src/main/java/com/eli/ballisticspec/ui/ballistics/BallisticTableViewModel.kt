@@ -5,18 +5,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.UiMessageManager
+import com.eli.ballisticspec.core.model.Result
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 
 /**
  * Presentation Orchestrator ViewModel for the Ballistics Trajectory Table feature.
  * Coordinates Tier 1 sub-stateholders ([BallisticTrajectoryCoordinator], [BallisticTransientStateManager],
- * and [UiMessageManager]) into a unified [uiState] stream using standard 3-flow combine.
+ * and [UiMessageManager]) into a unified [uiState] stream with the independent energy display preference.
  */
 class BallisticTableViewModel(
     useCases: BallisticUseCases,
@@ -33,11 +36,13 @@ class BallisticTableViewModel(
     )
 
     val uiState: StateFlow<BallisticTableUiState> = combine(
-        trajectoryCoordinator.trajectoryDataFlow,
+        trajectoryCoordinator.trajectoryOutcomeFlow,
         transientStateManager.transientFlow,
-        messageManager.messages
-    ) { trajectoryData, transient, messages ->
-        if (trajectoryData != null) {
+        messageManager.messages,
+        useCases.observeUserSettings().map { it.unitPreferences.energyUnit }.distinctUntilChanged()
+    ) { attempt, transient, messages, energyUnit ->
+        if (attempt.result is Result.Success) {
+            val trajectoryData = BallisticTrajectoryData(attempt.params, attempt.result.data)
             transientStateManager.syncParams(
                 params = trajectoryData.params,
                 overrides = trajectoryCoordinator.profileOverridesFlow.value
@@ -45,16 +50,17 @@ class BallisticTableViewModel(
             BallisticTableUiState.Success(
                 params = trajectoryData.params,
                 result = trajectoryData.result,
+                energyUnit = energyUnit,
                 selectedColumns = transient.selectedColumns.toImmutableSet(),
                 selectedCorrectionUnit = transient.selectedCorrectionUnit,
                 customDistanceInputText = transient.customDistanceInputText,
                 userMessages = messages.toImmutableList()
             ) as BallisticTableUiState
         } else {
-            BallisticTableUiState.Loading
+            BallisticTableUiState.Error("", attempt.params)
         }
     }
-    .catch { emit(BallisticTableUiState.Error(it.message ?: "Failed to calculate trajectory.")) }
+    .catch { emit(BallisticTableUiState.Error("")) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -103,7 +109,12 @@ class BallisticTableViewModel(
                 }
             }
             is BallisticTableUiAction.RemoveCustomDistance -> {
-                trajectoryCoordinator.removeCustomDistance(action.distance)
+                val representedUnit = when (val current = uiState.value) {
+                    is BallisticTableUiState.Success -> current.result.params.unitSystem
+                    is BallisticTableUiState.Error -> current.params.unitSystem
+                    BallisticTableUiState.Loading -> return
+                }
+                trajectoryCoordinator.removeCustomDistance(action.distance, representedUnit)
             }
             is BallisticTableUiAction.MessageConsumed -> {
                 messageManager.onMessageConsumed(action.messageId)

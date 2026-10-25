@@ -43,7 +43,6 @@
     <string name="direction_right">KANAN</string>
     <string name="direction_left">KIRI</string>
     <string name="label_turret">Turet: %1$s</string>
-
     <!-- Rentetan UI Pensifaran Skop &amp; Turet (ATZ) -->
     <string name="atz_title">PELARASAN DAIL KE SIFAR (ATZ)</string>
     <string name="turret_elevation_title">ELEVASI</string>
@@ -93,7 +92,6 @@
     <string name="cancel">Batal</string>
     <string name="label_target_distance">Jarak Sasaran</string>
     <string name="label_turret_clicks">Kenaikan Turet</string>
-
     <!-- Rentetan UI Jadual Balistik -->
     <string name="ballistic_table_title">Jadual Trajektori Balistik</string>
     <string name="ammo_preset">Pratetap Peluru</string>
@@ -112,7 +110,6 @@
     <string name="enter_custom_distance">Masukkan jarak tersuai</string>
     <string name="invalid_distance_error">Sila masukkan jarak antara 1 dan 2000.</string>
     <string name="back">Kembali</string>
-
     <!-- Nama Enum Setempat -->
     <string name="gun_type_ar15">AR-15 / M4 / M16</string>
     <string name="gun_type_ar10">AR-10 / SR-25 (Platform .308)</string>
@@ -123,35 +120,29 @@
     <string name="gun_type_pcc">Karbina Kaliber Pistol (PCC)</string>
     <string name="gun_type_rimfire">Rimfire .22 LR</string>
     <string name="gun_type_shotgun_slug">Senapang Patah (Slug)</string>
-
     <string name="unit_inches_label">Inci</string>
     <string name="unit_cm_label">Sentimeter</string>
     <string name="unit_yards_label">Ela</string>
     <string name="unit_meters_label">Meter</string>
     <string name="unit_symbol_yds">ela</string>
     <string name="unit_symbol_m">m</string>
-
     <string name="turret_quarter_moa">1/4 MOA</string>
     <string name="turret_half_moa">1/2 MOA</string>
     <string name="turret_eighth_moa">1/8 MOA</string>
     <string name="turret_tenth_mil">0.1 MIL</string>
     <string name="turret_half_tenth_mil">0.05 MIL</string>
-
     <string name="unit_system_metric">Metrik (m / cm)</string>
     <string name="unit_system_imperial">Imperial (ela / inci)</string>
-
     <string name="unit_moa">MOA</string>
     <string name="unit_mil">MIL (MRAD)</string>
     <string name="unit_clicks_moa">Klik 1/4 MOA</string>
     <string name="unit_clicks_mil">Klik 0.1 MIL</string>
-
     <string name="col_distance">Jarak</string>
     <string name="col_elevation">Jatuh</string>
     <string name="col_scope">Skop</string>
     <string name="col_velocity">Kelajuan</string>
     <string name="col_energy">Tenaga</string>
     <string name="col_flight_time">Masa</string>
-
     <string name="ammo_preset_nato_556_m855">5.56 NATO (62gr M855)</string>
     <string name="ammo_preset_nato_556_m193">5.56 NATO (55gr M193)</string>
     <string name="ammo_preset_win_308_m118lr">.308 Win (175gr M118LR)</string>
@@ -161,7 +152,6 @@
     <string name="ammo_preset_creedmoor_65">6.5 Creedmoor (140gr ELD-M)</string>
     <string name="ammo_preset_luger_9mm">9mm Luger (115gr FMJ)</string>
     <string name="ammo_preset_rimfire_22lr">.22 LR (40gr LRN)</string>
-
     <string name="riser_preset_absent">Peninggi: Tiada (0.0\")</string>
     <string name="riser_preset_absent_short">Tiada</string>
     <string name="riser_preset_absolute_cowitness">Absolute Cowitness (+0.20\")</string>
@@ -169,7 +159,6 @@
     <string name="riser_preset_badger_c1">1.70\" Badger C1 (+0.49\")</string>
     <string name="riser_preset_tall_193">1.93\" Lekapan Tinggi (+0.72\")</string>
     <string name="riser_preset_unity_fast">2.26\" Unity FAST (+1.05\")</string>
-
     <!-- Label &amp; Butang UI Tambahan -->
     <string name="label_gun">Senjata</string>
     <string name="label_reference">Rujukan</string>
@@ -315,7 +304,6 @@
     <string name="export_table_title">JADUAL TRAJEKTORI BALISTIK</string>
     <string name="export_setup_title">Persediaan Peluru &amp; Senapang</string>
     <string name="export_footer">Dijana oleh Ballistic Pro Calculator</string>
-
     <!-- Penerangan Kandungan Kebolehcapaian -->
     <string name="cd_undo_back">Buat asal / Kembali</string>
     <string name="cd_toggle_bottom_info">Togol Paparan Maklumat Bawah</string>
@@ -331,48 +319,40 @@
     <string name="scale_canvas_format">%1$s %2$s</string>
     <string name="poa_group_format">POA %1$s</string>
     <string name="es_group_format">[%1$s] ES: %2$.2f MOA</string>
-
     <!-- Rentetan Penerangan Parameter -->
     <string name="exp_gun_type_title">Jenis Senjata</string>
     <string name="exp_gun_type_what">Klasifikasi senjata api yang digunakan untuk analisis sasaran menembak (cth. Karbina AR-15, Pistol, Senapang Bolt-Action Persis, atau Senapang Patah).</string>
-    <string name="exp_gun_type_influence">Menetapkan profil kaliber lalai, metrik sebaran kumpulan yang dijangkakan, dan lalai skala rujukan sasaran mengikut geometri senjata api.</string>
+    <string name="exp_gun_type_influence">Menggunakan nilai lalai kaliber dan turet yang dipratetapkan, menggunakan ketinggian asas alat bidik daripada pratetap senjata api, dan menetapkan semula ketinggian penaik tambahan kepada sifar.</string>
     <string name="exp_gun_type_tips">Pilih AR-15 / Karbina untuk senapang sukan moden atau Pistol untuk pengumpulan sasaran pistol.</string>
-
     <string name="exp_scale_title">Skala Rujukan</string>
     <string name="exp_scale_what">Panjang fizikal yang diketahui pada kertas sasaran anda (cth. petak grid 1.0 inci, kotak 2.5 cm, atau bulatan sasaran 10 cm).</string>
-    <string name="exp_scale_influence">Menentukur nisbah piksel-ke-inci/cm yang tepat pada foto anda, membolehkan pengiraan diameter kumpulan, MOA, dan MRAD yang tepat sehingga sub-milimeter.</string>
+    <string name="exp_scale_influence">Menentukur nisbah piksel-ke-inci/cm pada foto anda untuk pengiraan diameter kumpulan, MOA, dan MRAD. Ketepatan bergantung pada kualiti foto, rujukan penentukuran, dan penandaan titik hentaman.</string>
     <string name="exp_scale_tips">Lukis garis antara dua titik dengan panjang yang diketahui pada grid sasaran anda dan pilih panjang rujukan tepat tersebut.</string>
-
     <string name="exp_riser_title">Ketinggian Peninggi / Lekapan Skop</string>
     <string name="exp_riser_what">Ofset ketinggian garis tengah optik titik merah atau skop anda di atas garis dasar penerima/pejera.</string>
     <string name="exp_riser_influence">Penting untuk pengiraan trajektori ketinggian-di-atas-laras jarak dekat. Menentukan kelegaan mekanikal pada jarak dekat berbanding jarak sifar.</string>
     <string name="exp_riser_tips">Gunakan +0.36\" untuk lekapan standard lower 1/3, +0.72\" untuk lekapan 1.93\", atau +1.05\" untuk lekapan Unity FAST 2.26\".</string>
-
     <string name="exp_caliber_title">Kaliber</string>
     <string name="exp_caliber_what">Diameter peluru untuk projektil yang ditembakkan (cth. 5.56mm / .223, 9mm Luger, .308 Win, 6.5 Creedmoor).</string>
-    <string name="exp_caliber_influence">Menyelaraskan grafik tindanan lubang tembakan fizikal pada imej sasaran anda dan menentukan parameter seretan aerodinamik.</string>
+    <string name="exp_caliber_influence">Memberikan diameter pratetap untuk menentukan saiz penanda tembakan pada imej sasaran. Had saiz paparan boleh menyebabkan penanda berbeza daripada diameter yang ditentukur.</string>
+    <string name="exp_caliber_preset_specs">Pilihan aktif: %1$s\n• Diameter pratetap: %2$.3f in (%3$.2f mm)\n• Tindanan visual: Saiz penanda menggunakan diameter pratetap ini dan tertakluk pada had saiz paparan.</string>
     <string name="exp_caliber_tips">Padankan dengan kaliber tepat yang ditandakan pada kotak peluru anda.</string>
-
     <string name="exp_turret_title">Klik Turet Skop</string>
     <string name="exp_turret_what">Nilai pelarasan sudut bagi 1 klik pada turet elevasi/windage skop atau titik merah anda (cth. 0.1 MIL, 1/4 MOA).</string>
     <string name="exp_turret_influence">Mengira bilangan klik turet tepat yang diperlukan untuk mengalihkan pusat kumpulan tembakan anda ke pusat sasaran.</string>
-    <string name="exp_turret_tips">Periksa penutup turet elevasi skop: 0.1 MIL (1 cm @ 100m) atau 1/4 MOA (0.25\" @ 100 ela).</string>
-
+    <string name="exp_turret_tips">Periksa penutup turet elevasi skop: 0.1 MIL (≈1 cm @ 100m) atau 1/4 MOA (≈0.26\" @ 100 ela).</string>
     <string name="exp_target_dist_title">Jarak Sasaran</string>
     <string name="exp_target_dist_what">Jarak garis penglihatan dari muncung senapang ke kertas sasaran (cth. 100 ela, 300 meter).</string>
     <string name="exp_target_dist_influence">Menyelaraskan sebaran kumpulan sudut (MOA / MRAD) dan mengira kejatuhan trajektori, penyusutan kelajuan, dan masa penerbangan pada jarak jauh.</string>
     <string name="exp_target_dist_tips">Gunakan 100 ela / meter untuk ujian kumpulan senapang persis atau 25-50 ela untuk pensifaran karbina taktikal.</string>
-
     <string name="exp_zero_dist_title">Jarak Sifar</string>
     <string name="exp_zero_dist_what">Jarak di mana titik hentaman peluru bersilang dengan titik sasaran garis penglihatan dengan sifar pembetulan menegak.</string>
     <string name="exp_zero_dist_influence">Menetapkan titik sasaran garis dasar untuk keluk trajektori. Trajektori menunjukkan kenaikan di atas garis penglihatan sebelum jarak sifar dan kejatuhan melepasi jarak tersebut.</string>
     <string name="exp_zero_dist_tips">Sifar 50 ela / 200 ela untuk senapang AR-15 5.56 NATO; sifar 100 ela untuk skop senapang bolt-action persis.</string>
-
     <string name="exp_unit_sys_title">Sistem Unit</string>
     <string name="exp_unit_sys_what">Sistem unit pengukuran yang digunakan dalam aplikasi (Imperial: Ela, Inci, MOA vs Metrik: Meter, Sentimeter, MRAD).</string>
     <string name="exp_unit_sys_influence">Menentukan unit paparan dalam grid data trajektori, paksi carta, metrik output klik, dan kad eksport.</string>
     <string name="exp_unit_sys_tips">Pilih Imperial untuk skop MOA dan jarak Ela, atau Metrik untuk skop MRAD dan jarak Meter.</string>
-
     <string name="exp_ammo_title">Pratetap Trajektori Peluru</string>
     <string name="exp_ammo_what">Profil peluru yang dikonfigurasikan mengandungi jisim projektil, kelajuan muncung, dan pekali balistik G1.</string>
     <string name="exp_ammo_influence">Memacu persamaan penerbangan aerodinamik, keluk kejatuhan trajektori, baki kelajuan, pereputan tenaga, dan pengiraan hanyutan angin.</string>
@@ -392,7 +372,6 @@
     <string name="unit_system_metric_label">Metrik (m, cm, m/s)</string>
     <string name="badge_metric_summary_imperial">%1$s ela · %2$s · %3$s fps</string>
     <string name="badge_metric_summary_metric">%1$s m · %2$s · %3$s m/s</string>
-
     <!-- Rentetan Ciri Tetapan -->
     <string name="settings_title">Tetapan</string>
     <string name="settings_category_appearance">Rupa &amp; Bahasa</string>
@@ -401,15 +380,12 @@
     <string name="settings_category_canvas">Kanvas Sasaran &amp; Gaya Visual</string>
     <string name="settings_category_export">Eksport &amp; Perkongsian</string>
     <string name="settings_category_system">Sistem &amp; Data</string>
-
     <string name="theme_mode_label">Mod Tema</string>
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Cerah</string>
     <string name="theme_dark">Gelap</string>
-
     <string name="language_label">Bahasa</string>
     <string name="cd_select_language">Pilih bahasa aplikasi</string>
-
     <string name="unit_system_global_label">Sistem Unit Global</string>
     <string name="unit_system_global_desc">Tetapkan pratetap unit lalai merentas semua fungsi analisis sasaran</string>
     <string name="unit_system_imperial_desc">Inci, Ela, MOA</string>
@@ -422,34 +398,26 @@
     <string name="unit_meters_with_symbol">Meter (m)</string>
     <string name="unit_fps_with_symbol">Kaki/saat (fps)</string>
     <string name="unit_mps_with_symbol">Meter/saat (m/s)</string>
-
     <string name="scale_unit_override_label">Unit Skala Sasaran</string>
     <string name="distance_unit_override_label">Unit Jarak Sasaran</string>
     <string name="turret_unit_override_label">Unit Klik Skop</string>
     <string name="velocity_unit_override_label">Unit Kelajuan</string>
-
     <string name="hide_inline_metric_buttons_label">Sembunyikan Butang Metrik Skrin Utama</string>
     <string name="hide_inline_metric_buttons_desc">Sembunyikan butang togol unit sebaris pada bar parameter untuk kekalkan skrin utama kemas</string>
-
     <string name="customize_top_bar_label">Sesuaikan Pintasan Bar Atas</string>
     <string name="customize_top_bar_desc">Pilih ikon tindakan yang dipaparkan pada bar atas aplikasi</string>
     <string name="customize_top_bar_dialog_title">Pilih Pintasan Tindakan Bar Atas</string>
     <string name="customize_top_bar_dialog_subtitle">3 pintasan teratas yang dipilih dipaparkan terus pada bar atas; item tambahan dipindahkan ke menu limpahan (⋮).</string>
-
     <string name="impact_marker_style_label">Gaya Visual Penanda Hentaman</string>
     <string name="impact_marker_color_label">Warna Utama Penanda Hentaman</string>
-
     <string name="show_impact_numbers_label">Label Teks &amp; Nombor Titik</string>
     <string name="haptic_feedback_label">Maklum Balas Sentuhan Getaran Haptik</string>
     <string name="auto_magnifier_label">Kanta Pembesar Automatik semasa Seret</string>
-
     <string name="include_export_summary_label">Sertakan Kad Ringkasan pada Imej Dieksport</string>
     <string name="include_export_summary_desc">Lampirkan pengepala ringkasan senapang &amp; kumpulan di bahagian atas gambar sasaran dikongsi</string>
-
     <string name="btn_reset_defaults">Tetapkan Semula Semua Tetapan ke Lalai</string>
     <string name="reset_defaults_dialog_title">Tetapkan Semula Semua Tetapan?</string>
     <string name="reset_defaults_dialog_msg">Ini akan memulihkan semua keutamaan (tema, unit, item bar atas dan pilihan kanvas) ke lalai kilang.</string>
-
     <string name="language_picker_sheet_title">Bahasa Aplikasi</string>
     <string name="language_picker_sheet_subtitle">Pilih bahasa aplikasi pilihan anda</string>
     <string name="language_search_hint">Cari bahasa, negara atau kod…</string>
@@ -657,7 +625,7 @@
     <string name="shot_timer_hf_c_hits">Zon C (%1$d mata)</string>
     <string name="shot_timer_hf_d_hits">Zon D (%1$d mata)</string>
     <string name="shot_timer_hf_misses">Tersasar (-10 mata)</string>
-    <string name="shot_timer_hf_no_shoots">Jangan Tembak (-10 mata)</string>
+    <string name="shot_timer_hf_no_shoots">Sasaran Larangan / No-Shoot (-10 mata)</string>
     <string name="shot_timer_hf_procedurals">Pelanggaran Prosedur (-10 mata)</string>
     <string name="shot_timer_hf_points">Jumlah Skor: %1$d mata</string>
     <string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>
@@ -682,8 +650,6 @@
     <string name="menu_hit_factor">Pemarkahan Hit Factor</string>
     <string name="hit_factor_title">Pemarkahan Hit Factor</string>
     <string name="hit_factor_description">Kalkulator pemarkahan menembak praktikal &amp; titik pulang modal taktikal IPSC &amp; USPSA</string>
-
-
     <!-- Two-Level Sniper Precision Zeroing Strings -->
     <string name="section_sniper_zeroing">Sniper Precision Zeroing</string>
     <string name="zeroing_level_label">Zeroing Level</string>
@@ -752,7 +718,6 @@
     <string name="mv_temp_remove_node">Remove Node</string>
     <string name="mv_temp_temp_label">Temp</string>
     <string name="mv_temp_velocity_label">Velocity</string>
-
     <!-- Gyroscopic Stability (Sg) & Rifling Strings -->
     <string name="stability_title">Gyroscopic Stability (Sg)</string>
     <string name="stability_optimal">Optimal (Sg &gt;= 1.50)</string>
@@ -763,13 +728,11 @@
     <string name="twist_direction_label">Twist Direction</string>
     <string name="twist_right_hand">Right-Hand (RH)</string>
     <string name="twist_left_hand">Left-Hand (LH)</string>
-
     <!-- Sight Scale Factor & Zero Offsets -->
     <string name="ssf_elevation_label">SSF Elevation</string>
     <string name="ssf_windage_label">SSF Windage</string>
     <string name="zero_height_label">Zero Height Offset</string>
     <string name="zero_offset_label">Zero Windage Offset</string>
-
     <!-- 11-Dimension Unit Matrix & Formatting Strings -->
     <string name="unit_bullet_weight">Bullet Weight</string>
     <string name="unit_temperature">Temperature</string>
@@ -782,11 +745,11 @@
     <string name="unit_wind_ref_dof">Direction of Fire</string>
     <string name="unit_wind_ref_clock">Clock Face</string>
     <string name="unit_target_designation">Target Designation</string>
-    <string name="unit_target_des_alpha">Alpha (T1, T2â€¦)</string>
-    <string name="unit_target_des_numeric">Numeric (1, 2â€¦)</string>
+    <string name="unit_target_des_alpha">Alpha (T1, T2…)</string>
+    <string name="unit_target_des_numeric">Numeric (1, 2…)</string>
     <string name="hud_callout_format_title">HUD &amp; Hold Callout Format</string>
     <string name="hud_hold_style_label">Hold Direction Style</string>
-    <string name="hud_hold_style_arrows">Arrows (â–² 5.2, â—„ 1.5)</string>
+    <string name="hud_hold_style_arrows">Arrows (▲ 5.2, ◄ 1.5)</string>
     <string name="hud_hold_style_letters">Letters (5.2 U, 1.5 L)</string>
     <string name="hud_hold_style_plus_minus">Plus / Minus (+5.2, -1.5)</string>
     <string name="hud_hold_precision_label">Hold Precision</string>
@@ -797,4 +760,344 @@
     <string name="chrono_use_average">USE AVERAGE</string>
     <string name="edope_export_nfc">Write to E-Dope NFC</string>
     <string name="voice_announce_shot_velocity">Voice Announce Velocity</string>
+    <string name="sniper_solution_unavailable">Firing Solution Unavailable</string>
+    <!-- W08 modeled variance summary: additive new keys only -->
+    <string name="wez_variance_primary_caption">Sumber varians model terbesar</string>
+    <string name="wez_variance_horizontal_caption">Varians mendatar model</string>
+    <string name="wez_variance_vertical_caption">Komponen varians menegak yang dipaparkan</string>
+    <string name="wez_variance_wind">Angin</string>
+    <string name="wez_variance_cant">Kecondongan sisi</string>
+    <string name="wez_variance_precision">Ketepatan senapang</string>
+    <string name="wez_variance_azimuth">Azimut</string>
+    <string name="wez_variance_range">Jarak</string>
+    <string name="wez_variance_muzzle_velocity">Halaju muncung</string>
+    <string name="wez_variance_drag">Seretan</string>
+    <string name="wez_variance_temperature">Suhu</string>
+    <string name="wez_variance_pressure">Tekanan</string>
+    <string name="wez_variance_inclination">Sudut dongakan</string>
+    <string name="wez_variance_none">Tiada</string>
+    <string name="wez_variance_wind_angle_note">Ketidakpastian sudut angin tidak disampel.</string>
+    <string name="wez_variance_vertical_cant_note">Kecondongan sisi menyumbang kepada jumlah varians menegak, tetapi tiada komponen dipaparkan. Jumlah komponen yang dipaparkan mungkin kurang daripada 100 peratus.</string>
+    <string name="wez_variance_fixed_bias_note">Bias klik tetap dikecualikan daripada varians.</string>
+    <!-- End W08 modeled variance summary -->
+    <string name="shot_timer_permission_title">Akses mikrofon</string>
+    <string name="shot_timer_permission_rationale">Pemasa tembakan menggunakan mikrofon untuk mengesan tembakan dan menguji kepekaan. Benarkan akses untuk meneruskan.</string>
+    <string name="shot_timer_permission_settings">Akses mikrofon disekat. Dayakan kebenaran mikrofon untuk BallisticSpec dalam tetapan sistem, kemudian cuba lagi.</string>
+    <string name="shot_timer_permission_open_settings">Buka tetapan</string>
+    <string name="shot_timer_recording_start_failed">Rakaman mikrofon tidak dapat dimulakan. Cuba lagi.</string>
+    <string name="shot_timer_recording_interrupted">Rakaman mikrofon terhenti secara tidak dijangka. Cuba lagi.</string>
+    <string name="mv_temp_node_readout_format">%1$s: %2$s | %3$s: %4$s</string>
+    <string name="shot_timer_profile_mass_format">%1$s • %2$s</string>
+    <string name="sniper_da_tool_title">Alat altitud ketumpatan (DA)</string>
+    <string name="sniper_da_density_altitude_label">Altitud ketumpatan</string>
+    <string name="sniper_da_ambient_temperature_label">Suhu persekitaran</string>
+    <string name="sniper_da_apply_to_environment">Gunakan pada persekitaran</string>
+    <string name="sniper_da_error_invalid_input">Laraskan peluncur altitud ketumpatan dan suhu sebelum menggunakan nilai.</string>
+    <string name="sniper_da_error_unsupported_combination">Gabungan ini berada di luar julat tekanan yang disokong. Laraskan altitud ketumpatan atau suhu.</string>
+    <string name="sniper_da_error_invalid_humidity">Kelembapan semasa tidak sah. Altitud ketumpatan tidak dapat digunakan.</string>
+    <string name="menu_sniper_mode">"Mod Penembak Tepat"</string>
+    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="export_preset_format">"Pratetap: %1$s"</string>
+    <string name="export_system_format">"Sistem: %1$s"</string>
+    <string name="export_zero_velocity_format">"Jarak sifar: %1$s  ·  V0: %2$s | BC: %3$s"</string>
+    <string name="export_sight_riser_format">"Ketinggian pejera: %1$s  ·  Penaik: %2$s"</string>
+    <string name="export_value_unavailable">"Tidak tersedia"</string>
+    <string name="shot_timer_report_title">"🎯 BallisticSpec Laporan Pemasa Tembakan"</string>
+    <string name="shot_timer_report_firearm_format">"Senjata api: %1$s"</string>
+    <string name="shot_timer_report_summary_format">"Jumlah Masa: %1$s | TEMBAKAN: %2$d"</string>
+    <string name="shot_timer_report_draw_format">"Masa cabutan (tembakan pertama): %1$s"</string>
+    <string name="shot_timer_report_split_summary_format">"SELANG TERBAIK: %1$s | PURATA SELANG: %2$s"</string>
+    <string name="shot_timer_report_shot_line_format">"%1$s: %2$s -&gt; Jumlah: %3$s%4$s"</string>
+    <string name="shot_timer_share_drill_title">"Kongsi Latihan Menembak"</string>
+    <string name="shot_timer_badge_first">"Pertama"</string>
+    <string name="shot_timer_total_overtime_format">"%1$.2fs (+%2$.2fs Lebih)"</string>
+    <string name="shot_timer_total_grace_format">"%1$.2fs (+%2$.2fs Tempoh ihsan)"</string>
+    <string name="target_zero_report_title_format">"BallisticSpec Laporan Pelarasan Sifar Sasaran: %1$s (%2$d tembakan)"</string>
+    <string name="target_zero_report_range_turret_format">"%1$s: %2$d %3$s | %4$s"</string>
+    <string name="target_zero_report_dial_format">"%1$s: %2$s %3$s (%4$s)"</string>
+    <string name="target_zero_report_spread_format">"Sebaran Maksimum: %1$s (%2$s)"</string>
+    <string name="target_turret_increment_explanation_format">"%1$s / klik • %2$s @ %3$s"</string>
+    <string name="sniper_default_profile">Lalai .308 Win</string>
+    <string name="sniper_simulate_shot_cd">Simulasi tembakan</string>
+    <string name="sniper_hud_title">HUD taktikal penembak tepat</string>
+    <string name="sniper_navigation_menu_cd">Menu - HUD taktikal penembak tepat</string>
+    <string name="sniper_toggle_night_vision_cd">Tukar mod penglihatan malam</string>
+    <string name="sniper_sensors_weather_cd">Penderia dan cuaca</string>
+    <string name="sniper_mission_tools_cd">Alat misi taktikal</string>
+    <string name="sniper_collapse_viewer_cd">Runtuhkan paparan</string>
+    <string name="sniper_expand_viewer_cd">Buka skrin penuh</string>
+    <string name="sniper_mode_reticle">Retikel</string>
+    <string name="sniper_mode_turrets">Turet pelarasan</string>
+    <string name="sniper_mode_table">Jadual</string>
+    <string name="sniper_range_prefix">"JARAK: "</string>
+    <string name="sniper_direct_keypad_input_cd">Input terus pad kekunci</string>
+    <string name="sniper_target_range_tab">JARAK</string>
+    <string name="sniper_wind_environment_tab">Persekitaran angin</string>
+    <string name="sniper_direction_up_short">A</string>
+    <string name="sniper_direction_down_short">B</string>
+    <string name="sniper_direction_left_short">K</string>
+    <string name="sniper_direction_right_short">K</string>
+    <string name="sniper_wind_bracket_title">Julat angin</string>
+    <string name="sniper_dial_clicks_format">Laras: %1$s %2$d clk</string>
+    <string name="sniper_gust_clicks_format">Tiupan: %1$s %2$d clk</string>
+    <string name="sniper_flight_time_format">TOF: %1$s</string>
+    <string name="sniper_velocity_format">VEL: %1$s</string>
+    <string name="sniper_energy_format">ENG: %1$s</string>
+    <string name="sniper_drop_format">Penurunan: %1$s (%2$s)</string>
+    <string name="sniper_apex_format">Puncak: %1$s</string>
+    <string name="sniper_danger_format">Bahaya: %1$s</string>
+    <string name="sniper_spin_format">Putaran: %1$s MIL</string>
+    <string name="sniper_coriolis_format">Coriolis: %1$s MIL</string>
+    <string name="sniper_lead_format">Dahulu: %1$s MIL</string>
+    <string name="sniper_turret_cockpit_title">Turet pelarasan - Cockpit</string>
+    <string name="sniper_turret_increment_clicks_format">%1$s Klik</string>
+    <string name="sniper_turret_drop_format">%1$s penurunan</string>
+    <string name="sniper_turret_gust_clicks_format">TIUPAN: %1$s %2$d clk</string>
+    <string name="sniper_turret_hold_format">Pampasan bidikan: %1$s %2$s</string>
+    <string name="sniper_turrets_all_dialed">Semua turet dilaras</string>
+    <string name="sniper_turrets_ready">Sedia untuk dilaras</string>
+    <string name="sniper_turrets_reset">Tetapkan semula turet</string>
+    <string name="sniper_turret_clicks_short">CLK</string>
+    <string name="sniper_turret_dialed">LARAS ✓</string>
+    <string name="sniper_turret_tap_dialed">Tandakan telah dilaras</string>
+    <string name="sniper_pause_stage_timer_cd">Jeda pemasa peringkat</string>
+    <string name="sniper_start_stage_timer_cd">Mula pemasa peringkat</string>
+    <string name="sniper_reset_stage_timer_cd">Tetapkan semula pemasa peringkat</string>
+    <string name="sniper_transonic_title_format">SEMPADAN TRANSONIK • Mach %1$s</string>
+    <string name="sniper_transonic_description">Risiko ketidakstabilan: anjakan pusat tekanan dan gelombang kejutan</string>
+    <string name="sniper_subsonic_title_format">PENERBANGAN SUBSONIK • Mach %1$s</string>
+    <string name="sniper_subsonic_description">Kejatuhan peluru teruk dan pesongan angin lintang melampau</string>
+    <string name="sniper_wind_title">Persekitaran angin</string>
+    <string name="sniper_wind_compass">KOMPAS</string>
+    <string name="sniper_wind_bore">PAKSI LARAS</string>
+    <string name="sniper_wind_locked">Dikunci</string>
+    <string name="sniper_wind_free">Bebas</string>
+    <string name="sniper_wind_headwind">12:00 Angin hadapan</string>
+    <string name="sniper_wind_tailwind">6:00 Angin belakang</string>
+    <string name="sniper_wind_crosswind_right_to_left">3:00 Angin lintang penuh (R-&gt;L)</string>
+    <string name="sniper_wind_crosswind_left_to_right">9:00 Angin lintang penuh (L-&gt;R)</string>
+    <string name="sniper_wind_right_oblique_format">%1$d:00 Serong dari kanan</string>
+    <string name="sniper_wind_left_oblique_format">%1$d:00 Serong dari kiri</string>
+    <string name="sniper_wind_speed_label">Kelajuan (Purata / Tiupan)</string>
+    <string name="sniper_wind_speed_gust_format">%1$s %2$s (Tiupan: %3$s)</string>
+    <string name="sniper_atmosphere_sensor_title">Kawalan atmosfera dan penderia</string>
+    <string name="sniper_sensor_manual">MANUAL</string>
+    <string name="sniper_sensor_live">LANGSUNG</string>
+    <string name="sniper_sensor_estimated">ANGGARAN</string>
+    <string name="sniper_sensor_manual_detail">Penggantian manual aktif</string>
+    <string name="sniper_sensor_live_detail">Barometer perkakasan aktif</string>
+    <string name="sniper_sensor_estimated_detail">Sandaran model piawai ISA</string>
+    <string name="sniper_sensor_unlock">Buka kunci penderia</string>
+    <string name="sniper_sensor_lock">Kunci penderia</string>
+    <string name="sniper_atmosphere_section">ATMOSFERA &amp; DA</string>
+    <string name="sniper_density_altitude_readout_format">Ketinggian Ketumpatan (DA): %1$s</string>
+    <string name="sniper_da_tool_button">Alat DA</string>
+    <string name="sniper_rifle_attitude_section">SIKAP DAN KECONDONGAN SENAPANG</string>
+    <string name="sniper_look_angle_label">Sudut bidikan (kecondongan)</string>
+    <string name="sniper_rifle_cant_label">Sikap dan kecondongan senapang (Cant)</string>
+    <string name="sniper_engagement_azimuth_label">Engagement Azimuth</string>
+    <string name="sniper_target_optic_section">DINAMIK SASARAN DAN OPTIK</string>
+    <string name="sniper_moving_target_speed_label">Kelajuan sasaran bergerak</string>
+    <string name="sniper_optic_magnification_label">Pembesaran optik</string>
+    <string name="sniper_cardinal_north_short">U</string>
+    <string name="sniper_cardinal_east_short">T</string>
+    <string name="sniper_cardinal_south_short">S</string>
+    <string name="sniper_cardinal_west_short">B</string>
+    <string name="sniper_cardinal_heading_format">%1$s (%2$d°)</string>
+    <string name="sniper_weather_querying">Menanyakan Open-Meteo…</string>
+    <string name="sniper_weather_sync">Segerakkan cuaca dalam talian (Open-Meteo)</string>
+    <string name="sniper_source_sensor">PENDERIA</string>
+    <string name="sniper_source_da_tool">ALAT DA</string>
+    <string name="sniper_weather_error_no_connection">Tiada sambungan internet</string>
+    <string name="sniper_weather_error_timeout">Pengambilan cuaca tamat masa</string>
+    <string name="sniper_weather_error_generic">Gagal menyegerakkan cuaca</string>
+    <string name="match_add_button">Tambah</string>
+    <string name="match_add_stage_button">Tambah Peringkat</string>
+    <string name="match_add_stage_title">Tambah Peringkat</string>
+    <string name="match_add_target_button">Tambah Sasaran</string>
+    <string name="match_add_target_title">Tambah Sasaran</string>
+    <string name="match_azimuth_label">Azimut</string>
+    <string name="match_azimuth_range_error">Azimut mestilah antara 0° dan 360°</string>
+    <string name="match_azimuth_required_error">Azimut diperlukan</string>
+    <string name="match_create_button">Cipta</string>
+    <string name="match_create_first_button">Cipta Perlawanan Pertama</string>
+    <string name="match_create_match_title">Cipta Perlawanan Baharu</string>
+    <string name="match_default_dope_card_name">Kad DOPE</string>
+    <string name="match_delete_match_cd">Padam Perlawanan</string>
+    <string name="match_delete_stage_cd">Padam Peringkat</string>
+    <string name="match_delete_target_cd">Padam entri sasaran</string>
+    <string name="match_distance_meters_label">Jarak (meter)</string>
+    <string name="match_distance_range_format">Jarak mestilah antara 1 dan 5000 %1$s</string>
+    <string name="match_distance_required_error">Jarak diperlukan</string>
+    <string name="match_distance_yards_label">Jarak (ela)</string>
+    <string name="match_empty_description">Cipta perlawanan PRS atau NRL berbilang peringkat untuk membina kad DOPE, mengurus urutan sasaran dan berkongsi rancangan melalui kod QR.</string>
+    <string name="match_empty_title">Tiada Perlawanan Dicipta</string>
+    <string name="match_export_failed_format">Gagal mengeksport perlawanan: %1$s</string>
+    <string name="match_export_qr_button">Eksport QR</string>
+    <string name="match_import_button">Import</string>
+    <string name="match_import_code_label">Kod Perlawanan</string>
+    <string name="match_import_dialog_title">Import Perlawanan</string>
+    <string name="match_import_instructions">Tampal kod BSPEC1: daripada kod QR yang dikongsi atau eksport untuk mengimport keseluruhan rancangan perlawanan:</string>
+    <string name="match_import_invalid_format">Kod QR atau format perlawanan tidak sah: %1$s</string>
+    <string name="match_import_prefix_error">Kod mesti bermula dengan BSPEC1:</string>
+    <string name="match_import_qr_cd">Import Perlawanan melalui QR/Kod</string>
+    <string name="match_import_success_format">Perlawanan diimport: %1$s</string>
+    <string name="match_incline_label">Kecondongan</string>
+    <string name="match_incline_range_error">Kecondongan mestilah antara -89° dan 89°</string>
+    <string name="match_incline_required_error">Kecondongan diperlukan</string>
+    <string name="match_invalid_number_error">Nombor tidak sah</string>
+    <string name="match_name_empty_error">Nama perlawanan tidak boleh kosong</string>
+    <string name="match_name_label">Nama Perlawanan / Sektor</string>
+    <string name="match_name_placeholder">cth. Kejohanan Serantau PRS 2026</string>
+    <string name="match_new_match_cd">Perlawanan Baharu</string>
+    <string name="match_no_targets_in_card">Tiada sasaran dalam kad ini. Ketik \"Tambah Sasaran\" untuk menambah sasaran.</string>
+    <string name="match_qr_clipboard_label">Kod QR Perlawanan</string>
+    <string name="match_qr_copy_button">Salin Kod</string>
+    <string name="match_qr_dialog_title">Kod QR Perlawanan</string>
+    <string name="match_qr_instructions">Imbas kod QR ini daripada peranti lain dengan BallisticSpec untuk memuatkan rancangan perlawanan ini serta-merta.</string>
+    <string name="match_stage_collapse_cd">Runtuhkan</string>
+    <string name="match_stage_description_label">Penerangan Peringkat / Prop</string>
+    <string name="match_stage_description_placeholder">cth. 5 kedudukan, 2 tembakan setiap satu pada 450m dan 600m</string>
+    <string name="match_stage_engage_button">Tembak</string>
+    <string name="match_stage_expand_cd">Kembangkan</string>
+    <string name="match_stage_name_empty_error">Nama peringkat tidak boleh kosong</string>
+    <string name="match_stage_name_label">Nama Peringkat</string>
+    <string name="match_stage_name_placeholder">cth. Peringkat 1: Bumbung</string>
+    <string name="match_stage_time_targets_format">Had Masa: %1$ds · %2$d sasaran</string>
+    <string name="match_stages_programmed_format">%1$d peringkat diprogramkan</string>
+    <string name="match_suggested_stage_format">Peringkat %1$d</string>
+    <string name="match_suggested_target_format">Sasaran %1$s</string>
+    <string name="match_target_empty_error">Label sasaran tidak boleh kosong</string>
+    <string name="match_target_label">Label / Jenis Sasaran</string>
+    <string name="match_target_placeholder">cth. Sasaran A (Gong 12\")</string>
+    <string name="match_time_limit_label">Had Masa</string>
+    <string name="match_time_limit_range_error">Had masa mestilah antara 1 dan 3600 saat</string>
+    <string name="match_time_limit_required_error">Had masa diperlukan</string>
+    <string name="match_wind_optional_placeholder">Pilihan</string>
+    <string name="match_wind_range_error">Angin mestilah antara 0 dan 50 m/s</string>
+    <string name="milling_decrease_subtension_cd">Kurangkan subtensi</string>
+    <string name="milling_dimensions_format">Tinggi: %1$s cm (%2$s\") | Lebar: %3$s cm</string>
+    <string name="milling_engage_range">Jarak tembakan</string>
+    <string name="milling_estimated_distance">ANGGARAN JARAK SASARAN</string>
+    <string name="milling_increase_subtension_cd">Tambah subtensi</string>
+    <string name="milling_measured_subtension">Subtensi retikel terukur:</string>
+    <string name="milling_preset_gong_10">Gong keluli 10\"</string>
+    <string name="milling_preset_gong_12">Gong keluli 12\"</string>
+    <string name="milling_preset_ipsc_a">Torso IPSC Zon A</string>
+    <string name="milling_preset_ipsc_full">Siluet penuh IPSC</string>
+    <string name="milling_preset_nato_e">Siluet NATO Jenis E</string>
+    <string name="milling_preset_tank_trap">Plat halangan kereta kebal PRS</string>
+    <string name="milling_select_dimensions">Pilih dimensi sasaran yang diketahui:</string>
+    <string name="milling_target_height">Tinggi sasaran (cm)</string>
+    <string name="mirage_boiling_foliage">Tenang sepenuhnya atau angin selari dengan garis pandang (jam 12/6).</string>
+    <string name="mirage_boiling_optical">Gelombang haba mendidih tegak ke atas tanpa hanyutan sisi.</string>
+    <string name="mirage_boiling_title">Logamaya mendidih (tiada nilai angin)</string>
+    <string name="mirage_diagonal_foliage">Daun dan ranting kecil sentiasa bergerak; bendera angin layu.</string>
+    <string name="mirage_diagonal_optical">Gelombang mengalir mantap pada sudut ~45° merentasi sasaran.</string>
+    <string name="mirage_diagonal_title">Pepenjuru pantas (sudut gelombang ~45°)</string>
+    <string name="mirage_foliage_format">Tumbuh-tumbuhan: %1$s</string>
+    <string name="mirage_horizontal_foliage">Dahan kecil bergerak; habuk naik; bendera terbentang.</string>
+    <string name="mirage_horizontal_optical">Gelombang merata hampir selari dengan tanah seperti air mengalir.</string>
+    <string name="mirage_horizontal_title">Aliran rata (mendatar)</string>
+    <string name="mirage_light_foliage">Bayu lembut terasa di muka; daun berdesir perlahan.</string>
+    <string name="mirage_light_optical">Gelombang condong ketara pada sudut ~60° dari garis mendatar.</string>
+    <string name="mirage_light_title">Kecondongan lembut (sudut gelombang ~60°)</string>
+    <string name="mirage_optical_format">Optik: %1$s</string>
+    <string name="mirage_washout_foliage">Dahan besar bergoyang; angin berdesing di telinga; payung sukar dipegang.</string>
+    <string name="mirage_washout_optical">Logamaya optik lenyap sepenuhnya akibat pergolakan udara.</string>
+    <string name="mirage_washout_title">Penyingkiran bergelora (logamaya lenyap)</string>
+    <string name="moving_target_apply_lead">Gunakan bidikan hadapan sasaran</string>
+    <string name="moving_target_estimated_speed">ANGGARAN KELAJUAN SASARAN</string>
+    <string name="moving_target_instructions">Jejak sasaran bergerak merentasi tanda retikel. Mulakan bila menyentuh tanda pertama, henti di tanda kedua.</string>
+    <string name="moving_target_observed_subtension">Subtensi diperhatikan</string>
+    <string name="range_add">Tambah</string>
+    <string name="range_add_stage_title">Tambah peringkat sasaran</string>
+    <string name="range_add_target">Tambah sasaran</string>
+    <string name="range_apply_distance">Gunakan jarak</string>
+    <string name="range_delete_target_cd">Padam sasaran</string>
+    <string name="range_direct_entry_format">Kemasukan jarak terus (%1$s)</string>
+    <string name="range_distance_label_format">Jarak (%1$s)</string>
+    <string name="range_elevation">ELEV</string>
+    <string name="range_empty_description">Tambah sehingga 10 sasaran untuk DOPE peringkat perlawanan / taktikal pantas</string>
+    <string name="range_key_backspace_cd">Backspace</string>
+    <string name="range_key_clear">PADAM</string>
+    <string name="range_look_angle">Sudut dongak / condong (darjah)</string>
+    <string name="range_matrix_title_format">Matriks pertembungan sasaran (%1$d/10)</string>
+    <string name="range_no_targets">Tiada sasaran diprogramkan</string>
+    <string name="range_target_name">Nama sasaran (cth. T1, Alpha)</string>
+    <string name="range_wind">ANGIN</string>
+    <string name="reticle_chooser_title">Pilih retikel skop</string>
+    <string name="reticle_elements_format">%1$s · %2$d elemen</string>
+    <string name="tools_da_description">Kira tekanan stesen sebenar daripada density altitude dan suhu</string>
+    <string name="tools_illumination_format">Mod: %1$s (%2$s / %3$s / %4$s)</string>
+    <string name="tools_illumination_green">Hijau</string>
+    <string name="tools_illumination_red">Merah</string>
+    <string name="tools_illumination_title">Tukar pencahayaan retikel</string>
+    <string name="tools_milling_description">Anggaran jarak optik nisbah mil pada retikel untuk sasaran saiz diketahui</string>
+    <string name="tools_milling_title">Pengukuran jarak optik retikel</string>
+    <string name="tools_mirage_description">Anggar kelajuan angin lintang daripada logamaya dan tumbuhan</string>
+    <string name="tools_mirage_title">Panduan angin dari logamaya dan tumbuhan</string>
+    <string name="tools_moving_description">Kalkulator kelajuan sasaran bergerak menggunakan jam randik pada retikel</string>
+    <string name="tools_moving_title">Penganggar kelajuan sasaran bergerak</string>
+    <string name="tools_reticle_description">Tukar antara Mil-Dot, Christmas Tree, skala MOA dan BDC</string>
+    <string name="tools_reticle_title">Pilih corak retikel</string>
+    <string name="tools_stop">BERHENTI</string>
+    <string name="tools_title">Alat misi taktikal</string>
+    <string name="tools_truing_description">Kalibrasi kelajuan sebenar atau BC berdasarkan kejatuhan peluru diperhatikan</string>
+    <string name="tools_truing_title">Pengesahan trajektori (Truing)</string>
+    <string name="tools_wez_description">Kebarangkalian kenaan statistik WEZ daripada 1,000 larian Monte Carlo</string>
+    <string name="tools_wez_title">Simulasi WEZ Monte Carlo</string>
+    <string name="truing_actual_elevation">Ketinggian sebenar dilaraskan untuk mengenai tengah:</string>
+    <string name="truing_apply_profile">Gunakan pada profil</string>
+    <string name="truing_apply_session">Gunakan pada sesi</string>
+    <string name="truing_baseline_bc_format">BC asas: %1$s (%2$s)</string>
+    <string name="truing_baseline_velocity_format">Asas: %1$s FPS (pelarasan %2$s FPS)</string>
+    <string name="truing_bc_description">Menentukur pekali aerodinamik berdasarkan kejatuhan peluru pada jarak transonik (700m+).</string>
+    <string name="truing_bc_mode">BC sebenar (seretan)</string>
+    <string name="truing_calculate">Kira penentukuran</string>
+    <string name="truing_calculating">Mengira penentukuran...</string>
+    <string name="truing_calibrated_bc">BC DITENTUKUR</string>
+    <string name="truing_calibrated_velocity">KELAJUAN DITENTUKUR</string>
+    <string name="truing_clicks_format">%1$d klik</string>
+    <string name="truing_converged_cd">Tertumpu</string>
+    <string name="truing_decrease_clicks_cd">Kurangkan klik</string>
+    <string name="truing_increase_clicks_cd">Tambah klik</string>
+    <string name="truing_simulated_elevation_format">Ketinggian simulasi pada sasaran: %1$s MIL</string>
+    <string name="truing_target_distance">Jarak sasaran (meter)</string>
+    <string name="truing_velocity_description">Menentukur kelajuan laras berdasarkan kejatuhan peluru pada jarak sederhana supersonik (300 - 600m).</string>
+    <string name="truing_velocity_mode">Kelajuan sebenar (V0)</string>
+    <string name="wez_aspect_angle">Sudut Aspek Sasaran</string>
+    <string name="wez_bc_sd">Sisihan Piawai BC / Seretan Peluru</string>
+    <string name="wez_click_bias">Pincang Potongan Klik Turet</string>
+    <string name="wez_confidence_custom">TERSUSUN</string>
+    <string name="wez_confidence_high">TINGGI</string>
+    <string name="wez_confidence_low">RENDAH</string>
+    <string name="wez_confidence_medium">SEDERHANA</string>
+    <string name="wez_confidence_title">PRASET KEBOLEHPERCAYAAN MEDAN</string>
+    <string name="wez_ellipses_title_format">Penyebaran 2D &amp; Elips Keyakinan %1$s</string>
+    <string name="wez_hit_probability_format">Kebarangkalian Kena: %1$s</string>
+    <string name="wez_horizontal_pareto_tab">H-Pareto</string>
+    <string name="wez_muzzle_velocity_sd">Sisihan Piawai Kelajuan Muncung</string>
+    <string name="wez_pass_count">1,000 SIMULASI</string>
+    <string name="wez_range_error_sd">Sisihan Piawai Ralat Jarak</string>
+    <string name="wez_rifle_precision">Ketepatan Mekanikal Senapang</string>
+    <string name="wez_run_simulation">Jalankan 1,000 Tembakan Monte Carlo WEZ</string>
+    <string name="wez_scatter_tab">Penyebaran</string>
+    <string name="wez_sheet_title">Zon Penggunaan Senjata (WEZ)</string>
+    <string name="wez_silhouette_coyote">Kawasan Vital Koyote (6\")</string>
+    <string name="wez_silhouette_elk">Kawasan Vital Elk (15\")</string>
+    <string name="wez_silhouette_gong_12">Gong Keluli 12\"</string>
+    <string name="wez_silhouette_ipsc_a">Zon A IPSC</string>
+    <string name="wez_silhouette_ipsc_full">Siluet Penuh IPSC</string>
+    <string name="wez_silhouette_nato_e">Torso Jenis E NATO</string>
+    <string name="wez_silhouette_title">SILUET &amp; SUDUT SASARAN</string>
+    <string name="wez_silhouette_whitetail">Kawasan Vital Rusa (10\")</string>
+    <string name="wez_terrain_clutter">Serakan Bentuk Bumi LRF (Bimodal)</string>
+    <string name="wez_uncertainty_title">MARGIN KETIDAKPASTIAN MEDAN</string>
+    <string name="wez_vertical_pareto_tab">V-Pareto</string>
+    <string name="wez_wind_speed_uncertainty">Ketidakpastian Kelajuan Angin</string>
+    <string name="wez_yaw_format">%1$d° (Yaw)</string>
+    <string name="sniper_reticle_impact">Titik Impak</string>
+    <string name="sniper_reticle_silhouette">Siluet</string>
+    <string name="sniper_reticle_illumination_format">Pencahayaan: %1$s</string>
 </resources>

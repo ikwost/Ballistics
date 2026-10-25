@@ -1,99 +1,112 @@
 package com.eli.ballisticspec.data.database
 
-import androidx.sqlite.db.SupportSQLiteDatabase
-import io.mockk.every
-import io.mockk.mockk
-import io.mockk.verify
-import android.database.Cursor
-import org.junit.Assert.assertNotNull
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import androidx.test.core.app.ApplicationProvider
+import com.eli.ballisticspec.core.model.Result
+import com.eli.ballisticspec.core.model.ShootingProfile
+import com.eli.ballisticspec.data.repository.OfflineFirstTargetRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.SQLiteMode
+import java.io.File
+import java.util.UUID
 
+/** Pre-release policy tests, not recovery tests for historical exported schemas. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+@SQLiteMode(SQLiteMode.Mode.NATIVE)
 class TargetDatabaseMigrationTest {
+    private val context: Context get() = ApplicationProvider.getApplicationContext()
+    private val saved = ShootingProfile(
+        id = "baseline", title = "Baseline", distanceYards = 91.25f,
+        caliberName = "CAL_308_WIN", unitSymbol = "CENTIMETERS",
+        turretIncrementName = "MIL_TENTH", rifleName = "Rifle", bulletGrain = "175.5",
+        velocityFps = "00812.750", distanceUnitName = "METERS",
+        velocityUnitName = "METERS_PER_SECOND", timestampEpochMillis = 1234,
+        notes = "preserve current baseline"
+    )
 
-    @Test
-    fun `migration 8 to 9 adds velocityUnitName column when missing`() {
-        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
-        val cursor = mockk<Cursor>(relaxed = true)
-
-        // Mock cursor where velocityUnitName is NOT present
-        every { db.query("PRAGMA table_info(`target_analyses`)") } returns cursor
-        every { cursor.getColumnIndex("name") } returns 1
-        every { cursor.moveToNext() } returnsMany listOf(true, true, false)
-        every { cursor.getString(1) } returnsMany listOf("id", "title")
-
-        TargetDatabase.MIGRATION_8_9.migrate(db)
-
-        verify(exactly = 1) {
-            db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `velocityUnitName` TEXT NOT NULL DEFAULT 'FEET_PER_SECOND'")
-        }
-        verify(exactly = 1) { cursor.close() }
+    private fun fixture(block: suspend (String, File) -> Unit) {
+        val name = "p-${UUID.randomUUID()}.db"
+        val file = context.getDatabasePath(name)
+        assertTrue("Native host path exceeds fixture budget", file.absolutePath.length < 240)
+        file.parentFile!!.mkdirs()
+        try { runBlocking { withTimeout(20_000) { withContext(Dispatchers.IO) { block(name, file) } } } }
+        finally { context.deleteDatabase(name) }
     }
 
-    @Test
-    fun `migration 8 to 9 does not alter table when velocityUnitName already exists`() {
-        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
-        val cursor = mockk<Cursor>(relaxed = true)
-
-        // Mock cursor where velocityUnitName IS present
-        every { db.query("PRAGMA table_info(`target_analyses`)") } returns cursor
-        every { cursor.getColumnIndex("name") } returns 1
-        every { cursor.moveToNext() } returnsMany listOf(true, false)
-        every { cursor.getString(1) } returns "velocityUnitName"
-
-        TargetDatabase.MIGRATION_8_9.migrate(db)
-
-        verify(exactly = 0) {
-            db.execSQL("ALTER TABLE `target_analyses` ADD COLUMN `velocityUnitName` TEXT NOT NULL DEFAULT 'FEET_PER_SECOND'")
-        }
-        verify(exactly = 1) { cursor.close() }
+    private suspend fun open(name: String, block: suspend (TargetDatabase, OfflineFirstTargetRepository) -> Unit) {
+        val db = TargetDatabase.createDatabase(context, name)
+        try {
+            db.openHelper.writableDatabase
+            block(db, OfflineFirstTargetRepository(db.targetDao(), Dispatchers.IO))
+        } finally { db.close() }
     }
 
-    @Test
-    fun `migration 10 to 11 creates sectors stages target_cards and target_entries tables`() {
-        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
-
-        TargetDatabase.MIGRATION_10_11.migrate(db)
-
-        verify(atLeast = 1) {
-            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `sectors`") })
-            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `stages`") })
-            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `target_cards`") })
-            db.execSQL(match { it.contains("CREATE TABLE IF NOT EXISTS `target_entries`") })
-            db.execSQL(match { it.contains("CREATE INDEX IF NOT EXISTS `index_stages_sectorId`") })
-            db.execSQL(match { it.contains("CREATE INDEX IF NOT EXISTS `index_target_cards_stageId`") })
-            db.execSQL(match { it.contains("CREATE INDEX IF NOT EXISTS `index_target_entries_cardId`") })
+    @Test fun currentReopen() = fixture { name, _ ->
+        open(name) { _, repo -> assertEquals(Result.Success(Unit), repo.saveShootingProfile(saved)) }
+        open(name) { db, repo ->
+            assertEquals(listOf(saved.copy(isActive = true)), repo.getShootingProfiles().first())
+            assertEquals(saved.copy(isActive = true), repo.activeProfile.first())
+            val raw = db.targetDao().getTargetAnalysesStream().first().single()
+            assertEquals("METERS", raw.distanceUnitName)
+            assertEquals("METERS_PER_SECOND", raw.velocityUnitName)
+            assertEquals("00812.750", raw.velocityFps)
+            assertEquals(13, db.openHelper.writableDatabase.version)
         }
     }
 
-    @Test
-    fun `migration 11 to 12 alters target_analyses with advanced profile fields`() {
-        val db = mockk<SupportSQLiteDatabase>(relaxed = true)
-
-        TargetDatabase.MIGRATION_11_12.migrate(db)
-
-        verify(atLeast = 1) {
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `mvTempTableJson`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `isMvTempTableEnabled`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `twistDirectionName`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroHeightInches`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroHeightDirection`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroOffsetInches`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `zeroOffsetDirection`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `ssfElevation`") })
-            db.execSQL(match { it.contains("ALTER TABLE `target_analyses` ADD COLUMN `ssfWindage`") })
+    private fun obsolete(version: Int) = fixture { name, file ->
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { raw ->
+            raw.execSQL("CREATE TABLE legacy_record (value TEXT NOT NULL)")
+            raw.execSQL("INSERT INTO legacy_record VALUES ('disposable')")
+            raw.execSQL("CREATE TABLE unrelated_sentinel (value TEXT NOT NULL)")
+            raw.execSQL("INSERT INTO unrelated_sentinel VALUES ('disposable too')")
+            raw.version = version
         }
+        open(name) { db, repo ->
+            val sql = db.openHelper.writableDatabase
+            sql.query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('legacy_record','unrelated_sentinel')").use {
+                assertEquals(0, it.count)
+            }
+            assertEquals(13, sql.version)
+            assertTrue(repo.getShootingProfiles().first().isEmpty())
+            assertEquals(Result.Success(Unit), repo.saveShootingProfile(saved))
+        }
+        open(name) { _, repo -> assertEquals(listOf(saved.copy(isActive = true)), repo.getShootingProfiles().first()) }
     }
 
-    @Test
-    fun `all migrations are registered in database companion`() {
-        assertNotNull(TargetDatabase.MIGRATION_3_4)
-        assertNotNull(TargetDatabase.MIGRATION_4_5)
-        assertNotNull(TargetDatabase.MIGRATION_5_6)
-        assertNotNull(TargetDatabase.MIGRATION_6_7)
-        assertNotNull(TargetDatabase.MIGRATION_7_8)
-        assertNotNull(TargetDatabase.MIGRATION_8_9)
-        assertNotNull(TargetDatabase.MIGRATION_9_10)
-        assertNotNull(TargetDatabase.MIGRATION_10_11)
-        assertNotNull(TargetDatabase.MIGRATION_11_12)
+    @Test fun oldestReset() = obsolete(1)
+    @Test fun lastDevReset() = obsolete(11)
+
+    @Test fun newerRefused() = fixture { name, file ->
+        open(name) { _, repo -> assertEquals(Result.Success(Unit), repo.saveShootingProfile(saved)) }
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { raw ->
+            raw.execSQL("CREATE TABLE unrelated_sentinel (value TEXT NOT NULL)")
+            raw.execSQL("INSERT INTO unrelated_sentinel VALUES ('retain me')")
+            raw.version = 14
+        }
+        val failure = runCatching { open(name) { _, _ -> } }.exceptionOrNull()
+        assertNotNull("Unknown newer database must fail instead of destructive fallback", failure)
+        val chain = generateSequence(failure) { it.cause }.joinToString("\n") { it.message.orEmpty() }
+        assertTrue("Expected missing 14-to-13 migration, got: $chain", chain.contains("13") && chain.contains("14") && chain.contains("migration", ignoreCase = true))
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { raw ->
+            assertEquals(14, raw.version)
+            raw.rawQuery("SELECT velocityFps, distanceUnitName FROM target_analyses WHERE id='baseline'", null).use {
+                assertTrue(it.moveToFirst()); assertEquals("00812.750", it.getString(0)); assertEquals("METERS", it.getString(1))
+            }
+            raw.rawQuery("SELECT value FROM unrelated_sentinel", null).use {
+                assertTrue(it.moveToFirst()); assertEquals("retain me", it.getString(0))
+            }
+        }
     }
 }

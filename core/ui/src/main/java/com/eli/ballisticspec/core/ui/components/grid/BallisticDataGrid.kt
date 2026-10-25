@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.core.ui.components.grid
 
+import com.eli.ballisticspec.core.model.EnergyUnit
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -68,7 +69,8 @@ fun BallisticDataGrid(
     selectedCorrectionUnit: AngularCorrectionUnit,
     onCorrectionUnitChanged: (AngularCorrectionUnit) -> Unit,
     modifier: Modifier = Modifier,
-    onRemoveCustomDistance: ((Float) -> Unit)? = null
+    onRemoveCustomDistance: ((Float) -> Unit)? = null,
+    energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS
 ) {
     BallisticSpecCard(
         modifier = modifier.fillMaxWidth(),
@@ -189,7 +191,7 @@ fun BallisticDataGrid(
                                 BallisticColumn.REMAINING_VELOCITY -> stringResource(R.string.col_speed_header_format, if (unitSystem.isMetric) "m/s" else "fps")
                                 BallisticColumn.MACH_NUMBER -> stringResource(R.string.col_mach_header)
                                 BallisticColumn.FLIGHT_TIME -> stringResource(R.string.col_time_header)
-                                BallisticColumn.ENERGY -> stringResource(R.string.col_energy_header_format, if (unitSystem.isMetric) "J" else "ft-lb")
+                                BallisticColumn.ENERGY -> stringResource(R.string.col_energy_header_format, energyUnit.symbol)
                                 BallisticColumn.HIT_PROBABILITY -> stringResource(R.string.col_hit_prob_header)
                                 BallisticColumn.DANGER_SPACE -> "${stringResource(R.string.col_danger_space_header)} (${unitSystem.distanceUnitSymbol})"
                                 BallisticColumn.MAX_ORDINATE -> "${stringResource(R.string.col_max_ordinate_header)} (${unitSystem.deviationUnitSymbol})"
@@ -212,6 +214,7 @@ fun BallisticDataGrid(
         points.forEach { pt ->
             TrajectoryRowItem(
                 pt = pt,
+                energyUnit = energyUnit,
                 unitSystem = unitSystem,
                 selectedCorrectionUnit = selectedCorrectionUnit,
                 activeColumns = activeColumns,
@@ -225,6 +228,7 @@ fun BallisticDataGrid(
 @Composable
 private fun TrajectoryRowItem(
     pt: TrajectoryPoint,
+    energyUnit: EnergyUnit,
     unitSystem: MeasurementUnitSystem,
     selectedCorrectionUnit: AngularCorrectionUnit,
     activeColumns: ImmutableList<BallisticColumn>,
@@ -416,7 +420,7 @@ private fun TrajectoryRowItem(
                             }
                             BallisticColumn.ENERGY -> {
                                 Text(
-                                    text = pt.displayEnergy(unitSystem.isMetric),
+                                    text = pt.displayEnergy(energyUnit),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

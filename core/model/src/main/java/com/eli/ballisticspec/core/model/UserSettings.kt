@@ -73,7 +73,17 @@ enum class AppLanguage(val code: String) {
     PUNJABI("pa"),
     MALAYALAM("ml"),
     SWAHILI("sw"),
-    KAZAKH("kk");
+    KAZAKH("kk"),
+    BURMESE("my"),
+    UZBEK("uz"),
+    AMHARIC("am"),
+    NEPALI("ne"),
+    SINHALA("si"),
+    KHMER("km"),
+    AZERBAIJANI("az"),
+    BELARUSIAN("be"),
+    GEORGIAN("ka"),
+    ARMENIAN("hy");
 
     companion object {
         @Deprecated("Use ENGLISH_US or ENGLISH_UK", ReplaceWith("AppLanguage.ENGLISH_US"))

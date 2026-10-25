@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.ui.favorites
 
+import com.eli.ballisticspec.ui.favorites.util.ProfileBulletDimensionEditor
+import com.eli.ballisticspec.ui.favorites.util.ProfileEnvironmentUnitEditor
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -66,6 +68,18 @@ fun AddProfileScreen(
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val environmentEditor by viewModel.environmentEditorState.collectAsStateWithLifecycle()
+    val environmentTemperature = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.TEMPERATURE)
+    val environmentPressure = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.PRESSURE)
+    val environmentPowderTemperature = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.POWDER_TEMPERATURE)
+    val environmentCrosswind = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.CROSSWIND)
+    val dimensions by viewModel.bulletDimensionEditorState.collectAsStateWithLifecycle()
+    val twist = dimensions.getValue(ProfileBulletDimensionEditor.Field.TWIST)
+    val length = dimensions.getValue(ProfileBulletDimensionEditor.Field.LENGTH)
+    val weightEditor by viewModel.bulletWeightEditorState.collectAsStateWithLifecycle()
+    // Capture the represented pair for callbacks retained from this composition.
+    val representedWeight = weightEditor
+
 
     LaunchedEffect(profileId) {
         viewModel.onAction(AddEditProfileUiAction.InitWithProfile(profileId))
@@ -207,8 +221,10 @@ fun AddProfileScreen(
                 BallisticAmmunitionBallisticsSection(
                     selectedAmmoPreset = uiState.selectedAmmoPreset,
                     onAmmoPresetSelected = { viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(it)) },
-                    bulletGrain = uiState.bulletGrain,
-                    onBulletGrainChange = { viewModel.onAction(AddEditProfileUiAction.GrainChanged(it)) },
+                    bulletGrain = representedWeight.text,
+                    bulletWeightUnit = representedWeight.unit,
+                    onBulletGrainChange = { viewModel.onAction(AddEditProfileUiAction.BulletWeightTextChanged(
+                        it, representedWeight.unit, representedWeight.generation)) },
                     grainErrorMessage = grainErrorMessage,
                     ballisticCoefficient = uiState.ballisticCoefficient,
                     onBallisticCoefficientChange = { viewModel.onAction(AddEditProfileUiAction.BcChanged(it)) },
@@ -217,6 +233,7 @@ fun AddProfileScreen(
                     onVelocityValueChange = { viewModel.onAction(AddEditProfileUiAction.VelocityChanged(it)) },
                     velocityErrorMessage = velocityErrorMessage,
                     isVelocityMps = uiState.isVelocityMps,
+                    temperatureUnit = environmentTemperature.unit as com.eli.ballisticspec.core.model.TemperatureUnit,
                     isMvTempTableEnabled = uiState.isMvTempTableEnabled,
                     onToggleMvTempTable = { viewModel.onAction(AddEditProfileUiAction.ToggleMvTempTable(it)) },
                     mvTempTable = uiState.mvTempTable,
@@ -226,17 +243,26 @@ fun AddProfileScreen(
                 )
 
                 BallisticSniperZeroSection(
-                    zeroTemperatureCelsius = uiState.zeroTemperatureCelsius,
-                    onZeroTemperatureChange = { viewModel.onAction(AddEditProfileUiAction.ZeroTempChanged(it)) },
+                    zeroTemperatureCelsius = environmentTemperature.text,
+                    temperatureUnit = environmentTemperature.symbol,
+                    onZeroTemperatureChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                        ProfileEnvironmentUnitEditor.Field.TEMPERATURE,
+                        it, environmentTemperature.unit, environmentTemperature.generation)) },
                     zeroTemperatureErrorMessage = zeroTemperatureErrorMessage,
-                    zeroPressureHpa = uiState.zeroPressureHpa,
-                    onZeroPressureChange = { viewModel.onAction(AddEditProfileUiAction.ZeroPressureChanged(it)) },
+                    zeroPressureHpa = environmentPressure.text,
+                    pressureUnit = environmentPressure.symbol,
+                    onZeroPressureChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                        ProfileEnvironmentUnitEditor.Field.PRESSURE,
+                        it, environmentPressure.unit, environmentPressure.generation)) },
                     zeroPressureErrorMessage = zeroPressureErrorMessage,
                     zeroRelativeHumidityPercent = uiState.zeroRelativeHumidityPercent,
                     onZeroRelativeHumidityChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHumidityChanged(it)) },
                     zeroRelativeHumidityErrorMessage = zeroRelativeHumidityErrorMessage,
-                    zeroPowderTempCelsius = uiState.zeroPowderTempCelsius,
-                    onZeroPowderTempChange = { viewModel.onAction(AddEditProfileUiAction.ZeroPowderTempChanged(it)) },
+                    zeroPowderTempCelsius = environmentPowderTemperature.text,
+                    powderTemperatureUnit = environmentPowderTemperature.symbol,
+                    onZeroPowderTempChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                        ProfileEnvironmentUnitEditor.Field.POWDER_TEMPERATURE,
+                        it, environmentPowderTemperature.unit, environmentPowderTemperature.generation)) },
                     zeroPowderTempErrorMessage = zeroPowderTempErrorMessage,
                     zeroLookAngleDegrees = uiState.zeroLookAngleDegrees,
                     onZeroLookAngleChange = { viewModel.onAction(AddEditProfileUiAction.ZeroLookAngleChanged(it)) },
@@ -244,8 +270,11 @@ fun AddProfileScreen(
                     zeroAzimuthDegrees = uiState.zeroAzimuthDegrees,
                     onZeroAzimuthChange = { viewModel.onAction(AddEditProfileUiAction.ZeroAzimuthChanged(it)) },
                     zeroAzimuthErrorMessage = zeroAzimuthErrorMessage,
-                    zeroCrosswindMps = uiState.zeroCrosswindMps,
-                    onZeroCrosswindChange = { viewModel.onAction(AddEditProfileUiAction.ZeroCrosswindChanged(it)) },
+                    zeroCrosswindMps = environmentCrosswind.text,
+                    crosswindUnit = environmentCrosswind.symbol,
+                    onZeroCrosswindChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                        ProfileEnvironmentUnitEditor.Field.CROSSWIND,
+                        it, environmentCrosswind.unit, environmentCrosswind.generation)) },
                     zeroCrosswindErrorMessage = zeroCrosswindErrorMessage,
                     zeroOffsetElevationCm = uiState.zeroOffsetElevationCm,
                     onZeroOffsetElevationChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetElevationChanged(it)) },
@@ -265,11 +294,14 @@ fun AddProfileScreen(
                     onZeroOffsetDirectionChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetDirectionChanged(it)) },
                     twistDirection = uiState.twistDirection,
                     onTwistDirectionSelected = { viewModel.onAction(AddEditProfileUiAction.TwistDirectionSelected(it)) },
-                    barrelTwistInches = uiState.barrelTwistInches,
-                    onBarrelTwistChange = { viewModel.onAction(AddEditProfileUiAction.BarrelTwistChanged(it)) },
+                    bulletDimensionUnit = twist.unit,
+                    barrelTwistInches = twist.text,
+                    onBarrelTwistChange = { viewModel.onAction(AddEditProfileUiAction.BulletDimensionTextChanged(
+                        ProfileBulletDimensionEditor.Field.TWIST, it, twist.unit, twist.generation)) },
                     barrelTwistErrorMessage = barrelTwistErrorMessage,
-                    bulletLengthInches = uiState.bulletLengthInches,
-                    onBulletLengthChange = { viewModel.onAction(AddEditProfileUiAction.BulletLengthChanged(it)) },
+                    bulletLengthInches = length.text,
+                    onBulletLengthChange = { viewModel.onAction(AddEditProfileUiAction.BulletDimensionTextChanged(
+                        ProfileBulletDimensionEditor.Field.LENGTH, it, length.unit, length.generation)) },
                     bulletLengthErrorMessage = bulletLengthErrorMessage,
                     stabilityFactor = uiState.stabilityFactor,
                     stabilityClassification = uiState.stabilityClassification,

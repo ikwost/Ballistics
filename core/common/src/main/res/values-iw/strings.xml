@@ -43,7 +43,6 @@
     <string name="direction_right">ימינה</string>
     <string name="direction_left">שמאלה</string>
     <string name="label_turret">תוף: %1$s</string>
-
     <!-- Scope & Turret Zeroing (ATZ) UI Strings -->
     <string name="atz_title">כיוונון כוונת לאיפוס (ATZ)</string>
     <string name="turret_elevation_title">הגבהה</string>
@@ -93,7 +92,6 @@
     <string name="cancel">ביטול</string>
     <string name="label_target_distance">מרחק מטרה</string>
     <string name="label_turret_clicks">מדרגת קליק בתוף</string>
-
     <!-- Ballistic Table UI Strings -->
     <string name="ballistic_table_title">טבלת מסלול בליסטי</string>
     <string name="ammo_preset">הגדרת תחמושת מוכנה</string>
@@ -112,7 +110,6 @@
     <string name="enter_custom_distance">הזן מרחק מותאם אישית</string>
     <string name="invalid_distance_error">נא להזין מרחק בין 1 ל-2000.</string>
     <string name="back">חזרה</string>
-
     <!-- Refactored Localized Enum Names -->
     <string name="gun_type_ar15">AR-15 / M4 / M16</string>
     <string name="gun_type_ar10">AR-10 / SR-25 (פלטפורמת .308)</string>
@@ -123,35 +120,29 @@
     <string name="gun_type_pcc">קרבין בקליבר אקדח (PCC)</string>
     <string name="gun_type_rimfire">נשק זעיר .22 LR</string>
     <string name="gun_type_shotgun_slug">רובה ציד (סלאג)</string>
-
     <string name="unit_inches_label">אינצ\'ים</string>
     <string name="unit_cm_label">סנטימטרים</string>
     <string name="unit_yards_label">יארדים</string>
     <string name="unit_meters_label">מטרים</string>
     <string name="unit_symbol_yds">יארד</string>
     <string name="unit_symbol_m">מ\'</string>
-
     <string name="turret_quarter_moa">1/4 MOA</string>
     <string name="turret_half_moa">1/2 MOA</string>
     <string name="turret_eighth_moa">1/8 MOA</string>
     <string name="turret_tenth_mil">0.1 MIL</string>
     <string name="turret_half_tenth_mil">0.05 MIL</string>
-
     <string name="unit_system_metric">מטרי (מ\' / ס\"מ)</string>
     <string name="unit_system_imperial">אימפריאלי (יארד / אינץ\')</string>
-
     <string name="unit_moa">MOA</string>
     <string name="unit_mil">MIL (MRAD)</string>
     <string name="unit_clicks_moa">קליקים של 1/4 MOA</string>
     <string name="unit_clicks_mil">קליקים של 0.1 MIL</string>
-
     <string name="col_distance">טווח</string>
     <string name="col_elevation">נפילה</string>
     <string name="col_scope">כוונת</string>
     <string name="col_velocity">מהירות</string>
     <string name="col_energy">אנרגיה</string>
     <string name="col_flight_time">זמן</string>
-
     <string name="ammo_preset_nato_556_m855">5.56 נאט\"ו (62gr M855)</string>
     <string name="ammo_preset_nato_556_m193">5.56 נאט\"ו (55gr M193)</string>
     <string name="ammo_preset_win_308_m118lr">.308 Win (175gr M118LR)</string>
@@ -161,7 +152,6 @@
     <string name="ammo_preset_creedmoor_65">6.5 Creedmoor (140gr ELD-M)</string>
     <string name="ammo_preset_luger_9mm">9 מ\"מ Luger (115gr FMJ)</string>
     <string name="ammo_preset_rimfire_22lr">.22 LR (40gr LRN)</string>
-
     <string name="riser_preset_absent">מגביה: ללא (0.0\")</string>
     <string name="riser_preset_absent_short">ללא</string>
     <string name="riser_preset_absolute_cowitness">תאימות מלאה Absolute Cowitness (+0.20\")</string>
@@ -169,7 +159,6 @@
     <string name="riser_preset_badger_c1">1.70\" Badger C1 (+0.49\")</string>
     <string name="riser_preset_tall_193">1.93\" תושבת גבוהה (+0.72\")</string>
     <string name="riser_preset_unity_fast">2.26\" Unity FAST (+1.05\")</string>
-
     <!-- Additional Extracted UI Labels & Buttons -->
     <string name="label_gun">נשק</string>
     <string name="label_reference">ייחוס</string>
@@ -315,7 +304,6 @@
     <string name="export_table_title">טבלת מסלול בליסטי</string>
     <string name="export_setup_title">הגדרת רובה ותחמושת</string>
     <string name="export_footer">נוצר באמצעות מחשבון בליסטיק פרו</string>
-
     <!-- Accessibility Content Descriptions -->
     <string name="cd_undo_back">ביטול / חזרה</string>
     <string name="cd_toggle_bottom_info">הצג/הסתר תצוגת מידע תחתונה</string>
@@ -331,48 +319,40 @@
     <string name="scale_canvas_format">%1$s %2$s</string>
     <string name="poa_group_format">נקודת כיוון %1$s</string>
     <string name="es_group_format">[%1$s] מפתח: %2$.2f MOA</string>
-
     <!-- Parameter Explanations Strings -->
     <string name="exp_gun_type_title">סוג נשק</string>
     <string name="exp_gun_type_what">סיווג כלי הנשק המשמש לניתוח מטרות ירי (כגון קרבין AR-15, אקדח, רובה בריחי מדויק או רובה ציד).</string>
-    <string name="exp_gun_type_influence">מגדיר פרופילי קליבר ברירת מחדל, מדדי פיזור מקבץ צפויים וקנה מידה המותאם למבנה הנשק.</string>
+    <string name="exp_gun_type_influence">מחיל את הגדרות ברירת המחדל של הקליבר וצריחי הכוונת, משתמש בגובה הכוונת הבסיסי של הגדרת הנשק המוכנה ומאפס את גובה המגביה הנוסף.</string>
     <string name="exp_gun_type_tips">בחר AR-15 / קרבין עבור רובים מודרניים או אקדח עבור מקבצי ירי באקדח.</string>
-
     <string name="exp_scale_title">קנה מידה לייחוס</string>
     <string name="exp_scale_what">אורך פיזי ידוע על נייר המטרה (כגון משבצת רשת של 1.0 אינץ\', תיבה של 2.5 ס\"מ או עיגול מטרה של 10 ס\"מ).</string>
-    <string name="exp_scale_influence">מכייל את יחס הפיקסלים לאינץ\'/ס\"מ המדויק בתמונה שלך, ומאפשר חישוב קוטר מקבץ, MOA ו-MRAD בדיוק תת-מילימטרי.</string>
+    <string name="exp_scale_influence">מכייל את יחס הפיקסלים לאינץ\'/ס\"מ בתמונה שלך לצורך חישוב קוטר מקבץ, MOA ו-MRAD. הדיוק תלוי באיכות התמונה, בייחוס לכיול ובסימון הפגיעות.</string>
     <string name="exp_scale_tips">סמן קו בין שתי נקודות בעלות אורך ידוע ברשת המטרה ובחר באורך הייחוס המדויק.</string>
-
     <string name="exp_riser_title">מגביה כוונת / גובה תושבת</string>
     <string name="exp_riser_what">הפרש הגובה של קו המרכז האופטי של הכוונת מעל גוף הנשק/בסיס הכוונות.</string>
     <string name="exp_riser_influence">קריטי לחישוב מסלול מעוף בטווח קצר (גובה מעל הקנה). קובע את הפיצוי המכני במגע קרוב לעומת מרחק האיפוס.</string>
     <string name="exp_riser_tips">השתמש ב-+0.36\" לתושבות שליש תחתון רגילות, +0.72\" לתושבות 1.93\", או +1.05\" לתושבות Unity FAST 2.26\".</string>
-
     <string name="exp_caliber_title">קליבר</string>
     <string name="exp_caliber_what">קוטר הקליע הנורה (כגון 5.56 מ\"מ / .223, 9 מ\"מ Luger, .308 Win, 6.5 Creedmoor).</string>
-    <string name="exp_caliber_influence">מתאים את גודל גרפיקת חור הקליע על גבי תמונת המטרה וקובע פרמטרי גרר אווירודינמיים.</string>
+    <string name="exp_caliber_influence">מספק את הקוטר המוגדר מראש המשמש לקביעת גודל סימוני הפגיעות בתמונת המטרה. מגבלות גודל התצוגה עשויות לגרום לסימונים לחרוג מהקוטר המכויל.</string>
+    <string name="exp_caliber_preset_specs">בחירה פעילה: %1$s\n• קוטר מוגדר מראש: %2$.3f in (%3$.2f mm)\n• שכבה חזותית: גודל הסימון משתמש בקוטר המוגדר מראש וכפוף למגבלות גודל התצוגה.</string>
     <string name="exp_caliber_tips">התאם לקליבר המדויק המסומן על קופסת התחמושת שלך.</string>
-
     <string name="exp_turret_title">קליקים בתוף הכוונת</string>
     <string name="exp_turret_what">ערך התיקון הזוויתי של קליק אחד בתוף ההגבהה/צידוד של הכוונת (כגון 0.1 MIL, 1/4 MOA).</string>
     <string name="exp_turret_influence">מחשב את מספר הקליקים המדויק בתוף הנדרש להזזת מרכז מקבץ הירי למרכז המטרה.</string>
-    <string name="exp_turret_tips">בדוק את מכסה תוף הכוונת: 0.1 MIL (1 ס\"מ ב-100 מ\') או 1/4 MOA (0.25 אינץ\' ב-100 יארד).</string>
-
+    <string name="exp_turret_tips">בדוק את מכסה תוף הכוונת: 0.1 MIL (≈1 ס\"מ ב-100 מ\') או 1/4 MOA (≈0.26 אינץ\' ב-100 יארד).</string>
     <string name="exp_target_dist_title">מרחק מטרה</string>
     <string name="exp_target_dist_what">מרחק קו הראייה מקצה לוע הרובה אל נייר המטרה (כגון 100 יארד, 300 מטר).</string>
     <string name="exp_target_dist_influence">מגדיר את פיזור המקבץ הזוויתי (MOA / MRAD) ומחשב ירידת קליע, דעיכת מהירות וזמן מעוף בטווח.</string>
     <string name="exp_target_dist_tips">השתמש ב-100 יארד / מטר למבחני מקבץ של רובי דיוק או 25-50 יארד לאיפוס קרבין טקטי.</string>
-
     <string name="exp_zero_dist_title">מרחק איפוס</string>
     <string name="exp_zero_dist_what">הטווח שבו נקודת פגיעת הקליע מצטלבת עם קו הראייה של הכוונת ללא תיקון אנכי.</string>
     <string name="exp_zero_dist_influence">מבסס את נקודת הייחוס לעקומת המעוף. המסלול מראה עלייה מעל קו הראייה לפני מרחק האיפוס וירידה מעבר לו.</string>
     <string name="exp_zero_dist_tips">איפוס 50/200 יארד לרובי AR-15 5.56 נאט\"ו; איפוס 100 יארד לכוונות של רובים בריחיים מדויקים.</string>
-
     <string name="exp_unit_sys_title">מערכת יחידות</string>
     <string name="exp_unit_sys_what">מערכת יחידות המידה בשימוש באפליקציה (אימפריאלי: יארדים, אינצ\'ים, MOA לעומת מטרי: מטרים, סנטימטרים, MRAD).</string>
     <string name="exp_unit_sys_influence">קובע את יחידות התצוגה בטבלאות המסלול, צירי התרשימים, נתוני הקליקים וכרטיסי הייצוא.</string>
     <string name="exp_unit_sys_tips">בחר באימפריאלי עבור כוונות MOA וטווחים ביארדים, או מטרי עבור כוונות MRAD וטווחים במטרים.</string>
-
     <string name="exp_ammo_title">הגדרת תחמושת מוכנה</string>
     <string name="exp_ammo_what">פרופיל תחמושת מוגדר מראש הכולל מסת קליע, מהירות לוע ומקדם בליסטי G1.</string>
     <string name="exp_ammo_influence">מניע את משוואות המעוף האווירודינמי, עקומות ירידת קליע, מהירות שיורית, דעיכת אנרגיה וסטיית רוח.</string>
@@ -392,7 +372,6 @@
     <string name="unit_system_metric_label">מטרי (מ\', ס\"מ, מ\'/שנ\')</string>
     <string name="badge_metric_summary_imperial">%1$s יארד · %2$s · %3$s רגל/שנ\'</string>
     <string name="badge_metric_summary_metric">%1$s מ\' · %2$s · %3$s מ\'/שנ\'</string>
-
     <!-- Settings Feature Strings -->
     <string name="settings_title">הגדרות</string>
     <string name="settings_category_appearance">מראה ושפה</string>
@@ -401,15 +380,12 @@
     <string name="settings_category_canvas">לוח מטרה וסגנון ויזואלי</string>
     <string name="settings_category_export">ייצוא ושיתוף</string>
     <string name="settings_category_system">מערכת ונתונים</string>
-    
     <string name="theme_mode_label">מצב ערכת נושא</string>
     <string name="theme_system">מערכת</string>
     <string name="theme_light">בהיר</string>
     <string name="theme_dark">כהה</string>
-    
     <string name="language_label">שפה</string>
     <string name="cd_select_language">בחר שפת יישום</string>
-    
     <string name="unit_system_global_label">מערכת יחידות ראשית</string>
     <string name="unit_system_global_desc">הגדרת ברירות מחדל של יחידות בכל פונקציות ניתוח המטרה</string>
     <string name="unit_system_imperial_desc">אינצ\'ים, יארדים, MOA</string>
@@ -422,34 +398,26 @@
     <string name="unit_meters_with_symbol">מטרים (m)</string>
     <string name="unit_fps_with_symbol">רגל/שנייה (fps)</string>
     <string name="unit_mps_with_symbol">מטר/שנייה (m/s)</string>
-
     <string name="scale_unit_override_label">יחידת קנה מידה למטרה</string>
     <string name="distance_unit_override_label">יחידת טווח מטרה</string>
     <string name="turret_unit_override_label">יחידת קליק בכוונת</string>
     <string name="velocity_unit_override_label">יחידת מהירות</string>
-    
     <string name="hide_inline_metric_buttons_label">הסתר כפתורי יחידות במסך הראשי</string>
     <string name="hide_inline_metric_buttons_desc">הסתרת כפתורי החלפת יחידות בסרגל הפרמטרים לשמירה על מסך ראשי נקי</string>
-    
     <string name="customize_top_bar_label">התאם אישית קיצורים בסרגל העליון</string>
     <string name="customize_top_bar_desc">בחר אילו סמלי פעולה יופיעו בסרגל היישום העליון</string>
     <string name="customize_top_bar_dialog_title">בחירת קיצורי פעולה בסרגל העליון</string>
     <string name="customize_top_bar_dialog_subtitle">3 הקיצורים שנבחרו יוצגו ישירות בסרגל העליון; פריטים נוספים יעברו לתפריט הנפתח (⋮).</string>
-
     <string name="impact_marker_style_label">סגנון ויזואלי של סמן פגיעה</string>
     <string name="impact_marker_color_label">צבע ראשי של סמן פגיעה</string>
-    
     <string name="show_impact_numbers_label">תוויות טקסט ומספרי פגיעות</string>
     <string name="haptic_feedback_label">משוב רטט במגע (Haptic)</string>
     <string name="auto_magnifier_label">זכוכית מגדלת אוטומטית בגרירה</string>
-    
     <string name="include_export_summary_label">כלול כרטיס סיכום בתמונות מיוצאות</string>
     <string name="include_export_summary_desc">הצמד כותרת סיכום נשק ומקבץ בחלק העליון של תמונות מטרה משותפות</string>
-    
     <string name="btn_reset_defaults">אפס את כל ההגדרות לברירת מחדל</string>
     <string name="reset_defaults_dialog_title">לאפס את כל ההגדרות?</string>
     <string name="reset_defaults_dialog_msg">פעולה זו תשחזר את כל ההעדפות (ערכת נושא, יחידות, פריטי סרגל עליון ואפשרויות לוח מטרה) לברירות המחדל של היצרן.</string>
-    
     <string name="language_picker_sheet_title">שפת היישום</string>
     <string name="language_picker_sheet_subtitle">בחר את שפת הממשק המועדפת עליך</string>
     <string name="language_search_hint">חיפוש שפה, מדינה או קוד…</string>
@@ -723,7 +691,7 @@
     <string name="err_invalid_zero_offset">Zero windage offset must be between 0 and 100 inches</string>
     <!-- Ballistic Table 13-Column & Transonic Extensions -->
     <string name="col_windage_gust">Wind (Gust)</string>
-    <string name="col_moving_lead">Lead</string>
+    <string name="col_moving_lead">הקדמה</string>
     <string name="col_drop_offset">Drop</string>
     <string name="col_mach_number">Mach</string>
     <string name="col_hit_probability">Hit Prob</string>
@@ -750,7 +718,6 @@
     <string name="mv_temp_remove_node">Remove Node</string>
     <string name="mv_temp_temp_label">Temp</string>
     <string name="mv_temp_velocity_label">Velocity</string>
-
     <!-- Gyroscopic Stability (Sg) & Rifling Strings -->
     <string name="stability_title">Gyroscopic Stability (Sg)</string>
     <string name="stability_optimal">Optimal (Sg &gt;= 1.50)</string>
@@ -761,13 +728,11 @@
     <string name="twist_direction_label">Twist Direction</string>
     <string name="twist_right_hand">Right-Hand (RH)</string>
     <string name="twist_left_hand">Left-Hand (LH)</string>
-
     <!-- Sight Scale Factor & Zero Offsets -->
     <string name="ssf_elevation_label">SSF Elevation</string>
     <string name="ssf_windage_label">SSF Windage</string>
     <string name="zero_height_label">Zero Height Offset</string>
     <string name="zero_offset_label">Zero Windage Offset</string>
-
     <!-- 11-Dimension Unit Matrix & Formatting Strings -->
     <string name="unit_bullet_weight">Bullet Weight</string>
     <string name="unit_temperature">Temperature</string>
@@ -780,11 +745,11 @@
     <string name="unit_wind_ref_dof">Direction of Fire</string>
     <string name="unit_wind_ref_clock">Clock Face</string>
     <string name="unit_target_designation">Target Designation</string>
-    <string name="unit_target_des_alpha">Alpha (T1, T2â€¦)</string>
-    <string name="unit_target_des_numeric">Numeric (1, 2â€¦)</string>
+    <string name="unit_target_des_alpha">Alpha (T1, T2…)</string>
+    <string name="unit_target_des_numeric">Numeric (1, 2…)</string>
     <string name="hud_callout_format_title">HUD &amp; Hold Callout Format</string>
     <string name="hud_hold_style_label">Hold Direction Style</string>
-    <string name="hud_hold_style_arrows">Arrows (â–² 5.2, â—„ 1.5)</string>
+    <string name="hud_hold_style_arrows">Arrows (▲ 5.2, ◄ 1.5)</string>
     <string name="hud_hold_style_letters">Letters (5.2 U, 1.5 L)</string>
     <string name="hud_hold_style_plus_minus">Plus / Minus (+5.2, -1.5)</string>
     <string name="hud_hold_precision_label">Hold Precision</string>
@@ -795,4 +760,344 @@
     <string name="chrono_use_average">USE AVERAGE</string>
     <string name="edope_export_nfc">Write to E-Dope NFC</string>
     <string name="voice_announce_shot_velocity">Voice Announce Velocity</string>
+    <string name="sniper_solution_unavailable">פתרון ירי אינו זמין</string>
+    <!-- W08 modeled variance summary: additive new keys only -->
+    <string name="wez_variance_primary_caption">מקור השונות הגדול ביותר במודל</string>
+    <string name="wez_variance_horizontal_caption">שונות אופקית במודל</string>
+    <string name="wez_variance_vertical_caption">רכיבי השונות האנכית המוצגים</string>
+    <string name="wez_variance_wind">רוח</string>
+    <string name="wez_variance_cant">הטיה צידית</string>
+    <string name="wez_variance_precision">דיוק הרובה</string>
+    <string name="wez_variance_azimuth">אזימוט</string>
+    <string name="wez_variance_range">טווח</string>
+    <string name="wez_variance_muzzle_velocity">מהירות לוע</string>
+    <string name="wez_variance_drag">גרר</string>
+    <string name="wez_variance_temperature">טמפרטורה</string>
+    <string name="wez_variance_pressure">לחץ</string>
+    <string name="wez_variance_inclination">זווית הגבהה</string>
+    <string name="wez_variance_none">ללא</string>
+    <string name="wez_variance_wind_angle_note">אי־הוודאות בזווית הרוח אינה נדגמת.</string>
+    <string name="wez_variance_vertical_cant_note">הטיה צידית תורמת לשונות האנכית הכוללת, אך אין לה רכיב מוצג. סכום הרכיבים המוצגים עשוי להיות קטן מ־100 אחוזים.</string>
+    <string name="wez_variance_fixed_bias_note">הסטייה הקבועה של הקליקים אינה נכללת בשונות.</string>
+    <!-- End W08 modeled variance summary -->
+    <string name="shot_timer_permission_title">גישה למיקרופון</string>
+    <string name="shot_timer_permission_rationale">טיימר הירי משתמש במיקרופון כדי לזהות יריות ולבדוק רגישות. יש לאפשר גישה כדי להמשיך.</string>
+    <string name="shot_timer_permission_settings">הגישה למיקרופון חסומה. יש לאפשר גישה למיקרופון עבור BallisticSpec בהגדרות המערכת, ואז לנסות שוב.</string>
+    <string name="shot_timer_permission_open_settings">פתיחת הגדרות</string>
+    <string name="shot_timer_recording_start_failed">לא ניתן להתחיל הקלטה מהמיקרופון. יש לנסות שוב.</string>
+    <string name="shot_timer_recording_interrupted">ההקלטה מהמיקרופון נעצרה באופן בלתי צפוי. נסו שוב.</string>
+    <string name="mv_temp_node_readout_format">%1$s: %2$s | %3$s: %4$s</string>
+    <string name="shot_timer_profile_mass_format">%1$s • %2$s</string>
+    <string name="sniper_da_tool_title">כלי גובה צפיפות (DA)</string>
+    <string name="sniper_da_density_altitude_label">גובה צפיפות</string>
+    <string name="sniper_da_ambient_temperature_label">טמפרטורת הסביבה</string>
+    <string name="sniper_da_apply_to_environment">החלה על הסביבה</string>
+    <string name="sniper_da_error_invalid_input">יש להתאים את מחווני גובה הצפיפות והטמפרטורה לפני ההחלה.</string>
+    <string name="sniper_da_error_unsupported_combination">השילוב הזה נמצא מחוץ לטווח הלחץ הנתמך. יש להתאים את גובה הצפיפות או את הטמפרטורה.</string>
+    <string name="sniper_da_error_invalid_humidity">הלחות הנוכחית אינה תקינה. לא ניתן היה להחיל את גובה הצפיפות.</string>
+    <string name="menu_sniper_mode">"מצב צלף"</string>
+    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="export_preset_format">"הגדרה קבועה מראש: %1$s"</string>
+    <string name="export_system_format">"מערכת: %1$s"</string>
+    <string name="export_zero_velocity_format">"טווח איפוס: %1$s  ·  V0: %2$s | BC: %3$s"</string>
+    <string name="export_sight_riser_format">"גובה כוונת: %1$s  ·  מגביה: %2$s"</string>
+    <string name="export_value_unavailable">"לא זמין"</string>
+    <string name="shot_timer_report_title">"🎯 BallisticSpec דוח טיימר ירי"</string>
+    <string name="shot_timer_report_firearm_format">"כלי ירייה: %1$s"</string>
+    <string name="shot_timer_report_summary_format">"זמן כולל: %1$s | יריות: %2$d"</string>
+    <string name="shot_timer_report_draw_format">"שליפה (ירייה ראשונה): %1$s"</string>
+    <string name="shot_timer_report_split_summary_format">"ספליט הטוב ביותר: %1$s | ספליט ממוצע: %2$s"</string>
+    <string name="shot_timer_report_shot_line_format">"%1$s: %2$s -&gt; סה״כ: %3$s%4$s"</string>
+    <string name="shot_timer_share_drill_title">"שיתוף תרגיל ירי"</string>
+    <string name="shot_timer_badge_first">"1"</string>
+    <string name="shot_timer_total_overtime_format">"%1$.2fs (+%2$.2fs חריגה)"</string>
+    <string name="shot_timer_total_grace_format">"%1$.2fs (+%2$.2fs ארכה)"</string>
+    <string name="target_zero_report_title_format">"BallisticSpec דוח איפוס מטרה: %1$s (%2$d יריות)"</string>
+    <string name="target_zero_report_range_turret_format">"%1$s: %2$d %3$s | %4$s"</string>
+    <string name="target_zero_report_dial_format">"%1$s: %2$s %3$s (%4$s)"</string>
+    <string name="target_zero_report_spread_format">"פיזור מרבי: %1$s (%2$s)"</string>
+    <string name="target_turret_increment_explanation_format">"%1$s / קליק • %2$s @ %3$s"</string>
+    <string name="sniper_default_profile">ברירת מחדל .308 Win</string>
+    <string name="sniper_simulate_shot_cd">הדמיית ירייה</string>
+    <string name="sniper_hud_title">HUD טקטי לצלף</string>
+    <string name="sniper_navigation_menu_cd">HUD טקטי לצלף - Menu</string>
+    <string name="sniper_toggle_night_vision_cd">החלפת מצב ראיית לילה</string>
+    <string name="sniper_sensors_weather_cd">חיישנים ומזג אוויר</string>
+    <string name="sniper_mission_tools_cd">כלי משימה טקטיים</string>
+    <string name="sniper_collapse_viewer_cd">כיווץ תצוגה</string>
+    <string name="sniper_expand_viewer_cd">הרחבה למסך מלא</string>
+    <string name="sniper_mode_reticle">כוונת שנתות</string>
+    <string name="sniper_mode_turrets">תופי כוונון</string>
+    <string name="sniper_mode_table">טבלה</string>
+    <string name="sniper_range_prefix">"טווח: "</string>
+    <string name="sniper_direct_keypad_input_cd">הזנה ישירה בלוח מקשים</string>
+    <string name="sniper_target_range_tab">טווח</string>
+    <string name="sniper_wind_environment_tab">סביבת רוח</string>
+    <string name="sniper_direction_up_short">מ</string>
+    <string name="sniper_direction_down_short">ל</string>
+    <string name="sniper_direction_left_short">ש</string>
+    <string name="sniper_direction_right_short">י</string>
+    <string name="sniper_wind_bracket_title">טווח רוח</string>
+    <string name="sniper_dial_clicks_format">חיוג: %1$s %2$d clk</string>
+    <string name="sniper_gust_clicks_format">משב: %1$s %2$d clk</string>
+    <string name="sniper_flight_time_format">TOF: %1$s</string>
+    <string name="sniper_velocity_format">VEL: %1$s</string>
+    <string name="sniper_energy_format">ENG: %1$s</string>
+    <string name="sniper_drop_format">נפילה: %1$s (%2$s)</string>
+    <string name="sniper_apex_format">שיא מסלול: %1$s</string>
+    <string name="sniper_danger_format">סכנה: %1$s</string>
+    <string name="sniper_spin_format">סחיפה: %1$s MIL</string>
+    <string name="sniper_coriolis_format">קוריוליס: %1$s MIL</string>
+    <string name="sniper_lead_format">הקדמה: %1$s MIL</string>
+    <string name="sniper_turret_cockpit_title">תופי כוונון - Cockpit</string>
+    <string name="sniper_turret_increment_clicks_format">%1$s קליקים</string>
+    <string name="sniper_turret_drop_format">%1$s נפילה</string>
+    <string name="sniper_turret_gust_clicks_format">משב: %1$s %2$d clk</string>
+    <string name="sniper_turret_hold_format">החזקה: %1$s %2$s</string>
+    <string name="sniper_turrets_all_dialed">כל התופים כוונו</string>
+    <string name="sniper_turrets_ready">מוכן לכוונון</string>
+    <string name="sniper_turrets_reset">איפוס תופים</string>
+    <string name="sniper_turret_clicks_short">CLK</string>
+    <string name="sniper_turret_dialed">חיוג ✓</string>
+    <string name="sniper_turret_tap_dialed">סומן ככוון</string>
+    <string name="sniper_pause_stage_timer_cd">השהיית טיימר שלב</string>
+    <string name="sniper_start_stage_timer_cd">הפעלת טיימר שלב</string>
+    <string name="sniper_reset_stage_timer_cd">איפוס טיימר שלב</string>
+    <string name="sniper_transonic_title_format">גבול עבר-קולי • Mach %1$s</string>
+    <string name="sniper_transonic_description">סכנת אי-יציבות: תזוזת מרכז לחץ וגלי הלם</string>
+    <string name="sniper_subsonic_title_format">טיסה תת-קולית • Mach %1$s</string>
+    <string name="sniper_subsonic_description">נפילת קליע חדה וסטיית רוח צד קיצונית</string>
+    <string name="sniper_wind_title">סביבת רוח</string>
+    <string name="sniper_wind_compass">מצפן</string>
+    <string name="sniper_wind_bore">ציר קדח הקנה</string>
+    <string name="sniper_wind_locked">נעול</string>
+    <string name="sniper_wind_free">חופשי</string>
+    <string name="sniper_wind_headwind">12:00 רוח פנים</string>
+    <string name="sniper_wind_tailwind">6:00 רוח גב</string>
+    <string name="sniper_wind_crosswind_right_to_left">3:00 רוח צד מלאה (R-&gt;L)</string>
+    <string name="sniper_wind_crosswind_left_to_right">9:00 רוח צד מלאה (L-&gt;R)</string>
+    <string name="sniper_wind_right_oblique_format">%1$d:00 אלכסונית מימין</string>
+    <string name="sniper_wind_left_oblique_format">%1$d:00 אלכסונית משמאל</string>
+    <string name="sniper_wind_speed_label">מהירות (ממוצע / משב)</string>
+    <string name="sniper_wind_speed_gust_format">%1$s %2$s (משב: %3$s)</string>
+    <string name="sniper_atmosphere_sensor_title">בקרת אטמוספרה וחיישנים</string>
+    <string name="sniper_sensor_manual">ידני</string>
+    <string name="sniper_sensor_live">בזמן אמת</string>
+    <string name="sniper_sensor_estimated">משוער</string>
+    <string name="sniper_sensor_manual_detail">דריסה ידנית פעילה</string>
+    <string name="sniper_sensor_live_detail">ברומטר חומרה פעיל</string>
+    <string name="sniper_sensor_estimated_detail">נסיגה למודל תקן ISA</string>
+    <string name="sniper_sensor_unlock">ביטול נעילת חיישנים</string>
+    <string name="sniper_sensor_lock">נעילת חיישנים</string>
+    <string name="sniper_atmosphere_section">אטמוספרה &amp; DA</string>
+    <string name="sniper_density_altitude_readout_format">גובה צפיפות (DA): %1$s</string>
+    <string name="sniper_da_tool_button">כלי DA</string>
+    <string name="sniper_rifle_attitude_section">מנח רובה ושיפוע</string>
+    <string name="sniper_look_angle_label">זווית מבט (שיפוע)</string>
+    <string name="sniper_rifle_cant_label">זווית הטיית רובה (Cant)</string>
+    <string name="sniper_engagement_azimuth_label">אזימוט ירי</string>
+    <string name="sniper_target_optic_section">דינמיקת מטרה ואופטיקה</string>
+    <string name="sniper_moving_target_speed_label">מהירות מטרה נעה</string>
+    <string name="sniper_optic_magnification_label">הגדלת כוונת</string>
+    <string name="sniper_cardinal_north_short">צ</string>
+    <string name="sniper_cardinal_east_short">מ</string>
+    <string name="sniper_cardinal_south_short">ד</string>
+    <string name="sniper_cardinal_west_short">מ</string>
+    <string name="sniper_cardinal_heading_format">%1$s (%2$d°)</string>
+    <string name="sniper_weather_querying">שואל את Open-Meteo...</string>
+    <string name="sniper_weather_sync">סנכרון מזג אוויר מקוון (Open-Meteo)</string>
+    <string name="sniper_source_sensor">חיישן</string>
+    <string name="sniper_source_da_tool">כלי DA</string>
+    <string name="sniper_weather_error_no_connection">אין חיבור לאינטרנט</string>
+    <string name="sniper_weather_error_timeout">פג הזמן לאחזור מזג אוויר</string>
+    <string name="sniper_weather_error_generic">סנכרון מזג האוויר נכשל</string>
+    <string name="match_add_button">הוסף</string>
+    <string name="match_add_stage_button">הוסף שלב</string>
+    <string name="match_add_stage_title">הוסף שלב</string>
+    <string name="match_add_target_button">הוסף מטרה</string>
+    <string name="match_add_target_title">הוסף מטרה</string>
+    <string name="match_azimuth_label">אזימוט</string>
+    <string name="match_azimuth_range_error">האזימוט חייב להיות בין 0° ל-360°</string>
+    <string name="match_azimuth_required_error">נדרש אזימוט</string>
+    <string name="match_create_button">צור</string>
+    <string name="match_create_first_button">צור תחרות ראשונה</string>
+    <string name="match_create_match_title">צור תחרות חדשה</string>
+    <string name="match_default_dope_card_name">כרטיס DOPE</string>
+    <string name="match_delete_match_cd">מחק תחרות</string>
+    <string name="match_delete_stage_cd">מחק שלב</string>
+    <string name="match_delete_target_cd">מחק רשומת מטרה</string>
+    <string name="match_distance_meters_label">מרחק (מטרים)</string>
+    <string name="match_distance_range_format">המרחק חייב להיות בין 1 ל-5000 %1$s</string>
+    <string name="match_distance_required_error">נדרש מרחק</string>
+    <string name="match_distance_yards_label">מרחק (יארדים)</string>
+    <string name="match_empty_description">צור תחרות PRS או NRL מרובת שלבים כדי לבנות כרטיסי DOPE, לנהל רצפי מטרות ולשתף תוכניות באמצעות קוד QR.</string>
+    <string name="match_empty_title">לא נוצרו תחרויות</string>
+    <string name="match_export_failed_format">ייצוא התחרות נכשל: %1$s</string>
+    <string name="match_export_qr_button">ייצוא QR</string>
+    <string name="match_import_button">ייבוא</string>
+    <string name="match_import_code_label">קוד תחרות</string>
+    <string name="match_import_dialog_title">ייבוא תחרות</string>
+    <string name="match_import_instructions">הדבק את הקוד BSPEC1: מקוד QR משותף או מקובץ ייצוא כדי לייבא את כל תוכנית התחרות:</string>
+    <string name="match_import_invalid_format">קוד QR או פורמט תחרות לא חוקי: %1$s</string>
+    <string name="match_import_prefix_error">הקוד חייב להתחיל ב-BSPEC1:</string>
+    <string name="match_import_qr_cd">ייבוא תחרות באמצעות QR/קוד</string>
+    <string name="match_import_success_format">תחרות יובאה בהצלחה: %1$s</string>
+    <string name="match_incline_label">שיפוע</string>
+    <string name="match_incline_range_error">השיפוע חייב להיות בין -89° ל-89°</string>
+    <string name="match_incline_required_error">נדרש שיפוע</string>
+    <string name="match_invalid_number_error">מספר לא חוקי</string>
+    <string name="match_name_empty_error">שם התחרות אינו יכול להיות ריק</string>
+    <string name="match_name_label">שם תחרות / גזרה</string>
+    <string name="match_name_placeholder">לדוגמה: אליפות אזורית PRS 2026</string>
+    <string name="match_new_match_cd">תחרות חדשה</string>
+    <string name="match_no_targets_in_card">אין מטרות בכרטיס זה. הקש על \"הוסף מטרה\" כדי להוסיף מטרה לירי.</string>
+    <string name="match_qr_clipboard_label">קוד QR של התחרות</string>
+    <string name="match_qr_copy_button">העתק קוד</string>
+    <string name="match_qr_dialog_title">קוד QR של התחרות</string>
+    <string name="match_qr_instructions">סרוק קוד QR זה ממכשיר אחר עם BallisticSpec כדי לטעון באופן מיידי תוכנית תחרות זו.</string>
+    <string name="match_stage_collapse_cd">כווץ</string>
+    <string name="match_stage_description_label">תיאור השלב / אבזרים</string>
+    <string name="match_stage_description_placeholder">לדוגמה: 5 עמדות, 2 יריות בכל אחת ב-450 מטר ו-600 מטר</string>
+    <string name="match_stage_engage_button">ירי</string>
+    <string name="match_stage_expand_cd">הרחב</string>
+    <string name="match_stage_name_empty_error">שם השלב אינו יכול להיות ריק</string>
+    <string name="match_stage_name_label">שם השלב</string>
+    <string name="match_stage_name_placeholder">לדוגמה: שלב 1: הגג</string>
+    <string name="match_stage_time_targets_format">מגבלת זמן: %1$ds · %2$d מטרות</string>
+    <string name="match_stages_programmed_format">%1$d שלבים מתוכנתים</string>
+    <string name="match_suggested_stage_format">שלב %1$d</string>
+    <string name="match_suggested_target_format">מטרה %1$s</string>
+    <string name="match_target_empty_error">תווית המטרה אינה יכולה להיות ריקה</string>
+    <string name="match_target_label">תווית / סוג מטרה</string>
+    <string name="match_target_placeholder">לדוגמה: מטרה A (גונג 12 אינץ\')</string>
+    <string name="match_time_limit_label">מגבלת זמן</string>
+    <string name="match_time_limit_range_error">מגבלת הזמן חייבת להיות בין 1 ל-3600 שניות</string>
+    <string name="match_time_limit_required_error">נדרשת מגבלת זמן</string>
+    <string name="match_wind_optional_placeholder">אופציונלי</string>
+    <string name="match_wind_range_error">הרוח חייבת להיות בין 0 ל-50 מ\'/שנ\'</string>
+    <string name="milling_decrease_subtension_cd">הקטן מרווח שנתות</string>
+    <string name="milling_dimensions_format">גובה: %1$s ס\"מ (%2$s אינץ\') | רוחב: %3$s ס\"מ</string>
+    <string name="milling_engage_range">טווח ירי</string>
+    <string name="milling_estimated_distance">מרחק משוער למטרה</string>
+    <string name="milling_increase_subtension_cd">הגדל מרווח שנתות</string>
+    <string name="milling_measured_subtension">מרווח שנתות מדוד ברשת:</string>
+    <string name="milling_preset_gong_10">גונג פלדה 10 אינץ\'</string>
+    <string name="milling_preset_gong_12">גונג פלדה 12 אינץ\'</string>
+    <string name="milling_preset_ipsc_a">טורסו אזור A ב-IPSC</string>
+    <string name="milling_preset_ipsc_full">סילואט מלא IPSC</string>
+    <string name="milling_preset_nato_e">סילואט נאט\"ו דגם E</string>
+    <string name="milling_preset_tank_trap">לוח מחסום טנקים PRS</string>
+    <string name="milling_select_dimensions">בחר מידות מטרה ידועות:</string>
+    <string name="milling_target_height">גובה המטרה (ס\"מ)</string>
+    <string name="mirage_boiling_foliage">דממה מוחלטת או רוח מקבילה לקו הראייה (שעה 12 או 6).</string>
+    <string name="mirage_boiling_optical">גלי חום רותחים אנכית ישר למעלה ללא סחיפה הצידה.</string>
+    <string name="mirage_boiling_title">מיראז\' רותח (ללא ערך רוח)</string>
+    <string name="mirage_diagonal_foliage">עלים וענפים קטנים בתנועה מתמדת; דגלי מטווח רפויים.</string>
+    <string name="mirage_diagonal_optical">גלים זורמים בהתמדה בזווית של כ-45 מעלות על פני המטרה.</string>
+    <string name="mirage_diagonal_title">אלכסון מהיר (~45 מעלות זווית גל)</string>
+    <string name="mirage_foliage_format">צמחייה: %1$s</string>
+    <string name="mirage_horizontal_foliage">ענפים קטנים נעים; אבק ונייר עולים; דגלים מתוחים.</string>
+    <string name="mirage_horizontal_optical">גלים שטוחים כמעט במקביל לקרקע כמו מים זורמים.</string>
+    <string name="mirage_horizontal_title">זרם שטוח (אופקי)</string>
+    <string name="mirage_light_foliage">משב רוח קל מורגש על הפנים; עלים מרשרשים ברכות.</string>
+    <string name="mirage_light_optical">הגלים נוטים באופן ניכר בזווית של כ-60 מעלות מהאופק.</string>
+    <string name="mirage_light_title">נטייה קלה (~60 מעלות זווית גל)</string>
+    <string name="mirage_optical_format">אופטי: %1$s</string>
+    <string name="mirage_washout_foliage">ענפי עץ גדולים מתנועעים; רוח שורקת באוזניים; קושי במטריות.</string>
+    <string name="mirage_washout_optical">המיראז\' האופטי נשטף לחלוטין עקב ערבול אוויר סוער.</string>
+    <string name="mirage_washout_title">שטיפה סוערת (המיראז\' נעלם)</string>
+    <string name="moving_target_apply_lead">החל מקדם למטרה נעה</string>
+    <string name="moving_target_estimated_speed">מהירות משוערת של המטרה</string>
+    <string name="moving_target_instructions">עקוב אחר מטרה החוצה את שנתות הרשת. הפעל כשהמטרה נוגעת בסימון הראשון, עצור בשני.</string>
+    <string name="moving_target_observed_subtension">מרווח שנתות שנצפה</string>
+    <string name="range_add">הוסף</string>
+    <string name="range_add_stage_title">הוסף מקצה מטרות</string>
+    <string name="range_add_target">הוסף מטרה</string>
+    <string name="range_apply_distance">החל מרחק</string>
+    <string name="range_delete_target_cd">מחק מטרה</string>
+    <string name="range_direct_entry_format">הזנת מרחק ישירה (%1$s)</string>
+    <string name="range_distance_label_format">מרחק (%1$s)</string>
+    <string name="range_elevation">הגבהה</string>
+    <string name="range_empty_description">הוסף עד 10 מטרות עבור כרטיס DOPE מהיר לתחרות או מקצה</string>
+    <string name="range_key_backspace_cd">מחק אחורה</string>
+    <string name="range_key_clear">נקה</string>
+    <string name="range_look_angle">זווית ראייה / שיפוע (מעלות)</string>
+    <string name="range_matrix_title_format">מטריצת ירי למטרות (%1$d/10)</string>
+    <string name="range_no_targets">אין מטרות מתוכנתות</string>
+    <string name="range_target_name">שם המטרה (לדוגמה T1, אלפא)</string>
+    <string name="range_wind">רוח</string>
+    <string name="reticle_chooser_title">בחר רשת כוונת</string>
+    <string name="reticle_elements_format">%1$s · %2$d אלמנטים</string>
+    <string name="tools_da_description">חשב לחץ תחנה אמיתי מגובה צפיפות ומטמפרטורת הסביבה</string>
+    <string name="tools_illumination_format">מצב: %1$s (%2$s / %3$s / %4$s)</string>
+    <string name="tools_illumination_green">ירוק</string>
+    <string name="tools_illumination_red">אדום</string>
+    <string name="tools_illumination_title">החלף תאורת רשת</string>
+    <string name="tools_milling_description">הערכת טווח באמצעות יחסי מיל ברשת למטרות מוכרות</string>
+    <string name="tools_milling_title">מדידת טווח אופטית ברשת</string>
+    <string name="tools_mirage_description">הערך מהירות רוח צד מגלי חום ומצמחייה</string>
+    <string name="tools_mirage_title">מדריך רוח לפי מיראז\' וצמחייה</string>
+    <string name="tools_moving_description">מחשבון מהירות מטרה נעה עם שעון עצר ושנתות רשת</string>
+    <string name="tools_moving_title">מעריך מהירות מטרות נעות</string>
+    <string name="tools_reticle_description">מעבר בין Mil-Dot, עץ אשוח, שנתות MOA ו-BDC</string>
+    <string name="tools_reticle_title">בחר דגם רשת</string>
+    <string name="tools_stop">עצור</string>
+    <string name="tools_title">כלי משימה טקטיים</string>
+    <string name="tools_truing_description">כיול מהירות לוע אמיתית או מקדם בליסטי על פי נפילות בפועל</string>
+    <string name="tools_truing_title">אימות מסלול קליע (Truing)</string>
+    <string name="tools_wez_description">הסתברות פגיעה סטטיסטית של 1,000 הרצות מונטה קרלו</string>
+    <string name="tools_wez_title">סימולציית WEZ מונטה קרלו</string>
+    <string name="truing_actual_elevation">הגבהה מכוונת בפועל לפגיעה במרכז:</string>
+    <string name="truing_apply_profile">החל על פרופיל</string>
+    <string name="truing_apply_session">החל על אימון</string>
+    <string name="truing_baseline_bc_format">מקדם בליסטי בסיסי: %1$s (%2$s)</string>
+    <string name="truing_baseline_velocity_format">מהירות בסיס: %1$s FPS (תיקון %2$s FPS)</string>
+    <string name="truing_bc_description">מכייל מקדם בליסטי על פי נפילת הקליע בטווח מעבר קולי (700 מטר ומעלה).</string>
+    <string name="truing_bc_mode">כיול מקדם בליסטי (גרר)</string>
+    <string name="truing_calculate">חשב כיול</string>
+    <string name="truing_calculating">מחשב כיול...</string>
+    <string name="truing_calibrated_bc">מקדם בליסטי מכויל</string>
+    <string name="truing_calibrated_velocity">מהירות מכוילת</string>
+    <string name="truing_clicks_format">%1$d קליקים</string>
+    <string name="truing_converged_cd">התכנס בהצלחה</string>
+    <string name="truing_decrease_clicks_cd">הפחת קליקים</string>
+    <string name="truing_increase_clicks_cd">הוסף קליקים</string>
+    <string name="truing_simulated_elevation_format">הגבהה מדומה במטרה: %1$s מיל</string>
+    <string name="truing_target_distance">מרחק למטרה (מטרים)</string>
+    <string name="truing_velocity_description">מכייל מהירות לוע אמיתית על פי נפילת הקליע בטווח על-קולי בינוני (300 עד 600 מטר).</string>
+    <string name="truing_velocity_mode">כיול מהירות לוע (V0)</string>
+    <string name="wez_aspect_angle">זווית מבט למטרה</string>
+    <string name="wez_bc_sd">סטיית תקן של מקדם בליסטי (BC)</string>
+    <string name="wez_click_bias">הטיית עיגול קליק תוף</string>
+    <string name="wez_confidence_custom">מותאם אישית</string>
+    <string name="wez_confidence_high">גבוה</string>
+    <string name="wez_confidence_low">נמוך</string>
+    <string name="wez_confidence_medium">בינוני</string>
+    <string name="wez_confidence_title">קביעה מוקדמת של ביטחון שדה</string>
+    <string name="wez_ellipses_title_format">פיזור דו-ממדי ואליפסות ביטחון של %1$s</string>
+    <string name="wez_hit_probability_format">הסתברות פגיעה: %1$s</string>
+    <string name="wez_horizontal_pareto_tab">H-Pareto</string>
+    <string name="wez_muzzle_velocity_sd">סטיית תקן של מהירות לוע</string>
+    <string name="wez_pass_count">1,000 מעברים</string>
+    <string name="wez_range_error_sd">סטיית תקן של שגיאת טווח</string>
+    <string name="wez_rifle_precision">דיוק מכני של הרובה</string>
+    <string name="wez_run_simulation">הרץ סימולציית WEZ מונטה קרלו 1,000 יריות</string>
+    <string name="wez_scatter_tab">פיזור</string>
+    <string name="wez_sheet_title">אזור הפעלת נשק (WEZ)</string>
+    <string name="wez_silhouette_coyote">איברים חיוניים זאב ערבות (6 אינץ\')</string>
+    <string name="wez_silhouette_elk">איברים חיוניים ואפיטי (15 אינץ\')</string>
+    <string name="wez_silhouette_gong_12">גונג פלדה 12 אינץ\'</string>
+    <string name="wez_silhouette_ipsc_a">אזור A IPSC</string>
+    <string name="wez_silhouette_ipsc_full">צללית מלאה IPSC</string>
+    <string name="wez_silhouette_nato_e">פלג גוף עליון סוג E נאט"ו</string>
+    <string name="wez_silhouette_title">צללית וזווית המטרה</string>
+    <string name="wez_silhouette_whitetail">איברים חיוניים אייל פרדי (10 אינץ\')</string>
+    <string name="wez_terrain_clutter">רעש פני שטח במד-טווח (דו-אופני)</string>
+    <string name="wez_uncertainty_title">שולי אי-ודאות בשדה</string>
+    <string name="wez_vertical_pareto_tab">V-Pareto</string>
+    <string name="wez_wind_speed_uncertainty">אי-ודאות במהירות הרוח</string>
+    <string name="wez_yaw_format">%1$d° (סבסוב)</string>
+    <string name="sniper_reticle_impact">פגיעה</string>
+    <string name="sniper_reticle_silhouette">צללית</string>
+    <string name="sniper_reticle_illumination_format">תאורה: %1$s</string>
 </resources>

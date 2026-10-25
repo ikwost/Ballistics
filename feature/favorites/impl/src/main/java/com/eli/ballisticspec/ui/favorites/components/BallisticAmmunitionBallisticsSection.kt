@@ -32,8 +32,10 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
+import com.eli.ballisticspec.core.model.TemperatureUnit
+import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.ballisticspec.core.ui.components.picker.ParameterExplanations
 import com.eli.ballisticspec.core.ui.mapper.displayName
@@ -60,6 +62,8 @@ fun BallisticAmmunitionBallisticsSection(
     onRemoveMvTempNode: (Int) -> Unit = {},
     modifier: Modifier = Modifier,
     grainErrorMessage: String? = null,
+    bulletWeightUnit: com.eli.ballisticspec.core.model.BulletWeightUnit = com.eli.ballisticspec.core.model.BulletWeightUnit.GRAINS,
+    temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
     bcErrorMessage: String? = null,
     velocityErrorMessage: String? = null,
     lastChronoShotVelocity: Float? = null,
@@ -90,8 +94,12 @@ fun BallisticAmmunitionBallisticsSection(
             value = bulletGrain,
             onValueChange = onBulletGrainChange,
             label = stringResource(R.string.label_bullet_grain),
-            unit = "gr",
-            errorText = grainErrorMessage,
+            unit = bulletWeightUnit.symbol,
+            errorText = grainErrorMessage?.let {
+                if (bulletWeightUnit == com.eli.ballisticspec.core.model.BulletWeightUnit.GRAMS) {
+                    "$it (0.06479891\u201364.79891 ${bulletWeightUnit.symbol})"
+                } else it
+            },
             isNumericOnly = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
@@ -115,7 +123,6 @@ fun BallisticAmmunitionBallisticsSection(
             unit = if (isVelocityMps) "m/s" else "fps",
             errorText = velocityErrorMessage,
             isNumericOnly = true,
-            enabled = !isMvTempTableEnabled,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
@@ -182,12 +189,6 @@ fun BallisticAmmunitionBallisticsSection(
                 }
 
                 if (isMvTempTableEnabled) {
-                    Text(
-                        text = stringResource(R.string.mv_temp_controlled_badge),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-
                     mvTempTable.forEachIndexed { index, node ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -195,11 +196,17 @@ fun BallisticAmmunitionBallisticsSection(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = String.format(java.util.Locale.US, "%s: %.1f°C | %s: %.0f fps",
+                                text = stringResource(R.string.mv_temp_node_readout_format,
                                     stringResource(R.string.mv_temp_temp_label),
-                                    node.temperatureCelsius,
+                                    String.format(java.util.Locale.US, "%.1f%s",
+                                        if (temperatureUnit == TemperatureUnit.FAHRENHEIT)
+                                            UnitConverterUtil.celsiusToFahrenheit(node.temperatureCelsius)
+                                        else node.temperatureCelsius,
+                                        temperatureUnit.symbol),
                                     stringResource(R.string.mv_temp_velocity_label),
-                                    node.velocityFps
+                                    String.format(java.util.Locale.US, "%.0f %s",
+                                        if (isVelocityMps) UnitConverterUtil.fpsToMps(node.velocityFps) else node.velocityFps,
+                                        if (isVelocityMps) "m/s" else "fps")
                                 ),
                                 style = MaterialTheme.typography.bodyMedium
                             )
@@ -217,9 +224,7 @@ fun BallisticAmmunitionBallisticsSection(
 
                     OutlinedButton(
                         onClick = {
-                            val defaultFps = velocityValue.toFloatOrNull() ?: 2800f
-                            val defaultTemp = if (mvTempTable.isEmpty()) 15f else (mvTempTable.last().temperatureCelsius + 10f)
-                            onAddMvTempNode(com.eli.ballisticspec.core.model.MvTempNode(defaultTemp, defaultFps))
+                            onAddMvTempNode(defaultMvTemperatureNode(velocityValue, isVelocityMps, mvTempTable))
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -234,7 +239,7 @@ fun BallisticAmmunitionBallisticsSection(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticAmmunitionBallisticsSectionLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticAmmunitionBallisticsSection(
             selectedAmmoPreset = AmmoTrajectoryPreset.NATO_556_M855,
             onAmmoPresetSelected = {},
@@ -252,7 +257,7 @@ private fun BallisticAmmunitionBallisticsSectionLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticAmmunitionBallisticsSectionDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticAmmunitionBallisticsSection(
             selectedAmmoPreset = AmmoTrajectoryPreset.NATO_556_M855,
             onAmmoPresetSelected = {},

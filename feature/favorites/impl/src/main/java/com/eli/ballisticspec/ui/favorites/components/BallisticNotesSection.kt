@@ -13,7 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 @Composable
 fun BallisticNotesSection(
@@ -50,7 +50,7 @@ fun BallisticNotesSection(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticNotesSectionLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticNotesSection(
             notes = "Range session notes for match barrel setup.",
             onNotesChange = {}
@@ -61,7 +61,7 @@ private fun BallisticNotesSectionLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticNotesSectionDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticNotesSection(
             notes = "Range session notes for match barrel setup.",
             onNotesChange = {}

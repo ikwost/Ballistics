@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -19,7 +20,19 @@ private class FakeTargetDao : TargetDao {
     private val activeProfileFlow = MutableStateFlow<TargetAnalysisEntity?>(null)
 
     override fun getTargetAnalysesStream(): Flow<List<TargetAnalysisEntity>> = flow
+    override fun getTargetSessionsStream(): Flow<List<TargetAnalysisEntity>> =
+        flow.map { entities -> entities.filter { it.isSession }.sortedByDescending { it.timestampEpochMillis } }
     override fun getActiveProfileStream(): Flow<TargetAnalysisEntity?> = activeProfileFlow
+
+    override suspend fun insertTargetAnalysis(target: TargetAnalysisEntity) = upsertTargetAnalysis(target)
+    override suspend fun updateTargetAnalysis(target: TargetAnalysisEntity): Int {
+        val exists = items.any { it.id == target.id }
+        if (exists) upsertTargetAnalysis(target)
+        return if (exists) 1 else 0
+    }
+    override suspend fun containsId(id: String): Boolean = items.any { it.id == id }
+    override suspend fun containsOtherTitle(key: String, id: String): Boolean =
+        items.any { it.id != id && it.normalizedProfileTitle == key }
 
     override suspend fun upsertTargetAnalysis(target: TargetAnalysisEntity) {
         items.removeAll { it.id == target.id }

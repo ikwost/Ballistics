@@ -9,7 +9,6 @@ import com.eli.ballisticspec.core.model.TurretIncrement
 class ChangeTargetTurretIncrementUseCase(
     private val updateUnitPreferences: UpdateUnitPreferencesUseCase
 ) {
-    suspend operator fun invoke(increment: TurretIncrement) {
+    suspend operator fun invoke(increment: TurretIncrement) =
         updateUnitPreferences { it.copy(turretIncrement = increment) }
-    }
 }

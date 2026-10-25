@@ -29,7 +29,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottom
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -211,7 +211,7 @@ fun <T> BallisticPickerBottomSheet(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticPickerBottomSheetLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticPickerBottomSheet(
             title = "Zero Distance",
             items = persistentListOf("100 m", "200 m", "300 m"),
@@ -226,7 +226,7 @@ private fun BallisticPickerBottomSheetLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticPickerBottomSheetDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticPickerBottomSheet(
             title = "Zero Distance",
             items = persistentListOf("100 m", "200 m", "300 m"),

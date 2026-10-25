@@ -28,6 +28,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.toSize
 import com.eli.ballisticspec.core.model.AnalysisMode
@@ -40,6 +43,13 @@ import com.eli.ballisticspec.ui.target.util.UiPerspectiveQuad
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
+import androidx.compose.ui.platform.LocalConfiguration
+
+internal val TargetCanvasZoomKey = SemanticsPropertyKey<Float>("TargetCanvasZoom")
+internal val TargetCanvasPanXKey = SemanticsPropertyKey<Float>("TargetCanvasPanX")
+internal val TargetCanvasPanYKey = SemanticsPropertyKey<Float>("TargetCanvasPanY")
+internal val TargetCanvasWidthKey = SemanticsPropertyKey<Float>("TargetCanvasWidth")
+internal val TargetCanvasHeightKey = SemanticsPropertyKey<Float>("TargetCanvasHeight")
 
 @Immutable
 data class TargetCanvasState(
@@ -103,6 +113,11 @@ fun TargetCanvasOverlay(
     var panOffset by remember { mutableStateOf(Offset.Zero) }
     var canvasSize by remember { mutableStateOf(Size.Zero) }
     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
+
+    fun updateCanvasZoom(newZoom: Float) {
+        zoomScale = newZoom
+        panOffset = clampTargetCanvasPan(panOffset, canvasSize, newZoom)
+    }
 
     LaunchedEffect(state.targetImageUri, scannerState.isScannerMode) {
         zoomScale = 1.0f
@@ -255,6 +270,14 @@ fun TargetCanvasOverlay(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .testTag("target-canvas-transform-state")
+            .semantics {
+                this[TargetCanvasZoomKey] = zoomScale
+                this[TargetCanvasPanXKey] = panOffset.x
+                this[TargetCanvasPanYKey] = panOffset.y
+                this[TargetCanvasWidthKey] = canvasSize.width
+                this[TargetCanvasHeightKey] = canvasSize.height
+            }
             .clipToBounds(),
         contentAlignment = Alignment.Center
     ) {
@@ -283,6 +306,16 @@ fun TargetCanvasOverlay(
                     val calibrationAccentColor = MaterialTheme.colorScheme.primary
                     val secondaryAccentColor = MaterialTheme.colorScheme.secondary
                     val errorColor = MaterialTheme.colorScheme.error
+                    // Capture current localized templates; format only when the drawer paints a badge.
+                    val badgeLocale = LocalConfiguration.current.locales[0]
+                    val poaTemplate = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.poa_group_format)
+                    val esTemplate = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.es_group_format)
+                    val groupBadgeLabels = state.groups.map { group ->
+                        ShotGroupBadgeLabels(
+                            pointOfAim = { String.format(badgeLocale, poaTemplate, group.name) },
+                            extremeSpread = { roundedMoa -> String.format(badgeLocale, esTemplate, group.name, roundedMoa) }
+                        )
+                    }
                     val dot1Label = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.cd_dot_1)
                     val dot2Label = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.cd_dot_2)
 
@@ -293,7 +326,10 @@ fun TargetCanvasOverlay(
                         Canvas(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .onSizeChanged { canvasSize = it.toSize() }
+                                .onSizeChanged {
+                                    canvasSize = it.toSize()
+                                    panOffset = clampTargetCanvasPan(panOffset, canvasSize, zoomScale)
+                                }
                                 .graphicsLayer {
                                     scaleX = zoomScale
                                     scaleY = zoomScale
@@ -313,8 +349,8 @@ fun TargetCanvasOverlay(
                                         getScannerQuad = { currentScannerQuad },
                                         getZoomScale = { currentZoomScale },
                                         getPanOffset = { currentPanOffset },
-                                        onZoomChange = { zoomScale = it },
-                                        onPanChange = { panOffset = it },
+                                        onZoomChange = { updateCanvasZoom(it) },
+                                        onPanChange = { panOffset = clampTargetCanvasPan(it, canvasSize, zoomScale) },
                                         onActiveTouchPosChange = { activeTouchPos = it },
                                         onTap = {
                                             if (state.styling.hapticFeedbackEnabled) {
@@ -385,6 +421,7 @@ fun TargetCanvasOverlay(
                                 targetBitmap = targetBitmap,
                                 isScannerMode = scannerState.isScannerMode,
                                 groups = state.groups,
+                                groupBadgeLabels = groupBadgeLabels,
                                 activeGroupIndex = state.activeGroupIndex,
                                 calibration = state.calibration,
                                 secondaryAccentColor = secondaryAccentColor,
@@ -458,8 +495,8 @@ fun TargetCanvasOverlay(
                                 targetBitmap = targetBitmap,
                                 zoomScale = zoomScale,
                                 panOffset = panOffset,
-                                onZoomIn = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
-                                onZoomOut = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
+                                onZoomIn = { updateCanvasZoom((zoomScale + 0.5f).coerceAtMost(5.0f)) },
+                                onZoomOut = { updateCanvasZoom((zoomScale - 0.5f).coerceAtLeast(1.0f)) },
                                 onRotatePhoto = { callbacks.onRotatePhoto(canvasSize.width, canvasSize.height) },
                                 onStartScannerEdit = { callbacks.onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
                                 onResetZoom = {
@@ -479,5 +516,4 @@ fun TargetCanvasOverlay(
         }
     }
 }
-
 

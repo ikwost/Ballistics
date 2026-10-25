@@ -5,7 +5,10 @@ import com.eli.ballisticspec.core.model.BulletImpact
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShotGroupResult
 import com.eli.ballisticspec.core.model.TargetCalibration
+import com.eli.ballisticspec.core.model.UnitConverterUtil
+import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.domain.util.BallisticMath
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
@@ -82,25 +85,38 @@ class CalculateShotGroupUseCase (
         )
 
         // 5. Trajectory Height Overbore (HOB) Analysis
-        val expectedTrajectoryOffsetInches = BallisticMath.calculateExpectedTrajectoryOffset(
-            distanceYards = calibration.distanceYards,
-            zeroDistanceYards = calibration.zeroDistanceYards,
-            sightHeightInches = calibration.sightHeightInches,
-            velocityFps = calibration.metadata.velocityFps.toFloatOrNull(),
-            ballisticCoefficient = calibration.metadata.ballisticCoefficient
-        )
+        val enteredVelocity = calibration.metadata.velocityFps.toFloatOrNull()
+        val velocityFps = enteredVelocity?.let { value ->
+            if (calibration.velocityUnit == VelocityUnit.METERS_PER_SECOND) {
+                UnitConverterUtil.mpsToFps(value)
+            } else value
+        }
+        val expectedTrajectoryOffsetInches = try {
+            BallisticMath.calculateExpectedTrajectoryOffset(
+                distanceYards = calibration.distanceYards,
+                zeroDistanceYards = calibration.zeroDistanceYards,
+                sightHeightInches = calibration.sightHeightInches,
+                velocityFps = velocityFps,
+                ballisticCoefficient = calibration.metadata.ballisticCoefficient
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return@withContext Result.Error(BallisticError.CalculationFailed)
+        }
 
         val netElevationOffsetInches = mpiOffsetInches.yInches - expectedTrajectoryOffsetInches
         val windageMOA = mpiOffsetInches.xInches / inchesPerMOAAtDistance
         val elevationMOA = netElevationOffsetInches / inchesPerMOAAtDistance
 
-        val windageClicks = BallisticMath.calculateTurretClicks(windageMOA, calibration.turretIncrement.stepMOA)
-        val elevationClicks = BallisticMath.calculateTurretClicks(elevationMOA, calibration.turretIncrement.stepMOA)
+        // Turret arrows describe movement of the point of impact, opposite the measured error.
+        val windageClicks = BallisticMath.calculateTurretClicks(-windageMOA, calibration.turretIncrement.stepMOA)
+        val elevationClicks = BallisticMath.calculateTurretClicks(-elevationMOA, calibration.turretIncrement.stepMOA)
 
         // Military Iron Sight Adjustments
         val isArIronSights = calibration.gunType == com.eli.ballisticspec.core.model.GunTypePreset.AR15 && calibration.isRiserAbsent
         val frontSightElevationClicks = if (isArIronSights) {
-            (elevationMOA / 1.25f).roundToInt()
+            (-elevationMOA / 1.25f).roundToInt()
         } else null
 
         val meanRadiusInches = BallisticMath.calculateMeanRadius(bitmapImpacts, pixelsPerInch)

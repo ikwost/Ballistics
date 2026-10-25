@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.eli.ballisticspec.core.ui.components.picker.BallisticSpecPickerField
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -22,7 +23,7 @@ class BallisticParameterDropdownFieldTest {
             BallisticSpecPickerField(
                 label = "Test Label",
                 selectedValueText = "Test Value",
-                options = listOf("Option 1", "Option 2"),
+                options = persistentListOf("Option 1", "Option 2"),
                 optionLabel = { it },
                 onOptionSelected = {}
             )
@@ -39,7 +40,7 @@ class BallisticParameterDropdownFieldTest {
             BallisticSpecPickerField(
                 label = "Test Label",
                 selectedValueText = "Test Value",
-                options = listOf("Option 1", "Option 2"),
+                options = persistentListOf("Option 1", "Option 2"),
                 optionLabel = { it },
                 onOptionSelected = { clicked = true },
                 selectedItem = "Option 1"
@@ -57,6 +58,5 @@ class BallisticParameterDropdownFieldTest {
         assertTrue(clicked)
     }
 }
-
 
 

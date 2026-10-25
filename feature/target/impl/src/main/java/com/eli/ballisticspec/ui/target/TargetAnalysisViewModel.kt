@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.ui.target
 
+import android.os.Looper
+import kotlin.coroutines.EmptyCoroutineContext
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -12,6 +14,7 @@ import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.UiMessageManager
 import com.eli.ballisticspec.core.ui.UserMessage
 import com.eli.ballisticspec.domain.usecase.ModeTransitionValidationResult
+import com.eli.ballisticspec.domain.mapper.withDisplayUnits
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasStyling
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -43,6 +46,7 @@ class TargetAnalysisViewModel(
 ) : ViewModel() {
 
     private val transientStateManager = TargetTransientStateManager(savedStateHandle)
+    private val imageOwnership = TargetImageOperationOwnership()
 
     private val domainStateHolder = TargetDomainStateHolder(
         initialTargetImageUri = transientStateManager.currentState.targetImageUri,
@@ -160,11 +164,33 @@ private val messageManager = UiMessageManager()
                 if (active == null) {
                     val firstProfile = useCases.getShootingProfiles().firstOrNull()?.firstOrNull()
                     if (firstProfile != null) {
-                        useCases.selectActiveProfile(firstProfile)
+                        if (useCases.selectActiveProfile(firstProfile) is Result.Error) {
+                            messageManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles)
+                        }
                     }
                 }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
-                // Non-fatal profile initialization fallback
+                messageManager.showMessage(AppSnackbar.Favorites.FailedToLoadProfiles)
+            }
+        }
+    }
+
+    private fun synchronizeUnits(
+        operation: suspend () -> Result<Unit, com.eli.ballisticspec.core.model.UnitSynchronizationError>,
+        onSuccess: () -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                when (operation()) {
+                    is Result.Success -> onSuccess()
+                    is Result.Error -> messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
             }
         }
     }
@@ -184,7 +210,7 @@ private val messageManager = UiMessageManager()
         when (currentToggles.mode) {
             AnalysisMode.CALIBRATE_SCALE -> {
                 updateCalibration { current ->
-                    useCases.placeCalibrationPoint(current, point)
+                    useCases.placeCalibrationPoint(current, point, currentDomain.aspectRatio)
                 }
             }
             AnalysisMode.SET_AIM_POINT -> {
@@ -198,7 +224,34 @@ private val messageManager = UiMessageManager()
     }
 
     fun onAction(action: TargetAnalysisUiAction) {
+        // A real Android MainLooper takes precedence over injected coroutine dispatchers.
+        val mainLooper = try { Looper.getMainLooper() } catch (_: RuntimeException) { null }
+        val onMain = if (mainLooper != null) Looper.myLooper() === mainLooper
+            else !Dispatchers.Main.immediate.isDispatchNeeded(EmptyCoroutineContext)
+        if (onMain) handleAction(action)
+        else viewModelScope.launch(Dispatchers.Main.immediate) { handleAction(action) }
+    }
+
+    private fun handleAction(action: TargetAnalysisUiAction) {
         when (action) {
+            is RegisterTargetImageLease -> imageOwnership.register(action.lease)
+            is ReleaseTargetImageLease -> imageOwnership.release(action.lease, action.changingConfigurations)
+            is ReadyTargetImageBinding -> imageOwnership.ready(action.lease)
+            is SetTargetImagePending -> imageOwnership.pending(action.lease, action.contract, action.request)
+            is SubmitTargetImageResult -> imageOwnership.result(action.lease, action.contract, action.payload)
+            is SubmitTargetImageSdk -> imageOwnership.submit(action.registrationId, action.authorization, action.payload)
+            is BeginTargetImageAcquisition -> imageOwnership.begin(action.lease)?.let(action.receive)
+            is RunAuthorizedTargetImageEffect -> imageOwnership.accept(action.authorization, action.effect)
+            is SelectAuthorizedTargetImage -> imageOwnership.accept(action.authorization) {
+                domainStateHolder.setTargetImageUri(action.uri)
+                transientStateManager.setTargetImageUri(action.uri)
+                scannerManager.discardScannerState()
+                if (action.resetCalibration) resetCalibration()
+            }
+            is PromoteAuthorizedTargetImageCopy -> imageOwnership.promote(action.authorization, action.binding) {
+                domainStateHolder.promoteTargetImageCopy(action.uri)
+                transientStateManager.setTargetImageUri(action.uri)
+            }
             is TargetAnalysisUiAction.CanvasTap -> handleCanvasTap(action.point)
             is TargetAnalysisUiAction.ImageLoadFailed -> messageManager.showMessage(AppSnackbar.Target.DynamicImageLoadFailed(action.message))
             is TargetAnalysisUiAction.MessageConsumed -> {
@@ -228,6 +281,7 @@ private val messageManager = UiMessageManager()
             }
 
             is TargetAnalysisUiAction.SetTargetImageUri -> {
+                imageOwnership.revoke()
                 domainStateHolder.setTargetImageUri(action.uriString)
                 transientStateManager.setTargetImageUri(action.uriString)
                 scannerManager.discardScannerState()
@@ -236,8 +290,10 @@ private val messageManager = UiMessageManager()
                 domainStateHolder.setImageAspectRatio(action.aspectRatio)
             }
             is TargetAnalysisUiAction.ImportImage -> {
+                val authorization = imageOwnership.begin()!!
                 viewModelScope.launch {
                     val result = useCases.importTargetImage(action.uriString)
+                    imageOwnership.accept(authorization) {
                     when (result) {
                         is Result.Success -> {
                             domainStateHolder.setTargetImageUri(result.data)
@@ -248,9 +304,11 @@ private val messageManager = UiMessageManager()
                             messageManager.showMessage(AppSnackbar.Target.ImageLoadFailed)
                         }
                     }
+                    }
                 }
             }
             is TargetAnalysisUiAction.ClearTargetImage -> {
+                imageOwnership.revoke()
                 domainStateHolder.clearTargetImageUri()
                 transientStateManager.clearTargetImageUri()
                 scannerManager.discardScannerState()
@@ -283,19 +341,19 @@ private val messageManager = UiMessageManager()
                 updateCalibration { it.copy(riserHeightInches = validHeight) }
             }
             is TargetAnalysisUiAction.SelectUnit -> {
-                updateCalibration { current ->
-                    current.copy(unit = action.unit)
-                }
-                viewModelScope.launch {
-                    useCases.changeTargetMeasurementUnit(action.unit)
+                synchronizeUnits({ useCases.changeTargetMeasurementUnit(action.unit) }) {
+                    domainStateHolder.updateCalibration { current ->
+                        current.withDisplayUnits(
+                            action.unit, current.distanceUnit, current.velocityUnit
+                        )
+                    }
                 }
             }
             is TargetAnalysisUiAction.SelectTurretIncrement -> {
-                updateCalibration { current ->
-                    current.copy(turretIncrement = action.increment)
-                }
-                viewModelScope.launch {
-                    useCases.changeTargetTurretIncrement(action.increment)
+                synchronizeUnits({ useCases.changeTargetTurretIncrement(action.increment) }) {
+                    updateCalibration { current ->
+                        current.copy(turretIncrement = action.increment)
+                    }
                 }
             }
             is TargetAnalysisUiAction.UpdateDistance -> {
@@ -314,11 +372,12 @@ private val messageManager = UiMessageManager()
                 }
             }
             is TargetAnalysisUiAction.SelectDistanceUnit -> {
-                updateCalibration { current ->
-                    current.copy(distanceUnit = action.unit)
-                }
-                viewModelScope.launch {
-                    useCases.changeTargetDistanceUnit(action.unit)
+                synchronizeUnits({ useCases.changeTargetDistanceUnit(action.unit) }) {
+                    domainStateHolder.updateCalibration { current ->
+                        current.withDisplayUnits(
+                            current.unit, action.unit, current.velocityUnit
+                        )
+                    }
                 }
             }
             is TargetAnalysisUiAction.SelectCaliber -> {
@@ -379,6 +438,7 @@ private val messageManager = UiMessageManager()
                 }
             }
             is TargetAnalysisUiAction.StartScannerEdit -> {
+                imageOwnership.revoke()
                 scannerManager.startScannerEdit(
                     action.canvasWidth,
                     action.canvasHeight,
@@ -402,6 +462,7 @@ private val messageManager = UiMessageManager()
                 val currentRotation = domainStateHolder.domainState.value.imageRotationDegrees
 
                 if (quad != null && sourceUri != null) {
+                    val authorization = imageOwnership.begin()!!
                     scannerManager.setProcessing(true)
                     viewModelScope.launch {
                         val result = useCases.cropTargetDocument(
@@ -412,6 +473,7 @@ private val messageManager = UiMessageManager()
                             imageRotationDegrees = currentRotation,
                             applyMagicColor = magicColor
                         )
+                        imageOwnership.accept(authorization) {
                         when (result) {
                             is Result.Success -> {
                                 transientStateManager.setTargetImageUri(result.data)
@@ -424,10 +486,12 @@ private val messageManager = UiMessageManager()
                                 messageManager.showMessage(AppSnackbar.Target.ScannerCropFailed)
                             }
                         }
+                        }
                     }
                 }
             }
             is TargetAnalysisUiAction.DiscardScanner -> {
+                imageOwnership.revoke()
                 scannerManager.discardScannerState()
             }
             is TargetAnalysisUiAction.SaveSession -> {

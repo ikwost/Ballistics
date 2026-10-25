@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.BulletImpact
 import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.core.model.ShotGroup
@@ -30,7 +30,7 @@ class MultiGroupTabBarTest {
         )
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 MultiGroupTabBar(
                     groups = groups,
                     activeGroupIndex = 0,
@@ -53,7 +53,7 @@ class MultiGroupTabBarTest {
         var actionEmitted: TargetAnalysisUiAction? = null
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 MultiGroupTabBar(
                     groups = groups,
                     activeGroupIndex = 0,
@@ -74,7 +74,7 @@ class MultiGroupTabBarTest {
         var actionEmitted: TargetAnalysisUiAction? = null
 
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 MultiGroupTabBar(
                     groups = groups,
                     activeGroupIndex = 0,

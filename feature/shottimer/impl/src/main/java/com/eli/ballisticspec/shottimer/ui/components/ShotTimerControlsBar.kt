@@ -20,7 +20,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecIconButton
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.TimerState
 
 @Composable
@@ -107,7 +107,7 @@ fun ShotTimerControlsBar(
 @Preview(name = "Light Mode - Idle", showBackground = true)
 @Composable
 private fun ShotTimerControlsBarIdleLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ShotTimerControlsBar(
             timerState = TimerState.Idle,
             hasRecordedSplits = false,
@@ -122,7 +122,7 @@ private fun ShotTimerControlsBarIdleLightPreview() {
 @Preview(name = "Dark Mode - Running", showBackground = true)
 @Composable
 private fun ShotTimerControlsBarRunningDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerControlsBar(
             timerState = TimerState.Recording(elapsedMillis = 1500L, shotCount = 2),
             hasRecordedSplits = true,
@@ -137,7 +137,7 @@ private fun ShotTimerControlsBarRunningDarkPreview() {
 @Preview(name = "Dark Mode - Stopped with Splits", showBackground = true)
 @Composable
 private fun ShotTimerControlsBarStoppedWithSplitsDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerControlsBar(
             timerState = TimerState.Stopped(totalTimeMillis = 3500L, shotCount = 5, splits = emptyList(), isParExceeded = false),
             hasRecordedSplits = true,

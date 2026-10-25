@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Universal photo attachment card with image preview, picker triggers, change, and remove actions.
@@ -168,7 +168,7 @@ fun BallisticPhotoAttachmentHeader(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticPhotoAttachmentHeaderLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticPhotoAttachmentHeader(
             selectedImageUri = null,
             onRequestImagePicker = {},
@@ -180,7 +180,7 @@ private fun BallisticPhotoAttachmentHeaderLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticPhotoAttachmentHeaderDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticPhotoAttachmentHeader(
             selectedImageUri = null,
             onRequestImagePicker = {},

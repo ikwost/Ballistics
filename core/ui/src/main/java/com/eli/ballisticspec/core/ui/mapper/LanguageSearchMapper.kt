@@ -276,6 +276,46 @@ val AppLanguage.searchKeywords: List<String>
             "Қазақша", "Qazaqsha", "Kazakh", "kk", "kaz", "kk-kz",
             "Қазақстан", "Kazakhstan", "KZ", "KAZ"
         )
+        AppLanguage.BURMESE -> listOf(
+            "မြန်မာစာ", "Myanmar", "Burmese", "Burma", "my", "mya", "bur", "my-mm",
+            "ပြည်ထောင်စု သမ္မတ မြန်မာနိုင်ငံတော်", "MM", "MMR"
+        )
+        AppLanguage.UZBEK -> listOf(
+            "Oʻzbekcha", "O'zbek", "Ozbek", "Uzbek", "uz", "uzb", "uz-uz",
+            "Oʻzbekiston", "Uzbekistan", "UZ", "UZB"
+        )
+        AppLanguage.AMHARIC -> listOf(
+            "አማርኛ", "Amharic", "Amarigna", "am", "amh", "am-et",
+            "ኢትዮጵያ", "Ethiopia", "ET", "ETH"
+        )
+        AppLanguage.NEPALI -> listOf(
+            "नेपाली", "Nepali", "Nepalese", "ne", "nep", "ne-np",
+            "नेपाल", "Nepal", "Kathmandu", "NP", "NPL"
+        )
+        AppLanguage.SINHALA -> listOf(
+            "සිංහල", "Sinhala", "Sinhalese", "si", "sin", "si-lk",
+            "ශ්‍රී ලංකා", "Sri Lanka", "LK", "LKA"
+        )
+        AppLanguage.KHMER -> listOf(
+            "ភាសាខ្មែរ", "Khmer", "Cambodian", "km", "khm", "km-kh",
+            "កម្ពុជា", "Cambodia", "KH", "KHM"
+        )
+        AppLanguage.AZERBAIJANI -> listOf(
+            "Azərbaycan", "Azerbaijani", "Azeri", "az", "aze", "az-az",
+            "Azərbaycan Respublikası", "Azerbaijan", "Baku", "AZ", "AZE"
+        )
+        AppLanguage.BELARUSIAN -> listOf(
+            "Беларуская", "Belarusian", "Belorussian", "Bielarus", "be", "bel", "be-by",
+            "Беларусь", "Belarus", "Minsk", "BY", "BLR"
+        )
+        AppLanguage.GEORGIAN -> listOf(
+            "ქართული", "Georgian", "Kartuli", "ka", "kat", "geo", "ka-ge",
+            "საქართველო", "Georgia", "Tbilisi", "GE", "GEO"
+        )
+        AppLanguage.ARMENIAN -> listOf(
+            "Հայերեն", "Armenian", "Hayeren", "hy", "hye", "arm", "hy-am",
+            "Հայաստան", "Armenia", "Yerevan", "AM", "ARM"
+        )
     }
 
 /**

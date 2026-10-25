@@ -107,6 +107,7 @@ fun ShotTimerDialogs(
     if (showProfileDialog) {
         ProfileSelectionDialog(
             availableProfiles = state.availableProfiles,
+            bulletWeightUnit = state.bulletWeightUnit,
             currentRifleName = state.displayRifleName,
             onSelectGunTypePreset = { onAction(ShotTimerUiAction.SelectGunTypePreset(it)) },
             onSetCustomRifle = { name, caliber -> onAction(ShotTimerUiAction.SetCustomRifle(name, caliber)) },

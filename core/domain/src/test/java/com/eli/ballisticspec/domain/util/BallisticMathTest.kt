@@ -1,8 +1,12 @@
 package com.eli.ballisticspec.domain.util
 
 import com.eli.ballisticspec.core.model.BulletImpact
+import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
+import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.PointF
+import com.eli.ballisticspec.core.model.UnitConverterUtil
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BallisticMathTest {
@@ -79,6 +83,32 @@ class BallisticMathTest {
             sightHeightInches = 3.6f
         )
         assertEquals(-2.26f, offset, 0.05f)
+    }
+
+    @Test
+    fun trajectoryOffsetUsesTheExactCustomDistanceRow() {
+        val params = BallisticTrajectoryParams(
+            zeroDistance = 100f,
+            muzzleVelocityMps = UnitConverterUtil.fpsToMps(3000f),
+            ballisticCoefficientG1 = 0.243f,
+            sightHeightInches = 3.6f,
+            riserHeightInches = 0f,
+            unitSystem = MeasurementUnitSystem.IMPERIAL,
+            customDistances = listOf(25.5f)
+        )
+        val points = BallisticTrajectoryMath.calculateTrajectory(params).points
+        val expected = points.single { it.distance == 25.5f }.deviationInches
+        val earlier = points.single { it.distance == 25f }.deviationInches
+        assertTrue("The custom row must differ from the earlier default row", kotlin.math.abs(expected - earlier) > 0.0001f)
+
+        val actual = BallisticMath.calculateExpectedTrajectoryOffset(
+            distanceYards = 25.5f,
+            zeroDistanceYards = 100f,
+            sightHeightInches = 3.6f,
+            velocityFps = 3000f,
+            ballisticCoefficient = 0.243f
+        )
+        assertEquals(expected, actual, 0.00001f)
     }
 
     @Test

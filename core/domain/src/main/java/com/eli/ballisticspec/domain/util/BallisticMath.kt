@@ -171,7 +171,7 @@ object BallisticMath {
             customDistances = listOf(distanceYards)
         )
         val trajectory = BallisticTrajectoryMath.calculateTrajectory(params)
-        val matchingPoint = trajectory.points.find { kotlin.math.abs(it.distance - distanceYards) < 1f }
+        val matchingPoint = trajectory.points.find { it.distance == distanceYards }
         return matchingPoint?.deviationInches ?: 0f
     }
 
@@ -194,4 +194,3 @@ fun Float.roundToDecimals(decimals: Int): String {
     val pattern = "%.${decimals.coerceAtLeast(0)}f"
     return String.format(java.util.Locale.US, pattern, this)
 }
-

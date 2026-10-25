@@ -104,4 +104,24 @@ class PrepareProfileDraftUseCaseTest {
         assertEquals(DistanceUnit.METERS, resolved.selectedDistanceUnit)
         assertEquals(MeasurementUnit.CENTIMETERS, resolved.selectedUnit)
     }
+
+    @Test
+    fun `metric calibration distance remains metric when preparing profile draft`() {
+        val calibration = TargetCalibration(
+            distanceUnit = DistanceUnit.METERS,
+            distanceValue = 100f,
+            zeroDistanceValue = 100f
+        )
+
+        val resolved = useCase(
+            editingProfile = null,
+            activeCalibration = calibration,
+            userSettings = null,
+            draft = null
+        )
+
+        assertEquals(DistanceUnit.METERS, resolved.selectedDistanceUnit)
+        assertEquals("100", resolved.distanceValue)
+        assertEquals("100", resolved.zeroDistanceValue)
+    }
 }

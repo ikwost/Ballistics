@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelectionListBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.TimerOperatingMode
 import kotlinx.collections.immutable.toImmutableList
 
@@ -55,7 +55,7 @@ fun OperatingModeDialog(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun OperatingModeDialogLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         OperatingModeDialog(
             currentMode = TimerOperatingMode.LIVE_FIRE,
             onSelectMode = {},
@@ -67,7 +67,7 @@ private fun OperatingModeDialogLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun OperatingModeDialogDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         OperatingModeDialog(
             currentMode = TimerOperatingMode.DRY_FIRE,
             onSelectMode = {},

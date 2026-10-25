@@ -44,6 +44,406 @@ class ShotDetectorTest {
     }
 
     @Test
+    fun shotAfterGateInsideChunkKeepsItsSampleTimestamp() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        detector.armDetection(chunkStart + 1_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val chunk = FloatArray(256) { index ->
+                if (index < 96) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            detector.processChunk(chunk, chunk.size, chunkStart, 48_000)
+            assertEquals(1, events.size)
+            assertEquals(chunkStart + 96L * 1_000_000_000L / 48_000L, events.single().timestampNanos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun gateBoundaryAcceptsOnsetAtExactSampleAndRejectsEarlierBurst() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val gate = chunkStart + 1_000_000L // sample 48 at 48 kHz
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            detector.armDetection(gate)
+            val earlyOnly = FloatArray(256) { index ->
+                if (index in 0..31) { if (index % 2 == 0) 1f else -1f } else 0f
+            }
+            detector.processChunk(earlyOnly, earlyOnly.size, chunkStart, 48_000)
+            assertEquals(0, events.size)
+
+            detector.armDetection(gate)
+            val atBoundary = FloatArray(256) { index ->
+                if (index < 48) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            detector.processChunk(atBoundary, atBoundary.size, chunkStart, 48_000)
+            assertEquals(1, events.size)
+            assertEquals(gate, events.single().timestampNanos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun dryClickAtNextChunkStartKeepsPreviousSampleTimestamp() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val sampleRate = 48_000
+        detector.operatingMode = TimerOperatingMode.DRY_FIRE
+        detector.armDetection(chunkStart)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val first = FloatArray(256).also { it[255] = .35f }
+            val second = FloatArray(256) { index ->
+                if (index in 0..20) { if (index % 2 == 0) -.35f else .35f } else 0f
+            }
+            val secondStart = chunkStart + 256L * 1_000_000_000L / sampleRate
+            detector.processChunk(first, first.size, chunkStart, sampleRate)
+            detector.processChunk(second, second.size, secondStart, sampleRate)
+            assertEquals(1, events.size)
+            assertEquals(chunkStart + 255L * 1_000_000_000L / sampleRate, events.single().timestampNanos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun dryClickAfterResetEpochDoesNotBorrowOldSampleTime() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val secondStart = chunkStart + 100_000_000L
+        detector.operatingMode = TimerOperatingMode.DRY_FIRE
+        detector.armDetection(chunkStart)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val first = FloatArray(256).also { it[255] = .35f }
+            val second = FloatArray(256) { index ->
+                if (index in 0..20) { if (index % 2 == 0) -.35f else .35f } else 0f
+            }
+            detector.processChunk(first, first.size, chunkStart, 48_000)
+            detector.reset()
+            detector.operatingMode = TimerOperatingMode.DRY_FIRE
+            detector.armDetection(secondStart)
+            detector.processChunk(second, second.size, secondStart, 48_000)
+            assertEquals(1, events.size)
+            assertEquals(secondStart, events.single().timestampNanos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun dryClickRetainsPriorSampleTimeAcrossEstimatedAnchorShift() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val sampleRate = 48_000
+        detector.operatingMode = TimerOperatingMode.DRY_FIRE
+        detector.armDetection(chunkStart)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val first = FloatArray(256).also { it[255] = .35f }
+            val second = FloatArray(256) { index ->
+                if (index in 0..20) { if (index % 2 == 0) -.35f else .35f } else 0f
+            }
+            val estimatedSecondStart = chunkStart + 256L * 1_000_000_000L / sampleRate + 100L
+            detector.processChunk(first, first.size, chunkStart, sampleRate)
+            detector.processChunk(second, second.size, estimatedSecondStart, sampleRate)
+            assertEquals(1, events.size)
+            assertEquals(chunkStart + 255L * 1_000_000_000L / sampleRate, events.single().timestampNanos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun pauseGateInsideChunkAllowsLaterShot() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        detector.armDetection(chunkStart)
+        detector.pauseDetectionUntil(chunkStart + 1_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val chunk = FloatArray(256) { index ->
+                if (index < 96) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            detector.processChunk(chunk, chunk.size, chunkStart, 48_000)
+            assertEquals(1, events.size)
+            assertEquals(chunkStart + 2_000_000L, events.single().timestampNanos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun burstStartingBeforeArmGateIsNotRestartedAtGate() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        detector.armDetection(chunkStart + 1_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val straddlingBurst = FloatArray(256) { index ->
+                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            detector.processChunk(straddlingBurst, straddlingBurst.size, chunkStart, 48_000)
+            assertEquals(0, events.size)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun burstStartingBeforeBlankGateIsNotRestartedAtGate() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        detector.armDetection(chunkStart)
+        detector.pauseDetectionUntil(chunkStart + 1_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val straddlingBurst = FloatArray(256) { index ->
+                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            detector.processChunk(straddlingBurst, straddlingBurst.size, chunkStart, 48_000)
+            assertEquals(0, events.size)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun splittingStraddlingBurstAtArmGateDoesNotCreateOnset() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        detector.armDetection(chunkStart + 1_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val burst = FloatArray(256) { index ->
+                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            val beforeGate = burst.copyOfRange(0, 48)
+            val afterGate = burst.copyOfRange(48, 256)
+            detector.processChunk(beforeGate, beforeGate.size, chunkStart, 48_000)
+            detector.processChunk(afterGate, afterGate.size, chunkStart + 1_000_000L, 48_000)
+            assertEquals(0, events.size)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun splittingStraddlingBurstAtBlankGateDoesNotCreateOnset() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        detector.armDetection(chunkStart)
+        detector.pauseDetectionUntil(chunkStart + 1_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val burst = FloatArray(256) { index ->
+                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            val beforeGate = burst.copyOfRange(0, 48)
+            val afterGate = burst.copyOfRange(48, 256)
+            detector.processChunk(beforeGate, beforeGate.size, chunkStart, 48_000)
+            detector.processChunk(afterGate, afterGate.size, chunkStart + 1_000_000L, 48_000)
+            assertEquals(0, events.size)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun liveCandidateSpanningChunksMatchesUnsplitSampleTimestamp() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val gate = chunkStart + 1_000_000L
+        val waveform = FloatArray(256) { index ->
+            if (index < 96) 0f else if (index % 2 == 0) 1f else -1f
+        }
+        detector.armDetection(gate)
+        val split = ShotDetector().apply {
+            sensitivityThreshold = .8f
+            echoLockoutMs = 100
+            rangeEnvironment = RangeEnvironment.OUTDOOR_FAST
+            operatingMode = TimerOperatingMode.LIVE_FIRE
+            armDetection(gate)
+        }
+        val wholeEvents = mutableListOf<ShotDetectionEvent>()
+        val splitEvents = mutableListOf<ShotDetectionEvent>()
+        val wholeJob = launch { detector.shotEvents.collect { wholeEvents += it } }
+        val splitJob = launch { split.shotEvents.collect { splitEvents += it } }
+        try {
+            detector.processChunk(waveform, waveform.size, chunkStart, 48_000)
+            val first = waveform.copyOfRange(0, 100)
+            val second = waveform.copyOfRange(100, 256)
+            split.processChunk(first, first.size, chunkStart, 48_000)
+            split.processChunk(second, second.size, chunkStart + 100L * 1_000_000_000L / 48_000L, 48_000)
+            assertEquals(1, wholeEvents.size)
+            assertEquals(1, splitEvents.size)
+            assertEquals(chunkStart + 2_000_000L, wholeEvents.single().timestampNanos)
+            assertEquals(wholeEvents.single().timestampNanos, splitEvents.single().timestampNanos)
+        } finally {
+            wholeJob.cancel()
+            splitJob.cancel()
+        }
+    }
+
+    @Test
+    fun dryClickTimestampMatchesUnsplitAndSplitWaveform() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val waveform = FloatArray(512) { index ->
+            when {
+                index == 255 -> .35f
+                index in 256..276 -> if (index % 2 == 0) -.35f else .35f
+                else -> 0f
+            }
+        }
+        detector.operatingMode = TimerOperatingMode.DRY_FIRE
+        detector.armDetection(chunkStart)
+        val split = ShotDetector().apply {
+            sensitivityThreshold = .8f
+            echoLockoutMs = 100
+            rangeEnvironment = RangeEnvironment.OUTDOOR_FAST
+            operatingMode = TimerOperatingMode.DRY_FIRE
+            armDetection(chunkStart)
+        }
+        val wholeEvents = mutableListOf<ShotDetectionEvent>()
+        val splitEvents = mutableListOf<ShotDetectionEvent>()
+        val wholeJob = launch { detector.shotEvents.collect { wholeEvents += it } }
+        val splitJob = launch { split.shotEvents.collect { splitEvents += it } }
+        try {
+            detector.processChunk(waveform, waveform.size, chunkStart, 48_000)
+            val first = waveform.copyOfRange(0, 256)
+            val second = waveform.copyOfRange(256, 512)
+            split.processChunk(first, first.size, chunkStart, 48_000)
+            split.processChunk(second, second.size, chunkStart + 256L * 1_000_000_000L / 48_000L, 48_000)
+            assertEquals(1, wholeEvents.size)
+            assertEquals(1, splitEvents.size)
+            assertEquals(chunkStart + 255L * 1_000_000_000L / 48_000L, wholeEvents.single().timestampNanos)
+            assertEquals(wholeEvents.single().timestampNanos, splitEvents.single().timestampNanos)
+        } finally {
+            wholeJob.cancel()
+            splitJob.cancel()
+        }
+    }
+
+    @Test
+    fun blankingAbortsPendingCandidateBeforeFollowingChunk() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val nextStart = chunkStart + 256L * 1_000_000_000L / 48_000L
+        detector.armDetection(chunkStart)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val first = FloatArray(256) { index ->
+                if (index < 240) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            detector.processChunk(first, first.size, chunkStart, 48_000)
+            assertEquals(0, events.size)
+            detector.pauseDetectionUntil(nextStart + 1_000_000L)
+            val next = FloatArray(256) { index ->
+                if (index < 48) { if (index % 2 == 0) 1f else -1f } else 0f
+            }
+            detector.processChunk(next, next.size, nextStart, 48_000)
+            assertEquals(0, events.size)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun pendingCandidateBeforeGateDoesNotConfirmAtNextChunkBoundary() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val nextStart = chunkStart + 256L * 1_000_000_000L / 48_000L
+        detector.armDetection(chunkStart)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val first = FloatArray(256) { index ->
+                if (index < 240) 0f else if (index % 2 == 0) 1f else -1f
+            }
+            val continuing = FloatArray(256) { index ->
+                if (index < 32) { if (index % 2 == 0) 1f else -1f } else 0f
+            }
+            detector.processChunk(first, first.size, chunkStart, 48_000)
+            assertEquals(0, events.size)
+            detector.pauseDetectionUntil(nextStart)
+            detector.processChunk(continuing, continuing.size, nextStart, 48_000)
+            assertEquals(0, events.size)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun invalidChunkClearsDryHistoryBeforeNextValidAnchor() = runTest(UnconfinedTestDispatcher()) {
+        val chunkStart = 1_000_000_000L
+        val sampleRate = 48_000
+        val invalidStart = chunkStart + 256L * 1_000_000_000L / sampleRate
+        val validStart = chunkStart + 512L * 1_000_000_000L / sampleRate
+        detector.operatingMode = TimerOperatingMode.DRY_FIRE
+        detector.armDetection(chunkStart)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val job = launch { detector.shotEvents.collect { events += it } }
+        try {
+            val first = FloatArray(256).also { it[255] = .35f }
+            val invalid = FloatArray(256).also { it[0] = Float.NaN }
+            val valid = FloatArray(256) { index ->
+                if (index in 0..20) { if (index % 2 == 0) -.35f else .35f } else 0f
+            }
+            detector.processChunk(first, first.size, chunkStart, sampleRate)
+            detector.processChunk(invalid, invalid.size, invalidStart, sampleRate)
+            detector.processChunk(valid, valid.size, validStart, sampleRate)
+            assertEquals(1, events.size)
+            assertEquals(validStart, events.single().timestampNanos)
+        } finally {
+            job.cancel()
+        }
+    }
+
+    @Test
+    fun nonfiniteNanChunkDoesNotPoisonFollowingShotOrLiveRms() = runTest(UnconfinedTestDispatcher()) {
+        detector.armDetection(1_000_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val rmsValues = mutableListOf<Float>()
+        val eventJob = launch { detector.shotEvents.collect { events += it } }
+        val rmsJob = launch { detector.liveRmsFlow.collect { rmsValues += it } }
+        try {
+            val invalid = FloatArray(256) { if (it == 16) Float.NaN else 0f }
+            detector.processChunk(invalid, invalid.size, 1_000_000_000L, 48000)
+            detector.processChunk(createGunshotChunk(), 256, 1_100_000_000L, 48000)
+            assertEquals(1, events.size)
+            assertEquals(1_100_000_000L, events.single().timestampNanos)
+            assertTrue(rmsValues.isNotEmpty())
+            assertTrue(rmsValues.all { it.isFinite() })
+        } finally {
+            eventJob.cancel()
+            rmsJob.cancel()
+        }
+    }
+
+    @Test
+    fun positiveAndNegativeInfinityDoNotCreateFalseShots() = runTest(UnconfinedTestDispatcher()) {
+        detector.armDetection(1_000_000_000L)
+        val events = mutableListOf<ShotDetectionEvent>()
+        val rmsValues = mutableListOf<Float>()
+        val eventJob = launch { detector.shotEvents.collect { events += it } }
+        val rmsJob = launch { detector.liveRmsFlow.collect { rmsValues += it } }
+        try {
+            val invalid = FloatArray(256) { if (it % 2 == 0) Float.POSITIVE_INFINITY else Float.NEGATIVE_INFINITY }
+            detector.processChunk(invalid, invalid.size, 1_000_000_000L, 48000)
+            assertEquals(0, events.size)
+            detector.processChunk(createGunshotChunk(), 256, 1_100_000_000L, 48000)
+            assertEquals(1, events.size)
+            assertEquals(1_100_000_000L, events.single().timestampNanos)
+            assertTrue(rmsValues.all { it.isFinite() })
+        } finally {
+            eventJob.cancel()
+            rmsJob.cancel()
+        }
+    }
+
+    @Test
     fun testGunshotShockwaveTriggersDetection() = runTest(UnconfinedTestDispatcher()) {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch {
@@ -161,14 +561,15 @@ class ShotDetectorTest {
         }
 
         val shotChunk = createGunshotChunk()
+        val epoch = PcmCaptureEpoch()
 
         // Audio chunk occurring at t = 200ms (during buzzer blanking)
-        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime + 200_000_000L, 48000)
+        detector.processChunk(shotChunk, shotChunk.size, baseNanoTime + 200_000_000L, 48000, epoch, 9600L)
         assertEquals(0, events.size)
 
         // Audio chunk occurring at t = 400ms (after blanking gate)
         val validShotNano = baseNanoTime + 400_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, validShotNano, 48000)
+        detector.processChunk(shotChunk, shotChunk.size, validShotNano, 48000, epoch, 19200L)
         assertEquals(1, events.size)
         assertEquals(validShotNano, events[0].timestampNanos)
 
@@ -184,10 +585,11 @@ class ShotDetectorTest {
         }
 
         val shotChunk = createGunshotChunk()
+        val epoch = PcmCaptureEpoch()
 
         // Valid shot at t = 2.0s
         val shot1Nano = baseNanoTime + 2_000_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, shot1Nano, 48000)
+        detector.processChunk(shotChunk, shotChunk.size, shot1Nano, 48000, epoch, 0L)
         assertEquals(1, events.size)
 
         // Par buzzer at t = 5.0s pauses detection for 450ms (until t = 5.45s)
@@ -196,14 +598,14 @@ class ShotDetectorTest {
 
         // Speaker acoustic sound of par buzzer arriving at microphone at t = 5.35s
         val parBuzzerSoundNano = baseNanoTime + 5_350_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, parBuzzerSoundNano, 48000)
+        detector.processChunk(shotChunk, shotChunk.size, parBuzzerSoundNano, 48000, epoch, 160800L)
 
         // Must be ignored because it is within the par buzzer blanking window
         assertEquals(1, events.size)
 
         // Valid late shot fired at t = 5.6s (after par buzzer blanking)
         val lateShotNano = baseNanoTime + 5_600_000_000L
-        detector.processChunk(shotChunk, shotChunk.size, lateShotNano, 48000)
+        detector.processChunk(shotChunk, shotChunk.size, lateShotNano, 48000, epoch, 172800L)
         assertEquals(2, events.size)
         assertEquals(lateShotNano, events[1].timestampNanos)
 
@@ -433,4 +835,3 @@ class ShotDetectorTest {
         job.cancel()
     }
 }
-

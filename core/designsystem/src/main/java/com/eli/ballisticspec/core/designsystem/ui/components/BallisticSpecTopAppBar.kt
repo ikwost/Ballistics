@@ -12,7 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Standardized top app bar for screens with back navigation or right-placed side menu drawer button.
@@ -75,7 +75,7 @@ fun BallisticSpecTopAppBar(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecTopAppBarLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecTopAppBar(
             title = "Target Analysis & Grouping",
             onBackClick = {}
@@ -86,7 +86,7 @@ private fun BallisticSpecTopAppBarLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecTopAppBarDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecTopAppBar(
             title = "Target Analysis & Grouping",
             onBackClick = {}

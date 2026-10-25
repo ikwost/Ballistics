@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,19 +18,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheet
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 
 data class MirageCard(
-    val title: String,
+    @StringRes val titleRes: Int,
     val speedMphRange: String,
     val representativeMps: Float,
-    val visualCue: String,
-    val foliageIndicator: String
+    @StringRes val visualCueRes: Int,
+    @StringRes val foliageIndicatorRes: Int
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,45 +44,45 @@ fun MirageWindGuideDialog(
 ) {
     val cards = listOf(
         MirageCard(
-            title = "Boiling Mirage (No Value)",
+            titleRes = R.string.mirage_boiling_title,
             speedMphRange = "0 - 2 mph (0.0 - 0.9 m/s)",
             representativeMps = 0.5f,
-            visualCue = "Heat waves boil vertically straight up with no lateral drift.",
-            foliageIndicator = "Dead calm or wind directly parallel to Line of Sight (12h/6h)."
+            visualCueRes = R.string.mirage_boiling_optical,
+            foliageIndicatorRes = R.string.mirage_boiling_foliage
         ),
         MirageCard(
-            title = "Light Lean (~60Â° Wave Angle)",
+            titleRes = R.string.mirage_light_title,
             speedMphRange = "3 - 5 mph (1.3 - 2.2 m/s)",
             representativeMps = 1.8f,
-            visualCue = "Waves slant noticeably at ~60Â° angle from horizontal.",
-            foliageIndicator = "Breeze felt on face; leaves rustle gently."
+            visualCueRes = R.string.mirage_light_optical,
+            foliageIndicatorRes = R.string.mirage_light_foliage
         ),
         MirageCard(
-            title = "Fast Diagonal (~45Â° Wave Angle)",
+            titleRes = R.string.mirage_diagonal_title,
             speedMphRange = "5 - 8 mph (2.2 - 3.6 m/s)",
             representativeMps = 2.9f,
-            visualCue = "Waves stream steadily at ~45Â° angle across target.",
-            foliageIndicator = "Leaves and small twigs in constant motion; light range flags limp."
+            visualCueRes = R.string.mirage_diagonal_optical,
+            foliageIndicatorRes = R.string.mirage_diagonal_foliage
         ),
         MirageCard(
-            title = "Flattened Stream (Horizontal)",
+            titleRes = R.string.mirage_horizontal_title,
             speedMphRange = "8 - 12 mph (3.6 - 5.4 m/s)",
             representativeMps = 4.5f,
-            visualCue = "Waves flattened almost parallel to the ground like flowing water.",
-            foliageIndicator = "Small branches move; dust and loose paper raised; flags extended."
+            visualCueRes = R.string.mirage_horizontal_optical,
+            foliageIndicatorRes = R.string.mirage_horizontal_foliage
         ),
         MirageCard(
-            title = "Turbulent Washout (Mirage Disappears)",
+            titleRes = R.string.mirage_washout_title,
             speedMphRange = "13+ mph (5.8+ m/s)",
             representativeMps = 6.7f,
-            visualCue = "Optical mirage is completely washed away by turbulent air mixing.",
-            foliageIndicator = "Large tree branches sway; wind whistles in ears; umbrellas difficult."
+            visualCueRes = R.string.mirage_washout_optical,
+            foliageIndicatorRes = R.string.mirage_washout_foliage
         )
     )
 
     BallisticSpecBottomSheet(
         onDismissRequest = onDismissRequest,
-        title = "Mirage & Foliage Wind Guide",
+        title = stringResource(R.string.tools_mirage_title),
         modifier = modifier
     ) {
         LazyColumn(
@@ -109,7 +112,7 @@ fun MirageWindGuideDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = card.title,
+                                text = stringResource(card.titleRes),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -131,7 +134,7 @@ fun MirageWindGuideDialog(
                         Spacer(modifier = Modifier.height(6.dp))
 
                         Text(
-                            text = "Optical: ${card.visualCue}",
+                            text = stringResource(R.string.mirage_optical_format, stringResource(card.visualCueRes)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -139,7 +142,7 @@ fun MirageWindGuideDialog(
                         Spacer(modifier = Modifier.height(2.dp))
 
                         Text(
-                            text = "Foliage: ${card.foliageIndicator}",
+                            text = stringResource(R.string.mirage_foliage_format, stringResource(card.foliageIndicatorRes)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 11.sp

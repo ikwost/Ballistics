@@ -35,7 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Universal section container card with Material 3 large shape tokens, section icon,
@@ -160,7 +160,7 @@ fun BallisticSpecSection(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSectionLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecSection(
             title = "Ammunition & Ballistics",
             icon = BallisticIcons.Balance,
@@ -174,7 +174,7 @@ private fun BallisticSpecSectionLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSectionDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecSection(
             title = "Ammunition & Ballistics",
             icon = BallisticIcons.Balance,

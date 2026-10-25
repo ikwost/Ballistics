@@ -104,7 +104,7 @@ data class ZeroConditions(
 data class WindBracket(
     val speedAverageMps: Float = 4.47f, // ~10 mph
     val speedGustMps: Float = 6.70f,    // ~15 mph
-    val directionClockHour: Float = 3.0f, // 3 o'clock (90Â° right)
+    val directionClockHour: Float = 3.0f, // 3 o'clock (90° right)
     val directionDegrees: Float = 90.0f
 ) {
     val speedAverageMph: Float
@@ -124,7 +124,7 @@ data class SniperTargetInput(
     val cantAngleDegrees: Float = 0.0f, // Rifle optic tilt
     val targetSpeedMps: Float = 0.0f,   // Moving target velocity
     val targetHeadingDegrees: Float = 90.0f, // Angle relative to Line of Sight
-    val azimuthHeadingDegrees: Float = 0.0f, // Compass firing line (0Â° N, 90Â° E, 180Â° S, 270Â° W)
+    val azimuthHeadingDegrees: Float = 0.0f, // Compass firing line (0° N, 90° E, 180° S, 270° W)
     val latitudeDegrees: Float = 32.0f // Firing position latitude for Coriolis
 )
 
@@ -272,9 +272,10 @@ data class ReticleDefinition(
     val currentMagnification: Float = 10.0f
 ) {
     /**
-     * Angular stadia scale multiplier based on optical focal plane physics.
-     * In FFP scopes, stadia subtensions scale optically with zoom -> multiplier is always 1.0.
-     * In SFP scopes, stadia markings are only calibrated at calibrationMagnification.
+     * Maps physical angles to the calibrated reticle-mark display scale.
+     * FFP physical angles and marks share a scale; SFP physical overlays scale by
+     * current/calibration magnification while displayed marks stay fixed.
+     * The legacy calibration floor of 1 remains; behavior below 1x is unverified.
      */
     val zoomStadiaScale: Float
         get() = if (isFirstFocalPlane) 1.0f else (currentMagnification / calibrationMagnification.coerceAtLeast(1.0f))

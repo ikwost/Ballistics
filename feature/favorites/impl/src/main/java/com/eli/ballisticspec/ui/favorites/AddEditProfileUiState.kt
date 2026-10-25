@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.ui.favorites
 
+import com.eli.ballisticspec.ui.favorites.util.ProfileEnvironmentUnitEditor
 import androidx.compose.runtime.Immutable
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.CaliberPreset
@@ -115,7 +116,7 @@ data class AddEditProfileUiState(
     val isSaveEnabled: Boolean
         get() = !isSaving &&
                 profileTitle.isNotBlank() &&
-                nameErrorResId == null &&
+                (nameErrorResId == null || nameErrorResId == com.eli.ballisticspec.core.common.R.string.err_profile_save_failed) &&
                 velocityErrorResId == null &&
                 bcErrorResId == null &&
                 distanceErrorResId == null &&
@@ -151,6 +152,7 @@ sealed interface AddEditProfileUiAction {
     data class RiserSelected(val riser: RiserPreset) : AddEditProfileUiAction
     data class AmmoPresetSelected(val preset: AmmoTrajectoryPreset) : AddEditProfileUiAction
     data class GrainChanged(val grain: String) : AddEditProfileUiAction
+    data class BulletWeightTextChanged(val text: String, val unit: com.eli.ballisticspec.core.model.BulletWeightUnit, val generation: Long) : AddEditProfileUiAction
     data class BcChanged(val bc: String) : AddEditProfileUiAction
     data class VelocityChanged(val velocity: String) : AddEditProfileUiAction
     data class VelocityUnitToggled(val toMps: Boolean) : AddEditProfileUiAction
@@ -160,6 +162,20 @@ sealed interface AddEditProfileUiAction {
     data class DistanceUnitChanged(val unit: DistanceUnit) : AddEditProfileUiAction
     data class UnitChanged(val unit: MeasurementUnit) : AddEditProfileUiAction
     data class NotesChanged(val notes: String) : AddEditProfileUiAction
+
+    data class BulletDimensionTextChanged(
+        val field: com.eli.ballisticspec.ui.favorites.util.ProfileBulletDimensionEditor.Field,
+        val text: String,
+        val unit: com.eli.ballisticspec.core.model.BulletDimensionUnit,
+        val generation: Long
+    ) : AddEditProfileUiAction
+
+    data class EnvironmentTextChanged(
+        val field: ProfileEnvironmentUnitEditor.Field,
+        val text: String,
+        val unit: Enum<*>,
+        val generation: Long
+    ) : AddEditProfileUiAction
 
     // Zeroing Actions
     data class ZeroingLevelChanged(val level: com.eli.ballisticspec.core.model.ZeroingLevel) : AddEditProfileUiAction
@@ -206,5 +222,4 @@ sealed interface AddEditProfileUiAction {
     data object DiscardDraft : AddEditProfileUiAction
     data object ResetForm : AddEditProfileUiAction
 }
-
 

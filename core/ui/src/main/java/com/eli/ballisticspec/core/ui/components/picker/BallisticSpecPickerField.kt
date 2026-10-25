@@ -22,7 +22,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -132,7 +132,7 @@ fun <T> BallisticSpecPickerField(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecPickerFieldLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecPickerField(
             label = "Ammunition Preset",
             selectedValueText = "5.56 NATO M855 (62gr)",
@@ -145,7 +145,7 @@ private fun BallisticSpecPickerFieldLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecPickerFieldDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecPickerField(
             label = "Ammunition Preset",
             selectedValueText = "5.56 NATO M855 (62gr)",

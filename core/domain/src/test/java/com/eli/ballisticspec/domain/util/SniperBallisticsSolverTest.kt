@@ -13,9 +13,98 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 
 class SniperBallisticsSolverTest {
+
+    @Test
+    fun `wind from cardinal clock directions maps to physical air velocity`() {
+        val expected = listOf(
+            Triple(12f, -10f, 0f),
+            Triple(3f, 0f, -10f),
+            Triple(6f, 10f, 0f),
+            Triple(9f, 0f, 10f)
+        )
+        for ((clockHour, expectedX, expectedZ) in expected) {
+            val wind = SniperBallisticsSolver.clockWindComponents(10f, clockHour)
+            assertEquals("x wind at $clockHour o'clock", expectedX, wind.airVelocityXMps, 0.000002f)
+            assertEquals("z wind at $clockHour o'clock", expectedZ, wind.airVelocityZMps, 0.000002f)
+            assertEquals(-wind.crosswindMps, wind.airVelocityZMps, 0f)
+        }
+    }
+
+    @Test(timeout = 3000)
+    fun `nonfinite and nonpositive sniper ranges fail and a later valid range recovers`() {
+        fun atRange(distanceMeters: Float) = SniperBallisticsSolver.solve(
+            dragModel = DragModel.G1,
+            ballisticCoefficient = 0.5f,
+            bulletWeightGrains = 168f,
+            calibratedMuzzleVelocityMps = 800f,
+            powderTempSensitivityFpsPerF = 0f,
+            totalSightHeightInches = 1.5f,
+            zeroConditions = ZeroConditions(zeroDistanceMeters = 100f),
+            currentAtmosphere = AtmosphericConditions.standardSeaLevel(),
+            targetInput = SniperTargetInput(distanceMeters = distanceMeters),
+            windBracket = WindBracket(speedAverageMps = 0f, speedGustMps = 0f)
+        )
+
+        for (invalid in listOf(0f, -1f, Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY)) {
+            try {
+                atRange(invalid)
+                fail("Range $invalid must fail explicitly")
+            } catch (_: IllegalArgumentException) {
+            }
+        }
+        assertTrue(atRange(800f).flightTimeSeconds > 0f)
+    }
+
+    @Test(timeout = 3000)
+    fun `unreached sniper range fails instead of labeling the terminal state as the target`() {
+        try {
+            SniperBallisticsSolver.solve(
+                dragModel = DragModel.G1,
+                ballisticCoefficient = 0.5f,
+                bulletWeightGrains = 168f,
+                calibratedMuzzleVelocityMps = 800f,
+                powderTempSensitivityFpsPerF = 0f,
+                totalSightHeightInches = 1.5f,
+                zeroConditions = ZeroConditions(zeroDistanceMeters = 100f),
+                currentAtmosphere = AtmosphericConditions.standardSeaLevel(),
+                targetInput = SniperTargetInput(distanceMeters = 100_000f),
+                windBracket = WindBracket()
+            )
+            fail("Unreached range must not have a firing solution")
+        } catch (_: IllegalStateException) {
+        }
+    }
+
+    @Test
+    fun `vertical Coriolis is included once in the integrated elevation`() {
+        val range = 1000f
+        val solution = SniperBallisticsSolver.solve(
+            dragModel = DragModel.G1,
+            ballisticCoefficient = 0.5f,
+            bulletWeightGrains = 168f,
+            calibratedMuzzleVelocityMps = 800f,
+            powderTempSensitivityFpsPerF = 0f,
+            totalSightHeightInches = 1.5f,
+            zeroConditions = ZeroConditions(zeroDistanceMeters = 100f),
+            currentAtmosphere = AtmosphericConditions.standardSeaLevel(),
+            targetInput = SniperTargetInput(
+                distanceMeters = range,
+                latitudeDegrees = 0f,
+                azimuthHeadingDegrees = 90f
+            ),
+            windBracket = WindBracket(speedAverageMps = 0f, speedGustMps = 0f)
+        )
+        assertTrue("Eastward Eotvos diagnostic should be nonzero", solution.eotvosVerticalMil > 0.001f)
+        val integratedHoldMil = kotlin.math.atan2(
+            solution.linearDropCm.toDouble() / 100.0,
+            range.toDouble()
+        ) * 1000.0
+        assertEquals(integratedHoldMil, solution.elevationMil.toDouble(), 0.0001)
+    }
 
     @Test
     fun `getDragCoefficient returns accurate values for G1 and G7 across Mach transitions`() {
@@ -23,8 +112,9 @@ class SniperBallisticsSolverTest {
         val cdG1Transonic = SniperBallisticsSolver.getDragCoefficient(1.05f, DragModel.G1)
         val cdG1Supersonic = SniperBallisticsSolver.getDragCoefficient(2.0f, DragModel.G1)
 
-        assertTrue("G1 transonic drag should peak higher than subsonic", cdG1Transonic > cdG1Subsonic)
-        assertTrue("G1 supersonic drag should be lower than transonic peak", cdG1Supersonic < cdG1Transonic)
+        assertEquals(0.2032f, cdG1Subsonic, 5e-7f)
+        assertEquals(0.5427f, cdG1Transonic, 5e-7f)
+        assertEquals(0.5934f, cdG1Supersonic, 5e-7f)
 
         val cdG7Subsonic = SniperBallisticsSolver.getDragCoefficient(0.5f, DragModel.G7)
         val cdG7Transonic = SniperBallisticsSolver.getDragCoefficient(1.05f, DragModel.G7)

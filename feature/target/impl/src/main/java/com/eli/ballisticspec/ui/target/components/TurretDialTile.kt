@@ -19,9 +19,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.RotateRight
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Check
@@ -34,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -171,8 +172,8 @@ fun TurretDialTile(
             val directionIcon: ImageVector = when (direction) {
                 TurretDirection.UP -> Icons.Default.ArrowUpward
                 TurretDirection.DOWN -> Icons.Default.ArrowDownward
-                TurretDirection.RIGHT -> Icons.AutoMirrored.Filled.ArrowForward
-                TurretDirection.LEFT -> Icons.AutoMirrored.Filled.ArrowBack
+                TurretDirection.RIGHT -> Icons.Filled.ArrowForward
+                TurretDirection.LEFT -> Icons.Filled.ArrowBack
                 TurretDirection.NONE -> Icons.Default.Check
             }
 
@@ -246,11 +247,12 @@ fun TurretDialTile(
                     ) {
                         if (isClockwise != null) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.RotateRight,
+                                imageVector = Icons.Filled.RotateRight,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier
                                     .size(11.dp)
+                                    .testTag("t17-turret-rotation")
                                     .graphicsLayer {
                                         if (!isClockwise) {
                                             scaleX = -1f

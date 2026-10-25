@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,7 +53,7 @@ fun SniperInputDeck(
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
             ) {
                 Text(
-                    text = "TARGET RANGE",
+                    text = stringResource(R.string.sniper_target_range_tab),
                     style = MaterialTheme.typography.labelSmall
                 )
             }
@@ -61,7 +63,7 @@ fun SniperInputDeck(
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
             ) {
                 Text(
-                    text = "WIND ENV",
+                    text = stringResource(R.string.sniper_wind_environment_tab),
                     style = MaterialTheme.typography.labelSmall
                 )
             }
@@ -84,7 +86,7 @@ fun SniperInputDeck(
             } else {
                 WindRoseDial(
                     windBracket = uiState.windBracket,
-                    isMetric = isMetric,
+                    windSpeedUnit = uiState.windSpeedUnit,
                     windReferenceMode = uiState.windReferenceMode,
                     isWindDirectionLocked = uiState.isWindDirectionLocked,
                     aerodynamicJumpMil = uiState.aerodynamicJumpMil,

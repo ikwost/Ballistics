@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.ui.favorites
 
+import com.eli.ballisticspec.ui.favorites.util.ProfileBulletDimensionEditor
+import com.eli.ballisticspec.ui.favorites.util.ProfileEnvironmentUnitEditor
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -33,7 +35,6 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import java.util.Collections
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -78,10 +79,27 @@ class AddEditProfileViewModel(
     val uiState: StateFlow<AddEditProfileUiState>
         field = MutableStateFlow(AddEditProfileUiState())
 
+    private val weightEditor = lazy {
+        com.eli.ballisticspec.ui.favorites.util.ProfileBulletWeightEditor(
+            uiState, useCases.observeUserSettings(), viewModelScope, ::onCanonicalGrainChanged
+        )
+    }
+    val bulletWeightEditorState get() = weightEditor.value.state
+    private val dimensionEditor = lazy {
+        ProfileBulletDimensionEditor(uiState, useCases.observeUserSettings(), viewModelScope, ::onCanonicalDimensionChanged)
+    }
+    val bulletDimensionEditorState get() = dimensionEditor.value.state
+    private val environmentEditor = lazy {
+        ProfileEnvironmentUnitEditor(
+            uiState, useCases.observeUserSettings(), viewModelScope, ::onCanonicalEnvironmentChanged
+        )
+    }
+    val environmentEditorState get() = environmentEditor.value.state
+
+
     private var initialSnapshot: ProfileFormSnapshot? = null
-    private var isInitialized = false
-    private var currentLoadedProfileId: String? = null
-    private val pendingImageDeletions = Collections.synchronizedList(mutableListOf<String>())
+    private var initialZeroFingerprint: List<Any>? = null
+    private val operationOwnership = ProfileFormOperationOwnership()
 
     private fun calculateStability(
         bulletGrain: String,
@@ -119,6 +137,11 @@ class AddEditProfileViewModel(
             is AddEditProfileUiAction.RiserSelected -> onRiserSelected(action.riser)
             is AddEditProfileUiAction.AmmoPresetSelected -> onAmmoPresetSelected(action.preset)
             is AddEditProfileUiAction.GrainChanged -> onGrainChanged(action.grain)
+            is AddEditProfileUiAction.BulletWeightTextChanged -> weightEditor.value.edit(action.text, action.unit, action.generation)
+            is AddEditProfileUiAction.BulletDimensionTextChanged -> dimensionEditor.value.edit(action.field, action.text, action.unit, action.generation)
+            is AddEditProfileUiAction.EnvironmentTextChanged -> environmentEditor.value.edit(
+                action.field, action.text, action.unit, action.generation
+            )
             is AddEditProfileUiAction.BcChanged -> onBcChanged(action.bc)
             is AddEditProfileUiAction.VelocityChanged -> onVelocityChanged(action.velocity)
             is AddEditProfileUiAction.VelocityUnitToggled -> onVelocityUnitToggled(action.toMps)
@@ -129,24 +152,14 @@ class AddEditProfileViewModel(
             is AddEditProfileUiAction.UnitChanged -> onUnitChanged(action.unit)
             is AddEditProfileUiAction.NotesChanged -> onNotesChanged(action.notes)
             is AddEditProfileUiAction.ZeroingLevelChanged -> updateFormState { it.copy(zeroingLevel = action.level) }
-            is AddEditProfileUiAction.ZeroTempChanged -> {
-                val filtered = UnitConverterUtil.filterDecimal(action.temp, maxDecimals = 1, allowNegative = true)
-                updateFormState { state ->
-                    state.copy(
-                        zeroTemperatureCelsius = filtered,
-                        zeroTemperatureErrorResId = useCases.validateProfileInput.validateZeroTemperature(filtered).asStringRes()
-                    )
-                }
-            }
-            is AddEditProfileUiAction.ZeroPressureChanged -> {
-                val filtered = UnitConverterUtil.filterDecimal(action.pressure, maxDecimals = 2, allowNegative = false)
-                updateFormState { state ->
-                    state.copy(
-                        zeroPressureHpa = filtered,
-                        zeroPressureErrorResId = useCases.validateProfileInput.validateZeroPressure(filtered).asStringRes()
-                    )
-                }
-            }
+            is AddEditProfileUiAction.ZeroTempChanged -> onCanonicalEnvironmentChanged(
+                ProfileEnvironmentUnitEditor.Field.TEMPERATURE,
+                UnitConverterUtil.filterDecimal(action.temp, maxDecimals = 1, allowNegative = true)
+            )
+            is AddEditProfileUiAction.ZeroPressureChanged -> onCanonicalEnvironmentChanged(
+                ProfileEnvironmentUnitEditor.Field.PRESSURE,
+                UnitConverterUtil.filterDecimal(action.pressure, maxDecimals = 2, allowNegative = false)
+            )
             is AddEditProfileUiAction.ZeroHumidityChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.humidity, maxDecimals = 1, allowNegative = false)
                 updateFormState { state ->
@@ -156,15 +169,10 @@ class AddEditProfileViewModel(
                     )
                 }
             }
-            is AddEditProfileUiAction.ZeroPowderTempChanged -> {
-                val filtered = UnitConverterUtil.filterDecimal(action.powderTemp, maxDecimals = 1, allowNegative = true)
-                updateFormState { state ->
-                    state.copy(
-                        zeroPowderTempCelsius = filtered,
-                        zeroPowderTempErrorResId = useCases.validateProfileInput.validateZeroPowderTemp(filtered).asStringRes()
-                    )
-                }
-            }
+            is AddEditProfileUiAction.ZeroPowderTempChanged -> onCanonicalEnvironmentChanged(
+                ProfileEnvironmentUnitEditor.Field.POWDER_TEMPERATURE,
+                UnitConverterUtil.filterDecimal(action.powderTemp, maxDecimals = 1, allowNegative = true)
+            )
             is AddEditProfileUiAction.ZeroLookAngleChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.angle, maxDecimals = 1, allowNegative = true)
                 updateFormState { state ->
@@ -183,15 +191,10 @@ class AddEditProfileViewModel(
                     )
                 }
             }
-            is AddEditProfileUiAction.ZeroCrosswindChanged -> {
-                val filtered = UnitConverterUtil.filterDecimal(action.crosswind, maxDecimals = 1, allowNegative = true)
-                updateFormState { state ->
-                    state.copy(
-                        zeroCrosswindMps = filtered,
-                        zeroCrosswindErrorResId = useCases.validateProfileInput.validateZeroCrosswind(filtered).asStringRes()
-                    )
-                }
-            }
+            is AddEditProfileUiAction.ZeroCrosswindChanged -> onCanonicalEnvironmentChanged(
+                ProfileEnvironmentUnitEditor.Field.CROSSWIND,
+                UnitConverterUtil.filterDecimal(action.crosswind, maxDecimals = 1, allowNegative = true)
+            )
             is AddEditProfileUiAction.ZeroOffsetElevationChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.offset, maxDecimals = 2, allowNegative = true)
                 updateFormState { state ->
@@ -212,8 +215,10 @@ class AddEditProfileViewModel(
             }
             is AddEditProfileUiAction.ToggleMvTempTable -> updateFormState { it.copy(isMvTempTableEnabled = action.enabled) }
             is AddEditProfileUiAction.AddMvTempNode -> updateFormState { state ->
-                val newTable = (state.mvTempTable + action.node).sortedBy { it.temperatureCelsius }
-                state.copy(mvTempTable = newTable)
+                val proposed = state.mvTempTable + action.node
+                if (isMvTempTableValid(proposed)) {
+                    state.copy(mvTempTable = proposed.sortedBy { it.temperatureCelsius })
+                } else state
             }
             is AddEditProfileUiAction.RemoveMvTempNode -> updateFormState { state ->
                 val newTable = state.mvTempTable.toMutableList()
@@ -223,44 +228,12 @@ class AddEditProfileViewModel(
                 state.copy(mvTempTable = newTable)
             }
             is AddEditProfileUiAction.TwistDirectionSelected -> updateFormState { it.copy(twistDirection = action.direction) }
-            is AddEditProfileUiAction.BarrelTwistChanged -> {
-                val filtered = UnitConverterUtil.filterDecimal(action.twist, maxDecimals = 2, allowNegative = false)
-                updateFormState { state ->
-                    val (sg, classification) = calculateStability(
-                        bulletGrain = state.bulletGrain,
-                        caliberPreset = state.selectedCaliber,
-                        bulletLengthInches = state.bulletLengthInches,
-                        barrelTwistInches = filtered,
-                        velocityValue = state.velocityValue,
-                        isVelocityMps = state.isVelocityMps
-                    )
-                    state.copy(
-                        barrelTwistInches = filtered,
-                        barrelTwistErrorResId = useCases.validateProfileInput.validateBarrelTwist(filtered).asStringRes(),
-                        stabilityFactor = sg,
-                        stabilityClassification = classification
-                    )
-                }
-            }
-            is AddEditProfileUiAction.BulletLengthChanged -> {
-                val filtered = UnitConverterUtil.filterDecimal(action.length, maxDecimals = 3, allowNegative = false)
-                updateFormState { state ->
-                    val (sg, classification) = calculateStability(
-                        bulletGrain = state.bulletGrain,
-                        caliberPreset = state.selectedCaliber,
-                        bulletLengthInches = filtered,
-                        barrelTwistInches = state.barrelTwistInches,
-                        velocityValue = state.velocityValue,
-                        isVelocityMps = state.isVelocityMps
-                    )
-                    state.copy(
-                        bulletLengthInches = filtered,
-                        bulletLengthErrorResId = useCases.validateProfileInput.validateBulletLength(filtered).asStringRes(),
-                        stabilityFactor = sg,
-                        stabilityClassification = classification
-                    )
-                }
-            }
+            is AddEditProfileUiAction.BarrelTwistChanged -> onCanonicalDimensionChanged(
+                ProfileBulletDimensionEditor.Field.TWIST,
+                UnitConverterUtil.filterDecimal(action.twist, maxDecimals = 2, allowNegative = false))
+            is AddEditProfileUiAction.BulletLengthChanged -> onCanonicalDimensionChanged(
+                ProfileBulletDimensionEditor.Field.LENGTH,
+                UnitConverterUtil.filterDecimal(action.length, maxDecimals = 3, allowNegative = false))
             is AddEditProfileUiAction.ZeroHeightChanged -> {
                 val filtered = UnitConverterUtil.filterDecimal(action.height, maxDecimals = 2, allowNegative = false)
                 updateFormState {
@@ -312,49 +285,77 @@ class AddEditProfileViewModel(
             is AddEditProfileUiAction.DismissSectionInfo -> dismissSectionInfo()
             is AddEditProfileUiAction.SaveProfile -> saveProfile()
             is AddEditProfileUiAction.SaveSuccessConsumed -> {
-                uiState.update { it.copy(saveSuccess = false) }
-                resetForm()
+                if (uiState.value.saveSuccess && operationOwnership.canConsumeSuccess()) resetForm()
             }
             is AddEditProfileUiAction.DiscardDraft -> discardDraft()
             is AddEditProfileUiAction.ResetForm -> resetForm()
         }
     }
 
+    private fun onCanonicalDimensionChanged(field: ProfileBulletDimensionEditor.Field, text: String) = updateFormState { state ->
+        when (field) {
+            ProfileBulletDimensionEditor.Field.TWIST -> state.copy(
+                barrelTwistInches = text,
+                barrelTwistErrorResId = useCases.validateProfileInput.validateBarrelTwist(text).asStringRes())
+            ProfileBulletDimensionEditor.Field.LENGTH -> state.copy(
+                bulletLengthInches = text,
+                bulletLengthErrorResId = useCases.validateProfileInput.validateBulletLength(text).asStringRes())
+        }.withDisplayedStability()
+    }
+
+    private fun onCanonicalEnvironmentChanged(
+        field: ProfileEnvironmentUnitEditor.Field,
+        text: String
+    ) = updateFormState { state ->
+        when (field) {
+            ProfileEnvironmentUnitEditor.Field.TEMPERATURE -> state.copy(
+                zeroTemperatureCelsius = text,
+                zeroTemperatureErrorResId = useCases.validateProfileInput.validateZeroTemperature(text).asStringRes())
+            ProfileEnvironmentUnitEditor.Field.PRESSURE -> state.copy(
+                zeroPressureHpa = text,
+                zeroPressureErrorResId = useCases.validateProfileInput.validateZeroPressure(text).asStringRes())
+            ProfileEnvironmentUnitEditor.Field.POWDER_TEMPERATURE -> state.copy(
+                zeroPowderTempCelsius = text,
+                zeroPowderTempErrorResId = useCases.validateProfileInput.validateZeroPowderTemp(text).asStringRes())
+            ProfileEnvironmentUnitEditor.Field.CROSSWIND -> state.copy(
+                zeroCrosswindMps = text,
+                zeroCrosswindErrorResId = useCases.validateProfileInput.validateZeroCrosswind(text).asStringRes())
+        }
+    }
+
     fun resetForm() {
-        isInitialized = false
-        currentLoadedProfileId = null
+        operationOwnership.reset()
         initialSnapshot = null
+        initialZeroFingerprint = null
         clearSavedDraft()
         uiState.update { AddEditProfileUiState() }
+        if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
+        if (weightEditor.isInitialized()) weightEditor.value.reset()
+        if (environmentEditor.isInitialized()) environmentEditor.value.reset()
     }
 
     fun discardDraft() {
         clearSavedDraft()
-        val imageToDelete = uiState.value.selectedImageUri
-        if (imageToDelete != null && initialSnapshot?.imageUri != imageToDelete) {
-            viewModelScope.launch { useCases.cleanUpTempImage(imageToDelete) }
-        }
-        val toDelete = synchronized(pendingImageDeletions) {
-            val list = pendingImageDeletions.toList()
-            pendingImageDeletions.clear()
-            list
-        }
-        toDelete.forEach { uri ->
-            viewModelScope.launch { useCases.cleanUpTempImage(uri) }
-        }
+        // URI strings do not prove exclusive temporary ownership. Retain images;
+        // unused cache files are preferable to deleting another form/profile's bytes.
         resetForm()
     }
 
     fun initWithProfile(
         profileId: String?
     ) {
-        if (isInitialized && currentLoadedProfileId == profileId) return
-        isInitialized = true
-        currentLoadedProfileId = profileId
+        val initializer = operationOwnership.beginInitialization(profileId) ?: return
+        // Capture restoration input before dispatching work or accepting early edits.
+        val savedDraftJson = savedStateHandle.get<String>(DRAFT_KEY)
+        initialSnapshot = null
+        initialZeroFingerprint = null
+        uiState.value = AddEditProfileUiState()
+        if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
+        if (weightEditor.isInitialized()) weightEditor.value.reset()
+        if (environmentEditor.isInitialized()) environmentEditor.value.reset()
 
         viewModelScope.launch {
             try {
-                val savedDraftJson = savedStateHandle.get<String>(DRAFT_KEY)
                 val savedDraft = if (savedDraftJson != null) {
                     try {
                         savedStateJson.decodeFromString<ProfileFormDraft>(savedDraftJson).takeIf { it.profileId == profileId }
@@ -455,6 +456,7 @@ class AddEditProfileViewModel(
                     zeroDistanceValue = baseline.zeroDistanceValue,
                     selectedUnit = baseline.selectedUnit,
                     notes = baseline.notes,
+                    zeroLatitudeDegrees = editingProfile?.zeroLatitudeDegrees?.toString() ?: "0.0",
                     selectedImageUri = baseline.selectedImageUri,
                     mvTempTable = editingProfile?.mvTempTable ?: emptyList(),
                     isMvTempTableEnabled = editingProfile?.isMvTempTableEnabled ?: false,
@@ -469,9 +471,7 @@ class AddEditProfileViewModel(
                     ssfWindage = editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000",
                     stabilityFactor = baselineSg,
                     stabilityClassification = baselineClassification
-                )
-
-                initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
+                ).withStoredZeroFields(editingProfile).withZeroFieldValidation()
 
                 val initialState = AddEditProfileUiState(
                     id = editingProfile?.id,
@@ -492,6 +492,7 @@ class AddEditProfileViewModel(
                     zeroDistanceValue = initial.zeroDistanceValue,
                     selectedUnit = initial.selectedUnit,
                     notes = initial.notes,
+                    zeroLatitudeDegrees = editingProfile?.zeroLatitudeDegrees?.toString() ?: "0.0",
                     selectedImageUri = initial.selectedImageUri,
                     mvTempTable = savedDraft?.mvTempTable ?: editingProfile?.mvTempTable ?: emptyList(),
                     isMvTempTableEnabled = savedDraft?.isMvTempTableEnabled ?: editingProfile?.isMvTempTableEnabled ?: false,
@@ -520,22 +521,81 @@ class AddEditProfileViewModel(
                     ssfElevationErrorResId = useCases.validateProfileInput.validateSsfElevation(savedDraft?.ssfElevation ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfElevation) } ?: "1.0000").asStringRes(),
                     ssfWindageErrorResId = useCases.validateProfileInput.validateSsfWindage(savedDraft?.ssfWindage ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000").asStringRes(),
                     isModified = savedDraft?.isModified ?: false
-                )
+                ).withStoredZeroFields(editingProfile).withZeroFieldValidation()
 
-                uiState.update { initialState }
+                if (!operationOwnership.ownsInitialization(initializer)) return@launch
+                initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
+                initialZeroFingerprint = zeroFingerprint(baselineState)
+                val merged = operationOwnership.completeInitialization(initializer, initialState).withDisplayedStability()
+                val published = merged.copy(isModified = isFormModified(merged))
+                uiState.value = published
+                persistDraft(published)
             } catch (e: Exception) {
+                if (!operationOwnership.ownsInitialization(initializer)) return@launch
                 // Fallback state on error
                 val fallbackState = AddEditProfileUiState()
                 initialSnapshot = ProfileFormSnapshotMapper.fromState(fallbackState)
-                uiState.update { fallbackState }
+                initialZeroFingerprint = zeroFingerprint(fallbackState)
+                val merged = operationOwnership.completeInitialization(initializer, fallbackState).withDisplayedStability()
+                val published = merged.copy(isModified = isFormModified(merged))
+                uiState.value = published
+                persistDraft(published)
             }
         }
     }
 
+    private fun AddEditProfileUiState.withStoredZeroFields(
+        profile: com.eli.ballisticspec.core.model.ShootingProfile?
+    ): AddEditProfileUiState {
+        if (profile == null) return this
+        return copy(
+            zeroingLevel = runCatching { com.eli.ballisticspec.core.model.ZeroingLevel.valueOf(profile.zeroingLevelName) }
+                .getOrDefault(com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE),
+            zeroTemperatureCelsius = profile.zeroTemperatureCelsius.toString(),
+            zeroPressureHpa = profile.zeroPressureHpa.toString(),
+            zeroRelativeHumidityPercent = profile.zeroRelativeHumidityPercent.toString(),
+            zeroPowderTempCelsius = profile.zeroPowderTempCelsius.toString(),
+            zeroLookAngleDegrees = profile.zeroLookAngleDegrees.toString(),
+            zeroAzimuthDegrees = profile.zeroAzimuthDegrees.toString(),
+            zeroCrosswindMps = profile.zeroCrosswindMps.toString(),
+            zeroOffsetElevationCm = (profile.zeroOffsetElevationMeters * 100f).toString(),
+            zeroOffsetWindageCm = (profile.zeroOffsetWindageMeters * 100f).toString()
+        )
+    }
+
+    private fun AddEditProfileUiState.withZeroFieldValidation(): AddEditProfileUiState = copy(
+        zeroTemperatureErrorResId = useCases.validateProfileInput.validateZeroTemperature(zeroTemperatureCelsius).asStringRes(),
+        zeroPressureErrorResId = useCases.validateProfileInput.validateZeroPressure(zeroPressureHpa).asStringRes(),
+        zeroHumidityErrorResId = useCases.validateProfileInput.validateZeroHumidity(zeroRelativeHumidityPercent).asStringRes(),
+        zeroPowderTempErrorResId = useCases.validateProfileInput.validateZeroPowderTemp(zeroPowderTempCelsius).asStringRes(),
+        zeroLookAngleErrorResId = useCases.validateProfileInput.validateZeroLookAngle(zeroLookAngleDegrees).asStringRes(),
+        zeroAzimuthErrorResId = useCases.validateProfileInput.validateZeroAzimuth(zeroAzimuthDegrees).asStringRes(),
+        zeroCrosswindErrorResId = useCases.validateProfileInput.validateZeroCrosswind(zeroCrosswindMps).asStringRes(),
+        zeroOffsetElevationErrorResId = useCases.validateProfileInput.validateZeroOffsetElevation(zeroOffsetElevationCm).asStringRes(),
+        zeroOffsetWindageErrorResId = useCases.validateProfileInput.validateZeroOffsetWindage(zeroOffsetWindageCm).asStringRes()
+    )
+
+    private fun zeroFingerprint(state: AddEditProfileUiState): List<Any> = listOf(
+        state.zeroingLevel, state.zeroTemperatureCelsius, state.zeroPressureHpa,
+        state.zeroRelativeHumidityPercent, state.zeroPowderTempCelsius, state.zeroLookAngleDegrees,
+        state.zeroAzimuthDegrees, state.zeroCrosswindMps, state.zeroOffsetElevationCm, state.zeroOffsetWindageCm
+    )
+
+    // Feature-private equivalent: the domain predicate is internal to its module.
+    private fun isMvTempTableValid(table: List<com.eli.ballisticspec.core.model.MvTempNode>): Boolean {
+        val temperatures = HashSet<Float>()
+        return table.all { node ->
+            node.temperatureCelsius.isFinite() && node.velocityFps.isFinite() &&
+                node.velocityFps > 0f &&
+                temperatures.add(if (node.temperatureCelsius == 0f) 0f else node.temperatureCelsius)
+        }
+    }
+
     private fun persistDraft(state: AddEditProfileUiState) {
+        if (!isMvTempTableValid(state.mvTempTable)) return
         if (state.isModified) {
             val draft = ProfileFormDraft(
-                profileId = currentLoadedProfileId,
+                profileId = operationOwnership.profileId,
                 profileTitle = state.profileTitle,
                 gunTypeName = state.selectedGunType.name,
                 caliberName = state.selectedCaliber.name,
@@ -575,14 +635,24 @@ class AddEditProfileViewModel(
         savedStateHandle.remove<String>(DRAFT_KEY)
     }
 
-    private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {
-        uiState.update { currentState ->
-            val updated = block(currentState)
-            val isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated)
-            val result = updated.copy(isModified = isModified)
-            persistDraft(result)
-            result
-        }
+    private fun AddEditProfileUiState.withDisplayedStability(): AddEditProfileUiState {
+        val (sg, classification) = calculateStability(
+            bulletGrain, selectedCaliber, bulletLengthInches, barrelTwistInches, velocityValue, isVelocityMps
+        )
+        return copy(stabilityFactor = sg, stabilityClassification = classification)
+    }
+
+    private fun isFormModified(state: AddEditProfileUiState): Boolean =
+        ProfileFormSnapshotMapper.isModified(initialSnapshot, state) ||
+            (initialZeroFingerprint?.let { it != zeroFingerprint(state) } ?: false)
+
+    private fun updateFormState(block: (AddEditProfileUiState) -> AddEditProfileUiState) {
+        operationOwnership.recordEdit(block)
+        val currentState = uiState.value
+        val updated = block(currentState)
+        val result = updated.copy(isModified = isFormModified(updated), saveSuccess = false)
+        uiState.value = result
+        persistDraft(result)
     }
 
     fun onTitleChanged(newTitle: String) {
@@ -596,6 +666,8 @@ class AddEditProfileViewModel(
     }
 
     fun onGunTypeSelected(preset: GunTypePreset) {
+        if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
+        if (weightEditor.isInitialized()) weightEditor.value.reset()
         updateFormState { state ->
             val matchingAmmo = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == preset.defaultCaliber }
             val newVelocity = matchingAmmo?.let {
@@ -640,6 +712,8 @@ class AddEditProfileViewModel(
     }
 
     fun onCaliberSelected(caliber: CaliberPreset) {
+        if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
+        if (weightEditor.isInitialized()) weightEditor.value.reset()
         updateFormState { state ->
             val matchingAmmo = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == caliber }
             val newVelocity = matchingAmmo?.let {
@@ -690,6 +764,8 @@ class AddEditProfileViewModel(
     }
 
     fun onAmmoPresetSelected(preset: AmmoTrajectoryPreset) {
+        if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
+        if (weightEditor.isInitialized()) weightEditor.value.reset()
         updateFormState { state ->
             val newVelocity = if (state.isVelocityMps) {
                 preset.defaultMuzzleVelocityMps.roundToInt().toString()
@@ -731,7 +807,10 @@ class AddEditProfileViewModel(
     }
 
     fun onGrainChanged(grain: String) {
-        val filtered = UnitConverterUtil.filterDecimal(grain, maxDecimals = 1)
+        onCanonicalGrainChanged(UnitConverterUtil.filterDecimal(grain, maxDecimals = 1))
+    }
+
+    private fun onCanonicalGrainChanged(filtered: String) {
         updateFormState { state ->
             val (sg, classification) = calculateStability(
                 bulletGrain = filtered,
@@ -791,6 +870,7 @@ class AddEditProfileViewModel(
             } else {
                 UnitConverterUtil.mpsToFpsString(state.velocityValue)
             }
+            if (convertedVelocity.isEmpty() && state.velocityValue.toFloatOrNull() != null) return@updateFormState state
             val (sg, classification) = calculateStability(
                 bulletGrain = state.bulletGrain,
                 caliberPreset = state.selectedCaliber,
@@ -818,7 +898,7 @@ class AddEditProfileViewModel(
 
             val dist = state.distanceValue
             val zeroDist = state.zeroDistanceValue
-            val velocity = if (state.isVelocityMps != targetMetric) {
+            val convertedVelocity = if (state.isVelocityMps != targetMetric) {
                 if (targetMetric) {
                     UnitConverterUtil.fpsToMpsString(state.velocityValue)
                 } else {
@@ -827,13 +907,17 @@ class AddEditProfileViewModel(
             } else {
                 state.velocityValue
             }
+            val conversionFailed = state.isVelocityMps != targetMetric &&
+                convertedVelocity.isEmpty() && state.velocityValue.toFloatOrNull() != null
+            val velocity = if (conversionFailed) state.velocityValue else convertedVelocity
+            val velocityMps = if (conversionFailed) state.isVelocityMps else targetMetric
             val (sg, classification) = calculateStability(
                 bulletGrain = state.bulletGrain,
                 caliberPreset = state.selectedCaliber,
                 bulletLengthInches = state.bulletLengthInches,
                 barrelTwistInches = state.barrelTwistInches,
                 velocityValue = velocity,
-                isVelocityMps = targetMetric
+                isVelocityMps = velocityMps
             )
 
             state.copy(
@@ -842,13 +926,13 @@ class AddEditProfileViewModel(
                 distanceValue = dist,
                 zeroDistanceValue = zeroDist,
                 selectedUnit = newUnit,
-                isVelocityMps = targetMetric,
+                isVelocityMps = velocityMps,
                 velocityValue = velocity,
                 stabilityFactor = sg,
                 stabilityClassification = classification,
                 distanceErrorResId = useCases.validateProfileInput.validateDistance(dist, newDistanceUnit).asStringRes(),
                 zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDist, newDistanceUnit).asStringRes(),
-                velocityErrorResId = useCases.validateProfileInput.validateVelocity(velocity, targetMetric).asStringRes()
+                velocityErrorResId = if (conversionFailed) state.velocityErrorResId else useCases.validateProfileInput.validateVelocity(velocity, velocityMps).asStringRes()
             )
         }
     }
@@ -907,20 +991,12 @@ class AddEditProfileViewModel(
     }
 
     fun onImageUriSelected(uri: String) {
-        val oldUri = uiState.value.selectedImageUri
-        if (oldUri != null && oldUri != uri) {
-            pendingImageDeletions.add(oldUri)
-        }
         updateFormState { state ->
             state.copy(selectedImageUri = uri, showImagePickerSheet = false)
         }
     }
 
     fun onRemoveImage() {
-        val oldUri = uiState.value.selectedImageUri
-        if (oldUri != null) {
-            pendingImageDeletions.add(oldUri)
-        }
         updateFormState { state ->
             state.copy(selectedImageUri = null, showImagePickerSheet = false)
         }
@@ -955,11 +1031,13 @@ class AddEditProfileViewModel(
     }
 
     fun saveProfile() {
+        if (!isMvTempTableValid(uiState.value.mvTempTable)) return
         if (uiState.value.isSaving || !uiState.value.isSaveEnabled) return
+        val attempt = operationOwnership.captureSave(uiState.value) ?: return
         uiState.update { it.copy(isSaving = true) }
         viewModelScope.launch {
             try {
-                val currentState = uiState.value
+                val currentState = attempt.state
                 val finalDistanceYards = UnitConverterUtil.parseDistanceToYards(currentState.distanceValue, currentState.selectedDistanceUnit) ?: 100f
                 val finalZeroDistanceYards = UnitConverterUtil.parseDistanceToYards(currentState.zeroDistanceValue, currentState.selectedDistanceUnit) ?: finalDistanceYards
                 val bc = currentState.ballisticCoefficient.toFloatOrNull() ?: 0.243f
@@ -967,7 +1045,7 @@ class AddEditProfileViewModel(
                 val finalVelocityFps = currentState.velocityValue
 
                 val input = ProfileInput(
-                    id = currentState.id,
+                    id = attempt.persistenceId,
                     title = currentState.profileTitle,
                     distanceYards = finalDistanceYards,
                     caliberName = currentState.selectedCaliber.name,
@@ -981,6 +1059,7 @@ class AddEditProfileViewModel(
                     zeroDistanceYards = finalZeroDistanceYards,
                     ballisticCoefficient = bc,
                     distanceUnitName = currentState.selectedDistanceUnit.name,
+                    velocityUnitName = if (currentState.isVelocityMps) VelocityUnit.METERS_PER_SECOND.name else VelocityUnit.FEET_PER_SECOND.name,
                     notes = currentState.notes,
                     imageUri = currentState.selectedImageUri,
                     zeroRelativeHumidityPercent = currentState.zeroRelativeHumidityPercent.toFloatOrNull() ?: 50.0f,
@@ -1011,15 +1090,10 @@ class AddEditProfileViewModel(
 
                 when (saveResult) {
                     is Result.Success -> {
-                        val toDelete = synchronized(pendingImageDeletions) {
-                            val list = pendingImageDeletions.toList()
-                            pendingImageDeletions.clear()
-                            list
-                        }
-                        toDelete.forEach { uri ->
-                            useCases.cleanUpTempImage(uri)
-                        }
+                        // Saving a URI does not grant ownership of replaced images.
+                        if (!operationOwnership.canPublish(attempt)) return@launch
                         clearSavedDraft()
+                        operationOwnership.recordSuccess(attempt)
                         uiState.update {
                             it.copy(
                                 isSaving = false,
@@ -1045,6 +1119,7 @@ class AddEditProfileViewModel(
                         }
                     }
                     is Result.Error -> {
+                        if (!operationOwnership.canPublish(attempt)) return@launch
                         val err = saveResult.error
                         uiState.update { state ->
                             state.copy(
@@ -1060,15 +1135,17 @@ class AddEditProfileViewModel(
                         }
                     }
                 }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
-                uiState.update { state ->
+                if (operationOwnership.canPublish(attempt)) uiState.update { state ->
                     state.copy(
                         isSaving = false,
                         nameErrorResId = com.eli.ballisticspec.core.common.R.string.err_profile_save_failed
                     )
                 }
             } finally {
-                uiState.update { it.copy(isSaving = false) }
+                if (operationOwnership.finishSave(attempt)) uiState.update { it.copy(isSaving = false) }
             }
         }
     }

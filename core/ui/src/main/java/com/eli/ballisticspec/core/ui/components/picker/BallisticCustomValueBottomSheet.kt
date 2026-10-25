@@ -29,7 +29,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottom
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Custom numerical input content for in-sheet embedding or standalone BottomSheet usage.
@@ -50,7 +50,7 @@ fun CustomValueInputContent(
 
     val errInvalid = stringResource(R.string.err_invalid_number)
 
-    val (parsedValue, errorMessage) = remember(inputText, errInvalid) {
+    val (parsedValue, errorMessage) = run {
         val sanitized = inputText.trim().replace(',', '.')
         val parsed = sanitized.toFloatOrNull()
         when {
@@ -141,7 +141,7 @@ fun BallisticCustomValueBottomSheet(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticCustomValueBottomSheetLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         CustomValueInputContent(
             label = "Custom Distance",
             currentValue = "100.0",
@@ -155,7 +155,7 @@ private fun BallisticCustomValueBottomSheetLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticCustomValueBottomSheetDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         CustomValueInputContent(
             label = "Custom Distance",
             currentValue = "100.0",

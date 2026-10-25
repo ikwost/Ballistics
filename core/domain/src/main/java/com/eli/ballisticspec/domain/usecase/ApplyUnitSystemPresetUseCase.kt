@@ -10,7 +10,7 @@ import com.eli.ballisticspec.core.model.UnitPreferences
 class ApplyUnitSystemPresetUseCase(
     private val updateUnitPreferences: UpdateUnitPreferencesUseCase
 ) {
-    suspend operator fun invoke(preset: MeasurementUnitSystem) {
+    suspend operator fun invoke(preset: MeasurementUnitSystem) =
         updateUnitPreferences {
             if (preset == MeasurementUnitSystem.METRIC) {
                 UnitPreferences.METRIC
@@ -18,5 +18,4 @@ class ApplyUnitSystemPresetUseCase(
                 UnitPreferences.IMPERIAL
             }
         }
-    }
 }

@@ -1,0 +1,892 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 13,
+    "identityHash": "fa1725c7eb117dacef21c66d60ee387e",
+    "entities": [
+      {
+        "tableName": "target_analyses",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `distanceYards` REAL NOT NULL, `caliberName` TEXT NOT NULL, `unitSymbol` TEXT NOT NULL, `turretIncrementName` TEXT NOT NULL, `rifleName` TEXT NOT NULL, `bulletGrain` TEXT NOT NULL, `velocityFps` TEXT NOT NULL, `groupCount` INTEGER NOT NULL, `totalShotCount` INTEGER NOT NULL, `extremeSpreadInches` REAL NOT NULL, `extremeSpreadMOA` REAL NOT NULL, `extremeSpreadMIL` REAL NOT NULL, `timestampEpochMillis` INTEGER NOT NULL, `gunTypeName` TEXT NOT NULL, `riserHeightInches` REAL NOT NULL, `zeroDistanceYards` REAL NOT NULL, `ballisticCoefficient` REAL NOT NULL, `distanceUnitName` TEXT NOT NULL, `velocityUnitName` TEXT NOT NULL, `notes` TEXT NOT NULL, `imageUri` TEXT, `isActive` INTEGER NOT NULL, `isSession` INTEGER NOT NULL, `dragModelName` TEXT NOT NULL, `powderTempSensitivityFpsPerF` REAL NOT NULL, `zeroTemperatureCelsius` REAL NOT NULL, `zeroPressureHpa` REAL NOT NULL, `barrelTwistInches` REAL NOT NULL, `bulletLengthInches` REAL NOT NULL, `trueClickValueRatio` REAL NOT NULL, `defaultReticleId` TEXT NOT NULL, `zeroRelativeHumidityPercent` REAL NOT NULL, `zeroPowderTempCelsius` REAL NOT NULL, `zeroLookAngleDegrees` REAL NOT NULL, `zeroAzimuthDegrees` REAL NOT NULL, `zeroLatitudeDegrees` REAL NOT NULL, `zeroCrosswindMps` REAL NOT NULL, `zeroOffsetElevationMeters` REAL NOT NULL, `zeroOffsetWindageMeters` REAL NOT NULL, `zeroingLevelName` TEXT NOT NULL, `mvTempTableJson` TEXT, `isMvTempTableEnabled` INTEGER NOT NULL, `twistDirectionName` TEXT NOT NULL, `zeroHeightInches` REAL NOT NULL, `zeroHeightDirection` TEXT NOT NULL, `zeroOffsetInches` REAL NOT NULL, `zeroOffsetDirection` TEXT NOT NULL, `ssfElevation` REAL NOT NULL, `ssfWindage` REAL NOT NULL, `normalizedProfileTitle` TEXT DEFAULT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "distanceYards",
+            "columnName": "distanceYards",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "caliberName",
+            "columnName": "caliberName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unitSymbol",
+            "columnName": "unitSymbol",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "turretIncrementName",
+            "columnName": "turretIncrementName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rifleName",
+            "columnName": "rifleName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bulletGrain",
+            "columnName": "bulletGrain",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "velocityFps",
+            "columnName": "velocityFps",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "groupCount",
+            "columnName": "groupCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalShotCount",
+            "columnName": "totalShotCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extremeSpreadInches",
+            "columnName": "extremeSpreadInches",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extremeSpreadMOA",
+            "columnName": "extremeSpreadMOA",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extremeSpreadMIL",
+            "columnName": "extremeSpreadMIL",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampEpochMillis",
+            "columnName": "timestampEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gunTypeName",
+            "columnName": "gunTypeName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "riserHeightInches",
+            "columnName": "riserHeightInches",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroDistanceYards",
+            "columnName": "zeroDistanceYards",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ballisticCoefficient",
+            "columnName": "ballisticCoefficient",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "distanceUnitName",
+            "columnName": "distanceUnitName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "velocityUnitName",
+            "columnName": "velocityUnitName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "imageUri",
+            "columnName": "imageUri",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isActive",
+            "columnName": "isActive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isSession",
+            "columnName": "isSession",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dragModelName",
+            "columnName": "dragModelName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "powderTempSensitivityFpsPerF",
+            "columnName": "powderTempSensitivityFpsPerF",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroTemperatureCelsius",
+            "columnName": "zeroTemperatureCelsius",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroPressureHpa",
+            "columnName": "zeroPressureHpa",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "barrelTwistInches",
+            "columnName": "barrelTwistInches",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bulletLengthInches",
+            "columnName": "bulletLengthInches",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trueClickValueRatio",
+            "columnName": "trueClickValueRatio",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "defaultReticleId",
+            "columnName": "defaultReticleId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroRelativeHumidityPercent",
+            "columnName": "zeroRelativeHumidityPercent",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroPowderTempCelsius",
+            "columnName": "zeroPowderTempCelsius",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroLookAngleDegrees",
+            "columnName": "zeroLookAngleDegrees",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroAzimuthDegrees",
+            "columnName": "zeroAzimuthDegrees",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroLatitudeDegrees",
+            "columnName": "zeroLatitudeDegrees",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroCrosswindMps",
+            "columnName": "zeroCrosswindMps",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroOffsetElevationMeters",
+            "columnName": "zeroOffsetElevationMeters",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroOffsetWindageMeters",
+            "columnName": "zeroOffsetWindageMeters",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroingLevelName",
+            "columnName": "zeroingLevelName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mvTempTableJson",
+            "columnName": "mvTempTableJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isMvTempTableEnabled",
+            "columnName": "isMvTempTableEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "twistDirectionName",
+            "columnName": "twistDirectionName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroHeightInches",
+            "columnName": "zeroHeightInches",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroHeightDirection",
+            "columnName": "zeroHeightDirection",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroOffsetInches",
+            "columnName": "zeroOffsetInches",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zeroOffsetDirection",
+            "columnName": "zeroOffsetDirection",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ssfElevation",
+            "columnName": "ssfElevation",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ssfWindage",
+            "columnName": "ssfWindage",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "normalizedProfileTitle",
+            "columnName": "normalizedProfileTitle",
+            "affinity": "TEXT",
+            "defaultValue": "NULL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_target_analyses_normalizedProfileTitle",
+            "unique": true,
+            "columnNames": [
+              "normalizedProfileTitle"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_target_analyses_normalizedProfileTitle` ON `${TABLE_NAME}` (`normalizedProfileTitle`)"
+          }
+        ]
+      },
+      {
+        "tableName": "shot_timer_sessions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `timestampEpochMillis` INTEGER NOT NULL, `totalTimeMillis` INTEGER NOT NULL, `shotCount` INTEGER NOT NULL, `firstShotMillis` INTEGER NOT NULL, `averageSplitMillis` INTEGER NOT NULL, `bestSplitMillis` INTEGER NOT NULL, `worstSplitMillis` INTEGER NOT NULL, `parTimeMillis` INTEGER, `sensitivityThreshold` REAL NOT NULL, `echoLockoutMs` INTEGER NOT NULL, `rangeEnvironmentName` TEXT NOT NULL, `operatingModeName` TEXT NOT NULL, `drillPresetName` TEXT NOT NULL, `fkProfileId` TEXT, `profileName` TEXT, `fkTargetAnalysisId` TEXT, `isDraft` INTEGER NOT NULL, `notes` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`fkProfileId`) REFERENCES `target_analyses`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`fkTargetAnalysisId`) REFERENCES `target_analyses`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampEpochMillis",
+            "columnName": "timestampEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalTimeMillis",
+            "columnName": "totalTimeMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shotCount",
+            "columnName": "shotCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstShotMillis",
+            "columnName": "firstShotMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "averageSplitMillis",
+            "columnName": "averageSplitMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bestSplitMillis",
+            "columnName": "bestSplitMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worstSplitMillis",
+            "columnName": "worstSplitMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parTimeMillis",
+            "columnName": "parTimeMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sensitivityThreshold",
+            "columnName": "sensitivityThreshold",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "echoLockoutMs",
+            "columnName": "echoLockoutMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rangeEnvironmentName",
+            "columnName": "rangeEnvironmentName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operatingModeName",
+            "columnName": "operatingModeName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "drillPresetName",
+            "columnName": "drillPresetName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fkProfileId",
+            "columnName": "fkProfileId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "profileName",
+            "columnName": "profileName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fkTargetAnalysisId",
+            "columnName": "fkTargetAnalysisId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isDraft",
+            "columnName": "isDraft",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_shot_timer_sessions_fkProfileId",
+            "unique": false,
+            "columnNames": [
+              "fkProfileId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shot_timer_sessions_fkProfileId` ON `${TABLE_NAME}` (`fkProfileId`)"
+          },
+          {
+            "name": "index_shot_timer_sessions_fkTargetAnalysisId",
+            "unique": false,
+            "columnNames": [
+              "fkTargetAnalysisId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shot_timer_sessions_fkTargetAnalysisId` ON `${TABLE_NAME}` (`fkTargetAnalysisId`)"
+          },
+          {
+            "name": "index_shot_timer_sessions_timestampEpochMillis",
+            "unique": false,
+            "columnNames": [
+              "timestampEpochMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shot_timer_sessions_timestampEpochMillis` ON `${TABLE_NAME}` (`timestampEpochMillis`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "target_analyses",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "fkProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "target_analyses",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "fkTargetAnalysisId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "shot_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `sessionId` TEXT NOT NULL, `shotNumber` INTEGER NOT NULL, `splitTimeMillis` INTEGER NOT NULL, `absoluteTimeMillis` INTEGER NOT NULL, `peakRms` REAL NOT NULL, `isLate` INTEGER NOT NULL, `deltaToParMillis` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`sessionId`) REFERENCES `shot_timer_sessions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "sessionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shotNumber",
+            "columnName": "shotNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "splitTimeMillis",
+            "columnName": "splitTimeMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "absoluteTimeMillis",
+            "columnName": "absoluteTimeMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "peakRms",
+            "columnName": "peakRms",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isLate",
+            "columnName": "isLate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deltaToParMillis",
+            "columnName": "deltaToParMillis",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_shot_records_sessionId",
+            "unique": false,
+            "columnNames": [
+              "sessionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shot_records_sessionId` ON `${TABLE_NAME}` (`sessionId`)"
+          },
+          {
+            "name": "index_shot_records_shotNumber",
+            "unique": false,
+            "columnNames": [
+              "shotNumber"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shot_records_shotNumber` ON `${TABLE_NAME}` (`shotNumber`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "shot_timer_sessions",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sessionId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "sectors",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL, `createdAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sortOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMillis",
+            "columnName": "createdAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "stages",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `sectorId` TEXT NOT NULL, `name` TEXT NOT NULL, `timeLimitSeconds` INTEGER NOT NULL, `description` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`sectorId`) REFERENCES `sectors`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sectorId",
+            "columnName": "sectorId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timeLimitSeconds",
+            "columnName": "timeLimitSeconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sortOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_stages_sectorId",
+            "unique": false,
+            "columnNames": [
+              "sectorId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stages_sectorId` ON `${TABLE_NAME}` (`sectorId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "sectors",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sectorId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "target_cards",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `stageId` TEXT NOT NULL, `profileId` TEXT, `cardName` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`stageId`) REFERENCES `stages`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stageId",
+            "columnName": "stageId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cardName",
+            "columnName": "cardName",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_target_cards_stageId",
+            "unique": false,
+            "columnNames": [
+              "stageId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_target_cards_stageId` ON `${TABLE_NAME}` (`stageId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "stages",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "stageId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "target_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `cardId` TEXT NOT NULL, `label` TEXT NOT NULL, `distanceMeters` REAL NOT NULL, `inclinationDegrees` REAL NOT NULL, `azimuthDegrees` REAL NOT NULL, `windSpeedMps` REAL, `windDirectionClock` REAL, `targetWidthCm` REAL NOT NULL, `targetHeightCm` REAL NOT NULL, `targetShape` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`cardId`) REFERENCES `target_cards`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cardId",
+            "columnName": "cardId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "distanceMeters",
+            "columnName": "distanceMeters",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inclinationDegrees",
+            "columnName": "inclinationDegrees",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "azimuthDegrees",
+            "columnName": "azimuthDegrees",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "windSpeedMps",
+            "columnName": "windSpeedMps",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "windDirectionClock",
+            "columnName": "windDirectionClock",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "targetWidthCm",
+            "columnName": "targetWidthCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetHeightCm",
+            "columnName": "targetHeightCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetShape",
+            "columnName": "targetShape",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sortOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_target_entries_cardId",
+            "unique": false,
+            "columnNames": [
+              "cardId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_target_entries_cardId` ON `${TABLE_NAME}` (`cardId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "target_cards",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "cardId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fa1725c7eb117dacef21c66d60ee387e')"
+    ]
+  }
+}

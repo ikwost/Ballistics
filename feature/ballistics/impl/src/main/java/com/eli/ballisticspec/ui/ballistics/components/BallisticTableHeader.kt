@@ -37,7 +37,7 @@ fun BallisticTableHeader(
             if (onNavigateToSniperMode != null) {
                 BallisticSpecIconButton(
                     icon = BallisticIcons.Adjust,
-                    contentDescription = "Sniper Mode",
+                    contentDescription = stringResource(R.string.menu_sniper_mode),
                     onClick = onNavigateToSniperMode
                 )
             }

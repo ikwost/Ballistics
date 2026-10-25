@@ -48,6 +48,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 private class FakeDocumentScannerEngine : DocumentScannerEngine {
+    var shouldFail = false
+
     override suspend fun applyDocumentScan(
         sourceImageUri: String,
         quad: PerspectiveQuad,
@@ -55,7 +57,10 @@ private class FakeDocumentScannerEngine : DocumentScannerEngine {
         canvasHeight: Float,
         imageRotationDegrees: Float,
         applyMagicColor: Boolean
-    ): String = "file:///scanned/test.jpg"
+    ): String {
+        if (shouldFail) throw IllegalArgumentException("Invalid crop geometry")
+        return "file:///scanned/test.jpg"
+    }
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -82,6 +87,7 @@ class TargetAnalysisViewModelTest {
     private lateinit var validateAnalysisModeTransitionUseCase: ValidateAnalysisModeTransitionUseCase
     private lateinit var changeTargetTurretIncrementUseCase: ChangeTargetTurretIncrementUseCase
     private lateinit var cropTargetDocumentUseCase: CropTargetDocumentUseCase
+    private lateinit var fakeDocumentScannerEngine: FakeDocumentScannerEngine
     private lateinit var calculateRiserSightHeightUseCase: CalculateRiserSightHeightUseCase
     private lateinit var viewModel: TargetAnalysisViewModel
 
@@ -112,7 +118,8 @@ class TargetAnalysisViewModelTest {
         changeTargetDistanceUnitUseCase = ChangeTargetDistanceUnitUseCase(updateUnitPreferences)
         validateAnalysisModeTransitionUseCase = ValidateAnalysisModeTransitionUseCase()
         changeTargetTurretIncrementUseCase = ChangeTargetTurretIncrementUseCase(updateUnitPreferences)
-        cropTargetDocumentUseCase = CropTargetDocumentUseCase(FakeDocumentScannerEngine(), testDispatcher)
+        fakeDocumentScannerEngine = FakeDocumentScannerEngine()
+        cropTargetDocumentUseCase = CropTargetDocumentUseCase(fakeDocumentScannerEngine, testDispatcher)
         calculateRiserSightHeightUseCase = CalculateRiserSightHeightUseCase()
 
         val changeTargetGunTypeUseCase = com.eli.ballisticspec.domain.usecase.ChangeTargetGunTypeUseCase()
@@ -355,6 +362,8 @@ class TargetAnalysisViewModelTest {
 
             val updated = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(com.eli.ballisticspec.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
+            assertEquals(2.54f, updated.calibration.referenceLength, 0.0001f)
+            assertEquals(2.54f, activeSessionRepository.activeCalibration.value.referenceLength, 0.0001f)
             cancelAndConsumeRemainingEvents()
         }
     }
@@ -371,6 +380,8 @@ class TargetAnalysisViewModelTest {
 
             val updated = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(com.eli.ballisticspec.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
+            assertEquals(91.44f, updated.calibration.distanceValue, 0.001f)
+            assertEquals(91.44f, activeSessionRepository.activeCalibration.value.distanceValue, 0.001f)
             cancelAndConsumeRemainingEvents()
         }
     }
@@ -394,6 +405,37 @@ class TargetAnalysisViewModelTest {
             val updated = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(com.eli.ballisticspec.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
             assertEquals(com.eli.ballisticspec.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
+            assertEquals(2.54f, updated.calibration.referenceLength, 0.0001f)
+            assertEquals(91.44f, updated.calibration.distanceValue, 0.001f)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `editing calibration after settings unit change uses visible units`() = runTest {
+        viewModel.uiState.test {
+            awaitItem() // Loading
+            awaitItem() // Initial imperial state
+            fakeUserSettings.value = UserSettings(
+                unitSystem = com.eli.ballisticspec.core.model.MeasurementUnitSystem.METRIC,
+                scaleUnit = com.eli.ballisticspec.core.model.MeasurementUnit.CENTIMETERS,
+                distanceUnit = com.eli.ballisticspec.core.model.DistanceUnit.METERS
+            )
+            testDispatcher.scheduler.advanceUntilIdle()
+            val metric = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(2.54f, metric.calibration.referenceLength, 0.0001f)
+            assertEquals(91.44f, metric.calibration.distanceValue, 0.001f)
+
+            viewModel.onAction(TargetAnalysisUiAction.UpdateReferenceLength(3f))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val editedScale = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(3f, editedScale.calibration.referenceLength, 0.0001f)
+
+            viewModel.onAction(TargetAnalysisUiAction.UpdateDistance(150f))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val editedDistance = awaitItem() as TargetAnalysisUiState.Success
+            assertEquals(3f, editedDistance.calibration.referenceLength, 0.0001f)
+            assertEquals(150f, editedDistance.calibration.distanceValue, 0.001f)
             cancelAndConsumeRemainingEvents()
         }
     }
@@ -496,6 +538,33 @@ class TargetAnalysisViewModelTest {
     }
 
     @Test
+    fun `ApproveScanner failure keeps original image and clears processing`() = runTest {
+        fakeDocumentScannerEngine.shouldFail = true
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem()
+
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///initial.jpg"))
+            viewModel.onAction(TargetAnalysisUiAction.StartScannerEdit(1000f, 1000f, 1000, 1000))
+            viewModel.onAction(TargetAnalysisUiAction.ApproveScanner(1000f, 1000f))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            while (true) {
+                val state = awaitItem() as TargetAnalysisUiState.Success
+                if (state.userMessages.any {
+                    it.messageResId == com.eli.ballisticspec.core.common.R.string.err_scanner_crop_failed
+                }) {
+                    assertEquals("file:///initial.jpg", state.targetImageUri)
+                    assertTrue(state.isScannerMode)
+                    assertFalse(state.isScannerProcessing)
+                    break
+                }
+            }
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
     fun `ActiveProfile emission updates domain calibration units and profiles synchronously`() = runTest {
         val testProfile = ShootingProfile(
             id = "prof1",
@@ -572,6 +641,69 @@ class TargetAnalysisViewModelTest {
             assertEquals(com.eli.ballisticspec.core.common.R.string.msg_session_saved, stateWithMessage.userMessages[0].messageResId)
         }
     }
+    @Test
+    fun `T05 landscape chooses nearest image-space P2`() = runTest {
+        assertT05Selection(2f, PointF(.7f, .5f), PointF(.5f, .8f), PointF(.5f, .5f), false)
+    }
+
+    @Test
+    fun `T05 portrait chooses nearest image-space P1`() = runTest {
+        assertT05Selection(.5f, PointF(.8f, .5f), PointF(.5f, .7f), PointF(.5f, .5f), true)
+    }
+
+    @Test
+    fun `T05 exact binary image-space tie keeps P1 preference`() = runTest {
+        assertT05Selection(2f, PointF(.75f, .5f), PointF(.5f, 1f), PointF(.5f, .5f), true)
+    }
+
+    @Test
+    fun `T05 square image keeps nearest normalized pin`() = runTest {
+        assertT05Selection(1f, PointF(.25f, .5f), PointF(.5f, 1f), PointF(.5f, .5f), true)
+    }
+
+    private suspend fun assertT05Selection(aspect: Float, p1: PointF, p2: PointF, tap: PointF, replaceP1: Boolean) {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem()
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///t05.jpg"))
+            viewModel.onAction(TargetAnalysisUiAction.SetImageAspectRatio(aspect))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP1(p1))
+            viewModel.onAction(TargetAnalysisUiAction.SetReferenceP2(p2))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val prepared = expectMostRecentItem() as TargetAnalysisUiState.Success
+            assertEquals(AnalysisMode.CALIBRATE_SCALE, prepared.mode)
+            assertEquals(aspect, prepared.aspectRatio, 0f)
+            assertEquals(p1, prepared.calibration.referenceP1)
+            assertEquals(p2, prepared.calibration.referenceP2)
+            viewModel.onAction(TargetAnalysisUiAction.CanvasTap(tap))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val selected = expectMostRecentItem() as TargetAnalysisUiState.Success
+            assertEquals(if (replaceP1) tap else p1, selected.calibration.referenceP1)
+            assertEquals(if (replaceP1) p2 else tap, selected.calibration.referenceP2)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `T05 normalized initial taps place P1 then P2`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(TargetAnalysisUiState.Loading, awaitItem())
+            awaitItem()
+            viewModel.onAction(TargetAnalysisUiAction.SetTargetImageUri("file:///t05.jpg"))
+            viewModel.onAction(TargetAnalysisUiAction.CanvasTap(PointF(.2f, .3f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val first = expectMostRecentItem() as TargetAnalysisUiState.Success
+            assertEquals(PointF(.2f, .3f), first.calibration.referenceP1)
+            assertEquals(null, first.calibration.referenceP2)
+            viewModel.onAction(TargetAnalysisUiAction.CanvasTap(PointF(.8f, .7f)))
+            testDispatcher.scheduler.advanceUntilIdle()
+            val second = expectMostRecentItem() as TargetAnalysisUiState.Success
+            assertEquals(PointF(.2f, .3f), second.calibration.referenceP1)
+            assertEquals(PointF(.8f, .7f), second.calibration.referenceP2)
+            cancelAndConsumeRemainingEvents()
+        }
+    }
+
 }
 
 private class FakeTargetRepository(

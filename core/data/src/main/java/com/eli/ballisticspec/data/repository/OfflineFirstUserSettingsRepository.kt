@@ -196,16 +196,18 @@ private inline fun <reified T : Enum<T>> SharedPreferencesView.getEnum(key: Stri
     }
 }
 
-class OfflineFirstUserSettingsRepository(
-    private val context: Context,
+class OfflineFirstUserSettingsRepository internal constructor(
+    private val dataStore: DataStore<UserSettings>,
     private val ioDispatcher: CoroutineDispatcher
 ) : UserSettingsRepository {
+    constructor(context: Context, ioDispatcher: CoroutineDispatcher) :
+        this(context.settingsDataStore, ioDispatcher)
 
-    override val userSettings: kotlinx.coroutines.flow.Flow<UserSettings> = context.settingsDataStore.data
+    override val userSettings: kotlinx.coroutines.flow.Flow<UserSettings> = dataStore.data
 
     override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {
         withContext(ioDispatcher) {
-            context.settingsDataStore.updateData { current ->
+            dataStore.updateData { current ->
                 transform(current)
             }
         }
@@ -213,7 +215,7 @@ class OfflineFirstUserSettingsRepository(
 
     override suspend fun resetToDefaults() {
         withContext(ioDispatcher) {
-            context.settingsDataStore.updateData { UserSettingsSerializer.defaultValue }
+            dataStore.updateData { UserSettingsSerializer.defaultValue }
         }
     }
 }

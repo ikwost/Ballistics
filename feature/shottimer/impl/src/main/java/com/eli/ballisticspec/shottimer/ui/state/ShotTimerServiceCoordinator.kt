@@ -104,6 +104,7 @@ class ShotTimerServiceCoordinator {
 
     fun stopTimerStage() {
         timerController?.stopTimerStage()
+        timerController?.let { controller -> serviceState.update { it.copy(timerState = controller.timerState.value) } }
     }
 
     fun resetTimerState() {

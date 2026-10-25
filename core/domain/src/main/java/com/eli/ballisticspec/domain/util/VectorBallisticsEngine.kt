@@ -49,7 +49,7 @@ class Rk4TrajectoryBuffer {
 
 /**
  * High-precision 6-variable 4th-Order Runge-Kutta (RK4) 3DOF Vector Ballistics Engine.
- * Implements CIP/ICAO moist air thermodynamics, two-level scalable zeroing root-finding,
+ * Implements a simplified ideal-mixture moist-air model, two-level scalable zeroing root-finding,
  * and continuous aerodynamic drag and Coriolis vector physics.
  */
 object VectorBallisticsEngine {
@@ -57,94 +57,204 @@ object VectorBallisticsEngine {
     const val GRAVITY_MPS2 = 9.80665f
     const val EARTH_OMEGA = 7.2921159e-5f
     const val AIR_DENSITY_STANDARD = 1.225f
+    private const val MAX_ZERO_STEPS = 12_000
+    private const val ZERO_STEP_SECONDS = 0.001
+    private const val ZERO_RESIDUAL_METERS = 0.0005
+    private const val ZERO_ANGLE_WIDTH_RAD = 1e-7
 
-    /**
-     * Standard G1 Drag Table: (Mach, Cd)
-     */
+    // JBM BRL G1 Cd vs Mach, sha256 0e40f44240abc62427065d5bf2db67fe4522a093e8a9a6c839f2acc930074635
     private val G1_DRAG_TABLE = floatArrayOf(
-        0.00f, 0.2629f,
-        0.20f, 0.2581f,
-        0.40f, 0.2544f,
-        0.60f, 0.2527f,
-        0.70f, 0.2543f,
-        0.80f, 0.2612f,
-        0.85f, 0.2747f,
-        0.90f, 0.3121f,
-        0.95f, 0.3957f,
-        1.00f, 0.5482f,
-        1.05f, 0.6394f,
-        1.10f, 0.6724f,
-        1.15f, 0.6791f,
-        1.20f, 0.6742f,
-        1.30f, 0.6548f,
-        1.40f, 0.6315f,
-        1.50f, 0.6074f,
-        1.60f, 0.5841f,
-        1.80f, 0.5422f,
-        2.00f, 0.5074f,
-        2.50f, 0.4431f,
-        3.00f, 0.3970f,
-        3.50f, 0.2381f,
-        4.00f, 0.2217f,
-        4.50f, 0.2081f
+        0f, 0.2629f,
+        0.05f, 0.2558f,
+        0.1f, 0.2487f,
+        0.15f, 0.2413f,
+        0.2f, 0.2344f,
+        0.25f, 0.2278f,
+        0.3f, 0.2214f,
+        0.35f, 0.2155f,
+        0.4f, 0.2104f,
+        0.45f, 0.2061f,
+        0.5f, 0.2032f,
+        0.55f, 0.2020f,
+        0.6f, 0.2034f,
+        0.7f, 0.2165f,
+        0.725f, 0.2230f,
+        0.75f, 0.2313f,
+        0.775f, 0.2417f,
+        0.8f, 0.2546f,
+        0.825f, 0.2706f,
+        0.85f, 0.2901f,
+        0.875f, 0.3136f,
+        0.9f, 0.3415f,
+        0.925f, 0.3734f,
+        0.95f, 0.4084f,
+        0.975f, 0.4448f,
+        1f, 0.4805f,
+        1.025f, 0.5136f,
+        1.05f, 0.5427f,
+        1.075f, 0.5677f,
+        1.1f, 0.5883f,
+        1.125f, 0.6053f,
+        1.15f, 0.6191f,
+        1.2f, 0.6393f,
+        1.25f, 0.6518f,
+        1.3f, 0.6589f,
+        1.35f, 0.6621f,
+        1.4f, 0.6625f,
+        1.45f, 0.6607f,
+        1.5f, 0.6573f,
+        1.55f, 0.6528f,
+        1.6f, 0.6474f,
+        1.65f, 0.6413f,
+        1.7f, 0.6347f,
+        1.75f, 0.6280f,
+        1.8f, 0.6210f,
+        1.85f, 0.6141f,
+        1.9f, 0.6072f,
+        1.95f, 0.6003f,
+        2f, 0.5934f,
+        2.05f, 0.5867f,
+        2.1f, 0.5804f,
+        2.15f, 0.5743f,
+        2.2f, 0.5685f,
+        2.25f, 0.5630f,
+        2.3f, 0.5577f,
+        2.35f, 0.5527f,
+        2.4f, 0.5481f,
+        2.45f, 0.5438f,
+        2.5f, 0.5397f,
+        2.6f, 0.5325f,
+        2.7f, 0.5264f,
+        2.8f, 0.5211f,
+        2.9f, 0.5168f,
+        3f, 0.5133f,
+        3.1f, 0.5105f,
+        3.2f, 0.5084f,
+        3.3f, 0.5067f,
+        3.4f, 0.5054f,
+        3.5f, 0.5040f,
+        3.6f, 0.5030f,
+        3.7f, 0.5022f,
+        3.8f, 0.5016f,
+        3.9f, 0.5010f,
+        4f, 0.5006f,
+        4.2f, 0.4998f,
+        4.4f, 0.4995f,
+        4.6f, 0.4992f,
+        4.8f, 0.4990f,
+        5f, 0.4988f
     )
 
-    /**
-     * Standard G7 Drag Table: (Mach, Cd)
-     */
+    // JBM BRL G7 Cd vs Mach, sha256 7338f3bfa037b9c39c39894c269e1e7d46d81c27397caab43a9260ea3607fcd8
     private val G7_DRAG_TABLE = floatArrayOf(
-        0.00f, 0.1198f,
-        0.20f, 0.1171f,
-        0.40f, 0.1147f,
-        0.60f, 0.1126f,
-        0.70f, 0.1118f,
-        0.80f, 0.1130f,
-        0.85f, 0.1165f,
-        0.90f, 0.1251f,
-        0.95f, 0.1558f,
-        1.00f, 0.2478f,
-        1.05f, 0.3188f,
-        1.10f, 0.3468f,
-        1.15f, 0.3541f,
-        1.20f, 0.3533f,
-        1.30f, 0.3444f,
-        1.40f, 0.3323f,
-        1.50f, 0.3201f,
-        1.60f, 0.3087f,
-        1.80f, 0.2889f,
-        2.00f, 0.2721f,
-        2.50f, 0.2393f,
-        3.00f, 0.2155f,
-        3.50f, 0.1970f,
-        4.00f, 0.1818f,
-        4.50f, 0.1687f
+        0f, 0.1198f,
+        0.05f, 0.1197f,
+        0.1f, 0.1196f,
+        0.15f, 0.1194f,
+        0.2f, 0.1193f,
+        0.25f, 0.1194f,
+        0.3f, 0.1194f,
+        0.35f, 0.1194f,
+        0.4f, 0.1193f,
+        0.45f, 0.1193f,
+        0.5f, 0.1194f,
+        0.55f, 0.1193f,
+        0.6f, 0.1194f,
+        0.65f, 0.1197f,
+        0.7f, 0.1202f,
+        0.725f, 0.1207f,
+        0.75f, 0.1215f,
+        0.775f, 0.1226f,
+        0.8f, 0.1242f,
+        0.825f, 0.1266f,
+        0.85f, 0.1306f,
+        0.875f, 0.1368f,
+        0.9f, 0.1464f,
+        0.925f, 0.1660f,
+        0.95f, 0.2054f,
+        0.975f, 0.2993f,
+        1f, 0.3803f,
+        1.025f, 0.4015f,
+        1.05f, 0.4043f,
+        1.075f, 0.4034f,
+        1.1f, 0.4014f,
+        1.125f, 0.3987f,
+        1.15f, 0.3955f,
+        1.2f, 0.3884f,
+        1.25f, 0.3810f,
+        1.3f, 0.3732f,
+        1.35f, 0.3657f,
+        1.4f, 0.3580f,
+        1.5f, 0.3440f,
+        1.55f, 0.3376f,
+        1.6f, 0.3315f,
+        1.65f, 0.3260f,
+        1.7f, 0.3209f,
+        1.75f, 0.3160f,
+        1.8f, 0.3117f,
+        1.85f, 0.3078f,
+        1.9f, 0.3042f,
+        1.95f, 0.3010f,
+        2f, 0.2980f,
+        2.05f, 0.2951f,
+        2.1f, 0.2922f,
+        2.15f, 0.2892f,
+        2.2f, 0.2864f,
+        2.25f, 0.2835f,
+        2.3f, 0.2807f,
+        2.35f, 0.2779f,
+        2.4f, 0.2752f,
+        2.45f, 0.2725f,
+        2.5f, 0.2697f,
+        2.55f, 0.2670f,
+        2.6f, 0.2643f,
+        2.65f, 0.2615f,
+        2.7f, 0.2588f,
+        2.75f, 0.2561f,
+        2.8f, 0.2533f,
+        2.85f, 0.2506f,
+        2.9f, 0.2479f,
+        2.95f, 0.2451f,
+        3f, 0.2424f,
+        3.1f, 0.2368f,
+        3.2f, 0.2313f,
+        3.3f, 0.2258f,
+        3.4f, 0.2205f,
+        3.5f, 0.2154f,
+        3.6f, 0.2106f,
+        3.7f, 0.2060f,
+        3.8f, 0.2017f,
+        3.9f, 0.1975f,
+        4f, 0.1935f,
+        4.2f, 0.1861f,
+        4.4f, 0.1793f,
+        4.6f, 0.1730f,
+        4.8f, 0.1672f,
+        5f, 0.1618f
     )
 
     /**
      * Look up drag coefficient Cd for given Mach number and drag model with linear interpolation.
      */
     fun getDragCoefficient(mach: Float, model: DragModel): Float {
+        require(mach.isFinite()) { "Mach must be finite" }
         val table = if (model == DragModel.G7) G7_DRAG_TABLE else G1_DRAG_TABLE
-        val clampedMach = mach.coerceIn(0.0f, 4.5f)
-
-        var i = 0
-        while (i < table.size - 2) {
-            val m1 = table[i]
-            val cd1 = table[i + 1]
-            val m2 = table[i + 2]
-            val cd2 = table[i + 3]
-
-            if (clampedMach in m1..m2) {
-                val factor = (clampedMach - m1) / (m2 - m1)
-                return cd1 + factor * (cd2 - cd1)
-            }
-            i += 2
+        if (mach <= table[0]) return table[1]
+        if (mach >= table[table.size - 2]) return table.last()
+        var low = 0
+        var high = table.size / 2 - 1
+        while (high - low > 1) {
+            val middle = (low + high) ushr 1
+            if (mach < table[2 * middle]) high = middle else low = middle
         }
-        return table[table.size - 1]
+        val lowIndex = 2 * low
+        val highIndex = 2 * high
+        val fraction = (mach - table[lowIndex]) / (table[highIndex] - table[lowIndex])
+        return table[lowIndex + 1] + fraction * (table[highIndex + 1] - table[lowIndex + 1])
     }
 
     /**
-     * Computes CIP / ICAO moist atmosphere thermodynamics.
+     * Computes a simplified ideal-mixture moist atmosphere from bounded inputs.
      * Incorporates saturation vapor pressure, vapor/dry partial pressures,
      * moist air density, humid speed of sound, and density altitude.
      */
@@ -158,7 +268,7 @@ object VectorBallisticsEngine {
         val rh = relativeHumidityPercent.coerceIn(0f, 100f)
         val tK = tC + 273.15f
 
-        // Saturation Vapor Pressure via Magnus-Tetens / CIP formula
+        // Saturation vapor pressure via a Tetens-style approximation.
         val pSat = 6.1078f * 10f.pow((7.5f * tC) / (tC + 237.3f))
         val pVapor = (rh / 100f) * pSat
         val pDry = p - pVapor
@@ -179,6 +289,18 @@ object VectorBallisticsEngine {
             densityAltitudeMeters = da,
             speedOfSoundMps = vs
         )
+    }
+
+    /** Density of the dry-air/vapor ideal mixture under the same bounded inputs as the card. */
+    fun computeMoistAirDensity(atmosphere: AtmosphericConditions): Float {
+        val pressure = atmosphere.stationPressureHpa.coerceIn(300f, 1200f)
+        val temperature = atmosphere.temperatureCelsius.coerceIn(-50f, 60f)
+        val humidity = atmosphere.relativeHumidityPercent.coerceIn(0f, 100f)
+        val kelvin = temperature + 273.15f
+        val vapor = humidity / 100f * 6.1078f *
+            10f.pow(7.5f * temperature / (temperature + 237.3f))
+        return ((pressure - vapor) * 100f) / (287.058f * kelvin) +
+            (vapor * 100f) / (461.495f * kelvin)
     }
 
     /**
@@ -202,7 +324,7 @@ object VectorBallisticsEngine {
 
         val ox = EARTH_OMEGA * (cosLat * cosAz * cosLook + sinLat * sinLook)
         val oy = EARTH_OMEGA * (-cosLat * cosAz * sinLook + sinLat * cosLook)
-        val oz = EARTH_OMEGA * (cosLat * sinAz)
+        val oz = -EARTH_OMEGA * (cosLat * sinAz)
 
         return Vector3D(ox, oy, oz)
     }
@@ -245,10 +367,8 @@ object VectorBallisticsEngine {
         val effectiveCd = if (mach < 1.20) cdBase * dsfMultiplier else cdBase * cdfMultiplier
 
         val dragAccMag: Double = if (dragModel == DragModel.G1 || dragModel == DragModel.G7) {
-            // Standard empirical drag: a = (rho / rho0) * (k_ref / bc) * (Cd / Cd_ref) * v^2
-            val kDrag = 0.0000412 * (effectiveCd / 0.4124)
-            val densityRatio = rho / 1.225
-            (densityRatio * kDrag / bc.coerceAtLeast(0.01)) * (vMag * vMag)
+            // BC is lb/in²; 703.069579639159 converts lb/in² to kg/m².
+            (Math.PI * rho * effectiveCd * vMagSq) / (8.0 * 703.069579639159 * bc)
         } else {
             // True physical aerodynamic deceleration: a = (rho * A * Cd * v^2) / (2 * m)
             val effectiveMass = bulletMassKg.coerceAtLeast(0.001)
@@ -337,14 +457,51 @@ object VectorBallisticsEngine {
         bulletMassKg: Float = 0.01088f, // 168 gr default
         bulletDiameterM: Float = 0.00782f, // .308 default
         barrelTwistInches: Float = 10.0f
+    ): BoreVector = solveBoreVectorCancellable(
+        zeroParams, v0Mps, dragModel, bc, bulletMassKg, bulletDiameterM, barrelTwistInches,
+        checkActive = {}
+    )
+
+    internal fun solveBoreVectorCancellable(
+        zeroParams: ZeroParameters,
+        v0Mps: Float,
+        dragModel: DragModel,
+        bc: Float,
+        bulletMassKg: Float,
+        bulletDiameterM: Float,
+        barrelTwistInches: Float,
+        checkActive: () -> Unit
     ): BoreVector {
+        checkActive()
+        require(v0Mps.isFinite() && v0Mps > 0f) { "Muzzle velocity must be finite and positive" }
+        require(bc.isFinite() && bc > 0f) { "Ballistic coefficient must be finite and positive" }
+        require(zeroParams.zeroDistanceMeters.isFinite() &&
+            zeroParams.zeroDistanceMeters in 0.001f..3000f) {
+            "Zero distance must be within [0.001, 3000] m"
+        }
+        require(zeroParams.sightHeightMeters.isFinite() && zeroParams.sightHeightMeters >= 0f)
+        if (zeroParams.level == ZeroingLevel.COMPLEX) {
+            require(bulletMassKg.isFinite() && bulletMassKg > 0f)
+            require(bulletDiameterM.isFinite() && bulletDiameterM > 0f)
+            require(barrelTwistInches.isFinite() && barrelTwistInches > 0f)
+            require(listOf(
+                zeroParams.zeroTemperatureCelsius, zeroParams.zeroStationPressureHpa,
+                zeroParams.zeroRelativeHumidityPercent, zeroParams.zeroLookAngleDegrees,
+                zeroParams.zeroAzimuthDegrees, zeroParams.zeroLatitudeDegrees,
+                zeroParams.zeroCrosswindMps, zeroParams.zeroOffsetElevationMeters,
+                zeroParams.zeroOffsetWindageMeters
+            ).all(Float::isFinite))
+        }
         return when (zeroParams.level) {
             ZeroingLevel.SIMPLE -> solveBoreElevationSimple(
                 v0Mps = v0Mps,
                 dragModel = dragModel,
                 bc = bc,
                 zeroDistanceMeters = zeroParams.zeroDistanceMeters,
-                sightHeightMeters = zeroParams.sightHeightMeters
+                sightHeightMeters = zeroParams.sightHeightMeters,
+                rho = 1.225,
+                speedOfSound = 340.29,
+                checkActive = checkActive
             )
             ZeroingLevel.COMPLEX -> solveBoreVectorComplex(
                 zeroParams = zeroParams,
@@ -353,79 +510,134 @@ object VectorBallisticsEngine {
                 bc = bc,
                 bulletMassKg = bulletMassKg,
                 bulletDiameterM = bulletDiameterM,
-                barrelTwistInches = barrelTwistInches
+                barrelTwistInches = barrelTwistInches,
+                checkActive = checkActive
             )
         }
     }
 
+    /** Dry represented zero atmosphere for the Sniper adapter; public SIMPLE retains its legacy constants. */
+    internal fun solveBoreVectorAtDryZeroAtmosphere(
+        zeroParams: ZeroParameters,
+        v0Mps: Float,
+        dragModel: DragModel,
+        bc: Float
+    ): BoreVector = solveBoreVectorAtDryZeroAtmosphereCancellable(
+        zeroParams, v0Mps, dragModel, bc, checkActive = {}
+    )
+
+    internal fun solveBoreVectorAtDryZeroAtmosphereCancellable(
+        zeroParams: ZeroParameters,
+        v0Mps: Float,
+        dragModel: DragModel,
+        bc: Float,
+        checkActive: () -> Unit
+    ): BoreVector {
+        checkActive()
+        require(zeroParams.level == ZeroingLevel.SIMPLE) { "Dry zero adapter supports SIMPLE only" }
+        require(v0Mps.isFinite() && v0Mps > 0f) { "Muzzle velocity must be finite and positive" }
+        require(bc.isFinite() && bc > 0f) { "Ballistic coefficient must be finite and positive" }
+        require(zeroParams.zeroDistanceMeters.isFinite() && zeroParams.zeroDistanceMeters in 0.001f..3000f)
+        require(zeroParams.sightHeightMeters.isFinite() && zeroParams.sightHeightMeters >= 0f)
+        require(zeroParams.zeroTemperatureCelsius.isFinite() && zeroParams.zeroStationPressureHpa.isFinite()) {
+            "Zero temperature and pressure must be finite"
+        }
+        val kelvin = zeroParams.zeroTemperatureCelsius.coerceIn(-50f, 60f).toDouble() + 273.15
+        val pressureHpa = zeroParams.zeroStationPressureHpa.coerceIn(300f, 1200f).toDouble()
+        val density = pressureHpa * 100.0 / (287.058 * kelvin)
+        val sound = 20.047 * sqrt(kelvin)
+        return solveBoreElevationSimple(
+            v0Mps, dragModel, bc, zeroParams.zeroDistanceMeters, zeroParams.sightHeightMeters,
+            rho = density, speedOfSound = sound, checkActive = checkActive
+        )
+    }
+
     /**
      * Level 1: Simple Ballistics Zeroing.
-     * Solves vertical bore elevation angle under ICAO standard sea-level atmosphere,
-     * flat range (0 look angle), no wind, no Coriolis, and zero azimuth offset.
+     * Solves vertical bore elevation under supplied density/sound, flat range,
+     * no wind, no Coriolis, and zero azimuth offset.
      */
     private fun solveBoreElevationSimple(
         v0Mps: Float,
         dragModel: DragModel,
         bc: Float,
         zeroDistanceMeters: Float,
-        sightHeightMeters: Float
+        sightHeightMeters: Float,
+        rho: Double,
+        speedOfSound: Double,
+        checkActive: () -> Unit
     ): BoreVector {
-        val targetDist = zeroDistanceMeters.coerceAtLeast(1.0f).toDouble()
+        checkActive()
+        val targetDist = zeroDistanceMeters.toDouble()
         val sightH = sightHeightMeters.toDouble()
         val v0 = v0Mps.toDouble()
         val bcD = bc.toDouble()
+        val buf = Rk4TrajectoryBuffer()
+
+        fun ordinateAt(angle: Double): Double {
+            checkActive()
+            buf.reset(0.0, -sightH, 0.0, v0 * cos(angle), v0 * sin(angle), 0.0)
+            repeat(MAX_ZERO_STEPS) {
+                checkActive()
+                val prevX = buf.state[0]
+                val prevY = buf.state[1]
+                check(buf.state[3].isFinite() && buf.state[3] > 0.0)
+                val stepDuration = minOf(
+                    ZERO_STEP_SECONDS, 1.05 * (targetDist - prevX) / buf.state[3]
+                )
+                check(stepDuration.isFinite() && stepDuration > 0.0)
+                stepRk4(
+                    buf = buf, dt = stepDuration,
+                    windX = 0.0, windY = 0.0, windZ = 0.0,
+                    rho = rho, speedOfSound = speedOfSound, dragModel = dragModel, bc = bcD,
+                    cdfMultiplier = 1.0, bulletMassKg = 0.01, bulletAreaM2 = 0.00005,
+                    omegaX = 0.0, omegaY = 0.0, omegaZ = 0.0,
+                    lookAngleRad = 0.0, dsfMultiplier = 1.0
+                )
+                check(buf.state.all(Double::isFinite) && buf.state[0] > prevX) {
+                    "Zero trajectory lost finite forward progress"
+                }
+                if (buf.state[0] >= targetDist) {
+                    val fraction = (targetDist - prevX) / (buf.state[0] - prevX)
+                    checkActive()
+                    return prevY + fraction * (buf.state[1] - prevY)
+                }
+            }
+            throw IllegalStateException("Zero distance not reached within 12 seconds")
+        }
 
         var lowAngle = -0.05
         var highAngle = 0.15
-        var bestAngle = 0.0
-        val dt = 0.001 // 1 ms for fast zeroing bisection
-        val buf = Rk4TrajectoryBuffer()
-
-        for (iter in 0..30) {
-            val midAngle = (lowAngle + highAngle) / 2.0
-            bestAngle = midAngle
-
-            // Initial state: x=0, y=-sightHeight, z=0, vx=v0*cos(mid), vy=v0*sin(mid), vz=0
-            buf.reset(0.0, -sightH, 0.0, v0 * cos(midAngle), v0 * sin(midAngle), 0.0)
-            var prevX = 0.0
-            var prevY = -sightH
-
-            while (buf.state[0] < targetDist && buf.state[0] < 3000.0) {
-                prevX = buf.state[0]
-                prevY = buf.state[1]
-
-                stepRk4(
-                    buf = buf,
-                    dt = dt,
-                    windX = 0.0,
-                    windY = 0.0,
-                    windZ = 0.0,
-                    rho = 1.225,
-                    speedOfSound = 340.29,
-                    dragModel = dragModel,
-                    bc = bcD,
-                    cdfMultiplier = 1.0,
-                    bulletMassKg = 0.01,
-                    bulletAreaM2 = 0.00005,
-                    omegaX = 0.0,
-                    omegaY = 0.0,
-                    omegaZ = 0.0,
-                    lookAngleRad = 0.0,
-                    dsfMultiplier = 1.0
-                )
-            }
-
-            val fraction = if (buf.state[0] > prevX) ((targetDist - prevX) / (buf.state[0] - prevX)).coerceIn(0.0, 1.0) else 1.0
-            val yAtZero = prevY + fraction * (buf.state[1] - prevY)
-
-            if (yAtZero < 0.0) {
+        val lowError = ordinateAt(lowAngle)
+        val highError = ordinateAt(highAngle)
+        if (lowError == 0.0) {
+            checkActive()
+            return BoreVector(lowAngle.toFloat(), 0f)
+        }
+        if (highError == 0.0) {
+            checkActive()
+            return BoreVector(highAngle.toFloat(), 0f)
+        }
+        check(lowError < 0.0 && highError > 0.0) { "Zero angle is outside supported bracket" }
+        repeat(40) {
+            checkActive()
+            val midAngle = (lowAngle + highAngle) * 0.5
+            val error = ordinateAt(midAngle)
+            if (error < 0.0) {
                 lowAngle = midAngle
             } else {
                 highAngle = midAngle
             }
+            if (highAngle - lowAngle <= ZERO_ANGLE_WIDTH_RAD) {
+                val angle = (lowAngle + highAngle) * 0.5
+                check(abs(ordinateAt(angle)) <= ZERO_RESIDUAL_METERS) {
+                    "Zero angle did not meet crossing residual"
+                }
+                checkActive()
+                return BoreVector(angle.toFloat(), 0f)
+            }
         }
-
-        return BoreVector(elevationRad = bestAngle.toFloat(), azimuthRad = 0f)
+        throw IllegalStateException("Zero angle did not converge within 40 iterations")
     }
 
     /**
@@ -440,106 +652,131 @@ object VectorBallisticsEngine {
         bc: Float,
         bulletMassKg: Float,
         bulletDiameterM: Float,
-        barrelTwistInches: Float
+        barrelTwistInches: Float,
+        checkActive: () -> Unit
     ): BoreVector {
-        val targetDist = zeroParams.zeroDistanceMeters.coerceAtLeast(1.0f).toDouble()
+        checkActive()
+        val targetDist = zeroParams.zeroDistanceMeters.toDouble()
         val sightH = zeroParams.sightHeightMeters.toDouble()
         val v0 = v0Mps.toDouble()
-        val bcD = bc.toDouble()
-        val massD = bulletMassKg.toDouble()
-        val areaD = (Math.PI * bulletDiameterM * bulletDiameterM * 0.25)
+        val area = Math.PI * bulletDiameterM * bulletDiameterM * 0.25
         val lookAngleRad = Math.toRadians(zeroParams.zeroLookAngleDegrees.toDouble())
-
-        // Compute zero atmosphere
-        val zeroAtm = computeMoistAtmosphere(
-            pressureHpa = zeroParams.zeroStationPressureHpa,
-            tempCelsius = zeroParams.zeroTemperatureCelsius,
-            relativeHumidityPercent = zeroParams.zeroRelativeHumidityPercent
+        val atmosphere = computeMoistAtmosphere(
+            zeroParams.zeroStationPressureHpa,
+            zeroParams.zeroTemperatureCelsius,
+            zeroParams.zeroRelativeHumidityPercent
         )
-        val rho = zeroAtm.stationPressureHpa.toDouble().let {
-            val tK = zeroParams.zeroTemperatureCelsius + 273.15
-            val pSat = 6.1078 * 10.0.pow((7.5 * zeroParams.zeroTemperatureCelsius) / (zeroParams.zeroTemperatureCelsius + 237.3))
-            val pVapor = (zeroParams.zeroRelativeHumidityPercent / 100.0) * pSat
-            val pDry = zeroParams.zeroStationPressureHpa - pVapor
-            ((pDry * 100.0) / (287.058 * tK) + (pVapor * 100.0) / (461.495 * tK))
-        }
-        val speedOfSound = zeroAtm.speedOfSoundMps.toDouble()
-
+        val rho = computeMoistAirDensity(atmosphere).toDouble()
+        val sound = atmosphere.speedOfSoundMps.toDouble()
         val omega = computeCoriolisOmega(
-            latitudeDeg = zeroParams.zeroLatitudeDegrees,
-            azimuthDeg = zeroParams.zeroAzimuthDegrees,
-            lookAngleDeg = zeroParams.zeroLookAngleDegrees
+            zeroParams.zeroLatitudeDegrees,
+            zeroParams.zeroAzimuthDegrees,
+            zeroParams.zeroLookAngleDegrees
         )
-
         val targetY = zeroParams.zeroOffsetElevationMeters.toDouble()
         val targetZ = zeroParams.zeroOffsetWindageMeters.toDouble()
-
-        var elevLow = -0.05
-        var elevHigh = 0.15
-        var bestElev = 0.0
-        var bestAzimuth = 0.0
-        val dt = 0.001
         val buf = Rk4TrajectoryBuffer()
 
-        // 2D root-finding: elevation bisection outer loop, azimuth inner correction
-        for (iter in 0..30) {
-            val midElev = (elevLow + elevHigh) / 2.0
-            bestElev = midElev
-
+        fun sampleAtRange(elevation: Double, azimuth: Double): Pair<Double, Double> {
+            checkActive()
             buf.reset(
-                0.0,
-                -sightH,
-                0.0,
-                v0 * cos(midElev) * cos(bestAzimuth),
-                v0 * sin(midElev),
-                v0 * cos(midElev) * sin(bestAzimuth)
+                0.0, -sightH, 0.0,
+                v0 * cos(elevation) * cos(azimuth),
+                v0 * sin(elevation),
+                v0 * cos(elevation) * sin(azimuth)
             )
-
-            var prevX = 0.0
-            var prevY = -sightH
-            var prevZ = 0.0
-
-            while (buf.state[0] < targetDist && buf.state[0] < 3000.0) {
-                prevX = buf.state[0]
-                prevY = buf.state[1]
-                prevZ = buf.state[2]
-
+            repeat(MAX_ZERO_STEPS) {
+                checkActive()
+                val prevX = buf.state[0]
+                val prevY = buf.state[1]
+                val prevZ = buf.state[2]
+                check(buf.state[3].isFinite() && buf.state[3] > 0.0)
+                val stepDuration = minOf(
+                    ZERO_STEP_SECONDS, 1.05 * (targetDist - prevX) / buf.state[3]
+                )
+                check(stepDuration.isFinite() && stepDuration > 0.0)
                 stepRk4(
-                    buf = buf,
-                    dt = dt,
-                    windX = 0.0,
-                    windY = 0.0,
-                    windZ = zeroParams.zeroCrosswindMps.toDouble(),
-                    rho = rho,
-                    speedOfSound = speedOfSound,
-                    dragModel = dragModel,
-                    bc = bcD,
-                    cdfMultiplier = 1.0,
-                    bulletMassKg = massD,
-                    bulletAreaM2 = areaD,
-                    omegaX = omega.x.toDouble(),
-                    omegaY = omega.y.toDouble(),
-                    omegaZ = omega.z.toDouble(),
-                    lookAngleRad = lookAngleRad,
+                    buf = buf, dt = stepDuration,
+                    windX = 0.0, windY = 0.0, windZ = zeroParams.zeroCrosswindMps.toDouble(),
+                    rho = rho, speedOfSound = sound, dragModel = dragModel, bc = bc.toDouble(),
+                    cdfMultiplier = 1.0, bulletMassKg = bulletMassKg.toDouble(),
+                    bulletAreaM2 = area,
+                    omegaX = omega.x.toDouble(), omegaY = omega.y.toDouble(),
+                    omegaZ = omega.z.toDouble(), lookAngleRad = lookAngleRad,
                     dsfMultiplier = 1.0
                 )
+                check(buf.state.all(Double::isFinite) && buf.state[0] > prevX) {
+                    "Complex zero trajectory lost finite forward progress"
+                }
+                if (buf.state[0] >= targetDist) {
+                    val fraction = (targetDist - prevX) / (buf.state[0] - prevX)
+                    checkActive()
+                    return Pair(
+                        prevY + fraction * (buf.state[1] - prevY),
+                        prevZ + fraction * (buf.state[2] - prevZ)
+                    )
+                }
             }
-
-            val fraction = if (buf.state[0] > prevX) ((targetDist - prevX) / (buf.state[0] - prevX)).coerceIn(0.0, 1.0) else 1.0
-            val yAtZero = prevY + fraction * (buf.state[1] - prevY)
-            val zAtZero = prevZ + fraction * (buf.state[2] - prevZ)
-
-            // Adjust azimuth to steer zAtZero toward targetZ
-            val zError = zAtZero - targetZ
-            bestAzimuth -= atan2(zError, targetDist) * 0.5
-
-            if (yAtZero < targetY) {
-                elevLow = midElev
-            } else {
-                elevHigh = midElev
-            }
+            throw IllegalStateException("Complex zero distance not reached within 12 seconds")
         }
 
-        return BoreVector(elevationRad = bestElev.toFloat(), azimuthRad = bestAzimuth.toFloat())
+        fun solveAzimuth(elevation: Double, initialAzimuth: Double): Triple<Double, Double, Double> {
+            checkActive()
+            var azimuth = initialAzimuth
+            repeat(12) {
+                checkActive()
+                val (y, z) = sampleAtRange(elevation, azimuth)
+                val error = z - targetZ
+                val correction = atan2(error, targetDist)
+                if (abs(error) <= ZERO_RESIDUAL_METERS * 0.5 &&
+                    abs(correction) <= ZERO_ANGLE_WIDTH_RAD
+                ) {
+                    checkActive()
+                    return Triple(y, z, azimuth)
+                }
+                azimuth -= correction
+                check(azimuth.isFinite() && abs(azimuth) <= 0.5) {
+                    "Complex zero azimuth is outside supported bracket"
+                }
+            }
+            throw IllegalStateException("Complex zero azimuth did not converge")
+        }
+
+        var lowElevation = -0.05
+        var highElevation = 0.15
+        val lowSample = solveAzimuth(lowElevation, 0.0)
+        val highSample = solveAzimuth(highElevation, lowSample.third)
+        if (lowSample.first == targetY) {
+            checkActive()
+            return BoreVector(lowElevation.toFloat(), lowSample.third.toFloat())
+        }
+        if (highSample.first == targetY) {
+            checkActive()
+            return BoreVector(highElevation.toFloat(), highSample.third.toFloat())
+        }
+        check(lowSample.first < targetY && highSample.first > targetY) {
+            "Complex zero elevation is outside supported bracket"
+        }
+
+        var azimuthSeed = lowSample.third
+        repeat(40) {
+            checkActive()
+            val midElevation = (lowElevation + highElevation) * 0.5
+            val sample = solveAzimuth(midElevation, azimuthSeed)
+            val error = sample.first - targetY
+            if (error < 0.0) lowElevation = midElevation else highElevation = midElevation
+            azimuthSeed = sample.third
+            if (highElevation - lowElevation <= ZERO_ANGLE_WIDTH_RAD) {
+                val elevation = (lowElevation + highElevation) * 0.5
+                val final = solveAzimuth(elevation, azimuthSeed)
+                check(abs(final.first - targetY) <= ZERO_RESIDUAL_METERS &&
+                    abs(final.second - targetZ) <= ZERO_RESIDUAL_METERS) {
+                    "Complex zero did not meet crossing residual"
+                }
+                checkActive()
+                return BoreVector(elevation.toFloat(), final.third.toFloat())
+            }
+        }
+        throw IllegalStateException("Complex zero elevation did not converge within 40 iterations")
     }
 }

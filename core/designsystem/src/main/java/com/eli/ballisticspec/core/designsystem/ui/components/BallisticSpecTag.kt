@@ -18,7 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 
 enum class BallisticSpecTagVariant {
@@ -98,7 +98,7 @@ fun BallisticSpecTag(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecTagLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             BallisticSpecTag(label = ".223 Rem", icon = BallisticIcons.Shield, variant = BallisticSpecTagVariant.PRIMARY)
             BallisticSpecTag(label = "5 Shots", variant = BallisticSpecTagVariant.TONAL)
@@ -110,7 +110,7 @@ private fun BallisticSpecTagLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecTagDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             BallisticSpecTag(label = ".223 Rem", icon = BallisticIcons.Shield, variant = BallisticSpecTagVariant.PRIMARY)
             BallisticSpecTag(label = "5 Shots", variant = BallisticSpecTagVariant.TONAL)

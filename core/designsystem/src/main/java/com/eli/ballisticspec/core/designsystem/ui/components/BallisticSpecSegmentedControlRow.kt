@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -60,7 +60,7 @@ fun <T> BallisticSpecSegmentedControlRow(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSegmentedControlRowLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
             selectedOption = "Yards (yd)",
@@ -74,7 +74,7 @@ private fun BallisticSpecSegmentedControlRowLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSegmentedControlRowDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecSegmentedControlRow(
             label = "Distance Unit",
             selectedOption = "Yards (yd)",

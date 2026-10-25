@@ -9,7 +9,7 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSection
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.RiserPreset
 import com.eli.ballisticspec.core.model.TurretIncrement
@@ -99,7 +99,7 @@ fun BallisticOpticsMountingSection(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticOpticsMountingSectionLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticOpticsMountingSection(
             selectedCaliber = CaliberPreset.CAL_223_REM,
             onCaliberSelected = {},
@@ -114,7 +114,7 @@ private fun BallisticOpticsMountingSectionLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticOpticsMountingSectionDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticOpticsMountingSection(
             selectedCaliber = CaliberPreset.CAL_223_REM,
             onCaliberSelected = {},

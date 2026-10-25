@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,7 +55,7 @@ fun ModeSegmentedSelector(
                     contentDescription = null,
                     modifier = Modifier.size(16.dp)
                 )
-                Text("Reticle", style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(R.string.sniper_mode_reticle), style = MaterialTheme.typography.labelSmall)
             }
         }
         SegmentedButton(
@@ -71,7 +73,7 @@ fun ModeSegmentedSelector(
                     contentDescription = null,
                     modifier = Modifier.size(16.dp)
                 )
-                Text("Turrets", style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(R.string.sniper_mode_turrets), style = MaterialTheme.typography.labelSmall)
             }
         }
         SegmentedButton(
@@ -89,7 +91,7 @@ fun ModeSegmentedSelector(
                     contentDescription = null,
                     modifier = Modifier.size(16.dp)
                 )
-                Text("Table", style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(R.string.sniper_mode_table), style = MaterialTheme.typography.labelSmall)
             }
         }
     }

@@ -16,7 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.ui.util.AppLanguageManager
 import com.eli.ballisticspec.ui.navigation.AppScreenNavigation
@@ -69,7 +69,7 @@ class MainActivity : ComponentActivity() {
 
             val startDestination = remember { viewModel.resolveDeepLink(intent) }
 
-            TestAiTheme(darkTheme = isDark) {
+            BallisticSpecTheme(darkTheme = isDark) {
                 BallisticBackground(modifier = Modifier.fillMaxSize()) {
                     AppScreenNavigation(
                         startDestination = startDestination,

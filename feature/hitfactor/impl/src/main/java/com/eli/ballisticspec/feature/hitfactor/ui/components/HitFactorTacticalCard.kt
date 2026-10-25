@@ -77,13 +77,13 @@ fun HitFactorTacticalCard(
                 ) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
                     Text(
-                        text = "â€¢ " + stringResource(R.string.shot_timer_hf_break_even_ca, tacticalAnalysis?.cToABreakEvenSeconds ?: score.cToABreakEvenTimeSeconds),
+                        text = "• " + stringResource(R.string.shot_timer_hf_break_even_ca, tacticalAnalysis?.cToABreakEvenSeconds ?: score.cToABreakEvenTimeSeconds),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = "â€¢ " + stringResource(R.string.shot_timer_hf_break_even_miss, tacticalAnalysis?.missMakeupBreakEvenSeconds ?: score.missMakeupBreakEvenTimeSeconds),
+                        text = "• " + stringResource(R.string.shot_timer_hf_break_even_miss, tacticalAnalysis?.missMakeupBreakEvenSeconds ?: score.missMakeupBreakEvenTimeSeconds),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

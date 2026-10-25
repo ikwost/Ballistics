@@ -21,6 +21,9 @@ enum class DetectorState {
     DECAYING
 }
 
+/** Identity of one delivered-PCM capture stream; independent of timestamp estimates. */
+class PcmCaptureEpoch
+
 /**
  * Advanced Bimodal Time-Domain Digital Signal Processing (DSP) Engine.
  *
@@ -50,12 +53,18 @@ class ShotDetector {
     @Volatile var minShotNanoTime: Long = 0L
     @Volatile var blankUntilNanoTime: Long = 0L
     @Volatile var sensitivityThreshold: Float = 0.80f
+        set(value) {
+            if (value.isFinite()) field = value
+        }
     @Volatile var echoLockoutMs: Int = 100
+        set(value) {
+            if (value >= 0) field = value
+        }
     @Volatile var rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST
     @Volatile var operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE
 
     @Volatile private var currentState: DetectorState = DetectorState.ARMED
-    @Volatile private var lockoutSamplesRemaining: Int = 0
+    @Volatile private var lockoutSamplesRemaining: Long = 0L
     @Volatile private var evalSamplesRemaining: Int = 0
     @Volatile private var dynamicThreshold: Float = 0.01f
     @Volatile private var ambientNoiseFloor: Float = 0.01f
@@ -91,11 +100,13 @@ class ShotDetector {
     }
 
     fun armDetection(minNanoTime: Long) {
+        continuityEpoch = null
+        hasPreviousSampleTime = false
         minShotNanoTime = minNanoTime
         blankUntilNanoTime = maxOf(blankUntilNanoTime, minNanoTime)
         isArmed = true
         currentState = DetectorState.ARMED
-        lockoutSamplesRemaining = 0
+        lockoutSamplesRemaining = 0L
         evalSamplesRemaining = 0
         previousRawSample = 0f
         previousFilteredSample = 0f
@@ -105,8 +116,32 @@ class ShotDetector {
         dynamicThreshold = maxOf(ambientNoiseFloor, 0.05f)
     }
 
+    private val implicitEpoch = PcmCaptureEpoch()
+    private var continuityEpoch: PcmCaptureEpoch? = null
+    private var continuityRate = 0
+    private var nextFramePosition = 0L
+    private var previousSampleNanoTime = 0L
+    private var hasPreviousSampleTime = false
+
+    /** Same-rate calls represent adjacent delivered PCM, independently of estimated anchors. */
     fun processChunk(samples: FloatArray, count: Int, chunkNanoTime: Long, sampleRate: Int) {
+        processChunkInternal(samples, count, chunkNanoTime, sampleRate, null, 0L)
+    }
+
+    /** Positions describe delivered PCM, not a guarantee that the hardware never lost frames. */
+    fun processChunk(samples: FloatArray, count: Int, chunkNanoTime: Long, sampleRate: Int,
+                     epoch: PcmCaptureEpoch, firstFramePosition: Long) {
+        processChunkInternal(samples, count, chunkNanoTime, sampleRate, epoch, firstFramePosition)
+    }
+
+    private fun processChunkInternal(samples: FloatArray, count: Int, chunkNanoTime: Long,
+                                     sampleRate: Int, explicitEpoch: PcmCaptureEpoch?, firstFramePosition: Long) {
         if (count <= 0) return
+        require(count <= samples.size && sampleRate > 0)
+        require(explicitEpoch == null || (firstFramePosition >= 0L && firstFramePosition <= Long.MAX_VALUE - count))
+        val epoch = explicitEpoch ?: implicitEpoch
+        if (continuityEpoch !== epoch || continuityRate != sampleRate ||
+            (explicitEpoch != null && nextFramePosition != firstFramePosition)) clearSignalHistory()
 
         var sumSquare = 0.0
         var maxMagnitude = 0.0f
@@ -114,6 +149,15 @@ class ShotDetector {
 
         for (i in 0 until count) {
             val sample = samples[i]
+            if (!sample.isFinite()) {
+                // A malformed PCM chunk is silence, never a candidate impulse. Keep the
+                // armed/lockout clocks, but clear filter history so the next valid chunk
+                // cannot inherit NaN or an artificial edge from this one.
+                if (rmsEmissionCounter++ % 4 == 0) _liveRmsFlow.tryEmit(0f)
+                clearSignalHistory()
+                continuityEpoch = null
+                return
+            }
             val mag = abs(sample)
             if (mag > maxMagnitude) {
                 maxMagnitude = mag
@@ -127,7 +171,12 @@ class ShotDetector {
             _liveRmsFlow.tryEmit(chunkRms)
         }
 
-        if (!isArmed || chunkNanoTime < minShotNanoTime || chunkNanoTime < blankUntilNanoTime) {
+        continuityEpoch = epoch
+        continuityRate = sampleRate
+        nextFramePosition = if (explicitEpoch != null) firstFramePosition + count else 0L
+
+        if (!isArmed) {
+            clearSignalHistory()
             // Update ambient baseline when disarmed
             if (chunkRms < (sensitivityThreshold * 0.5f)) {
                 ambientNoiseFloor = (0.99f * ambientNoiseFloor) + (0.01f * chunkRms)
@@ -141,7 +190,7 @@ class ShotDetector {
         val lockoutNano = echoLockoutMs * 1_000_000L
         if ((currentState == DetectorState.LOCKOUT || currentState == DetectorState.DECAYING) && elapsedSinceLastShotNano >= lockoutNano) {
             currentState = DetectorState.ARMED
-            lockoutSamplesRemaining = 0
+            lockoutSamplesRemaining = 0L
             evalSamplesRemaining = 0
             dynamicThreshold = maxOf(ambientNoiseFloor, 0.01f)
             previousRawSample = 0f
@@ -157,7 +206,7 @@ class ShotDetector {
             RangeEnvironment.SUPPRESSED_22LR -> 0.9996f
         }
 
-        val lockoutTotalSamples = (echoLockoutMs * sampleRate) / 1000
+        val lockoutTotalSamples = (echoLockoutMs.toLong() * sampleRate) / 1000L
 
         for (i in 0 until count) {
             val rawSample = samples[i]
@@ -187,18 +236,22 @@ class ShotDetector {
             val cfarTrigger = runningMeanEnergy + (3.0f * sensitivityThreshold * cfarStdDev)
 
             // 3. Teager-Kaiser Energy Operator (TKEO)
-            // Î¨[x[n-1]] = xÂ²[n-1] - (x[n-2] * x[n])
+            // Ψ[x[n-1]] = x²[n-1] - (x[n-2] * x[n])
             val tkeo = (previousSample * previousSample) - (prePreviousSample * currentSample)
             val positiveTkeo = max(0f, tkeo)
 
             // 4. Instantaneous Transient Sharpness Metric
             val sharpness = positiveTkeo / (shortTermEnergy + 1e-6f)
 
+            if (currentState == DetectorState.TRANSIENT_EVALUATION &&
+                (candidateShotNanoTime < minShotNanoTime || candidateShotNanoTime < blankUntilNanoTime)) {
+                cancelPendingCandidate()
+            }
             when (currentState) {
                 DetectorState.LOCKOUT -> {
                     lockoutSamplesRemaining--
                     dynamicThreshold *= decayFactor
-                    if (lockoutSamplesRemaining <= 0) {
+                    if (lockoutSamplesRemaining <= 0L) {
                         currentState = DetectorState.DECAYING
                     }
                 }
@@ -294,8 +347,9 @@ class ShotDetector {
                         val minDryFireMag = (0.20f * sensitivityThreshold).coerceAtLeast(0.08f)
 
                         if (tkeo > dynamicTkeoThreshold && currentMag >= minDryFireMag && currentMag > dynamicThreshold) {
-                            val clickSampleIndex = (i - 1).coerceAtLeast(0)
-                            val exactShotNanoTime = chunkNanoTime + (clickSampleIndex.toLong() * 1_000_000_000L / sampleRate)
+                            val exactShotNanoTime = if (i > 0) {
+                                chunkNanoTime + ((i - 1).toLong() * 1_000_000_000L / sampleRate)
+                            } else if (hasPreviousSampleTime) previousSampleNanoTime else chunkNanoTime
 
                             if (exactShotNanoTime >= minShotNanoTime && exactShotNanoTime >= blankUntilNanoTime) {
                                 candidateShotNanoTime = exactShotNanoTime
@@ -321,9 +375,38 @@ class ShotDetector {
             prePreviousSample = previousSample
             previousSample = currentSample
         }
+        // Retain the actual prior sample time across estimated anchor corrections.
+        previousSampleNanoTime = chunkNanoTime + ((count - 1).toLong() * 1_000_000_000L / sampleRate)
+        hasPreviousSampleTime = true
     }
 
-    private fun emitConfirmedShot(shotNanoTime: Long, peakMagnitude: Float, lockoutTotalSamples: Int) {
+    private fun cancelPendingCandidate() {
+        if (currentState == DetectorState.TRANSIENT_EVALUATION) currentState = DetectorState.ARMED
+        evalSamplesRemaining = 0
+        candidateShotNanoTime = 0L
+        candidatePeakMagnitude = 0f
+        evalMaxSharpness = 0f
+        evalMaxMagnitude = 0f
+        evalIntegratedEnergy = 0f
+        evalClippedSampleCount = 0
+        evalHighEnergySampleCount = 0
+    }
+
+    private fun clearSignalHistory() {
+        previousRawSample = 0f
+        previousFilteredSample = 0f
+        previousSample = 0f
+        prePreviousSample = 0f
+        hasPreviousSampleTime = false
+        shortTermEnergy = 0.0001f
+        cancelPendingCandidate()
+    }
+
+    private fun emitConfirmedShot(shotNanoTime: Long, peakMagnitude: Float, lockoutTotalSamples: Long) {
+        if (!isArmed || shotNanoTime < minShotNanoTime || shotNanoTime < blankUntilNanoTime) {
+            cancelPendingCandidate()
+            return
+        }
         lastShotNanoTime = shotNanoTime
         lastPeakMagnitude = peakMagnitude
         _shotEvents.tryEmit(ShotDetectionEvent(shotNanoTime, peakMagnitude))
@@ -332,13 +415,15 @@ class ShotDetector {
         lockoutSamplesRemaining = if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
             lockoutTotalSamples
         } else {
-            (lockoutTotalSamples / 2).coerceAtLeast(1)
+            (lockoutTotalSamples / 2).coerceAtLeast(1L)
         }
         dynamicThreshold = 1.0f // Reset dynamic threshold to maximum to swallow echoes
         ambientNoiseFloor = if (operatingMode == TimerOperatingMode.LIVE_FIRE) 0.01f else peakMagnitude
     }
 
     fun reset() {
+        continuityEpoch = null
+        hasPreviousSampleTime = false
         isArmed = false
         minShotNanoTime = 0L
         blankUntilNanoTime = 0L
@@ -351,7 +436,7 @@ class ShotDetector {
         runningMeanEnergy = 0.0001f
         runningVarianceEnergy = 0.00001f
         currentState = DetectorState.ARMED
-        lockoutSamplesRemaining = 0
+        lockoutSamplesRemaining = 0L
         evalSamplesRemaining = 0
         evalClippedSampleCount = 0
         evalHighEnergySampleCount = 0

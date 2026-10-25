@@ -1,17 +1,26 @@
 package com.eli.ballisticspec.domain.usecase
 
 import com.eli.ballisticspec.core.model.AtmosphericConditions
+import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.DragModel
+import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.core.model.ZeroConditions
 import com.eli.ballisticspec.core.model.dragModel
+import com.eli.ballisticspec.core.model.twistDirection
+import com.eli.ballisticspec.core.model.TwistDirection
+import com.eli.ballisticspec.core.model.velocityInFps
+import com.eli.ballisticspec.core.model.velocityMps
+import com.eli.ballisticspec.core.model.zeroParameters
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
@@ -62,45 +71,100 @@ class ValidateTrajectoryTruingUseCase(
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     suspend operator fun invoke(input: TruingInput): TruingResult = withContext(defaultDispatcher) {
-        val targetDistM = input.targetDistanceMeters.coerceAtLeast(10f)
         val profile = input.profile
-        val dragModel = profile.dragModel ?: DragModel.G1
-        val bulletWeightGr = profile.bulletGrain.toFloatOrNull() ?: 168f
-        val origV0Fps = profile.velocityFps.toFloatOrNull() ?: 2600f
-        val origV0Mps = UnitConverterUtil.fpsToMps(origV0Fps)
+        val targetDistM = input.targetDistanceMeters
+        require(targetDistM.isFinite() && targetDistM > 0f) { "Target distance must be finite and positive" }
+        // Favorites permits a blank weight; truing has historically treated only that
+        // legacy blank as 168 grains. Malformed nonblank values remain invalid.
+        val bulletWeightGr = if (profile.bulletGrain.isBlank()) 168f else {
+            profile.bulletGrain.toFloatOrNull()
+                ?: throw IllegalArgumentException("Bullet weight must be numeric")
+        }
+        val origV0Mps = profile.velocityMps
+            ?: throw IllegalArgumentException("Muzzle velocity must be numeric")
+        val origV0Fps = profile.velocityInFps
+            ?: throw IllegalArgumentException("Muzzle velocity must be numeric")
         val origBc = profile.ballisticCoefficient
-        val totalSightHeight = 1.5f + profile.riserHeightInches
-        val zeroConditions = ZeroConditions(
-            zeroDistanceMeters = UnitConverterUtil.yardsToMeters(profile.zeroDistanceYards),
-            temperatureCelsius = profile.zeroTemperatureCelsius,
-            stationPressureHpa = profile.zeroPressureHpa
-        )
+        val totalSightHeight = GunTypePreset.fromValue(profile.gunTypeName).baseSightHeightInches + profile.riserHeightInches
+        val zeroConditions = profile.zeroParameters.toZeroConditions()
+        val powderSensitivity = profile.powderTempSensitivityFpsPerF
+        val clickRatio = profile.trueClickValueRatio
+        require(origV0Mps.isFinite() && origV0Mps > 0f && origV0Fps.isFinite() && origV0Fps > 0f) {
+            "Muzzle velocity must be finite and positive"
+        }
+        require(origBc.isFinite() && origBc > 0f && bulletWeightGr.isFinite() && bulletWeightGr > 0f) {
+            "BC and bullet weight must be finite and positive"
+        }
+        require(totalSightHeight.isFinite() && totalSightHeight > 0f &&
+            zeroConditions.zeroDistanceMeters.isFinite() && zeroConditions.zeroDistanceMeters > 0f &&
+            zeroConditions.temperatureCelsius.isFinite() &&
+            zeroConditions.stationPressureHpa.isFinite() && zeroConditions.stationPressureHpa > 0f) {
+            "Zero and sight geometry must be finite and positive where required"
+        }
+        require(clickRatio.isFinite() && clickRatio > 0f && powderSensitivity.isFinite() &&
+            profile.barrelTwistInches.isFinite() && profile.barrelTwistInches > 0f &&
+            profile.bulletLengthInches.isFinite() && profile.bulletLengthInches > 0f) {
+            "Profile calibration inputs must be finite and positive where required"
+        }
+        require(input.atmosphere.stationPressureHpa.isFinite() && input.atmosphere.stationPressureHpa > 0f &&
+            input.atmosphere.temperatureCelsius.isFinite() &&
+            input.atmosphere.relativeHumidityPercent.isFinite() &&
+            input.atmosphere.relativeHumidityPercent in 0f..100f &&
+            input.atmosphere.speedOfSoundMps.isFinite() && input.atmosphere.speedOfSoundMps > 0f) {
+            "Atmosphere must be finite and physically defined"
+        }
 
         val targetInput = SniperTargetInput(distanceMeters = targetDistM)
         val windBracket = WindBracket(speedAverageMps = 0f, speedGustMps = 0f)
 
         // Convert observed elevation to target MIL
-        val clickMil = input.turretIncrement.stepMOA / 3.43775f
+        val clickMil = input.turretIncrement.stepMOA / 3.43775f * clickRatio
         val targetElevMil = when {
             input.observedElevationMil != null -> input.observedElevationMil
             input.observedElevationMoa != null -> input.observedElevationMoa / 3.43775f
             else -> input.observedElevationClicks * clickMil
         }
+        require(targetElevMil.isFinite()) { "Observed elevation must be finite" }
 
-        // Verify baseline terminal Mach at target distance
-        val baselineSol = SniperBallisticsSolver.solve(
+        val coroutineContext = currentCoroutineContext()
+        val checkActive: () -> Unit = { coroutineContext.ensureActive() }
+        val dragModel = profile.dragModel ?: DragModel.G1
+        fun solveAt(velocityMps: Float, bc: Float) = SniperBallisticsSolver.solveCancellable(
             dragModel = dragModel,
-            ballisticCoefficient = origBc,
+            ballisticCoefficient = bc,
             bulletWeightGrains = bulletWeightGr,
-            calibratedMuzzleVelocityMps = origV0Mps,
-            powderTempSensitivityFpsPerF = 0f,
+            calibratedMuzzleVelocityMps = velocityMps,
+            powderTempSensitivityFpsPerF = powderSensitivity,
             totalSightHeightInches = totalSightHeight,
             zeroConditions = zeroConditions,
             currentAtmosphere = input.atmosphere,
             targetInput = targetInput,
             windBracket = windBracket,
-            turretIncrement = input.turretIncrement
+            trueClickValueRatio = clickRatio,
+            barrelTwistInches = profile.barrelTwistInches,
+            bulletLengthInches = profile.bulletLengthInches,
+            caliberDiameterInches = CaliberPreset.fromValue(profile.caliberName).diameterInches,
+            twistDirectionRight = profile.twistDirection == TwistDirection.RIGHT_HAND,
+            turretIncrement = input.turretIncrement,
+            checkActive = checkActive
         )
+        fun elevationAt(parameter: Float): Float {
+            checkActive()
+            val solution = if (input.mode == TruingMode.MUZZLE_VELOCITY) {
+                solveAt(parameter, origBc)
+            } else {
+                solveAt(origV0Mps, parameter)
+            }
+            check(solution.elevationMil.isFinite()) { "Forward trajectory returned nonfinite elevation" }
+            return solution.elevationMil
+        }
+
+        // Verify baseline terminal Mach at target distance
+        checkActive()
+        val baselineSol = solveAt(origV0Mps, origBc)
+        check(baselineSol.elevationMil.isFinite() && baselineSol.remainingVelocityMach.isFinite()) {
+            "Forward trajectory returned nonfinite result"
+        }
 
         if (input.mode == TruingMode.MUZZLE_VELOCITY) {
             check(baselineSol.remainingVelocityMach >= 1.20f) {
@@ -111,110 +175,85 @@ class ValidateTrajectoryTruingUseCase(
                 )
             }
 
-            // Higher velocity -> less drop / smaller elevation angle required
-            var lowV = 300.0f
-            var highV = 1500.0f
-            var bestV = origV0Mps
-            var bestElev = 0f
-            var converged = false
-
-            for (iter in 0..40) {
-                val midV = (lowV + highV) / 2.0f
-                val sol = SniperBallisticsSolver.solve(
-                    dragModel = dragModel,
-                    ballisticCoefficient = origBc,
-                    bulletWeightGrains = bulletWeightGr,
-                    calibratedMuzzleVelocityMps = midV,
-                    powderTempSensitivityFpsPerF = 0f,
-                    totalSightHeightInches = totalSightHeight,
-                    zeroConditions = zeroConditions,
-                    currentAtmosphere = input.atmosphere,
-                    targetInput = targetInput,
-                    windBracket = windBracket,
-                    turretIncrement = input.turretIncrement
-                )
-                bestV = midV
-                bestElev = sol.elevationMil
-                val diff = sol.elevationMil - targetElevMil
-
-                if (abs(diff) < 0.005f) {
-                    converged = true
-                    break
-                }
-
-                if (diff > 0f) {
-                    lowV = midV
-                } else {
-                    highV = midV
-                }
-            }
-
-            val truedFps = UnitConverterUtil.mpsToFps(bestV)
+            val root = findRoot(300f, 1500f, targetElevMil, origV0Mps, baselineSol.elevationMil, ::elevationAt)
+            val truedFps = UnitConverterUtil.mpsToFps(root.parameter)
             TruingResult(
                 originalVelocityFps = origV0Fps,
                 truedVelocityFps = truedFps,
                 originalVelocityMps = origV0Mps,
-                truedVelocityMps = bestV,
+                truedVelocityMps = root.parameter,
                 originalBc = origBc,
                 truedBc = origBc,
                 deltaVelocityFps = truedFps - origV0Fps,
                 deltaBc = 0.0f,
-                simulatedElevationMil = bestElev,
+                simulatedElevationMil = root.elevation,
                 targetElevationMil = targetElevMil,
-                isConverged = converged
+                isConverged = root.converged
             )
         } else {
-            // Ballistic Coefficient Truing
-            var lowBc = 0.05f
-            var highBc = 1.50f
-            var bestBc = origBc
-            var bestElev = 0f
-            var converged = false
-
-            for (iter in 0..40) {
-                val midBc = (lowBc + highBc) / 2.0f
-                val sol = SniperBallisticsSolver.solve(
-                    dragModel = dragModel,
-                    ballisticCoefficient = midBc,
-                    bulletWeightGrains = bulletWeightGr,
-                    calibratedMuzzleVelocityMps = origV0Mps,
-                    powderTempSensitivityFpsPerF = 0f,
-                    totalSightHeightInches = totalSightHeight,
-                    zeroConditions = zeroConditions,
-                    currentAtmosphere = input.atmosphere,
-                    targetInput = targetInput,
-                    windBracket = windBracket,
-                    turretIncrement = input.turretIncrement
-                )
-                bestBc = midBc
-                bestElev = sol.elevationMil
-                val diff = sol.elevationMil - targetElevMil
-
-                if (abs(diff) < 0.005f) {
-                    converged = true
-                    break
-                }
-
-                if (diff > 0f) {
-                    lowBc = midBc
-                } else {
-                    highBc = midBc
-                }
-            }
-
+            val root = findRoot(0.05f, 1.50f, targetElevMil, origBc, baselineSol.elevationMil, ::elevationAt)
             TruingResult(
                 originalVelocityFps = origV0Fps,
                 truedVelocityFps = origV0Fps,
                 originalVelocityMps = origV0Mps,
                 truedVelocityMps = origV0Mps,
                 originalBc = origBc,
-                truedBc = bestBc,
+                truedBc = root.parameter,
                 deltaVelocityFps = 0.0f,
-                deltaBc = bestBc - origBc,
-                simulatedElevationMil = bestElev,
+                deltaBc = root.parameter - origBc,
+                simulatedElevationMil = root.elevation,
                 targetElevationMil = targetElevMil,
-                isConverged = converged
+                isConverged = root.converged
             )
         }
+    }
+
+    private data class RootEstimate(val parameter: Float, val elevation: Float, val converged: Boolean)
+
+    private fun findRoot(
+        lower: Float,
+        upper: Float,
+        observedMil: Float,
+        original: Float,
+        originalElevation: Float,
+        elevationAt: (Float) -> Float
+    ): RootEstimate {
+        var low = lower
+        var high = upper
+        var lowElevation = elevationAt(low)
+        val highElevation = elevationAt(high)
+        var lowResidual = lowElevation - observedMil
+        val highResidual = highElevation - observedMil
+        check(lowResidual.isFinite() && highResidual.isFinite()) { "Forward residual is nonfinite" }
+
+        // A response span below the angular acceptance resolution is conservatively
+        // unsupported for calibration; endpoint agreement alone does not prove uniqueness.
+        if (abs(highElevation - lowElevation) <= 0.005f) {
+            return RootEstimate(original, originalElevation, false)
+        }
+        if (abs(lowResidual) < 0.005f) return RootEstimate(low, lowElevation, true)
+        if (abs(highResidual) < 0.005f) return RootEstimate(high, highElevation, true)
+        if ((lowResidual > 0f) == (highResidual > 0f)) {
+            return RootEstimate(original, originalElevation, false)
+        }
+
+        var last = RootEstimate(original, originalElevation, false)
+        repeat(41) {
+            val mid = low + (high - low) / 2f
+            if (mid == low || mid == high) return last
+            val elevation = elevationAt(mid)
+            val residual = elevation - observedMil
+            check(residual.isFinite()) { "Forward residual is nonfinite" }
+            last = RootEstimate(mid, elevation, abs(residual) < 0.005f)
+            if (last.converged) return last
+            if ((lowResidual > 0f) == (residual > 0f)) {
+                low = mid
+                lowElevation = elevation
+                lowResidual = residual
+            } else {
+                high = mid
+            }
+        }
+        return last
     }
 }

@@ -8,6 +8,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import androidx.core.content.FileProvider
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.model.AngularCorrectionUnit
@@ -16,9 +19,11 @@ import com.eli.ballisticspec.core.model.TrajectoryPoint
 import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.deviationUnitSymbol
 import com.eli.ballisticspec.core.model.distanceUnitSymbol
+import com.eli.ballisticspec.core.model.isMetric
 import com.eli.ballisticspec.core.ui.mapper.displayCorrection
 import com.eli.ballisticspec.core.ui.mapper.displayEnergy
 import com.eli.ballisticspec.core.ui.mapper.displayVelocity
+import com.eli.ballisticspec.core.ui.mapper.displayName
 import com.eli.ballisticspec.core.ui.mapper.nameRes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -171,11 +176,53 @@ object BallisticTableExporter {
         }
 
         // Heights calculation
-        val headerCardHeight = 220f
+        // Measure translated copy before allocating the bitmap. Each cell wraps at
+        // the existing font size; neighboring columns never share drawing space.
+        fun textLayout(text: String, paint: Paint, cellWidth: Int): StaticLayout =
+            StaticLayout.Builder.obtain(text, 0, text.length, TextPaint(paint), cellWidth)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setIncludePad(false)
+                .build()
+
+        val setupCellWidth = (usableWidth / 2f - cardPadding * 1.5f).toInt()
+        val isRtl = context.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
+        fun technicalValue(value: String): String = if (isRtl) "\u2066$value\u2069" else value
+        val ammoName = state.params.ammoPreset.displayName
+        val unitText = context.getString(state.unitSystem.nameRes)
+        val zeroStr = "${UnitConverterUtil.formatWholeOrDecimal(state.params.zeroDistance)} ${state.unitSystem.distanceUnitSymbol}"
+        val velVal = if (state.isMetric) "${state.params.muzzleVelocityMps.roundToInt()} m/s" else "${state.params.muzzleVelocityFps.roundToInt()} fps"
+        val riserStr = if (state.params.riserHeightInches == 0f) "0.0\"" else "+${state.params.riserHeightInches}\""
+        val bcStr = "%.3f".format(state.params.ballisticCoefficientG1)
+        val zeroVelocityText = context.getString(R.string.export_zero_velocity_format,
+            technicalValue(zeroStr), technicalValue(velVal), technicalValue(bcStr)).let { text ->
+            if (isRtl) {
+                // Keep invariant technical tags with their values during bidi layout and wrapping.
+                text.replace("V0: ${technicalValue(velVal)}", technicalValue("V0: $velVal".replace(' ', '\u00A0')))
+                    .replace("BC: ${technicalValue(bcStr)}", technicalValue("BC: $bcStr".replace(' ', '\u00A0')))
+            } else text
+        }
+        val setupRows = listOf(
+            listOf(context.getString(R.string.export_preset_format, technicalValue(ammoName)), context.getString(R.string.export_system_format, unitText)),
+            listOf(zeroVelocityText,
+                context.getString(R.string.export_sight_riser_format, technicalValue("${"%.2f".format(state.params.sightHeightInches)}\""), technicalValue(riserStr)))
+        ).map { row -> row.map { textLayout(it, valuePaint, setupCellWidth) } }
+        val setupRowHeights = setupRows.map { row -> row.maxOf { it.height }.toFloat() }
+        val headerCardHeight = cardPadding + 46f + setupRowHeights.sum() + 20f + cardPadding
         val tableHeaderHeight = 64f
         val rowHeight = 60f
         val tableHeight = tableHeaderHeight + (points.size * rowHeight)
-        val summaryCardHeight = 130f
+        val res = state.result
+        val nearStr = res.nearZeroDistance?.let { "${UnitConverterUtil.formatWholeOrDecimal(it)} ${state.unitSystem.distanceUnitSymbol}" }
+            ?: context.getString(R.string.export_value_unavailable)
+        val farStr = "${UnitConverterUtil.formatWholeOrDecimal(res.farZeroDistance)} ${state.unitSystem.distanceUnitSymbol}"
+        val apexStr = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol} @ ${UnitConverterUtil.formatWholeOrDecimal(res.apexDistance)}${state.unitSystem.distanceUnitSymbol}"
+        val summaryCellWidth = (usableWidth / 3f - 48f).toInt()
+        val summaryLabels = listOf(R.string.near_zero, R.string.far_zero, R.string.peak_apex)
+            .map { textLayout(context.getString(it), labelPaint, summaryCellWidth) }
+        val summaryValues = listOf(nearStr to valuePaint, farStr to sectionTitlePaint, apexStr to greenTextPaint)
+            .map { (text, paint) -> textLayout(text, paint, summaryCellWidth) }
+        val summaryLabelHeight = summaryLabels.maxOf { it.height }.toFloat()
+        val summaryCardHeight = 24f + summaryLabelHeight + 20f + summaryValues.maxOf { it.height } + 24f
         val footerHeight = 50f
 
         val totalHeight = (padding * 2) + 60f + 24f + headerCardHeight + 32f + tableHeight + 32f + summaryCardHeight + 24f + footerHeight
@@ -203,23 +250,18 @@ object BallisticTableExporter {
 
         val col1X = padding + cardPadding
         val col2X = padding + (usableWidth / 2f) + (cardPadding / 2f)
-        val row1Y = paramStartY + 70f
-        val row2Y = paramStartY + 125f
-
-        // Row 1 Left & Right
-        val ammoName = context.getString(state.params.ammoPreset.nameRes)
-        canvas.drawText("Preset: $ammoName", col1X, row1Y, valuePaint)
-        val unitText = context.getString(state.unitSystem.nameRes)
-        canvas.drawText("System: $unitText", col2X, row1Y, valuePaint)
-
-        // Row 2 Left & Right
-        val zeroStr = "${UnitConverterUtil.formatWholeOrDecimal(state.params.zeroDistance)} ${state.unitSystem.distanceUnitSymbol}"
-        val velVal = if (state.isMetric) "${state.params.muzzleVelocityMps.roundToInt()} m/s" else "${state.params.muzzleVelocityFps.roundToInt()} fps"
-        val velStr = "$velVal | BC: ${"%.3f".format(state.params.ballisticCoefficientG1)}"
-        canvas.drawText("Zero: $zeroStr  Â·  V0: $velStr", col1X, row2Y, valuePaint)
-
-        val riserStr = if (state.params.riserHeightInches == 0f) "0.0\"" else "+${state.params.riserHeightInches}\""
-        canvas.drawText("Sight Ht: ${"%.2f".format(state.params.sightHeightInches)}\"  Â·  Riser: $riserStr", col2X, row2Y, valuePaint)
+        fun drawLayout(layout: StaticLayout, x: Float, y: Float) {
+            canvas.save()
+            canvas.translate(x, y)
+            layout.draw(canvas)
+            canvas.restore()
+        }
+        var setupY = paramStartY + 46f
+        setupRows.forEachIndexed { row, cells ->
+            drawLayout(cells[0], col1X, setupY)
+            drawLayout(cells[1], col2X, setupY)
+            setupY += setupRowHeights[row] + 20f
+        }
 
         currentY += headerCardHeight + 32f
 
@@ -281,7 +323,7 @@ object BallisticTableExporter {
                 BallisticColumn.REMAINING_VELOCITY -> context.getString(R.string.col_speed_header_format, if (state.isMetric) "m/s" else "fps")
                 BallisticColumn.MACH_NUMBER -> context.getString(R.string.col_mach_header)
                 BallisticColumn.FLIGHT_TIME -> context.getString(R.string.col_time_header)
-                BallisticColumn.ENERGY -> context.getString(R.string.col_energy_header_format, if (state.isMetric) "J" else "ft-lb")
+                BallisticColumn.ENERGY -> context.getString(R.string.col_energy_header_format, state.energyUnit.symbol)
                 BallisticColumn.HIT_PROBABILITY -> context.getString(R.string.col_hit_prob_header)
                 BallisticColumn.DANGER_SPACE -> "${context.getString(R.string.col_danger_space_header)} (${state.unitSystem.distanceUnitSymbol})"
                 BallisticColumn.MAX_ORDINATE -> "${context.getString(R.string.col_max_ordinate_header)} (${state.unitSystem.deviationUnitSymbol})"
@@ -368,7 +410,7 @@ object BallisticTableExporter {
                         canvas.drawText("${pt.flightTimeMs.roundToInt()} ms", cellX + 16f, rowY + 38f, cellTextPaint)
                     }
                     BallisticColumn.ENERGY -> {
-                        canvas.drawText(pt.displayEnergy(state.isMetric), cellX + 16f, rowY + 38f, cellTextPaint)
+                        canvas.drawText(pt.displayEnergy(state.energyUnit), cellX + 16f, rowY + 38f, cellTextPaint)
                     }
                     BallisticColumn.HIT_PROBABILITY -> {
                         val hpStr = String.format(Locale.US, "%.0f%%", pt.hitProbabilityPercent)
@@ -409,26 +451,12 @@ object BallisticTableExporter {
         canvas.drawRoundRect(summaryCardRect, 16f, 16f, cardBgPaint)
         canvas.drawRoundRect(summaryCardRect, 16f, 16f, cardBorderPaint)
 
-        val res = state.result
         val sumColWidth = usableWidth / 3f
-
-        // Summary Col 1: Near Zero
-        val sum1X = padding + 24f
-        canvas.drawText(context.getString(R.string.near_zero), sum1X, currentY + 42f, labelPaint)
-        val nearStr = res.nearZeroDistance?.let { "${UnitConverterUtil.formatWholeOrDecimal(it)} ${state.unitSystem.distanceUnitSymbol}" } ?: "N/A"
-        canvas.drawText(nearStr, sum1X, currentY + 88f, valuePaint)
-
-        // Summary Col 2: Far Zero
-        val sum2X = padding + sumColWidth + 24f
-        canvas.drawText(context.getString(R.string.far_zero), sum2X, currentY + 42f, labelPaint)
-        val farStr = "${UnitConverterUtil.formatWholeOrDecimal(res.farZeroDistance)} ${state.unitSystem.distanceUnitSymbol}"
-        canvas.drawText(farStr, sum2X, currentY + 88f, sectionTitlePaint)
-
-        // Summary Col 3: Peak Apex
-        val sum3X = padding + (sumColWidth * 2f) + 24f
-        canvas.drawText(context.getString(R.string.peak_apex), sum3X, currentY + 42f, labelPaint)
-        val apexStr = "+${"%.1f".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol} @ ${UnitConverterUtil.formatWholeOrDecimal(res.apexDistance)}${state.unitSystem.distanceUnitSymbol}"
-        canvas.drawText(apexStr, sum3X, currentY + 88f, greenTextPaint)
+        summaryLabels.forEachIndexed { index, label ->
+            val x = padding + sumColWidth * index + 24f
+            drawLayout(label, x, currentY + 24f)
+            drawLayout(summaryValues[index], x, currentY + 24f + summaryLabelHeight + 20f)
+        }
 
         currentY += summaryCardHeight + 28f
 
@@ -485,14 +513,37 @@ object BallisticTableExporter {
     fun exportToRfc4180Csv(
         points: List<TrajectoryPoint>,
         visibleColumns: List<BallisticColumn>
+    ): String = encodeCsv(points, visibleColumns, distanceHeader = null)
+
+    private fun encodeCsv(
+        points: List<TrajectoryPoint>,
+        visibleColumns: List<BallisticColumn>,
+        distanceHeader: String?
     ): String {
         val sb = StringBuilder()
-        sb.append(visibleColumns.joinToString(",") { it.name }).append("\r\n")
+        sb.append(visibleColumns.joinToString(",") { column ->
+            if (distanceHeader == null) column.name else when (column) {
+                BallisticColumn.DISTANCE -> distanceHeader
+                BallisticColumn.ELEVATION_ANGLE -> "ELEVATION_ANGLE_MOA"
+                BallisticColumn.TURRET_CLICKS -> "TURRET_CLICKS_QUARTER_MOA"
+                BallisticColumn.WINDAGE_AVG -> "WINDAGE_AVG_MOA"
+                BallisticColumn.WINDAGE_GUST -> "WINDAGE_GUST_MOA"
+                BallisticColumn.MOVING_LEAD -> "MOVING_LEAD_MOA"
+                BallisticColumn.DROP_OFFSET -> "DROP_OFFSET_IN"
+                BallisticColumn.REMAINING_VELOCITY -> "REMAINING_VELOCITY_FPS"
+                BallisticColumn.MACH_NUMBER -> "MACH_NUMBER"
+                BallisticColumn.FLIGHT_TIME -> "FLIGHT_TIME_S"
+                BallisticColumn.ENERGY -> "ENERGY_J"
+                BallisticColumn.HIT_PROBABILITY -> "HIT_PROBABILITY_PCT"
+                BallisticColumn.DANGER_SPACE -> "DANGER_SPACE_YD"
+                BallisticColumn.MAX_ORDINATE -> "MAX_ORDINATE_IN"
+            }
+        }).append("\r\n")
 
         for (pt in points) {
             val row = visibleColumns.joinToString(",") { col ->
                 when (col) {
-                    BallisticColumn.DISTANCE -> String.format(Locale.US, "%.0f", pt.distance)
+                    BallisticColumn.DISTANCE -> if (distanceHeader == null) String.format(Locale.US, "%.0f", pt.distance) else pt.distance.toString()
                     BallisticColumn.ELEVATION_ANGLE -> String.format(Locale.US, "%.2f", pt.elevationMOA)
                     BallisticColumn.TURRET_CLICKS -> "${pt.turretClicksQuarterMOA} clk"
                     BallisticColumn.WINDAGE_AVG -> String.format(Locale.US, "%.2f", pt.windageMOA)
@@ -516,7 +567,9 @@ object BallisticTableExporter {
     suspend fun exportTableCsv(context: Context, state: BallisticTableUiState.Success): File? = withContext(Dispatchers.IO) {
         try {
             val activeColumns = BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
-            val csvContent = exportToRfc4180Csv(state.result.points, activeColumns)
+            // Distance belongs to the result calculation snapshot, not newer selected parameters.
+            val distanceHeader = if (state.result.params.unitSystem.isMetric) "DISTANCE_M" else "DISTANCE_YD"
+            val csvContent = encodeCsv(state.result.points, activeColumns, distanceHeader)
             val cacheDir = context.cacheDir
             cacheDir.listFiles()?.filter { it.name.startsWith("ballistic_table_") && it.name.endsWith(".csv") }?.forEach { it.delete() }
             val file = File(cacheDir, "ballistic_table_${System.currentTimeMillis()}.csv")

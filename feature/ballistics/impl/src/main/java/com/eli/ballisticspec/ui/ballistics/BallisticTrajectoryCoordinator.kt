@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.ui.ballistics
 
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
+import com.eli.ballisticspec.core.model.BallisticError
 import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
 import com.eli.ballisticspec.core.model.BallisticTrajectoryResult
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
@@ -9,6 +10,13 @@ import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.core.model.UserSettings
+import com.eli.ballisticspec.core.model.UnitConverterUtil
+import com.eli.ballisticspec.core.model.isMetric
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +32,11 @@ data class BallisticTrajectoryData(
     val result: BallisticTrajectoryResult
 )
 
+data class BallisticTrajectoryAttempt(
+    val params: BallisticTrajectoryParams,
+    val result: Result<BallisticTrajectoryResult, BallisticError>
+)
+
 /**
  * Tier 1 Sub-StateHolder / Coordinator for Ballistic Trajectory calculations.
  * Encapsulates domain stream observations (active profile, calibration, user settings),
@@ -34,6 +47,7 @@ class BallisticTrajectoryCoordinator(
     initialParams: BallisticTrajectoryParams = BallisticTrajectoryParams(),
     initialOverrides: Set<ProfileOverride> = emptySet()
 ) {
+    private var lastEffectiveUnitSystem: MeasurementUnitSystem = initialParams.unitSystem
     val manualParamsFlow: StateFlow<BallisticTrajectoryParams>
         field = MutableStateFlow(initialParams)
 
@@ -63,15 +77,24 @@ class BallisticTrajectoryCoordinator(
         )
     }.distinctUntilChanged()
 
-    val trajectoryDataFlow: Flow<BallisticTrajectoryData?> = effectiveParamsFlow
-        .map { params ->
-            val result = useCases.calculateBallisticTrajectory(params)
-            if (result is Result.Success) {
-                BallisticTrajectoryData(params = params, result = result.data)
-            } else {
-                null
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val trajectoryOutcomeFlow: Flow<BallisticTrajectoryAttempt> = effectiveParamsFlow
+        .mapLatest { params ->
+            val result = try {
+                useCases.calculateBallisticTrajectory(params)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
+                Result.Error(BallisticError.CalculationFailed)
             }
+            currentCoroutineContext().ensureActive()
+            BallisticTrajectoryAttempt(params, result)
         }
+
+    val trajectoryDataFlow: Flow<BallisticTrajectoryData?> = trajectoryOutcomeFlow.map { attempt ->
+        (attempt.result as? Result.Success)?.let { BallisticTrajectoryData(attempt.params, it.data) }
+    }
 
     fun selectAmmoPreset(preset: AmmoTrajectoryPreset) {
         profileOverridesFlow.value += setOf(
@@ -91,7 +114,9 @@ class BallisticTrajectoryCoordinator(
 
     fun updateZeroDistance(distance: Float) {
         profileOverridesFlow.value += ProfileOverride.ZERO_DISTANCE
-        manualParamsFlow.value = manualParamsFlow.value.copy(zeroDistance = distance.coerceAtLeast(1f))
+        manualParamsFlow.value = manualDistancesIn(lastEffectiveUnitSystem).copy(
+            zeroDistance = distance.coerceAtLeast(1f)
+        )
     }
 
     fun updateMuzzleVelocity(velocityMps: Float) {
@@ -115,22 +140,46 @@ class BallisticTrajectoryCoordinator(
     }
 
     fun toggleUnitSystem(unitSystem: MeasurementUnitSystem) {
+        if (lastEffectiveUnitSystem == unitSystem) return
         profileOverridesFlow.value += ProfileOverride.UNIT_SYSTEM
-        manualParamsFlow.value = manualParamsFlow.value.copy(unitSystem = unitSystem)
+        manualParamsFlow.value = manualDistancesIn(unitSystem)
+        lastEffectiveUnitSystem = unitSystem
     }
 
     fun addCustomDistance(distance: Float) {
-        val updated = (manualParamsFlow.value.customDistances + distance).distinct().sorted()
-        manualParamsFlow.value = manualParamsFlow.value.copy(customDistances = updated)
+        val current = manualDistancesIn(lastEffectiveUnitSystem)
+        val updated = (current.customDistances + distance).distinct().sorted()
+        manualParamsFlow.value = current.copy(customDistances = updated)
     }
 
     fun removeCustomDistance(distance: Float) {
-        val updated = manualParamsFlow.value.customDistances.filterNot { kotlin.math.abs(it - distance) < 0.05f }
-        manualParamsFlow.value = manualParamsFlow.value.copy(customDistances = updated)
+        removeCustomDistance(distance, lastEffectiveUnitSystem)
+    }
+
+    internal fun removeCustomDistance(distance: Float, representedUnit: MeasurementUnitSystem) {
+        if (representedUnit != lastEffectiveUnitSystem) return
+        val current = manualDistancesIn(lastEffectiveUnitSystem)
+        val updated = current.customDistances.filterNot { it.equals(distance) }
+        manualParamsFlow.value = current.copy(customDistances = updated)
     }
 
     fun resetOverrides() {
         profileOverridesFlow.value = emptySet()
+    }
+
+    private fun manualDistancesIn(unitSystem: MeasurementUnitSystem): BallisticTrajectoryParams {
+        val current = manualParamsFlow.value
+        if (current.unitSystem == unitSystem) return current
+        fun convert(value: Float): Float = if (current.unitSystem.isMetric) {
+            UnitConverterUtil.metersToYards(value)
+        } else {
+            UnitConverterUtil.yardsToMeters(value)
+        }
+        return current.copy(
+            unitSystem = unitSystem,
+            zeroDistance = convert(current.zeroDistance),
+            customDistances = current.customDistances.map(::convert)
+        )
     }
 
     private fun resolveEffectiveParams(
@@ -146,6 +195,6 @@ class BallisticTrajectoryCoordinator(
             activeProfile = activeProfile,
             calibration = calibration,
             userSettings = userSettings
-        )
+        ).also { lastEffectiveUnitSystem = it.unitSystem }
     }
 }

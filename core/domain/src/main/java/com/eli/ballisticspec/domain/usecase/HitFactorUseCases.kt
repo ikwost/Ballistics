@@ -40,15 +40,16 @@ class CalculateTacticalBreakEvenUseCase {
     operator fun invoke(score: HitFactorScore): TacticalBreakEvenAnalysis {
         val currentHf = score.hitFactor
 
-        // Calculate delta if power factor were changed
-        val alternatePowerFactor = if (score.powerFactor == ScoringPowerFactor.MINOR) ScoringPowerFactor.MAJOR else ScoringPowerFactor.MINOR
-        val alternateScore = score.copy(powerFactor = alternatePowerFactor)
-        val deltaPoints = if (score.powerFactor == ScoringPowerFactor.MINOR) {
-            alternateScore.rawPoints - score.rawPoints
-        } else {
-            score.rawPoints - alternateScore.rawPoints
-        }
-        val deltaHf = if (score.stageTimeSeconds > 0.0) deltaPoints / score.stageTimeSeconds else 0.0
+        // Int score getters cap for display. Subtract exact Long net scores first,
+        // including the floor at zero, so equal capped getters cannot hide a delta.
+        val minorGross = score.aHits.toLong() * 5L + score.cHits.toLong() * 3L + score.dHits
+        val majorGross = minorGross + score.cHits + score.dHits
+        val penalties = (score.misses.toLong() + score.noShoots + score.procedurals) * 10L
+        val minorNet = maxOf(0L, minorGross - penalties)
+        val majorNet = maxOf(0L, majorGross - penalties)
+        val exactDeltaPoints = maxOf(0L, majorNet - minorNet)
+        val deltaPoints = exactDeltaPoints.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        val deltaHf = if (score.stageTimeSeconds > 0.0) exactDeltaPoints / score.stageTimeSeconds else 0.0
 
         return TacticalBreakEvenAnalysis(
             hitFactor = currentHf,

@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,7 +18,7 @@ class BallisticWheelPickerTest {
 
     @Test
     fun ballisticWheelPicker_displaysItems() {
-        val items = listOf("100 m", "200 m", "300 m")
+        val items = persistentListOf("100 m", "200 m", "300 m")
         composeTestRule.setContent {
             BallisticWheelPicker(
                 items = items,
@@ -32,7 +33,7 @@ class BallisticWheelPickerTest {
 
     @Test
     fun ballisticWheelPicker_clickingItem_triggersCallback() {
-        val items = listOf("100 m", "200 m", "300 m")
+        val items = persistentListOf("100 m", "200 m", "300 m")
         var clickedIndex = -1
         composeTestRule.setContent {
             BallisticWheelPicker(
@@ -46,7 +47,6 @@ class BallisticWheelPickerTest {
         assert(clickedIndex == 1)
     }
 }
-
 
 
 

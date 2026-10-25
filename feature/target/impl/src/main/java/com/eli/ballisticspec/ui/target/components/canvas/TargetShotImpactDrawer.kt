@@ -17,8 +17,12 @@ import com.eli.ballisticspec.ui.target.util.TargetZoomMetrics
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
+
 private val SPREAD_DASH_EFFECT = PathEffect.dashPathEffect(floatArrayOf(14f, 10f), 0f)
 private val MPI_DASH_EFFECT = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
+
+/** Localized formatters invoked only after the corresponding drawing guards pass. */
+data class ShotGroupBadgeLabels(val pointOfAim: () -> String, val extremeSpread: (Float) -> String)
 
 /**
  * Draws aim points (POA), bullet impact markers, extreme spread lines/labels, and mean point of impact (MPI).
@@ -27,6 +31,7 @@ fun DrawScope.drawShotGroupsOverlay(
     targetBitmap: ImageBitmap?,
     isScannerMode: Boolean,
     groups: List<ShotGroup>,
+    groupBadgeLabels: List<ShotGroupBadgeLabels>,
     activeGroupIndex: Int,
     calibration: TargetCalibration,
     secondaryAccentColor: Color,
@@ -83,7 +88,7 @@ fun DrawScope.drawShotGroupsOverlay(
                 val pillTopLeft = Offset(poa.x + metrics.screenPxToCanvas(24f), poa.y - poaClearance)
                 drawCanvasTopLeftPillBadge(
                     topLeft = pillTopLeft,
-                    text = "POA ${group.name}",
+                    text = groupBadgeLabels[groupIdx].pointOfAim(),
                     textMeasurer = textMeasurer,
                     fontSize = badgeFontSize,
                     borderColor = aimColor,
@@ -124,7 +129,7 @@ fun DrawScope.drawShotGroupsOverlay(
                         val esMid = Offset((shotA.x + shotB.x) / 2f + nx * offsetDist, (shotA.y + shotB.y) / 2f + ny * offsetDist)
 
                         val formattedMOA = (groupRes.extremeSpreadMOA * 100f).roundToInt() / 100f
-                        val spreadText = "[${group.name}] ES: ${formattedMOA} MOA"
+                        val spreadText = groupBadgeLabels[groupIdx].extremeSpread(formattedMOA)
 
                         drawCanvasPillBadge(
                             center = esMid,

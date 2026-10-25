@@ -1,9 +1,11 @@
 package com.eli.ballisticspec.data.entity
 
+import androidx.room.ColumnInfo
+import androidx.room.Index
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "target_analyses")
+@Entity(tableName = "target_analyses", indices = [Index(value = ["normalizedProfileTitle"], unique = true)])
 data class TargetAnalysisEntity(
     @PrimaryKey val id: String,
     val title: String,
@@ -55,5 +57,6 @@ data class TargetAnalysisEntity(
     val zeroOffsetInches: Float = 0.0f,
     val zeroOffsetDirection: String = "RIGHT",
     val ssfElevation: Float = 1.0f,
-    val ssfWindage: Float = 1.0f
+    val ssfWindage: Float = 1.0f,
+    @ColumnInfo(defaultValue = "NULL") val normalizedProfileTitle: String? = null
 )

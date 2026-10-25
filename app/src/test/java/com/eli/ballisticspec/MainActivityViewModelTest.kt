@@ -2,6 +2,7 @@ package com.eli.ballisticspec
 
 import android.content.Intent
 import android.net.Uri
+import androidx.navigation3.runtime.NavKey
 import app.cash.turbine.test
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase
@@ -60,28 +61,98 @@ class MainActivityViewModelTest {
         assertNull(AppDestinations.fromIntentOrNull(unknownIntent))
     }
 
+    private val supportedTokens = mapOf<String, NavKey>(
+        "ballistics" to AppDestinations.BallisticTable,
+        "target" to AppDestinations.TargetAnalysis,
+        "timer" to AppDestinations.ShotTimer,
+        "shottimer" to AppDestinations.ShotTimer,
+        "hitfactor" to AppDestinations.HitFactor(),
+        "scoring" to AppDestinations.HitFactor(),
+        "sniper" to AppDestinations.SniperMode,
+        "favorites" to AppDestinations.Favorites,
+        "profiles" to AppDestinations.Favorites,
+        "settings" to AppDestinations.Settings,
+        "match" to AppDestinations.MatchManagement,
+        "matches" to AppDestinations.MatchManagement
+    )
+
+    private fun rawIntent(raw: String) = Intent(Intent.ACTION_VIEW, Uri.parse(raw)).also {
+        // Ensure the Android URI fixture has not normalized the adversarial input.
+        assertEquals(raw, it.dataString)
+    }
+
+    private fun rejectedUris(): List<String> = supportedTokens.keys.flatMap { token ->
+        listOf(
+            "https://$token", "other://$token", "app:$token", "app:/$token",
+            "app://user@$token", "app://$token@unknown", "app://$token:80",
+            "app://$token/path", "app://$token//", "app://$token/../",
+            "app://$token?", "app://$token?x=1", "app://$token/?",
+            "app://$token#", "app://$token#section", "app://$token/#",
+            "app://$token%2f", "app://%${token.first().code.toString(16)}${token.drop(1)}",
+            "app://$token\\", "app://$token\\path", "app://$token%5c",
+            " app://$token", "app://$token ", "app://$token\n", "app://$token\t",
+            "APP://$token", "app://${token.uppercase(java.util.Locale.ROOT)}",
+            "app://prefix$token", "app://$token-suffix", "app://unknown/$token"
+        )
+    } + listOf("", " ", "app://unknown", "app://", "app:///timer", "app://t\u0456mer")
+
     @Test
-    fun fromIntentOrNull_resolves_supported_deep_links() {
-        val ballisticsIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://ballistics"))
-        assertEquals(AppDestinations.BallisticTable, AppDestinations.fromIntentOrNull(ballisticsIntent))
+    fun fromIntentOrNull_accepts_exactly_the_24_root_spellings_and_aliases() {
+        supportedTokens.forEach { (token, expected) ->
+            listOf("app://$token", "app://$token/").forEach { raw ->
+                val intent = rawIntent(raw)
+                assertEquals(raw, expected, AppDestinations.fromIntentOrNull(intent))
+                assertEquals(raw, expected, viewModel.resolveDeepLink(intent))
+            }
+        }
+    }
 
-        val targetIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://target"))
-        assertEquals(AppDestinations.TargetAnalysis, AppDestinations.fromIntentOrNull(targetIntent))
+    @Test
+    fun malformed_uris_are_rejected_and_cold_resolution_falls_back_to_target() {
+        rejectedUris().forEach { raw ->
+            val intent = rawIntent(raw)
+            assertNull(raw, AppDestinations.fromIntentOrNull(intent))
+            assertEquals(raw, AppDestinations.TargetAnalysis, AppDestinations.fromIntent(intent))
+            assertEquals(raw, AppDestinations.TargetAnalysis, viewModel.resolveDeepLink(intent))
+        }
+    }
 
-        val timerIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://timer"))
-        assertEquals(AppDestinations.ShotTimer, AppDestinations.fromIntentOrNull(timerIntent))
+    @Test
+    fun deep_links_ignore_extras_and_keep_default_hit_factor_payload() {
+        supportedTokens.forEach { (token, expected) ->
+            listOf("app://$token", "app://$token/").forEach { raw ->
+                val intent = rawIntent(raw).apply {
+                    putExtra("initialTimeSeconds", 99.0)
+                    putExtra("initialShotsCount", 42)
+                    putExtra("sessionId", "untrusted-session")
+                    putExtra(Intent.EXTRA_INTENT, Intent(Intent.ACTION_VIEW, Uri.parse("app://settings")))
+                    putExtra("destination", "app://settings")
+                }
+                assertEquals(raw, expected, AppDestinations.fromIntentOrNull(intent))
+            }
+        }
+        assertNull(AppDestinations.fromIntentOrNull(Intent().putExtra("destination", "app://timer")))
+    }
 
-        val hitFactorIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://hitfactor"))
-        assertEquals(AppDestinations.HitFactor(), AppDestinations.fromIntentOrNull(hitFactorIntent))
+    @Test
+    fun handleNewIntent_ignores_every_malformed_uri() = runTest {
+        viewModel.deepLinkEvents.test {
+            rejectedUris().forEach { raw -> viewModel.handleNewIntent(rawIntent(raw)) }
+            expectNoEvents()
+        }
+    }
 
-        val sniperIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://sniper"))
-        assertEquals(AppDestinations.SniperMode, AppDestinations.fromIntentOrNull(sniperIntent))
-
-        val favoritesIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://favorites"))
-        assertEquals(AppDestinations.Favorites, AppDestinations.fromIntentOrNull(favoritesIntent))
-
-        val settingsIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://settings"))
-        assertEquals(AppDestinations.Settings, AppDestinations.fromIntentOrNull(settingsIntent))
+    @Test
+    fun handleNewIntent_emits_every_exact_spelling_with_default_payload_despite_extras() = runTest {
+        viewModel.deepLinkEvents.test {
+            supportedTokens.forEach { (token, expected) ->
+                listOf("app://$token", "app://$token/").forEach { raw ->
+                    viewModel.handleNewIntent(rawIntent(raw).putExtra("sessionId", "untrusted-session"))
+                    assertEquals(raw, expected, awaitItem())
+                    expectNoEvents()
+                }
+            }
+        }
     }
 
     @Test

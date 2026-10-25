@@ -13,8 +13,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.model.ReticleDefinition
@@ -32,9 +34,9 @@ fun ReticleChooserDialog(
 ) {
     BallisticSpecDialog(
         onDismissRequest = onDismissRequest,
-        title = "Select Scope Reticle",
+        title = stringResource(R.string.reticle_chooser_title),
         icon = BallisticIcons.Target,
-        confirmText = "Done",
+        confirmText = stringResource(R.string.btn_done),
         onConfirm = onDismissRequest,
         modifier = modifier
     ) {
@@ -67,7 +69,7 @@ fun ReticleChooserDialog(
                             color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "${reticle.unit} Â· ${reticle.elements.size} elements",
+                            text = stringResource(R.string.reticle_elements_format, reticle.unit, reticle.elements.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

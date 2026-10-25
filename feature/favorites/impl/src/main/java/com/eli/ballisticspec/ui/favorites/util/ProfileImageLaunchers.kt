@@ -15,7 +15,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.eli.ballisticspec.core.common.R
-import com.eli.ballisticspec.data.util.TargetImageFileHelper
+import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
+import org.koin.compose.koinInject
 import com.eli.ballisticspec.ui.favorites.AddEditProfileUiAction
 import kotlinx.coroutines.launch
 
@@ -30,6 +31,7 @@ fun rememberProfileImageLaunchers(
 ): ProfileImageLaunchersHolder {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val imageAcquisitionRepository = koinInject<ImageAcquisitionRepository>()
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
 
     val cameraLauncher = rememberLauncherForActivityResult(
@@ -47,7 +49,7 @@ fun rememberProfileImageLaunchers(
     ) { sourceUri: Uri? ->
         sourceUri?.let { uri ->
             scope.launch {
-                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(uri, "profile_photo_") }
+                val cachedUri = imageAcquisitionRepository.copyUriToCache(uri.toString(), "profile_photo_")
                 onAction(AddEditProfileUiAction.ImageUriSelected(cachedUri.toString()))
             }
         }
@@ -58,7 +60,7 @@ fun rememberProfileImageLaunchers(
     ) { sourceUri: Uri? ->
         sourceUri?.let { uri ->
             scope.launch {
-                val cachedUri = with(context) { TargetImageFileHelper.copyUriToCacheFile(uri, "profile_photo_") }
+                val cachedUri = imageAcquisitionRepository.copyUriToCache(uri.toString(), "profile_photo_")
                 onAction(AddEditProfileUiAction.ImageUriSelected(cachedUri.toString()))
             }
         }
@@ -66,11 +68,11 @@ fun rememberProfileImageLaunchers(
 
     val launchCamera: () -> Unit = {
         try {
-            val tempPair = with(context) { TargetImageFileHelper.createCameraTempUri() }
+            val tempPair = imageAcquisitionRepository.createCameraTempImage()
             if (tempPair != null) {
-                val (photoFile, photoUri) = tempPair
-                tempCameraUri = Uri.fromFile(photoFile)
-                cameraLauncher.launch(photoUri)
+                val (fileUriString, captureUriString) = tempPair
+                tempCameraUri = Uri.parse(fileUriString)
+                cameraLauncher.launch(Uri.parse(captureUriString))
             }
         } catch (e: Exception) {
             e.printStackTrace()

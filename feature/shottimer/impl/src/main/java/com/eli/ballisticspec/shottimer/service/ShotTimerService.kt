@@ -22,10 +22,17 @@ import com.eli.ballisticspec.core.model.ShotTimerSession
 import com.eli.ballisticspec.core.model.TimerOperatingMode
 import com.eli.ballisticspec.core.model.TimerState
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository
+import com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCase
+import com.eli.ballisticspec.domain.usecase.SaveShotTimerDraftUseCase
+import com.eli.ballisticspec.domain.usecase.ShotTimerDraftOwnership
+import com.eli.ballisticspec.core.ui.AppSnackbar
+import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.shottimer.audio.AudioCaptureFailure
 import com.eli.ballisticspec.shottimer.audio.AudioCaptureManager
 import com.eli.ballisticspec.shottimer.audio.BuzzerPlayer
 import com.eli.ballisticspec.shottimer.audio.ShotDetector
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -35,7 +42,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import java.util.UUID
 
 class ShotTimerService : Service(), KoinComponent {
@@ -47,8 +53,22 @@ class ShotTimerService : Service(), KoinComponent {
 
     private val shotDetector = ShotDetector()
     private val audioCaptureManager by lazy { AudioCaptureManager(this, shotDetector) }
+    private var captureOwner: Any? = null
+    private var destroyed = false
+    internal var snackbarManagerProvider: (() -> AppSnackbarManager)? = null
+    private val snackbarManager by lazy { snackbarManagerProvider?.invoke() ?: getKoin().get<AppSnackbarManager>() }
     private val buzzerPlayer by lazy { BuzzerPlayer(this) }
-    private val shotTimerRepository: ShotTimerRepository by inject()
+    internal var shotTimerRepositoryProvider: (() -> ShotTimerRepository)? = null
+    private val shotTimerRepository: ShotTimerRepository by lazy {
+        shotTimerRepositoryProvider?.invoke() ?: getKoin().get()
+    }
+    private val draftOwnership by lazy { ShotTimerDraftOwnership.forRepository(shotTimerRepository) }
+    private var currentDraftOwner: ShotTimerDraftOwnership.Owner? = null
+
+    internal var calculateShotSplitsProvider: (() -> CalculateShotSplitsUseCase)? = null
+    private val calculateShotSplits: CalculateShotSplitsUseCase by lazy {
+        calculateShotSplitsProvider?.invoke() ?: getKoin().get()
+    }
 
     val timerState: StateFlow<TimerState>
         field = MutableStateFlow<TimerState>(TimerState.Idle)
@@ -63,8 +83,11 @@ class ShotTimerService : Service(), KoinComponent {
     private var currentDrillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
 
     fun startSensitivityMonitoring(sensitivity: Float) {
+        if (!sensitivity.isFinite()) return
         shotDetector.sensitivityThreshold = sensitivity
-        audioCaptureManager.startCapture(serviceScope)
+        if (timerState.value is TimerState.Recording || timerState.value is TimerState.Delay || timerState.value is TimerState.Beep) return
+        val owner = Any().also { captureOwner = it }
+        if (!startOwnedCapture(owner)) handleCaptureFailure(owner, AudioCaptureFailure.START_FAILED)
     }
 
     fun stopSensitivityMonitoring() {
@@ -72,8 +95,28 @@ class ShotTimerService : Service(), KoinComponent {
             timerState.value !is TimerState.Delay &&
             timerState.value !is TimerState.Beep
         ) {
+            captureOwner = null
             audioCaptureManager.stopCapture()
         }
+    }
+
+    private fun startOwnedCapture(owner: Any): Boolean {
+        audioCaptureManager.onError = { failure ->
+            // Capture this owner now; a queued old failure must not adopt a later stage.
+            serviceScope.launch { handleCaptureFailure(owner, failure) }
+        }
+        return audioCaptureManager.startCapture(serviceScope)
+    }
+
+    private fun handleCaptureFailure(owner: Any, failure: AudioCaptureFailure) {
+        if (destroyed || captureOwner !== owner) return
+        captureOwner = null
+        // Existing stop snapshot/draft rules retain valid shots and return to an actionable UI.
+        stopTimerStage()
+        snackbarManager.showMessage(when (failure) {
+            AudioCaptureFailure.START_FAILED -> AppSnackbar.ShotTimer.RecordingStartFailed
+            AudioCaptureFailure.INTERRUPTED -> AppSnackbar.ShotTimer.RecordingInterrupted
+        })
     }
 
     inner class LocalBinder : Binder(), ShotTimerController {
@@ -129,19 +172,23 @@ class ShotTimerService : Service(), KoinComponent {
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
-        audioCaptureManager.onError = { errorMsg ->
-            serviceScope.launch {
-                timerState.value = TimerState.Interrupted(errorMsg)
-                stopTimerStage()
-            }
-        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> stopTimerStage()
             ACTION_START_FOREGROUND -> {
-                startForegroundServiceNotification()
+                // Acknowledge the started-service request even if its bound stage already failed.
+                try {
+                    startForegroundServiceNotification()
+                } catch (_: Exception) {
+                    captureOwner?.takeIf { stageJob?.isActive == true }?.let {
+                        handleCaptureFailure(it, if (timerState.value is TimerState.Recording) {
+                            AudioCaptureFailure.INTERRUPTED
+                        } else AudioCaptureFailure.START_FAILED)
+                    }
+                }
+                if (captureOwner == null || stageJob?.isActive != true) removeForegroundNotification()
             }
             ACTION_START_STAGE -> {
                 val delayMs = intent.getLongExtra(EXTRA_DELAY_MS, 0L)
@@ -181,6 +228,10 @@ class ShotTimerService : Service(), KoinComponent {
         targetShots: Int? = null,
         drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
     ) {
+        if (!sensitivity.isFinite() || lockoutMs < 0 || (parTimeMs != null && parTimeMs < 0L)) return
+        if (destroyed) return
+        val owner = Any().also { captureOwner = it }
+        currentDraftOwner = draftOwnership.invalidate()
         stageJob?.cancel()
         shotsList.clear()
         cachedSplitsSnapshot = emptyList()
@@ -189,14 +240,24 @@ class ShotTimerService : Service(), KoinComponent {
         currentParTimeMs = parTimeMs
         currentTargetShots = targetShots
         currentDrillPreset = drillPreset
-        acquireWakeLock()
-        startForegroundServiceNotification()
-
-        shotDetector.sensitivityThreshold = sensitivity
-        shotDetector.echoLockoutMs = lockoutMs
-        shotDetector.rangeEnvironment = rangeEnvironment
-        shotDetector.operatingMode = operatingMode
-        audioCaptureManager.startCapture(serviceScope)
+        try {
+            acquireWakeLock()
+            startForegroundServiceNotification()
+            shotDetector.sensitivityThreshold = sensitivity
+            shotDetector.echoLockoutMs = lockoutMs
+            shotDetector.rangeEnvironment = rangeEnvironment
+            shotDetector.operatingMode = operatingMode
+            if (!startOwnedCapture(owner)) {
+                handleCaptureFailure(owner, AudioCaptureFailure.START_FAILED)
+                return
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            handleCaptureFailure(owner, AudioCaptureFailure.START_FAILED)
+            return
+        }
+        if (destroyed || captureOwner !== owner) return
 
         stageJob = serviceScope.launch {
             // Standby Delay
@@ -335,9 +396,18 @@ class ShotTimerService : Service(), KoinComponent {
         }
     }
 
-    fun stopTimerStage() {
+    fun stopTimerStage() = stopTimerStage(persistDraft = true)
+
+    private fun stopTimerStage(persistDraft: Boolean) {
+        captureOwner = null
         val currentState = timerState.value
         stageJob?.cancel()
+        if (persistDraft && currentState is TimerState.Stopped) {
+            audioCaptureManager.stopCapture()
+            releaseWakeLock()
+            removeForegroundNotification()
+            return
+        }
         audioCaptureManager.stopCapture()
         releaseWakeLock()
 
@@ -348,7 +418,9 @@ class ShotTimerService : Service(), KoinComponent {
             startBeepNanoTime = 0L
             timerState.value = TimerState.Idle
         } else {
-            val lastShotTime = shotsList.lastOrNull()?.absoluteTimeMillis
+            val stoppedShots = shotsList.toList()
+            cachedSplitsSnapshot = stoppedShots
+            val lastShotTime = stoppedShots.lastOrNull()?.absoluteTimeMillis
             val elapsedFallback = if (startBeepNanoTime > 0) {
                 (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
             } else 0L
@@ -356,23 +428,25 @@ class ShotTimerService : Service(), KoinComponent {
             val isParExceeded = currentParTimeMs != null && totalTime > currentParTimeMs!!
             timerState.value = TimerState.Stopped(
                 totalTimeMillis = totalTime,
-                shotCount = shotsList.size,
-                splits = cachedSplitsSnapshot,
+                shotCount = stoppedShots.size,
+                splits = stoppedShots,
                 isParExceeded = isParExceeded
             )
 
             // Auto-persist draft to Room DB so splits are never lost on process termination or background kill
-            if (shotsList.isNotEmpty()) {
+            if (persistDraft && stoppedShots.isNotEmpty()) {
+                val owner = currentDraftOwner ?: draftOwnership.currentOwner()
+                val metrics = calculateShotSplits.calculate(stoppedShots)
                 val draftSession = ShotTimerSession(
                     id = currentSessionId,
-                    title = "${currentDrillPreset.displayName} (${shotsList.size} shots)",
+                    title = "${currentDrillPreset.displayName} (${stoppedShots.size} shots)",
                     timestampEpochMillis = System.currentTimeMillis(),
                     totalTimeMillis = totalTime,
-                    shotCount = shotsList.size,
-                    firstShotMillis = shotsList.firstOrNull()?.absoluteTimeMillis ?: 0L,
-                    averageSplitMillis = if (shotsList.size > 1) (totalTime - (shotsList.first().absoluteTimeMillis)) / (shotsList.size - 1) else totalTime,
-                    bestSplitMillis = shotsList.drop(1).minOfOrNull { it.splitTimeMillis } ?: (shotsList.firstOrNull()?.splitTimeMillis ?: 0L),
-                    worstSplitMillis = shotsList.drop(1).maxOfOrNull { it.splitTimeMillis } ?: (shotsList.firstOrNull()?.splitTimeMillis ?: 0L),
+                    shotCount = stoppedShots.size,
+                    firstShotMillis = metrics.firstShotMs,
+                    averageSplitMillis = metrics.avgSplitMs,
+                    bestSplitMillis = metrics.bestSplitMs,
+                    worstSplitMillis = metrics.worstSplitMs,
                     parTimeMillis = currentParTimeMs,
                     sensitivityThreshold = shotDetector.sensitivityThreshold,
                     echoLockoutMs = shotDetector.echoLockoutMs,
@@ -380,14 +454,18 @@ class ShotTimerService : Service(), KoinComponent {
                     operatingMode = shotDetector.operatingMode,
                     drillPreset = currentDrillPreset,
                     isDraft = true,
-                    shots = cachedSplitsSnapshot
+                    shots = stoppedShots
                 )
-                serviceScope.launch(Dispatchers.IO) {
-                    shotTimerRepository.saveDraft(draftSession)
+                serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
+                    SaveShotTimerDraftUseCase(shotTimerRepository).saveOwned(owner, draftSession)
                 }
             }
         }
 
+        removeForegroundNotification()
+    }
+
+    private fun removeForegroundNotification() {
         val manager = getSystemService(NotificationManager::class.java)
         manager?.cancel(NOTIFICATION_ID)
 
@@ -400,7 +478,8 @@ class ShotTimerService : Service(), KoinComponent {
     }
 
     fun resetTimerStage() {
-        stopTimerStage()
+        currentDraftOwner = draftOwnership.invalidate()
+        stopTimerStage(persistDraft = false)
         startBeepNanoTime = 0L
         shotsList.clear()
         cachedSplitsSnapshot = emptyList()
@@ -482,12 +561,13 @@ class ShotTimerService : Service(), KoinComponent {
     }
 
     override fun onDestroy() {
+        destroyed = true
+        captureOwner = null
         super.onDestroy()
         serviceScope.cancel()
         audioCaptureManager.release()
         releaseWakeLock()
-        val manager = getSystemService(NotificationManager::class.java)
-        manager?.cancel(NOTIFICATION_ID)
+        removeForegroundNotification()
     }
 
     companion object {

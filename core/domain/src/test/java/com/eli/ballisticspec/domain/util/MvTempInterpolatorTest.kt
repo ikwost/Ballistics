@@ -27,7 +27,7 @@ class MvTempInterpolatorTest {
             fallbackVelocityFps = 2800f,
             sensitivityFpsPerF = 1.5f
         )
-        assertEquals(2827f, velocity, 0.5f)
+        assertEquals(2827f, velocity, 0.01f)
     }
 
     @Test
@@ -62,4 +62,61 @@ class MvTempInterpolatorTest {
         // Query at 20°C -> 2800 + (20 - 10) * 5 = 2850 fps
         assertEquals(2850f, MvTempInterpolator.interpolateVelocity(table, 20f, 2800f), 0.01f)
     }
+
+    private fun exact(expected: Float, table: List<MvTempNode>, query: Float, sensitivity: Float = 0f) {
+        assertEquals(expected.toBits(), MvTempInterpolator.interpolateVelocity(table, query, 2800f, sensitivity).toBits())
+    }
+    private fun rejects(table: List<MvTempNode> = emptyList(), query: Float = 15f,
+                        fallback: Float = 2800f, sensitivity: Float = 0f) {
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            MvTempInterpolator.interpolateVelocity(table, query, fallback, sensitivity)
+        }
+    }
+    @Test fun representedTemperaturesHaveNoSnapBand() {
+        exact(2775f, listOf(MvTempNode(0f,2750f), MvTempNode(.0005f,2800f)), .00025f)
+    }
+    @Test fun subnormalTemperatureIntervalsRemainDistinct() {
+        exact(2850f, listOf(MvTempNode(0f,2750f), MvTempNode(Float.MIN_VALUE,2800f)), 2f*Float.MIN_VALUE)
+    }
+    @Test fun doubleDifferencesAvoidFiniteEndpointOverflow() {
+        exact(2000f, listOf(MvTempNode(-Float.MAX_VALUE,1000f), MvTempNode(Float.MAX_VALUE,3000f)), 0f)
+        exact(2800f, listOf(MvTempNode(Float.MAX_VALUE,2800f)), Float.MAX_VALUE, Float.MAX_VALUE)
+    }
+    @Test fun singletonAndSignedSensitivityKeepFahrenheitDelta() {
+        for(table in listOf(emptyList(),listOf(MvTempNode(15f,2800f)))) {
+            assertEquals(2827f, MvTempInterpolator.interpolateVelocity(table,25f,2800f,1.5f),.01f)
+            assertEquals(2773f, MvTempInterpolator.interpolateVelocity(table,25f,2800f,-1.5f),.01f)
+            exact(2800f,table,15f,0f)
+        }
+    }
+    @Test fun exactNodeAndUnsortedCallerListArePreserved() {
+        val table = mutableListOf(MvTempNode(35f,2850f),MvTempNode(0f,2750f),MvTempNode(15f,2800f))
+        val before = table.toList()
+        exact(2800f,table,15f)
+        assertEquals(2775f,MvTempInterpolator.interpolateVelocity(table,7.5f,2800f),.01f)
+        assertEquals(before,table)
+        exact(Float.MIN_VALUE,listOf(MvTempNode(0f,Float.MIN_VALUE)),0f)
+    }
+    @Test fun allInvalidScalarsRejectEvenWhenUnused() {
+        for(v in listOf(Float.NaN,Float.POSITIVE_INFINITY,Float.NEGATIVE_INFINITY)) {
+            rejects(query=v); rejects(sensitivity=v); rejects(fallback=v)
+            rejects(listOf(MvTempNode(v,2800f)))
+            rejects(listOf(MvTempNode(0f,2800f),MvTempNode(10f,v)),query=0f)
+        }
+        for(v in listOf(0f,-1f)) {
+            rejects(fallback=v); rejects(listOf(MvTempNode(0f,v)))
+        }
+    }
+    @Test fun duplicateTemperaturesRejectEqualUnequalAndSignedZero() {
+        for(table in listOf(listOf(MvTempNode(1f,100f),MvTempNode(1f,100f)),
+            listOf(MvTempNode(1f,100f),MvTempNode(1f,200f)),
+            listOf(MvTempNode(-0f,100f),MvTempNode(0f,200f)))) rejects(table,query=1f)
+    }
+    @Test fun finalFloatMustRemainFiniteAndPositive() {
+        val table = listOf(MvTempNode(0f,1f),MvTempNode(1f,2f))
+        rejects(table,query=-1f); rejects(table,query=-2f)
+        rejects(listOf(MvTempNode(0f,Float.MAX_VALUE/2f),MvTempNode(1f,Float.MAX_VALUE)),query=2f)
+        rejects(listOf(MvTempNode(0f,Float.MIN_VALUE),MvTempNode(1f,2f*Float.MIN_VALUE)),query=-.5f)
+    }
+
 }

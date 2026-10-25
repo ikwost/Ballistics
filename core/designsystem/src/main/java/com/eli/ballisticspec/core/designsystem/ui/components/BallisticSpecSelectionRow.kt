@@ -26,7 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -111,7 +111,7 @@ fun <T> BallisticSpecSelectionRow(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSelectionRowLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSpecSelectionRow(
             title = "Selection Row",
             options = persistentListOf("Option 1", "Option 2"),
@@ -126,7 +126,7 @@ private fun BallisticSpecSelectionRowLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecSelectionRowDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSpecSelectionRow(
             title = "Selection Row",
             options = persistentListOf("Option 1", "Option 2"),

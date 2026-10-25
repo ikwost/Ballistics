@@ -29,21 +29,24 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSectio
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun BallisticSniperZeroSection(
     zeroTemperatureCelsius: String,
+    temperatureUnit: String = com.eli.ballisticspec.core.model.TemperatureUnit.CELSIUS.symbol,
     onZeroTemperatureChange: (String) -> Unit,
     zeroTemperatureErrorMessage: String? = null,
     zeroPressureHpa: String,
+    pressureUnit: String = com.eli.ballisticspec.core.model.PressureUnit.HECTOPASCALS.symbol,
     onZeroPressureChange: (String) -> Unit,
     zeroPressureErrorMessage: String? = null,
     zeroRelativeHumidityPercent: String,
     onZeroRelativeHumidityChange: (String) -> Unit,
     zeroRelativeHumidityErrorMessage: String? = null,
     zeroPowderTempCelsius: String,
+    powderTemperatureUnit: String = com.eli.ballisticspec.core.model.TemperatureUnit.CELSIUS.symbol,
     onZeroPowderTempChange: (String) -> Unit,
     zeroPowderTempErrorMessage: String? = null,
     zeroLookAngleDegrees: String,
@@ -53,6 +56,7 @@ fun BallisticSniperZeroSection(
     onZeroAzimuthChange: (String) -> Unit,
     zeroAzimuthErrorMessage: String? = null,
     zeroCrosswindMps: String,
+    crosswindUnit: String = com.eli.ballisticspec.core.model.WindSpeedUnit.METERS_PER_SECOND.symbol,
     onZeroCrosswindChange: (String) -> Unit,
     zeroCrosswindErrorMessage: String? = null,
     zeroOffsetElevationCm: String,
@@ -73,6 +77,7 @@ fun BallisticSniperZeroSection(
     onZeroOffsetDirectionChange: (com.eli.ballisticspec.core.model.HorizontalDirection) -> Unit = {},
     twistDirection: com.eli.ballisticspec.core.model.TwistDirection = com.eli.ballisticspec.core.model.TwistDirection.RIGHT_HAND,
     onTwistDirectionSelected: (com.eli.ballisticspec.core.model.TwistDirection) -> Unit = {},
+    bulletDimensionUnit: com.eli.ballisticspec.core.model.BulletDimensionUnit = com.eli.ballisticspec.core.model.BulletDimensionUnit.INCHES,
     barrelTwistInches: String = "8.0",
     onBarrelTwistChange: (String) -> Unit = {},
     barrelTwistErrorMessage: String? = null,
@@ -119,7 +124,7 @@ fun BallisticSniperZeroSection(
                 value = zeroTemperatureCelsius,
                 onValueChange = onZeroTemperatureChange,
                 label = stringResource(R.string.zero_temperature_label),
-                unit = "°C",
+                unit = temperatureUnit,
                 isNumericOnly = true,
                 errorText = zeroTemperatureErrorMessage,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
@@ -130,7 +135,7 @@ fun BallisticSniperZeroSection(
                 value = zeroPressureHpa,
                 onValueChange = onZeroPressureChange,
                 label = stringResource(R.string.zero_pressure_label),
-                unit = "hPa",
+                unit = pressureUnit,
                 isNumericOnly = true,
                 errorText = zeroPressureErrorMessage,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
@@ -152,7 +157,7 @@ fun BallisticSniperZeroSection(
                 value = zeroPowderTempCelsius,
                 onValueChange = onZeroPowderTempChange,
                 label = stringResource(R.string.zero_powder_temp_label),
-                unit = "°C",
+                unit = powderTemperatureUnit,
                 isNumericOnly = true,
                 errorText = zeroPowderTempErrorMessage,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
@@ -192,7 +197,7 @@ fun BallisticSniperZeroSection(
                 value = zeroCrosswindMps,
                 onValueChange = onZeroCrosswindChange,
                 label = stringResource(R.string.zero_crosswind_label),
-                unit = "m/s",
+                unit = crosswindUnit,
                 isNumericOnly = true,
                 errorText = zeroCrosswindErrorMessage,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
@@ -339,7 +344,7 @@ fun BallisticSniperZeroSection(
                 value = barrelTwistInches,
                 onValueChange = onBarrelTwistChange,
                 label = stringResource(R.string.barrel_twist_label),
-                unit = "1:in",
+                unit = "1:${bulletDimensionUnit.symbol}",
                 isNumericOnly = true,
                 errorText = barrelTwistErrorMessage,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
@@ -350,7 +355,7 @@ fun BallisticSniperZeroSection(
                 value = bulletLengthInches,
                 onValueChange = onBulletLengthChange,
                 label = stringResource(R.string.bullet_length_label),
-                unit = "in",
+                unit = bulletDimensionUnit.symbol,
                 isNumericOnly = true,
                 errorText = bulletLengthErrorMessage,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
@@ -444,7 +449,7 @@ fun BallisticSniperZeroSection(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSniperZeroSectionLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         BallisticSniperZeroSection(
             zeroTemperatureCelsius = "15.0",
             onZeroTemperatureChange = {},
@@ -471,7 +476,7 @@ private fun BallisticSniperZeroSectionLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSniperZeroSectionDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         BallisticSniperZeroSection(
             zeroTemperatureCelsius = "15.0",
             onZeroTemperatureChange = {},

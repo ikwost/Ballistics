@@ -41,10 +41,12 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFi
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticUnitTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
+import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.RiserPreset
 import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.distanceUnitSymbol
+import com.eli.ballisticspec.core.model.isMetric
 import com.eli.ballisticspec.core.ui.components.picker.BallisticSpecPickerField
 import com.eli.ballisticspec.core.ui.components.picker.ParameterExplanations
 import com.eli.ballisticspec.core.ui.mapper.displayName
@@ -63,6 +65,13 @@ private val UnitSystemOptions = persistentListOf(MeasurementUnitSystem.IMPERIAL,
 @Composable
 fun BallisticTableSetupCard(
     state: BallisticTableUiState.Success,
+    onAction: (BallisticTableUiAction) -> Unit,
+    modifier: Modifier = Modifier
+) = BallisticTableSetupCard(state.params, onAction, modifier)
+
+@Composable
+fun BallisticTableSetupCard(
+    params: BallisticTrajectoryParams,
     onAction: (BallisticTableUiAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -93,7 +102,7 @@ fun BallisticTableSetupCard(
                 Spacer(modifier = Modifier.height(6.dp))
                 BallisticSpecSegmentedControl(
                     items = UnitSystemOptions,
-                    selectedIndex = if (state.isMetric) 1 else 0,
+                    selectedIndex = if (params.unitSystem.isMetric) 1 else 0,
                     itemLabel = { system ->
                         if (system == MeasurementUnitSystem.METRIC) {
                             stringResource(R.string.unit_system_metric_label)
@@ -103,7 +112,7 @@ fun BallisticTableSetupCard(
                     },
                     onItemSelected = { index ->
                         val newSystem = UnitSystemOptions[index]
-                        if (newSystem != state.params.unitSystem) {
+                        if (newSystem != params.unitSystem) {
                             onAction(BallisticTableUiAction.ToggleUnitSystem(newSystem))
                         }
                     }
@@ -116,13 +125,13 @@ fun BallisticTableSetupCard(
 
             BallisticSpecPickerField(
                 label = stringResource(R.string.zero_distance),
-                selectedValueText = "${UnitConverterUtil.formatWholeOrDecimal(state.params.zeroDistance)} ${state.unitSystem.distanceUnitSymbol}",
+                selectedValueText = "${UnitConverterUtil.formatWholeOrDecimal(params.zeroDistance)} ${params.unitSystem.distanceUnitSymbol}",
                 options = ZeroDistances,
-                selectedItem = ZeroDistances.find { it == state.params.zeroDistance } ?: state.params.zeroDistance,
-                optionLabel = { "${UnitConverterUtil.formatWholeOrDecimal(it)} ${state.unitSystem.distanceUnitSymbol}" },
+                selectedItem = ZeroDistances.find { it == params.zeroDistance } ?: params.zeroDistance,
+                optionLabel = { "${UnitConverterUtil.formatWholeOrDecimal(it)} ${params.unitSystem.distanceUnitSymbol}" },
                 onOptionSelected = { onAction(BallisticTableUiAction.UpdateZeroDistance(it)) },
-                customInputLabel = stringResource(R.string.zero_distance_format, state.unitSystem.distanceUnitSymbol),
-                customCurrentValue = UnitConverterUtil.formatWholeOrDecimal(state.params.zeroDistance),
+                customInputLabel = stringResource(R.string.zero_distance_format, params.unitSystem.distanceUnitSymbol),
+                customCurrentValue = UnitConverterUtil.formatWholeOrDecimal(params.zeroDistance),
                 onApplyCustom = { value -> onAction(BallisticTableUiAction.UpdateZeroDistance(value)) },
                 customValidate = { value ->
                     when {
@@ -138,9 +147,9 @@ fun BallisticTableSetupCard(
             // Ammo Preset
             BallisticSpecPickerField(
                 label = stringResource(R.string.ammo_preset),
-                selectedValueText = state.params.ammoPreset.displayName,
+                selectedValueText = params.ammoPreset.displayName,
                 options = AmmoPresets,
-                selectedItem = state.params.ammoPreset,
+                selectedItem = params.ammoPreset,
                 optionLabel = { it.displayName },
                 onOptionSelected = { onAction(BallisticTableUiAction.SelectAmmoPreset(it)) },
                 explanation = ParameterExplanations.AMMO_PRESET,
@@ -155,13 +164,13 @@ fun BallisticTableSetupCard(
 
             BallisticSpecPickerField(
                 label = stringResource(R.string.riser_height),
-                selectedValueText = if (state.params.riserHeightInches == 0f) absentShort else "+${state.params.riserHeightInches}\"",
+                selectedValueText = if (params.riserHeightInches == 0f) absentShort else "+${params.riserHeightInches}\"",
                 options = RiserPresets,
-                selectedItem = RiserPresets.find { it.heightInches == state.params.riserHeightInches },
+                selectedItem = RiserPresets.find { it.heightInches == params.riserHeightInches },
                 optionLabel = { it.label },
                 onOptionSelected = { onAction(BallisticTableUiAction.UpdateRiserHeight(it.heightInches)) },
                 customInputLabel = riserLabelInches,
-                customCurrentValue = state.params.riserHeightInches.toString(),
+                customCurrentValue = params.riserHeightInches.toString(),
                 onApplyCustom = { rawVal ->
                     val rounded = (rawVal * 100f).roundToInt() / 100f
                     onAction(BallisticTableUiAction.UpdateRiserHeight(rounded))
@@ -194,11 +203,11 @@ fun BallisticTableSetupCard(
                             .padding(bottom = 6.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        val isMetric = state.isMetric
+                        val isMetric = params.unitSystem.isMetric
                         val focusManager = LocalFocusManager.current
 
-                        var bcInput by remember(state.params.ammoPreset, state.params.ballisticCoefficientG1, isMetric) {
-                            mutableStateOf(String.format(Locale.US, "%.3f", state.params.ballisticCoefficientG1))
+                        var bcInput by remember(params.ammoPreset, params.ballisticCoefficientG1, isMetric) {
+                            mutableStateOf(String.format(Locale.US, "%.3f", params.ballisticCoefficientG1))
                         }
 
                         val errReq = stringResource(R.string.err_required)
@@ -207,7 +216,7 @@ fun BallisticTableSetupCard(
                         val errVelFps = stringResource(R.string.err_invalid_velocity)
 
                         BallisticUnitTextField(
-                            canonicalValue = state.params.muzzleVelocityMps,
+                            canonicalValue = params.muzzleVelocityMps,
                             onCanonicalValueChange = { mps -> onAction(BallisticTableUiAction.UpdateMuzzleVelocity(mps)) },
                             isMetric = isMetric,
                             metricUnitBadge = "m/s",
@@ -225,7 +234,7 @@ fun BallisticTableSetupCard(
                                     else -> null
                                 }
                             },
-                            externalResetKey = state.params.ammoPreset,
+                            externalResetKey = params.ammoPreset,
                             label = stringResource(R.string.muzzle_velocity)
                         )
 

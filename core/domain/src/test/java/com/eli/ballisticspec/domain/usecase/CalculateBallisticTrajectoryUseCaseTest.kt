@@ -4,6 +4,11 @@ import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.Result
+import com.eli.ballisticspec.domain.util.BallisticTrajectoryMath
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -14,11 +19,28 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CalculateBallisticTrajectoryUseCaseTest {
+
+    @Test
+    fun `cancellation from calculation is propagated rather than converted to failure`() = runTest {
+        mockkObject(BallisticTrajectoryMath)
+        try {
+            every { BallisticTrajectoryMath.calculateTrajectory(any()) } throws CancellationException("obsolete")
+            try {
+                useCase(BallisticTrajectoryParams())
+                fail("Expected calculation cancellation")
+            } catch (error: CancellationException) {
+                assertEquals("obsolete", error.message)
+            }
+        } finally {
+            unmockkObject(BallisticTrajectoryMath)
+        }
+    }
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var useCase: CalculateBallisticTrajectoryUseCase

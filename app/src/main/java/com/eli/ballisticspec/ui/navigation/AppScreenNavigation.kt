@@ -79,16 +79,16 @@ object AppDestinations {
     }
 
     fun fromIntentOrNull(intent: Intent?): NavKey? {
-        val data = intent?.dataString?.takeIf { it.isNotBlank() } ?: return null
-        return when {
-            data.contains("ballistics") -> BallisticTable
-            data.contains("hitfactor") || data.contains("scoring") -> HitFactor()
-            data.contains("shottimer") || data.contains("timer") -> ShotTimer
-            data.contains("sniper") -> SniperMode
-            data.contains("matches") || data.contains("match") -> MatchManagement
-            data.contains("favorites") || data.contains("profiles") -> Favorites
-            data.contains("settings") -> Settings
-            data.contains("target") -> TargetAnalysis
+        val data = intent?.dataString ?: return null
+        return when (data) {
+            "app://ballistics", "app://ballistics/" -> BallisticTable
+            "app://hitfactor", "app://hitfactor/", "app://scoring", "app://scoring/" -> HitFactor()
+            "app://shottimer", "app://shottimer/", "app://timer", "app://timer/" -> ShotTimer
+            "app://sniper", "app://sniper/" -> SniperMode
+            "app://matches", "app://matches/", "app://match", "app://match/" -> MatchManagement
+            "app://favorites", "app://favorites/", "app://profiles", "app://profiles/" -> Favorites
+            "app://settings", "app://settings/" -> Settings
+            "app://target", "app://target/" -> TargetAnalysis
             else -> null
         }
     }
@@ -389,5 +389,4 @@ fun AppScreenNavigation(
     }
 }
 }
-
 

@@ -49,7 +49,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecIconBu
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.StartDelayMode
@@ -82,113 +82,156 @@ fun ShotTimerRoute(
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var pendingStartAction by remember { mutableStateOf(false) }
-    var showSensDialogState by rememberSaveable { mutableStateOf(false) }
-
-    DisposableEffect(Unit) {
+    var bindingFailed by remember { mutableStateOf(false) }
+    var showSensDialogState by remember { mutableStateOf(false) }
+    val permission = rememberSaveable(saver = ShotTimerPermissionCoordinator.Saver) {
+        ShotTimerPermissionCoordinator()
+    }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var routeActive by remember { mutableStateOf(true) }
+    var returningFromSettings by remember { mutableStateOf(false) }
+    fun hasMicrophone() = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+    fun notificationsNeeded() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+    fun rationale() = context.findPermissionActivity()?.let {
+        androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.RECORD_AUDIO)
+    } == true
+    fun foreground() = routeActive && lifecycleOwner.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+    fun denied() { appSnackbarManager.showMessage(AppSnackbar.ShotTimer.MicPermissionRequired) }
+    fun failed() { appSnackbarManager.showMessage(AppSnackbar.ShotTimer.RecordingStartFailed) }
+    fun dispatchStart() {
+        pendingStartAction = false
+        if (!foreground()) return
+        if (!hasMicrophone()) { denied(); return }
+        try {
+            val serviceIntent = Intent(context, ShotTimerService::class.java).apply {
+                action = ShotTimerService.ACTION_START_FOREGROUND
+            }
+            ContextCompat.startForegroundService(context, serviceIntent)
+            viewModel.onAction(ShotTimerUiAction.StartTimer)
+        } catch (_: SecurityException) {
+            if (!hasMicrophone()) denied() else failed()
+        } catch (_: IllegalStateException) { failed() }
+    }
+    fun startServiceAndDrill() {
+        if (!foreground()) return
+        if (!hasMicrophone()) { denied(); return }
+        if (bindingFailed) { failed(); return }
+        if (viewModel.serviceCoordinator.timerController != null) dispatchStart()
+        else pendingStartAction = true
+    }
+    DisposableEffect(context, lifecycleOwner) {
+        routeActive = true
+        permission.activate()
         val serviceIntent = Intent(context, ShotTimerService::class.java)
+        var connectionActive = true
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+                if (!connectionActive || !routeActive) return
                 val controller = service as? com.eli.ballisticspec.shottimer.service.ShotTimerController
                 if (controller != null) {
                     viewModel.bindController(controller)
-                    if (pendingStartAction) {
-                        viewModel.onAction(ShotTimerUiAction.StartTimer)
-                        pendingStartAction = false
-                    }
+                    if (pendingStartAction) dispatchStart()
                 }
             }
-
             override fun onServiceDisconnected(name: ComponentName?) {
-                viewModel.unbindController()
+                if (connectionActive) viewModel.unbindController()
             }
         }
-
-        context.bindService(serviceIntent, connection, Context.BIND_AUTO_CREATE)
-
+        val bound = try {
+            context.bindService(serviceIntent, connection, Context.BIND_AUTO_CREATE)
+        } catch (_: SecurityException) { false }
+        catch (_: IllegalStateException) { false }
+        bindingFailed = !bound
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) pendingStartAction = false
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME && returningFromSettings) {
+                returningFromSettings = false
+                pendingStartAction = false
+                permission.refresh(hasMicrophone())
+                showSensDialogState = false
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
-            context.unbindService(connection)
+            connectionActive = false
+            routeActive = false
+            pendingStartAction = false
+            permission.dispose()
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            if (bound) context.unbindService(connection)
             viewModel.unbindController()
         }
     }
 
-    val startServiceAndDrill = {
-        val serviceIntent = Intent(context, ShotTimerService::class.java).apply {
-            action = ShotTimerService.ACTION_START_FOREGROUND
-        }
-        ContextCompat.startForegroundService(context, serviceIntent)
-        if (viewModel.serviceCoordinator.timerController != null) {
-            viewModel.onAction(ShotTimerUiAction.StartTimer)
-        } else {
-            pendingStartAction = true
-        }
-    }
-
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions()
-    ) { permissions ->
-        val recordAudioGranted = permissions[Manifest.permission.RECORD_AUDIO] == true
-        if (recordAudioGranted) {
-            startServiceAndDrill()
-        } else {
-            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.MicPermissionRequired)
-        }
-    }
-
-    val sensPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) {
-            showSensDialogState = true
-        } else {
-            appSnackbarManager.showMessage(AppSnackbar.ShotTimer.MicPermissionRequired)
-        }
-    }
-
-    val onStartClick: () -> Unit = {
-        val hasAudioPermission = ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.RECORD_AUDIO
-        ) == PackageManager.PERMISSION_GRANTED
-
-        val permissionsToRequest = mutableListOf<String>()
-        if (!hasAudioPermission) {
-            permissionsToRequest.add(Manifest.permission.RECORD_AUDIO)
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val hasNotificationPermission = ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
-            if (!hasNotificationPermission) {
-                permissionsToRequest.add(Manifest.permission.POST_NOTIFICATIONS)
+    fun proceed(effect: ShotTimerPermissionCoordinator.Effect) {
+        when (effect) {
+            is ShotTimerPermissionCoordinator.Effect.Proceed -> when (effect.purpose) {
+                ShotTimerPermissionCoordinator.Purpose.Start -> startServiceAndDrill()
+                ShotTimerPermissionCoordinator.Purpose.Sensitivity -> if (foreground() && hasMicrophone()) showSensDialogState = true
             }
-        }
-
-        if (permissionsToRequest.isEmpty()) {
-            startServiceAndDrill()
-        } else {
-            permissionLauncher.launch(permissionsToRequest.toTypedArray())
+            ShotTimerPermissionCoordinator.Effect.Denied -> denied()
+            else -> Unit
         }
     }
-
-    val onOpenSensClick: () -> Unit = {
-        val hasAudioPermission = ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.RECORD_AUDIO
-        ) == PackageManager.PERMISSION_GRANTED
-        if (hasAudioPermission) {
-            showSensDialogState = true
-        } else {
-            sensPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-        }
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+        proceed(permission.result(hasMicrophone(), rationale(), result[Manifest.permission.RECORD_AUDIO]))
     }
+    fun handle(effect: ShotTimerPermissionCoordinator.Effect) {
+        if (effect is ShotTimerPermissionCoordinator.Effect.Request) {
+            val permissions = buildList {
+                if (effect.microphone) add(Manifest.permission.RECORD_AUDIO)
+                if (effect.notifications) add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            try { permissionLauncher.launch(permissions.toTypedArray()) }
+            catch (_: IllegalStateException) { permission.cancel(); failed() }
+            catch (_: SecurityException) { permission.cancel(); if (!hasMicrophone()) denied() else failed() }
+        } else proceed(effect)
+    }
+    fun begin(purpose: ShotTimerPermissionCoordinator.Purpose) {
+        if (!foreground() || pendingStartAction) return
+        handle(permission.begin(purpose, hasMicrophone(), rationale(), notificationsNeeded()))
+    }
+    val onStartClick: () -> Unit = { begin(ShotTimerPermissionCoordinator.Purpose.Start) }
+    val onOpenSensClick: () -> Unit = { begin(ShotTimerPermissionCoordinator.Purpose.Sensitivity) }
 
+    permission.dialog?.let { dialog ->
+        val settings = dialog == ShotTimerPermissionCoordinator.Dialog.Settings
+        com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog(
+            onDismissRequest = permission::cancel,
+            title = stringResource(R.string.shot_timer_permission_title),
+            message = stringResource(if (settings) R.string.shot_timer_permission_settings else R.string.shot_timer_permission_rationale),
+            confirmText = stringResource(if (settings) R.string.shot_timer_permission_open_settings else R.string.btn_continue),
+            onConfirm = {
+                if (settings) {
+                    permission.cancel()
+                    pendingStartAction = false
+                    try {
+                        context.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.parse("package:${context.packageName}")))
+                        returningFromSettings = true
+                    } catch (_: android.content.ActivityNotFoundException) { denied() }
+                    catch (_: SecurityException) { denied() }
+                } else handle(permission.continueRationale(hasMicrophone(), notificationsNeeded()))
+            },
+            dismissText = stringResource(R.string.btn_cancel),
+            onDismiss = permission::cancel
+        )
+    }
     when (val state = uiState) {
         is ShotTimerUiState.Ready -> {
             ShotTimerScreen(
                 state = state,
                 liveRmsFlow = viewModel.liveRmsFlow,
-                onAction = viewModel::onAction,
+                onAction = { action ->
+                    if (action == ShotTimerUiAction.StartSensitivityTest) {
+                        if (foreground() && hasMicrophone()) {
+                            try { viewModel.onAction(action) }
+                            catch (_: SecurityException) { showSensDialogState = false; if (!hasMicrophone()) denied() else failed() }
+                            catch (_: IllegalStateException) { showSensDialogState = false; failed() }
+                        } else { showSensDialogState = false; if (!hasMicrophone()) denied() }
+                    } else viewModel.onAction(action)
+                },
                 onStartClick = onStartClick,
                 onOpenSensClick = onOpenSensClick,
                 showSensDialog = showSensDialogState,
@@ -457,7 +500,7 @@ fun ShotTimerScreen(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun ShotTimerScreenLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         ShotTimerScreen(
             state = ShotTimerUiState.Ready(
                 timerState = TimerState.Idle,
@@ -493,7 +536,7 @@ private fun ShotTimerScreenLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun ShotTimerScreenDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         ShotTimerScreen(
             state = ShotTimerUiState.Ready(
                 timerState = TimerState.Recording(elapsedMillis = 2450L, shotCount = 0),
@@ -524,4 +567,10 @@ private fun ShotTimerScreenDarkPreview() {
             onNavigateToHistory = {}
         )
     }
+}
+
+private tailrec fun Context.findPermissionActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findPermissionActivity()
+    else -> null
 }

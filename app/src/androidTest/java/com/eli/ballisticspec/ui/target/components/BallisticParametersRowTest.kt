@@ -4,7 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.GunTypePreset
@@ -41,7 +41,7 @@ class BallisticParametersRowTest {
     fun ballisticParametersRow_calibrate_mode_renders_gunType_unit_and_scale() {
         var actionReceived: TargetAnalysisUiAction? = null
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 BallisticParametersRow(
                     mode = AnalysisMode.CALIBRATE_SCALE,
                     calibration = defaultCalibration,
@@ -61,7 +61,7 @@ class BallisticParametersRowTest {
     @Test
     fun ballisticParametersRow_markImpacts_mode_renders_riser_caliber_and_turret() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 BallisticParametersRow(
                     mode = AnalysisMode.MARK_IMPACTS,
                     calibration = defaultCalibration,
@@ -78,7 +78,7 @@ class BallisticParametersRowTest {
     @Test
     fun ballisticParametersRow_setAimPoint_mode_renders_distanceUnits_and_target_zero_distances() {
         composeTestRule.setContent {
-            TestAiTheme {
+            BallisticSpecTheme {
                 BallisticParametersRow(
                     mode = AnalysisMode.SET_AIM_POINT,
                     calibration = defaultCalibration,

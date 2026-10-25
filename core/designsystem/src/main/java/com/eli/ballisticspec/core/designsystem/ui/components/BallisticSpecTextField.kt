@@ -37,7 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.shakeOnError
-import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * VisualTransformation that appends the unit seamlessly to the typed value,
@@ -48,7 +48,7 @@ class UnitSuffixVisualTransformation(private val unit: String) : VisualTransform
         if (text.isEmpty() || unit.isBlank()) {
             return TransformedText(text, OffsetMapping.Identity)
         }
-        val prefixSpace = if (unit.startsWith(" ") || unit.startsWith("\"") || unit.startsWith("Â°") || unit.startsWith("'")) "" else " "
+        val prefixSpace = if (unit.startsWith(" ") || unit.startsWith("\"") || unit.startsWith("°") || unit.startsWith("'")) "" else " "
         val transformed = AnnotatedString(text.text + prefixSpace + unit)
 
         val offsetMapping = object : OffsetMapping {
@@ -266,7 +266,7 @@ fun BallisticSpecTextField(
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecTextFieldLightPreview() {
-    TestAiTheme(darkTheme = false) {
+    BallisticSpecTheme(darkTheme = false) {
         Column(modifier = Modifier.padding(16.dp)) {
             BallisticSpecTextField(
                 value = "850.5",
@@ -290,7 +290,7 @@ private fun BallisticSpecTextFieldLightPreview() {
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecTextFieldDarkPreview() {
-    TestAiTheme(darkTheme = true) {
+    BallisticSpecTheme(darkTheme = true) {
         Column(modifier = Modifier.padding(16.dp)) {
             BallisticSpecTextField(
                 value = "850.5",

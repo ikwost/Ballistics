@@ -4,6 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.ballisticspec.core.model.UserSettings
+import com.eli.ballisticspec.core.model.Result
+import com.eli.ballisticspec.core.model.UnitSynchronizationError
+import kotlinx.coroutines.CancellationException
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.UiMessageManager
 import com.eli.ballisticspec.core.ui.serializedState
@@ -73,49 +76,19 @@ class SettingsViewModel(
                 updateDialogState(SettingsDialogState.None)
             }
             is SettingsUiAction.SelectUnitSystem -> {
-                viewModelScope.launch {
-                    try {
-                        useCases.applyUnitSystemPreset(action.unitSystem)
-                    } catch (_: Exception) {
-                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
-                    }
-                }
+                synchronizeUnits { useCases.applyUnitSystemPreset(action.unitSystem) }
             }
             is SettingsUiAction.SelectScaleUnit -> {
-                viewModelScope.launch {
-                    try {
-                        useCases.changeTargetMeasurementUnit(action.scaleUnit)
-                    } catch (_: Exception) {
-                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
-                    }
-                }
+                synchronizeUnits { useCases.changeTargetMeasurementUnit(action.scaleUnit) }
             }
             is SettingsUiAction.SelectDistanceUnit -> {
-                viewModelScope.launch {
-                    try {
-                        useCases.changeTargetDistanceUnit(action.distanceUnit)
-                    } catch (_: Exception) {
-                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
-                    }
-                }
+                synchronizeUnits { useCases.changeTargetDistanceUnit(action.distanceUnit) }
             }
             is SettingsUiAction.SelectTurretIncrement -> {
-                viewModelScope.launch {
-                    try {
-                        useCases.changeTargetTurretIncrement(action.turretIncrement)
-                    } catch (_: Exception) {
-                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
-                    }
-                }
+                synchronizeUnits { useCases.changeTargetTurretIncrement(action.turretIncrement) }
             }
             is SettingsUiAction.SelectVelocityUnit -> {
-                viewModelScope.launch {
-                    try {
-                        useCases.changeTargetVelocityUnit(action.velocityUnit)
-                    } catch (_: Exception) {
-                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
-                    }
-                }
+                synchronizeUnits { useCases.changeTargetVelocityUnit(action.velocityUnit) }
             }
             is SettingsUiAction.SelectBulletWeightUnit -> updateSettings { it.copy(bulletWeightUnit = action.bulletWeightUnit) }
             is SettingsUiAction.SelectTemperatureUnit -> updateSettings { it.copy(temperatureUnit = action.temperatureUnit) }
@@ -145,14 +118,27 @@ class SettingsViewModel(
             is SettingsUiAction.ToggleHapticFeedback -> updateSettings { it.copy(hapticFeedbackEnabled = action.enabled) }
             is SettingsUiAction.ToggleAutoMagnifier -> updateSettings { it.copy(autoMagnifierEnabled = action.enabled) }
             SettingsUiAction.ConfirmResetToDefaults -> {
-                viewModelScope.launch {
-                    try {
-                        useCases.resetUserSettings()
-                        updateDialogState(SettingsDialogState.None)
-                    } catch (_: Exception) {
-                        messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
-                    }
+                synchronizeUnits(onSuccess = { updateDialogState(SettingsDialogState.None) }) {
+                    useCases.resetUserSettings()
                 }
+            }
+        }
+    }
+
+    private fun synchronizeUnits(
+        onSuccess: () -> Unit = {},
+        operation: suspend () -> Result<Unit, UnitSynchronizationError>
+    ) {
+        viewModelScope.launch {
+            try {
+                when (operation()) {
+                    is Result.Success -> onSuccess()
+                    is Result.Error -> messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
             }
         }
     }
@@ -161,6 +147,8 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 useCases.updateUserSettings(transform)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
                 messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
             }

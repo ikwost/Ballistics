@@ -2,6 +2,7 @@ package com.eli.ballisticspec.domain.usecase
 
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
+import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.ProfileOverride
@@ -167,5 +168,105 @@ class ResolveBallisticTrajectoryParamsUseCaseTest {
         )
 
         assertEquals(AmmoTrajectoryPreset.default().defaultMuzzleVelocityMps, resolved.muzzleVelocityMps, 0.01f)
+    }
+
+    @Test
+    fun `selected ammo preset mass takes precedence over active profile mass`() {
+        val profile = ShootingProfile(
+            id = "308-profile",
+            title = "308 Profile",
+            distanceYards = 100f,
+            caliberName = ".308 Win",
+            unitSymbol = "in",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Rifle",
+            bulletGrain = "175",
+            velocityFps = "2600"
+        )
+        val resolved = useCase(
+            manualParams = BallisticTrajectoryParams(ammoPreset = AmmoTrajectoryPreset.NATO_556_M855),
+            overrides = setOf(ProfileOverride.AMMO_PRESET),
+            activeProfile = profile,
+            calibration = TargetCalibration(),
+            userSettings = UserSettings()
+        )
+
+        assertEquals(AmmoTrajectoryPreset.NATO_556_M855, resolved.ammoPreset)
+        assertEquals(62f, resolved.bulletWeightGrains, 0f)
+    }
+
+    @Test
+    fun `selected ammo preset mass takes precedence over calibration mass`() {
+        val resolved = useCase(
+            manualParams = BallisticTrajectoryParams(ammoPreset = AmmoTrajectoryPreset.NATO_556_M855),
+            overrides = setOf(ProfileOverride.AMMO_PRESET),
+            activeProfile = null,
+            calibration = TargetCalibration(
+                caliber = com.eli.ballisticspec.core.model.CaliberPreset.CAL_308_WIN,
+                metadata = com.eli.ballisticspec.core.model.TargetMetadata(bulletGrain = "175", velocityFps = "")
+            ),
+            userSettings = UserSettings()
+        )
+
+        assertEquals(AmmoTrajectoryPreset.NATO_556_M855, resolved.ammoPreset)
+        assertEquals(62f, resolved.bulletWeightGrains, 0f)
+    }
+
+    @Test
+    fun `local metric override converts imperial profile zero distance`() {
+        val profile = ShootingProfile(
+            id = "yard-profile",
+            title = "Yard Profile",
+            distanceYards = 100f,
+            caliberName = ".308 Win",
+            unitSymbol = "in",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Rifle",
+            bulletGrain = "175",
+            velocityFps = "2600",
+            distanceUnitName = DistanceUnit.YARDS.name,
+            zeroDistanceYards = 100f
+        )
+        val resolved = useCase(
+            manualParams = BallisticTrajectoryParams(unitSystem = MeasurementUnitSystem.METRIC),
+            overrides = setOf(ProfileOverride.UNIT_SYSTEM),
+            activeProfile = profile,
+            calibration = TargetCalibration(),
+            userSettings = UserSettings()
+        )
+        assertEquals(MeasurementUnitSystem.METRIC, resolved.unitSystem)
+        assertEquals(91.44f, resolved.zeroDistance, 0.001f)
+    }
+
+    @Test
+    fun `imperial table converts metric calibration zero distance`() {
+        val resolved = useCase(
+            manualParams = BallisticTrajectoryParams(),
+            overrides = emptySet(),
+            activeProfile = null,
+            calibration = TargetCalibration(distanceUnit = DistanceUnit.METERS, zeroDistanceValue = 100f),
+            userSettings = UserSettings()
+        )
+        assertEquals(MeasurementUnitSystem.IMPERIAL, resolved.unitSystem)
+        assertEquals(109.3613f, resolved.zeroDistance, 0.001f)
+    }
+
+    @Test
+    fun `display unit change does not raise short physical zero to ten new units`() {
+        val manual = BallisticTrajectoryParams(unitSystem = MeasurementUnitSystem.METRIC)
+        val profile = ShootingProfile(
+            id = "short-zero", title = "Short zero", distanceYards = 10f,
+            caliberName = ".308 Win", unitSymbol = "in", turretIncrementName = "MOA_QUARTER",
+            rifleName = "Rifle", bulletGrain = "175", velocityFps = "2600",
+            distanceUnitName = DistanceUnit.YARDS.name, zeroDistanceYards = 10f
+        )
+        val overrides = setOf(ProfileOverride.UNIT_SYSTEM)
+        val fromProfile = useCase(manual, overrides, profile, TargetCalibration(), UserSettings())
+        val fromCalibration = useCase(
+            manual, overrides, null,
+            TargetCalibration(distanceUnit = DistanceUnit.YARDS, zeroDistanceValue = 10f), UserSettings()
+        )
+        assertEquals(9.144f, fromProfile.zeroDistance, 0.001f)
+        assertEquals(9.144f, fromCalibration.zeroDistance, 0.001f)
     }
 }

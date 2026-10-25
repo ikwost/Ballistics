@@ -13,6 +13,7 @@ import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.DotColorPreset
+import com.eli.ballisticspec.core.model.EnergyUnit
 import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
@@ -22,6 +23,7 @@ import com.eli.ballisticspec.core.model.ShotDotStyle
 import com.eli.ballisticspec.core.model.TopBarAction
 import com.eli.ballisticspec.core.model.TrajectoryPoint
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.deviationUnitSymbol
 import com.eli.ballisticspec.core.model.isMetric
 import kotlin.math.roundToInt
@@ -95,6 +97,16 @@ val AppLanguage.displayName: String
         AppLanguage.MALAYALAM -> "Malayalam"
         AppLanguage.SWAHILI -> "Swahili"
         AppLanguage.KAZAKH -> "Kazakh"
+        AppLanguage.BURMESE -> "Burmese"
+        AppLanguage.UZBEK -> "Uzbek"
+        AppLanguage.AMHARIC -> "Amharic"
+        AppLanguage.NEPALI -> "Nepali"
+        AppLanguage.SINHALA -> "Sinhala"
+        AppLanguage.KHMER -> "Khmer"
+        AppLanguage.AZERBAIJANI -> "Azerbaijani"
+        AppLanguage.BELARUSIAN -> "Belarusian"
+        AppLanguage.GEORGIAN -> "Georgian"
+        AppLanguage.ARMENIAN -> "Armenian"
     }
 
 val AppLanguage.nativeName: String
@@ -160,6 +172,16 @@ val AppLanguage.nativeName: String
         AppLanguage.MALAYALAM -> "മലയാളം"
         AppLanguage.SWAHILI -> "Kiswahili"
         AppLanguage.KAZAKH -> "Қазақша"
+        AppLanguage.BURMESE -> "မြန်မာစာ"
+        AppLanguage.UZBEK -> "Oʻzbekcha"
+        AppLanguage.AMHARIC -> "አማርኛ"
+        AppLanguage.NEPALI -> "नेपाली"
+        AppLanguage.SINHALA -> "සිංහල"
+        AppLanguage.KHMER -> "ភាសាខ្មែរ"
+        AppLanguage.AZERBAIJANI -> "Azərbaycan"
+        AppLanguage.BELARUSIAN -> "Беларуская"
+        AppLanguage.GEORGIAN -> "ქართული"
+        AppLanguage.ARMENIAN -> "Հայերեն"
     }
 
 val AppLanguage.flagEmoji: String
@@ -225,6 +247,16 @@ val AppLanguage.flagEmoji: String
         AppLanguage.MALAYALAM -> "🇮🇳"
         AppLanguage.SWAHILI -> "🇰🇪"
         AppLanguage.KAZAKH -> "🇰🇿"
+        AppLanguage.BURMESE -> "🇲🇲"
+        AppLanguage.UZBEK -> "🇺🇿"
+        AppLanguage.AMHARIC -> "🇪🇹"
+        AppLanguage.NEPALI -> "🇳🇵"
+        AppLanguage.SINHALA -> "🇱🇰"
+        AppLanguage.KHMER -> "🇰🇭"
+        AppLanguage.AZERBAIJANI -> "🇦🇿"
+        AppLanguage.BELARUSIAN -> "🇧🇾"
+        AppLanguage.GEORGIAN -> "🇬🇪"
+        AppLanguage.ARMENIAN -> "🇦🇲"
     }
 
 val MeasurementUnitSystem.displayName: String
@@ -394,6 +426,10 @@ val BallisticColumn.titleRes: Int
         BallisticColumn.MAX_ORDINATE -> R.string.peak_apex
     }
 
+@Deprecated(
+    message = "Ammunition presets are technical standards that stay in English. Use displayName instead.",
+    replaceWith = ReplaceWith("displayName")
+)
 val AmmoTrajectoryPreset.nameRes: Int
     @StringRes get() = when (this) {
         AmmoTrajectoryPreset.NATO_556_M855 -> R.string.ammo_preset_nato_556_m855
@@ -405,6 +441,30 @@ val AmmoTrajectoryPreset.nameRes: Int
         AmmoTrajectoryPreset.CREEDMOOR_65 -> R.string.ammo_preset_creedmoor_65
         AmmoTrajectoryPreset.LUGER_9MM -> R.string.ammo_preset_luger_9mm
         AmmoTrajectoryPreset.RIMFIRE_22LR -> R.string.ammo_preset_rimfire_22lr
+    }
+
+val AmmoTrajectoryPreset.displayName: String
+    get() = when (this) {
+        AmmoTrajectoryPreset.NATO_556_M855 -> "5.56 NATO (62gr M855)"
+        AmmoTrajectoryPreset.NATO_556_M193 -> "5.56 NATO (55gr M193)"
+        AmmoTrajectoryPreset.WIN_308_M118LR -> ".308 Win (175gr M118LR)"
+        AmmoTrajectoryPreset.AK_762_39 -> "7.62x39mm (123gr FMJ)"
+        AmmoTrajectoryPreset.BLK_300_SUPER -> ".300 BLK Supersonic (125gr)"
+        AmmoTrajectoryPreset.BLK_300_SUB -> ".300 BLK Subsonic (220gr)"
+        AmmoTrajectoryPreset.CREEDMOOR_65 -> "6.5 Creedmoor (140gr ELD-M)"
+        AmmoTrajectoryPreset.LUGER_9MM -> "9mm Luger (115gr FMJ)"
+        AmmoTrajectoryPreset.RIMFIRE_22LR -> ".22 LR (40gr LRN)"
+    }
+
+val RiserPreset.displayName: String
+    get() = when (this.heightInches) {
+        0.00f -> "Absent (0.0\")"
+        0.20f -> "Absolute Cowitness (+0.20\")"
+        0.36f -> "Lower 1/3 Cowitness (+0.36\")"
+        0.49f -> "1.70\" Badger C1 (+0.49\")"
+        0.72f -> "1.93\" Tall Mount (+0.72\")"
+        1.05f -> "2.26\" Unity FAST (+1.05\")"
+        else -> "+${"%.2f".format(this.heightInches)}\""
     }
 
 val RiserPreset.labelRes: Int
@@ -443,13 +503,12 @@ fun TrajectoryPoint.displayVelocity(isMetric: Boolean): String {
     }
 }
 
-fun TrajectoryPoint.displayEnergy(isMetric: Boolean): String {
-    return if (isMetric) {
-        "${energyJoules.roundToInt()} J"
-    } else {
-        val ftLbs = energyJoules * 0.737562f
-        "${ftLbs.roundToInt()} ft-lbs"
+fun TrajectoryPoint.displayEnergy(energyUnit: EnergyUnit): String {
+    val value = when (energyUnit) {
+        EnergyUnit.JOULES -> energyJoules
+        EnergyUnit.FOOT_POUNDS -> UnitConverterUtil.joulesToFtLbs(energyJoules)
     }
+    return "${value.roundToInt()} ${energyUnit.symbol}"
 }
 
 val MeasurementUnit.label: String
@@ -472,9 +531,6 @@ val AngularCorrectionUnit.displayName: String
 
 val BallisticColumn.title: String
     @Composable get() = stringResource(titleRes)
-
-val AmmoTrajectoryPreset.displayName: String
-    @Composable get() = stringResource(nameRes)
 
 val RiserPreset.label: String
     @Composable get() = stringResource(labelRes)

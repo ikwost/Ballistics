@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui
 
+import androidx.compose.ui.res.stringResource
+import com.eli.ballisticspec.core.common.R
 import android.app.Activity
 import android.view.HapticFeedbackConstants
 import android.view.WindowManager
@@ -31,7 +33,7 @@ import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import com.eli.ballisticspec.feature.sniper.ui.components.AtmosphericSensorSheet
 import com.eli.ballisticspec.feature.sniper.ui.components.DensityAltitudeDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.MirageWindGuideDialog
-import com.eli.ballisticspec.feature.sniper.ui.components.MovingTargetSpeedDialog
+import com.eli.ballisticspec.feature.sniper.ui.components.MovingTargetSpeedDialogContent
 import com.eli.ballisticspec.feature.sniper.ui.components.RangeInputBottomSheet
 import com.eli.ballisticspec.feature.sniper.ui.components.ReticleChooserDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudLandscapeLayout
@@ -81,8 +83,16 @@ fun SniperHudScreen(
 
     val isMetric = uiState.isMetric
     val targetDistM = uiState.targetInput.distanceMeters
-    val targetDistYards = UnitConverterUtil.convertMetersToYards(targetDistM).roundToInt()
-    val targetDistDisplay = if (isMetric) targetDistM.roundToInt() else targetDistYards
+    val targetDistYardsValue = UnitConverterUtil.convertMetersToYards(targetDistM)
+    // Existing Int props are transit values only; the card formats unsafe values from canonical metres.
+    val targetDistYards = if (targetDistYardsValue.isFinite() &&
+        targetDistYardsValue.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()
+    ) targetDistYardsValue.roundToInt() else 0
+    val targetDistDisplay = if (isMetric) {
+        if (targetDistM.isFinite() && targetDistM.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()) {
+            targetDistM.roundToInt()
+        } else 0
+    } else targetDistYards
     val unitSymbol = if (isMetric) "m" else "yd"
 
     val view = LocalView.current
@@ -118,7 +128,7 @@ fun SniperHudScreen(
             modifier = modifier.fillMaxSize(),
             topBar = {
                 SniperHudTopAppBar(
-                    activeProfileTitle = uiState.activeProfile?.title ?: "Default .308 Win",
+                    activeProfileTitle = uiState.activeProfile?.title ?: stringResource(R.string.sniper_default_profile),
                     isNightVisionMode = uiState.isNightVisionMode,
                     isSensorLocked = uiState.isSensorLocked,
                     onNavigateBack = onNavigateBack,
@@ -136,7 +146,7 @@ fun SniperHudScreen(
                 ) {
                     androidx.compose.material3.Icon(
                         imageVector = if (uiState.isSimulatingShotTof) Icons.Default.PlayArrow else com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.Target,
-                        contentDescription = "Simulate Shot"
+                        contentDescription = stringResource(R.string.sniper_simulate_shot_cd)
                     )
                 }
             }
@@ -262,8 +272,11 @@ fun SniperHudScreen(
             if (uiState.showDensityAltitudeDialog) {
                 DensityAltitudeDialog(
                     initialDaFeet = uiState.atmosphere.densityAltitudeFeet,
+                    rejection = uiState.densityAltitudeRejection,
+                    onDraftEdit = { onAction(SniperUiAction.EditDensityAltitudeDraft) },
                     initialTempCelsius = uiState.atmosphere.temperatureCelsius,
-                    isMetric = isMetric,
+                    temperatureUnit = uiState.temperatureUnit,
+                    altitudeUnit = uiState.altitudeUnit,
                     onDismiss = { onAction(SniperUiAction.SetDensityAltitudeDialogVisible(false)) },
                     onApply = { daMeters, tempCelsius ->
                         onAction(SniperUiAction.ApplyDensityAltitude(daMeters, tempCelsius))
@@ -273,12 +286,13 @@ fun SniperHudScreen(
 
             // Moving Target Speed Estimator Dialog
             if (uiState.showMovingTargetDialog) {
-                MovingTargetSpeedDialog(
+                MovingTargetSpeedDialogContent(
                     targetDistanceMeters = uiState.targetInput.distanceMeters,
                     isStopwatchRunning = uiState.isStopwatchRunning,
                     elapsedSeconds = uiState.stopwatchElapsedSeconds,
                     subtensionValue = uiState.stopwatchSubtensionValue,
                     estimatedSpeedMps = uiState.estimatedTargetSpeedMps,
+                    angularUnit = uiState.selectedReticle?.unit,
                     isMetric = isMetric,
                     onToggleStopwatch = { onAction(SniperUiAction.ToggleStopwatch) },
                     onResetStopwatch = { onAction(SniperUiAction.ResetStopwatch) },
@@ -292,6 +306,9 @@ fun SniperHudScreen(
             if (showAtmosphericSheet) {
                 AtmosphericSensorSheet(
                     atmosphere = uiState.atmosphere,
+                    temperatureUnit = uiState.temperatureUnit,
+                    pressureUnit = uiState.pressureUnit,
+                    altitudeUnit = uiState.altitudeUnit,
                     targetInput = uiState.targetInput,
                     isSensorLocked = uiState.isSensorLocked,
                     isBarometerAvailable = uiState.isBarometerAvailable,
